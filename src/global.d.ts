@@ -17,7 +17,7 @@ declare global {
       preview?: boolean;
       documentationURL?: string;
       /** The card picker's by-entity tab: a card for this entity, or null when the card does not fit it. */
-      getEntitySuggestion?: (hass: { states?: Record<string, unknown> } | undefined, entityId: string) => { config: object; label?: string } | { config: object; label?: string }[] | null;
+      getEntitySuggestion?: (hass: { states: Record<string, import('./types').HassEntity> }, entityId: string) => { config: object; label?: string } | { config: object; label?: string }[] | null;
     }>;
   }
 

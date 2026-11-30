@@ -10,7 +10,7 @@ Magic Card uses calendar versions: year, month and a release number within the m
 
 ### Changed
 -   **A new card from the card picker shows your own device.** It picks one of your entities, a light first, and shows its icon, name and state, so the picker's live preview looks like a real Magic Card. Without any entities it still starts with the welcome text.
--   **Magic Card is suggested for your devices in the card picker.** In the **By entity** tab, a light, switch, fan, climate, cover or media player now lists Magic Card under the community cards. It starts with that entity's icon, name and state.
+-   **Ready-made cards for your entities in the card picker.** In the **By entity** tab, Magic Card now offers finished looks for the entity you picked, listed under the community cards. Lights get Dimmer, Button and Tile; fans get Speed; climate gets Thermostat; media players get Now playing and Mini player; sensors get Value and Graph, and Battery for batteries. Switches, locks, covers, scenes, scripts, number helpers, binary sensors, people and cameras have their own looks too. The looks load only when the card picker opens.
 -   **The card picker describes Magic Card in your language.** The description under the name is new and translated into English (UK and US) and Dutch.
 
 ## 2026.11.10 (2026-11-27)

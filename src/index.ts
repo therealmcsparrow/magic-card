@@ -8,7 +8,7 @@ import { CARD_TAG, CARD_NAME } from './utils/constants';
 import { t } from './card/i18n';
 
 // Card
-import { MagicCard } from './card/magic-card';
+import './card/magic-card';
 
 // Editor: a lazy chunk (magic-card-editor.js), loaded by MagicCard.getConfigElement() and
 // window.MagicCard.loadEditor() through src/utils/editor-loader.ts, never imported here
@@ -17,6 +17,8 @@ import { MagicCard } from './card/magic-card';
 import './modules';
 import { publishContract } from './utils/window-contract';
 
+import { entitySuggestions, loadSuggestions } from './card/suggestions-loader';
+
 // Register with Home Assistant
 window.customCards = window.customCards || [];
 window.customCards.push({
@@ -24,10 +26,11 @@ window.customCards.push({
   name: CARD_NAME,
   // A getter: the card picker reads it when it opens, after the locale is known.
   get description() {
+    loadSuggestions();
     return t('card.index.card-picker-description');
   },
   preview: true,
-  getEntitySuggestion: (hass, entityId) => MagicCard.getEntitySuggestion(hass, entityId),
+  getEntitySuggestion: entitySuggestions,
   documentationURL: 'https://github.com/therealmcsparrow/magic-card',
 });
 

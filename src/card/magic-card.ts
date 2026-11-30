@@ -563,11 +563,6 @@ export class MagicCard extends LitElement {
     return MagicCard.entityCard(STUB_DOMAINS.map((d) => ids.find((id) => id.startsWith(d))).find(Boolean) ?? ids[0]);
   }
 
-  /** The card picker's by-entity suggestion: the same icon, name and state card, for devices you control (no sensors). */
-  static getEntitySuggestion(hass: { states?: Record<string, unknown> } | undefined, entityId: string): { config: MagicCardConfig } | null {
-    return entityId in (hass?.states ?? {}) && STUB_DOMAINS.slice(0, -1).some((d) => entityId.startsWith(d)) ? { config: MagicCard.entityCard(entityId) } : null;
-  }
-
   private static entityCard(entity?: string): MagicCardConfig {
     const modules = entity
       ? [

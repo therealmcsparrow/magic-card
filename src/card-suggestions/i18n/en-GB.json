@@ -1,0 +1,82 @@
+{
+  "card-suggestions.index.appearance-on": {
+    "text": "On",
+    "note": "Name of a conditional appearance in a suggested card: how the card looks while its entity is on. Shown in the card editor's appearance list.",
+    "max": 24
+  },
+  "card-suggestions.index.battery": {
+    "text": "Battery",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a battery icon that fills with the charge.",
+    "max": 24
+  },
+  "card-suggestions.index.button": {
+    "text": "Button",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a big round icon with the name under it, tap to switch.",
+    "max": 24
+  },
+  "card-suggestions.index.camera": {
+    "text": "Camera",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a camera snapshot with its name.",
+    "max": 24
+  },
+  "card-suggestions.index.dimmer": {
+    "text": "Dimmer",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a light with a brightness slider.",
+    "max": 24
+  },
+  "card-suggestions.index.graph": {
+    "text": "Graph",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a sensor value with a 24-hour line graph.",
+    "max": 24
+  },
+  "card-suggestions.index.inside-now": {
+    "text": "Inside now",
+    "note": "Caption under the current room temperature in the middle of a suggested thermostat card. Shown in capitals.",
+    "max": 20
+  },
+  "card-suggestions.index.mini-player": {
+    "text": "Mini player",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a small pill-shaped media player.",
+    "max": 24
+  },
+  "card-suggestions.index.now-playing": {
+    "text": "Now playing",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a media player with album art, buttons and volume.",
+    "max": 24
+  },
+  "card-suggestions.index.person": {
+    "text": "Person",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a person's picture, name and where they are.",
+    "max": 24
+  },
+  "card-suggestions.index.slider": {
+    "text": "Slider",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a number entity with a slider to set it.",
+    "max": 24
+  },
+  "card-suggestions.index.speed": {
+    "text": "Speed",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a fan with a speed slider.",
+    "max": 24
+  },
+  "card-suggestions.index.status": {
+    "text": "Status",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a big icon and state, for example door open or closed.",
+    "max": 24
+  },
+  "card-suggestions.index.thermostat": {
+    "text": "Thermostat",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): the room temperature in a ring with the target below.",
+    "max": 24
+  },
+  "card-suggestions.index.tile": {
+    "text": "Tile",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a compact card with icon, name and state in the dashboard's own colours.",
+    "max": 24
+  },
+  "card-suggestions.index.value": {
+    "text": "Value",
+    "note": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a big sensor value with its recent history drawn behind it.",
+    "max": 24
+  }
+}

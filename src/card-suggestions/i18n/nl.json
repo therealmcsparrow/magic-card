@@ -1,0 +1,66 @@
+{
+  "card-suggestions.index.appearance-on": {
+    "text": "Aan",
+    "hash": "13001175"
+  },
+  "card-suggestions.index.battery": {
+    "text": "Batterij",
+    "hash": "dfcb7c16"
+  },
+  "card-suggestions.index.button": {
+    "text": "Knop",
+    "hash": "707eab0c"
+  },
+  "card-suggestions.index.camera": {
+    "text": "Camera",
+    "hash": "03494b0d"
+  },
+  "card-suggestions.index.dimmer": {
+    "text": "Dimmer",
+    "hash": "12fca30f"
+  },
+  "card-suggestions.index.graph": {
+    "text": "Grafiek",
+    "hash": "32ab018f"
+  },
+  "card-suggestions.index.inside-now": {
+    "text": "Nu binnen",
+    "hash": "cd026e54"
+  },
+  "card-suggestions.index.mini-player": {
+    "text": "Minispeler",
+    "hash": "4ad4dcc6"
+  },
+  "card-suggestions.index.now-playing": {
+    "text": "Nu aan het spelen",
+    "hash": "0906bc70"
+  },
+  "card-suggestions.index.person": {
+    "text": "Persoon",
+    "hash": "6007db63"
+  },
+  "card-suggestions.index.slider": {
+    "text": "Schuifregelaar",
+    "hash": "14f34284"
+  },
+  "card-suggestions.index.speed": {
+    "text": "Snelheid",
+    "hash": "c372fee9"
+  },
+  "card-suggestions.index.status": {
+    "text": "Status",
+    "hash": "920e413c"
+  },
+  "card-suggestions.index.thermostat": {
+    "text": "Thermostaat",
+    "hash": "dd1eeb3c"
+  },
+  "card-suggestions.index.tile": {
+    "text": "Tegel",
+    "hash": "6ea3c194"
+  },
+  "card-suggestions.index.value": {
+    "text": "Waarde",
+    "hash": "8e37953d"
+  }
+}

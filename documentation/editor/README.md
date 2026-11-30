@@ -4,7 +4,25 @@ The pane editor is the Magic Card editor inside Home Assistant's card dialog. It
 
 A new card from the card picker starts with one row and one column, with the card entity set to one of your own entities: a light first, then a switch, fan, climate, cover, media player or sensor. The column holds an Icon module with the entity's icon and colour, and an Info module with its name and state. Without any entities it holds a Text module ("Welcome to Magic Card") instead.
 
-You can also start from a device. In the card picker, choose **By entity** and pick a light, switch, fan, climate, cover or media player. Magic Card is listed among the community cards for it, with that entity already set and the same Icon and Info modules. It doesn't offer itself for sensors and other read-only entities, so the list stays short.
+You can also start from a device. In the card picker, choose **By entity** and pick an entity. Magic Card lists one or more finished cards for it among the community cards, each with a short name and the entity already set:
+
+| Entity | Cards |
+| --- | --- |
+| Light | Dimmer, Button, Tile |
+| Fan | Speed, Button, Tile |
+| Switch, input boolean, lock | Button, Tile |
+| Scene, script | Button |
+| Climate | Thermostat, Tile |
+| Cover | Tile (with a position slider when the cover has one), Button |
+| Media player | Now playing, Mini player |
+| Number, input number | Slider |
+| Sensor with a number | Value, Graph, and Battery for battery sensors |
+| Sensor with text | Tile |
+| Binary sensor | Status, Tile |
+| Person, device tracker | Person |
+| Camera | Camera |
+
+Pick one and it opens in the editor like any other card, so you can change it from there. The cards load when the card picker opens; if the list is empty the first time, close the picker and open it again.
 
 ## Parts of the pane
 

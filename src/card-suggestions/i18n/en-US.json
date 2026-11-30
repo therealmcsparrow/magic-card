@@ -1,0 +1,66 @@
+{
+  "card-suggestions.index.appearance-on": {
+    "text": "On",
+    "hash": "13001175"
+  },
+  "card-suggestions.index.battery": {
+    "text": "Battery",
+    "hash": "dfcb7c16"
+  },
+  "card-suggestions.index.button": {
+    "text": "Button",
+    "hash": "707eab0c"
+  },
+  "card-suggestions.index.camera": {
+    "text": "Camera",
+    "hash": "03494b0d"
+  },
+  "card-suggestions.index.dimmer": {
+    "text": "Dimmer",
+    "hash": "12fca30f"
+  },
+  "card-suggestions.index.graph": {
+    "text": "Graph",
+    "hash": "32ab018f"
+  },
+  "card-suggestions.index.inside-now": {
+    "text": "Inside now",
+    "hash": "cd026e54"
+  },
+  "card-suggestions.index.mini-player": {
+    "text": "Mini player",
+    "hash": "4ad4dcc6"
+  },
+  "card-suggestions.index.now-playing": {
+    "text": "Now playing",
+    "hash": "0906bc70"
+  },
+  "card-suggestions.index.person": {
+    "text": "Person",
+    "hash": "6007db63"
+  },
+  "card-suggestions.index.slider": {
+    "text": "Slider",
+    "hash": "14f34284"
+  },
+  "card-suggestions.index.speed": {
+    "text": "Speed",
+    "hash": "c372fee9"
+  },
+  "card-suggestions.index.status": {
+    "text": "Status",
+    "hash": "920e413c"
+  },
+  "card-suggestions.index.thermostat": {
+    "text": "Thermostat",
+    "hash": "dd1eeb3c"
+  },
+  "card-suggestions.index.tile": {
+    "text": "Tile",
+    "hash": "6ea3c194"
+  },
+  "card-suggestions.index.value": {
+    "text": "Value",
+    "hash": "8e37953d"
+  }
+}
