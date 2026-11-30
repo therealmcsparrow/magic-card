@@ -27,6 +27,7 @@
     "forum-shot": { "dir": "src/forum-shot/i18n", "roots": ["src/forum-shot"] },
     "theme-presets": { "dir": "src/theme-editor/presets/i18n", "roots": ["src/theme-editor/presets"] },
     "share-kit": { "dir": "src/share-kit/i18n", "roots": ["src/share-kit"] },
-    "look-gallery": { "dir": "src/look-gallery/i18n", "roots": ["src/look-gallery"] }
+    "look-gallery": { "dir": "src/look-gallery/i18n", "roots": ["src/look-gallery"] },
+    "card-suggestions": { "dir": "src/card-suggestions/i18n", "roots": ["src/card-suggestions"] }
   }
 }

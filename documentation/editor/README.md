@@ -4,6 +4,84 @@ The pane editor is the Magic Card editor inside Home Assistant's card dialog. It
 
 A new card from the card picker starts with one row and one column, with the card entity set to one of your own entities: a light first, then a switch, fan, climate, cover, media player or sensor. The column holds an Icon module with the entity's icon and colour, and an Info module with its name and state. Without any entities it holds a Text module ("Welcome to Magic Card") instead.
 
+You can also start from a device. In the card picker, choose **By entity** and pick an entity. Magic Card lists one or more finished cards for it among the community cards, each with a short name and the entity already set:
+
+| Entity | Cards |
+| --- | --- |
+| Light | Dimmer, Button, Tile |
+| Fan | Speed, Button, Tile |
+| Switch, input boolean, lock | Button, Tile |
+| Scene, script | Button |
+| Climate | Thermostat, Tile |
+| Cover | Tile (with a position slider when the cover has one), Button |
+| Media player | Now playing, Mini player |
+| Number, input number | Slider |
+| Sensor with a number | Value, Graph, and Battery for battery sensors |
+| Sensor with text | Tile |
+| Binary sensor | Status, Tile |
+| Person, device tracker | Person |
+| Camera | Camera |
+
+Pick one and it opens in the editor like any other card, so you can change it from there. The cards load when the card picker opens; if the list is empty the first time, close the picker and open it again.
+
+### Card picker templates
+
+Every look in that list is a YAML file in a folder named after the entity's domain. The built-in looks live in the Magic Card source, in `src/card-suggestions/templates/<domain>/`, and are compiled into the card when it is built. With [Magic Card Utils](https://github.com/therealmcsparrow/magic-card-utils) installed, you can add your own in your Home Assistant config folder, with no rebuild:
+
+```
+/config/magic-card/card-suggestions/
+  light/
+    15-my-glow.yaml
+  sensor/
+    40-big-number.yaml
+```
+
+One file is one look. The picker lists the looks of a domain in file-name order, so a number at the start of the name sets the position. A file of your own with the same name as a built-in one (`light/20-button.yaml`) replaces it, and a file with only `hide: true` in it hides it. Your files are read again each time the card picker opens.
+
+The simplest file is a card copied from the card editor's YAML view, with a `label` on top:
+
+```yaml
+label: Big number
+when:
+  state: numeric
+type: custom:magic-card
+padding: 16px
+rows:
+  - columns:
+      - modules:
+          - type: text
+            entity: ${entity}
+            use_entity: true
+            design:
+              font_size: 42px
+              color: ${accent}
+```
+
+The built-in files put the card under a `card:` key instead; both forms work. Rows, columns and modules get fresh ids, so you can leave the `id` lines out. The card's own `entity` is always the entity picked in the card picker.
+
+| Key | What it does |
+| --- | --- |
+| `label` | The name in the picker. Either a plain name or one per language: `{ en: Big number, nl: Groot getal }`. |
+| `when` | Optional. Limits the look to some entities of the domain; every test given must pass. |
+| `when.device_class` | A device class, or a list of them: `battery`, `[power, energy]`. |
+| `when.state` | `numeric` when the state is a number, `text` when it is not. |
+| `when.attributes` | Per attribute: `true` when it is set, `false` when it is not, or a value or list the attribute (or one of its items) must match. `supported_color_modes: [brightness, hs]` finds dimmable lights. |
+| `hide` | `true` hides the built-in look with the same file name. |
+
+These placeholders are filled in anywhere in the card:
+
+| Placeholder | Becomes |
+| --- | --- |
+| `${entity}` | The picked entity, such as `light.kitchen`. |
+| `${name}` | Its friendly name. |
+| `${domain}` | Its domain, such as `light`. |
+| `${accent}` | A colour for the entity, by device class first and then by domain (`#ffb547` for lights). The colours are in `src/card-suggestions/templates/accents.yaml`. |
+| `${attr.min_temp:7}` | An attribute of the entity, or the value after the colon when it has none. On its own as a value, a number stays a number. |
+
+Anything else in `${...}`, and Home Assistant templates such as `{{ states('sensor.x') }}`, is left as written. If a file can't be read, the browser console says which one and why, and the other looks still show.
+
+To change a built-in look for everyone, edit its file in `src/card-suggestions/templates/` and rebuild. Built-in labels are keys of the `card-suggestions` translations (`label: dimmer` shows "Dimmer"), so a new built-in look needs its key in `src/card-suggestions/i18n/en-GB.json` and `nl.json`; `npm run i18n` checks this and compiles the folder.
+
 ## Parts of the pane
 
 From top to bottom:

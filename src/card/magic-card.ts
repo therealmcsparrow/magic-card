@@ -560,7 +560,10 @@ export class MagicCard extends LitElement {
   static getStubConfig(hass?: { states?: Record<string, unknown> }, entities?: string[], fallback?: string[]): MagicCardConfig {
     const states = hass?.states ?? {};
     const ids = [...(entities ?? []), ...(fallback ?? []), ...Object.keys(states)].filter((id) => id in states);
-    const entity = STUB_DOMAINS.map((d) => ids.find((id) => id.startsWith(d))).find(Boolean) ?? ids[0];
+    return MagicCard.entityCard(STUB_DOMAINS.map((d) => ids.find((id) => id.startsWith(d))).find(Boolean) ?? ids[0]);
+  }
+
+  private static entityCard(entity?: string): MagicCardConfig {
     const modules = entity
       ? [
           { id: generateId('icon'), type: 'icon', use_entity_icon: true, use_entity_color: true, size: '40px' },

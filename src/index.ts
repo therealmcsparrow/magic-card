@@ -17,6 +17,8 @@ import './card/magic-card';
 import './modules';
 import { publishContract } from './utils/window-contract';
 
+import { entitySuggestions, loadSuggestions } from './card/suggestions-loader';
+
 // Register with Home Assistant
 window.customCards = window.customCards || [];
 window.customCards.push({
@@ -24,9 +26,11 @@ window.customCards.push({
   name: CARD_NAME,
   // A getter: the card picker reads it when it opens, after the locale is known.
   get description() {
+    loadSuggestions();
     return t('card.index.card-picker-description');
   },
   preview: true,
+  getEntitySuggestion: entitySuggestions,
   documentationURL: 'https://github.com/therealmcsparrow/magic-card',
 });
 

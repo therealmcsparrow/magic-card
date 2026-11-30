@@ -1,0 +1,78 @@
+label: dimmer
+when:
+  attributes:
+    supported_color_modes:
+      - brightness
+      - color_temp
+      - hs
+      - xy
+      - rgb
+      - rgbw
+      - rgbww
+      - white
+card:
+  background: 'radial-gradient(130% 120% at 0% 0%, ${accent}38 0%, #15171d 55%, #101115 100%)'
+  border_radius: 28px
+  padding: 20px
+  box_shadow: 0 18px 40px ${accent}26
+  rows:
+    - gap: 14px
+      column_widths:
+        - auto
+        - 1fr
+        - auto
+      columns:
+        - vertical_align: center
+          modules:
+            - type: icon
+              entity: ${entity}
+              use_entity_icon: true
+              use_entity_color: true
+              size: 27px
+              actions:
+                tap_action:
+                  action: toggle
+              design:
+                width: 54px
+                height: 54px
+                display: flex
+                align_items: center
+                justify_content: center
+                border_radius: 50%
+                background: color-mix(in srgb, currentColor 16%, transparent)
+                box_shadow: 0 0 28px color-mix(in srgb, currentColor 45%, transparent)
+        - vertical_align: center
+          modules:
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              attribute: friendly_name
+              design:
+                font_size: 17px
+                font_weight: '700'
+                color: '#f8fafc'
+                white_space: nowrap
+                overflow: hidden
+                text_overflow: ellipsis
+        - vertical_align: center
+          modules:
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              design:
+                font_size: 13px
+                font_weight: '700'
+                color: '#f8fafc'
+                padding: 4px 12px
+                border_radius: 999px
+                background_color: rgba(255,255,255,0.08)
+    - gap: 14px
+      padding: 16px 0 0
+      columns:
+        - vertical_align: center
+          modules:
+            - type: slider
+              entity: ${entity}
+              show_value: false
+              slider_color: entity
+              track_color: rgba(255,255,255,0.08)

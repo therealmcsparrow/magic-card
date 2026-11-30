@@ -139,7 +139,10 @@ function extractAll() {
   const keys = new Map(nsList.map((n) => [n.ns, new Map()]));
   const violations = [];
   if (!nsList.length) return { keys, violations, nsList };
-  for (const file of listSourceFiles()) {
+  const generated = path.join(SRC, 'card-suggestions', 'templates.gen.ts');
+  const files = listSourceFiles();
+  if (fs.existsSync(generated)) files.push(generated);
+  for (const file of files) {
     if (!isScanned(file)) continue;
     const source = fs.readFileSync(file, 'utf8');
     if (!/i18n/.test(source)) continue;

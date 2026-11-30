@@ -1,0 +1,89 @@
+label: mini-player
+card:
+  background: 'linear-gradient(90deg, #1f1033 0%, #2d1650 100%)'
+  border_radius: 999px
+  padding: 8px
+  box_shadow: 0 14px 30px rgba(91,33,182,0.35)
+  rows:
+    - gap: 12px
+      column_widths:
+        - 56px
+        - 1fr
+        - auto
+      columns:
+        - vertical_align: center
+          modules:
+            - type: image
+              entity: ${entity}
+              entity_picture: true
+              aspect_ratio: '1'
+              design:
+                width: 56px
+                border_radius: 50%
+                animations:
+                  - preset: fast-spin
+                    duration: 14s
+                    trigger: entity_on
+        - vertical_align: center
+          gap: 0px
+          modules:
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              attribute: media_title
+              design:
+                font_size: 15px
+                font_weight: '800'
+                color: '#ffffff'
+                white_space: nowrap
+                overflow: hidden
+                text_overflow: ellipsis
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              attribute: media_artist
+              design:
+                font_size: 12px
+                color: '#c4b5fd'
+                white_space: nowrap
+                overflow: hidden
+                text_overflow: ellipsis
+        - vertical_align: center
+          modules:
+            - type: horizontal
+              gap: 4px
+              align: center
+              modules:
+                - type: icon
+                  icon: mdi:skip-next
+                  size: 24px
+                  actions:
+                    tap_action:
+                      action: perform-action
+                      service: media_player.media_next_track
+                      data:
+                        entity_id: ${entity}
+                  design:
+                    color: '#e9d5ff'
+                    padding: 6px
+                - type: icon
+                  entity: ${entity}
+                  icon: mdi:play
+                  icon_on: mdi:pause
+                  icon_off: mdi:play
+                  size: 24px
+                  actions:
+                    tap_action:
+                      action: perform-action
+                      service: media_player.media_play_pause
+                      data:
+                        entity_id: ${entity}
+                  design:
+                    color: '#2d1650'
+                    width: 48px
+                    height: 48px
+                    display: flex
+                    align_items: center
+                    justify_content: center
+                    border_radius: 50%
+                    background_color: '#ffffff'

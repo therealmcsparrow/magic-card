@@ -21,6 +21,7 @@ import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { run as checkUS } from './i18n-us.mjs';
 import { placement } from './i18n/placement.mjs';
+import { build as buildCardSuggestions } from './card-suggestions-build.mjs';
 const require = createRequire(import.meta.url);
 const lib = require('./i18n/lib.cjs');
 const keys = require('./i18n/keys.cjs');
@@ -122,6 +123,7 @@ export async function main(argv = process.argv.slice(2)) {
   const err = (rule, msg) => errors.push(`${rule} ${msg}`);
   const warn = (rule, msg) => warnings.push(`${rule} ${msg}`);
 
+  buildCardSuggestions();
   const { keys: keyUses, violations, nsList } = lib.extractAll();
   const modules = contract.I18N_MODULES;
   if (placementOnly) {

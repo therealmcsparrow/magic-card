@@ -1,0 +1,65 @@
+label: status
+card:
+  background: '#141821'
+  border_radius: 28px
+  padding: 22px
+  box_shadow: 0 18px 40px rgba(0,0,0,0.4)
+  conditional_appearance:
+    - name: ${t:appearance-on}
+      conditions:
+        - type: state
+          entity: ${entity}
+          state: 'on'
+      overrides:
+        background: 'radial-gradient(130% 120% at 0% 0%, ${accent}55 0%, #2a2010 60%, #1d170c 100%)'
+  rows:
+    - gap: 20px
+      column_widths:
+        - auto
+        - 1fr
+      columns:
+        - vertical_align: center
+          modules:
+            - type: icon
+              entity: ${entity}
+              use_entity_icon: true
+              size: 44px
+              actions:
+                tap_action:
+                  action: more-info
+              design:
+                color: '#f8fafc'
+                width: 84px
+                height: 84px
+                display: flex
+                align_items: center
+                justify_content: center
+                shape: squircle
+                background: rgba(255,255,255,0.08)
+                animations:
+                  - preset: fade-pulse
+                    trigger: entity_on
+                    duration: 3s
+                    intensity: 25
+        - vertical_align: center
+          gap: 2px
+          modules:
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              attribute: friendly_name
+              design:
+                font_size: 15px
+                color: '#cbd5e1'
+                font_weight: '600'
+                white_space: nowrap
+                overflow: hidden
+                text_overflow: ellipsis
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              design:
+                font_size: 30px
+                font_weight: '800'
+                color: '#f8fafc'
+                line_height: '1.1'
