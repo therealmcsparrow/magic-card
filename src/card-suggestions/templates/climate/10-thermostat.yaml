@@ -1,0 +1,104 @@
+label: thermostat
+card:
+  background: 'radial-gradient(130% 120% at 0% 0%, ${accent}38 0%, #15171d 55%, #101115 100%)'
+  border_radius: 28px
+  padding: 20px
+  box_shadow: 0 18px 40px ${accent}26
+  rows:
+    - gap: 14px
+      column_widths:
+        - 1fr
+        - auto
+      columns:
+        - vertical_align: center
+          gap: 0px
+          modules:
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              attribute: friendly_name
+              design:
+                font_size: 17px
+                font_weight: '700'
+                color: '#f8fafc'
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              attribute: hvac_action
+              design:
+                font_size: 13px
+                color: ${accent}
+        - vertical_align: center
+          modules:
+            - type: icon
+              entity: ${entity}
+              use_entity_icon: true
+              use_entity_color: true
+              size: 20px
+              actions:
+                tap_action:
+                  action: more-info
+              design:
+                width: 40px
+                height: 40px
+                display: flex
+                align_items: center
+                justify_content: center
+                border_radius: 50%
+                background: color-mix(in srgb, currentColor 16%, transparent)
+    - gap: 14px
+      columns:
+        - vertical_align: center
+          modules:
+            - type: vertical
+              align: center
+              gap: 0px
+              modules:
+                - type: text
+                  use_entity: true
+                  entity: ${entity}
+                  attribute: current_temperature
+                  design:
+                    font_size: 46px
+                    font_weight: '300'
+                    color: '#ffffff'
+                    letter_spacing: -1px
+                    line_height: '1'
+                - type: text
+                  text: ${t:inside-now}
+                  design:
+                    font_size: 12px
+                    color: '#a1a1aa'
+                    letter_spacing: 1px
+                    text_transform: uppercase
+              design:
+                width: 180px
+                height: 180px
+                margin: 12px auto
+                justify_content: center
+                shape: circle
+                background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 70%)
+                ring:
+                  mode: value
+                  entity: ${entity}
+                  attribute: current_temperature
+                  min: ${attr.min_temp:7}
+                  max: ${attr.max_temp:35}
+                  width: 12
+                  glow: 10
+                  color: ${accent}
+                  track_color: rgba(255,255,255,0.07)
+                  linecap: round
+    - gap: 14px
+      columns:
+        - vertical_align: center
+          modules:
+            - type: spinbox
+              entity: ${entity}
+              design:
+                color: '#ffffff'
+                background_color: rgba(255,255,255,0.06)
+                border_radius: 999px
+                padding: 5px
+                margin: 0 auto
+                css: '--mc-spinbox-btn-color: ${accent}; --mc-spinbox-btn-size: 34px; --mc-spinbox-value-font-size: 17px; --mc-spinbox-gap: 14px;'

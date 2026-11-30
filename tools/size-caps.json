@@ -327,9 +327,9 @@
       "note": "Looks gallery window, the look kit and its i18n tables, loaded from the card editor only when both Magic Card Utils switches are on (contract look-gallery 1.0.0). 62 KiB, measured 60,158 (Windows build) + 5 %, rounded up to 1 KiB; re-measure on the Linux release build. The ceiling is LOOK_GALLERY_CHUNK_CEILING (lazy-module 1.14.0)."
     },
     "magic-card-suggestions.js": {
-      "raw": 12288,
-      "ceiling": 16384,
-      "note": "Suggested cards for the card picker's By entity tab and their i18n tables, loaded when the card picker opens. 12 KiB, measured 11,133 (Windows build) + 5 %, rounded up to 1 KiB; re-measure on the Linux release build."
+      "raw": 23552,
+      "ceiling": 24576,
+      "note": "Suggested cards for the card picker's By entity tab, compiled from src/card-suggestions/templates/*.yaml, and their i18n tables; loaded when the card picker opens. 23 KiB, measured 21,595 (Windows build) + 5 %, rounded up to 1 KiB; re-measure on the Linux release build."
     },
     "look-kit.mjs": {
       "raw": 36864,

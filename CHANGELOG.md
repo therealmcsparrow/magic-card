@@ -6,11 +6,14 @@ Magic Card uses calendar versions: year, month and a release number within the m
 
 ## Unreleased
 
+### Added
+-   **Ready-made cards for your entities in the card picker.** In the **By entity** tab, Magic Card now offers finished looks for the entity you picked, listed under the community cards. Lights get Dimmer, Button and Tile; fans get Speed; climate gets Thermostat; media players get Now playing and Mini player; sensors get Value and Graph, and Battery for batteries. Switches, locks, covers, scenes, scripts, number helpers, binary sensors, people and cameras have their own looks too. The looks load only when the card picker opens.
+-   **Card picker looks are YAML files you can change and extend.** Each look is one file in a folder named after the entity's domain (`src/card-suggestions/templates/light/10-dimmer.yaml`), holding an ordinary Magic Card config with `${entity}`, `${accent}` and attribute placeholders. With Magic Card Utils installed, you can add your own looks in `/config/magic-card/card-suggestions/<domain>/`, or replace or hide a built-in look, without a rebuild; they show up the next time the card picker opens. See [Card picker templates](documentation/editor/README.md#card-picker-templates).
+
 ## 2026.11.11-beta.1 (2026-11-30)
 
 ### Changed
 -   **A new card from the card picker shows your own device.** It picks one of your entities, a light first, and shows its icon, name and state, so the picker's live preview looks like a real Magic Card. Without any entities it still starts with the welcome text.
--   **Ready-made cards for your entities in the card picker.** In the **By entity** tab, Magic Card now offers finished looks for the entity you picked, listed under the community cards. Lights get Dimmer, Button and Tile; fans get Speed; climate gets Thermostat; media players get Now playing and Mini player; sensors get Value and Graph, and Battery for batteries. Switches, locks, covers, scenes, scripts, number helpers, binary sensors, people and cameras have their own looks too. The looks load only when the card picker opens.
 -   **The card picker describes Magic Card in your language.** The description under the name is new and translated into English (UK and US) and Dutch.
 
 ## 2026.11.10 (2026-11-27)

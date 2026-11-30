@@ -1,0 +1,61 @@
+label: tile
+when:
+  attributes:
+    current_position: true
+card:
+  border_radius: 24px
+  padding: 14px
+  rows:
+    - gap: 14px
+      column_widths:
+        - auto
+        - 1fr
+      columns:
+        - vertical_align: center
+          modules:
+            - type: icon
+              entity: ${entity}
+              use_entity_icon: true
+              use_entity_color: true
+              size: 23px
+              actions:
+                tap_action:
+                  action: toggle
+              design:
+                width: 46px
+                height: 46px
+                display: flex
+                align_items: center
+                justify_content: center
+                border_radius: 14px
+                background: color-mix(in srgb, currentColor 16%, transparent)
+        - vertical_align: center
+          gap: 0px
+          modules:
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              attribute: friendly_name
+              design:
+                font_size: 15px
+                font_weight: '600'
+                color: var(--primary-text-color)
+                white_space: nowrap
+                overflow: hidden
+                text_overflow: ellipsis
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              design:
+                font_size: 13px
+                color: var(--secondary-text-color)
+    - gap: 14px
+      padding: 12px 0 0
+      columns:
+        - vertical_align: center
+          modules:
+            - type: slider
+              entity: ${entity}
+              show_value: false
+              slider_color: ${accent}
+              track_color: ${accent}22

@@ -1,0 +1,51 @@
+label: person
+card:
+  background: 'radial-gradient(130% 120% at 0% 0%, ${accent}38 0%, #15171d 55%, #101115 100%)'
+  border_radius: 28px
+  padding: 20px
+  box_shadow: 0 18px 40px ${accent}26
+  rows:
+    - gap: 16px
+      column_widths:
+        - auto
+        - 1fr
+      columns:
+        - vertical_align: center
+          modules:
+            - type: image
+              entity: ${entity}
+              entity_picture: true
+              aspect_ratio: '1'
+              design:
+                width: 64px
+                border_radius: 50%
+                border: 3px solid ${accent}
+                box_shadow: 0 0 22px ${accent}55
+        - vertical_align: center
+          gap: 6px
+          modules:
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              attribute: friendly_name
+              design:
+                font_size: 17px
+                font_weight: '700'
+                color: '#f8fafc'
+                white_space: nowrap
+                overflow: hidden
+                text_overflow: ellipsis
+            - type: horizontal
+              gap: 8px
+              align: center
+              modules:
+                - type: text
+                  use_entity: true
+                  entity: ${entity}
+                  design:
+                    font_size: 13px
+                    font_weight: '700'
+                    color: ${accent}
+                    padding: 4px 12px
+                    border_radius: 999px
+                    background_color: rgba(255,255,255,0.08)

@@ -1,0 +1,55 @@
+label: button
+card:
+  background: 'radial-gradient(130% 120% at 0% 0%, ${accent}38 0%, #15171d 55%, #101115 100%)'
+  border_radius: 28px
+  padding: 22px
+  box_shadow: 0 18px 40px ${accent}26
+  rows:
+    - gap: 14px
+      columns:
+        - vertical_align: center
+          gap: 2px
+          modules:
+            - type: icon
+              entity: ${entity}
+              use_entity_icon: true
+              use_entity_color: true
+              size: 42px
+              actions:
+                tap_action:
+                  action: toggle
+              design:
+                width: 84px
+                height: 84px
+                display: flex
+                align_items: center
+                justify_content: center
+                border_radius: 50%
+                background: color-mix(in srgb, currentColor 18%, transparent)
+                margin: 0 auto
+                box_shadow: 0 0 34px color-mix(in srgb, currentColor 40%, transparent)
+                animations:
+                  - preset: glow-pulse
+                    trigger: entity_on
+                    duration: 3s
+                    intensity: 35
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              attribute: friendly_name
+              design:
+                font_size: 17px
+                font_weight: '700'
+                color: '#f8fafc'
+                text_align: center
+                margin: 12px 0 0
+                white_space: nowrap
+                overflow: hidden
+                text_overflow: ellipsis
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              design:
+                font_size: 13px
+                color: '#a1a1aa'
+                text_align: center

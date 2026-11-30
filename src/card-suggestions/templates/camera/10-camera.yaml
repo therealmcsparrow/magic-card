@@ -1,0 +1,52 @@
+label: camera
+card:
+  border_radius: 24px
+  padding: 0px
+  overflow: hidden
+  rows:
+    - gap: 0px
+      columns:
+        - vertical_align: center
+          modules:
+            - type: camera
+              entity: ${entity}
+              camera_view: snapshot
+              refresh_interval: 10
+              aspect_ratio: '16:9'
+    - gap: 10px
+      column_widths:
+        - auto
+        - 1fr
+      padding: 10px 14px
+      columns:
+        - vertical_align: center
+          modules:
+            - type: icon
+              entity: ${entity}
+              use_entity_icon: true
+              use_entity_color: true
+              size: 17px
+              actions:
+                tap_action:
+                  action: more-info
+              design:
+                width: 34px
+                height: 34px
+                display: flex
+                align_items: center
+                justify_content: center
+                border_radius: 50%
+                background: color-mix(in srgb, currentColor 16%, transparent)
+        - vertical_align: center
+          modules:
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              attribute: friendly_name
+              design:
+                font_size: 15px
+                font_weight: '600'
+                color: var(--primary-text-color)
+                white_space: nowrap
+                overflow: hidden
+                text_overflow: ellipsis

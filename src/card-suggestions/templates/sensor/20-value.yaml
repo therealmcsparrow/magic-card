@@ -1,0 +1,50 @@
+label: value
+when:
+  state: numeric
+card:
+  border_radius: 24px
+  padding: 16px 16px 44px
+  actions:
+    tap_action:
+      action: more-info
+  value_background:
+    type: sparkline
+    entity: ${entity}
+    color: ${accent}
+    opacity: 55%
+    line_width: 3
+  rows:
+    - gap: 14px
+      columns:
+        - vertical_align: center
+          gap: 2px
+          modules:
+            - type: horizontal
+              gap: 8px
+              align: center
+              modules:
+                - type: icon
+                  entity: ${entity}
+                  use_entity_icon: true
+                  size: 18px
+                  design:
+                    color: ${accent}
+                - type: text
+                  use_entity: true
+                  entity: ${entity}
+                  attribute: friendly_name
+                  design:
+                    font_size: 13px
+                    color: var(--secondary-text-color)
+                    white_space: nowrap
+                    overflow: hidden
+                    text_overflow: ellipsis
+            - type: text
+              use_entity: true
+              entity: ${entity}
+              design:
+                font_size: 34px
+                font_weight: '800'
+                color: var(--primary-text-color)
+                letter_spacing: -0.5px
+                line_height: '1.15'

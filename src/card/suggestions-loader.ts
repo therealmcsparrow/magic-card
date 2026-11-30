@@ -1,4 +1,4 @@
-import type { HassEntity } from '../types';
+import type { SuggestionHass } from '../card-suggestions';
 
 // The card picker's suggested cards per entity live in a lazy chunk (magic-card-suggestions.js). HA asks
 // for them synchronously, so the chunk starts loading when the picker opens and reads the description.
@@ -16,7 +16,7 @@ export function loadSuggestions(): void {
 }
 
 /** The card picker's suggestions for an entity; null until the chunk has loaded. */
-export function entitySuggestions(hass: { states: Record<string, HassEntity> }, entityId: string) {
+export function entitySuggestions(hass: SuggestionHass, entityId: string) {
   loadSuggestions();
-  return suggest ? suggest(hass.states, entityId) : null;
+  return suggest ? suggest(hass, entityId) : null;
 }
