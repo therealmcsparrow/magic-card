@@ -40,7 +40,7 @@
       },
       {
         "id": "stage-4",
-        "cap": 75577,
+        "cap": 75833,
         "target": 61440,
         "landed_commit": "774abb6",
         "measured": 75499
@@ -1346,6 +1346,12 @@
       "field": "/entry/stages/3/cap",
       "from": 75520,
       "to": 75577
+    },
+    {
+      "id": "entry-stage4-75577-to-75833",
+      "field": "/entry/stages/3/cap",
+      "from": 75577,
+      "to": 75833
     },
     {
       "id": "editor-raw-1095680-to-1104128",

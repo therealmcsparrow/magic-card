@@ -4,7 +4,8 @@
 __webpack_public_path__ = new URL('.', import.meta.url).href;
 
 import { VERSION } from './version';
-import { CARD_TAG, CARD_NAME, CARD_DESCRIPTION } from './utils/constants';
+import { CARD_TAG, CARD_NAME } from './utils/constants';
+import { t } from './card/i18n';
 
 // Card
 import './card/magic-card';
@@ -21,7 +22,10 @@ window.customCards = window.customCards || [];
 window.customCards.push({
   type: CARD_TAG,
   name: CARD_NAME,
-  description: CARD_DESCRIPTION,
+  // A getter: the card picker reads it when it opens, after the locale is known.
+  get description() {
+    return t('card.index.card-picker-description');
+  },
   preview: true,
   documentationURL: 'https://github.com/therealmcsparrow/magic-card',
 });
