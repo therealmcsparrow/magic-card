@@ -227,6 +227,9 @@ const cssProps = directive(
   },
 );
 
+/** Domains the card picker's first card prefers, in order. */
+const STUB_DOMAINS = ['light.', 'switch.', 'fan.', 'climate.', 'cover.', 'media_player.', 'sensor.'];
+
 export class MagicCard extends LitElement {
   static styles = [...magicCardStyles, noticeStyles];
 
@@ -553,30 +556,22 @@ export class MagicCard extends LitElement {
     return document.createElement(EDITOR_TAG);
   }
 
-  static getStubConfig(): MagicCardConfig {
+  /** The card picker's first card: an entity of the user's own (a light first) as an icon with its name and state; the welcome text when there is none. */
+  static getStubConfig(hass?: { states?: Record<string, unknown> }, entities?: string[], fallback?: string[]): MagicCardConfig {
+    const states = hass?.states ?? {};
+    const ids = [...(entities ?? []), ...(fallback ?? []), ...Object.keys(states)].filter((id) => id in states);
+    const entity = STUB_DOMAINS.map((d) => ids.find((id) => id.startsWith(d))).find(Boolean) ?? ids[0];
+    const modules = entity
+      ? [
+          { id: generateId('icon'), type: 'icon', use_entity_icon: true, use_entity_color: true, size: '40px' },
+          { id: generateId('info'), type: 'info' },
+        ]
+      : [{ id: generateId('text'), type: 'text', text: 'Welcome to Magic Card' }];
     return {
       type: `custom:${CARD_TAG}`,
-      rows: [
-        {
-          id: generateId('row'),
-          share_entity: true,
-          layout: '1',
-          columns: [
-            {
-              id: generateId('col'),
-              share_entity: true,
-              modules: [
-                {
-                  id: generateId('text'),
-                  type: 'text',
-                  text: 'Welcome to Magic Card',
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    };
+      ...(entity && { entity }),
+      rows: [{ id: generateId('row'), share_entity: true, layout: '1', columns: [{ id: generateId('col'), share_entity: true, modules }] }],
+    } as MagicCardConfig;
   }
 
   setConfig(config: MagicCardConfig): void {

@@ -203,6 +203,10 @@
     "text": "Entity is required when using entity picture",
     "hash": "14f6e5a2"
   },
+  "card.index.card-picker-description": {
+    "text": "Build your own card from rows, columns and modules, with a visual editor, animations and themes.",
+    "hash": "8f326991"
+  },
   "card.info-module.no-entity": {
     "text": "No entity",
     "hash": "f9ccb90a"

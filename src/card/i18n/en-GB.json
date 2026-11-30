@@ -312,6 +312,11 @@
     "note": "Configuration error of the image module. Entity picture is the picture that Home Assistant stores with an entity, for example a camera snapshot.",
     "max": 75
   },
+  "card.index.card-picker-description": {
+    "text": "Build your own card from rows, columns and modules, with a visual editor, animations and themes.",
+    "note": "Description of Magic Card in Home Assistant's card picker, under the card's name. One sentence that says what the card is for. A visual editor is the graphical editor, as opposed to YAML.",
+    "max": 140
+  },
   "card.info-module.no-entity": {
     "text": "No entity",
     "note": "Shown in the info module when no entity is chosen. An entity is a Home Assistant device or sensor.",

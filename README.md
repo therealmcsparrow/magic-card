@@ -158,7 +158,7 @@ HACS does not delete the files of an earlier release. After an update you can de
 
 ## The editor
 
-Add the card from the card picker ("Magic Card") or use `type: custom:magic-card` in YAML. A new card starts with one row, one column and a text module.
+Add the card from the card picker ("Magic Card") or use `type: custom:magic-card` in YAML. A new card from the card picker shows one of your own entities, a light if you have one, with its icon, name and state. The picker shows a live preview of it. Without any entities, a new card starts with one row, one column and a text module.
 
 ### Pane editor
 

@@ -203,6 +203,10 @@
     "text": "Een entiteit is verplicht bij een entiteitsafbeelding",
     "hash": "14f6e5a2"
   },
+  "card.index.card-picker-description": {
+    "text": "Bouw je eigen kaart uit rijen, kolommen en modules, met een visuele editor, animaties en thema's.",
+    "hash": "8f326991"
+  },
   "card.info-module.no-entity": {
     "text": "Geen entiteit",
     "hash": "f9ccb90a"

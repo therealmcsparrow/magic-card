@@ -40,7 +40,7 @@
       },
       {
         "id": "stage-4",
-        "cap": 75577,
+        "cap": 75833,
         "target": 61440,
         "landed_commit": "774abb6",
         "measured": 75499
@@ -1370,6 +1370,12 @@
       "field": "/files/magic-card-theme-editor.js/ceiling",
       "from": 304128,
       "to": 307456
+    },
+    {
+      "id": "entry-stage4-75577-to-75833",
+      "field": "/entry/stages/3/cap",
+      "from": 75577,
+      "to": 75833
     }
   ]
 }

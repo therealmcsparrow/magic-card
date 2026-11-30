@@ -1,7 +1,6 @@
 export const CARD_TAG = 'magic-card';
 export const EDITOR_TAG = 'magic-card-editor';
 export const CARD_NAME = 'Magic Card';
-export const CARD_DESCRIPTION = 'A fully open-source multi-module card with advanced editor';
 
 export const DEFAULT_LAYOUT = '1';
 export const DEFAULT_GAP = '8px';
