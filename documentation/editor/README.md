@@ -50,14 +50,13 @@ rows:
   - columns:
       - modules:
           - type: text
-            entity: ${entity}
             use_entity: true
             design:
               font_size: 42px
               color: ${accent}
 ```
 
-The built-in files put the card under a `card:` key instead; both forms work. Rows, columns and modules get fresh ids, so you can leave the `id` lines out. The card's own `entity` is always the entity picked in the card picker.
+The built-in files put the card under a `card:` key instead; both forms work. Rows, columns and modules get fresh ids, so you can leave the `id` lines out. The card's own `entity` is always the entity picked in the card picker. Modules without an `entity` of their own use it, so leave `entity` out of the modules and give a Call service action `use_module_entity: true` instead of `data: { entity_id: ${entity} }`. Changing the card entity later then moves the whole card to the new entity.
 
 | Key | What it does |
 | --- | --- |

@@ -69,6 +69,7 @@ Without any entity, the action does nothing.
 | `service` | `domain.service`, for example `light.turn_on` | The action to call. |
 | `data` | Mapping | Data for the action. Put the target in `data.entity_id`. |
 | `service_data` | Mapping | Also sent. Merged after `data`, so its keys win. |
+| `use_module_entity` | `true` / `false` | With `true`, the action targets the module's entity (`entity_id` is added to the data). An `entity_id` in `data` or `service_data` still wins. Unset means `false` here, so older cards call the action as before. |
 
 The card reads `service`, not Home Assistant's newer `perform_action` key, and has no separate `target` key. Put the entity in `data`:
 
@@ -79,6 +80,15 @@ tap_action:
   data:
     entity_id: light.kitchen
     brightness_pct: 60
+```
+
+Or let the action follow the module, so a card whose modules use the card entity keeps working when you change that entity:
+
+```yaml
+tap_action:
+  action: perform-action
+  service: media_player.media_next_track
+  use_module_entity: true
 ```
 
 ## Common fields

@@ -14,6 +14,14 @@
     "note": "Dropdown option that runs a Home Assistant service (an action such as light.turn_on) on this gesture.",
     "max": 20
   },
+  "card-editor.action-editor.calls-the-service-on-entity-the-module": {
+    "text": "Calls the service on {entity} (the module entity).",
+    "note": "Helper text for the Call service action when Use module entity is on. {entity} is the entity ID the module controls, for example light.kitchen; do not translate it.",
+    "max": 70,
+    "vars": {
+      "entity": "The value that replaces entity in the text."
+    }
+  },
   "card-editor.action-editor.close-pop-up": {
     "text": "Close pop-up",
     "note": "Dropdown option that closes the Magic Card pop-up that is currently open.",

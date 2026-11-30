@@ -37,7 +37,8 @@ The tab has three groups: Tap (`actions.tap_action`), Hold (`actions.hold_action
 | Close pop-up | (none) | | | | Closes the open pop-up, also from a button inside it. |
 | URL | URL | `url_path` | URL | none | Only `http` and `https` addresses open. |
 | Call service | Service | `service` | `domain.service` | none | The action to call. Type it, or use the search button to browse the actions Home Assistant offers. |
-| Call service | Target entity | `data.entity_id` | Entity id | none | The entity the action targets. |
+| Call service | Use module entity | `use_module_entity` | `true` / `false` | on for a new action | The action targets the module's entity. Shown only when the module has an entity. Choosing Call service on such a module turns it on; an older action without the key keeps its own target. |
+| Call service | Target entity | `data.entity_id` | Entity id | none | The entity the action targets, picked from a searchable list. Shown when the module has no entity, or Use module entity is off. |
 | Call service | Service data | `data` | YAML mapping | none | Extra data for the action, for example `brightness_pct: 50`. The field only takes the value once it is valid YAML. Leave empty to call the action without data. |
 
 With Toggle and Use module entity on, the tab shows which entity it toggles.

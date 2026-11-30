@@ -11,6 +11,10 @@
     "text": "Call service",
     "hash": "b2242d31"
   },
+  "card-editor.action-editor.calls-the-service-on-entity-the-module": {
+    "text": "Calls the service on {entity} (the module entity).",
+    "hash": "94ba125d"
+  },
   "card-editor.action-editor.close-pop-up": {
     "text": "Close pop-up",
     "hash": "e421cca4"

@@ -11,6 +11,10 @@
     "text": "Service aanroepen",
     "hash": "b2242d31"
   },
+  "card-editor.action-editor.calls-the-service-on-entity-the-module": {
+    "text": "Roept de service aan op {entity} (de entiteit van de module).",
+    "hash": "94ba125d"
+  },
   "card-editor.action-editor.close-pop-up": {
     "text": "Pop-up sluiten",
     "hash": "e421cca4"

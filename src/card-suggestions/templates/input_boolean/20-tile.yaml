@@ -11,7 +11,6 @@ card:
         - vertical_align: center
           modules:
             - type: icon
-              entity: ${entity}
               use_entity_icon: true
               use_entity_color: true
               size: 23px
@@ -31,7 +30,6 @@ card:
           modules:
             - type: text
               use_entity: true
-              entity: ${entity}
               attribute: friendly_name
               design:
                 font_size: 15px
@@ -42,7 +40,6 @@ card:
                 text_overflow: ellipsis
             - type: text
               use_entity: true
-              entity: ${entity}
               design:
                 font_size: 13px
                 color: var(--secondary-text-color)

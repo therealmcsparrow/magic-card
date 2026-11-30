@@ -9,7 +9,6 @@ card:
       action: more-info
   value_background:
     type: sparkline
-    entity: ${entity}
     color: ${accent}
     opacity: 55%
     line_width: 3
@@ -24,14 +23,12 @@ card:
               align: center
               modules:
                 - type: icon
-                  entity: ${entity}
                   use_entity_icon: true
                   size: 18px
                   design:
                     color: ${accent}
                 - type: text
                   use_entity: true
-                  entity: ${entity}
                   attribute: friendly_name
                   design:
                     font_size: 13px
@@ -41,7 +38,6 @@ card:
                     text_overflow: ellipsis
             - type: text
               use_entity: true
-              entity: ${entity}
               design:
                 font_size: 34px
                 font_weight: '800'

@@ -15,7 +15,6 @@ card:
           modules:
             - type: text
               use_entity: true
-              entity: ${entity}
               attribute: friendly_name
               design:
                 font_size: 17px
@@ -23,7 +22,6 @@ card:
                 color: '#f8fafc'
             - type: text
               use_entity: true
-              entity: ${entity}
               attribute: hvac_action
               design:
                 font_size: 13px
@@ -31,7 +29,6 @@ card:
         - vertical_align: center
           modules:
             - type: icon
-              entity: ${entity}
               use_entity_icon: true
               use_entity_color: true
               size: 20px
@@ -56,7 +53,6 @@ card:
               modules:
                 - type: text
                   use_entity: true
-                  entity: ${entity}
                   attribute: current_temperature
                   design:
                     font_size: 46px
@@ -94,7 +90,6 @@ card:
         - vertical_align: center
           modules:
             - type: spinbox
-              entity: ${entity}
               design:
                 color: '#ffffff'
                 background_color: rgba(255,255,255,0.06)

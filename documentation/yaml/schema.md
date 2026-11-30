@@ -454,7 +454,7 @@ actions:
 | `more-info` | `entity` | Opens the more-info dialog |
 | `navigate` | `navigation_path` | Goes to a path. `"#kitchen"` opens a pop-up. |
 | `url` | `url_path` | Opens an `http` or `https` URL in a new tab. Other schemes are blocked. |
-| `perform-action` | `service`, `data`, `service_data` | Calls `domain.service` with `data` and `service_data` merged. There is no `target` key: put `entity_id` in `data`. |
+| `perform-action` | `service`, `data`, `service_data` | Calls `domain.service` with `data` and `service_data` merged. There is no `target` key: put `entity_id` in `data`, or set `use_module_entity: true` to target the module's entity. |
 | `assist` | | Opens Assist |
 | `popup` | `hash` | Opens the Magic Card pop-up with that ID |
 | `close-popup` | | Closes the open pop-up |
