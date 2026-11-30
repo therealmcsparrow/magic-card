@@ -560,7 +560,15 @@ export class MagicCard extends LitElement {
   static getStubConfig(hass?: { states?: Record<string, unknown> }, entities?: string[], fallback?: string[]): MagicCardConfig {
     const states = hass?.states ?? {};
     const ids = [...(entities ?? []), ...(fallback ?? []), ...Object.keys(states)].filter((id) => id in states);
-    const entity = STUB_DOMAINS.map((d) => ids.find((id) => id.startsWith(d))).find(Boolean) ?? ids[0];
+    return MagicCard.entityCard(STUB_DOMAINS.map((d) => ids.find((id) => id.startsWith(d))).find(Boolean) ?? ids[0]);
+  }
+
+  /** The card picker's by-entity suggestion: the same icon, name and state card, for devices you control (no sensors). */
+  static getEntitySuggestion(hass: { states?: Record<string, unknown> } | undefined, entityId: string): { config: MagicCardConfig } | null {
+    return entityId in (hass?.states ?? {}) && STUB_DOMAINS.slice(0, -1).some((d) => entityId.startsWith(d)) ? { config: MagicCard.entityCard(entityId) } : null;
+  }
+
+  private static entityCard(entity?: string): MagicCardConfig {
     const modules = entity
       ? [
           { id: generateId('icon'), type: 'icon', use_entity_icon: true, use_entity_color: true, size: '40px' },

@@ -8,7 +8,7 @@ import { CARD_TAG, CARD_NAME } from './utils/constants';
 import { t } from './card/i18n';
 
 // Card
-import './card/magic-card';
+import { MagicCard } from './card/magic-card';
 
 // Editor: a lazy chunk (magic-card-editor.js), loaded by MagicCard.getConfigElement() and
 // window.MagicCard.loadEditor() through src/utils/editor-loader.ts, never imported here
@@ -27,6 +27,7 @@ window.customCards.push({
     return t('card.index.card-picker-description');
   },
   preview: true,
+  getEntitySuggestion: (hass, entityId) => MagicCard.getEntitySuggestion(hass, entityId),
   documentationURL: 'https://github.com/therealmcsparrow/magic-card',
 });
 

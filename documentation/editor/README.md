@@ -4,6 +4,8 @@ The pane editor is the Magic Card editor inside Home Assistant's card dialog. It
 
 A new card from the card picker starts with one row and one column, with the card entity set to one of your own entities: a light first, then a switch, fan, climate, cover, media player or sensor. The column holds an Icon module with the entity's icon and colour, and an Info module with its name and state. Without any entities it holds a Text module ("Welcome to Magic Card") instead.
 
+You can also start from a device. In the card picker, choose **By entity** and pick a light, switch, fan, climate, cover or media player. Magic Card is listed among the community cards for it, with that entity already set and the same Icon and Info modules. It doesn't offer itself for sensors and other read-only entities, so the list stays short.
+
 ## Parts of the pane
 
 From top to bottom:
