@@ -59,9 +59,9 @@
       "note": "Animation studio the magic-card-utils panel loads. 987 KiB; measured 1,010,596, so the margin is tight."
     },
     "magic-card-editor.js": {
-      "raw": 1104128,
-      "ceiling": 1104128,
-      "note": "Card editor, carrying the studio font faces and the setup copy block. 1,078 KiB, measured 1,103,879 (Windows build); the cap is rounded up to 1 KiB over that."
+      "raw": 1104896,
+      "ceiling": 1104896,
+      "note": "Card editor, carrying the studio font faces and the setup copy block. 1,079 KiB, measured 1,104,432 (Windows build); the cap is rounded up to the next KiB."
     },
     "magic-card-icon-animator.js": {
       "raw": 231424,
@@ -1363,6 +1363,18 @@
       "field": "/files/magic-card-editor.js/ceiling",
       "from": 1095680,
       "to": 1104128
+    },
+    {
+      "id": "editor-raw-1104128-to-1104896",
+      "field": "/files/magic-card-editor.js/raw",
+      "from": 1104128,
+      "to": 1104896
+    },
+    {
+      "id": "editor-ceiling-1104128-to-1104896",
+      "field": "/files/magic-card-editor.js/ceiling",
+      "from": 1104128,
+      "to": 1104896
     },
     {
       "id": "theme-editor-raw-304128-to-307456",

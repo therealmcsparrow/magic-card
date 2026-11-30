@@ -56,8 +56,21 @@ export function renderActionConfig(
   const target = typeof data.entity_id === 'string' ? data.entity_id : '';
   delete data.entity_id;
   const dataYaml = Object.keys(data).length ? toYaml(data).trimEnd() : '';
-  const writeData = (next: Record<string, unknown>) =>
-    onChange({ ...currentAction, data: Object.keys(next).length ? next : undefined });
+  const writeData = (next: Record<string, unknown>, extra: Partial<ActionConfig> = {}) =>
+    onChange({ ...currentAction, ...extra, data: Object.keys(next).length ? next : undefined });
+  // a service call targets the module entity only when asked to (older cards without the key keep their own target)
+  const serviceOnModule = !!ownerEntity && currentAction.use_module_entity === true && !target;
+  const writeTarget = (entityId: string | undefined, extra: Partial<ActionConfig> = {}) => {
+    const next = { ...(currentAction.data || {}) } as Record<string, unknown>;
+    if (entityId?.trim()) next.entity_id = entityId.trim();
+    else delete next.entity_id;
+    writeData(next, extra);
+  };
+  const pickAction = (v: string) => {
+    const next: ActionConfig = { ...currentAction, action: v as ActionType };
+    if (v === 'perform-action' && ownerEntity && !target && currentAction.use_module_entity === undefined) next.use_module_entity = true;
+    onChange(next);
+  };
 
   return html`
     <div class="mc-action-config">
@@ -65,7 +78,7 @@ export function renderActionConfig(
         t('card-editor.action-editor.action'),
         currentAction.action,
         tl(ACTION_OPTIONS),
-        (v) => onChange({ ...currentAction, action: v as ActionType }),
+        pickAction,
         'action',
         syncCtx,
       )}
@@ -136,12 +149,18 @@ export function renderActionConfig(
               onChange({ ...currentAction, service: v }), hass,
               'service', syncCtx,
             )}
-            ${renderTextField(t('card-editor.action-editor.target-entity'), target, (v) => {
-              const next = { ...(currentAction.data || {}) } as Record<string, unknown>;
-              if (v.trim()) next.entity_id = v.trim();
-              else delete next.entity_id;
-              writeData(next);
-            }, 'data', syncCtx, { placeholder: 'entity_id', mono: true })}
+            ${ownerEntity
+              ? renderToggleField(
+                  t('card-editor.action-editor.use-module-entity'),
+                  serviceOnModule,
+                  (v) => writeTarget(undefined, { use_module_entity: v }),
+                  'use_module_entity',
+                  syncCtx,
+                )
+              : nothing}
+            ${serviceOnModule
+              ? html`<p class="help">${tx('card-editor.action-editor.calls-the-service-on-entity-the-module', { entity: html`<span class="mono">${ownerEntity}</span>` })}</p>`
+              : renderEntityField(t('card-editor.action-editor.target-entity'), target, (v) => writeTarget(v), hass, undefined, 'data', syncCtx)}
             <div class="mc-field">
               ${renderFieldHead(t('card-editor.action-editor.service-data'), 'data', syncCtx)}
               <textarea

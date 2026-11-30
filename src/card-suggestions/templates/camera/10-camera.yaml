@@ -9,7 +9,6 @@ card:
         - vertical_align: center
           modules:
             - type: camera
-              entity: ${entity}
               camera_view: snapshot
               refresh_interval: 10
               aspect_ratio: '16:9'
@@ -22,7 +21,6 @@ card:
         - vertical_align: center
           modules:
             - type: icon
-              entity: ${entity}
               use_entity_icon: true
               use_entity_color: true
               size: 17px
@@ -41,7 +39,6 @@ card:
           modules:
             - type: text
               use_entity: true
-              entity: ${entity}
               attribute: friendly_name
               design:
                 font_size: 15px

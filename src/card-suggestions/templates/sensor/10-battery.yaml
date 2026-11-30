@@ -16,7 +16,6 @@ card:
         - vertical_align: center
           modules:
             - type: icon
-              entity: ${entity}
               icon: mdi:battery
               size: 80px
               icon_fx:
@@ -35,7 +34,6 @@ card:
           modules:
             - type: text
               use_entity: true
-              entity: ${entity}
               attribute: friendly_name
               design:
                 font_size: 14px
@@ -46,7 +44,6 @@ card:
                 text_overflow: ellipsis
             - type: text
               use_entity: true
-              entity: ${entity}
               design:
                 font_size: 44px
                 font_weight: '800'
@@ -59,7 +56,6 @@ card:
         - vertical_align: center
           modules:
             - type: bar
-              entity: ${entity}
               show_value: false
               bar_height: 8px
               bar_background: rgba(255,255,255,0.1)

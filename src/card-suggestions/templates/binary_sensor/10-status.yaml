@@ -8,7 +8,6 @@ card:
     - name: ${t:appearance-on}
       conditions:
         - type: state
-          entity: ${entity}
           state: 'on'
       overrides:
         background: 'radial-gradient(130% 120% at 0% 0%, ${accent}55 0%, #2a2010 60%, #1d170c 100%)'
@@ -21,7 +20,6 @@ card:
         - vertical_align: center
           modules:
             - type: icon
-              entity: ${entity}
               use_entity_icon: true
               size: 44px
               actions:
@@ -46,7 +44,6 @@ card:
           modules:
             - type: text
               use_entity: true
-              entity: ${entity}
               attribute: friendly_name
               design:
                 font_size: 15px
@@ -57,7 +54,6 @@ card:
                 text_overflow: ellipsis
             - type: text
               use_entity: true
-              entity: ${entity}
               design:
                 font_size: 30px
                 font_weight: '800'

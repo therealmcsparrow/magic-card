@@ -6,6 +6,10 @@ Magic Card uses calendar versions: year, month and a release number within the m
 
 ## Unreleased
 
+### Changed
+-   **Call service can target the module entity.** In an action's **Call service** settings, **Use module entity** now picks the module's own entity as the target. Turn it off, or use a module without an entity, and **Target entity** offers a searchable entity list instead of a text field. A new Call service action on a module with an entity starts with Use module entity on; existing actions keep their target. See [Actions](documentation/card/actions.md#perform-action).
+-   **The card picker's looks follow the card entity.** Their modules no longer name the entity themselves, and their buttons call their service on the module entity. On a media player card, change the card entity and every control moves to the new player.
+
 ## 2026.11.11-beta.1 (2026-11-30)
 
 ### Added

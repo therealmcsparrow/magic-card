@@ -14,7 +14,6 @@ card:
         - vertical_align: center
           modules:
             - type: image
-              entity: ${entity}
               entity_picture: true
               aspect_ratio: '1'
               design:
@@ -29,7 +28,6 @@ card:
           modules:
             - type: text
               use_entity: true
-              entity: ${entity}
               attribute: media_title
               design:
                 font_size: 15px
@@ -40,7 +38,6 @@ card:
                 text_overflow: ellipsis
             - type: text
               use_entity: true
-              entity: ${entity}
               attribute: media_artist
               design:
                 font_size: 12px
@@ -61,13 +58,11 @@ card:
                     tap_action:
                       action: perform-action
                       service: media_player.media_next_track
-                      data:
-                        entity_id: ${entity}
+                      use_module_entity: true
                   design:
                     color: '#e9d5ff'
                     padding: 6px
                 - type: icon
-                  entity: ${entity}
                   icon: mdi:play
                   icon_on: mdi:pause
                   icon_off: mdi:play
@@ -76,8 +71,7 @@ card:
                     tap_action:
                       action: perform-action
                       service: media_player.media_play_pause
-                      data:
-                        entity_id: ${entity}
+                      use_module_entity: true
                   design:
                     color: '#2d1650'
                     width: 48px

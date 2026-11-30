@@ -1961,7 +1961,9 @@ export class MagicCard extends LitElement {
       case 'perform-action':
         if (action.service) {
           const [domain, service] = action.service.split('.');
+          const onModule = action.use_module_entity === true && mod.entity && !action.data?.entity_id && !action.service_data?.entity_id;
           this.hass?.callService(domain, service, {
+            ...(onModule ? { entity_id: mod.entity } : {}),
             ...action.data,
             ...action.service_data,
           });
