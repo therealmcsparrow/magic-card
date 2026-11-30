@@ -1365,18 +1365,6 @@
       "to": 1104128
     },
     {
-      "id": "editor-raw-1104128-to-1104896",
-      "field": "/files/magic-card-editor.js/raw",
-      "from": 1104128,
-      "to": 1104896
-    },
-    {
-      "id": "editor-ceiling-1104128-to-1104896",
-      "field": "/files/magic-card-editor.js/ceiling",
-      "from": 1104128,
-      "to": 1104896
-    },
-    {
       "id": "theme-editor-raw-304128-to-307456",
       "field": "/files/magic-card-theme-editor.js/raw",
       "from": 304128,
@@ -1393,6 +1381,18 @@
       "field": "/entry/stages/3/cap",
       "from": 75577,
       "to": 75833
+    },
+    {
+      "id": "editor-raw-1104128-to-1104896",
+      "field": "/files/magic-card-editor.js/raw",
+      "from": 1104128,
+      "to": 1104896
+    },
+    {
+      "id": "editor-ceiling-1104128-to-1104896",
+      "field": "/files/magic-card-editor.js/ceiling",
+      "from": 1104128,
+      "to": 1104896
     }
   ]
 }
