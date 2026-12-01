@@ -66,7 +66,8 @@ What you see:
 -   Brightness scales the glow. A light at full brightness glows fully, and a dim one still shows a faint glow.
 -   An entity that is off, unavailable or unknown shows no glow. While the live glow is still loading, or when it fails to load, the icon also stays in its off look. It never glows by mistake.
 -   Quiet icons also stop moving while the entity is off.
--   On a light card the colour is deeper and there is no halo, so the icon stays readable. On a dark card the halo and bloom are stronger. The card background decides, and a background the card cannot read counts as dark.
+-   On a light card the colour is deeper and there is no halo, so the icon stays readable. On a dark card the halo and bloom are stronger. The card background decides. It can be a hex, `rgb()`, `hsl()` or `oklch()` colour or a colour name. A card with no background set, or a see-through one, counts as light.
+-   The Candlelight and Blush glow presets keep their own translucent colours when they follow the entity, so the entity colour does not change them. They still switch on and off with the entity.
 -   Icons that are offscreen update when they scroll into view.
 
 `glow_theme` is a two-colour list, dark card first and light card second, for example `['#ffb74d', '#b36b00']`. The editor writes it when you turn the control on: the animation's theme colour and a deeper partner for light cards, or for a catalogue preset its glow colour and a 70 % deeper one. You can edit it in YAML. Leave `icon_follows` out for the fixed glow.
