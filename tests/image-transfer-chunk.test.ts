@@ -40,7 +40,7 @@ function setup(initial: Saved[], thumbnail: (m: string, side: number, max: numbe
         case 'magic_card_utils/images_get':
           return { images: (m.ids as string[]).map((id) => store.get(id)).filter(Boolean) };
         case 'magic_card_utils/images_save':
-          return {};
+          return { image: { id: (m.image as { id: string }).id } };
         default:
           return {};
       }
