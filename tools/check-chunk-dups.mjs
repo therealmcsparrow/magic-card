@@ -6,6 +6,8 @@
 // Module-level state is found by parsing each duplicated module with the TypeScript compiler API and walking its top-level
 // statements only:
 //   - a top-level `let` or `var`, exported or not (`declare let` is ambient and does not count);
+//   - a top-level `const` made by a call that holds a promise cache: the callee is in STATE_FACTORIES (lazyChunk), or an
+//     argument is a function that contains a dynamic import();
 //   - a top-level `const` that the module mutates: a mutating call (add, set, delete, clear, push, splice, sort ...), an
 //     assignment, `++` / `--` or `delete` on a member of it, anywhere in the file;
 //   - a class field or static block of a top-level class that is assigned at run time (a write to ClassName.x or this.x in a
@@ -34,6 +36,7 @@ export const STATEFUL = { dirs: ['./src/anim-studio/'], modules: ['./src/icons/i
 const MUTATING = new Set(['add', 'set', 'delete', 'clear', 'push', 'pop', 'shift', 'unshift', 'splice', 'sort', 'reverse', 'fill', 'copyWithin', 'append']);
 const OBJECT_MUTATORS = new Set(['assign', 'defineProperty', 'defineProperties', 'setPrototypeOf']);
 const REFLECT_MUTATORS = new Set(['set', 'defineProperty', 'deleteProperty', 'setPrototypeOf']);
+const STATE_FACTORIES = new Set(['lazyChunk']);
 const GLOBALS = new Set(['window', 'globalThis']);
 
 const readJson = (file, what) => {
@@ -140,6 +143,30 @@ const walkTop = (node, visit) => {
   ts.forEachChild(node, (c) => walkTop(c, visit));
 };
 
+const hasDynamicImport = (n) => {
+  let found = false;
+  const visit = (c) => {
+    if (found) return;
+    if (ts.isCallExpression(c) && c.expression.kind === ts.SyntaxKind.ImportKeyword) found = true;
+    else ts.forEachChild(c, visit);
+  };
+  visit(n);
+  return found;
+};
+
+/** True when `e` is a call that creates a module-level promise cache. */
+const isPromiseCache = (e) => {
+  e = unwrap(e);
+  if (!ts.isCallExpression(e)) return false;
+  const callee = unwrap(e.expression);
+  const name = ts.isIdentifier(callee) ? callee.text : ts.isPropertyAccessExpression(callee) ? callee.name.text : '';
+  if (STATE_FACTORIES.has(name)) return true;
+  return e.arguments.some((a) => {
+    a = unwrap(a);
+    return isFunctionLike(a) && hasDynamicImport(a);
+  });
+};
+
 /** The reasons a module holds module-level state: [{ what, line }]. Empty for a stateless module. */
 export const analyse = (name, text) => {
   const sf = ts.createSourceFile(name, text, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS);
@@ -155,7 +182,10 @@ export const analyse = (name, text) => {
       const flags = st.declarationList.flags;
       for (const d of st.declarationList.declarations) {
         for (const n of bindingNames(d.name)) {
-          if (flags & ts.NodeFlags.Const) consts.add(n);
+          if (flags & ts.NodeFlags.Const) {
+            consts.add(n);
+            if (d.initializer && isPromiseCache(d.initializer)) add(`top-level const ${n} holds a promise cache`, d);
+          }
           else if (flags & ts.NodeFlags.Let) add(`top-level let ${n}`, d);
           else if (!(flags & (ts.NodeFlags.Using | ts.NodeFlags.AwaitUsing))) add(`top-level var ${n}`, d);
         }
@@ -292,9 +322,10 @@ const selfTest = () => {
     define: "class A extends HTMLElement {}\ncustomElements.define('mc-a', A);",
     hooks: 'let epoch = 0;\nexport const bump = () => ++epoch;',
     anim: 'export const x = 1;',
+    loader: "const chunk = lazyChunk('a', () => import('./a'));\nexport const load = () => chunk.load();",
   };
   const sourceOf = (m) => {
-    const key = m.endsWith('/anim-let.ts') ? 'let' : m.startsWith('./src/anim-studio/') ? 'anim' : m.endsWith('/anim-hooks.ts') ? 'hooks' : m.endsWith('/map.ts') ? 'map' : m.endsWith('/leaf.ts') ? 'constLeaf' : m.endsWith('/define.ts') ? 'define' : m.endsWith('/local.ts') ? 'local' : m.endsWith('/declare.ts') ? 'declare' : m.endsWith('/exportlet.ts') ? 'exportLet' : m.endsWith('/var.ts') ? 'var' : 'let';
+    const key = m.endsWith('/anim-let.ts') ? 'let' : m.startsWith('./src/anim-studio/') ? 'anim' : m.endsWith('/anim-hooks.ts') ? 'hooks' : m.endsWith('/map.ts') ? 'map' : m.endsWith('/leaf.ts') ? 'constLeaf' : m.endsWith('/define.ts') ? 'define' : m.endsWith('/loader.ts') ? 'loader' : m.endsWith('/local.ts') ? 'local' : m.endsWith('/declare.ts') ? 'declare' : m.endsWith('/exportlet.ts') ? 'exportLet' : m.endsWith('/var.ts') ? 'var' : 'let';
     return src[key];
   };
   const two = (mod) => [entry, chunk(1, 'magic-card-a.js', [mod], { parents: [0] }), chunk(2, 'magic-card-b.js', [mod], { parents: [0] })];
@@ -310,6 +341,7 @@ const selfTest = () => {
     ['customElements.define in two chunks fails', { chunks: two('./src/x/define.ts') }, 1],
     ['an unmutated const leaf in two chunks passes', { chunks: two('./src/x/leaf.ts') }, 0],
     ['state in the entry chunk only passes', { chunks: [chunk(0, 'magic-card.js', [P], { entry: true, parents: [] }), chunk(1, 'magic-card-a.js', ['./src/x/leaf.ts'], { parents: [0] })] }, 0],
+    ['a lazyChunk const in two chunks fails', { chunks: two('./src/x/loader.ts') }, 1],
     ['a let inside a function in two chunks passes', { chunks: two('./src/x/local.ts') }, 0],
     ['a stateless entry with a reason passes', { chunks: [entry, seasonal, editor], stateless: [{ module: P, reason: 'a test reason' }] }, 0],
     ['a stateful module in the card bundle and in another entry passes', { chunks: [entry, seasonal, studio] }, 0],
@@ -349,6 +381,9 @@ const selfTest = () => {
     ['const { a, b } = { a: [1], b: [2] };\nexport const f = () => { b.push(3); };', 1],
     ['export const f = () => { for (let i = 0; i < 2; i++) { void i; } };', 0],
     ['for (let i = 0; i < 2; i++) { void i; }', 0],
+    ["const c = lazyChunk('a', () => import('./a'));", 1],
+    ["const c = memo(async () => (await import('./a')).x);", 1],
+    ["export const load = () => import('./a');", 0],
   ];
   for (const [text, want] of sources) {
     const got = analyse('x.ts', text).length;
