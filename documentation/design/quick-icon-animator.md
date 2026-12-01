@@ -56,7 +56,7 @@ The Jack-o'-lantern lights up behind its face in Glow only.
 
 A Library animation or a catalogue preset that glows can follow the module's entity instead of glowing in one fixed colour. Under the Style swatches (and under the Preset select in the Animations list for a catalogue preset with a glow) the **Follows entity** control switches it on. The control is not shown for the Living Style.
 
-1.  Pick an animation in the Animated icons tab, or pick a catalogue preset with a glow.
+1.  Pick an animation in the Animated icons tab, or pick a catalogue preset with a glow. The Candlelight and Blush glow presets are the exception: they have no glow colour to swap, so they don't offer **Follows entity**.
 2.  Turn on **Follows entity**. The entry stores `icon_follows: entity` and a `glow_theme` pair.
 3.  Switch the entity on and off. The icon glows while the entity is active and rests in its own colours while it is off.
 
@@ -66,8 +66,7 @@ What you see:
 -   Brightness scales the glow. A light at full brightness glows fully, and a dim one still shows a faint glow.
 -   An entity that is off, unavailable or unknown shows no glow. While the live glow is still loading, or when it fails to load, the icon also stays in its off look. It never glows by mistake.
 -   Quiet icons also stop moving while the entity is off.
--   On a light card the colour is deeper and there is no halo, so the icon stays readable. On a dark card the halo and bloom are stronger. The card background decides. It can be a hex, `rgb()`, `hsl()` or `oklch()` colour or a colour name. A card with no background set, or a see-through one, counts as light.
--   The Candlelight and Blush glow presets keep their own translucent colours when they follow the entity, so the entity colour does not change them. They still switch on and off with the entity.
+-   On a light card the colour is deeper and there is no halo, so the icon stays readable. On a dark card the halo and bloom are stronger. The card background decides. It can be a hex, `rgb()`, `hsl()` or `oklch()` colour or a colour name. A background with any transparency (alpha below 1, however it is written, or `transparent`) is see-through and is skipped. The card then tries `--mc-glow-bg`, then `--ha-card-background`, then `--card-background-color`, and uses the first solid colour. If none is solid, or no background is set, the card counts as light, as with a fixed glow. A background with alpha of exactly 1 counts by its colour.
 -   Icons that are offscreen update when they scroll into view.
 
 `glow_theme` is a two-colour list, dark card first and light card second, for example `['#ffb74d', '#b36b00']`. The editor writes it when you turn the control on: the animation's theme colour and a deeper partner for light cards, or for a catalogue preset its glow colour and a 70 % deeper one. You can edit it in YAML. Leave `icon_follows` out for the fixed glow.
