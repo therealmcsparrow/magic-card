@@ -18,7 +18,7 @@ import type { Doc, Paint, Shape } from '../svg-editor/model';
 import { K, bindKit, type Kit } from './kit';
 import { DEFAULT_PRESET, IMAGE_GRID_MIN, IMAGE_GRID_STEPS, gridFor, keepRatio, outsideCount, presetOf, readSize, sideOk } from './canvas';
 import { t } from './i18n';
-import { ImageError, fetchImage, listImages, storeImage, type ImageHass } from './library';
+import { ImageError, fetchImage, listImages, newImageOptions, storeImage, type ImageHass } from './library';
 import { kibShown, meterLevel, savedBytes, type MeterLevel } from './meter';
 import { buildSave, type Built } from './save';
 import { readLibrary, type LibraryWarning } from './library-warning';
@@ -918,7 +918,7 @@ export class ImageExt implements ImageUi {
         return;
       }
       const isNew = copy || meta.id !== this.id;
-      const sum = await storeImage(this.hass, { ...built.input, ...(meta.keywords ? { keywords: meta.keywords } : {}) }, isNew ? undefined : this.updatedAt);
+      const sum = await storeImage(this.hass, { ...built.input, ...(meta.keywords ? { keywords: meta.keywords } : {}) }, isNew ? undefined : this.updatedAt, isNew ? await newImageOptions(this.hass) : undefined);
       const was = this.id;
       this.id = sum.id;
       moved(this, was);
@@ -928,7 +928,7 @@ export class ImageExt implements ImageUi {
       this.api.invalidate([sum.id]);
       if (sh.doc.name !== meta.name) sh.apply({ ...sh.doc, name: meta.name }, 'Rename image', 'name');
       sh.markSaved();
-      sh.fire('mc-svg-save', { target: 'image-library', svg: built.input.svg, saved: built.input } satisfies SvgSaveDetail);
+      sh.fire('mc-svg-save', { target: 'image-library', svg: built.input.svg, saved: { ...built.input, id: sum.id } } satisfies SvgSaveDetail);
       if (copy && was) {
         sh.showToast(t("image-editor.chunk.saved-as-name-the-original-is-unchanged", { name: meta.name }) + this.refNote(), undefined, 8000);
         sh.say(t("image-editor.chunk.saved-as-name-the-original-is-unchanged", { name: meta.name }));
@@ -959,16 +959,17 @@ export class ImageExt implements ImageUi {
     void _c;
     void _u;
     const input: SavedImageInput = { ...rest, id: newId, name: meta.name };
-    const sum = await storeImage(this.hass, input);
+    const sum = await storeImage(this.hass, input, undefined, await newImageOptions(this.hass));
     this.details = undefined;
-    const copy: SavedImage = { ...src, ...input, created_at: sum.updated_at, updated_at: sum.updated_at };
+    const saved: SavedImageInput = { ...input, id: sum.id };
+    const copy: SavedImage = { ...src, ...saved, created_at: sum.updated_at, updated_at: sum.updated_at };
     const doc = this.fromStored(copy, await this.api.checkRecord(copy));
     if (doc) {
       sh.begin(doc);
       this.ready();
     }
-    this.api.invalidate([newId]);
-    sh.fire('mc-svg-save', { target: 'image-library', svg: input.svg, saved: input } satisfies SvgSaveDetail);
+    this.api.invalidate([sum.id]);
+    sh.fire('mc-svg-save', { target: 'image-library', svg: input.svg, saved } satisfies SvgSaveDetail);
     sh.showToast(t("image-editor.chunk.saved-as-name-the-original-is-unchanged", { name: meta.name }), undefined, 8000);
     this.restoreFocus();
   }

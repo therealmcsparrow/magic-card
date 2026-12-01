@@ -49,6 +49,8 @@ export interface Caps {
   /** False for a Utils whose images_list has no valid `caps`: it cannot store an animation. */
   canSave: boolean;
   ids: ReadonlySet<string>;
+  /** The library refuses a new image whose id is held when asked to (`create_only`). */
+  createOnly: boolean;
 }
 
 /** What the library says it can take, and the ids it holds; undefined when it cannot be reached. */
@@ -58,7 +60,7 @@ export async function readCaps(hass: LibraryHass): Promise<Caps | undefined> {
     const maxBytes = imageMaxBytes(r);
     const caps = r?.caps;
     const canSave = !!caps && caps.image_max_bytes === maxBytes && caps.animation === IMAGE_CAPS_ANIMATION;
-    return { maxBytes, canSave, ids: new Set((r?.images ?? []).map((i) => i.id)) };
+    return { maxBytes, canSave, ids: new Set((r?.images ?? []).map((i) => i.id)), createOnly: caps?.create_only === true };
   } catch {
     return undefined;
   }

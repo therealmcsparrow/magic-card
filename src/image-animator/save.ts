@@ -1,6 +1,7 @@
 import { THUMB_SIDE_PX } from '../contracts/image-editor';
 import type { ImageAnimation } from '../contracts/image-animation';
 import { IMAGE_CMD, THUMB_MAX_BYTES, type ImageBinding, type ImageSummary, type SavedImageInput } from '../contracts/mcu-library-images';
+import { saveNewImage } from '../services/image-save-new';
 import { loadImageTools } from './image-loader';
 import { freeId, reasonOf, recordBytes, readCaps, type Failed, type LibraryHass } from './source';
 
@@ -49,8 +50,9 @@ export async function saveAnimation(hass: LibraryHass, input: SaveInput): Promis
   }
   if (recordBytes(clean.markup, input.bindings, animation) > caps.maxBytes) return { ok: false, reason: 'too_large' };
   const thumb = await tools.api.thumbnail(clean.markup, THUMB_SIDE_PX, THUMB_MAX_BYTES).catch(() => undefined);
-  const taken = input.isNew ? (await readCaps(hass))?.ids : caps.ids;
-  if (!taken) return { ok: false, reason: 'failed' };
+  const fresh = input.isNew ? await readCaps(hass) : caps;
+  if (!fresh) return { ok: false, reason: 'failed' };
+  const taken = fresh.ids;
   const id = input.isNew && taken.has(input.id) ? freeId(input.id, taken) : input.id;
   const image: SavedImageInput = {
     id,
@@ -62,9 +64,11 @@ export async function saveAnimation(hass: LibraryHass, input: SaveInput): Promis
     ...(thumb ? { thumb } : {}),
   };
   try {
-    const r = await hass.callWS<{ image: ImageSummary }>({ type: IMAGE_CMD.save, image, ...(input.baseUpdatedAt && !input.isNew ? { base_updated_at: input.baseUpdatedAt } : {}) });
-    tools.api.invalidate([id]);
-    return { ok: true, id, summary: r.image };
+    const summary = input.isNew
+      ? await saveNewImage(hass, image, { taken, createOnly: fresh.createOnly })
+      : (await hass.callWS<{ image: ImageSummary }>({ type: IMAGE_CMD.save, image, ...(input.baseUpdatedAt ? { base_updated_at: input.baseUpdatedAt } : {}) })).image;
+    tools.api.invalidate([summary.id ?? id]);
+    return { ok: true, id: summary.id ?? id, summary };
   } catch (err) {
     return { ok: false, reason: (err as { code?: unknown } | null)?.code === 'conflict' ? 'conflict' : 'failed' };
   }

@@ -3,6 +3,7 @@ import { IMAGE_CMD, MAX_IMAGE_GET_IDS, THUMB_MAX_BYTES, THUMB_RE } from '../cont
 import type { ImageSummary, SavedImage } from '../contracts/mcu-library-images';
 import type { ImageTransfer, ImageTransferHass, ImageTransferKit, LibraryListing, TransferItem } from '../contracts/preset-transfer';
 import type { SvgImageApi } from '../contracts/svg-image';
+import { saveNewImage } from '../services/image-save-new';
 
 type Commands = Pick<ImageTransfer, 'list' | 'exportItems' | 'rename' | 'duplicate' | 'remove' | 'save' | 'invalidate'>;
 
@@ -58,9 +59,13 @@ export function imageCommands(api: SvgImageApi, kit: ImageTransferKit): Commands
     async duplicate(hass, id, name, taken): Promise<string> {
       const full = await getOne(hass, id);
       const copy = kit.uniqueId(kit.slug(name, 'image'), taken);
-      await ws(hass, { type: IMAGE_CMD.save, image: { ...rest(full), id: copy, name } });
-      api.invalidate([copy]);
-      return copy;
+      const listed = (await ws(hass, { type: IMAGE_CMD.list }).catch(() => ({}))) as { images?: { id: string }[]; caps?: { create_only?: boolean } };
+      const held = new Set((listed.images ?? []).map((i) => i.id));
+      const newId = held.has(copy) ? kit.uniqueId(copy, (x) => taken(x) || held.has(x)) : copy;
+      const shim = { callWS: <T>(msg: Record<string, unknown>) => ws(hass, msg) as Promise<T> };
+      const saved = await saveNewImage(shim, { ...rest(full), id: newId, name }, { taken: held, createOnly: listed.caps?.create_only === true });
+      api.invalidate([saved.id]);
+      return saved.id;
     },
 
     async remove(hass, id): Promise<void> {
