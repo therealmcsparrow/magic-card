@@ -52,6 +52,41 @@ An animation you changed by hand, for example in the card's YAML or in the anima
 
 The Jack-o'-lantern lights up behind its face in Glow only.
 
+## Follows entity
+
+A Library animation or a catalogue preset that glows can follow the module's entity instead of glowing in one fixed colour. Under the Style swatches (and under the Preset select in the Animations list for a catalogue preset with a glow) the **Follows entity** control switches it on. The control is not shown for the Living Style.
+
+1.  Pick an animation in the Animated icons tab, or pick a catalogue preset with a glow.
+2.  Turn on **Follows entity**. The entry stores `icon_follows: entity` and a `glow_theme` pair.
+3.  Switch the entity on and off. The icon glows while the entity is active and rests in its own colours while it is off.
+
+What you see:
+
+-   The glow takes the entity's light colour (`rgb_color`), lightened a little. Without one, it uses the glow colour stored in `glow_theme`, then the icon's own colour mixed with white.
+-   Brightness scales the glow. A light at full brightness glows fully, and a dim one still shows a faint glow.
+-   An entity that is off, unavailable or unknown shows no glow. While the live glow is still loading, or when it fails to load, the icon also stays in its off look. It never glows by mistake.
+-   Quiet icons also stop moving while the entity is off.
+-   On a light card the colour is deeper and there is no halo, so the icon stays readable. On a dark card the halo and bloom are stronger. The card background decides, and a background the card cannot read counts as dark.
+-   Icons that are offscreen update when they scroll into view.
+
+`glow_theme` is a two-colour list, dark card first and light card second, for example `['#ffb74d', '#b36b00']`. The editor writes it when you turn the control on: the animation's theme colour and a deeper partner for light cards, or for a catalogue preset its glow colour and a 70 % deeper one. You can edit it in YAML. Leave `icon_follows` out for the fixed glow.
+
+```yaml
+animations:
+  - id: anim-icon-1
+    preset: custom:quick-icon-k3x9pa
+    target: icon
+    trigger: always
+    library_icon: flame
+    icon_style: glow
+    icon_follows: entity
+    glow_theme: ['#ffb74d', '#b36b00']
+```
+
+In the Animated icons tab, the choice stays on while you pick other animations or switch between Quiet and Glow. Switching to Living, or picking another preset in the Animations list, clears `icon_follows` and `glow_theme`.
+
+The glow code is its own file, `magic-card-live-glow.js`, which the card loads only when an entry that follows its entity exists, so dashboards without one load nothing extra. It sets plain colour values, with no CSS relative colours, so browsers older than those named under Styles show it the same way. See [Loading the other files](../../README.md#loading-the-other-files).
+
 ## When the module's icon changes
 
 An animation of the module's own icon (split into parts, as the studio does) follows the module's icon. When you give the module another icon in the card editor (the icon picker in the General tab, the studio, or YAML), the editor splits the new icon and moves the animation onto it. It waits until the icon has stayed the same for about a second, so typing `mdi:bell-ring` in YAML moves the animation once, onto `mdi:bell-ring`, and never onto `mdi:bell` on the way:

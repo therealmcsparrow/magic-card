@@ -566,7 +566,12 @@ animations:
     decorations: true              # seasonal presets: border decorations; default true
     entity: fan.bedroom            # custom: animations with clips or bindings: the entity they
                                    # read; default the module's entity (card/row/column: none)
+    icon_follows: entity           # glow follows the module entity's state, colour and brightness;
+                                   # left out = fixed glow
+    glow_theme: ['#ffb74d', '#b36b00']  # [dark card, light card] glow colours; written by the editor
 ```
+
+`icon_follows` and `glow_theme` belong to animated icons and catalogue presets that glow. With `icon_follows: entity` the icon glows while the entity is active, in the entity's own colour when it has one, and rests while it is off. `glow_theme` is only a fallback colour pair, for entities without a colour. See [Follows entity](../design/quick-icon-animator.md#follows-entity) for what you see.
 
 Unset fields use the preset's own values.
 

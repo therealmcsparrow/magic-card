@@ -102,6 +102,8 @@ The colour paints glows, particles and coloured filters. The first of these that
 
 `entity` and `entity N%` use the module entity's state colour, see [Entity colours](entity-colours.md). The editor offers it on modules with an entity.
 
+Animated icons and catalogue presets that glow can also take their colour from the module's entity, with `icon_follows: entity`. The glow then shows while the entity is active and rests while it is off. See [Follows entity](quick-icon-animator.md#follows-entity).
+
 Strength (%) shows for presets that paint a colour: the glows, particle, sweep and ring presets, and Flame flicker, Neon flicker and Glitch. It sets how strongly the colour is painted (a particle layer's opacity). Other presets ignore it.
 
 ## Presets
