@@ -6,6 +6,7 @@ import * as rig from './rig';
 import * as targets from './targets';
 import * as bindings from './bindings';
 import * as clips from './clips';
+import * as live from './live';
 import { applyMirror, mirrorOfRun } from './mirror';
 import { unwatchOffscreen, watchOffscreen } from '../icons/offscreen';
 export { BUILD_VERSION as BUILD } from '../utils/build-version';
@@ -26,6 +27,7 @@ const MODULES: Array<{ name: string; apply: typeof rig.apply; prune: typeof rig.
   { name: 'targets', apply: targets.apply, prune: targets.prune, release: targets.release },
   { name: 'bindings', apply: bindings.apply, prune: bindings.prune, release: bindings.release },
   { name: 'clips', apply: clips.apply, prune: clips.prune, release: clips.release },
+  { name: 'live', apply: live.apply, prune: live.prune, release: live.release },
 ];
 
 const logged = new Set<string>();
@@ -50,6 +52,7 @@ function watch(wrapper: HTMLElement): void {
   watchOffscreen(wrapper, (on) => {
     guard('bindings', () => bindings.setPlaying(wrapper, on));
     guard('clips', () => clips.setPlaying(wrapper, on));
+    guard('live', () => live.setPlaying(wrapper, on));
   });
 }
 

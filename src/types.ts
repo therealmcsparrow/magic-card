@@ -654,6 +654,10 @@ export interface AnimationConfig {
    */
   library_icon?: string;
   icon_style?: 'quiet' | 'glow';
+  /** `entity`: the icon follows the resolved entity's state, colour and brightness (contract live-glow); absent: Fixed. */
+  icon_follows?: 'entity';
+  /** Editor metadata of Follows entity: the glow colour pair [dark card, light card], `#rrggbb`. */
+  glow_theme?: [string, string];
 }
 
 export type RingMode = 'value' | 'animated';

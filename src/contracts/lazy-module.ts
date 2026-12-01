@@ -2,11 +2,11 @@ import type { CSSResultGroup, TemplateResult } from 'lit';
 import type { CardModule, HomeAssistant } from '../types';
 import type { LazyStubMetadata, MagicModule } from '../modules/module-types';
 
-/** Contract: lazy modules and lazy card chunks. Version 1.14.0 (LAZY_MODULE_CONTRACT). Swiper, seasonal decor, markdown
+/** Contract: lazy modules and lazy card chunks. Version 1.15.0 (LAZY_MODULE_CONTRACT). Swiper, seasonal decor, markdown
  * and the rarely used modules leave magic-card.js. A quiet chunk (lazyChunk option `silent`) shows no failure notice. */
 
-export const LAZY_MODULE_CONTRACT = '1.14.0';
-export const LAZY_MODULE_CONTRACT_REVISION = 30;
+export const LAZY_MODULE_CONTRACT = '1.15.0';
+export const LAZY_MODULE_CONTRACT_REVISION = 31;
 
 /** webpackChunkName of each chunk; the file is dist/magic-card-<name>.js. */
 export type LazyChunkName = 'slider' | 'seasonal' | 'markdown' | 'modules-extra' | 'controls' | 'flows' | 'pause' | 'popup' | 'decor' | 'flow-look' | 'slider-look' | 'layers' | 'svg-icon' | 'anim' | 'templates';
@@ -157,10 +157,10 @@ export interface SameBuildModule {
  * document has a rig or a particle simulation): dist/magic-card-<name>.js. They load through lazyChunk() too.
  * image-anim (contract image-animation) loads only when a shown library image record carries an animation.
  */
-export type OnDemandChunkName = 'anim-runtime' | 'particles' | 'shape-custom' | 'svg-image' | 'image-anim' | 'status';
+export type OnDemandChunkName = 'anim-runtime' | 'particles' | 'shape-custom' | 'svg-image' | 'image-anim' | 'status' | 'live-glow';
 
 /** Quiet chunks: each is built with lazyChunk(name, importer, { silent: true }), so a failure shows no notice. */
-export const SILENT_CHUNKS = ['status'] as const;
+export const SILENT_CHUNKS = ['status', 'live-glow'] as const;
 
 /** The status chunk (contract card-status 1.0.0): the connection and not-updated faces. */
 export const STATUS_CHUNK_FILE = 'magic-card-status.js';
