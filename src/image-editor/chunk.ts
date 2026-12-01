@@ -10,7 +10,7 @@ import type { ImageAnimation } from '../contracts/image-animation';
 import { animateIds, keepAnimation, liftMorphs, putMorphs, type MorphCopies } from './morphs';
 import type { SvgCssResolve } from '../contracts/svg-safety';
 import type { ImageAnimatorHost } from '../contracts/image-animator';
-import { loadImageAnimator } from '../image-animator/loader';
+import { openImageAnimator } from '../editor/image-tools-loader';
 import { loadSvgCss } from '../svg-safety/css-loader';
 import type { Out } from '../svg-editor/mc-svg-editor';
 import type { ImageShell, ImageUi } from '../svg-editor/image-seam';
@@ -1072,8 +1072,8 @@ export class ImageExt implements ImageUi {
     const id = this.id;
     if (!id || this.animateReason) return;
     Object.assign(from, { hass: this.shell.hass });
-    void loadImageAnimator().then(async (api) => {
-      if (!(api && (await api.openImageAnimator(from as ImageAnimatorHost, { kind: 'image', id })))) this.shell.say(t('image-editor.chunk.the-animator-could-not-open-try-again'));
+    void openImageAnimator(from as ImageAnimatorHost, { kind: 'image', id }).then((ok) => {
+      if (!ok) this.shell.say(t('image-editor.chunk.the-animator-could-not-open-try-again'));
     });
   }
 

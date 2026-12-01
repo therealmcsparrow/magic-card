@@ -1,6 +1,8 @@
 import { html, type TemplateResult } from 'lit';
 import { until } from 'lit/directives/until.js';
 import { BUILD_VERSION } from '../utils/build-version';
+import type { OpenImageAnimator } from '../contracts/image-animator';
+import { loadImageAnimator } from '../image-animator/loader';
 
 // Loader of the image-tools chunk: `loadImageTools()` resolves true once the chunk matches this build.
 
@@ -50,6 +52,15 @@ export function loadImageTools(): Promise<boolean> {
   });
   return pending;
 }
+
+/**
+ * Opens the image animator window; false when the chunk does not load. The image tools chunk and the image editor chunk
+ * both call this one function, so the loader of the animator chunk lives in the editor chunk, their common parent.
+ */
+export const openImageAnimator: OpenImageAnimator = async (host, source) => {
+  const api = await loadImageAnimator();
+  return api ? api.openImageAnimator(host, source) : false;
+};
 
 /** Whether the chunk has loaded in this page (hosts render the field synchronously then). */
 export const imageToolsLoaded = (): boolean => loaded;
