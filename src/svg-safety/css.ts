@@ -476,8 +476,14 @@ export function resolveCss(root: Element, policy: SvgPolicy): SvgCssOutcome {
     }
   }
 
-  // declarations that win per element and property
+  // declarations that win per element and property; the writes are planned first, so a document over the cap is refused before the tree changes
   const classMax = limits.maxClassTokens;
+  type Plan = { writes: [string, string][]; bytes: number };
+  const plans: { el: Element; name: string; own: { decls: Decl[]; dropped: boolean } | undefined; plan: Plan }[] = [];
+  const shared = new Map<string, Plan>();
+  const idRules = new Set<string>();
+  for (const key of table.keys()) if (key.charCodeAt(0) === 35) idRules.add(key.slice(1));
+  let planned = 0;
   for (const { el, name } of items) {
     const raw = el.getAttribute('style');
     let own: { decls: Decl[]; dropped: boolean } | undefined;
@@ -486,34 +492,49 @@ export function resolveCss(root: Element, policy: SvgPolicy): SvgCssOutcome {
       own = css === undefined ? undefined : declarations(css, policy);
     }
     if (!table.size && !own) continue;
-    const best = new Map<string, { c: Candidate; level: number }>();
-    if (table.size) {
-      const consider = (key: string, level: number): void => {
-        const props = table.get(key);
-        if (!props) return;
-        for (const [prop, c] of props) {
-          const old = best.get(prop);
-          if (!old || (c.important ? 4 : 0) + level > (old.c.important ? 4 : 0) + old.level || ((c.important ? 4 : 0) + level === (old.c.important ? 4 : 0) + old.level && c.order > old.c.order)) {
-            best.set(prop, { c, level });
+    const id = table.size ? el.getAttribute('id') : null;
+    // without an own style and an id rule, the winners depend only on the type and the class attribute
+    const memo = !own && !(id && idRules.has(id)) ? `${name}\u0000${el.getAttribute('class') ?? ''}` : undefined;
+    let plan = memo === undefined ? undefined : shared.get(memo);
+    if (!plan) {
+      const best = new Map<string, { c: Candidate; level: number }>();
+      if (table.size) {
+        const consider = (key: string, level: number): void => {
+          const props = table.get(key);
+          if (!props) return;
+          for (const [prop, c] of props) {
+            const old = best.get(prop);
+            if (!old || (c.important ? 4 : 0) + level > (old.c.important ? 4 : 0) + old.level || ((c.important ? 4 : 0) + level === (old.c.important ? 4 : 0) + old.level && c.order > old.c.order)) {
+              best.set(prop, { c, level });
+            }
           }
-        }
-      };
-      consider(name, 0);
-      for (const t of classTokens(el.getAttribute('class'), classMax)) consider(`.${t}`, 1);
-      const id = el.getAttribute('id');
-      if (id) consider(`#${id}`, 2);
+        };
+        consider(name, 0);
+        for (const t of classTokens(el.getAttribute('class'), classMax)) consider(`.${t}`, 1);
+        if (id) consider(`#${id}`, 2);
+      }
+      const mine = new Map<string, Decl>();
+      for (const d of own?.decls ?? []) {
+        const old = mine.get(d.prop);
+        if (!old || d.important || !old.important) mine.set(d.prop, d);
+      }
+      plan = { writes: [], bytes: 0 };
+      for (const prop of new Set([...best.keys(), ...mine.keys()])) {
+        const rule = best.get(prop)?.c;
+        const style = mine.get(prop);
+        const value = style?.important || !rule?.important ? (style ?? rule)?.value : (rule as Candidate).value;
+        if (value === undefined) continue;
+        plan.writes.push([prop, value]);
+        plan.bytes += prop.length + value.length + 4;
+      }
+      if (memo !== undefined) shared.set(memo, plan);
     }
-    const mine = new Map<string, Decl>();
-    for (const d of own?.decls ?? []) {
-      const old = mine.get(d.prop);
-      if (!old || d.important || !old.important) mine.set(d.prop, d);
-    }
-    for (const prop of new Set([...best.keys(), ...mine.keys()])) {
-      const rule = best.get(prop)?.c;
-      const style = mine.get(prop);
-      const value = style?.important || !rule?.important ? (style ?? rule)?.value : (rule as Candidate).value;
-      if (value !== undefined && !write(el, prop, value)) return { status: 'too_complex' };
-    }
+    planned += plan.bytes;
+    if (planned > maxWrittenBytes) return { status: 'too_complex' };
+    plans.push({ el, name, own, plan });
+  }
+  for (const { el, name, own, plan } of plans) {
+    for (const [prop, value] of plan.writes) write(el, prop, value);
     if (own && own.decls.length) {
       el.removeAttribute('style');
       if (own.dropped) dropped.add(`${name}@style`);
