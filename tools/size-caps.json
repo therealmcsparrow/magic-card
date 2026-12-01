@@ -310,6 +310,11 @@
       "ceiling": 16384,
       "note": "Image animation viewer: compiles the clips of an animated library image and plays them. 15 KiB, measured 14,362 (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB. The contract ceiling is 16,384 B (IMAGE_ANIM_CHUNK_CEILING)."
     },
+    "magic-card-live-glow.js": {
+      "raw": 4096,
+      "ceiling": 12288,
+      "note": "Live glow: sets the glow tokens and the on/off attribute from an entity's state, loaded quietly by entries that follow their entity. 4 KiB, measured 3,739 (Windows build) + 5 %, rounded up to 1 KiB. The contract ceiling is 12,288 B (LIVE_GLOW_CHUNK_CEILING)."
+    },
     "magic-card-image-animator.js": {
       "raw": 84992,
       "ceiling": 131072,
