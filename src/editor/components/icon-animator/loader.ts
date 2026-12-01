@@ -85,6 +85,9 @@ export const currentIconPick = (from: EventTarget, module: CardModule): string =
 /** The Style of the module's library icon (after loadIconAnimator resolved; Living before). */
 export const currentIconStyle = (from: EventTarget, module: CardModule): string => chunk?.currentIconStyle(host, from, module) ?? 'living';
 
+/** 'entity' while the module's library icon follows its entity (after loadIconAnimator resolved). */
+export const currentIconFollows = (from: EventTarget, module: CardModule): 'entity' | undefined => chunk?.currentIconFollows(host, from, module);
+
 /**
  * A catalogue preset picked in the Animations dropdown (preset-catalogue 1.1.0): `list` goes to
  * `write`, the document is stored inline (catalogue-pick.ts). False when nothing was written.

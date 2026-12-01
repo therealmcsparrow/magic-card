@@ -4,7 +4,7 @@ import { CardModule, HomeAssistant } from '../../types';
 import { pickerStyles, iconPickerStyles } from '../../css/editor-css';
 import { editorSystem } from '../../css/editor-stack';
 import { renderPickerSearch, renderPickerWindow, PickerWindowController } from './picker-parts';
-import { applyAnimatedIconPick, currentIconPick, currentIconStyle, loadIconAnimator } from './icon-animator/loader';
+import { applyAnimatedIconPick, currentIconFollows, currentIconPick, currentIconStyle, loadIconAnimator } from './icon-animator/loader';
 import { IconListItem, iconDisplayName, isIconId, loadIconList, searchIcons } from '../../utils/icon-list';
 import { KEEP_COPY_DEFAULT_MAX_BYTES, type IconSummary } from '../../contracts/mcu-library';
 import { cardStateOf as cardState } from '../custom/bridge';
@@ -160,7 +160,7 @@ export class IconPicker extends LitElement {
     }
     const m = a.module as CardModule & { entity?: string };
     return html`<mc-animated-icon-grid .hass=${this.hass} .icon=${this.value} .entity=${m.entity ?? ''}
-      .current=${currentIconPick(this, a.module)} .iconStyle=${currentIconStyle(this, a.module)} @animated-icon-pick=${this._onAnimatedPick}></mc-animated-icon-grid>`;
+      .current=${currentIconPick(this, a.module)} .iconStyle=${currentIconStyle(this, a.module)} .iconFollows=${currentIconFollows(this, a.module)} @animated-icon-pick=${this._onAnimatedPick}></mc-animated-icon-grid>`;
   }
 
   private _openModal(): void {

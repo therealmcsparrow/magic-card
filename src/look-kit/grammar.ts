@@ -258,6 +258,8 @@ export const LOOK_KEY_TABLES: { [N in LookTableName]: LookKeyTable<LookTableShap
     entity: 'drop',
     library_icon: 'drop',
     icon_style: 'drop',
+    icon_follows: 'drop',
+    glow_theme: 'drop',
   },
   RingConfig: {
     mode: 'value',

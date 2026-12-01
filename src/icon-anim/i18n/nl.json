@@ -79,6 +79,22 @@
     "text": "Stijl",
     "hash": "7e744141"
   },
+  "icon-animator.follow-control.behaviour": {
+    "text": "Gedrag",
+    "hash": "12b98040"
+  },
+  "icon-animator.follow-control.fixed": {
+    "text": "Vast",
+    "hash": "1246fc93"
+  },
+  "icon-animator.follow-control.follows-entity": {
+    "text": "Volgt entiteit",
+    "hash": "9eef6016"
+  },
+  "icon-animator.follow-control.help": {
+    "text": "Vast speelt altijd hetzelfde. Volgt entiteit gloeit in de kleur en helderheid van de entiteit zolang die aan is, en rust zodra die uit is.",
+    "hash": "ecbc4d0e"
+  },
   "icon-animator.follow-icon.animated-drawing": {
     "text": "Geanimeerde tekening",
     "hash": "dd4cfa8e"

@@ -79,6 +79,22 @@
     "text": "Style",
     "hash": "7e744141"
   },
+  "icon-animator.follow-control.behaviour": {
+    "text": "Behavior",
+    "hash": "12b98040"
+  },
+  "icon-animator.follow-control.fixed": {
+    "text": "Fixed",
+    "hash": "1246fc93"
+  },
+  "icon-animator.follow-control.follows-entity": {
+    "text": "Follows entity",
+    "hash": "9eef6016"
+  },
+  "icon-animator.follow-control.help": {
+    "text": "Fixed always plays the same. Follows entity glows in the entity's color and brightness while it is on, and rests while it is off.",
+    "hash": "ecbc4d0e"
+  },
   "icon-animator.follow-icon.animated-drawing": {
     "text": "Animated drawing",
     "hash": "dd4cfa8e"

@@ -2,6 +2,7 @@ import type { AnimationConfig } from '../../../types';
 import { validateAnimationDoc, type AnimationDoc } from '../../../anim-studio/model';
 import { ICON_LIBRARY } from '../../../icon-anim/library';
 import { isGlowPaint, styleDoc } from '../../../icon-anim/style';
+import { liveStyleDoc } from '../../../icon-anim/live-style';
 import type { IconStyle, LibraryEntry } from '../../../contracts/icon-library';
 
 /* Hand-edit rule for library picks: an icon entry with `library_icon` is a library pick only while its stored document is still what styleDoc gives for that entry and Style. */
@@ -40,22 +41,24 @@ const seen = new Map<string, boolean>();
 export function libraryPickOf(
   entry: AnimationConfig | undefined,
   raw: Record<string, unknown> | undefined,
-): { lib: LibraryEntry; style: IconStyle } | undefined {
+): { lib: LibraryEntry; style: IconStyle; follows?: 'entity' } | undefined {
   const lib = entry?.library_icon
     ? ICON_LIBRARY.find((e) => e.id === entry.library_icon)
     : undefined;
   if (!lib || !raw) return undefined;
   const style: IconStyle =
     entry!.icon_style === 'quiet' || entry!.icon_style === 'glow' ? entry!.icon_style : 'living';
-  const key = `${lib.id}|${style}|${JSON.stringify(raw)}`;
+  const follows = style !== 'living' && entry!.icon_follows === 'entity';
+  const key = `${lib.id}|${style}|${follows}|${JSON.stringify(raw)}`;
   let same = seen.get(key);
   if (same === undefined) {
     const stored = canonical(raw);
-    same = !!stored && stored === canonical(styleDoc(lib, style, { id: String(raw.id) }));
+    const derive = follows ? liveStyleDoc : styleDoc;
+    same = !!stored && stored === canonical(derive(lib, style, { id: String(raw.id) }));
     if (seen.size > 64) seen.clear();
     seen.set(key, same);
   }
-  return same ? { lib, style } : undefined;
+  return same ? { lib, style, ...(follows ? { follows: 'entity' as const } : {}) } : undefined;
 }
 
 /** The entry still carries library pick fields but its document is the user's own now. */
@@ -69,5 +72,7 @@ export function withoutPickFields<T extends AnimationConfig>(entry: T): T {
   const out = { ...entry };
   delete out.library_icon;
   delete out.icon_style;
+  delete out.icon_follows;
+  delete out.glow_theme;
   return out;
 }

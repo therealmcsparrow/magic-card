@@ -112,6 +112,26 @@
     "note": "Label of the choice between the Glow, Living and Quiet looks of an animation.",
     "max": 10
   },
+  "icon-animator.follow-control.behaviour": {
+    "text": "Behaviour",
+    "note": "Label of the choice between a fixed animation and one that follows the linked entity.",
+    "max": 12
+  },
+  "icon-animator.follow-control.fixed": {
+    "text": "Fixed",
+    "note": "Option: the icon animation always plays the same, whatever the entity does.",
+    "max": 12
+  },
+  "icon-animator.follow-control.follows-entity": {
+    "text": "Follows entity",
+    "note": "Option: the icon animation follows the state, colour and brightness of the linked Home Assistant entity.",
+    "max": 20
+  },
+  "icon-animator.follow-control.help": {
+    "text": "Fixed always plays the same. Follows entity glows in the entity's colour and brightness while it is on, and rests while it is off.",
+    "note": "Help text under the Fixed or Follows entity choice for a Glow or Quiet icon animation.",
+    "max": 160
+  },
   "icon-animator.follow-icon.animated-drawing": {
     "text": "Animated drawing",
     "note": "Fallback name of an animated icon that has no name of its own, when it was drawn by the user.",
