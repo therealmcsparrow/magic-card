@@ -15,7 +15,7 @@ let pixel: CanvasRenderingContext2D | null | undefined;
 
 /** False for an rgb()/rgba() value whose alpha is below 1; every other spelling is left to the canvas to judge. */
 function opaque(value: string): boolean {
-  const m = /[,/]\s*([\d.]+)(%?)\s*\)$/.exec(value);
+  const m = /\/\s*([\d.]+)(%?)\s*\)$/.exec(value) ?? /^rgba?\([^,/)]+,[^,/)]+,[^,/)]+,\s*([\d.]+)(%?)\s*\)$/i.exec(value.trim());
   return !m || (m[2] ? Number(m[1]) / 100 : Number(m[1])) >= 1;
 }
 
