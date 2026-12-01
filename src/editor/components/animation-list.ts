@@ -24,7 +24,7 @@ import { CUSTOM_PREFIX, customRefId, isCustomRef, validateAnimationDoc, type Ani
 import type { CataloguePreset } from '../../contracts/preset-catalogue';
 import type { CardState } from './icon-animator/card-request';
 import { loadCatalogue } from './preset-catalogue-loader';
-import { applyCataloguePick } from './icon-animator/loader';
+import { applyCataloguePick, applyCatalogueFollow, loadIconAnimator } from './icon-animator/loader';
 import { animationDocList } from '../../utils/custom-animations';
 import { openLibrary } from '../custom/library-sheet';
 import { cardStateOf } from '../custom/bridge';
@@ -60,6 +60,9 @@ const LIGHT_GROUP = 'Light & colour';
  */
 export const CAT_PREFIX = 'cat-';
 const catRef = (entryId: string) => `${CUSTOM_PREFIX}${CAT_PREFIX}${entryId}`;
+/** The Follows entity copy of a catalogue entry (preset-catalogue 1.2.0 catalogueLiveDocId). */
+const catLiveRef = (entryId: string) => `${catRef(entryId)}-live`;
+const FOLLOW_TAG = 'mc-follow-control';
 
 /** A preset an element without particle, ring or seasonal layers can play: moves, glows and fades, not "On tap". */
 export const isMotionPreset = (p: AnimationPreset): boolean => !p.channels.includes('fx') && !p.particles && !p.ring && !p.seasonal && p.trigger !== 'tap';
@@ -199,7 +202,17 @@ export class AnimationList extends LitElement {
 
   /** The catalogue entry a `custom:cat-<entry id>` preset plays (once the catalogue loaded). */
   private _catEntry(preset: string): CataloguePreset | undefined {
-    return this._catalogue?.find((e) => catRef(e.id) === preset);
+    return this._catalogue?.find((e) => catRef(e.id) === preset || catLiveRef(e.id) === preset);
+  }
+
+  /** The follow control is part of the lazy icon animator chunk: load it once an entry plays a catalogue preset with a glow. */
+  protected updated(): void {
+    if (!customElements.get(FOLLOW_TAG) && this.animations.some((a) => this._catEntry(a.preset)?.glow))
+      void loadIconAnimator().then((ok) => ok && this.requestUpdate());
+  }
+
+  private _follow(index: number, entry: CataloguePreset, follows: 'entity' | undefined): void {
+    void applyCatalogueFollow(this, entry, this.animations, index, follows, (l) => this._write(l));
   }
 
   /**
@@ -208,7 +221,13 @@ export class AnimationList extends LitElement {
    */
   private _pickPreset(index: number, select: HTMLSelectElement): void {
     const was = this.animations[index]?.preset ?? '';
-    const list = this.animations.map((a, i) => (i === index ? applyPreset(a, select.value) : a));
+    const list = this.animations.map((a, i) => {
+      if (i !== index) return a;
+      const next = applyPreset(a, select.value);
+      delete next.icon_follows;
+      delete next.glow_theme;
+      return next;
+    });
     const entry = this._catEntry(select.value);
     if (!entry) {
       this._write(list);
@@ -295,6 +314,9 @@ export class AnimationList extends LitElement {
     for (const n of [...mine.map((d) => d.name), ...card.map((d) => d.name), ...ANIMATION_PRESETS.map((p) => lt(p.name))]) seen.set(key(n), (seen.get(key(n)) ?? 0) + 1);
     const label = (name: string, docId: string): string => ((seen.get(key(name)) ?? 0) > 1 ? t('card-editor.animation-list.name-id', { name, id: docId }) : name);
     const cat = isCustomRef(value) && customRefId(value).startsWith(CAT_PREFIX);
+    const ent = this._catEntry(value);
+    // a Follows entity pick shows its plain entry in the dropdown
+    const shown = ent ? catRef(ent.id) : value;
     const preset = getAnimationPreset(value);
     const known = (motion ? !!preset && isMotionPreset(preset) : !!preset) || !!this._catEntry(value) || (!cat && !!this._doc(value)) || (isCustomRef(value) && card.some((d) => d.id === customRefId(value)));
     // a stored catalogue pick reads as its id until the catalogue loaded (or when it is not in it)
@@ -328,18 +350,21 @@ export class AnimationList extends LitElement {
               ${ANIMATION_PRESETS.filter((p) => p.group === g && (!motion || isMotionPreset(p))).map(
                 (p) => html`<option value=${p.id} ?selected=${p.id === value}>${lt(p.name)}</option>`,
               )}
-              ${g === LIGHT_GROUP && !motion ? this._catOptions(g, value) : nothing}
+              ${g === LIGHT_GROUP && !motion ? this._catOptions(g, shown) : nothing}
             </optgroup>`,
           )}
           ${this._catalogue && !motion
             ? // the catalogue comes in CATALOGUE_GROUPS order
               [...new Set(this._catalogue.map((e) => e.group))].filter((g) => g !== LIGHT_GROUP).map(
-                (g) => html`<optgroup label=${g}>${this._catOptions(g, value)}</optgroup>`,
+                (g) => html`<optgroup label=${g}>${this._catOptions(g, shown)}</optgroup>`,
               )
             : nothing}
         </select>
         <ha-icon icon="mdi:chevron-down"></ha-icon>
       </div>
+      ${ent?.glow && customElements.get(FOLLOW_TAG)
+        ? html`<mc-follow-control .follows=${this.animations[index]?.icon_follows} @follows-change=${(e: CustomEvent<{ follows?: 'entity' }>) => this._follow(index, ent, e.detail.follows)}></mc-follow-control>`
+        : nothing}
     `;
   }
 

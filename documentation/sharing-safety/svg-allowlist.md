@@ -190,6 +190,8 @@ A library image can carry one kind of animation: a path morph that the image edi
 - Its `id` is named by a morph in the record's animation, its `path` is that morph's target, and it carries only the attributes in the table below. Any other attribute, such as `href`, `from`, `to`, `by` or `end`, removes it.
 - The `set`, `animateMotion`, `animateTransform` and `discard` elements are removed in every case.
 
+Magic Card Utils counts an id, or an element, written in another case as a use of the same name, so it refuses some images that the card keeps.
+
 | Attribute | What it must hold |
 | --- | --- |
 | `id` | A letter followed by up to 63 letters, digits, `_`, `.` or `-`. Required. |
@@ -229,6 +231,16 @@ The record's frames are compared after tab, line feed, form feed and carriage re
 
 - Own icons: at most 32 KiB and nested at most 64 levels deep.
 - Images: at most 1 MiB, at most 10,000 elements and nested at most 64 levels deep. An image file that holds a doctype, an entity declaration, a processing instruction or a CDATA section outside a style element is refused before it is read.
+
+### Style sheets
+
+A `style` element in an image is resolved into plain attributes before the image is used. This work is bounded, so a hostile style sheet cannot make the card or the editor do a lot of work. The card adds up the size of all the declarations that would apply before it changes anything on the image. When the total is too large, the image is refused as too complex and nothing of it is drawn. Elements with the same name and class share one resolved result unless an `#id` rule applies to them. The refusals are the same as before, and the limits did not change.
+
+## Saving a new image
+
+Saving a new image, a copy or a duplicate to the library is create-only. The card asks Magic Card Utils to save the image only if no image with that id exists yet. When one does, Utils answers `exists` and changes nothing, so a new image can never overwrite another one, for example when two browser tabs pick the same id. The card then picks a free id and tries again, up to 3 times, and shows an error if all three are taken. This happens in the image editor, the image animator and the transfer commands in the same way.
+
+Saving a change to an image you opened still uses its last saved time, and a stale copy is refused as a conflict. The two checks are never combined. An older Utils without create-only saves keeps the earlier behaviour: an existing id is refused as a conflict.
 
 ## Sources
 

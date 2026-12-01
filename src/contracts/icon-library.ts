@@ -1,9 +1,10 @@
 import type { AnimationDoc, LaneId } from '../anim-studio/model';
 
-/** Contract: animated icon library. Version 1.4.0. Exports (src/icon-anim/library.ts): LibraryEntry, ICON_LIBRARY,
- * LIBRARY_DOMAINS, libraryFor, searchLibrary, RELEASE_NOTES, isNewInRelease, ReleaseNotes, ICON_MIRROR, mirrorBadge. `domain` may also be a LIBRARY_CATEGORIES value. */
+/** Contract: animated icon library. Version 1.5.0. Exports (src/icon-anim/library.ts): LibraryEntry, ICON_LIBRARY,
+ * LIBRARY_DOMAINS, libraryFor, searchLibrary, RELEASE_NOTES, isNewInRelease, ReleaseNotes, ICON_MIRROR, mirrorBadge. `domain` may also be a LIBRARY_CATEGORIES value.
+ * 1.5.0: liveStyleDoc (src/icon-anim/live-style.ts) and the pick fields icon_follows and glow_theme. */
 
-export const ICON_LIBRARY_CONTRACT_VERSION = '1.4.0';
+export const ICON_LIBRARY_CONTRACT_VERSION = '1.5.0';
 
 /** Pseudo-domains for icons no Home Assistant domain fits (the filter shows them like domains). */
 export const LIBRARY_CATEGORIES = ['animal', 'seasonal', 'transport', 'maker', 'workplace', 'household'] as const;
@@ -48,9 +49,9 @@ export interface LibraryEntry {
 }
 
 /**
- * styleDoc(entry, style, opts?): pure, deterministic, in src/icon-anim/style.ts. `opts.id` is the document id
- * (default entry.id), `opts.color` the user's glow colour (the animation entry's Color, read when the user picks).
- * 'living' returns entry.build() with that id.
+ * styleDoc(entry, style, opts?): pure, in src/icon-anim/style.ts; `opts.id` is the document id, `opts.color` the glow colour.
+ * 1.5.0: liveStyleDoc(entry, style, opts?: { id? }) gives the document of an icon that follows its entity: the Fixed
+ * Glow's rig and motion with the background paints replaced by the live-glow tokens. Quiet and Living are as styleDoc.
  */
 export const QUIET_LANE_ORDER = ['rotate', 'y', 'x', 'scale', 'opacity'] as const;
 export const QUIET = { amplitude: 0.35, slowdown: 1.25, maxRotate: 6, maxTranslate: 0.75, scale: [0.96, 1.04] } as const;
@@ -65,6 +66,10 @@ export const GLOW_FALLBACK = '#ffb300';
 export interface LibraryPickFields {
   library_icon?: string;
   icon_style?: Exclude<IconStyle, 'living'>;
+  /** 1.5.0: Quiet or Glow plays from the entity's state; absent is Fixed. */
+  icon_follows?: 'entity';
+  /** 1.5.0: [glow on dark cards, glow on light cards] as `#rrggbb`, written with icon_follows on a Glow icon. */
+  glow_theme?: [string, string];
 }
 
 /**

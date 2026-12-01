@@ -7,6 +7,7 @@ import { __resetImageEditorForTests } from '../src/svg-editor/image-loader';
 import type { McSvgEditor } from '../src/svg-editor/mc-svg-editor';
 import { sanitizeImage } from '../src/svg-image/sanitize';
 import { resolveCss } from '../src/svg-safety';
+import { parseLenient } from '../src/svg-safety/parse';
 
 /*
  * Real card output for the server's conformance test. Each input is opened in the image editor and saved (the
@@ -57,6 +58,8 @@ const CASES: Record<string, string> = {
 .a{fill:#336699}.b{fill:none;stroke:#ff8800;stroke-width:4}#ring{stroke-dasharray:6 3}
 ]]>
 </style><rect id="r1" class="a" x="10" y="10" width="90" height="60"/><circle id="ring" class="b" cx="200" cy="100" r="50"/></svg>`),
+  // Not well-formed XML (unquoted attribute, unclosed elements): only the html parse path of parse.ts reads it.
+  not_well_formed_html: '<svg viewBox="0 0 400 300" data-h=1><rect id="r1" x="10" y="10" width="80" height="60" fill="#ff0000"><circle id="c1" cx="200" cy="100" r="40" fill="#0000ff"></svg>',
   imported_part_mask_and_group_opacity: svg('<defs><mask id="m"><circle cx="50" cy="50" r="40" fill="#fff"/></mask><linearGradient id="lg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path id="a" d="M0 0H100V100H0Z" fill="#ff0000"/><g id="fx" opacity="0.6"><rect id="x1" x="0" y="0" width="90" height="90" fill="url(#lg)" mask="url(#m)"/><circle id="x2" cx="30" cy="30" r="10" fill="#00f" fill-opacity="0.5"/></g><path id="b" d="M200 0H300V100H200Z" fill="#00ff00"/>'),
 };
 
@@ -96,6 +99,26 @@ async function editorSave(markup: string): Promise<Record<string, unknown>> {
   await until(() => saves().length === 1);
   return saves()[0].image;
 }
+
+describe('not well-formed markup (html parse path)', () => {
+  const text = CASES.not_well_formed_html;
+
+  it('AC8 the fixture is read through the html parser, not as XML', () => {
+    expect(parseLenient(text)?.via).toBe('html');
+  });
+
+  it('AC8 the sanitiser returns well-formed markup with the drawing kept and the stray attribute gone', () => {
+    const r = sanitizeImage(text);
+    expect(r.error).toBeUndefined();
+    const doc = new DOMParser().parseFromString(r.markup, 'image/svg+xml');
+    expect(doc.getElementsByTagName('parsererror')).toHaveLength(0);
+    expect(doc.documentElement.getAttribute('xmlns')).toBe('http://www.w3.org/2000/svg');
+    expect(doc.getElementById('r1')?.getAttribute('fill')).toBe('#ff0000');
+    expect(doc.getElementById('c1')?.getAttribute('fill')).toBe('#0000ff');
+    expect(r.markup).not.toContain('data-h');
+    expect(r.ids).toEqual(expect.arrayContaining(['r1', 'c1']));
+  });
+});
 
 describe('card output for the library server', () => {
   it('collects what the editor saves and what the sanitiser emits', async () => {

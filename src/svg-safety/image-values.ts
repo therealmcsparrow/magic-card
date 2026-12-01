@@ -20,8 +20,6 @@ import {
 import { classTokens, denied, isLetter, onlyFunctions } from './values';
 import { pathStructure, trimAnimWs } from '../contracts/svg-path-text';
 
-export { pathStructure, trimAnimWs };
-
 // The image policy value rules: one length-capped pattern per attribute kind, mirroring how the browser reads the attribute.
 
 const HEX_RE = /^#[0-9a-fA-F]{3,8}$/;

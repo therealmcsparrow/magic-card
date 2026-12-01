@@ -2,7 +2,7 @@ import type { AnimationDoc } from '../anim-studio/model';
 import type { CustomShapeOptions } from './custom-shape';
 import type { ThemeDoc } from './theme-editor';
 import type { IconSummary, SavedIcon, SavedShape } from './mcu-library';
-import type { ImageBinding, ImageSummary } from './mcu-library-images';
+import type { ImageBinding, ImageSummary, SavedImageInput } from './mcu-library-images';
 import type { SanitizeOptions, SvgImageApi } from './svg-image';
 import type { SvgCssResolve } from './svg-safety';
 import type { CardKeyLists, EntityPlaceholder, ShareKit, SharedCardConfig, StrictRuleId, ValueRefusal } from './share-kit';
@@ -342,6 +342,8 @@ export interface ImageTransferKit {
   attributeWhat(name: string): string;
   slug(name: string, fallback: string): string;
   uniqueId(id: string, taken: (id: string) => boolean): string;
+  /** Saves a new image (create_only when `createOnly`, retried under a free id on `exists`); resolves with the stored summary. */
+  saveNewImage(hass: { callWS<T>(msg: Record<string, unknown>): Promise<T> }, image: SavedImageInput, opts: { taken: ReadonlySet<string>; createOnly: boolean }): Promise<ImageSummary>;
 }
 
 /** The logged-in connection the commands go through. */

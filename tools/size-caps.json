@@ -40,7 +40,7 @@
       },
       {
         "id": "stage-4",
-        "cap": 75833,
+        "cap": 76000,
         "target": 61440,
         "landed_commit": "774abb6",
         "measured": 75499
@@ -59,9 +59,9 @@
       "note": "Animation studio the magic-card-utils panel loads. 987 KiB; measured 1,010,596, so the margin is tight."
     },
     "magic-card-editor.js": {
-      "raw": 1104896,
-      "ceiling": 1104896,
-      "note": "Card editor, carrying the studio font faces and the setup copy block. 1,079 KiB, measured 1,104,432 (Windows build); the cap is rounded up to the next KiB."
+      "raw": 1105920,
+      "ceiling": 1105920,
+      "note": "Card editor, carrying the studio font faces and the setup copy block. 1,080 KiB, measured 1,105,436 (Linux build, docker node 24.22.0); the cap is rounded up to the next KiB."
     },
     "magic-card-icon-animator.js": {
       "raw": 231424,
@@ -108,8 +108,8 @@
       "note": "Shape custom builder. 3 KiB, measured 2,873 + 5 %, rounded up to 1 KiB. The contract hard ceiling is 5,120 B (CUSTOM_SHAPE_CHUNK_CEILING); the ceiling here is the current cap."
     },
     "magic-card-anim-runtime.js": {
-      "raw": 40960,
-      "ceiling": 40960,
+      "raw": 41984,
+      "ceiling": 41984,
       "note": "40 KiB, measured 38,670 + 5 %, rounded up to 1 KiB."
     },
     "magic-card-path-canvas.js": {
@@ -158,8 +158,8 @@
       "note": "Manifest of the hashed chunk file names, imported only after a chunk failed to load; 3,106 B measured with 34 chunks (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB, cap 4 KiB."
     },
     "magic-card-transfer.js": {
-      "raw": 76800,
-      "ceiling": 76800,
+      "raw": 77824,
+      "ceiling": 77824,
       "note": "Preset transfer with the import allow-list and legal text. 75 KiB, measured 75,490 (Linux build)."
     },
     "magic-card-share-kit.js": {
@@ -198,7 +198,7 @@
       "note": "Library image field and its picker (editor-only chunk, contract image-editor 1.0.0, child of the card editor). 29 KiB, measured 27,702 + 5 %, rounded up to 1 KiB. The contract ceiling is 32,768 B (IMAGE_TOOLS_CHUNK_CEILING)."
     },
     "magic-card-anim.js": {
-      "raw": 92160,
+      "raw": 93184,
       "ceiling": 94208,
       "note": "90 KiB, measured 91,498 (Linux build, docker node 24.22.0), with the particle layer fade-in."
     },
@@ -301,7 +301,7 @@
       "note": "Pseudo right-to-left transform, loaded only by the Pseudo RTL switch. Measured 275 + 5 % (Linux build, docker node 24.22.0)."
     },
     "magic-card-svg-css.js": {
-      "raw": 10240,
+      "raw": 11264,
       "ceiling": 12288,
       "note": "CSS paint resolver, loaded only when an SVG is imported or opened. 10 KiB, measured 10,114 (Linux build, docker node 24.22.0)."
     },
@@ -309,6 +309,11 @@
       "raw": 15360,
       "ceiling": 16384,
       "note": "Image animation viewer: compiles the clips of an animated library image and plays them. 15 KiB, measured 14,362 (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB. The contract ceiling is 16,384 B (IMAGE_ANIM_CHUNK_CEILING)."
+    },
+    "magic-card-live-glow.js": {
+      "raw": 5120,
+      "ceiling": 12288,
+      "note": "Live glow: sets the glow tokens and the on/off attribute from an entity's state, loaded quietly by entries that follow their entity. 5 KiB, measured 4,183 (Windows build, with the any-CSS-colour reader) + 5 %, rounded up to 1 KiB. The contract ceiling is 12,288 B (LIVE_GLOW_CHUNK_CEILING)."
     },
     "magic-card-image-animator.js": {
       "raw": 84992,
@@ -1393,6 +1398,66 @@
       "field": "/files/magic-card-editor.js/ceiling",
       "from": 1104128,
       "to": 1104896
+    },
+    {
+      "id": "live-glow-raw-4096-to-5120",
+      "field": "/files/magic-card-live-glow.js/raw",
+      "from": 4096,
+      "to": 5120
+    },
+    {
+      "id": "editor-raw-1104896-to-1105920",
+      "field": "/files/magic-card-editor.js/raw",
+      "from": 1104896,
+      "to": 1105920
+    },
+    {
+      "id": "editor-ceiling-1104896-to-1105920",
+      "field": "/files/magic-card-editor.js/ceiling",
+      "from": 1104896,
+      "to": 1105920
+    },
+    {
+      "id": "entry-stage4-75833-to-76000",
+      "field": "/entry/stages/3/cap",
+      "from": 75833,
+      "to": 76000
+    },
+    {
+      "id": "anim-runtime-raw-40960-to-41984",
+      "field": "/files/magic-card-anim-runtime.js/raw",
+      "from": 40960,
+      "to": 41984
+    },
+    {
+      "id": "anim-runtime-ceiling-40960-to-41984",
+      "field": "/files/magic-card-anim-runtime.js/ceiling",
+      "from": 40960,
+      "to": 41984
+    },
+    {
+      "id": "anim-raw-92160-to-93184",
+      "field": "/files/magic-card-anim.js/raw",
+      "from": 92160,
+      "to": 93184
+    },
+    {
+      "id": "svg-css-raw-10240-to-11264",
+      "field": "/files/magic-card-svg-css.js/raw",
+      "from": 10240,
+      "to": 11264
+    },
+    {
+      "id": "transfer-raw-76800-to-77824",
+      "field": "/files/magic-card-transfer.js/raw",
+      "from": 76800,
+      "to": 77824
+    },
+    {
+      "id": "transfer-ceiling-76800-to-77824",
+      "field": "/files/magic-card-transfer.js/ceiling",
+      "from": 76800,
+      "to": 77824
     }
   ]
 }

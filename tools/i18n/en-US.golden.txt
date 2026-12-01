@@ -215,6 +215,8 @@ anim-studio	anim-studio.validation-text.must-be-two-numbers-colours-only-for	Mus
 anim-studio	anim-studio.validation-text.not-a-valid-colour	Not a valid color.
 anim-studio	anim-studio.window.maximise	Maximize
 icon-animator	icon-animator.animated-icon-grid.glow-the-full-animation-with-its-lit	Glow: the full animation with its lit parts in the animation's color, else the theme's, and a soft halo on dark cards.
+icon-animator	icon-animator.follow-control.behaviour	Behavior
+icon-animator	icon-animator.follow-control.help	Fixed always plays the same. Follows entity glows in the entity's color and brightness while it is on, and rests while it is off.
 theme-editor	theme-editor.bubble-card.accent-colour	Accent color
 theme-editor	theme-editor.bubble-card.colour-of-the-dimmed-area-behind-a-pop	Color of the dimmed area behind a pop-up.
 theme-editor	theme-editor.bubble-card.fill-colour-for-light-sliders	Fill color for light sliders.

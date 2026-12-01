@@ -1,6 +1,5 @@
 import type { CheckImageAnimation } from '../contracts/image-animation';
 import type { SvgImageApi } from '../contracts/svg-image';
-import { loadImageAnim, loadTrackCompiler } from '../svg-image/anim-loader';
 import type { PreviewKit } from './preview';
 
 // Loads the svg-image chunk (its only import() in the animator), the animation check and the preview player; one shared load.
@@ -18,11 +17,8 @@ let pending: Promise<ImageTools | undefined> | undefined;
 
 async function load(): Promise<ImageTools | undefined> {
   try {
-    const [images, anim, compile] = await Promise.all([
-      import(/* webpackChunkName: "svg-image" */ '../svg-image/chunk'),
-      loadImageAnim(),
-      loadTrackCompiler(),
-    ]);
+    const images = await import(/* webpackChunkName: "svg-image" */ '../svg-image/chunk');
+    const [anim, compile] = await Promise.all([images.loadImageAnim(), images.loadTrackCompiler()]);
     if (!anim || !compile) return undefined;
     return { api: images.api, check: anim.checkImageAnimation, install: images.install, kit: { play: anim.api.play, compile } };
   } catch (err) {

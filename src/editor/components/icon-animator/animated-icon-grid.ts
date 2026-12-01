@@ -5,6 +5,7 @@ import type { IconAnimatorHost } from './loader';
 import { DEFAULT_ICON_STYLE, ICON_STYLES, type IconStyle } from '../../../contracts/icon-library';
 import { styleDoc } from '../../../icon-anim/style';
 import { readDirection } from '../../../ui-kit/controllers/direction';
+import { defineFollowControl } from './follow-control';
 import { fold } from '../../../i18n/fold';
 import { t, m } from '../../../icon-anim/i18n';
 import type { MessageIndex } from '../../../contracts/i18n';
@@ -16,7 +17,7 @@ export const ANIMATED_ICON_GRID_TAG = 'mc-animated-icon-grid';
 const THUMB_TAG = 'mc-animated-icon-thumb';
 
 /** What a tile stands for: a built-in library entry, or one of the user's own documents. */
-export type AnimatedIconPick = { kind: 'library'; entry: LibraryEntry; style?: IconStyle; restyle?: boolean } | { kind: 'mine'; doc: AnimationDoc };
+export type AnimatedIconPick = { kind: 'library'; entry: LibraryEntry; style?: IconStyle; restyle?: boolean; follows?: 'entity' } | { kind: 'mine'; doc: AnimationDoc };
 
 const STYLE_LABELS: Record<IconStyle, MessageIndex> = { quiet: m('icon-animator.animated-icon-grid.quiet'), living: m('icon-animator.animated-icon-grid.living'), glow: m('icon-animator.animated-icon-grid.glow') };
 const STYLE_HELP: Record<IconStyle, MessageIndex> = {
@@ -41,6 +42,7 @@ interface CardElement extends HTMLElement {
 /** Define <mc-animated-icon-grid> with the card bundle's modules from `h` (loader.ts `host`). */
 export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
   if (customElements.get(ANIMATED_ICON_GRID_TAG)) return;
+  defineFollowControl(h);
   const { html, css } = h;
   const nothing = '';
 
@@ -173,7 +175,9 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
       entity: {},
       current: {},
       iconStyle: {},
+      iconFollows: {},
       _style: { state: true },
+      _follows: { state: true },
       _query: { state: true },
       _domain: { state: true },
       _all: { state: true },
@@ -344,7 +348,10 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
     current = '';
     /** The Style of the module's library icon (the control's start value). */
     iconStyle = '';
+    /** 'entity' while the module's library icon follows its entity (the control's start value). */
+    iconFollows?: string;
     private _style: IconStyle = DEFAULT_ICON_STYLE;
+    private _follows?: 'entity';
     private _query = '';
     private _domain = '';
     private _all = false;
@@ -363,6 +370,7 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
 
     protected willUpdate(changed: PropertyValues): void {
       if (changed.has('iconStyle')) this._style = isStyle(this.iconStyle) ? this.iconStyle : DEFAULT_ICON_STYLE;
+      if (changed.has('iconFollows')) this._follows = this.iconFollows === 'entity' ? 'entity' : undefined;
       if (changed.has('hass') && this.hass) h.library.ensure(this.hass as Parameters<typeof h.library.ensure>[0]);
     }
 
@@ -391,12 +399,30 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
       this.dispatchEvent(new CustomEvent('animated-icon-pick', { detail: pick, bubbles: true, composed: true }));
     }
 
-    /** A new Style: the tiles preview it; the module's library icon (if any) is rebuilt in it. */
+    /** What a library pick carries: the Style and, for Quiet and Glow, the Follows entity choice. */
+    private _libraryPick(entry: LibraryEntry, restyle = false): AnimatedIconPick {
+      const follows = this._style !== 'living' && this._follows === 'entity';
+      return { kind: 'library', entry, style: this._style, ...(restyle ? { restyle } : {}), ...(follows ? { follows: 'entity' as const } : {}) };
+    }
+
+    /** The module's own library icon, rebuilt (when there is one) in the Style and choice now shown. */
+    private _restyle(): void {
+      const cur = this.current.startsWith('lib:') ? ICON_LIBRARY.find((e) => `lib:${e.id}` === this.current) : undefined;
+      if (cur) this._emit(this._libraryPick(cur, true));
+    }
+
+    /** A new Style: the tiles preview it; the module's library icon (if any) is rebuilt in it. Living has no Follows choice. */
     private _setStyle(style: IconStyle): void {
       if (style === this._style) return;
       this._style = style;
-      const cur = this.current.startsWith('lib:') ? ICON_LIBRARY.find((e) => `lib:${e.id}` === this.current) : undefined;
-      if (cur) this._emit({ kind: 'library', entry: cur, style, restyle: true });
+      if (style === 'living') this._follows = undefined;
+      this._restyle();
+    }
+
+    private _setFollows(follows?: 'entity'): void {
+      if (follows === this._follows) return;
+      this._follows = follows;
+      this._restyle();
     }
 
     /** The entry the swatches play: the module's own, else the first match, else the first in the library. */
@@ -504,11 +530,14 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
               <div class="lib-head">
                 <h3 id="aig-lib">${t('icon-animator.animated-icon-grid.icon-library')}</h3>
                 ${this._styleControl()}
+                ${this._style === 'living'
+                  ? nothing
+                  : html`<mc-follow-control .follows=${this._follows} @follows-change=${(e: CustomEvent<{ follows?: 'entity' }>) => this._setFollows(e.detail.follows)}></mc-follow-control>`}
               </div>
               <p class="help" id="aig-style-help">${t(STYLE_HELP[this._style])}</p>
               ${intro}
               <ul class="grid" role="list">
-                ${builtIns.map((e) => this._tile(`lib:${e.id}`, e.name, e.icon, domainName(e.domain, this.hass), e, { kind: 'library', entry: e, style: this._style }, this._style, isNewInRelease(e.id)))}
+                ${builtIns.map((e) => this._tile(`lib:${e.id}`, e.name, e.icon, domainName(e.domain, this.hass), e, this._libraryPick(e), this._style, isNewInRelease(e.id)))}
               </ul>
               ${toggle}
             </section>`

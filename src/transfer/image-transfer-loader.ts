@@ -2,6 +2,7 @@ import { IMAGE_TRANSFER_REVISION, LOAD_TIMEOUT_MS } from '../contracts/preset-tr
 import type { ImageTransfer, ImageTransferKit } from '../contracts/preset-transfer';
 import { t } from './i18n';
 import { slug, uniqueId } from './ids';
+import { saveNewImage } from '../services/image-save-new';
 import { attributeWhat, elementWhat, removedNote } from './kinds/icon';
 import { note } from './types';
 
@@ -17,6 +18,7 @@ export const imageTransferKit: ImageTransferKit = {
   attributeWhat,
   slug,
   uniqueId,
+  saveNewImage,
 };
 
 let pending: Promise<ImageTransfer | undefined> | undefined;

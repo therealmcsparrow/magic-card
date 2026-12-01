@@ -6,7 +6,8 @@ import type { IconAnimatorHost } from './loader';
 import type { AnimatedIconPick } from './animated-icon-grid';
 import { ICON_LIBRARY } from '../../../icon-anim/library';
 import { styleDoc } from '../../../icon-anim/style';
-import { DEFAULT_ICON_STYLE, type IconStyle } from '../../../contracts/icon-library';
+import { glowThemeOf, liveStyleDoc } from '../../../icon-anim/live-style';
+import { DEFAULT_ICON_STYLE, type IconStyle, type LibraryEntry } from '../../../contracts/icon-library';
 import { cardState, patchCard } from './card-request';
 import { handEdited, libraryPickOf, withLibraryMirror, withoutPickFields as plainEntry } from './library-pick';
 import {
@@ -36,15 +37,24 @@ const KEEP_COPY_MAX_BYTES = 8 * 1024;
 const withoutPickFields = (list: AnimationConfig[], index: number): AnimationConfig[] =>
   list.map((a, i) => (i === index ? plainEntry(a) : a));
 
-/** The icon entry recording which library entry and Style its document came from (Living: no field). */
-function withPickFields(list: AnimationConfig[], entryId: string, style: IconStyle): AnimationConfig[] {
+/**
+ * The icon entry recording which library entry and Style its document came from (Living: no field) and, for a Quiet or Glow
+ * icon that follows its entity, that choice plus (Glow) the theme colour pair the run time reads.
+ */
+function withPickFields(list: AnimationConfig[], entry: LibraryEntry, style: IconStyle, follows: boolean): AnimationConfig[] {
   const ie = iconEntry(list);
   if (!ie) return list;
   return list.map((a, i) => {
     if (i !== ie.index) return a;
-    const next: AnimationConfig = { ...a, library_icon: entryId };
+    const next: AnimationConfig = { ...a, library_icon: entry.id };
     delete next.icon_style;
+    delete next.icon_follows;
+    delete next.glow_theme;
     if (style !== 'living') next.icon_style = style;
+    if (follows) {
+      next.icon_follows = 'entity';
+      if (style === 'glow') next.glow_theme = glowThemeOf(entry);
+    }
     return next;
   });
 }
@@ -110,10 +120,12 @@ export function pickAnimatedIcon(
       ? ie.id
       : newQuickId([...cardIds(config, h.customIds(config), tpl), ...lib]);
   const style = pick.style ?? DEFAULT_ICON_STYLE;
-  const v = validateAnimationDoc({ ...withLibraryMirror(styleDoc(pick.entry, style, { id, color: ie?.entry.color }), pick.entry), name: pick.entry.name }, { v2: 'strict' });
+  const follows = style !== 'living' && pick.follows === 'entity';
+  const derived = follows ? liveStyleDoc(pick.entry, style, { id }) : styleDoc(pick.entry, style, { id, color: ie?.entry.color });
+  const v = validateAnimationDoc({ ...withLibraryMirror(derived, pick.entry), name: pick.entry.name }, { v2: 'strict' });
   if (!v.ok) return false;
   const doc = v.doc;
-  write(pick.entry.icon, withPickFields(withQuickEntry(list, id), pick.entry.id, style));
+  write(pick.entry.icon, withPickFields(withQuickEntry(list, id), pick.entry, style, follows));
   patchCard(from, (c) => upsertInlineDoc(c, doc, h.customIds(c)), true);
   return true;
 }
@@ -144,6 +156,12 @@ export function currentIconPick(h: IconAnimatorHost, from: EventTarget, module: 
   }
   const hit = ICON_LIBRARY.find((e) => e.name === q.raw?.name);
   return hit ? `lib:${hit.id}` : '';
+}
+
+/** 'entity' while the module's library icon follows its entity (and its document is still the derived one). */
+export function currentIconFollows(h: IconAnimatorHost, from: EventTarget, module: CardModule): 'entity' | undefined {
+  const q = quickPlayed(h, from, module);
+  return q ? libraryPickOf(q.ie.entry, q.raw)?.follows : undefined;
 }
 
 /**

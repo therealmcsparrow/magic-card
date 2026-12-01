@@ -10,6 +10,7 @@ import { DEFAULT_STRENGTH, getAnimationPreset, hasStrength, MAX_PARTICLES, type 
 import { animationName, compileAnimationDoc, docVar } from './compile';
 import type { CompiledV2 } from './compile-v2';
 import type { RuntimeHints } from '../anim-runtime/types';
+import type { LiveSpec, LiveV2 } from '../contracts/live-glow';
 import type { BuiltinShape, ParticlesApplyCtx } from '../contracts/particles-v2';
 import { runtimeIfLoaded } from '../utils/anim-runtime-loader';
 import { customRefId, docNeedsRuntime, isCustomRef, type AnimationDoc } from './model';
@@ -269,6 +270,23 @@ export function resolveAnimations(
   };
 }
 
+const PLAIN_COLOUR = /^(#[0-9a-f]{3,8}|(?:rgb|hsl)a?\([\d\s.,%/-]+\))$/i;
+const THEME_COLOUR = /^#[0-9a-f]{6}$/i;
+
+/** The live data of an entry that follows its entity (contract live-glow); undefined for Fixed. */
+function liveSpec(e: AnimationConfig, icon: boolean): LiveSpec | undefined {
+  if (e.icon_follows !== 'entity') return undefined;
+  const color = safeColor(e.color);
+  const t = e.glow_theme;
+  const theme = Array.isArray(t) && t.length === 2 && t.every((c) => typeof c === 'string' && THEME_COLOUR.test(c)) ? ([t[0], t[1]] as [string, string]) : undefined;
+  return {
+    mode: e.icon_style === 'glow' ? 'glow' : e.icon_style === 'quiet' ? 'quiet' : 'colours',
+    ...(color && PLAIN_COLOUR.test(color) ? { color } : {}),
+    ...(theme ? { theme } : {}),
+    icon,
+  };
+}
+
 interface CustomCtx {
   lists: { m: string[]; i: string[]; mi: string[]; t: string[]; n: string[] };
   vars: string[];
@@ -304,18 +322,21 @@ function customEntry(doc: AnimationDoc, e: AnimationConfig, ctx: CustomCtx): Ani
   // applies them after the render; the base animation plays meanwhile (and alone when the chunk
   // cannot load). Hints (clip, rig) are decided here, at resolve time, once the runtime is loaded.
   let clip: string | undefined;
-  if (docNeedsRuntime(doc)) {
+  const live = liveSpec(e, icon);
+  if (docNeedsRuntime(doc) || live) {
     ctx.runtime.need = true;
-    if (c.v2) {
+    const base: CompiledV2 | undefined = c.v2 ?? (live ? { tracks: [] } : undefined);
+    if (base) {
       const own = typeof e.entity === 'string' && e.entity ? e.entity : undefined;
       const stateObj = own ? ctx.states?.[own] : ctx.stateObj;
       const entityId = own ?? ctx.stateObj?.entity_id;
       // a document based on a preset compiles without a name: its run key is still its own
       const run = c.name || animationName(doc);
-      const hints = runtimeIfLoaded()?.resolveHints(c.v2, { stateObj, states: ctx.states, run, timing: `${dur} ${tail}`, icon: ctx.allowIcon && e.target !== 'module' && !label, active: isEntityActive(stateObj) }) ?? {};
+      const hints = (c.v2 && runtimeIfLoaded()?.resolveHints(c.v2, { stateObj, states: ctx.states, run, timing: `${dur} ${tail}`, icon: ctx.allowIcon && e.target !== 'module' && !label, active: isEntityActive(stateObj) })) || {};
       clip = hints.clip?.animation;
       // a clip replaces the document's own timeline: its card-part and rig tracks stop too
-      ctx.v2.push({ run, docId: doc.id, v2: clip ? { ...c.v2, tracks: [] } : c.v2, timing: `${dur} ${tail}`, icon, ...(entityId ? { entityId } : {}), ...(stateObj ? { stateObj } : {}), hints });
+      const data: CompiledV2 = clip ? { ...base, tracks: [] } : base;
+      ctx.v2.push({ run, docId: doc.id, v2: live ? ({ ...data, live } as LiveV2) : data, timing: `${dur} ${tail}`, icon, ...(entityId ? { entityId } : {}), ...(stateObj ? { stateObj } : {}), hints });
     }
   }
   // the state's clip plays instead of the document's own timeline (none: nothing)

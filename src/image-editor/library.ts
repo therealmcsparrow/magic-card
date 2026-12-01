@@ -1,6 +1,7 @@
 import { K } from './kit';
 import type { LibraryProblem } from '../svg-editor/library';
-import { IMAGE_CMD, type ImageSummary, type SavedImage, type SavedImageInput } from '../contracts/mcu-library-images';
+import { IMAGE_CMD, type ImageListResult, type ImageSummary, type SavedImage, type SavedImageInput } from '../contracts/mcu-library-images';
+import { saveNewImage, type NewImageOptions } from '../services/image-save-new';
 
 /* The editor's side of the image library (mcu-library 1.1.0 images part). The call and its error map are the shared client (handed over through the kit); here a failure becomes an ImageError. */
 
@@ -46,5 +47,21 @@ export const listImages = (h?: ImageHass): Promise<ImageSummary[]> => call<{ ima
 /** The stored image straight from the library (not the card's cache). */
 export const fetchImage = (h: ImageHass | undefined, id: string): Promise<SavedImage | undefined> => call<{ images: SavedImage[] }>(h, { type: IMAGE_CMD.get, ids: [id] }).then((r) => r.images?.[0]);
 
-export const storeImage = (h: ImageHass | undefined, image: SavedImageInput, baseUpdatedAt?: string): Promise<ImageSummary> =>
-  call<{ image: ImageSummary }>(h, { type: IMAGE_CMD.save, image, ...(baseUpdatedAt ? { base_updated_at: baseUpdatedAt } : {}) }).then((r) => r.image);
+/** The ids the library holds and whether it refuses a held id on request; the plain defaults when it cannot be read. */
+export async function newImageOptions(h: ImageHass | undefined): Promise<NewImageOptions> {
+  try {
+    const r = await call<ImageListResult>(h, { type: IMAGE_CMD.list });
+    return { taken: new Set((r.images ?? []).map((i) => i.id)), createOnly: r.caps?.create_only === true };
+  } catch {
+    return { taken: new Set(), createOnly: false };
+  }
+}
+
+/**
+ * Saves with the stored version for an existing image. A new image (no stored version) takes `fresh`: the save then never
+ * overwrites a held id, and the summary says which id it landed under.
+ */
+export const storeImage = (h: ImageHass | undefined, image: SavedImageInput, baseUpdatedAt?: string, fresh?: NewImageOptions): Promise<ImageSummary> =>
+  fresh && !baseUpdatedAt
+    ? saveNewImage({ callWS: <T>(msg: Record<string, unknown>) => K.libraryCall<T>(h, msg, (p, raw) => Object.assign(fault(p, raw), { code: obj(raw).code })) }, image, fresh)
+    : call<{ image: ImageSummary }>(h, { type: IMAGE_CMD.save, image, ...(baseUpdatedAt ? { base_updated_at: baseUpdatedAt } : {}) }).then((r) => r.image);
