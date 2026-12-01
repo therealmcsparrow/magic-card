@@ -1,6 +1,6 @@
 import type { CataloguePreset } from '../contracts/preset-catalogue';
 
-/** Glow hints per catalogue preset id: colors lists every colour string the preset document writes, in order of first use; color is the theme glow colour. Presets without a listed colour have no entry. */
+/** Glow hints per catalogue preset id: colors lists every opaque colour string the preset document writes, in order of first use (a translucent colour is left out, so it keeps its own alpha); color is the theme glow colour. Presets without a listed colour have no entry. */
 export const GLOW_HINTS: Record<string, NonNullable<CataloguePreset['glow']>> = {
   'fire-hearth-flicker': { colors: ['#d84315', '#ffb300'], color: '#ffb300' },
   'fire-heating-up': { colors: ['#ffb300'], color: '#ffb300' },
@@ -25,7 +25,6 @@ export const GLOW_HINTS: Record<string, NonNullable<CataloguePreset['glow']>> = 
   'valentine-floating-hearts': { colors: ['#e0457b', '#ff8a80', '#f48fb1'], color: '#ff8a80' },
   'valentine-heart-burst': { colors: ['#e0457b', '#ff8a80', '#f48fb1'], color: '#ff8a80' },
   'valentine-falling-petals': { colors: ['#e0457b', '#f8bbd0', '#ff8a80'], color: '#ff8a80' },
-  'valentine-blush-glow': { colors: ['rgba(255,138,128,0)', 'rgba(255,138,128,0.35)'] },
   'valentine-cupid-sparkle': { colors: ['#ff8a80', '#ffffff', '#e0457b'], color: '#ff8a80' },
   'home-leak-drip-splash': { colors: ['#1e88e5', '#64b5f6', '#bbdefb'] },
   'home-energy-flow': { colors: ['#ffca28', '#ffe082'], color: '#ffca28' },
@@ -33,7 +32,6 @@ export const GLOW_HINTS: Record<string, NonNullable<CataloguePreset['glow']>> = 
   'light-lamp-breathe': { colors: ['#fff3c4'], color: '#fff3c4' },
   'light-lamp-switch-on': { colors: ['#fff3c4'], color: '#fff3c4' },
   'light-sunbeam-dust': { colors: ['#fff3c4', '#ffe082'], color: '#fff3c4' },
-  'light-candlelight': { colors: ['rgba(255,179,0,0.22)', 'rgba(255,179,0,0.32)', 'rgba(255,179,0,0.2)', 'rgba(255,179,0,0.35)', 'rgba(255,179,0,0.25)'] },
   'light-sunrise-warm-up': { colors: ['#c77700', '#fff3c4', '#ffca28'], color: '#fff3c4' },
   'light-party-sparkle': { colors: ['#ff5252', '#ffca28', '#69f0ae', '#40c4ff', '#e040fb'] },
 };

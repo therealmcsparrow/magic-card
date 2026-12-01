@@ -11,13 +11,43 @@ export function install(): void {}
 
 const BACKGROUNDS = [GLOW_BG_VAR, '--ha-card-background', '--card-background-color'];
 
-/** The card background and the icon colour as the target resolves them. */
+let pixel: CanvasRenderingContext2D | null | undefined;
+
+/** Any CSS colour (names, hsl(), oklch()) as rgb(); the browser does the parsing. Undefined when it is not a colour or is see-through. */
+function normalise(value: string): string | undefined {
+  if (!value) return undefined;
+  if (parseRgb(value)) return value;
+  if (pixel === undefined) {
+    try {
+      pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    } catch {
+      pixel = null;
+    }
+  }
+  if (!pixel) return undefined;
+  const probe = (seed: string): Uint8ClampedArray => {
+    pixel!.clearRect(0, 0, 1, 1);
+    pixel!.fillStyle = seed;
+    pixel!.fillStyle = value;
+    pixel!.fillRect(0, 0, 1, 1);
+    return pixel!.getImageData(0, 0, 1, 1).data;
+  };
+  // A value the browser rejects leaves the seed in place; two different seeds that agree mean a real colour.
+  const a = probe('#000');
+  const b = probe('#fff');
+  if (a[3] < 255 || a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2]) return undefined;
+  return `rgb(${a[0]}, ${a[1]}, ${a[2]})`;
+}
+
+/** The card background and the icon colour as the target resolves them; an unset background reads as white, as the Fixed Glow does. */
 function around(target: HTMLElement): Surroundings {
   const cs = typeof getComputedStyle === 'function' ? getComputedStyle(target) : undefined;
   const read = (name: string): string => (target.style.getPropertyValue(name) || cs?.getPropertyValue(name) || '').trim();
+  let background: string | undefined;
+  for (const name of BACKGROUNDS) if ((background = normalise(read(name)))) break;
   return {
-    background: BACKGROUNDS.map(read).find((v) => parseRgb(v)),
-    iconColor: target.style.color || cs?.color || undefined,
+    background: background ?? '#ffffff',
+    iconColor: normalise((target.style.color || cs?.color || '').trim()),
   };
 }
 

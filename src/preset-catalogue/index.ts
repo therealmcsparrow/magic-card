@@ -16,5 +16,5 @@ export { BUILD_VERSION as BUILD } from '../utils/build-version';
 export const version: PresetCatalogueModule['version'] = '1.2.0';
 
 export const CATALOGUE: CataloguePreset[] = [...FIRE, ...CLEANING, ...CHRISTMAS, ...HALLOWEEN, ...VALENTINE, ...HOME, ...LIGHT].map((e) =>
-  GLOW_HINTS[e.id] ? { ...e, glow: GLOW_HINTS[e.id] } : e,
+  GLOW_HINTS[e.id] ? Object.assign(e, { glow: GLOW_HINTS[e.id] }) : e,
 );
