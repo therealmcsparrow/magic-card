@@ -2,20 +2,10 @@ import type { CSSResultGroup } from 'lit';
 import type { CompiledV2 } from '../anim-studio/compile-v2';
 
 /**
- * Contract: live glow. Version 1.0.0. An icon or catalogue entry with `icon_follows: entity` follows its resolved
- * entity (the entry's `entity:`, else the module's) on the dashboard: state, colour and brightness, live.
- *
- * Pieces and where they live:
- * - Editor (icon-animator chunk): liveStyleDoc / liveCatalogueDoc derive the stored document with paints that read the
- *   tokens below; the pick writes `icon_follows: 'entity'` and, when the entry has a theme colour, `glow_theme`.
- * - Resolve (anim chunk): an entry with `icon_follows: 'entity'` gives a ResolvedV2 whose `v2` is a LiveV2 (a shallow
- *   copy of the compiled data plus `live`), also for a document that needs no other runtime data.
- * - Runtime (anim-runtime chunk): a `live` runtime module hands each LiveV2 to the live-glow chunk; it loads the
- *   chunk through the anim chunk's `liveGlow` export (one lazyChunk per page, quiet: no failure notice).
- * - live-glow chunk (dist/magic-card-live-glow.js, LiveGlowModule): computes the tokens and sets them, with
- *   LIVE_ATTR, on the target element. Until it has installed, or when it cannot load, nothing is set.
- *
- * Unset tokens mean the off look: a library icon looks exactly like Living, a catalogue preset like its own colours.
+ * Contract: live glow. Version 1.0.0. An entry with `icon_follows: entity` follows its resolved entity (state, colour,
+ * brightness) live. The editor derives documents that read the tokens below; resolve attaches a LiveV2; the runtime
+ * hands it to the live-glow chunk (LiveGlowModule, loaded quiet), which sets the tokens and LIVE_ATTR on the target.
+ * Unset tokens mean the off look: a library icon looks like Living, a catalogue preset like its own colours.
  */
 export const LIVE_GLOW_CONTRACT_VERSION = '1.0.0';
 
@@ -42,12 +32,9 @@ export const LIVE_ATTR = 'mc-live';
 export const LIVE_QUIET_ATTR = 'mc-live-quiet';
 
 /**
- * Numbers. Glow colour order: the entry's own colour, else the entity's rgb_color lightened `lighten` towards white
- * (active entities only), else `glow_theme`, else `iconMix` of the icon's computed colour plus white. Light card:
- * the colour `deep` towards black (glow_theme: its second colour), no halo, bloom alpha `bloom.light`. Dark card:
- * halos as the Fixed Glow draws them, bloom alpha `bloom.dark`. Strength k: brightness 0..255 maps to
- * `floor + (1 - floor) * brightness / 255`, 1 without a numeric brightness; k scales halo and bloom alpha (library)
- * and the colour's alpha (catalogue). k = 1 gives the Fixed Glow's accents and halos in that colour.
+ * Numbers. Colour order: the entry's colour, else the entity's rgb_color lightened by `lighten` (active only), else
+ * `glow_theme`, else `iconMix` of the icon colour with white. Light card: `deep` towards black, no halo, bloom `bloom.light`.
+ * Strength k = `floor + (1 - floor) * brightness / 255` (1 without brightness) scales halo, bloom and catalogue alpha.
  */
 export const LIVE_GLOW = {
   lighten: 0.4,

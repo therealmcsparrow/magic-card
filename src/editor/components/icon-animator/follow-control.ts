@@ -26,13 +26,13 @@ export function defineFollowControl(h: IconAnimatorHost): void {
           gap: 4px;
           min-width: 0;
         }
-        .row {
+        .fc-row {
           display: flex;
           flex-wrap: wrap;
           align-items: center;
           gap: 8px;
         }
-        .lbl {
+        .fc-label {
           font-size: 0.8125rem;
         }
         .choices {
@@ -61,8 +61,10 @@ export function defineFollowControl(h: IconAnimatorHost): void {
           outline: 2px solid var(--mc-accent-ink, #01579b);
           outline-offset: 2px;
         }
-        .help {
+        .fc-help {
           margin: 0;
+          font-size: 0.75rem;
+          color: var(--mc-text-2);
         }
       `,
     ];
@@ -90,8 +92,8 @@ export function defineFollowControl(h: IconAnimatorHost): void {
 
     protected render(): TemplateResult {
       const on = this.follows === 'entity' ? 'entity' : 'fixed';
-      return html`<div class="row">
-          <span class="lbl" id="fc-label">${t('icon-animator.follow-control.behaviour')}</span>
+      return html`<div class="fc-row">
+          <span class="fc-label" id="fc-label">${t('icon-animator.follow-control.behaviour')}</span>
           <div class="choices" role="radiogroup" aria-labelledby="fc-label" aria-describedby="fc-help" @keydown=${this._onKey}>
             ${CHOICES.map(
               (c) => html`<button type="button" class="opt" role="radio" data-val=${c} aria-checked=${c === on ? 'true' : 'false'} tabindex=${c === on ? '0' : '-1'} @click=${() => this._set(c === 'entity' ? 'entity' : undefined)}>
@@ -100,7 +102,7 @@ export function defineFollowControl(h: IconAnimatorHost): void {
             )}
           </div>
         </div>
-        <p class="help" id="fc-help">${t('icon-animator.follow-control.help')}</p>`;
+        <p class="fc-help" id="fc-help">${t('icon-animator.follow-control.help')}</p>`;
     }
   }
   customElements.define(FOLLOW_CONTROL_TAG, FollowControl);

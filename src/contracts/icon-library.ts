@@ -49,13 +49,9 @@ export interface LibraryEntry {
 }
 
 /**
- * styleDoc(entry, style, opts?): pure, deterministic, in src/icon-anim/style.ts. `opts.id` is the document id
- * (default entry.id), `opts.color` the user's glow colour (the animation entry's Color, read when the user picks).
- * 'living' returns entry.build() with that id.
- *
- * 1.5.0: liveStyleDoc(entry, style, opts?: { id? }) gives the document of an icon that follows its entity. Glow is the
- * Fixed Glow's rig and motion with the card-background paints replaced by the live-glow tokens (halo, part colour and
- * lit-shape fill, each falling back to the Living look); Quiet and Living are as styleDoc gives them. Pure and fresh per call.
+ * styleDoc(entry, style, opts?): pure, in src/icon-anim/style.ts; `opts.id` is the document id, `opts.color` the glow colour.
+ * 1.5.0: liveStyleDoc(entry, style, opts?: { id? }) gives the document of an icon that follows its entity: the Fixed
+ * Glow's rig and motion with the background paints replaced by the live-glow tokens. Quiet and Living are as styleDoc.
  */
 export const QUIET_LANE_ORDER = ['rotate', 'y', 'x', 'scale', 'opacity'] as const;
 export const QUIET = { amplitude: 0.35, slowdown: 1.25, maxRotate: 6, maxTranslate: 0.75, scale: [0.96, 1.04] } as const;
