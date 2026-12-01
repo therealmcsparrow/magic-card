@@ -13,10 +13,16 @@ const BACKGROUNDS = [GLOW_BG_VAR, '--ha-card-background', '--card-background-col
 
 let pixel: CanvasRenderingContext2D | null | undefined;
 
+/** False for an rgb()/rgba() value whose alpha is below 1; every other spelling is left to the canvas to judge. */
+function opaque(value: string): boolean {
+  const m = /[,/]\s*([\d.]+)(%?)\s*\)$/.exec(value);
+  return !m || (m[2] ? Number(m[1]) / 100 : Number(m[1])) >= 1;
+}
+
 /** Any CSS colour (names, hsl(), oklch()) as rgb(); the browser does the parsing. Undefined when it is not a colour or is see-through. */
 function normalise(value: string): string | undefined {
   if (!value) return undefined;
-  if (parseRgb(value)) return value;
+  if (parseRgb(value) && opaque(value)) return value;
   if (pixel === undefined) {
     try {
       pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
