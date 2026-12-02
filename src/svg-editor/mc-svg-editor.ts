@@ -14,7 +14,7 @@ import { readFile, refuseText } from '../svg-io/intake';
 import { ICON_SVG_INTAKE, ICON_SVG_MAX_FILE_BYTES, IMAGE_SVG_MAX_FILE_BYTES } from '../contracts/svg-intake';
 import { loadPathBooleans } from '../path-booleans/loader';
 import type { PathTool } from '../contracts/path-tools';
-import { FRAME_WIDE_MIN_PX, UI_STUDIO_FRAME_TAG, type StudioFrameElement } from '../contracts/studio-frame';
+import { FRAME_WIDE_MIN_PX, UI_STUDIO_FRAME_TAG, type FrameSlideChange, type StudioFrameElement } from '../contracts/studio-frame';
 import { defineKitElements } from '../ui-kit/define-parts';
 import { loadStudioFonts } from '../ui-kit';
 import { StudioFrame } from '../ui-kit/frame/studio-frame';
@@ -129,7 +129,7 @@ export class McSvgEditor extends LitElement implements StageHost {
     savedId: { attribute: false },
     module: { attribute: false },
     host: { type: String },
-    ...Object.fromEntries(['stage', 'doc', 'sel', 'tool', 'cvSel', 'view', 'snapOn', 'pixelGrid', 'grid', 'safe', 'decimals', 'nudgePad', 'lockRatio', 'opts', 'panel', 'pvTheme', 'out', 'ha', 'banners', 'notes', 'dlg', 'leaving', 'live', 'dirty', 'layout', 'overlay', 'renaming', 'startMode', 'startIcon', 'startError', 'startBusy', 'liveShape', 'note', 'boolBusy', 'pt', 'ptBusy', 'alignTarget', 'picker', 'gridCustom', 'gridMsg', 'coarse', 'nudgeBig', 'lib', 'saved', 'keepCopy', 'saveName', 'saveError', 'saveBusy', 'deleted', 'escHinted', 'noticeGone', 'xfer', 'menu', 'conflict', 'pvMain', 'pvAccent', 'dual', 'pvOpen', 'startOpen', 'newAsk', 'cur', 'drag', 'tmsg', 'moving', 'tab', 'modOnly', 'narrow', 'drawer', 'fieldBox', 'overTop', 'crowdW'].map((n) => [n, { state: true }])),
+    ...Object.fromEntries(['stage', 'doc', 'sel', 'tool', 'cvSel', 'view', 'snapOn', 'pixelGrid', 'grid', 'safe', 'decimals', 'nudgePad', 'lockRatio', 'opts', 'panel', 'pvTheme', 'out', 'ha', 'banners', 'notes', 'dlg', 'leaving', 'live', 'dirty', 'layout', 'overlay', 'renaming', 'startMode', 'startIcon', 'startError', 'startBusy', 'liveShape', 'note', 'boolBusy', 'pt', 'ptBusy', 'alignTarget', 'picker', 'gridCustom', 'gridMsg', 'coarse', 'nudgeBig', 'lib', 'saved', 'keepCopy', 'saveName', 'saveError', 'saveBusy', 'deleted', 'escHinted', 'noticeGone', 'xfer', 'menu', 'conflict', 'pvMain', 'pvAccent', 'dual', 'pvOpen', 'startOpen', 'newAsk', 'cur', 'drag', 'tmsg', 'moving', 'tab', 'modOnly', 'railUsed', 'narrow', 'fieldBox', 'overTop', 'crowdW'].map((n) => [n, { state: true }])),
   };
 
   hass?: Hass;
@@ -173,6 +173,7 @@ export class McSvgEditor extends LitElement implements StageHost {
   /** The image drawer: its open tab, Modified only, the frame being narrow (a sheet), the drawer being open, and the grid the image started with. */
   tab: 'inspector' | 'layers' | 'library' = 'inspector';
   modOnly = false;
+  railUsed = false;
   narrow = false;
   drawer = false;
   gridBase = 0;
@@ -324,6 +325,7 @@ export class McSvgEditor extends LitElement implements StageHost {
     super.disconnectedCallback();
     this.ro?.disconnect();
     this.fieldRo?.disconnect();
+    this.releaseSlide();
     this.fieldEl = undefined;
     for (const [d, f] of this.dialogs) d.removeEventListener('cancel', f);
     this.dialogs = [];
@@ -1533,6 +1535,11 @@ export class McSvgEditor extends LitElement implements StageHost {
   // ── stage pointers (draw tools and the Hand tool) ──
 
   onStageDown = (e: PointerEvent): void => {
+    if (this.frame?.sliding) {
+      e.stopPropagation();
+      e.preventDefault();
+      return;
+    }
     this.shift = e.shiftKey;
     this.startSync();
     if (!this.gestures.down(e)) return;
@@ -1974,12 +1981,17 @@ export class McSvgEditor extends LitElement implements StageHost {
     key: { handleEvent: (e: Event) => this.onStageKey(e as KeyboardEvent), capture: true },
   };
 
+  /** The last fit zoom read from the canvas box; used as is while a sidebar slides, so nothing reads layout then. */
+  private fitCache = 0;
+
   get fitZoom(): number {
+    if (this.slideHeld && this.fitCache) return this.fitCache;
     const c = this.canvas();
     const r = c?.getBoundingClientRect();
     if (!r || !r.width) return 0;
     const top = Math.max(0, Math.min((c as { fitTop?: number }).fitTop ?? 0, r.height - 49));
-    return Math.max(0.01, Math.min((r.width - 48) / this.doc.vb.w, (r.height - top - 48) / this.doc.vb.h));
+    this.fitCache = Math.max(0.01, Math.min((r.width - 48) / this.doc.vb.w, (r.height - top - 48) / this.doc.vb.h));
+    return this.fitCache;
   }
 
   blankStart(): Doc {
@@ -2162,6 +2174,7 @@ export class McSvgEditor extends LitElement implements StageHost {
     this.fieldEl = el;
     if (!el || typeof ResizeObserver === 'undefined') return;
     const read = (): void => {
+      if (this.slideHeld || this.frame?.sliding) return;
       const cs = getComputedStyle(el);
       const w = Math.max(0, Math.floor(el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)));
       const h = Math.max(0, Math.floor(el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)));
@@ -2186,12 +2199,47 @@ export class McSvgEditor extends LitElement implements StageHost {
     const last = bar.lastElementChild as HTMLElement | null;
     const wrapped = !!first && !!last && last.offsetTop > first.offsetTop + first.offsetHeight / 2;
     if (this.crowdW && w > this.crowdW + 320) this.crowdW = 0;
-    else if (!this.crowdW && (wrapped || bar.getBoundingClientRect().right > this.getBoundingClientRect().right + 1)) this.crowdW = w;
+    else if (!this.crowdW && (wrapped || bar.scrollWidth > bar.clientWidth + 1 || bar.getBoundingClientRect().right > this.getBoundingClientRect().right + 1)) this.crowdW = w;
+  }
+
+  /** True from a sidebar slide's 'start' to its 'end': the editor does not render, so the stage and the canvas keep still. */
+  private slideHeld = false;
+  /** Properties that changed while a slide held the editor, with their old values, for the update after the slide. */
+  private heldChanges = new Map<PropertyKey, unknown>();
+
+  /** Holds every render from a slide's start to its end, then runs one update with everything that changed meanwhile. */
+  onFrameSlide = (e: CustomEvent<FrameSlideChange>): void => {
+    if (e.detail.phase === 'start') {
+      this.slideHeld = true;
+      return;
+    }
+    if ((e.currentTarget as StudioFrameElement | null)?.sliding) return;
+    this.releaseSlide();
+  };
+
+  private releaseSlide(): void {
+    if (!this.slideHeld) return;
+    this.slideHeld = false;
+    this.fieldEl = undefined;
+    const held = [...this.heldChanges];
+    this.heldChanges.clear();
+    for (const [k, old] of held) this.requestUpdate(k, old);
+    this.requestUpdate();
+  }
+
+  protected shouldUpdate(changed: PropertyValues): boolean {
+    if (this.slideHeld && !this.frame?.isConnected) this.releaseSlide();
+    if (!this.slideHeld) return true;
+    for (const [k, old] of changed) if (!this.heldChanges.has(k)) this.heldChanges.set(k, old);
+    return false;
   }
 
   protected updated(changed: PropertyValues): void {
-    this.watchField();
-    this.checkBar();
+    // no layout reads inside a slide: the field and the bar are measured once it has ended
+    if (!this.frame?.sliding) {
+      this.watchField();
+      this.checkBar();
+    }
     // the Saved chip takes no focus: a change of it is said once
     const chip = this.savedLabel;
     if (chip !== this.chipSaid) {
