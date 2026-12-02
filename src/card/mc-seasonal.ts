@@ -2,11 +2,12 @@ import { LitElement, html, nothing, PropertyValues, TemplateResult } from 'lit';
 import type { SceneId } from '../utils/seasonal';
 import type { Particle, SceneLayout } from '../utils/seasonal-scenes';
 import { layoutScenes } from './seasonal-layout';
+import { onMotionChange } from '../utils/motion-gate';
+import { reducedMotion } from '../utils/reduced-motion';
 import { unwatchOffscreen, watchOffscreen } from '../icons/offscreen';
 import { seasonalStyles } from './seasonal-css';
 import { MOON, particleArt, SYMBOL_DEFS } from './seasonal-symbols';
 
-const REDUCED = '(prefers-reduced-motion: reduce)';
 /** Opacity of a layer drawn over the content. */
 export const FRONT_OPACITY = 0.55;
 
@@ -96,24 +97,25 @@ export class McSeasonal extends LitElement {
 
   private _static = false;
 
-  private _media?: MediaQueryList;
+  private _motion?: () => void;
   private _watching = false;
   private _layout?: { key: string; value: SceneLayout };
   private _onMedia = () => {
-    this._static = !!this._media?.matches;
+    this._static = reducedMotion();
+    this.requestUpdate();
   };
 
   connectedCallback(): void {
     super.connectedCallback();
     this.setAttribute('aria-hidden', 'true');
-    this._media = typeof window.matchMedia === 'function' ? window.matchMedia(REDUCED) : undefined;
-    this._media?.addEventListener?.('change', this._onMedia);
-    this._static = !!this._media?.matches;
+    this._motion = onMotionChange(this._onMedia);
+    this._static = reducedMotion();
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this._media?.removeEventListener?.('change', this._onMedia);
+    this._motion?.();
+    this._motion = undefined;
     this._unwatch();
   }
 

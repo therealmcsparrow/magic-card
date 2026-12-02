@@ -3,13 +3,14 @@ import { parseShapeLength, shapePath } from '../utils/shape-path';
 import { shapeRingPath } from '../utils/ring-path';
 import type { ShapeStroke } from '../utils/css-utils';
 import { offscreenObserver } from '../icons/offscreen';
+import { onMotionChange } from '../utils/motion-gate';
+import { reducedMotion } from '../utils/reduced-motion';
 import { borderBoxSize, unwatchSize, watchSize } from './size-watch';
 import { shapeClip } from './shape-clip';
 import type { ResolvedShape } from './shape-resolve';
 
 /** <mc-shape>: outline shapes on a module, row, column or card wrapper (design `shape`). */
 
-const REDUCED = '(prefers-reduced-motion: reduce)';
 const INSET_VARS = ['--mc-shape-it', '--mc-shape-ir', '--mc-shape-ib', '--mc-shape-il'] as const;
 /** Wave animation: frames per period and the period; blob: seconds per morph cycle. */
 const WAVE_FRAMES = 8;
@@ -159,7 +160,7 @@ export class McShape extends LitElement {
 
   private _parent?: HTMLElement;
   private _mutations?: MutationObserver;
-  private _media?: MediaQueryList;
+  private _motion?: () => void;
   private _onMedia = () => this.requestUpdate();
   /** What was written on the parent (as read back), to see when a re-render dropped it. */
   private _clip = '';
@@ -175,14 +176,14 @@ export class McShape extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     this.setAttribute('aria-hidden', 'true');
-    this._media = typeof window.matchMedia === 'function' ? window.matchMedia(REDUCED) : undefined;
-    this._media?.addEventListener?.('change', this._onMedia);
+    this._motion = onMotionChange(this._onMedia);
     this._observe();
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this._media?.removeEventListener?.('change', this._onMedia);
+    this._motion?.();
+    this._motion = undefined;
     this._unobserve();
   }
 
@@ -324,7 +325,7 @@ export class McShape extends LitElement {
   /** The blob / wave animation frames of this size (undefined: not animated). */
   private _frames(b: Box, inset = 0): string[] | undefined {
     const s = this.shape;
-    if (!s?.options?.animate || (s.kind !== 'blob' && s.kind !== 'wave') || this._media?.matches) return undefined;
+    if (!s?.options?.animate || (s.kind !== 'blob' && s.kind !== 'wave') || reducedMotion()) return undefined;
     const w = b.w - 2 * inset;
     const h = b.h - 2 * inset;
     if (!(w > 0 && h > 0)) return undefined;
