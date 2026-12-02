@@ -6203,6 +6203,22 @@
     "text": "De kaart bekijken met live acties",
     "hash": "794787e8"
   },
+  "card-editor.studio.preview-paused": {
+    "text": "Voorbeeld gepauzeerd",
+    "hash": "580511c3"
+  },
+  "card-editor.studio.preview-live": {
+    "text": "Voorbeeld live",
+    "hash": "0a50ff3d"
+  },
+  "card-editor.studio.pick-a-layer-in-the-list-to-edit-it": {
+    "text": "Kies een laag in de lijst om hem te bewerken",
+    "hash": "7d43331b"
+  },
+  "card-editor.studio.start-here": {
+    "text": "Begin hier",
+    "hash": "2adc964c"
+  },
   "card-editor.studio.redo-ctrl-y": {
     "text": "Opnieuw (Ctrl+Y)",
     "hash": "32310904"

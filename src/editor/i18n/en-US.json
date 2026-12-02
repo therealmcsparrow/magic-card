@@ -6183,6 +6183,10 @@
     "text": "{panels} shown",
     "hash": "755f1a3b"
   },
+  "card-editor.studio.pick-a-layer-in-the-list-to-edit-it": {
+    "text": "Pick a layer in the list to edit it",
+    "hash": "7d43331b"
+  },
   "card-editor.studio.pin-panel": {
     "text": "Pin the panel",
     "hash": "d5b1453b"
@@ -6198,6 +6202,14 @@
   "card-editor.studio.preview-esc-to-return": {
     "text": "Preview (Esc to return)",
     "hash": "f5d98a6f"
+  },
+  "card-editor.studio.preview-live": {
+    "text": "Preview live",
+    "hash": "0a50ff3d"
+  },
+  "card-editor.studio.preview-paused": {
+    "text": "Preview paused",
+    "hash": "580511c3"
   },
   "card-editor.studio.preview-the-card-with-live-actions": {
     "text": "Preview the card with live actions",
@@ -6218,6 +6230,10 @@
   "card-editor.studio.some-panels-are-hidden-as-you-left-them": {
     "text": "Some panels are hidden, as you left them. Use the arrows on the edges to show them.",
     "hash": "dab30b27"
+  },
+  "card-editor.studio.start-here": {
+    "text": "Start here",
+    "hash": "2adc964c"
   },
   "card-editor.studio.the-noun-panel-is-hidden-as-you-left-it": {
     "text": "The {noun} panel is hidden, as you left it. Use the arrow on the edge to show it.",

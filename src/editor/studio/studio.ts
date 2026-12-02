@@ -13,7 +13,7 @@ import { defineUiKit, loadStudioFonts } from '../../ui-kit';
 import { readDirection } from '../../ui-kit/controllers/direction';
 import { PanelLips } from '../../ui-kit/controllers/panel-lips';
 import type { PanelLipSpec, PanelLipStrings } from '../../contracts/ui-kit';
-import type { FrameMeasure, StudioFrameElement, StudioFrameStrings } from '../../contracts/studio-frame';
+import type { FrameMeasure, FrameStartChange, StudioFrameElement, StudioFrameStrings } from '../../contracts/studio-frame';
 import { editorSystem } from '../../css/editor-stack';
 import { canvasHint, type StudioCanvas } from './studio-canvas';
 import { CanvasWidth, CanvasWidthOption, DetectedView, OPTION_IDS, OPTION_LABELS, OPTION_NAMES, autoWidth, detectView, overrideWidth } from './view-detect';
@@ -109,7 +109,8 @@ export class Studio extends LitElement {
   @state() private _view: DetectedView = { kind: 'unknown', reason: '' };
   /** The user's pick; null = follow the view. Lives as long as this dialog. */
   @state() private _override: CanvasWidthOption | null = null;
-  @state() private _showLayers = false;
+  /** Mirror of the frame's narrow Layers overlay; not reactive, so the toggle click does not re-render the studio. */
+  private _showLayers = false;
   /** Modified only mirrors the frame's switch, which starts off at every opening. */
   @state() private _modifiedOnly = false;
   /**
@@ -249,12 +250,12 @@ export class Studio extends LitElement {
     const key = path ? JSON.stringify(path) : '';
     if (key === this._lastPath) return;
     this._lastPath = key;
-    if (path && this.open && !this._live) this._frame?.openDrawer(this.shadowRoot?.querySelector<HTMLElement>('.drawer-toggle'), 'selection');
+    if (path && this.open && !this._live) this._frame?.openDrawer(null, 'selection');
   }
 
-  /** Opens the inspector beside the stage; its opener is the top bar's button, so a close returns focus there. */
+  /** Opens the inspector beside the stage; the frame's drawer toggle takes focus back when it closes with focus inside. */
   private _openDrawer(): void {
-    this._frame?.openDrawer(this.shadowRoot?.querySelector<HTMLElement>('.drawer-toggle'), 'user');
+    this._frame?.openDrawer(null, 'user');
   }
 
   private _onCanvasMeasure = (e: Event): void => {
@@ -274,35 +275,87 @@ export class Studio extends LitElement {
     };
   }
 
+  private _stringsFor = '';
+  private _strings: StudioFrameStrings | null = null;
+
+  /** One object per language, so a studio render that changes no word leaves the frame alone. */
   private _frameStrings(): StudioFrameStrings {
-    return {
+    if (this._strings && this._stringsFor === this._lipLocale) return this._strings;
+    this._stringsFor = this._lipLocale;
+    return (this._strings = {
       pin: t('card-editor.studio.pin-panel'),
       modifiedOnly: t('card-editor.studio.modified-only'),
       noneModified: t('card-editor.studio.nothing-modified'),
       close: t('card-editor.item-menu.close'),
       drawer: t('card-editor.studio.inspector-panel'),
       zoom: t('card-editor.studio.zoom'),
-    };
+      startToggle: t('card-editor.studio.layers-2'),
+      drawerToggle: t('card-editor.studio.inspector-panel'),
+      previewPaused: t('card-editor.studio.preview-paused'),
+      previewLive: t('card-editor.studio.preview-live'),
+      emptyHint: t('card-editor.studio.pick-a-layer-in-the-list-to-edit-it'),
+      startHint: t('card-editor.studio.start-here'),
+    });
   }
+
+  private readonly _toggleIcons = {
+    start: html`<ha-icon icon="mdi:layers-outline"></ha-icon>`,
+    drawer: html`<ha-icon icon="mdi:tune-variant"></ha-icon>`,
+  };
 
   private _selectionLabel(s: EditorState): string {
     return describeSelection(s.config, selectionFromPath(s.selectedPath ?? null)).title;
   }
 
-  private _toggleDrawer = (e: Event): void => {
-    const frame = this._frame;
-    if (!frame) return;
-    if (frame.drawerOpen) frame.closeDrawer('user');
-    else frame.openDrawer(e.currentTarget as HTMLElement, 'user');
+  /** The frame's Layers toggle (or Escape) changed the start column: the remembered panel state or the narrow overlay follows. Preview disables both toggles, so nothing opens then. */
+  private _onFrameStart = (e: Event): void => {
+    if (this._live) return;
+    const open = (e as CustomEvent<FrameStartChange>).detail?.open;
+    if (this._wideLayers?.matches ?? true) {
+      // the studio re-renders when the lips change, so a wide slide mirrors the state once it ends
+      this._startMirror = !!open;
+      clearTimeout(this._startMirrorTimer);
+      this._startMirrorTimer = setTimeout(() => this._flushStart(), 600);
+    } else this._showLayers = !!open;
   };
+
+  private _startMirror: boolean | null = null;
+  private _startMirrorTimer?: ReturnType<typeof setTimeout>;
+
+  private _flushStart(): void {
+    clearTimeout(this._startMirrorTimer);
+    const open = this._startMirror;
+    this._startMirror = null;
+    if (open === null) return;
+    if (open) this._lips.show('layers');
+    else this._lips.hide('layers');
+  }
+
+  /** The preview holds still from a slide's start to its end: no re-measure, no re-place. */
+  private _onFrameSlide = (): void => {
+    const sliding = !!this._frame?.sliding;
+    this.shadowRoot?.querySelector<StudioCanvas>('mc-studio-canvas')?.setSliding(sliding);
+    if (!sliding) this._flushStart();
+  };
+
+  /** Layers closes or opens in the frame's start column (below 1024 px the frame keeps its own overlay state). */
+  private _setLayers(open: boolean): void {
+    this._showLayers = open;
+    this._frame?.setStartOpen(open, 'user');
+  }
+
+  private _focusStartToggle(): void {
+    this._frame?.shadowRoot?.querySelector<HTMLElement>('[data-bp="toggle-start"]')?.focus();
+  }
 
   /** Ctrl/Cmd + \ shows or hides Layers and the inspector drawer together; below the Layers column it toggles the drawer alone. */
   private _onShortcut = (e: KeyboardEvent): void => {
     if (this._live) return;
+    this._flushStart();
     const columns = this._lips.active;
     const inLayers = this._layersHasFocus();
     if (!this._lips.handleKey(e)) return;
-    if (inLayers && columns && this._lips.isHidden('layers')) this._focusSel = '.layers-toggle';
+    if (inLayers && columns && this._lips.isHidden('layers')) this._focusStartToggle();
     const frame = this._frame;
     if (!frame) return;
     const show = columns ? !this._lips.isHidden('layers') : !frame.drawerOpen;
@@ -324,11 +377,6 @@ export class Studio extends LitElement {
     return !!this.shadowRoot?.querySelector('#layers')?.matches(':focus-within');
   }
 
-  private _toggleLayers = (): void => {
-    if (this._wideLayers?.matches ?? true) this._lips.toggle('layers');
-    else this._showLayers = !this._showLayers;
-  };
-
   private _syncOpen(): void {
     this._closeMoreInfo();
     const dlg = this._dialog;
@@ -336,6 +384,7 @@ export class Studio extends LitElement {
     if (this.open && !dlg.open) {
       dlg.showModal();
       this._showLayers = false;
+      this._frame?.setStartOpen(this._layersOpen, 'user');
       if (this._wideLayers?.matches ?? true) this._openDrawer();
       const canvas = this.shadowRoot?.querySelector<StudioCanvas>('mc-studio-canvas');
       canvas?.updateComplete.then(() => canvas.focusCanvas());
@@ -350,9 +399,9 @@ export class Studio extends LitElement {
 
   /** Layers "Edit": the module is selected; hide the Layers overlay (narrow) and focus the inspector. */
   private _onEditModule = (): void => {
-    if (!(this._wideLayers?.matches ?? true)) this._showLayers = false;
+    if (!(this._wideLayers?.matches ?? true)) this._setLayers(false);
     // Edit is an explicit "edit this": the drawer opens first
-    this._frame?.openDrawer(this.shadowRoot?.querySelector<HTMLElement>('.drawer-toggle'), 'user');
+    this._frame?.openDrawer(null, 'user');
     // the frame shows the drawer (and queues its own focus) on its update; the inspector takes focus after both
     void (async () => {
       await (this._frame as (StudioFrameElement & { updateComplete?: Promise<unknown> }) | null)?.updateComplete;
@@ -366,7 +415,7 @@ export class Studio extends LitElement {
     const d = (e as CustomEvent<{ sel: Selection; returnFocus?: HTMLElement }>).detail;
     if (!d) return;
     if (!this._showLayers && !(this._wideLayers?.matches ?? true)) {
-      this._showLayers = true;
+      this._setLayers(true);
       this._layersForRename = true;
     }
     if (this._lips.isHidden('layers')) await this._lips.reveal('layers');
@@ -375,7 +424,7 @@ export class Studio extends LitElement {
   };
 
   private _onRenameDone = (): void => {
-    if (this._layersForRename) this._showLayers = false;
+    if (this._layersForRename) this._setLayers(false);
     this._layersForRename = false;
   };
 
@@ -455,8 +504,8 @@ export class Studio extends LitElement {
     if (e.key !== 'Escape') return;
     if (!this._live && this._showLayers && !(this._wideLayers?.matches ?? true)) {
       e.preventDefault();
-      this._showLayers = false;
-      this._focusSel = '.layers-toggle';
+      this._setLayers(false);
+      this._focusStartToggle();
       return;
     }
     // Escape inside a picker modal (a <dialog> or role="dialog" inside the studio's own dialog) must
@@ -505,8 +554,8 @@ export class Studio extends LitElement {
     return html`
       <div slot="top" class="bar-row">
         <div class="grp">
-          <button type="button" class="btn btn-secondary btn-sm" @click=${this._close}>
-            <ha-icon class="back-arrow" icon="mdi:arrow-left"></ha-icon>${t('card-editor.studio.close')}
+          <button type="button" class="bar-btn" @click=${this._close}>
+            <ha-icon class="back-arrow" icon="mdi:arrow-left"></ha-icon><span class="lbl">${t('card-editor.studio.close')}</span>
           </button>
           <span class="vr" aria-hidden="true"></span>
           <strong class="studio-title">${t('card-editor.studio.magic-card-studio')}</strong>
@@ -517,11 +566,12 @@ export class Studio extends LitElement {
         </div>
         <span class="spacer"></span>
         <div class="grp">
-          <div class="seg mode" role="tablist" aria-label=${t('card-editor.studio.editor-mode')}>
+          <div class="bar-seg seg mode" role="tablist" aria-label=${t('card-editor.studio.editor-mode')}>
             ${MODES.map((m) => {
               const on = m.id === mode;
               return html`<button
                 type="button"
+                class="bar-btn"
                 role="tab"
                 aria-selected=${on ? 'true' : 'false'}
                 tabindex=${on ? '0' : '-1'}
@@ -531,11 +581,12 @@ export class Studio extends LitElement {
               >${t(m.label)}</button>`;
             })}
           </div>
-          <div class="seg devices" role="radiogroup" aria-label=${t('card-editor.studio.canvas-width')} ?hidden=${mode !== 'form' && !live}>
+          <div class="bar-seg seg devices" role="radiogroup" aria-label=${t('card-editor.studio.canvas-width')} ?hidden=${mode !== 'form' && !live}>
             ${OPTION_IDS.map((id) => {
               const on = id === this._width.option;
               return html`<button
                 type="button"
+                class="bar-btn"
                 role="radio"
                 aria-checked=${on ? 'true' : 'false'}
                 tabindex=${on ? '0' : '-1'}
@@ -549,7 +600,7 @@ export class Studio extends LitElement {
         </div>
         <span class="spacer"></span>
         <div class="grp end">
-          <button type="button" class="btn btn-secondary btn-sm preview-toggle" aria-pressed=${live ? 'true' : 'false'}
+          <button type="button" class="bar-btn preview-toggle" aria-pressed=${live ? 'true' : 'false'}
             title=${live ? t('card-editor.studio.preview-esc-to-return') : t('card-editor.studio.preview-the-card-with-live-actions')}
             @click=${() => this._setLive(!live)}>
             <ha-icon icon=${live ? 'mdi:play-circle' : 'mdi:play-circle-outline'}></ha-icon><span class="lbl">${t('card-editor.studio.preview')}</span>
@@ -558,28 +609,12 @@ export class Studio extends LitElement {
             <ha-icon icon="mdi:flash-outline"></ha-icon>${t('card-editor.studio.preview-actions-are-live')}
           </span>
           <span class="sr-only" role="status" aria-live="polite">${live ? t('card-editor.studio.preview-actions-are-live') : ''}</span>
-          <button type="button" class="icon-btn" aria-label=${t('card-editor.studio.undo-ctrl-z')} title=${t('card-editor.studio.undo-ctrl-z')}
+          <button type="button" class="bar-btn" aria-label=${t('card-editor.studio.undo-ctrl-z')} title=${t('card-editor.studio.undo-ctrl-z')}
             ?disabled=${live || !sm.canUndo()} @click=${() => sm.undo()}><ha-icon icon="mdi:undo"></ha-icon></button>
-          <button type="button" class="icon-btn" aria-label=${t('card-editor.studio.redo-ctrl-y')} title=${t('card-editor.studio.redo-ctrl-y')}
+          <button type="button" class="bar-btn" aria-label=${t('card-editor.studio.redo-ctrl-y')} title=${t('card-editor.studio.redo-ctrl-y')}
             ?disabled=${live || !sm.canRedo()} @click=${() => sm.redo()}><ha-icon icon="mdi:redo"></ha-icon></button>
-          <button type="button" class="btn btn-primary btn-sm" @click=${this._close}>
-            <ha-icon icon="mdi:check"></ha-icon>${t('card-editor.studio.done')}
-          </button>
-          <button
-            type="button"
-            class="icon-btn layers-toggle"
-            aria-label=${t('card-editor.studio.layers-2')}
-            title=${t('card-editor.studio.layers-2')}
-            aria-controls="layers"
-            aria-expanded=${this._layersOpen ? 'true' : 'false'}
-            ?hidden=${live}
-            @click=${this._toggleLayers}
-          >
-            <ha-icon icon="mdi:layers-outline"></ha-icon>
-          </button>
-          <button type="button" class="icon-btn drawer-toggle" aria-label=${t('card-editor.studio.inspector-panel')} title=${t('card-editor.studio.inspector-panel')}
-            aria-controls="inspector" aria-expanded=${this._frame?.drawerOpen ? 'true' : 'false'} ?hidden=${live} @click=${this._toggleDrawer}>
-            <ha-icon icon="mdi:tune-variant"></ha-icon>
+          <button type="button" class="bar-btn is-primary" @click=${this._close}>
+            <ha-icon icon="mdi:check"></ha-icon><span class="lbl">${t('card-editor.studio.done')}</span>
           </button>
         </div>
       </div>
@@ -595,7 +630,6 @@ export class Studio extends LitElement {
     const mode: EditorMode = s?.editorMode === 'yaml' ? 'yaml' : 'form';
     const mods = s ? countModules(s.config) : 0;
     const live = this._live;
-    const lips = this._lips;
 
     return html`
       <dialog
@@ -618,14 +652,19 @@ export class Studio extends LitElement {
                 .selectionLabel=${this._selectionLabel(s)}
                 .measure=${this._measure(mode)}
                 .rulers=${mode === 'form' || live}
-                @mc-frame-drawer=${() => this.requestUpdate()}
+                toggles
+                ?toggles-disabled=${live}
+                .toggleIcons=${this._toggleIcons}
+                .startOpen=${this._layersOpen}
+                .empty=${!s.selectedPath && !s.selectedFlow}
+                @mc-frame-start=${this._onFrameStart}
+                @mc-frame-slide=${this._onFrameSlide}
                 @mc-frame-modified=${(e: CustomEvent<{ on: boolean }>) => { this._modifiedOnly = e.detail.on; }}
                 @mc-canvas-measure=${this._onCanvasMeasure}
                 @pointerdown=${this._stageCapture}
               >
                 ${this._renderTopbar(s, mode)}
-                <nav slot="start" class="layers" id="layers" aria-label=${t('card-editor.studio.layers-panel')} ?hidden=${!this._layersOpen} ?inert=${!this._layersOpen}
-                  data-lip=${lips.state('layers')} data-dir=${lips.dir}>
+                <nav slot="start" class="layers" id="layers" aria-label=${t('card-editor.studio.layers-panel')} >
                   <div class="panel-title">
                     <h2>${t('card-editor.studio.layers-2')}</h2>
                     <span class="chip is-count">${t('card-editor.studio.mods', { mods })}</span>
@@ -767,6 +806,18 @@ export class Studio extends LitElement {
       .live-chip[hidden] {
         display: none;
       }
+      .bar-seg {
+        border: 0;
+        box-shadow: 0 0 0 1px var(--bp-line);
+      }
+      .bar-seg[hidden] {
+        display: none;
+      }
+      .bar-seg > .bar-btn[aria-selected='true'],
+      .bar-seg > .bar-btn[aria-checked='true'] {
+        background: var(--bp-acc-soft, var(--mc-accent-tint));
+        color: var(--bp-acc, var(--mc-accent-ink));
+      }
       mc-template-bar.dim,
       .mode button:disabled {
         opacity: 0.5;
@@ -808,6 +859,15 @@ export class Studio extends LitElement {
         border-radius: 4px;
         background: var(--mc-surface-2);
       }
+      /* Done keeps the accent fill; size, icon and focus ring come from the shared bar button */
+      .bar-btn.is-primary,
+      .bar-btn.is-primary:hover {
+        background: var(--mc-accent-fill);
+        color: var(--mc-on-accent);
+      }
+      .bar-btn.is-primary:hover {
+        box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.1);
+      }
       .bar-row {
         display: flex;
         flex-wrap: wrap;
@@ -820,8 +880,15 @@ export class Studio extends LitElement {
       .bar-row > * {
         flex: none;
       }
+      @media (min-width: 700px) {
+        .bar-row {
+          flex-wrap: nowrap;
+        }
+      }
       .bar-row > .spacer {
         flex: 1 1 0;
+        /* a closed-up spacer must not add its two flex gaps to the bar's 8 px */
+        margin-inline: -4px;
       }
       .layers {
         box-sizing: border-box;
@@ -862,21 +929,6 @@ export class Studio extends LitElement {
         border-radius: var(--mc-radius-lg);
         overflow: hidden;
       }
-      .drawer-toggle[hidden],
-      .layers-toggle[hidden] {
-        display: none;
-      }
-      /* the opener keeps its icon on one row at any width */
-      .bar-row .layers-toggle:not([hidden]) {
-        display: inline-flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        inline-size: auto;
-        min-inline-size: 36px;
-        flex-wrap: nowrap;
-        padding-inline: 6px;
-      }
       /* on a phone the name and template chip drop to their own line instead of running off the right edge */
       @media (max-width: 600px) {
         .bar-row > .grp:first-child {
@@ -887,8 +939,17 @@ export class Studio extends LitElement {
           display: none;
         }
       }
-      @media (max-width: 900px) {
-        .preview-toggle .lbl {
+      /* below the label width the bar keeps one line: text goes out of sight, the accessible names stay */
+      @media (max-width: 999px) {
+        .studio-title {
+          display: none;
+        }
+        .title strong {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .bar-btn .lbl {
           position: absolute;
           width: 1px;
           height: 1px;
@@ -898,6 +959,21 @@ export class Studio extends LitElement {
         }
         .live-chip {
           white-space: nowrap;
+        }
+      }
+      /* one line from a tablet up: the card name takes the spare width, so every gap between controls stays 8 px */
+      @media (min-width: 700px) and (max-width: 999px) {
+        .bar-row > .spacer {
+          display: none;
+        }
+        .bar-row > .grp:first-child,
+        .bar-row > .grp:first-child .title {
+          flex: 1 1 auto;
+          flex-wrap: nowrap;
+        }
+        .title strong {
+          flex: 1 1 0;
+          min-inline-size: 4ch;
         }
       }
     `,

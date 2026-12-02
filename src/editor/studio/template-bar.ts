@@ -66,7 +66,7 @@ export class TemplateBar extends LitElement {
               aria-expanded=${this._menuOpen ? 'true' : 'false'}
               @click=${this._toggleMenu}
             >
-              <ha-icon icon="mdi:link-variant-off"></ha-icon>${t('card-editor.template-bar.no-template')}<ha-icon icon="mdi:chevron-down"></ha-icon>
+              <ha-icon icon="mdi:link-variant-off"></ha-icon><span class="lbl">${t('card-editor.template-bar.no-template')}</span><ha-icon icon="mdi:chevron-down"></ha-icon>
             </button>
           </div>
           ${this._menuOpen
@@ -185,6 +185,9 @@ export class TemplateBar extends LitElement {
       .tpl-text .chip:has(.nm) {
         padding-block: 3px;
       }
+      :host([compact]) .tpl-text .chip.manage:has(.nm) {
+        padding-block: 0;
+      }
       .tpl-actions {
         display: flex;
         flex-wrap: wrap;
@@ -226,6 +229,37 @@ export class TemplateBar extends LitElement {
       }
       :host([compact]) .tpl-actions {
         margin-inline-start: 0;
+      }
+      /* In the studio top bar the template chip is a bar item: hit-size tall and wide, bar focus ring (FRAME_BAR_SPEC). */
+      :host([compact]) .manage {
+        box-sizing: border-box;
+        block-size: var(--bp-hit, 32px);
+        min-inline-size: var(--bp-hit, 32px);
+        padding-block: 0;
+      }
+      :host([compact]) .manage:focus-visible {
+        outline: var(--bp-focus-w, 2px) solid var(--bp-acc, currentColor);
+        outline-offset: var(--bp-focus-off, 2px);
+      }
+      :host([compact]) .manage .nm {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-inline-size: 16ch;
+      }
+      @media (max-width: 999px) {
+        :host([compact]) .manage .nm {
+          max-inline-size: 8ch;
+        }
+        /* the unlinked chip keeps its words for screen readers and shows its icons only */
+        :host([compact]) .manage .lbl {
+          position: absolute;
+          inline-size: 1px;
+          block-size: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
       }
       :host([compact]) .menu {
         width: 320px;
