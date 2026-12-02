@@ -129,7 +129,7 @@ const build = (kind, isProduction) => {
       ],
     },
     plugins: [
-      new webpack.DefinePlugin({ __MC_BUILD_VERSION__: JSON.stringify(buildVersion()) }),
+      new webpack.DefinePlugin({ __MC_BUILD_VERSION__: JSON.stringify(buildVersion()), __MC_STUDIO_RULER__: JSON.stringify(!isProduction) }),
       // dist/magic-card-manifest.js: the release and the logical -> hashed chunk file names (read by the card after a chunk failed)
       ...(isUtils ? [] : [new ManifestPlugin({ build: buildVersion() })]),
       // the OFL 1.1 text and copyright lines of the studio fonts (fonts/OFL.txt), preserved in the two chunks that carry the font data; magic-card.js gets none
