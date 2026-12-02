@@ -273,7 +273,7 @@ The preview does not show hover or tap styles. A tile without a picture is still
 When you report a problem, add your setup to the report.
 
 1. Open the card in the editor.
-2. Select **Copy my setup**, next to the look entry. The label changes to **Copied**.
+2. Select **Copy my setup**, next to the look entry. The label changes to **Copied**. The card version is shown just below the button.
 3. Paste into your bug report or forum post.
 
 The block lists your card and Magic Card Utils versions, the look and font names, and what loads when. Names are copied as you wrote them. Entity ids, web addresses and dashboard names are not copied, and nothing is sent anywhere. If your browser blocks copying, a text box shows the same text so you can copy it yourself. See [Copy my setup](documentation/support/copy-my-setup.md).
