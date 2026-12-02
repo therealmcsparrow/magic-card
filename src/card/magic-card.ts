@@ -40,6 +40,7 @@ import type { FxLayer, ResolvedAnimations, ResolvedV2 } from '../anim-studio/res
 import { animIfLoaded } from '../utils/anim-seam';
 import { hasAnimations } from '../utils/animation.needs';
 import { reducedMotion } from '../utils/reduced-motion';
+import { onMotionChange } from '../utils/motion-gate';
 import { loadRuntime, runtimeIfLoaded } from '../utils/anim-runtime-loader';
 import { loadParticles, particlesFailed, particlesIfLoaded } from '../utils/particles-loader';
 import { loadEditor } from '../utils/editor-loader';
@@ -297,6 +298,7 @@ export class MagicCard extends LitElement {
   /** A render met a design with animations before the `anim` chunk installed: one render-again callback per card is waiting. */
   private _animWait = false;
   /** Re-render on library changes; only once a custom animation was looked up. */
+  private _offMotion?: () => void;
   private _unsubLibrary?: () => void;
   /** Custom sequences of the shadow root, by element (src/card/sequence-player.ts). */
   private readonly _sequences = new Map<Element, SequencePlayer>();
@@ -665,6 +667,12 @@ export class MagicCard extends LitElement {
     trackHost(this);
     // a chunk failed or recovered: render again (the notice, or the feature)
     this._offChunks = onChunkChange(() => this.requestUpdate());
+    // the v2 runtime and particles read reduced motion at render: a flip needs a render
+    let reduced = reducedMotion();
+    this._offMotion = onMotionChange((s) => {
+      if (s.reduced !== reduced) this.requestUpdate();
+      reduced = s.reduced;
+    });
     this.addEventListener('mc-request-update', this._boundRequestUpdate);
     this.addEventListener('pointerdown', this._onTapAnimations);
     this._templates.hostConnected();
@@ -926,6 +934,8 @@ export class MagicCard extends LitElement {
     super.disconnectedCallback();
     untrackHost(this);
     this._offChunks?.();
+    this._offMotion?.();
+    this._offMotion = undefined;
     this.removeEventListener('mc-request-update', this._boundRequestUpdate);
     this.removeEventListener('pointerdown', this._onTapAnimations);
     this._templates.hostDisconnected();
@@ -1614,7 +1624,6 @@ export class MagicCard extends LitElement {
       return;
     }
     const root = this.renderRoot as ShadowRoot;
-    const reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const lookup = (id: string): AnimationDoc | undefined => animIfLoaded()?.animationLibrary.custom(id, this._resolvedConfig ?? this._config);
     const seen = new Set<HTMLElement>();
     for (const el of root.querySelectorAll<HTMLElement>('[data-mc-v2]')) {
@@ -1628,7 +1637,7 @@ export class MagicCard extends LitElement {
           hass: this.hass,
           stateObj: own ? e.stateObj : job.stateObj,
           entityId: own ? e.entityId : job.entityId,
-          reducedMotion,
+          reducedMotion: reducedMotion(),
           shadowRoot: root,
           run: e.run,
           timing: e.timing,

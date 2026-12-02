@@ -19,6 +19,8 @@ const fixed = new WeakSet<Element>();
 const uncounted = new WeakSet<Element>();
 /** <magic-card> hosts whose viewer pressed "Pause motion" (card-pause contract). */
 const paused = new WeakSet<Element>();
+/** Page-wide hold from the motion gate (hidden tab): pausable elements count as off screen, like in a paused card. */
+let held = false;
 
 /** Is `el` inside a paused card (parent and shadow-host walk)? */
 function inPausedCard(el: Element, only?: Element): boolean {
@@ -29,7 +31,7 @@ function inPausedCard(el: Element, only?: Element): boolean {
 }
 
 function report(el: Element, onScreen: boolean): void {
-  const shown = onScreen && (fixed.has(el) || !inPausedCard(el));
+  const shown = onScreen && (fixed.has(el) || (!held && !inPausedCard(el)));
   el.toggleAttribute('offscreen', !shown);
   listeners.get(el)?.(shown);
 }
@@ -101,6 +103,19 @@ export function setCardPaused(host: Element, on: boolean): void {
     else if (real.has(el)) report(el, real.get(el)!);
   }
 }
+
+/** Hold (or release) every pausable observed element; released ones report their last real intersection. */
+export function setMotionHold(on: boolean): void {
+  if (held === on) return;
+  held = on;
+  for (const el of tracked) {
+    if (fixed.has(el)) continue;
+    if (on) report(el, false);
+    else if (real.has(el)) report(el, real.get(el)!);
+  }
+}
+
+export const isMotionHeld = (): boolean => held;
 
 export const isCardPaused = (host: Element): boolean => paused.has(host);
 
