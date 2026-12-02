@@ -3819,21 +3819,33 @@
     "text": "Clear search",
     "hash": "3b7ea517"
   },
+  "anim-studio.preset-grid.motion-reduced-note": {
+    "text": "Motion: reduced. Previews stay still.",
+    "hash": "fc977aba"
+  },
   "anim-studio.preset-grid.no-presets-match-query": {
     "text": "No presets match \"{query}\".",
     "hash": "ad52fc1a"
+  },
+  "anim-studio.preset-grid.play-preview": {
+    "text": "Play preview",
+    "hash": "a3247032"
   },
   "anim-studio.preset-grid.plays-on-tap": {
     "text": "Plays on tap",
     "hash": "536da94f"
   },
-  "anim-studio.preset-grid.prefers-reduced-motion-reduce": {
-    "text": "(prefers-reduced-motion: reduce)",
-    "hash": "fce63bfb"
+  "anim-studio.preset-grid.quiet": {
+    "text": "Quiet",
+    "hash": "c0ebb7d6"
   },
-  "anim-studio.preset-grid.preview": {
-    "text": "Preview",
-    "hash": "324b134f"
+  "anim-studio.preset-grid.quiet-note": {
+    "text": "Quiet is on, so previews are off.",
+    "hash": "74237cac"
+  },
+  "anim-studio.preset-grid.stop-preview": {
+    "text": "Stop preview",
+    "hash": "178940d0"
   },
   "anim-studio.preset-grid.tap": {
     "text": "Tap",

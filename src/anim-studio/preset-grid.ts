@@ -4,6 +4,8 @@ import { editorTokens } from '../css/editor-system';
 import { editorPrimitives } from '../ui-kit/css/primitives';
 import { fold } from '../i18n/fold';
 import { locale, t as tl } from '../i18n/labels';
+import { motionState, onMotionChange, watchMotion } from '../utils/motion-gate';
+import { RovingFocus } from '../ui-kit/controllers/roving-focus';
 import { ANIMATION_GROUPS, ANIMATION_PRESETS, GROUP_LABELS, type AnimationGroup } from '../utils/animation-presets';
 import { CATALOGUE_GROUPS, type PresetPickDetail, type PresetTileSource } from '../contracts/preset-catalogue';
 import { docFromPreset } from './from-preset';
@@ -14,8 +16,8 @@ import { tileHass } from './tiles';
 import { t } from './i18n';
 
 // <mc-preset-grid> (module preset-tiles): one live mini card per PresetTileSource, grouped and filtered by `query`; emits
-// `preset-pick` ({ source }) on click, Enter or Space. A tile's card exists only while on screen; tap presets and heavy
-// scenes stay still until hover or focus; reduced motion keeps every tile still.
+// `preset-pick` ({ source }) on click, Enter or Space. A tile's card exists only while on screen. Every tile is still
+// until its preview button plays it (one at a time); the Quiet switch and reduced motion keep every tile still.
 
 export const PRESET_GRID_TAG = 'mc-preset-grid';
 export const PRESET_THUMB_TAG = 'mc-preset-thumb';
@@ -67,8 +69,6 @@ export const tileName = (s: PresetTileSource): string => (s.kind === 'builtin' ?
 export const tileGroup = (s: PresetTileSource): TileGroupName => (s.kind === 'builtin' ? s.group : s.entry.group);
 /** Tap presets: the "Tap" badge; they loop on hover in the tile. */
 export const tileTap = (s: PresetTileSource): boolean => s.kind === 'builtin' && s.tap;
-/** Still until hover or focus (P1-3). */
-export const tileStill = (s: PresetTileSource): boolean => (s.kind === 'builtin' ? s.tap || s.heavy : !!s.entry.heavy);
 
 /** Groups in display order: the built-in groups, then the catalogue's own ('Light & colour' is shared). */
 const GROUP_ORDER: TileGroupName[] = [...ANIMATION_GROUPS, ...CATALOGUE_GROUPS.filter((g) => !(ANIMATION_GROUPS as string[]).includes(g))];
@@ -131,8 +131,6 @@ export function previewMs(doc: AnimationDoc | undefined): number {
   const secs = typeof doc?.duration === 'number' ? doc.duration : 2;
   return Math.min(8000, Math.max(2500, Math.round(secs * 1000)));
 }
-
-const reducedQuery = (): MediaQueryList | undefined => (typeof window.matchMedia === 'function' ? window.matchMedia(t('anim-studio.preset-grid.prefers-reduced-motion-reduce')) : undefined);
 
 /** A config id from a tile key (`cat:candle-glow` -> `pt-cat-candle-glow`). */
 const previewId = (key: string): string => `pt-${key.toLowerCase().replace(/[^a-z0-9_-]/g, '-')}`.slice(0, 64);
@@ -251,101 +249,134 @@ export class PresetGrid extends LitElement {
   /** One line under the groups (e.g. the catalogue failed to load); empty: none. */
   @property() notice = '';
 
-  /** Tiles under the pointer or focused. */
-  @state() private _active = new Set<string>();
-  /** Still tiles playing one cycle from their badge. */
-  @state() private _previewing = new Set<string>();
-  @state() private _reduced = false;
+  /** The tile whose preview plays (at most one). */
+  @state() private _playing = '';
+  @state() private _quiet = false;
+  @state() private _reduced = motionState().reduced;
+  /** The tile that holds the one tab stop. */
+  @state() private _tab = '';
 
-  private _timers = new Map<string, ReturnType<typeof setTimeout>>();
-  private _mq?: MediaQueryList;
-  private _onMq = (): void => {
-    this._reduced = !!this._mq?.matches;
-  };
+  private _timer?: ReturnType<typeof setTimeout>;
+  private _unwatch?: () => void;
+  private _offMotion?: () => void;
+  private _roving = new RovingFocus({
+    items: 'button.pt',
+    orientation: 'both',
+    grid: true,
+    onMove: (el) => {
+      this._tab = el.dataset.preset ?? '';
+    },
+  });
 
   connectedCallback(): void {
     super.connectedCallback();
-    this._mq = reducedQuery();
-    this._reduced = !!this._mq?.matches;
-    this._mq?.addEventListener?.('change', this._onMq);
+    this._reduced = motionState().reduced;
+    this._offMotion = onMotionChange((s) => {
+      this._reduced = s.reduced;
+      if (s.reduced) this._stop();
+    });
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this._mq?.removeEventListener?.('change', this._onMq);
-    this._mq = undefined;
-    for (const t of this._timers.values()) clearTimeout(t);
-    this._timers.clear();
+    this._offMotion?.();
+    this._offMotion = undefined;
+    this._stop();
   }
 
-  private _set(which: '_active' | '_previewing', key: string, on: boolean): void {
-    const cur = this[which];
-    if (cur.has(key) === on) return;
-    const next = new Set(cur);
-    if (on) next.add(key);
-    else next.delete(key);
-    this[which] = next;
+  private _stop(): void {
+    clearTimeout(this._timer);
+    this._unwatch?.();
+    this._unwatch = undefined;
+    this._playing = '';
   }
 
-  private _preview(s: PresetTileSource, key: string): void {
-    clearTimeout(this._timers.get(key));
-    this._set('_previewing', key, true);
-    this._timers.set(
-      key,
-      setTimeout(() => {
-        this._timers.delete(key);
-        this._set('_previewing', key, false);
-      }, previewMs(tileDoc(s))),
-    );
+  /** Plays a tile's preview, or stops it when it already plays. A tile stops on a hidden tab and off screen too. */
+  private _toggle(s: PresetTileSource, key: string, cell: Element | null): void {
+    if (this._quiet || this._reduced) return;
+    const was = this._playing === key;
+    this._stop();
+    if (was) return;
+    this._playing = key;
+    this._timer = setTimeout(() => this._stop(), previewMs(tileDoc(s)));
+    if (cell) this._unwatch = watchMotion(cell, (run) => run || this._stop());
   }
+
+  private _setQuiet(): void {
+    this._quiet = !this._quiet;
+    if (this._quiet) this._stop();
+  }
+
+  private _keydown = (e: KeyboardEvent): void => {
+    const from = e.composedPath()[0] as HTMLElement | undefined;
+    if (from?.matches?.('button.pt')) this._roving.onKeydown(e);
+  };
 
   private _pick(source: PresetTileSource): void {
     this.dispatchEvent(new CustomEvent<PresetPickDetail>('preset-pick', { detail: { source }, bubbles: true, composed: true }));
   }
 
-  private _tile(s: PresetTileSource): TemplateResult {
+  private _tile(s: PresetTileSource, tabKey: string): TemplateResult {
     const key = tileKey(s);
     const name = tileName(s);
-    const still = tileStill(s);
     const tap = tileTap(s);
-    const play = !this._reduced && (!still || this._active.has(key) || this._previewing.has(key));
+    const on = this._playing === key;
+    const off = this._quiet || this._reduced;
+    const nameId = `n-${previewId(key)}`;
+    const why = this._reduced ? 'reduced-note' : this._quiet ? 'quiet-note' : undefined;
     return html`<li class="pt-cell">
       <button
         type="button"
         class="pt"
         data-preset=${key}
         title=${name}
+        tabindex=${key === tabKey ? 0 : -1}
         aria-description=${tap ? t('anim-studio.preset-grid.plays-on-tap') : nothing}
         @click=${() => this._pick(s)}
-        @pointerenter=${() => this._set('_active', key, true)}
-        @pointerleave=${() => this._set('_active', key, false)}
-        @focus=${() => this._set('_active', key, true)}
-        @blur=${() => this._set('_active', key, false)}
+        @focus=${() => (this._tab = key)}
       >
-        <mc-preset-thumb aria-hidden="true" .source=${s} .play=${play} .hass=${this.hass} .lookup=${this.lookup}></mc-preset-thumb>
-        <span class="nm">${name}</span>
+        <mc-preset-thumb aria-hidden="true" .source=${s} .play=${on} .hass=${this.hass} .lookup=${this.lookup}></mc-preset-thumb>
+        <span class="nm" id=${nameId}>${name}</span>
         ${tap ? html`<span class="chip is-count" aria-hidden="true">${t('anim-studio.preset-grid.tap')}</span>` : nothing}
       </button>
-      ${still && !this._reduced
-        ? html`<button type="button" class="pt-play" tabindex="-1" aria-hidden="true" title=${t('anim-studio.preset-grid.preview')} @click=${() => this._preview(s, key)}>
-            <ha-icon icon="mdi:play"></ha-icon>
-          </button>`
-        : nothing}
+      <button
+        type="button"
+        class="pt-play"
+        aria-label=${on ? t('anim-studio.preset-grid.stop-preview') : t('anim-studio.preset-grid.play-preview')}
+        aria-pressed=${on ? 'true' : 'false'}
+        aria-disabled=${off ? 'true' : nothing}
+        aria-describedby=${why ? `${nameId} ${why}` : nameId}
+        title=${name}
+        @click=${(e: Event) => this._toggle(s, key, (e.currentTarget as Element).closest('li'))}
+      >
+        <ha-icon icon=${on ? 'mdi:stop' : 'mdi:play'}></ha-icon>
+      </button>
     </li>`;
   }
 
   protected render(): TemplateResult {
     const groups = groupTiles(this.sources, this.query.trim());
+    const order = groups.flatMap((g) => g.tiles.map(tileKey));
+    const tabKey = order.includes(this._tab) ? this._tab : order[0];
     return html`
+      <div class="motion-bar">
+        <button type="button" class="quiet" role="switch" aria-checked=${this._quiet ? 'true' : 'false'} @click=${this._setQuiet}>
+          <span class="track" aria-hidden="true"></span>${t('anim-studio.preset-grid.quiet')}
+        </button>
+        ${this._quiet ? html`<span id="quiet-note" class="mn">${t('anim-studio.preset-grid.quiet-note')}</span>` : nothing}
+        ${this._reduced ? html`<span id="reduced-note" class="mn">${t('anim-studio.preset-grid.motion-reduced-note')}</span>` : nothing}
+      </div>
       ${groups.length
-        ? groups.map(
-            (g) => html`<section class="pg" role="group" aria-label=${groupLabel(g.group)}>
-              <h3>${groupLabel(g.group)} <span class="chip is-count">${g.tiles.length}</span></h3>
-              <ul class="grid" role="list">
-                ${g.tiles.map((s) => this._tile(s))}
-              </ul>
-            </section>`,
-          )
+        ? html`<div class="tiles" @keydown=${this._keydown}>
+            ${groups.map(
+              (g) => html`<section class="pg" role="group" aria-label=${groupLabel(g.group)}>
+                <h3>${groupLabel(g.group)} <span class="chip is-count">${g.tiles.length}</span></h3>
+                <ul class="grid" role="list">
+                  ${g.tiles.map((s) => this._tile(s, tabKey))}
+                </ul>
+              </section>`,
+            )}
+          </div>`
         : html`<div class="no-results">
             <p>${t('anim-studio.preset-grid.no-presets-match-query', { query: this.query })}</p>
             <button type="button" class="btn btn-text btn-sm no-results-clear" @click=${() => this.dispatchEvent(new CustomEvent('preset-clear-search', { bubbles: true, composed: true }))}>
@@ -415,9 +446,58 @@ export class PresetGrid extends LitElement {
       .pt:hover {
         border-color: color-mix(in srgb, var(--mc-accent) 60%, transparent);
       }
-      .pt:focus-visible {
+      .pt:focus-visible,
+      .pt-play:focus-visible,
+      .quiet:focus-visible {
         outline: 2px solid var(--mc-accent);
         outline-offset: 2px;
+      }
+      .motion-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 12px;
+        padding: 2px 2px 8px;
+        font-size: 0.8125rem;
+        color: var(--mc-text-2);
+      }
+      .quiet {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 28px;
+        padding: 0 4px;
+        border: 0;
+        background: none;
+        color: var(--mc-text);
+        font: inherit;
+        cursor: pointer;
+      }
+      .quiet .track {
+        position: relative;
+        width: 28px;
+        height: 16px;
+        border-radius: 9999px;
+        border: 1px solid var(--mc-field-border);
+        background: var(--mc-surface);
+      }
+      .quiet .track::after {
+        content: '';
+        position: absolute;
+        inset-block-start: 2px;
+        inset-inline-start: 2px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--mc-text-2);
+      }
+      .quiet[aria-checked='true'] .track {
+        background: var(--mc-accent);
+        border-color: var(--mc-accent);
+      }
+      .quiet[aria-checked='true'] .track::after {
+        inset-inline-start: 14px;
+        background: var(--mc-on-accent);
       }
       .nm {
         font-size: 0.8125rem;
@@ -432,8 +512,8 @@ export class PresetGrid extends LitElement {
         top: 12px;
         right: 12px;
         inset-inline: auto 12px;
-        width: 24px;
-        height: 24px;
+        width: 28px;
+        height: 28px;
         display: grid;
         place-items: center;
         padding: 0;
@@ -446,6 +526,15 @@ export class PresetGrid extends LitElement {
       }
       .pt-play:hover {
         border-color: var(--mc-field-border);
+      }
+      .pt-play[aria-pressed='true'] {
+        background: var(--mc-accent);
+        border-color: var(--mc-accent);
+        color: var(--mc-on-accent);
+      }
+      .pt-play[aria-disabled='true'] {
+        opacity: 0.5;
+        cursor: not-allowed;
       }
       .no-results {
         display: grid;

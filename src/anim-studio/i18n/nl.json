@@ -3819,21 +3819,33 @@
     "text": "Zoekopdracht wissen",
     "hash": "3b7ea517"
   },
+  "anim-studio.preset-grid.motion-reduced-note": {
+    "text": "Beweging: verminderd. Voorbeelden blijven stil.",
+    "hash": "fc977aba"
+  },
   "anim-studio.preset-grid.no-presets-match-query": {
     "text": "Geen voorinstellingen komen overeen met \"{query}\".",
     "hash": "ad52fc1a"
+  },
+  "anim-studio.preset-grid.play-preview": {
+    "text": "Voorbeeld afspelen",
+    "hash": "a3247032"
   },
   "anim-studio.preset-grid.plays-on-tap": {
     "text": "Speelt bij tikken",
     "hash": "536da94f"
   },
-  "anim-studio.preset-grid.prefers-reduced-motion-reduce": {
-    "text": "(prefers-reduced-motion: reduce)",
-    "hash": "fce63bfb"
+  "anim-studio.preset-grid.quiet": {
+    "text": "Rustig",
+    "hash": "c0ebb7d6"
   },
-  "anim-studio.preset-grid.preview": {
-    "text": "Voorbeeld",
-    "hash": "324b134f"
+  "anim-studio.preset-grid.quiet-note": {
+    "text": "Rustig staat aan, dus voorbeelden zijn uit.",
+    "hash": "74237cac"
+  },
+  "anim-studio.preset-grid.stop-preview": {
+    "text": "Voorbeeld stoppen",
+    "hash": "178940d0"
   },
   "anim-studio.preset-grid.tap": {
     "text": "Tikken",
