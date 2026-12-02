@@ -339,6 +339,14 @@
     "text": "De afbeelding wordt geopend…",
     "hash": "ea80ea6d"
   },
+  "image-animator.mc-image-animator.preview-paused": {
+    "text": "Voorbeeld gepauzeerd",
+    "hash": "580511c3"
+  },
+  "image-animator.mc-image-animator.preview-live": {
+    "text": "Voorbeeld live",
+    "hash": "0a50ff3d"
+  },
   "image-animator.mc-image-animator.save": {
     "text": "Opslaan",
     "hash": "1509f561"

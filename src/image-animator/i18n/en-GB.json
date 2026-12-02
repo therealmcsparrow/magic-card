@@ -471,6 +471,16 @@
     "note": "Status line in the image animator while the image loads from the library.",
     "max": 37
   },
+  "image-animator.mc-image-animator.preview-paused": {
+    "text": "Preview paused",
+    "note": "Spoken status when a side panel slides and the drawing preview holds still. Pairs with Preview live.",
+    "max": 24
+  },
+  "image-animator.mc-image-animator.preview-live": {
+    "text": "Preview live",
+    "note": "Spoken status when the side panel has stopped moving and the drawing preview runs again. Pairs with Preview paused.",
+    "max": 24
+  },
   "image-animator.mc-image-animator.save": {
     "text": "Save",
     "note": "Button in the image animator that saves the image and its animations to the library.",

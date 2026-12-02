@@ -80,9 +80,6 @@ export const animatorStyles = css`
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .bar .btn {
-    flex: none;
-  }
   .body {
     flex: 1 1 auto;
     min-block-size: 0;
@@ -102,6 +99,10 @@ export const animatorStyles = css`
     display: block;
     inline-size: 100%;
     block-size: 100%;
+  }
+  .stage[data-held] svg,
+  .stage[data-held] svg * {
+    animation-play-state: paused !important;
   }
   .stage [data-mc-picked] {
     outline: 2px dashed var(--mc-accent, currentColor);
@@ -160,8 +161,7 @@ export const animatorStyles = css`
   }
   .target:focus-visible,
   .effects button:focus-visible,
-  .ia-row :is(select, input, button):focus-visible,
-  .bar .btn:focus-visible {
+  .ia-row :is(select, input, button):focus-visible {
     outline: 2px solid var(--bp-acc, var(--mc-accent, currentColor));
     outline-offset: 2px;
   }
