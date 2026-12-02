@@ -4,6 +4,7 @@ import type { CopyFeedback, CopyFeedbackState } from '../../contracts/clipboard-
 import type { HomeAssistant } from '../../types';
 import { editorTokens } from '../../css/editor-system';
 import type { EditorStateManager } from '../state/editor-state';
+import { VERSION } from '../../version';
 import { t } from '../i18n';
 import { createClipboardPort } from './clipboard';
 import { createCopyFeedback } from './copy-state';
@@ -111,6 +112,7 @@ ${blocked
   ? html`<div class="fallback"><p class="reason" id=${REASON_ID}>${this._prepareFailed ? t('card-editor.setup-copy.failed') : t('card-editor.setup-copy.blocked')}</p>
 ${this._prepareFailed ? nothing : html`<textarea readonly rows="6" lang="en" spellcheck="false" aria-label=${t('card-editor.setup-copy.textarea-label')} aria-describedby=${REASON_ID} .value=${this._text} @focus=${this._selectAll}></textarea>`}</div>`
   : nothing}</div>
+<p class="ver">${t('card-editor.setup-copy.version', { version: VERSION })}</p>
 <div class="sr" role="status" aria-live="polite">${this._status}</div>
 </div>`;
   }
@@ -119,7 +121,7 @@ ${this._prepareFailed ? nothing : html`<textarea readonly rows="6" lang="en" spe
     editorTokens,
     css`
 :host { display: block; margin-bottom: 8px; }
-.box { display: grid; gap: 8px; align-content: start; width: 100%; min-height: 15rem; box-sizing: border-box; }
+.box { display: grid; gap: 8px; align-content: start; width: 100%; min-height: 17rem; box-sizing: border-box; }
 .copy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; justify-self: start; min-width: 15rem; min-height: 36px; padding: 0 16px; font: inherit; font-size: 0.875rem; font-weight: 500; white-space: nowrap; cursor: pointer; border-radius: var(--mc-radius, 8px); border: 1px solid var(--mc-field-border, var(--divider-color)); background: var(--mc-surface, var(--card-background-color)); color: var(--mc-text, var(--primary-text-color)); }
 .copy:hover { background: var(--mc-surface-2, var(--secondary-background-color)); }
 .copy ha-icon { --mdc-icon-size: 18px; }
@@ -132,7 +134,7 @@ ${this._prepareFailed ? nothing : html`<textarea readonly rows="6" lang="en" spe
 .label[data-off] { visibility: hidden; }
 .area { display: grid; }
 .area > * { grid-area: 1 / 1; }
-.helper, .reason { margin: 0; font-size: 0.8125rem; color: var(--mc-text-2); overflow-wrap: anywhere; }
+.helper, .reason, .ver { margin: 0; font-size: 0.8125rem; color: var(--mc-text-2); overflow-wrap: anywhere; }
 .helper[data-off] { visibility: hidden; }
 .fallback { display: grid; gap: 8px; align-content: start; }
 textarea { width: 100%; box-sizing: border-box; font-family: var(--code-font-family, monospace); font-size: 0.75rem; resize: none; padding: 8px; color: var(--primary-text-color); background: var(--mc-surface-2, var(--secondary-background-color)); border: 1px solid var(--secondary-text-color); border-radius: var(--mc-radius, 8px); }

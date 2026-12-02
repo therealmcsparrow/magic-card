@@ -7138,6 +7138,14 @@
     "note": "Accessible name of the read-only text box that holds the setup summary when the browser blocked copying.",
     "max": 32
   },
+  "card-editor.setup-copy.version": {
+    "text": "Magic Card version {version}",
+    "note": "Read-only line under Copy my setup showing the running card version. {version} is the release, for example 2026.11.11-beta.2; keep it unchanged and do not translate Magic Card.",
+    "max": 40,
+    "vars": {
+      "version": "The value that replaces version in the text."
+    }
+  },
   "card-editor.shape-editor.0-is-round-1-is-most-irregular": {
     "text": "0 is round, 1 is most irregular.",
     "note": "Helper text under the shape editor blob irregularity slider; explains the scale from round to most irregular.",

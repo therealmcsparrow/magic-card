@@ -5275,6 +5275,10 @@
     "text": "Setup-gegevens om te kopiëren",
     "hash": "8f22cff4"
   },
+  "card-editor.setup-copy.version": {
+    "text": "Magic Card-versie {version}",
+    "hash": "133bada3"
+  },
   "card-editor.shape-editor.0-is-round-1-is-most-irregular": {
     "text": "0 is rond, 1 is het meest onregelmatig.",
     "hash": "55dd25bf"
