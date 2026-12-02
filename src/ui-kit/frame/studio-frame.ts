@@ -48,6 +48,9 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   /** Attribute `empty`: nothing is selected, so the hints show. */
   @property({ type: Boolean, reflect: true }) empty = false;
 
+  /** Attribute `toggles-disabled`: both toggles stay focusable but do nothing, for a mode that keeps the sidebars closed. */
+  @property({ type: Boolean, reflect: true, attribute: 'toggles-disabled' }) togglesDisabled = false;
+
   @state() private _open = false;
   @state() private _sliding = false;
   @state() private _said = '';
@@ -66,6 +69,9 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   private _startWas = true;
   private _pend = new Map<FrameSide, { open: boolean; ready: boolean; timer: ReturnType<typeof setTimeout> | undefined }>();
   private _sayTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Frame and timer handles of 'end' events that wait for the commit paint. */
+  private _endFrames = new Set<number>();
+  private _endTimers = new Set<ReturnType<typeof setTimeout>>();
   private _detachRuler: (() => void) | null = null;
   private _observer: ResizeObserver | null = null;
   private _contentObserver: ResizeObserver | null = null;
@@ -117,6 +123,10 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     for (const r of this._pend.values()) clearTimeout(r.timer);
     this._pend.clear();
     clearTimeout(this._sayTimer);
+    for (const id of this._endFrames) window.cancelAnimationFrame(id);
+    for (const t of this._endTimers) clearTimeout(t);
+    this._endFrames.clear();
+    this._endTimers.clear();
     this._sliding = false;
     this._observer?.disconnect();
     this._observer = null;
@@ -313,7 +323,8 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     this.requestUpdate();
     if (!had && open) {
       void this.updateComplete.then(() => {
-        void (this.renderRoot.querySelector(`[data-bp="${side}"]`) as HTMLElement | null)?.offsetWidth;
+        const panel = this.renderRoot.querySelector(`[data-bp="${side}"]`);
+        if (panel) void getComputedStyle(panel).transform;
         rec.ready = true;
         this.requestUpdate();
       });
@@ -330,7 +341,20 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
       this._say(this.strings.previewLive ?? '');
     }
     this.requestUpdate();
-    void this.updateComplete.then(() => this._fire<FrameSlideChange>(FRAME_SLIDE_EVENT, { phase: 'end', side, open: rec.open }));
+    this._fireEndLater(side, rec.open);
+  }
+
+  /** 'end' goes out in its own task after the frame that commits the columns has painted. */
+  private _fireEndLater(side: FrameSide, open: boolean): void {
+    const frame = window.requestAnimationFrame(() => {
+      this._endFrames.delete(frame);
+      const timer = setTimeout(() => {
+        this._endTimers.delete(timer);
+        if (this.isConnected) this._fire<FrameSlideChange>(FRAME_SLIDE_EVENT, { phase: 'end', side, open });
+      }, 0);
+      this._endTimers.add(timer);
+    });
+    this._endFrames.add(frame);
   }
 
   private _slideEnd = (side: FrameSide) => (e: Event): void => {
@@ -346,9 +370,12 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     return r.open ? (r.ready ? 'in' : 'from') : 'out';
   }
 
-  private _toggleStart = (): void => this.setStartOpen(!this._wantStart(), 'user');
+  private _toggleStart = (): void => {
+    if (!this.togglesDisabled) this.setStartOpen(!this._wantStart(), 'user');
+  };
 
   private _toggleDrawer = (e: Event): void => {
+    if (this.togglesDisabled) return;
     if (this._open) this.closeDrawer('user');
     else this.openDrawer(e.currentTarget as HTMLElement, 'user');
   };
@@ -459,6 +486,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     const z = m && m.zoom > 0 ? m.zoom : 1;
     const step = m && m.grid > 0 ? m.grid * z : 0;
     const sheet = this._open && this.narrow;
+    const hint = this.narrow && this.empty && !this._open ? this.strings.emptyHint : undefined;
     const box = m && !m.origin ? `min-inline-size:${m.width * z}px;min-block-size:${m.height * z}px` : '';
     return html`<div data-bp="stage" data-rulers=${this.rulers ? 'on' : 'off'} ?inert=${sheet}>
       ${this.rulers
@@ -471,6 +499,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
           ${this._marks()}
         </div>
       </div>
+      ${hint ? html`<p class="stage-hint">${hint}</p>` : nothing}
       <div class="zoomrow">
         <div data-bp="zoom" role="group" aria-label=${this.strings.zoom} ?data-empty=${!this._has('zoom')}>
           <slot name="zoom" @slotchange=${this._onSlot}></slot>
@@ -511,7 +540,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   }
 
   private _sheet(): TemplateResult {
-    return html`<div id="bp-drawer" data-bp="sheet" class="panel" role="dialog" aria-modal="true" aria-labelledby="bp-sheet-title">
+    return html`<div id="bp-drawer" data-bp="sheet" class="panel" role="dialog" aria-modal="true" aria-labelledby="bp-sheet-title" ?hidden=${!this._open} ?inert=${!this._open}>
       <div class="head">
         <button type="button" class="ib" aria-label=${this.strings.close} title=${this.strings.close} @click=${() => this.closeDrawer('user')}>${glyph('left', 18)}</button>
         <h2 id="bp-sheet-title" title=${this.selectionLabel}>${this.selectionLabel}</h2>
@@ -525,7 +554,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     const label = (start ? this.strings.startToggle : this.strings.drawerToggle) ?? '';
     const icon = start ? this.toggleIcons?.start : this.toggleIcons?.drawer;
     const expanded = start ? this._wantStart() : this._open;
-    return html`<button type="button" class="bar-btn tgl" data-bp=${start ? 'toggle-start' : 'toggle-drawer'} aria-label=${label} title=${label}
+    return html`<button type="button" class="bar-btn tgl" data-bp=${start ? 'toggle-start' : 'toggle-drawer'} aria-label=${label} title=${label} aria-disabled=${ifDefined(this.togglesDisabled ? 'true' : undefined)}
       aria-expanded=${expanded ? 'true' : 'false'} aria-controls=${start ? 'bp-start' : 'bp-drawer'} @click=${start ? this._toggleStart : this._toggleDrawer}>
       <span class="ico" aria-hidden="true">${icon}</span>${this._width >= FRAME_TOGGLE_LABEL_MIN_PX ? html`<span class="lbl">${label}</span>` : nothing}
     </button>`;
@@ -548,7 +577,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
         ${this._stage()}
         ${narrow ? nothing : this._drawer()}
       </div>
-      ${sheet ? this._sheet() : nothing}
+      ${narrow ? this._sheet() : nothing}
       <div class="live" aria-live="polite" aria-atomic="true">${this._said}</div>
     </div>`;
   }

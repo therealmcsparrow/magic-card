@@ -106,6 +106,13 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     background: var(--bp-acc-soft, rgba(127, 127, 127, 0.14));
     color: var(--bp-acc, inherit);
   }
+  .bar-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .bar-btn[aria-disabled="true"]:hover {
+    background: none;
+  }
   .bar-btn:focus-visible {
     outline: var(--bp-focus-w, 2px) solid var(--bp-acc, currentColor);
     outline-offset: var(--bp-focus-off, 2px);
@@ -534,6 +541,24 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     display: none;
   }
 
+  [data-bp="sheet"][hidden] {
+    display: none;
+  }
+  /* A studio child never inherits the column widths a slide changes. */
+  ::slotted(*) {
+    --lw: initial;
+    --dw: initial;
+  }
+  .stage-hint {
+    position: absolute;
+    inset-inline: var(--bp-s-6);
+    inset-block-start: var(--bp-s-7);
+    margin: 0;
+    color: var(--bp-mute);
+    font-size: var(--bp-t-label);
+    text-align: center;
+    pointer-events: none;
+  }
   [data-bp="sheet"] {
     position: fixed;
     inset: 0;

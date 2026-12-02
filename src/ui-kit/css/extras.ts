@@ -381,6 +381,32 @@ export const kitTopbar: CSSResult = /* @__PURE__ */ css`
     inline-size: 18px;
     block-size: 18px;
   }
+  .bar-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .bar-btn[aria-disabled="true"]:hover {
+    background: none;
+  }
+  /* A segmented group in the top bar: segments touch and the group draws one track (FRAME_BAR_SPEC.segGap). */
+  .bar-seg {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    border: 1px solid var(--bp-line, var(--mc-divider));
+    border-radius: var(--bp-r-s, 6px);
+    overflow: hidden;
+  }
+  .bar-seg > .bar-btn {
+    block-size: var(--bp-hit, 32px);
+    min-inline-size: var(--bp-hit, 32px);
+    border-radius: 0;
+  }
+  .bar-seg > .bar-btn + .bar-btn {
+    border-inline-start: 1px solid var(--bp-line, var(--mc-divider));
+  }
 `;
 
 /** Panel headings: plain (.group-head in editorPrimitives) and the collapsible head that wraps .sector-btn. */

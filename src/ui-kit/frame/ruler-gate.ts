@@ -11,7 +11,7 @@ const BUILT_IN: boolean = typeof __MC_STUDIO_RULER__ !== 'undefined' && __MC_STU
  */
 export function attachRuler(frame: HTMLElement): () => void {
   if (!BUILT_IN) return () => {};
-  let on = false;
+  let on: boolean;
   try { on = localStorage.getItem('mc-studio-ruler') === '1'; } catch { on = false; }
   if (!on) return () => {};
   let stop = (): void => {};
