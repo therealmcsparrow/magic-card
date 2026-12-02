@@ -1,7 +1,7 @@
 // Contract: ui kit. Version 1.6.0. The card editor (src/editor/ + src/css/editor-system) is the base look; the kit
 // is extracted FROM it (single source), not designed in parallel, so every screen has the same look and feel.
 // Tags are `mc-ui-*`; `mc-*` alone is the namespace of the card's own elements such as mc-path-menu.
-// 1.6.0 (revision 8): studio frame 1.4.0, the `bar-btn` class for top bar buttons and the grid mode of RovingFocus.
+// 1.6.0 (revision 8): studio frame 1.4.0, the `bar-btn` and `bar-seg` classes for top bar buttons and the grid mode of RovingFocus.
 
 export * from './ui-kit-lips';
 export * from './studio-frame';
@@ -45,7 +45,7 @@ export const KIT_CLASSES = [
   'color', 'swatch', 'field-reset', 'check', 'switch', 'switch-row', 'chip', 'seg', 'tiles', 'tile',
   'group', 'group-head', 'sectors', 'sector', 'sector-btn', 'sector-body', 'rows', 'row',
   'toolbar', 'rail', 'topbar', 'notice', 'result-note', 'toast', 'empty', 'slider-row', 'menu', 'lip',
-  'bar-btn',
+  'bar-btn', 'bar-seg',
 ] as const;
 export type KitClass = (typeof KIT_CLASSES)[number];
 
@@ -55,6 +55,14 @@ export type KitClass = (typeof KIT_CLASSES)[number];
  * A studio sets no size, gap, padding or icon size on it.
  */
 export const KIT_BAR_BUTTON_CLASS = 'bar-btn';
+
+/**
+ * (1.6.0) `bar-seg`: a segmented control in the frame's `top` slot (one setting, two or more `bar-btn` segments). The rule
+ * lives in the `kitTopbar` part next to `bar-btn`: segments touch (FRAME_BAR_SPEC.segGap), the group draws one track
+ * with rounded ends, and the selected segment (aria-selected, aria-checked or aria-pressed true) gets the accent fill.
+ * A studio uses it in place of `seg` in the bar and sets no size, gap or padding on it.
+ */
+export const KIT_BAR_SEGMENT_CLASS = 'bar-seg';
 
 /**
  * (1.6.0) Extra option of RovingFocusOptions (src/ui-kit/controllers/roving-focus.ts). `grid: true` with
