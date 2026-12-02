@@ -1,84 +1,4 @@
 {
-  "shape-editor.lips.got-it": {
-    "text": "Got it",
-    "note": "Button that dismisses the hint about hidden editor panels.",
-    "max": 10
-  },
-  "shape-editor.lips.hide-noun-keys": {
-    "text": "Hide {noun} ({keys})",
-    "note": "Tooltip on a lip button. {noun} is the panel name (Inspector panel or Side panel), {keys} is its keyboard shortcut.",
-    "max": 35,
-    "vars": {
-      "keys": "The value that replaces keys in the text.",
-      "noun": "The value that replaces noun in the text."
-    }
-  },
-  "shape-editor.lips.inspector": {
-    "text": "inspector",
-    "note": "Lower-case word for the inspector panel, used inside a sentence as {noun}. Keep it lower case.",
-    "max": 15
-  },
-  "shape-editor.lips.inspector-panel": {
-    "text": "Inspector panel",
-    "note": "Name of the panel with the point and corner fields, used as {noun} or in {panels}. Same English as the studio label.",
-    "max": 25
-  },
-  "shape-editor.lips.panels-hidden": {
-    "text": "{panels} hidden",
-    "note": "Screen reader message after hiding panels. {panels} is the panel name or names, for example Side panel.",
-    "max": 25,
-    "vars": {
-      "panels": "The value that replaces panels in the text."
-    }
-  },
-  "shape-editor.lips.panels-shown": {
-    "text": "{panels} shown",
-    "note": "Screen reader message after showing panels. {panels} is the panel name or names, for example Side panel.",
-    "max": 25,
-    "vars": {
-      "panels": "The value that replaces panels in the text."
-    }
-  },
-  "shape-editor.lips.shortcut-keys": {
-    "text": "Shortcut: {keys}",
-    "note": "Tooltip line naming a keyboard shortcut. {keys} is the key combination, for example Ctrl+B. Keep key names as shown.",
-    "max": 30,
-    "vars": {
-      "keys": "The value that replaces keys in the text."
-    }
-  },
-  "shape-editor.lips.show-noun-keys": {
-    "text": "Show {noun} ({keys})",
-    "note": "Tooltip on a lip button. {noun} is the panel name (Inspector panel or Side panel), {keys} is its keyboard shortcut.",
-    "max": 35,
-    "vars": {
-      "keys": "The value that replaces keys in the text.",
-      "noun": "The value that replaces noun in the text."
-    }
-  },
-  "shape-editor.lips.side-panel": {
-    "text": "Side panel",
-    "note": "Name of the panel beside the canvas, with a capital S. Used as {noun} or in {panels}. Same English as the studio label.",
-    "max": 20
-  },
-  "shape-editor.lips.side-panel-2": {
-    "text": "side panel",
-    "note": "Lower-case word for the side panel, used inside a sentence as {noun}. Keep it lower case.",
-    "max": 20
-  },
-  "shape-editor.lips.some-panels-are-hidden-as-you-left-them": {
-    "text": "Some panels are hidden, as you left them. Use the arrows on the edges to show them.",
-    "note": "Hint in the shape studio when side panels are collapsed. Tells the user the edge arrows bring the panels back.",
-    "max": 135
-  },
-  "shape-editor.lips.the-noun-is-hidden-as-you-left-it-use": {
-    "text": "The {noun} is hidden, as you left it. Use the arrow on the edge to show it.",
-    "note": "Hint when one panel is hidden. {noun} is the lower-case panel name (inspector or side panel). Singular counterpart of the plural hint.",
-    "max": 120,
-    "vars": {
-      "noun": "The value that replaces noun in the text."
-    }
-  },
   "shape-editor.mc-shape-studio.a-shape-holds-up-to-max-points": {
     "text": "{max, plural, one {A shape holds up to # point.} other {A shape holds up to # points.}}",
     "note": "Message when the point limit is reached. {max} is the largest allowed number of points, a plain number.",
@@ -471,6 +391,11 @@
     "note": "Accessible name of the button that closes the inspector drawer or the settings sheet.",
     "max": 20
   },
+  "shape-editor.mc-shape-studio.frame-empty-hint": {
+    "text": "Pick a point or a corner to edit it.",
+    "note": "One quiet line in the inspector drawer of the shape studio while nothing has been picked yet; on a narrow window it also shows in the top corner of the stage.",
+    "max": 40
+  },
   "shape-editor.mc-shape-studio.frame-modified-only": {
     "text": "Modified only",
     "note": "Label of the switch that shows only the shape settings that differ from the shape as it was opened.",
@@ -486,10 +411,25 @@
     "note": "Accessible name of the pin button that keeps the inspector drawer open while you work on the stage.",
     "max": 28
   },
+  "shape-editor.mc-shape-studio.frame-preview-live": {
+    "text": "Preview live",
+    "note": "Said once by the screen reader live region when the stage is live again after a sidebar finished sliding.",
+    "max": 24
+  },
+  "shape-editor.mc-shape-studio.frame-preview-paused": {
+    "text": "Preview paused",
+    "note": "Said once by the screen reader live region when the stage is held while a sidebar slides in or out.",
+    "max": 20
+  },
   "shape-editor.mc-shape-studio.frame-settings": {
     "text": "Settings",
     "note": "Accessible name of the bar button that opens the inspector as a full-height sheet on a narrow window.",
     "max": 14
+  },
+  "shape-editor.mc-shape-studio.frame-start-hint": {
+    "text": "Start here",
+    "note": "Quiet start-here line above the side panel while nothing has been picked yet. The panel is narrow, so keep it short.",
+    "max": 20
   },
   "shape-editor.mc-shape-studio.frame-zoom": {
     "text": "Zoom",

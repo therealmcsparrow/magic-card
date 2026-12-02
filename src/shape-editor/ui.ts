@@ -1,6 +1,6 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import type { KitButtonOptions } from '../contracts/ui-kit';
-import { button, seg as kitSeg } from '../ui-kit';
+import { button, glyph, seg as kitSeg, type GlyphName } from '../ui-kit';
 
 // Small template helpers of the shape editor panels on the ui kit (ui-kit 1.0.0): a button, the segmented control and the number field.
 
@@ -11,7 +11,13 @@ export const btn = (label: string, onClick: (e: MouseEvent) => void, o: Partial<
 export const seg = <K extends string>(label: string, items: Array<[K, string]>, cur: K, pick: (k: K) => void, tab = false, full = true): TemplateResult =>
   kitSeg<K>({ role: tab ? 'tablist' : 'radiogroup', label, items: items.map(([value, text]) => ({ value, label: text })), value: cur, full, onChange: pick });
 
-export const r1 = (v: number): number => Math.round(v * 10) / 10;
+/** A button in the frame's top bar: the shared `bar-btn` class sizes it, so no studio rule does. It stays focusable while it cannot act. */
+export const barBtn = (o: KitButtonOptions & { primary?: boolean }): TemplateResult => {
+  const blocked = !!o.disabledReason;
+  return html`<button type="button" class=${o.primary ? 'bar-btn is-primary' : 'bar-btn'} aria-label=${o.iconOnly ? o.label : nothing} title=${o.disabledReason ?? (o.iconOnly ? o.label : nothing)} aria-disabled=${blocked ? 'true' : nothing} aria-haspopup=${o.haspopup ?? nothing} aria-expanded=${o.expanded === undefined ? nothing : String(o.expanded)} aria-controls=${o.controls ?? nothing} aria-keyshortcuts=${o.keys ?? nothing} @click=${(e: MouseEvent) => (blocked ? undefined : o.onClick(e))}>${o.glyph ? glyph(o.glyph as GlyphName, 18) : nothing}${o.iconOnly ? nothing : o.label}</button>`;
+};
+
+export const r1 =(v: number): number => Math.round(v * 10) / 10;
 
 export interface NumOpts {
   id?: string;

@@ -1,52 +1,4 @@
 {
-  "shape-editor.lips.got-it": {
-    "text": "Begrepen",
-    "hash": "5ad3dbd1"
-  },
-  "shape-editor.lips.hide-noun-keys": {
-    "text": "Verberg {noun} ({keys})",
-    "hash": "62432946"
-  },
-  "shape-editor.lips.inspector": {
-    "text": "inspector",
-    "hash": "98fe4422"
-  },
-  "shape-editor.lips.inspector-panel": {
-    "text": "Inspectorpaneel",
-    "hash": "20f92072"
-  },
-  "shape-editor.lips.panels-hidden": {
-    "text": "{panels} verborgen",
-    "hash": "8048104c"
-  },
-  "shape-editor.lips.panels-shown": {
-    "text": "{panels} getoond",
-    "hash": "755f1a3b"
-  },
-  "shape-editor.lips.shortcut-keys": {
-    "text": "Sneltoets: {keys}",
-    "hash": "2fc10998"
-  },
-  "shape-editor.lips.show-noun-keys": {
-    "text": "Toon {noun} ({keys})",
-    "hash": "7a362b14"
-  },
-  "shape-editor.lips.side-panel": {
-    "text": "Zijpaneel",
-    "hash": "c28cdd98"
-  },
-  "shape-editor.lips.side-panel-2": {
-    "text": "zijpaneel",
-    "hash": "faaafb22"
-  },
-  "shape-editor.lips.some-panels-are-hidden-as-you-left-them": {
-    "text": "Een paar panelen zijn verborgen, zoals je ze had achtergelaten. Gebruik de pijlen aan de randen om ze te tonen.",
-    "hash": "dab30b27"
-  },
-  "shape-editor.lips.the-noun-is-hidden-as-you-left-it-use": {
-    "text": "Verborgen, zoals je het had achtergelaten: {noun}. Gebruik de pijl aan de rand om het te tonen.",
-    "hash": "16ec095c"
-  },
   "shape-editor.mc-shape-studio.a-shape-holds-up-to-max-points": {
     "text": "{max, plural, one {Een vorm kan maximaal # punt hebben.} other {Een vorm kan maximaal # punten hebben.}}",
     "hash": "a3258886"
@@ -331,6 +283,10 @@
     "text": "Inspecteur sluiten",
     "hash": "5ac712f4"
   },
+  "shape-editor.mc-shape-studio.frame-empty-hint": {
+    "text": "Kies een punt of een hoek om te bewerken.",
+    "hash": "9869c3fa"
+  },
   "shape-editor.mc-shape-studio.frame-modified-only": {
     "text": "Alleen gewijzigd",
     "hash": "d5f0ab19"
@@ -343,9 +299,21 @@
     "text": "Houd inspecteur open",
     "hash": "a35fcfe5"
   },
+  "shape-editor.mc-shape-studio.frame-preview-live": {
+    "text": "Voorbeeld weer actief",
+    "hash": "0a50ff3d"
+  },
+  "shape-editor.mc-shape-studio.frame-preview-paused": {
+    "text": "Voorbeeld gepauzeerd",
+    "hash": "580511c3"
+  },
   "shape-editor.mc-shape-studio.frame-settings": {
     "text": "Instellingen",
     "hash": "74a883a0"
+  },
+  "shape-editor.mc-shape-studio.frame-start-hint": {
+    "text": "Begin hier",
+    "hash": "2adc964c"
   },
   "shape-editor.mc-shape-studio.frame-zoom": {
     "text": "Zoom",
