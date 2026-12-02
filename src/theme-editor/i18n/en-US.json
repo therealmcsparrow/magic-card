@@ -607,6 +607,14 @@
     "text": "Preview",
     "hash": "324b134f"
   },
+  "theme-editor.editor-view.preview-live": {
+    "text": "Preview live",
+    "hash": "0a50ff3d"
+  },
+  "theme-editor.editor-view.preview-paused": {
+    "text": "Preview paused",
+    "hash": "580511c3"
+  },
   "theme-editor.editor-view.read-only": {
     "text": "Read only",
     "hash": "8ac76735"

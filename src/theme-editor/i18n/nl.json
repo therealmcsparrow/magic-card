@@ -607,6 +607,14 @@
     "text": "Voorbeeld",
     "hash": "324b134f"
   },
+  "theme-editor.editor-view.preview-paused": {
+    "text": "Voorbeeld gepauzeerd",
+    "hash": "580511c3"
+  },
+  "theme-editor.editor-view.preview-live": {
+    "text": "Voorbeeld live",
+    "hash": "0a50ff3d"
+  },
   "theme-editor.editor-view.read-only": {
     "text": "Alleen-lezen",
     "hash": "8ac76735"

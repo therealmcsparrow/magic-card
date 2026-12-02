@@ -1,4 +1,4 @@
-import { LitElement, html, css, TemplateResult } from 'lit';
+import { LitElement, html, css, nothing, TemplateResult } from 'lit';
 import type { PropertyDeclarations } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { base } from './styles';
@@ -24,6 +24,7 @@ export class McteModeSwitch extends LitElement {
     value: {},
     kind: {},
     full: { type: Boolean },
+    bar: { type: Boolean },
   };
 
   label = '';
@@ -31,6 +32,8 @@ export class McteModeSwitch extends LitElement {
   value = '';
   kind: 'radiogroup' | 'tablist' = 'radiogroup';
   full = false;
+  /** In the studio top bar: a `bar-seg` group of `bar-btn` segments. */
+  bar = false;
 
   private _select(value: string, focus = false): void {
     if (value !== this.value) fire(this, 'mcte-change', { value });
@@ -54,11 +57,12 @@ export class McteModeSwitch extends LitElement {
 
   protected render(): TemplateResult {
     const tabs = this.kind === 'tablist';
-    return html`<div class="seg ${this.full ? 'full' : ''}" role=${this.kind} aria-label=${this.label} @keydown=${this._key}>
+    return html`<div class=${this.bar ? 'bar-seg' : `seg ${this.full ? 'full' : ''}`} role=${this.kind} aria-label=${this.label} @keydown=${this._key}>
       ${this.options.map((o) => {
         const on = o.value === this.value;
         return html`<button
           type="button"
+          class=${this.bar ? 'bar-btn' : nothing}
           data-value=${o.value}
           role=${tabs ? 'tab' : 'radio'}
           aria-checked=${ifDefined(tabs ? undefined : on ? 'true' : 'false')}
