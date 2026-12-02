@@ -1,8 +1,9 @@
-// Contract: card pause (viewer-side "Pause motion" button, WCAG 2.2.2). Version 2.1.0. A pause button per card
+// Contract: card pause (viewer-side "Pause motion" button, WCAG 2.2.2). Version 2.2.0. A pause button per card
 // stops every moving thing on the card. watchOffscreen and the pauseOffscreen directive take a `counted` option.
+// 2.2.0 adds the page-wide motion hold (setMotionHold, isMotionHeld) that the motion gate drives on a hidden tab.
 
-export const CARD_PAUSE_CONTRACT = '2.1.0';
-export const CARD_PAUSE_CONTRACT_REVISION = 7;
+export const CARD_PAUSE_CONTRACT = '2.2.0';
+export const CARD_PAUSE_CONTRACT_REVISION = 8;
 
 export type PauseButtonMode = 'auto' | 'always' | 'hidden';
 export type PauseButtonCorner = 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
@@ -46,4 +47,11 @@ export interface OffscreenPauseApi {
   motionCount(host: Element): number;
   /** Existing signature plus options; pausable and counted default to true. */
   watchOffscreen(el: Element, cb: (onScreen: boolean) => void, opts?: OffscreenWatchOptions): boolean;
+  /**
+   * (2.2.0) Page-wide hold. While on, every pausable observed element reports off screen (the `offscreen` attribute
+   * and its listener), like a paused card; turning it off re-reports each one with its last real intersection.
+   * Elements with `pausable: false` are not held. A no-op when the value does not change. Only the motion gate calls it.
+   */
+  setMotionHold(on: boolean): void;
+  isMotionHeld(): boolean;
 }
