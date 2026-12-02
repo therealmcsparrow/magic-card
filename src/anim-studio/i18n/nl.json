@@ -4983,6 +4983,10 @@
     "text": "Inspecteur sluiten",
     "hash": "5ac712f4"
   },
+  "anim-studio.studio.frame-empty-hint": {
+    "text": "Kies een laag of de animatie om te bewerken",
+    "hash": "230dde5e"
+  },
   "anim-studio.studio.frame-modified-only": {
     "text": "Alleen gewijzigd",
     "hash": "d5f0ab19"
@@ -4995,9 +4999,21 @@
     "text": "Inspecteur open houden",
     "hash": "a35fcfe5"
   },
+  "anim-studio.studio.frame-preview-live": {
+    "text": "Voorbeeld weer actief",
+    "hash": "0a50ff3d"
+  },
+  "anim-studio.studio.frame-preview-paused": {
+    "text": "Voorbeeld gepauzeerd",
+    "hash": "580511c3"
+  },
   "anim-studio.studio.frame-settings": {
     "text": "Instellingen",
     "hash": "74a883a0"
+  },
+  "anim-studio.studio.frame-start-hint": {
+    "text": "Begin hier: kies een laag.",
+    "hash": "03ee4451"
   },
   "anim-studio.studio.frame-zoom": {
     "text": "Zoom",

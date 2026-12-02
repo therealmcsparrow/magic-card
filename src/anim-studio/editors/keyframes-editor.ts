@@ -212,6 +212,10 @@ export class AnimKeyframesEditor extends LitElement {
     this._ro = undefined;
     this._bodyRo?.disconnect();
     this._bodyRo = undefined;
+    this._trackRo?.disconnect();
+    this._trackRo = undefined;
+    this._trackEl = undefined;
+    this._trackW = 0;
     this._unsubClip?.();
     this._endKeyPress();
     this.removeEventListener('touchmove', this._onTouchMove);
@@ -297,6 +301,7 @@ export class AnimKeyframesEditor extends LitElement {
       this._pendingFocus = undefined;
       el?.focus();
     }
+    this._watchTrack();
     const body = this.renderRoot.querySelector<HTMLElement>('.tl-body');
     if (body && !this._bodyRo && typeof ResizeObserver !== 'undefined') {
       this._bodyRo = new ResizeObserver(() => {
@@ -403,9 +408,29 @@ export class AnimKeyframesEditor extends LitElement {
     return ((clientX - r.left - 12) / (r.width - 24)) * 100;
   }
 
+  /** The track's width as the observer last saw it: a render reads this, never the layout. */
+  private _trackW = 0;
+  private _trackEl?: Element;
+  private _trackRo?: ResizeObserver;
+
+  private _watchTrack(): void {
+    const el = this.renderRoot.querySelector('.track, .ruler-track') ?? undefined;
+    if (el === this._trackEl || typeof ResizeObserver === 'undefined') return;
+    this._trackEl = el;
+    this._trackRo ??= new ResizeObserver((entries) => {
+      const w = entries[entries.length - 1]?.borderBoxSize?.[0]?.inlineSize ?? entries[entries.length - 1]?.contentRect.width ?? 0;
+      if (w && Math.abs(w - this._trackW) >= 0.5) {
+        this._trackW = w;
+        this.requestUpdate();
+      }
+    });
+    this._trackRo.disconnect();
+    if (el) this._trackRo.observe(el);
+  }
+
   private _pxPerPct(): number {
-    const r = this._trackRect();
-    return r && r.width > 24 ? (r.width - 24) / 100 : 6;
+    const w = this._trackW || this._trackRect()?.width || 0;
+    return w > 24 ? (w - 24) / 100 : 6;
   }
 
   /** Times a drag snaps to: the playhead and every shown key but `exclude`. */

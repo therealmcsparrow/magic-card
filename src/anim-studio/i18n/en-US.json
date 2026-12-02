@@ -4983,6 +4983,10 @@
     "text": "Close inspector",
     "hash": "5ac712f4"
   },
+  "anim-studio.studio.frame-empty-hint": {
+    "text": "Pick a layer or the animation to edit it",
+    "hash": "677dec8c"
+  },
   "anim-studio.studio.frame-modified-only": {
     "text": "Modified only",
     "hash": "d5f0ab19"
@@ -4995,9 +4999,21 @@
     "text": "Keep inspector open",
     "hash": "a35fcfe5"
   },
+  "anim-studio.studio.frame-preview-live": {
+    "text": "Preview live",
+    "hash": "0a50ff3d"
+  },
+  "anim-studio.studio.frame-preview-paused": {
+    "text": "Preview paused",
+    "hash": "580511c3"
+  },
   "anim-studio.studio.frame-settings": {
     "text": "Settings",
     "hash": "74a883a0"
+  },
+  "anim-studio.studio.frame-start-hint": {
+    "text": "Start here: pick a layer.",
+    "hash": "03ee4451"
   },
   "anim-studio.studio.frame-zoom": {
     "text": "Zoom",

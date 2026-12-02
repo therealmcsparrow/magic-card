@@ -7038,6 +7038,11 @@
     "note": "Accessible name of the button that closes the inspector drawer or the settings sheet.",
     "max": 20
   },
+  "anim-studio.studio.frame-empty-hint": {
+    "text": "Pick a layer or the animation to edit it",
+    "note": "One quiet line in the inspector drawer until something is picked after the editor opens.",
+    "max": 44
+  },
   "anim-studio.studio.frame-modified-only": {
     "text": "Modified only",
     "note": "Label of the switch that shows only the animation fields that differ from their starting values.",
@@ -7053,10 +7058,25 @@
     "note": "Accessible name of the pin button that keeps the inspector drawer open while you work on the stage.",
     "max": 28
   },
+  "anim-studio.studio.frame-preview-live": {
+    "text": "Preview live",
+    "note": "Said once by the screen reader live region when the stage plays again after a sidebar finished sliding.",
+    "max": 20
+  },
+  "anim-studio.studio.frame-preview-paused": {
+    "text": "Preview paused",
+    "note": "Said once by the screen reader live region when the stage is held while a sidebar slides in or out.",
+    "max": 20
+  },
   "anim-studio.studio.frame-settings": {
     "text": "Settings",
     "note": "Bar button on a narrow screen that opens the settings sheet with the inspector.",
     "max": 14
+  },
+  "anim-studio.studio.frame-start-hint": {
+    "text": "Start here: pick a layer.",
+    "note": "Quiet line at the top of the Layers column until something is picked after the editor opens.",
+    "max": 34
   },
   "anim-studio.studio.frame-zoom": {
     "text": "Zoom",
