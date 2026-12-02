@@ -4,6 +4,7 @@ import type { HomeAssistant, MagicCardConfig } from '../types';
 import { applyLook } from '../look-kit/index';
 import { googleFontsAllowed, loadConfigFonts } from '../utils/google-fonts';
 import { inertHass } from '../utils/inert-hass';
+import { motionState } from '../utils/motion-gate';
 import { t } from './i18n';
 import type { GalleryTile } from './store';
 
@@ -17,8 +18,6 @@ export interface Preview {
   open: boolean;
 }
 
-const matches = (query: string): boolean => typeof matchMedia === 'function' && matchMedia(query).matches;
-
 /** Applies the tile's look to a copy of the config; null when the tile has no parsed look. */
 export const buildPreview = (config: MagicCardConfig, tile: GalleryTile): Preview | null => {
   if (!tile.look) return null;
@@ -27,8 +26,8 @@ export const buildPreview = (config: MagicCardConfig, tile: GalleryTile): Previe
     tile,
     config: applied.config,
     summary: applied.summary,
-    paused: tile.animated && matches('(prefers-reduced-motion: reduce)'),
-    open: !matches('(max-width: 599px)'),
+    paused: tile.animated && motionState().reduced,
+    open: typeof innerWidth !== 'number' || innerWidth >= 600,
   };
 };
 
@@ -37,7 +36,7 @@ const shown = new WeakMap<Element, Preview['config']>();
 
 /** Hands the rendered card its config, the inert hass and the pause state; fonts load here, on preview only. */
 export const mountPreview = (root: ParentNode, p: Preview, hass: HomeAssistant): void => {
-  const card = root.querySelector('.card-wrap magic-card') as PreviewCard | null;
+  const card = root.querySelector('.stage .card-wrap magic-card') as PreviewCard | null;
   if (!card) return;
   if (shown.get(card) !== p.config) {
     shown.set(card, p.config);
@@ -52,6 +51,24 @@ export const mountPreview = (root: ParentNode, p: Preview, hass: HomeAssistant):
   }
   card.hass = inertHass(hass);
   card.previewPaused = p.paused;
+};
+
+/** Mounts the look of one playing tile into its thumbnail: an inert card, never paused. */
+export const mountTilePreview = (root: ParentNode, id: string, config: MagicCardConfig, tile: GalleryTile, hass: HomeAssistant): void => {
+  const card = root.querySelector(`.lg-tile[data-id="${CSS.escape(id)}"] .pv-live magic-card`) as PreviewCard | null;
+  if (!card || !tile.look) return;
+  const applied = applyLook(config, tile.look).config;
+  if (shown.get(card) !== config) {
+    shown.set(card, config);
+    try {
+      card.setConfig?.(applied);
+    } catch {
+      // an unreadable config leaves the card empty
+    }
+    loadConfigFonts(applied);
+  }
+  card.hass = inertHass(hass);
+  card.previewPaused = false;
 };
 
 /** Events a card raises to reach Home Assistant; the preview never lets one out. */

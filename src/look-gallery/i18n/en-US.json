@@ -147,6 +147,10 @@
     "text": "License: {spdx}",
     "hash": "515df804"
   },
+  "look-gallery.tile.play": {
+    "text": "Play preview: {name}",
+    "hash": "5ef6ad45"
+  },
   "look-gallery.tile.refused-section": {
     "text": "Not available ({count})",
     "hash": "976a69a0"
@@ -158,6 +162,10 @@
   "look-gallery.tile.report-label": {
     "text": "Tell the gallery owner about {name} (needs a GitHub account, opens in a new tab)",
     "hash": "a877263e"
+  },
+  "look-gallery.tile.stop": {
+    "text": "Stop preview: {name}",
+    "hash": "fee1dd64"
   },
   "look-gallery.window.back": {
     "text": "Back",
@@ -206,6 +214,18 @@
   "look-gallery.window.offline-title": {
     "text": "No looks to show",
     "hash": "cade3e99"
+  },
+  "look-gallery.window.quiet": {
+    "text": "Quiet",
+    "hash": "c0ebb7d6"
+  },
+  "look-gallery.window.quiet-note": {
+    "text": "Quiet is on. Previews stay still.",
+    "hash": "260d827c"
+  },
+  "look-gallery.window.reduced-note": {
+    "text": "Motion: reduced. Previews stay still.",
+    "hash": "fc977aba"
   },
   "look-gallery.window.report": {
     "text": "Tell the gallery owner",
