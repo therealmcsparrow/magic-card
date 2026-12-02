@@ -667,6 +667,15 @@ export const editorStyles: CSSResult[] = [
       border: 0;
       background: none;
     }
+    /* Done keeps the accent fill; size, icon and focus ring come from the shared bar button */
+    .ftop .bar-btn.is-primary,
+    .ftop .bar-btn.is-primary:hover {
+      background: var(--mc-accent-fill);
+      color: var(--mc-on-accent);
+    }
+    .ftop .bar-btn.is-primary:hover {
+      box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.1);
+    }
     .tabs [role='tab']:focus-visible {
       outline: 2px solid var(--mc-accent);
       outline-offset: 2px;

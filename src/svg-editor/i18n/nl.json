@@ -1239,6 +1239,22 @@
     "text": "Bijvoorbeeld mdi:lightbulb. Pictogrammen van Home Assistant en geïnstalleerde pictogrampakketten werken.",
     "hash": "0f42affd"
   },
+  "svg-editor.views.frame-empty-hint": {
+    "text": "Kies een laag om die te bewerken.",
+    "hash": "3c6f93c0"
+  },
+  "svg-editor.views.frame-preview-live": {
+    "text": "Voorbeeld weer actief",
+    "hash": "0a50ff3d"
+  },
+  "svg-editor.views.frame-preview-paused": {
+    "text": "Voorbeeld gepauzeerd",
+    "hash": "580511c3"
+  },
+  "svg-editor.views.frame-start-hint": {
+    "text": "Kies een gereedschap",
+    "hash": "d81dddae"
+  },
   "svg-editor.views.getting-big-tidy-reduces-precision-and": {
     "text": "Het wordt groot. Opruimen verlaagt de precisie en laat verborgen lagen vallen.",
     "hash": "a4433342"

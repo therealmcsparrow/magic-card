@@ -10,6 +10,7 @@ import { haWarns } from './ha';
 import { groupBlocked, layerTree, subject } from './layers';
 import { glyph, type GlyphName } from '../ui-kit/glyphs';
 import { button, chip, empty, field, notice, row, sectionHead, seg, switchRow, tiles, toolbar } from '../ui-kit/templates';
+import type { KitButtonOptions } from '../contracts/ui-kit';
 import { byId, isOff, round2, shapeBox, type Doc, type Paint, type Shape } from './model';
 import type { ImageUi } from './image-seam';
 import type { Banner, McSvgEditor } from './mc-svg-editor';
@@ -86,6 +87,26 @@ function btn(label: string, g: GlyphName | undefined, on: () => void, o: BtnOpts
     controls: o.controls,
     onClick: () => on(),
   });
+}
+
+/** A button in the frame's top bar: the shared `bar-btn` class sizes it, so no studio rule does. Same ARIA as the kit button; Done takes the accent fill. */
+function barBtn(o: KitButtonOptions & { primary?: boolean }): TemplateResult {
+  const blocked = !!o.disabledReason;
+  return html`<button
+    type="button"
+    class=${o.primary ? 'bar-btn is-primary' : 'bar-btn'}
+    aria-label=${o.iconOnly ? o.label : nothing}
+    title=${o.iconOnly ? o.label : nothing}
+    aria-pressed=${o.pressed === undefined ? nothing : String(o.pressed)}
+    aria-disabled=${blocked ? 'true' : nothing}
+    aria-haspopup=${o.haspopup ?? nothing}
+    aria-expanded=${o.expanded === undefined ? nothing : String(o.expanded)}
+    aria-controls=${o.controls ?? nothing}
+    aria-keyshortcuts=${o.keys ?? nothing}
+    @click=${(e: MouseEvent) => {
+      if (!blocked) o.onClick(e);
+    }}
+  >${o.glyph ? glyph(o.glyph as GlyphName, 18) : nothing}${o.iconOnly ? nothing : o.label}</button>`;
 }
 
 function numField(id: string, label: string, v: number | undefined, on: (n: number) => void, o: { field?: string; min?: number; max?: number; step?: number; disabled?: boolean; back?: () => void; hint?: string } = {}): TemplateResult {
@@ -229,6 +250,10 @@ function topBar(ed: McSvgEditor, tail = true): TemplateResult {
   const ro = !!img?.readOnly;
   const sm = ed.layout === 'stacked';
   const z = sm ? 'sm' : 'md';
+  // in the studio frame (no tail) every bar button is a shared bar-btn; the plain header keeps the kit buttons
+  const fr = tail === false;
+  const kb = (o: KitButtonOptions): TemplateResult => (fr ? barBtn(o) : button(o));
+  const ib = (label: string, g: GlyphName, on: () => void, o: BtnOpts = {}): TemplateResult => (fr ? barBtn({ label, glyph: g, iconOnly: true, disabledReason: o.disabled ? label : undefined, keys: o.keys, onClick: () => on() }) : btn(label, g, on, o));
   // narrow windows (and 200 % zoom): the title is read by screen readers only and secondary buttons keep their glyph and lose the word, so the bar needs two rows at most
   const tight = ed.layout === 'compact' || sm || ed.crowdW > 0;
   const image = ed.source.kind.startsWith('image');
@@ -236,9 +261,9 @@ function topBar(ed: McSvgEditor, tail = true): TemplateResult {
   const zone = o.error === 'over' ? ' is-error' : o.bytes >= 24 * 1024 ? ' is-warn' : '';
   const needLib = ed.libraryMissing && !ed.mcu;
   const chip_ = ed.savedLabel;
-  const exported = img ? img.slot('transfer', z, tight) : button({ label: t('svg-editor.views.export-import'), glyph: tight ? 'swapVertical' : undefined, iconOnly: tight, variant: 'secondary', size: z, haspopup: 'menu', expanded: ed.menu?.key === 'xfer', onClick: (e) => ed.xferMenu(e.currentTarget as HTMLElement) });
+  const exported = img ? img.slot('transfer', z, tight) : kb({ label: t('svg-editor.views.export-import'), glyph: tight ? 'swapVertical' : undefined, iconOnly: tight, variant: 'secondary', size: z, haspopup: 'menu', expanded: ed.menu?.key === 'xfer', onClick: (e) => ed.xferMenu(e.currentTarget as HTMLElement) });
   return html`<header class="topbar">
-    ${button({ label: t('svg-editor.views.close'), glyph: 'arrowLeft', variant: 'secondary', size: z, onClick: () => ed.back() })}
+    ${kb({ label: t('svg-editor.views.close'), glyph: 'arrowLeft', variant: 'secondary', size: z, onClick: () => ed.back() })}
     <h1 class=${tight ? 'title sr' : 'title'}>${image ? t('svg-editor.views.image-editor') : t('svg-editor.views.icon-editor')}</h1>
     ${edit
       ? ro
@@ -251,26 +276,25 @@ function topBar(ed: McSvgEditor, tail = true): TemplateResult {
             ${chip_ ? chip({ label: chip_, tone: chip_ === t('svg-editor.views.saved') ? undefined : 'warn' }) : nothing}
           </div>
           <span class="spacer"></span>
-          ${button({ label: t('svg-editor.views.start-from'), glyph: 'fileOutline', variant: 'secondary', size: z, iconOnly: tight, haspopup: 'dialog', onClick: (e) => ed.openStart(e.currentTarget as HTMLElement) })}
-          ${btn(t('svg-editor.views.undo'), 'undo', () => ed.undo(), { disabled: !ed.hist?.canUndo, keys: 'Control+Z', size: z })}${btn(t('svg-editor.views.redo'), 'redo', () => ed.redo(), { disabled: !ed.hist?.canRedo, keys: 'Control+Shift+Z', size: z })}
+          ${kb({ label: t('svg-editor.views.start-from'), glyph: 'fileOutline', variant: 'secondary', size: z, iconOnly: tight, haspopup: 'dialog', onClick: (e) => ed.openStart(e.currentTarget as HTMLElement) })}
+          ${ib(t('svg-editor.views.undo'), 'undo', () => ed.undo(), { disabled: !ed.hist?.canUndo, keys: 'Control+Z', size: z })}${ib(t('svg-editor.views.redo'), 'redo', () => ed.redo(), { disabled: !ed.hist?.canRedo, keys: 'Control+Shift+Z', size: z })}
           ${img
             ? html`${img.slot('canvas', z, tight)}${img.slot('reference', z, tight)}${exported}${img.slot('more', z, tight)}`
             : html`<span class=${`chip meter${zone}`} title=${t('svg-editor.views.size-of-the-icon-markup-in-your')}>${t('svg-editor.views.size-32-kb-c', { size: o.error === 'empty' ? 0 : kbOf(o.bytes), c: o.points })}${o.bytes >= 4096 && !zone && !tight ? html` · ${t('svg-editor.views.heavy-for-wall-tablets')}` : nothing}</span>
               ${exported}
-              ${ed.mcu ? nothing : html`<button type="button" data-act="save-library" class=${`btn btn-secondary${sm ? ' btn-sm' : ''}`} aria-disabled=${needLib ? 'true' : nothing} aria-describedby=${needLib ? 'lib-hint' : nothing} aria-keyshortcuts="Control+S" @click=${() => !needLib && ed.openSave()}>${t('svg-editor.views.save-to-library')}</button>`}
+              ${ed.mcu ? nothing : html`<button type="button" data-act="save-library" class=${fr ? 'bar-btn' : `btn btn-secondary${sm ? ' btn-sm' : ''}`} aria-disabled=${needLib ? 'true' : nothing} aria-describedby=${needLib ? 'lib-hint' : nothing} aria-keyshortcuts="Control+S" @click=${() => !needLib && ed.openSave()}>${t('svg-editor.views.save-to-library')}</button>`}
               ${needLib ? html`<span id="lib-hint" class="sr">${t('svg-editor.views.keep-your-own-icons-for-every-dashboard')}</span>` : nothing}`}
-          ${primary(ed, sm)}
-          ${tail === false ? button({ label: ed.narrow ? t('svg-editor.views.settings') : t('svg-editor.views.inspector'), glyph: 'information', iconOnly: true, size: z, expanded: ed.drawer, controls: 'drawer-body', haspopup: ed.narrow ? 'dialog' : undefined, onClick: (e) => (ed.drawer && !ed.narrow ? ed.frame?.closeDrawer() : ed.frame?.openDrawer(e.currentTarget as HTMLElement)) }) : nothing}
-          ${button({ label: t('svg-editor.views.shortcuts'), glyph: 'helpCircle', iconOnly: true, size: z, expanded: ed.dlg === 'help', controls: 'help-pop', keys: '?', onClick: () => (ed.dlg = ed.dlg === 'help' ? undefined : 'help') })}`
+          ${primary(ed, sm, fr)}
+          ${kb({ label: t('svg-editor.views.shortcuts'), glyph: 'helpCircle', iconOnly: true, size: z, expanded: ed.dlg === 'help', controls: 'help-pop', keys: '?', onClick: () => (ed.dlg = ed.dlg === 'help' ? undefined : 'help') })}`
       : nothing}
   </header>${edit && !ro && tail ? img?.barTail() : nothing}`;
 }
 
-/** Done (Save in the Magic Card Utils panel and for an image): stays focusable while it cannot act, with its reason read out. */
-function primary(ed: McSvgEditor, sm: boolean): TemplateResult {
+/** Done (Save in the Magic Card Utils panel and for an image), a bar button when `bar`: stays focusable while it cannot act, with its reason read out. */
+function primary(ed: McSvgEditor, sm: boolean, bar: boolean): TemplateResult {
   const img = ed.img;
   const why = img ? img.saveWhy : ed.mcu && !ed.doc.name.trim() ? t('svg-editor.views.give-the-icon-a-name') : ed.blockReason;
-  return html`<button type="button" class=${`btn btn-primary${sm ? ' btn-sm' : ''}`} aria-disabled=${why ? 'true' : nothing} aria-describedby=${why ? 'done-why' : nothing} aria-keyshortcuts=${img ? SAVE_KEY() : 'Control+Enter'} title=${why ?? nothing} @click=${() => ed.done()}>${glyph('check', 18)}${img || ed.mcu ? t('svg-editor.views.save') : t('svg-editor.views.done')}</button>
+  return html`<button type="button" class=${bar ? 'bar-btn is-primary' : `btn btn-primary${sm ? ' btn-sm' : ''}`} aria-disabled=${why ? 'true' : nothing} aria-describedby=${why ? 'done-why' : nothing} aria-keyshortcuts=${img ? SAVE_KEY() : 'Control+Enter'} title=${why ?? nothing} @click=${() => ed.done()}>${glyph('check', 18)}${img || ed.mcu ? t('svg-editor.views.save') : t('svg-editor.views.done')}</button>
     ${why ? html`<span id="done-why" class="sr">${why}</span>` : nothing}`;
 }
 
@@ -421,6 +445,9 @@ function startWindow(ed: McSvgEditor): TemplateResult {
 
 // ── workspace ──
 
+/** Glyphs of the frame's two sidebar toggles (tool rail and Inspector drawer). */
+const TOGGLE_ICONS = { start: glyph('vectorPolylineEdit', 18), drawer: glyph('tuneVariant', 18) };
+
 const TOOLS: Array<[Tool, GlyphName, string]> = [
   ['select', 'cursorDefault', 'V'],
   ['node', 'vectorPolylineEdit', 'A'],
@@ -498,12 +525,27 @@ function studioFrame(ed: McSvgEditor): TemplateResult {
   ed.gridBase ||= ed.grid;
   const sel = ed.selected;
   const b = ed.unionBox;
-  const strings: StudioFrameStrings = { pin: t('svg-editor.views.keep-the-inspector-open'), modifiedOnly: t('svg-editor.views.modified-only'), noneModified: t('svg-editor.views.nothing-modified'), close: t('svg-editor.views.close'), drawer: t('svg-editor.views.inspector'), zoom: t('svg-editor.views.zoom') };
+  const strings: StudioFrameStrings = {
+    pin: t('svg-editor.views.keep-the-inspector-open'),
+    modifiedOnly: t('svg-editor.views.modified-only'),
+    noneModified: t('svg-editor.views.nothing-modified'),
+    close: t('svg-editor.views.close'),
+    drawer: t('svg-editor.views.inspector'),
+    zoom: t('svg-editor.views.zoom'),
+    startToggle: t('svg-editor.views.tools'),
+    drawerToggle: ed.narrow ? t('svg-editor.views.settings') : t('svg-editor.views.inspector'),
+    previewPaused: t('svg-editor.views.frame-preview-paused'),
+    previewLive: t('svg-editor.views.frame-preview-live'),
+    emptyHint: t('svg-editor.views.frame-empty-hint'),
+    startHint: t('svg-editor.views.frame-start-hint'),
+  };
   const order = ed.img ? (['inspector', 'layers'] as const) : (['inspector', 'layers', 'library'] as const);
   const inspect = ed.tab === 'inspector';
   const empty = inspect && ed.modOnly && !Object.values(mods(ed)).some(Boolean);
+  // nothing picked yet on an opened drawing: the frame shows its one-line hint in the drawer until a layer is picked
+  const unpicked = inspect && !sel.length && !ed.pt && !ed.pointCtx && ed.doc.shapes.length > 0;
   const tabs = order.map((k) => html`<button type="button" role="tab" id=${`tab-${k}`} aria-selected=${aria(ed.tab === k)} aria-controls="drawer-body" tabindex=${ed.tab === k ? '0' : '-1'} @click=${() => ed.showTab(k)}>${k === 'layers' ? t('svg-editor.views.layers') : k === 'library' ? t('svg-editor.views.library') : t('svg-editor.views.inspector')}</button>`);
-  return html`<mc-ui-studio-frame studio=${ed.img ? 'image-editor' : 'icon-editor'} fixed-drawer edge-to-edge start-mode="rail" .scheme=${(ed.hass as { themes?: { darkMode?: boolean } } | undefined)?.themes?.darkMode ? 'dark' : 'light'} .strings=${strings}
+  return html`<mc-ui-studio-frame studio=${ed.img ? 'image-editor' : 'icon-editor'} fixed-drawer edge-to-edge start-mode="rail" toggles .toggleIcons=${TOGGLE_ICONS} .empty=${unpicked} .scheme=${(ed.hass as { themes?: { darkMode?: boolean } } | undefined)?.themes?.darkMode ? 'dark' : 'light'} .strings=${strings}
     .selectionLabel=${sel.length === 1 ? sel[0].name || t('svg-editor.views.layer') : sel.length ? t('svg-editor.views.c-shapes-selected', { c: sel.length }) : ed.doc.name || (ed.img ? t('svg-editor.views.image-editor') : t('svg-editor.views.icon-editor'))}
     .measure=${stageMeasure(ed, b)}
     @mc-frame-drawer=${(e: CustomEvent<FrameDrawerChange>) => (ed.drawer = e.detail.open)}
