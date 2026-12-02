@@ -1,13 +1,19 @@
 import { LitElement, html, nothing, svg, type PropertyValues, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import {
   UI_KIT_CONTRACT_REVISION, FRAME_DRAWER_EVENT, FRAME_MODIFIED_EVENT, FRAME_PIN_EVENT, FRAME_WIDE_MIN_PX,
   type FrameDrawerChange, type FrameDrawerReason, type FrameMeasure, type FrameModifiedChange, type FramePinChange,
   type FrameScheme, type FrameSlot, type FrameStudioId, type StudioFrameElement, type StudioFrameStrings,
 } from '../../contracts/ui-kit';
+import {
+  FRAME_SLIDE_EVENT, FRAME_START_EVENT, FRAME_TOGGLE_LABEL_MIN_PX,
+  type FrameSide, type FrameSlideChange, type FrameStartChange, type FrameToggleIcons,
+} from '../../contracts/studio-frame';
 import { kitBlueprint } from '../css/blueprint';
 import { glyph } from '../glyphs';
 import { frameStyles } from './frame-styles';
+import { attachRuler } from './ruler-gate';
 
 // <mc-ui-studio-frame> (contract studio-frame 1.0.0): top bar, rulers, grid stage, zoom pill and a drawer that pushes the stage or becomes a sheet.
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -34,7 +40,19 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   /** Attribute `edge-to-edge`: the stage content fills the whole stage, for a studio whose canvas pans and zooms itself. */
   @property({ type: Boolean, attribute: 'edge-to-edge', reflect: true }) edgeToEdge = false;
 
+  /** Attribute `toggles`: the frame renders both sidebar toggles in its bar and slides the sidebars. */
+  @property({ type: Boolean, reflect: true }) toggles = false;
+  @property({ attribute: false }) toggleIcons: FrameToggleIcons | undefined;
+  /** Attribute `start-open` (default true): whether the start column shows, with `toggles`. */
+  @property({ attribute: 'start-open', converter: { fromAttribute: (v: string | null) => v !== 'false' } }) startOpen = true;
+  /** Attribute `empty`: nothing is selected, so the hints show. */
+  @property({ type: Boolean, reflect: true }) empty = false;
+
   @state() private _open = false;
+  @state() private _sliding = false;
+  @state() private _said = '';
+  /** The start column as a sheet below the push breakpoint opens from the toggle only. */
+  @state() private _startNarrow = false;
   @state() private _pinned = false;
   @state() private _modified = false;
   @state() private _width = 0;
@@ -42,6 +60,13 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   @state() private _off = { x: 0, y: 0 };
 
   private _opener: HTMLElement | null = null;
+  /** What the grid columns use: they keep the old values until a slide commits. */
+  private _laidStart = false;
+  private _laidOpen = false;
+  private _startWas = true;
+  private _pend = new Map<FrameSide, { open: boolean; ready: boolean; timer: ReturnType<typeof setTimeout> | undefined }>();
+  private _sayTimer: ReturnType<typeof setTimeout> | undefined;
+  private _detachRuler: (() => void) | null = null;
   private _observer: ResizeObserver | null = null;
   private _contentObserver: ResizeObserver | null = null;
 
@@ -58,6 +83,11 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   private _remeasure(): void {
     const w = this.getBoundingClientRect().width;
     if (w > 0) this._width = w;
+  }
+
+  /** True between a slide's 'start' and 'end'. */
+  get sliding(): boolean {
+    return this._sliding;
   }
 
   get narrow(): boolean {
@@ -77,10 +107,17 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     });
     this._observer.observe(this);
     this._width = this.getBoundingClientRect().width;
+    this._detachRuler = attachRuler(this);
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
+    this._detachRuler?.();
+    this._detachRuler = null;
+    for (const r of this._pend.values()) clearTimeout(r.timer);
+    this._pend.clear();
+    clearTimeout(this._sayTimer);
+    this._sliding = false;
     this._observer?.disconnect();
     this._observer = null;
     this._contentObserver?.disconnect();
@@ -118,6 +155,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     }
     if (this._open) return;
     this._open = true;
+    this._begin('drawer', true);
     this._fire<FrameDrawerChange>(FRAME_DRAWER_EVENT, { open: true, reason });
     if (this.narrow) {
       void this.updateComplete.then(() => {
@@ -132,13 +170,16 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     if (!this._open) return;
     const inside = this._inDrawer(this._deepActive());
     this._open = false;
+    this._begin('drawer', false);
     this._fire<FrameDrawerChange>(FRAME_DRAWER_EVENT, { open: false, reason });
     const opener = this._opener;
     this._opener = null;
     if (reason === 'stage') return;
     // below the push breakpoint the bar, the start slot and the stage are inert until the sheet is gone, so focus waits for that render
+    const toggle = this.toggles ? this.renderRoot.querySelector<HTMLElement>('[data-bp="toggle-drawer"]') : null;
     const land = (): void => {
-      if (opener?.isConnected) opener.focus();
+      if (toggle && inside) toggle.focus();
+      else if (opener?.isConnected) opener.focus();
       else if (inside) this._topStops()[0]?.focus();
     };
     if (this.narrow) void this.updateComplete.then(land);
@@ -172,7 +213,14 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
 
   private _onKey = (e: KeyboardEvent): void => {
     if (e.key === 'Escape') {
-      if (e.defaultPrevented || !this._open || (!this.narrow && (this._pinned || this.fixedDrawer))) return;
+      if (e.defaultPrevented) return;
+      if (this.toggles && this._wantStart() && this._inStart(this._deepActive())) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.setStartOpen(false, 'escape');
+        return;
+      }
+      if (!this._open || (!this.narrow && (this._pinned || this.fixedDrawer))) return;
       e.preventDefault();
       e.stopPropagation();
       this.closeDrawer('escape');
@@ -189,15 +237,121 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     return a instanceof HTMLElement && a !== document.body ? a : null;
   }
 
-  /** True when the node sits in the drawer, the sheet or an element slotted into either. */
-  private _inDrawer(node: Node | null): boolean {
-    const own = this.renderRoot.querySelector('[data-bp="drawer"], [data-bp="sheet"]');
+  /** True when the node sits in the panel `sel` or an element slotted into one of `slots`. */
+  private _within(node: Node | null, sel: string, slots: string[]): boolean {
+    const own = this.renderRoot.querySelector(sel);
     for (let n: Node | null = node; n; n = n.parentNode ?? (n as ShadowRoot).host ?? null) {
       if (n === own) return true;
-      if (n instanceof HTMLElement && n.parentElement === this && (n.slot === 'drawer' || n.slot === 'drawer-actions')) return true;
+      if (n instanceof HTMLElement && n.parentElement === this && slots.includes(n.slot)) return true;
     }
     return false;
   }
+
+  /** True when the node sits in the drawer, the sheet or an element slotted into either. */
+  private _inDrawer(node: Node | null): boolean {
+    return this._within(node, '[data-bp="drawer"], [data-bp="sheet"]', ['drawer', 'drawer-actions']);
+  }
+
+  private _inStart(node: Node | null): boolean {
+    return this._within(node, '[data-bp="start"]', ['start']);
+  }
+
+  /** Whether the start column should show now (the studio keeps its own child without `toggles`). */
+  private _wantStart(): boolean {
+    if (!this._has('start')) return false;
+    if (!this.toggles) return true;
+    return this.narrow && this.startMode !== 'rail' ? this._startNarrow : this.startOpen;
+  }
+
+  /** Open or close the start sidebar (with `toggles`). */
+  setStartOpen(open: boolean, reason: FrameStartChange['reason'] = 'user'): void {
+    if (!this.toggles || !this._has('start') || this._wantStart() === open) return;
+    const inside = !open && this._inStart(this._deepActive());
+    if (this.narrow && this.startMode !== 'rail') this._startNarrow = open;
+    else this.startOpen = open;
+    this._fire<FrameStartChange>(FRAME_START_EVENT, { open, reason });
+    if (inside) this.renderRoot.querySelector<HTMLElement>('[data-bp="toggle-start"]')?.focus();
+  }
+
+  /** A slide needs toggles, a wide frame and a non-zero transition time (reduced motion makes it 0). */
+  private _slideMs(side: FrameSide): number {
+    if (!this.toggles || !this.hasUpdated || !this.isConnected || this.narrow) return 0;
+    const panel = this.renderRoot.querySelector(`[data-bp="${side}"]`);
+    if (!panel) return 0;
+    const t = getComputedStyle(panel).transitionDuration.split(',')[0]?.trim() ?? '';
+    const n = parseFloat(t);
+    if (!(n > 0)) return 0;
+    return t.endsWith('ms') ? n : n * 1000;
+  }
+
+  private _say(text: string): void {
+    clearTimeout(this._sayTimer);
+    this._said = text;
+    if (text) this._sayTimer = setTimeout(() => { this._said = ''; }, 2000);
+  }
+
+  /** Starts, or retargets, the slide of one sidebar: the panel moves over the stage while the columns keep their old values. */
+  private _begin(side: FrameSide, open: boolean): void {
+    const ms = this._slideMs(side);
+    const had = this._pend.get(side);
+    if (ms <= 0) {
+      if (had) this._endSlide(side);
+      return;
+    }
+    const wasSliding = this._pend.size > 0;
+    const rec = had ?? { open, ready: false, timer: undefined };
+    rec.open = open;
+    if (had) rec.ready = true;
+    clearTimeout(rec.timer);
+    rec.timer = setTimeout(() => this._endSlide(side), ms + 150);
+    this._pend.set(side, rec);
+    if (!wasSliding) {
+      this._sliding = true;
+      this._say(this.strings.previewPaused ?? '');
+    }
+    this._fire<FrameSlideChange>(FRAME_SLIDE_EVENT, { phase: 'start', side, open });
+    this.requestUpdate();
+    if (!had && open) {
+      void this.updateComplete.then(() => {
+        void (this.renderRoot.querySelector(`[data-bp="${side}"]`) as HTMLElement | null)?.offsetWidth;
+        rec.ready = true;
+        this.requestUpdate();
+      });
+    }
+  }
+
+  private _endSlide(side: FrameSide): void {
+    const rec = this._pend.get(side);
+    if (!rec) return;
+    clearTimeout(rec.timer);
+    this._pend.delete(side);
+    if (this._pend.size === 0) {
+      this._sliding = false;
+      this._say(this.strings.previewLive ?? '');
+    }
+    this.requestUpdate();
+    void this.updateComplete.then(() => this._fire<FrameSlideChange>(FRAME_SLIDE_EVENT, { phase: 'end', side, open: rec.open }));
+  }
+
+  private _slideEnd = (side: FrameSide) => (e: Event): void => {
+    if (e.target !== e.currentTarget || (e as TransitionEvent).propertyName !== 'transform') return;
+    this._endSlide(side);
+  };
+  private _startEnd = this._slideEnd('start');
+  private _drawerEnd = this._slideEnd('drawer');
+
+  private _slideAttr(side: FrameSide): string | undefined {
+    const r = this._pend.get(side);
+    if (!r) return undefined;
+    return r.open ? (r.ready ? 'in' : 'from') : 'out';
+  }
+
+  private _toggleStart = (): void => this.setStartOpen(!this._wantStart(), 'user');
+
+  private _toggleDrawer = (e: Event): void => {
+    if (this._open) this.closeDrawer('user');
+    else this.openDrawer(e.currentTarget as HTMLElement, 'user');
+  };
 
   /** Tab stops reached through shadow roots and slots, in document order. */
   private _stops(el: Element, out: HTMLElement[]): void {
@@ -250,6 +404,12 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
 
   protected willUpdate(changed: PropertyValues): void {
     if (changed.has('_width')) this.setAttribute('data-bp-w', this._size());
+    const want = this._wantStart();
+    if (this.hasUpdated && want !== this._startWas && !changed.has('_width')) this._begin('start', want);
+    this._startWas = want;
+    if (this.narrow) for (const side of [...this._pend.keys()]) this._endSlide(side);
+    if (!this._pend.has('start')) this._laidStart = want;
+    if (!this._pend.has('drawer')) this._laidOpen = this._open && !this.narrow;
     if (changed.has('startMode') && this.startMode === 'rail' && this.getAttribute('start-mode') !== 'rail') this.setAttribute('start-mode', 'rail');
   }
 
@@ -330,15 +490,17 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
 
   private _body(): TemplateResult {
     const empty = this._modified && !this._has('drawer');
+    const hint = this.empty ? this.strings.emptyHint : undefined;
     return html`<div class="body">
-      <slot name="drawer" @slotchange=${this._onSlot}></slot>
+      ${hint ? html`<p class="hint">${hint}</p>` : html`<slot name="drawer" @slotchange=${this._onSlot}></slot>`}
       <div class="none" role="status">${empty ? this.strings.noneModified : nothing}</div>
     </div>`;
   }
 
   private _drawer(): TemplateResult {
     const label = `${this.strings.drawer}: ${this.selectionLabel}`;
-    return html`<aside data-bp="drawer" class="panel" aria-label=${label} ?hidden=${!this._open} ?inert=${!this._open}>
+    const shown = this._laidOpen || this._pend.has('drawer');
+    return html`<aside id="bp-drawer" data-bp="drawer" class="panel" data-slide=${ifDefined(this._slideAttr('drawer'))} aria-label=${label} ?hidden=${this.toggles ? !shown : !this._open} ?inert=${!this._open} @transitionend=${this._drawerEnd}>
       <div class="head">
         <h2 title=${this.selectionLabel}>${this.selectionLabel}</h2>
         ${this.fixedDrawer ? nothing : html`<button type="button" class="ib" data-bp="pin" aria-label=${this.strings.pin} title=${this.strings.pin} aria-pressed=${this._pinned ? 'true' : 'false'} @click=${this._togglePin}>${PIN}</button>`}
@@ -349,7 +511,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   }
 
   private _sheet(): TemplateResult {
-    return html`<div data-bp="sheet" class="panel" role="dialog" aria-modal="true" aria-labelledby="bp-sheet-title">
+    return html`<div id="bp-drawer" data-bp="sheet" class="panel" role="dialog" aria-modal="true" aria-labelledby="bp-sheet-title">
       <div class="head">
         <button type="button" class="ib" aria-label=${this.strings.close} title=${this.strings.close} @click=${() => this.closeDrawer('user')}>${glyph('left', 18)}</button>
         <h2 id="bp-sheet-title" title=${this.selectionLabel}>${this.selectionLabel}</h2>
@@ -358,17 +520,36 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     </div>`;
   }
 
+  private _toggle(side: FrameSide): TemplateResult {
+    const start = side === 'start';
+    const label = (start ? this.strings.startToggle : this.strings.drawerToggle) ?? '';
+    const icon = start ? this.toggleIcons?.start : this.toggleIcons?.drawer;
+    const expanded = start ? this._wantStart() : this._open;
+    return html`<button type="button" class="bar-btn tgl" data-bp=${start ? 'toggle-start' : 'toggle-drawer'} aria-label=${label} title=${label}
+      aria-expanded=${expanded ? 'true' : 'false'} aria-controls=${start ? 'bp-start' : 'bp-drawer'} @click=${start ? this._toggleStart : this._toggleDrawer}>
+      <span class="ico" aria-hidden="true">${icon}</span>${this._width >= FRAME_TOGGLE_LABEL_MIN_PX ? html`<span class="lbl">${label}</span>` : nothing}
+    </button>`;
+  }
+
   render(): TemplateResult {
     const narrow = this.narrow;
     const sheet = this._open && narrow;
+    const tg = this.toggles;
+    const startShown = this._laidStart || this._pend.has('start');
+    const startHint = this.empty ? this.strings.startHint : undefined;
     return html`<div class="shell">
-      <div data-bp="bar" ?inert=${sheet}><slot name="top"></slot></div>
-      <div class="work" ?data-start=${this._has('start')} ?data-open=${this._open && !narrow} ?data-narrow=${narrow} ?data-rail=${this.startMode === 'rail'}>
-        <div data-bp="start" ?inert=${sheet}><slot name="start" @slotchange=${this._onSlot}></slot></div>
+      <div data-bp="bar" ?inert=${sheet}>
+        ${tg && this._has('start') ? this._toggle('start') : nothing}<slot name="top"></slot>${tg ? this._toggle('drawer') : nothing}
+      </div>
+      <div class="work" ?data-start=${this._laidStart} ?data-open=${this._laidOpen} ?data-narrow=${narrow} ?data-rail=${this.startMode === 'rail'}>
+        <div id="bp-start" data-bp="start" data-slide=${ifDefined(this._slideAttr('start'))} ?hidden=${tg && !startShown} ?inert=${sheet || (tg && !this._wantStart())} @transitionend=${this._startEnd}>
+          ${startHint ? html`<p class="start-hint">${startHint}</p>` : nothing}<slot name="start" @slotchange=${this._onSlot}></slot>
+        </div>
         ${this._stage()}
         ${narrow ? nothing : this._drawer()}
       </div>
       ${sheet ? this._sheet() : nothing}
+      <div class="live" aria-live="polite" aria-atomic="true">${this._said}</div>
     </div>`;
   }
 }
