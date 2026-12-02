@@ -53,6 +53,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
 
   @state() private _open = false;
   @state() private _sliding = false;
+  private _skipSync = false;
   @state() private _said = '';
   /** The start column as a sheet below the push breakpoint opens from the toggle only. */
   @state() private _startNarrow = false;
@@ -137,11 +138,16 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   protected firstUpdated(): void {
     this._remeasure();
     if (typeof ResizeObserver === 'undefined') return;
-    this._contentObserver = new ResizeObserver(() => this._syncOff());
+    this._contentObserver = new ResizeObserver(() => { if (!this._sliding) this._syncOff(); });
     for (const el of this.renderRoot.querySelectorAll('.field, .content')) this._contentObserver.observe(el);
   }
 
   protected updated(): void {
+    if (this._sliding) return;
+    if (this._skipSync) {
+      this._skipSync = false;
+      return;
+    }
     this._syncOff();
   }
 
@@ -326,7 +332,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
         const panel = this.renderRoot.querySelector(`[data-bp="${side}"]`);
         if (panel) void getComputedStyle(panel).transform;
         rec.ready = true;
-        this.requestUpdate();
+        if (this._pend.get(side) === rec && panel) panel.setAttribute('data-slide', 'in');
       });
     }
   }
@@ -340,6 +346,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
       this._sliding = false;
       this._say(this.strings.previewLive ?? '');
     }
+    this._skipSync = true;
     this.requestUpdate();
     this._fireEndLater(side, rec.open);
   }
@@ -348,6 +355,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   private _fireEndLater(side: FrameSide, open: boolean): void {
     const frame = window.requestAnimationFrame(() => {
       this._endFrames.delete(frame);
+      this._syncOff();
       const timer = setTimeout(() => {
         this._endTimers.delete(timer);
         if (this.isConnected) this._fire<FrameSlideChange>(FRAME_SLIDE_EVENT, { phase: 'end', side, open });
