@@ -10,6 +10,7 @@ Magic Card uses calendar versions: year, month and a release number within the m
 -   **Animated icons can follow the entity.** A glowing animated icon or catalogue preset has a **Follows entity** control. The glow then takes the entity's colour and brightness while it is active, and rests in the icon's own colours while it is off. On a light card the glow is deeper and has no halo. The entry stores `icon_follows: entity` and a `glow_theme` colour pair. See [Follows entity](documentation/design/quick-icon-animator.md#follows-entity).
 
 ### Changed
+-   **The card version shows under Copy my setup.** The card editor now has a plain "Magic Card version" line under the button, so you can read which release you run without copying the setup. See [Copy my setup](documentation/support/copy-my-setup.md).
 -   **Saving a new image never overwrites another one.** New images, copies and duplicates are saved create-only. If the id is taken, the card picks a free one and tries again, up to 3 times. This needs the matching Magic Card Utils. See [Saving a new image](documentation/sharing-safety/svg-allowlist.md#saving-a-new-image).
 
 ### Fixed

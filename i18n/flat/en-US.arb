@@ -10509,6 +10509,13 @@
     "x-max-length": 20,
     "x-source-hash": "b2242d31"
   },
+  "card-editor.action-editor.calls-the-service-on-entity-the-module": "Calls the service on {entity} (the module entity).",
+  "@card-editor.action-editor.calls-the-service-on-entity-the-module": {
+    "description": "Helper text for the Call service action when Use module entity is on. {entity} is the entity ID the module controls, for example light.kitchen; do not translate it. {entity}: The value that replaces entity in the text. Max 70 characters.",
+    "source_text": "Calls the service on {entity} (the module entity).",
+    "x-max-length": 70,
+    "x-source-hash": "94ba125d"
+  },
   "card-editor.action-editor.close-pop-up": "Close pop-up",
   "@card-editor.action-editor.close-pop-up": {
     "description": "Dropdown option that closes the Magic Card pop-up that is currently open. Max 20 characters.",
@@ -19797,6 +19804,13 @@
     "x-max-length": 32,
     "x-source-hash": "8f22cff4"
   },
+  "card-editor.setup-copy.version": "Magic Card version {version}",
+  "@card-editor.setup-copy.version": {
+    "description": "Read-only line under Copy my setup showing the running card version. {version} is the release, for example 2026.11.11-beta.2; keep it unchanged and do not translate Magic Card. {version}: The value that replaces version in the text. Max 40 characters.",
+    "source_text": "Magic Card version {version}",
+    "x-max-length": 40,
+    "x-source-hash": "133bada3"
+  },
   "card-editor.shape-editor.0-is-round-1-is-most-irregular": "0 is round, 1 is most irregular.",
   "@card-editor.shape-editor.0-is-round-1-is-most-irregular": {
     "description": "Helper text under the shape editor blob irregularity slider; explains the scale from round to most irregular. Max 55 characters.",
@@ -22667,6 +22681,118 @@
     "x-max-length": 30,
     "x-source-hash": "20a447db"
   },
+  "card-suggestions.index.appearance-on": "On",
+  "@card-suggestions.index.appearance-on": {
+    "description": "Name of a conditional appearance in a suggested card: how the card looks while its entity is on. Shown in the card editor's appearance list. Max 24 characters.",
+    "source_text": "On",
+    "x-max-length": 24,
+    "x-source-hash": "13001175"
+  },
+  "card-suggestions.index.battery": "Battery",
+  "@card-suggestions.index.battery": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a battery icon that fills with the charge. Max 24 characters.",
+    "source_text": "Battery",
+    "x-max-length": 24,
+    "x-source-hash": "dfcb7c16"
+  },
+  "card-suggestions.index.button": "Button",
+  "@card-suggestions.index.button": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a big round icon with the name under it, tap to switch. Max 24 characters.",
+    "source_text": "Button",
+    "x-max-length": 24,
+    "x-source-hash": "707eab0c"
+  },
+  "card-suggestions.index.camera": "Camera",
+  "@card-suggestions.index.camera": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a camera snapshot with its name. Max 24 characters.",
+    "source_text": "Camera",
+    "x-max-length": 24,
+    "x-source-hash": "03494b0d"
+  },
+  "card-suggestions.index.dimmer": "Dimmer",
+  "@card-suggestions.index.dimmer": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a light with a brightness slider. Max 24 characters.",
+    "source_text": "Dimmer",
+    "x-max-length": 24,
+    "x-source-hash": "12fca30f"
+  },
+  "card-suggestions.index.graph": "Graph",
+  "@card-suggestions.index.graph": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a sensor value with a 24-hour line graph. Max 24 characters.",
+    "source_text": "Graph",
+    "x-max-length": 24,
+    "x-source-hash": "32ab018f"
+  },
+  "card-suggestions.index.inside-now": "Inside now",
+  "@card-suggestions.index.inside-now": {
+    "description": "Caption under the current room temperature in the middle of a suggested thermostat card. Shown in capitals. Max 20 characters.",
+    "source_text": "Inside now",
+    "x-max-length": 20,
+    "x-source-hash": "cd026e54"
+  },
+  "card-suggestions.index.mini-player": "Mini player",
+  "@card-suggestions.index.mini-player": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a small pill-shaped media player. Max 24 characters.",
+    "source_text": "Mini player",
+    "x-max-length": 24,
+    "x-source-hash": "4ad4dcc6"
+  },
+  "card-suggestions.index.now-playing": "Now playing",
+  "@card-suggestions.index.now-playing": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a media player with album art, buttons and volume. Max 24 characters.",
+    "source_text": "Now playing",
+    "x-max-length": 24,
+    "x-source-hash": "0906bc70"
+  },
+  "card-suggestions.index.person": "Person",
+  "@card-suggestions.index.person": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a person's picture, name and where they are. Max 24 characters.",
+    "source_text": "Person",
+    "x-max-length": 24,
+    "x-source-hash": "6007db63"
+  },
+  "card-suggestions.index.slider": "Slider",
+  "@card-suggestions.index.slider": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a number entity with a slider to set it. Max 24 characters.",
+    "source_text": "Slider",
+    "x-max-length": 24,
+    "x-source-hash": "14f34284"
+  },
+  "card-suggestions.index.speed": "Speed",
+  "@card-suggestions.index.speed": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a fan with a speed slider. Max 24 characters.",
+    "source_text": "Speed",
+    "x-max-length": 24,
+    "x-source-hash": "c372fee9"
+  },
+  "card-suggestions.index.status": "Status",
+  "@card-suggestions.index.status": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a big icon and state, for example door open or closed. Max 24 characters.",
+    "source_text": "Status",
+    "x-max-length": 24,
+    "x-source-hash": "920e413c"
+  },
+  "card-suggestions.index.thermostat": "Thermostat",
+  "@card-suggestions.index.thermostat": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): the room temperature in a ring with the target below. Max 24 characters.",
+    "source_text": "Thermostat",
+    "x-max-length": 24,
+    "x-source-hash": "dd1eeb3c"
+  },
+  "card-suggestions.index.tile": "Tile",
+  "@card-suggestions.index.tile": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a compact card with icon, name and state in the dashboard's own colours. Max 24 characters.",
+    "source_text": "Tile",
+    "x-max-length": 24,
+    "x-source-hash": "6ea3c194"
+  },
+  "card-suggestions.index.value": "Value",
+  "@card-suggestions.index.value": {
+    "description": "Name of a suggested card look in Home Assistant's card picker (By entity tab): a big sensor value with its recent history drawn behind it. Max 24 characters.",
+    "source_text": "Value",
+    "x-max-length": 24,
+    "x-source-hash": "8e37953d"
+  },
   "card.bar-module.min-must-be-less-than-max": "Min must be less than max",
   "@card.bar-module.min-must-be-less-than-max": {
     "description": "Configuration error of the bar module. Min and max are the lowest and highest value of the bar. Same English as in the gauge, slider and spinbox modules. Max 45 characters.",
@@ -23027,6 +23153,13 @@
     "source_text": "Entity is required when using entity picture",
     "x-max-length": 75,
     "x-source-hash": "14f6e5a2"
+  },
+  "card.index.card-picker-description": "Build your own card from rows, columns and modules, with a visual editor, animations and themes.",
+  "@card.index.card-picker-description": {
+    "description": "Description of Magic Card in Home Assistant's card picker, under the card's name. One sentence that says what the card is for. A visual editor is the graphical editor, as opposed to YAML. Max 140 characters.",
+    "source_text": "Build your own card from rows, columns and modules, with a visual editor, animations and themes.",
+    "x-max-length": 140,
+    "x-source-hash": "8f326991"
   },
   "card.info-module.no-entity": "No entity",
   "@card.info-module.no-entity": {
@@ -23808,6 +23941,34 @@
     "source_text": "Style",
     "x-max-length": 10,
     "x-source-hash": "7e744141"
+  },
+  "icon-animator.follow-control.behaviour": "Behavior",
+  "@icon-animator.follow-control.behaviour": {
+    "description": "Label of the choice between a fixed animation and one that follows the linked entity. Max 12 characters.",
+    "source_text": "Behaviour",
+    "x-max-length": 12,
+    "x-source-hash": "12b98040"
+  },
+  "icon-animator.follow-control.fixed": "Fixed",
+  "@icon-animator.follow-control.fixed": {
+    "description": "Option: the icon animation always plays the same, whatever the entity does. Max 12 characters.",
+    "source_text": "Fixed",
+    "x-max-length": 12,
+    "x-source-hash": "1246fc93"
+  },
+  "icon-animator.follow-control.follows-entity": "Follows entity",
+  "@icon-animator.follow-control.follows-entity": {
+    "description": "Option: the icon animation follows the state, colour and brightness of the linked Home Assistant entity. Max 20 characters.",
+    "source_text": "Follows entity",
+    "x-max-length": 20,
+    "x-source-hash": "9eef6016"
+  },
+  "icon-animator.follow-control.help": "Fixed always plays the same. Follows entity glows in the entity's color and brightness while it is on, and rests while it is off.",
+  "@icon-animator.follow-control.help": {
+    "description": "Help text under the Fixed or Follows entity choice for a Glow or Quiet icon animation. Max 160 characters.",
+    "source_text": "Fixed always plays the same. Follows entity glows in the entity's colour and brightness while it is on, and rests while it is off.",
+    "x-max-length": 160,
+    "x-source-hash": "ecbc4d0e"
   },
   "icon-animator.follow-icon.animated-drawing": "Animated drawing",
   "@icon-animator.follow-icon.animated-drawing": {

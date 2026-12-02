@@ -4,7 +4,7 @@ When you report a problem, the first questions are usually the same: which card 
 
 ## Where the button is
 
-Open a card in the card editor. The **Copy my setup** button sits next to the look entry. It always shows, with or without Magic Card Utils.
+Open a card in the card editor. The **Copy my setup** button sits next to the look entry. It always shows, with or without Magic Card Utils. The card version is also shown as a plain line under the button, so you can read it without copying anything.
 
 1. Select **Copy my setup**.
 2. The label changes to **Copied**.
