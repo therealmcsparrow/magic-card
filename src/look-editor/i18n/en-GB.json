@@ -375,6 +375,16 @@
     "note": "Section heading above the ready-made look tiles for the flow line. A plural noun.",
     "max": 20
   },
+  "look-editor.element.preview-live": {
+    "text": "Preview live",
+    "note": "Said once by the screen reader live region after the sidebar has slid and the preview moves again. Short status, no full stop.",
+    "max": 30
+  },
+  "look-editor.element.preview-paused": {
+    "text": "Preview paused",
+    "note": "Said once by the screen reader live region when a sidebar slides and the preview stops moving. Short status, no full stop.",
+    "max": 30
+  },
   "look-editor.element.pulse": {
     "text": "Pulse",
     "note": "Option in the Motion button group: shapes swell and fade in place instead of travelling. Also used as part of a summary. A noun or verb of the effect, not a heartbeat.",
@@ -417,7 +427,7 @@
   },
   "look-editor.element.settings": {
     "text": "Settings",
-    "note": "Button in the top bar of a narrow look editor that opens the look settings as a sheet.",
+    "note": "Label of the top bar toggle that opens or closes the look settings; icon plus this word at wide widths.",
     "max": 15
   },
   "look-editor.element.shape": {
@@ -1008,6 +1018,16 @@
     "note": "Section heading above the ready-made look tiles for the slider. A plural noun.",
     "max": 20
   },
+  "look-editor.mc-slider-look-editor.preview-live": {
+    "text": "Preview live",
+    "note": "Said once by the screen reader live region after the sidebar has slid and the preview moves again. Short status, no full stop.",
+    "max": 30
+  },
+  "look-editor.mc-slider-look-editor.preview-paused": {
+    "text": "Preview paused",
+    "note": "Said once by the screen reader live region when a sidebar slides and the preview stops moving. Short status, no full stop.",
+    "max": 30
+  },
   "look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": {
     "text": "Replaces the stops with this many, spread from {min} to {max}.",
     "note": "Help text for a stop-count field. 'this many' refers to the number typed in that field. {min} and {max} are the slider's lowest and highest values (numbers).",
@@ -1047,7 +1067,7 @@
   },
   "look-editor.mc-slider-look-editor.settings": {
     "text": "Settings",
-    "note": "Button in the top bar of a narrow look editor that opens the look settings as a sheet.",
+    "note": "Label of the top bar toggle that opens or closes the look settings; icon plus this word at wide widths.",
     "max": 15
   },
   "look-editor.mc-slider-look-editor.shape": {

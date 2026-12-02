@@ -7,7 +7,7 @@ import { FLOW_SPIN_SHAPES } from '../../contracts/flow-look.needs';
 import { FLOW_LOOK_EDITOR_TAG, LOOK_UNDO_TOAST_MS, type FlowLookEditorElement, type FlowPreset } from '../../contracts/look-editor';
 import type { StudioFrameStrings, UiChoice, UiChoicePick, UiToastElement } from '../../contracts/ui-kit';
 import { editorSystem } from '../../css/editor-stack';
-import { kitNotice } from '../../ui-kit/css';
+import { kitNotice, kitTopbar } from '../../ui-kit/css';
 import { lazyChunks } from '../../utils/lazy-chunks';
 import { notice } from '../../ui-kit/templates';
 import { fieldReset } from '../../editor/components/field-reset';
@@ -49,6 +49,7 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
   static styles = [
     editorSystem,
     kitNotice,
+    kitTopbar,
     css`
       :host {
         display: block;
@@ -122,7 +123,9 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
   private _undoName?: string;
   private _before?: FlowConfig;
   private readonly _id = `mc-fle-${++uid}`;
-  private readonly _shell = new FrameShell(this);
+  private readonly _shell = new FrameShell(this, (reduced) => {
+    if (!reduced) this._still = false;
+  });
 
   connectedCallback(): void {
     super.connectedCallback();
@@ -156,7 +159,7 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
     void lazyChunks['flow-look'].load().then(() => this.requestUpdate());
     const toast = this._toast();
     if (typeof toast?.show === 'function') toast.show({ text, action: { id: 'undo', label: t('look-editor.element.undo') }, duration: LOOK_UNDO_TOAST_MS });
-    this._still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._still = this._shell.reduced;
   }
 
   private _apply(p: FlowPreset): void {
@@ -397,7 +400,7 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
     `;
   }
 
-  /** The bar above the stage: look status, inline Undo, Reset look, and Settings to open the drawer. */
+  /** The bar above the stage: look status, inline Undo, Reset look; the frame adds the Settings toggle. */
   private _bar(): TemplateResult {
     const st = lookStatus(this.flow);
     const text =
@@ -409,19 +412,10 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
             ? t('look-editor.element.your-own-look-started-from-name', { name: t(st.preset.label) })
             : t('look-editor.element.your-own-look');
     const undoText = this._undoName ? t('look-editor.element.undo-name-look', { name: this._undoName }) : this._before ? t('look-editor.element.undo-reset') : t('look-editor.element.undo');
-    const narrow = this._shell.narrow;
     return html`<div slot="top" class="bar">
       <p class="help status" data-role="status">${text}</p>
-      ${this.undo ? html`<button type="button" class="btn btn-text btn-sm" data-role="undo" @click=${this._undo}>${undoText}</button>` : nothing}
-      <button type="button" class="btn btn-text btn-sm" data-role="reset" @click=${() => this._reset()}>${t('look-editor.element.reset-look')}</button>
-      <button
-        type="button"
-        class="btn btn-text btn-sm"
-        data-role="settings"
-        aria-haspopup=${narrow ? 'dialog' : nothing}
-        aria-expanded=${this._shell.frame()?.drawerOpen ? 'true' : 'false'}
-        @click=${this._shell.onSettings}
-      >${t('look-editor.element.settings')}</button>
+      ${this.undo ? html`<button type="button" class="bar-btn" data-role="undo" @click=${this._undo}>${undoText}</button>` : nothing}
+      <button type="button" class="bar-btn" data-role="reset" @click=${() => this._reset()}>${t('look-editor.element.reset-look')}</button>
     </div>`;
   }
 
@@ -739,6 +733,8 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
     );
   }
 
+  private readonly _toggleIcons = { drawer: html`<ha-icon icon="mdi:tune-variant"></ha-icon>` };
+
   private _strings(): StudioFrameStrings {
     return {
       pin: t('look-editor.element.keep-inspector-open'),
@@ -747,6 +743,9 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
       close: t('look-editor.element.close-inspector'),
       drawer: t('look-editor.element.inspector'),
       zoom: t('look-editor.element.zoom'),
+      drawerToggle: t('look-editor.element.settings'),
+      previewPaused: t('look-editor.element.preview-paused'),
+      previewLive: t('look-editor.element.preview-live'),
     };
   }
 
@@ -781,10 +780,12 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
         fixed-drawer
         .scheme=${this.hass?.themes?.darkMode ? 'dark' : 'light'}
         .strings=${this._strings()}
+        toggles
+        .toggleIcons=${this._toggleIcons}
         .selectionLabel=${t('look-editor.element.flow-look')}
         .measure=${LOOK_STAGE_MEASURE}
         @mc-frame-modified=${this._shell.onModified}
-        @mc-frame-drawer=${this._shell.onDrawer}
+        @mc-frame-slide=${this._shell.onSlide}
       >
         ${this._bar()}
         ${this._drawer()}

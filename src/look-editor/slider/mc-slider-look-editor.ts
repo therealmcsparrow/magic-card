@@ -6,7 +6,7 @@ import type { StudioFrameStrings } from '../../contracts/ui-kit';
 import { SLIDER_LOOK_DEFAULTS } from '../../contracts/slider-look.defaults';
 import type { SliderStop, SliderThumb, SliderTrackStyle } from '../../contracts/slider-look';
 import { editorSystem } from '../../css/editor-stack';
-import { kitNotice } from '../../ui-kit/css';
+import { kitNotice, kitTopbar } from '../../ui-kit/css';
 import { lazyChunks } from '../../utils/lazy-chunks';
 import { field, switchRow } from '../../ui-kit/templates/field';
 import { seg } from '../../ui-kit/templates/choice';
@@ -40,6 +40,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   static styles = [
     editorSystem,
     kitNotice,
+    kitTopbar,
     css`
       :host {
         display: block;
@@ -125,7 +126,9 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
 
   /** Sections opened here when the host passes no onToggle (a bare mount). */
   private _own = new Set<string>();
-  private readonly _shell = new FrameShell(this);
+  private readonly _shell = new FrameShell(this, (reduced) => {
+    if (!reduced) this._rm = false;
+  });
 
   connectedCallback(): void {
     super.connectedCallback();
@@ -214,7 +217,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     const n = changedCount(prev, next);
     const name = t(p.label);
     this._refused = false;
-    this._rm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._rm = this._shell.reduced;
     if (!n) {
       this._toast(t('look-editor.mc-slider-look-editor.name-look-is-already-applied', { name }), false);
       return;
@@ -430,6 +433,8 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     return `${t('look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so')} ${where}`;
   }
 
+  private readonly _toggleIcons = { drawer: html`<ha-icon icon="mdi:tune-variant"></ha-icon>` };
+
   private _strings(): StudioFrameStrings {
     return {
       pin: t('look-editor.mc-slider-look-editor.keep-inspector-open'),
@@ -438,24 +443,18 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
       close: t('look-editor.mc-slider-look-editor.close-inspector'),
       drawer: t('look-editor.mc-slider-look-editor.inspector'),
       zoom: t('look-editor.mc-slider-look-editor.zoom'),
+      drawerToggle: t('look-editor.mc-slider-look-editor.settings'),
+      previewPaused: t('look-editor.mc-slider-look-editor.preview-paused'),
+      previewLive: t('look-editor.mc-slider-look-editor.preview-live'),
     };
   }
 
-  /** The bar above the stage: look status, inline Undo, Reset look, and Settings to open the drawer. */
+  /** The bar above the stage: look status, inline Undo, Reset look; the frame adds the Settings toggle. */
   private _bar(): TemplateResult {
-    const narrow = this._shell.narrow;
     return html`<div slot="top" class="bar">
       <p class="help status" id="sl-status">${this._status()}</p>
-      ${this.undo ? html`<button type="button" class="btn secondary sm" data-role="undo" @click=${() => this._undo()}>${this._undoLabel || t('look-editor.mc-slider-look-editor.undo-look-change')}</button>` : nothing}
-      <button type="button" class="btn secondary sm" data-role="reset" ?disabled=${!hasLookKeys(this._c)} @click=${() => this._reset()}>${t('look-editor.mc-slider-look-editor.reset-look')}</button>
-      <button
-        type="button"
-        class="btn secondary sm"
-        data-role="settings"
-        aria-haspopup=${narrow ? 'dialog' : nothing}
-        aria-expanded=${this._shell.frame()?.drawerOpen ? 'true' : 'false'}
-        @click=${this._shell.onSettings}
-      >${t('look-editor.mc-slider-look-editor.settings')}</button>
+      ${this.undo ? html`<button type="button" class="bar-btn" data-role="undo" @click=${() => this._undo()}>${this._undoLabel || t('look-editor.mc-slider-look-editor.undo-look-change')}</button>` : nothing}
+      <button type="button" class="bar-btn" data-role="reset" ?disabled=${!hasLookKeys(this._c)} @click=${() => this._reset()}>${t('look-editor.mc-slider-look-editor.reset-look')}</button>
     </div>`;
   }
 
@@ -497,10 +496,12 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
         fixed-drawer
         .scheme=${this.hass?.themes?.darkMode ? 'dark' : 'light'}
         .strings=${this._strings()}
+        toggles
+        .toggleIcons=${this._toggleIcons}
         .selectionLabel=${t('look-editor.mc-slider-look-editor.slider-look')}
         .measure=${LOOK_STAGE_MEASURE}
         @mc-frame-modified=${this._shell.onModified}
-        @mc-frame-drawer=${this._shell.onDrawer}
+        @mc-frame-slide=${this._shell.onSlide}
       >
         ${this._bar()}
         <div slot="stage" class="stage">${this._tiles()}</div>

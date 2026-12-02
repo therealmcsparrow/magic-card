@@ -287,6 +287,14 @@
     "text": "Presets",
     "hash": "954f93fe"
   },
+  "look-editor.element.preview-live": {
+    "text": "Preview live",
+    "hash": "0a50ff3d"
+  },
+  "look-editor.element.preview-paused": {
+    "text": "Preview paused",
+    "hash": "580511c3"
+  },
   "look-editor.element.pulse": {
     "text": "Pulse",
     "hash": "f7a403c6"
@@ -762,6 +770,14 @@
   "look-editor.mc-slider-look-editor.presets": {
     "text": "Presets",
     "hash": "954f93fe"
+  },
+  "look-editor.mc-slider-look-editor.preview-live": {
+    "text": "Preview live",
+    "hash": "0a50ff3d"
+  },
+  "look-editor.mc-slider-look-editor.preview-paused": {
+    "text": "Preview paused",
+    "hash": "580511c3"
   },
   "look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": {
     "text": "Replaces the stops with this many, spread from {min} to {max}.",
