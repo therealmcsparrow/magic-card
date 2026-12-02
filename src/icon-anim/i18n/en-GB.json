@@ -34,6 +34,11 @@
     "note": "Tooltip that describes the Living style. Starts with the style name, which should match the translation of Living.",
     "max": 60
   },
+  "icon-animator.animated-icon-grid.motion-reduced-previews-stay-still": {
+    "text": "Motion: reduced. Previews stay still.",
+    "note": "Note shown when the device asks for reduced motion. Also read with each disabled preview button.",
+    "max": 50
+  },
   "icon-animator.animated-icon-grid.my-animation": {
     "text": "My animation",
     "note": "Heading for one animation the user made themselves. Singular. Compare My animations.",
@@ -74,15 +79,30 @@
       "icon": "The value that replaces icon in the text."
     }
   },
+  "icon-animator.animated-icon-grid.play-preview": {
+    "text": "Play preview",
+    "note": "Accessible name of the small button on an animation tile that plays that one tile. Play is a verb.",
+    "max": 20
+  },
   "icon-animator.animated-icon-grid.quiet": {
     "text": "Quiet",
     "note": "Name of an animation style: a calm version where one part moves a little. Pairs with Glow and Living. An adjective.",
     "max": 10
   },
+  "icon-animator.animated-icon-grid.quiet-is-on-so-previews-stay-still": {
+    "text": "Quiet is on, so previews stay still.",
+    "note": "Short note read with a disabled preview button while the Quiet previews switch is on.",
+    "max": 50
+  },
   "icon-animator.animated-icon-grid.quiet-one-part-moves-a-little-slower-for": {
     "text": "Quiet: one part moves a little, slower. For calm dashboards.",
     "note": "Tooltip that describes the Quiet style. Starts with the style name, which should match the translation of Quiet.",
     "max": 100
+  },
+  "icon-animator.animated-icon-grid.quiet-previews": {
+    "text": "Quiet previews",
+    "note": "Label of a switch in the animation grid. On keeps every tile still and disables the preview buttons. Not the Quiet animation style.",
+    "max": 25
   },
   "icon-animator.animated-icon-grid.search-animated-icons": {
     "text": "Search animated icons",
@@ -106,6 +126,11 @@
     "text": "Show matches only",
     "note": "Button that narrows the list back to animations that fit the current icon. Opposite of Show all.",
     "max": 30
+  },
+  "icon-animator.animated-icon-grid.stop-preview": {
+    "text": "Stop preview",
+    "note": "Accessible name of the same button while the tile plays. Stop is a verb.",
+    "max": 20
   },
   "icon-animator.animated-icon-grid.style": {
     "text": "Style",
