@@ -5,11 +5,11 @@ import { mediaSrc } from '../../utils/media';
 import { mediaSourceId, reportMediaError } from '../../services/media-resolver';
 import { stableSrc } from '../../utils/stable-src';
 import { StreamGate } from './stream-gate';
+import { motionState, onMotionChange } from '../../utils/motion-gate';
 
 /* Chunk-only (magic-card-modules-extra.js): nothing runs at evaluation; mc-bg-video is defined by install(). */
 
-const reducedMotion = (): boolean =>
-  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = (): boolean => motionState().reduced;
 
 /**
  * The background video element. Muted / playsInline / loop are set as properties before play()
@@ -41,6 +41,7 @@ export class McBgVideo extends LitElement {
   posterId?: string;
   private _failed = false;
   /** As a background: no frames off screen, page hidden or card paused (layer-placement, card-pause). */
+  private _unsubMotion?: () => void;
   private readonly _gate = new StreamGate(this, 'video-bg', () => this._sync(), true);
 
   // the card's styles apply (no shadow root of its own)
@@ -51,11 +52,14 @@ export class McBgVideo extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     this._gate.refresh();
+    this._unsubMotion = onMotionChange(() => this._sync());
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
     this._gate.stop();
+    this._unsubMotion?.();
+    this._unsubMotion = undefined;
     this._video?.pause();
   }
 

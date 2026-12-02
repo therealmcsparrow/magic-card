@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
+import { motionState } from '../../utils/motion-gate';
 import { keyed } from 'lit/directives/keyed.js';
 import { Directive, directive, PartType, type ElementPart, type PartInfo } from 'lit/directive.js';
 import type { HomeAssistant } from '../../types';
@@ -15,7 +16,6 @@ import { currentFx, liveStacks } from './fx-slot';
 
 const TAG = 'mc-bg-stack';
 const FADE_MS = 300;
-const REDUCED = '(prefers-reduced-motion: reduce)';
 const ENTITY = /^[a-z0-9_]+\.[a-z0-9_]+$/;
 const ATTR = /^[A-Za-z0-9_]{1,64}$/;
 const PATTERNS: readonly string[] = ['dots', 'grid', 'lines', 'diagonal', 'checks'];
@@ -351,7 +351,7 @@ export class McBgStack extends LitElement implements BgStackView {
   private _fade(i: Item): void {
     clearTimeout(i.fadeTimer);
     i.fadeTimer = undefined;
-    i.fade = !(window.matchMedia?.(REDUCED).matches || this.hasAttribute('offscreen'));
+    i.fade = !(motionState().reduced || this.hasAttribute('offscreen'));
     if (!i.fade) i.prev = undefined;
     else if (i.prev) {
       i.fadeTimer = setTimeout(() => {
