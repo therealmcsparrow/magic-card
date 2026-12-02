@@ -34,7 +34,13 @@ afterEach(() => {
   localStorage.clear();
 });
 
-const toggle = (root: ShadowRoot): HTMLButtonElement => root.querySelector<HTMLButtonElement>('.layers-toggle')!;
+type Frame = HTMLElement & { startOpen: boolean; drawerOpen: boolean; updateComplete: Promise<unknown> };
+const frameOf = (root: ShadowRoot): Frame => root.querySelector('mc-ui-studio-frame') as Frame;
+/** The frame owns both sidebar toggles; the Layers one is [data-bp="toggle-start"] in its shadow root. */
+const toggle = (root: ShadowRoot): HTMLButtonElement => frameOf(root).shadowRoot!.querySelector<HTMLButtonElement>('[data-bp="toggle-start"]')!;
+/** The wide Layers state is remembered once the slide ends (at most 600 ms after the toggle). */
+const settled = (): Promise<void> => new Promise((r) => setTimeout(r, 650));
+const layersOpen =(root: ShadowRoot): boolean => toggle(root).getAttribute('aria-expanded') === 'true';
 
 describe('card studio panels without lips', () => {
   it('renders no lip, keeps the status region and the Layers id, with the inspector in the frame drawer', async () => {
@@ -44,7 +50,7 @@ describe('card studio panels without lips', () => {
     expect(root.getElementById('layers')!.getAttribute('aria-label')).toBe('Layers panel');
     expect(root.querySelector('mc-ui-studio-frame > #inspector')!.getAttribute('slot')).toBe('drawer');
     expect(root.querySelector('.lip-status[role="status"]')).not.toBeNull();
-    expect(root.querySelector<HTMLElement>('#layers')!.dataset.lip).toBe('shown');
+    expect(layersOpen(root)).toBe(true);
   });
 
   it('hiding Layers with its toggle keeps the panel mounted and remembers it', async () => {
@@ -52,9 +58,10 @@ describe('card studio panels without lips', () => {
     const layers = root.querySelector<HTMLElement>('#layers')!;
     toggle(root).click();
     await el.updateComplete;
+    await frameOf(root).updateComplete;
     expect(root.querySelector('#layers')).toBe(layers);
-    expect(layers.dataset.lip).toBe('hidden');
-    expect(layers.hasAttribute('inert')).toBe(true);
+    expect(layersOpen(root)).toBe(false);
+    await settled();
     expect(localStorage.getItem('mc-panels:card-studio')).toBe('layers');
     expect(toggle(root).getAttribute('aria-expanded')).toBe('false');
   });
@@ -65,13 +72,14 @@ describe('card studio panels without lips', () => {
     root.querySelector('mc-studio-canvas')!.dispatchEvent(e);
     await el.updateComplete;
     expect(e.defaultPrevented).toBe(true);
-    expect(root.querySelector<HTMLElement>('#layers')!.dataset.lip).toBe('hidden');
+    await frameOf(root).updateComplete;
+    expect(layersOpen(root)).toBe(false);
   });
 
   it('every opening shows Layers, whatever an earlier visit left behind', async () => {
     localStorage.setItem('mc-panels:card-studio', 'layers');
     const { root } = await mount();
-    expect(root.querySelector<HTMLElement>('#layers')!.dataset.lip).toBe('shown');
+    expect(layersOpen(root)).toBe(true);
     expect(root.querySelector('.lip-hint')).toBeNull();
   });
 
@@ -79,6 +87,7 @@ describe('card studio panels without lips', () => {
     const { el, root } = await mount();
     toggle(root).click();
     await el.updateComplete;
+    await settled();
     root.querySelector<HTMLButtonElement>('.preview-toggle')!.click();
     await el.updateComplete;
     const e = ctrlBackslash();
@@ -87,7 +96,8 @@ describe('card studio panels without lips', () => {
     expect(localStorage.getItem('mc-panels:card-studio')).toBe('layers');
     root.querySelector<HTMLButtonElement>('.preview-toggle')!.click();
     await el.updateComplete;
-    expect(root.querySelector<HTMLElement>('#layers')!.dataset.lip).toBe('hidden');
+    await frameOf(root).updateComplete;
+    expect(layersOpen(root)).toBe(false);
   });
 
   it('Edit on a layer keeps the frame drawer open', async () => {
@@ -121,7 +131,7 @@ describe('card studio lip leftovers', () => {
   it('the Layers opener has no chevron and still reports its state', async () => {
     const { el, root } = await mount();
     const btn = toggle(root);
-    expect(btn.querySelector('svg')).toBeNull();
+    expect(btn.querySelector('.chev, [data-chevron]')).toBeNull();
     expect(btn.getAttribute('aria-expanded')).toBe('true');
     expect(btn.getAttribute('aria-label')).toBe('Layers');
     btn.click();

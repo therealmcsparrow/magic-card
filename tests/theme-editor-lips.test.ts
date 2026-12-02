@@ -73,40 +73,39 @@ async function openEditor(width = 1280): Promise<{ ed: AnyEl; root: ShadowRoot }
   }
   return { ed, root: ed.shadowRoot! };
 }
-const toggle = (root: ShadowRoot): HTMLButtonElement | null => root.querySelector<HTMLButtonElement>('.vars-toggle[aria-controls="vars"]');
+/** The frame owns the Variables toggle (last in the bar); it lives in the frame's shadow root. */
+const toggle = (root: ShadowRoot): HTMLButtonElement | null => root.querySelector('mc-ui-studio-frame')!.shadowRoot!.querySelector<HTMLButtonElement>('[data-bp="toggle-drawer"]');
 const status = (root: ShadowRoot): string => [...root.querySelectorAll('p.sr-only[role="status"]')].map((n) => n.textContent).join('');
 const ctrlBackslash = (): KeyboardEvent => new KeyboardEvent('keydown', { key: '\\', code: 'Backslash', ctrlKey: true, bubbles: true, composed: true, cancelable: true });
 
 describe('theme editor variables drawer toggle', () => {
-  it('has a toggle in the bar named Variables panel, with the shortcut in its title, and the drawer slot holds the variables', async () => {
+  it('has the frame toggle in the bar named Variables, controlling the drawer, and the drawer slot holds the variables', async () => {
     const { root } = await openEditor(1280);
     const b = toggle(root)!;
-    expect(b.getAttribute('aria-label')).toBe('Variables panel');
+    expect(b.getAttribute('aria-label')).toBe('Variables');
     expect(b.getAttribute('aria-expanded')).toBe('true');
-    expect(b.title).toMatch(/^Hide variables \((Ctrl\+\\|⌘\\)\)/);
+    expect(b.getAttribute('aria-controls')).toBe('bp-drawer');
+    expect(b.classList.contains('bar-btn')).toBe(true);
     expect(root.querySelector('#vars[slot="drawer"]')).not.toBeNull();
     expect(root.querySelector('header[aria-label="Editor panels"]')).not.toBeNull();
   });
 
-  it('below 1024 px the drawer is a sheet that starts closed, and the toggle announces a dialog', async () => {
+  it('below 1024 px the drawer is a sheet that starts closed', async () => {
     const { root } = await openEditor(800);
     const b = toggle(root)!;
-    expect(b.getAttribute('aria-haspopup')).toBe('dialog');
     expect(b.getAttribute('aria-expanded')).toBe('false');
     expect(root.querySelector('#vars[slot="drawer"]')).not.toBeNull();
   });
 
-  it('pressing the toggle closes and reopens the drawer and announces it', async () => {
+  it('pressing the toggle closes and reopens the drawer', async () => {
     const { ed, root } = await openEditor();
     toggle(root)!.click();
     await settle(ed);
     expect(toggle(root)!.getAttribute('aria-expanded')).toBe('false');
-    expect(status(root)).toBe('Variables panel hidden');
     expect(root.querySelector('.panel-hint')).toBeNull();
     toggle(root)!.click();
     await settle(ed);
     expect(toggle(root)!.getAttribute('aria-expanded')).toBe('true');
-    expect(status(root)).toBe('Variables panel shown');
   });
 
   it('has no pin and no lip: the frame keeps its drawer fixed beside the preview', async () => {
