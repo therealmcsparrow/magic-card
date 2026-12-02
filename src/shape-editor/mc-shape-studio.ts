@@ -1394,7 +1394,7 @@ export class McShapeStudio extends LitElement {
 
   /** The frame's words in the studio's language (one object per language, so the frame re-renders only when it changes). */
   private frameStrings(): StudioFrameStrings {
-    const key = `${locale()}|${this.narrowFrame}`;
+    const key = locale();
     if (this.strings?.key !== key) {
       this.strings = {
         key,
@@ -1406,7 +1406,7 @@ export class McShapeStudio extends LitElement {
           drawer: t('shape-editor.mc-shape-studio.inspector-panel'),
           zoom: t('shape-editor.mc-shape-studio.frame-zoom'),
           startToggle: t('shape-editor.mc-shape-studio.side-panel'),
-          drawerToggle: this.narrowFrame ? t('shape-editor.mc-shape-studio.frame-settings') : t('shape-editor.mc-shape-studio.inspector-panel'),
+          drawerToggle: t('shape-editor.mc-shape-studio.inspector-panel'),
           previewPaused: t('shape-editor.mc-shape-studio.frame-preview-paused'),
           previewLive: t('shape-editor.mc-shape-studio.frame-preview-live'),
           emptyHint: t('shape-editor.mc-shape-studio.frame-empty-hint'),
@@ -1613,7 +1613,7 @@ ${this.msgOpen ? this.msgWin() : nothing}${this.picker ? this.pickerWin() : noth
     const count = this.msgCount();
     const nameErr = mcu && this.nameErr;
     return html`<header class="topbar">
-${barBtn({ label: t('shape-editor.mc-shape-studio.close'), glyph: 'arrowLeft', onClick: () => (mcu ? this.close() : this.leave(false)) })}
+${barBtn({ label: t('shape-editor.mc-shape-studio.close'), glyph: 'arrowLeft', iconOnly: tight, onClick: () => (mcu ? this.close() : this.leave(false)) })}
 <h1 class="title">${title}</h1>
 <div class="name"><input class="input" type="text" aria-label=${t('shape-editor.mc-shape-studio.shape-name')} placeholder=${mcu ? t('shape-editor.mc-shape-studio.shape-name') : ''} aria-invalid=${nameErr ? 'true' : nothing} aria-describedby=${nameErr ? 'name-err' : nothing} .value=${this.name} @input=${(e: Event) => ((this.name = (e.target as HTMLInputElement).value), (this.nameErr = false))} />${nameErr ? html`<p class="help error" id="name-err">${t('shape-editor.mc-shape-studio.give-the-shape-a-name')}</p>` : nothing}</div>
 <span class="spacer"></span>

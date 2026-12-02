@@ -421,11 +421,6 @@
     "note": "Said once by the screen reader live region when the stage is held while a sidebar slides in or out.",
     "max": 20
   },
-  "shape-editor.mc-shape-studio.frame-settings": {
-    "text": "Settings",
-    "note": "Accessible name of the bar button that opens the inspector as a full-height sheet on a narrow window.",
-    "max": 14
-  },
   "shape-editor.mc-shape-studio.frame-start-hint": {
     "text": "Start here",
     "note": "Quiet start-here line above the side panel while nothing has been picked yet. The panel is narrow, so keep it short.",
