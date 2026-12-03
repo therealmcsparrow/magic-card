@@ -187,10 +187,10 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     white-space: nowrap;
   }
 
-  /* Sidebar slide: the panel moves over the stage with transform and opacity while the grid columns keep their old values. */
+  /* Sidebar slide: the panel fades over the stage with opacity while the grid columns keep their old values. */
   [data-bp="start"],
   [data-bp="drawer"] {
-    transition: transform var(--bp-dur-sheet) ease, opacity var(--bp-dur-sheet) ease;
+    transition: opacity var(--bp-dur-sheet) ease;
   }
   [data-bp="start"][data-slide],
   [data-bp="drawer"][data-slide] {
@@ -209,13 +209,9 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     inline-size: var(--bp-drawer-w);
   }
   [data-bp="start"][data-slide="from"],
-  [data-bp="start"][data-slide="out"] {
-    transform: translateX(calc(var(--bp-slide-from, 100%) * -1));
-    opacity: 0;
-  }
+  [data-bp="start"][data-slide="out"],
   [data-bp="drawer"][data-slide="from"],
   [data-bp="drawer"][data-slide="out"] {
-    transform: translateX(var(--bp-slide-from, 100%));
     opacity: 0;
   }
 
@@ -230,6 +226,14 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     grid-template-columns: var(--bp-ruler) minmax(0, 1fr);
     grid-template-rows: var(--bp-ruler) minmax(0, 1fr);
     background: var(--bp-bg);
+  }
+  :host([data-sliding]) :is([data-bp="start"], [data-bp="drawer"]) {
+    pointer-events: none;
+  }
+  [data-bp="stage"] .shield {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
   }
   [data-bp="stage"][data-rulers="off"] {
     grid-template-columns: 0 minmax(0, 1fr);

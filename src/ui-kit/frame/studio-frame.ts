@@ -52,7 +52,9 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   @property({ type: Boolean, reflect: true, attribute: 'toggles-disabled' }) togglesDisabled = false;
 
   @state() private _open = false;
-  @state() private _sliding = false;
+  @state() private _freeze = false;
+  private _live = false;
+  private _flipFrames = new Map<FrameSide, number[]>();
   private _skipSync = false;
   @state() private _said = '';
   /** The start column as a sheet below the push breakpoint opens from the toggle only. */
@@ -66,6 +68,13 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   private _opener: HTMLElement | null = null;
   /** What the grid columns use: they keep the old values until a slide commits. */
   private _laidStart = false;
+  /** The measure the stage drew before a slide started: it keeps it until the slide commits, like the columns. */
+  private _held: FrameMeasure | null | undefined = undefined;
+
+  private _m(): FrameMeasure | null {
+    return this._held !== undefined ? this._held : this.measure;
+  }
+
   private _laidOpen = false;
   private _startWas = true;
   private _pend = new Map<FrameSide, { open: boolean; ready: boolean; timer: ReturnType<typeof setTimeout> | undefined }>();
@@ -94,7 +103,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
 
   /** True between a slide's 'start' and 'end'. */
   get sliding(): boolean {
-    return this._sliding;
+    return this._live;
   }
 
   get narrow(): boolean {
@@ -128,7 +137,11 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     for (const t of this._endTimers) clearTimeout(t);
     this._endFrames.clear();
     this._endTimers.clear();
-    this._sliding = false;
+    this._freeze = false;
+    this._live = false;
+    for (const ids of this._flipFrames.values()) for (const id of ids) window.cancelAnimationFrame(id);
+    this._flipFrames.clear();
+    this._pend.forEach((r) => clearTimeout(r.timer));
     this._observer?.disconnect();
     this._observer = null;
     this._contentObserver?.disconnect();
@@ -138,12 +151,12 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   protected firstUpdated(): void {
     this._remeasure();
     if (typeof ResizeObserver === 'undefined') return;
-    this._contentObserver = new ResizeObserver(() => { if (!this._sliding) this._syncOff(); });
+    this._contentObserver = new ResizeObserver(() => { if (!this._freeze) this._syncOff(); });
     for (const el of this.renderRoot.querySelectorAll('.field, .content')) this._contentObserver.observe(el);
   }
 
   protected updated(): void {
-    if (this._sliding) return;
+    if (this._freeze) return;
     if (this._skipSync) {
       this._skipSync = false;
       return;
@@ -306,7 +319,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     if (text) this._sayTimer = setTimeout(() => { this._said = ''; }, 2000);
   }
 
-  /** Starts, or retargets, the slide of one sidebar: the panel moves over the stage while the columns keep their old values. */
+  /** Starts, or retargets, the slide of one sidebar: the panel fades in or out over the stage while the columns keep their old values. */
   private _begin(side: FrameSide, open: boolean): void {
     const ms = this._slideMs(side);
     const had = this._pend.get(side);
@@ -319,20 +332,29 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     rec.open = open;
     if (had) rec.ready = true;
     clearTimeout(rec.timer);
-    rec.timer = setTimeout(() => this._endSlide(side), ms + 150);
+    if (had || !open) rec.timer = setTimeout(() => this._endSlide(side), ms + 150);
     this._pend.set(side, rec);
     if (!wasSliding) {
-      this._sliding = true;
+      this._freeze = true;
+      this._live = true;
       this._say(this.strings.previewPaused ?? '');
     }
     this._fire<FrameSlideChange>(FRAME_SLIDE_EVENT, { phase: 'start', side, open });
     this.requestUpdate();
     if (!had && open) {
       void this.updateComplete.then(() => {
-        const panel = this.renderRoot.querySelector(`[data-bp="${side}"]`);
-        if (panel) void getComputedStyle(panel).transform;
-        rec.ready = true;
-        if (this._pend.get(side) === rec && panel) panel.setAttribute('data-slide', 'in');
+        if (this._pend.get(side) !== rec) return;
+        const ids: number[] = [];
+        this._flipFrames.set(side, ids);
+        ids.push(window.requestAnimationFrame(() => {
+          ids.push(window.requestAnimationFrame(() => {
+            if (this._flipFrames.get(side) === ids) this._flipFrames.delete(side);
+            if (this._pend.get(side) !== rec || !rec.open || rec.ready) return;
+            rec.ready = true;
+            rec.timer = setTimeout(() => this._endSlide(side), ms + 150);
+            this.renderRoot.querySelector(`[data-bp="${side}"]`)?.setAttribute('data-slide', 'in');
+          }));
+        }));
       });
     }
   }
@@ -341,9 +363,11 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     const rec = this._pend.get(side);
     if (!rec) return;
     clearTimeout(rec.timer);
+    for (const id of this._flipFrames.get(side) ?? []) window.cancelAnimationFrame(id);
+    this._flipFrames.delete(side);
     this._pend.delete(side);
     if (this._pend.size === 0) {
-      this._sliding = false;
+      this._freeze = false;
       this._say(this.strings.previewLive ?? '');
     }
     this._skipSync = true;
@@ -358,6 +382,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
       this._syncOff();
       const timer = setTimeout(() => {
         this._endTimers.delete(timer);
+        if (this._pend.size === 0 && this._endFrames.size === 0 && this._endTimers.size === 0) this._live = false;
         if (this.isConnected) this._fire<FrameSlideChange>(FRAME_SLIDE_EVENT, { phase: 'end', side, open });
       }, 0);
       this._endTimers.add(timer);
@@ -366,7 +391,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   }
 
   private _slideEnd = (side: FrameSide) => (e: Event): void => {
-    if (e.target !== e.currentTarget || (e as TransitionEvent).propertyName !== 'transform') return;
+    if (e.target !== e.currentTarget || (e as TransitionEvent).propertyName !== 'opacity') return;
     this._endSlide(side);
   };
   private _startEnd = this._slideEnd('start');
@@ -439,6 +464,9 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
 
   protected willUpdate(changed: PropertyValues): void {
     if (changed.has('_width')) this.setAttribute('data-bp-w', this._size());
+    this.toggleAttribute('data-sliding', this._freeze);
+    if (!this._freeze) this._held = undefined;
+    else if (changed.has('measure') && this._held === undefined) this._held = (changed.get('measure') as FrameMeasure | null | undefined) ?? null;
     const want = this._wantStart();
     if (this.hasUpdated && want !== this._startWas && !changed.has('_width')) this._begin('start', want);
     this._startWas = want;
@@ -453,7 +481,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   };
 
   private _ruler(axis: 'x' | 'y'): TemplateResult {
-    const m = this.measure;
+    const m = this._m();
     const zoom = m && m.zoom > 0 ? m.zoom : 1;
     const len = m ? (axis === 'x' ? m.width : m.height) : 0;
     const off = axis === 'x' ? this._off.x : this._off.y;
@@ -470,7 +498,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   }
 
   private _marks(): TemplateResult | typeof nothing {
-    const m = this.measure;
+    const m = this._m();
     if (!m) return nothing;
     const z = m.zoom > 0 ? m.zoom : 1;
     const s = m.selection;
@@ -490,7 +518,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   }
 
   private _stage(): TemplateResult {
-    const m = this.measure;
+    const m = this._m();
     const z = m && m.zoom > 0 ? m.zoom : 1;
     const step = m && m.grid > 0 ? m.grid * z : 0;
     const sheet = this._open && this.narrow;
@@ -508,6 +536,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
         </div>
       </div>
       ${hint ? html`<p class="stage-hint">${hint}</p>` : nothing}
+      ${this._freeze ? html`<div class="shield" aria-hidden="true"></div>` : nothing}
       <div class="zoomrow">
         <div data-bp="zoom" role="group" aria-label=${this.strings.zoom} ?data-empty=${!this._has('zoom')}>
           <slot name="zoom" @slotchange=${this._onSlot}></slot>
