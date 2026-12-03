@@ -4997,7 +4997,7 @@
   },
   "anim-studio.studio.frame-empty-hint": {
     "text": "Kies een laag of de animatie om te bewerken",
-    "hash": "230dde5e"
+    "hash": "677dec8c"
   },
   "anim-studio.studio.frame-modified-only": {
     "text": "Alleen gewijzigd",
@@ -5012,16 +5012,12 @@
     "hash": "a35fcfe5"
   },
   "anim-studio.studio.frame-preview-live": {
-    "text": "Voorbeeld weer actief",
+    "text": "Voorbeeld actief",
     "hash": "0a50ff3d"
   },
   "anim-studio.studio.frame-preview-paused": {
     "text": "Voorbeeld gepauzeerd",
     "hash": "580511c3"
-  },
-  "anim-studio.studio.frame-settings": {
-    "text": "Instellingen",
-    "hash": "74a883a0"
   },
   "anim-studio.studio.frame-start-hint": {
     "text": "Begin hier: kies een laag.",
@@ -5031,17 +5027,9 @@
     "text": "Zoom",
     "hash": "509c517e"
   },
-  "anim-studio.studio.got-it": {
-    "text": "Begrepen",
-    "hash": "5ad3dbd1"
-  },
   "anim-studio.studio.has-errors": {
     "text": "Bevat fouten",
     "hash": "d4da6e30"
-  },
-  "anim-studio.studio.hide-noun-keys": {
-    "text": "Verberg {noun} ({keys})",
-    "hash": "62432946"
   },
   "anim-studio.studio.hide-solo-and-lock-only-change-this": {
     "text": "Verbergen, solo en vergrendelen werken alleen in dit voorbeeld.",
@@ -5087,17 +5075,9 @@
     "text": "Oneindig",
     "hash": "c1c929eb"
   },
-  "anim-studio.studio.inspector": {
-    "text": "inspector",
-    "hash": "98fe4422"
-  },
   "anim-studio.studio.inspector-2": {
     "text": "Inspecteur",
     "hash": "da188e3b"
-  },
-  "anim-studio.studio.inspector-panel": {
-    "text": "Inspectorpaneel",
-    "hash": "20f92072"
   },
   "anim-studio.studio.it-is-used-by-count-they-stop-playing-it": {
     "text": "Wordt gebruikt door {count, plural, one {# kaart} other {# kaarten}}; die spelen hem niet meer af, tenzij ze een kopie insluiten.",
@@ -5122,10 +5102,6 @@
   "anim-studio.studio.label-the-animation-moves-it-not-on-the": {
     "text": "{label} (de animatie beweegt het) · niet op de tegel {tile}",
     "hash": "dc064ef2"
-  },
-  "anim-studio.studio.layers": {
-    "text": "lagen",
-    "hash": "e3b81689"
   },
   "anim-studio.studio.layers-2": {
     "text": "Lagen",
@@ -5263,14 +5239,6 @@
     "text": "Oorsprong",
     "hash": "d3e1c5f8"
   },
-  "anim-studio.studio.panels-hidden": {
-    "text": "{panels} verborgen",
-    "hash": "8048104c"
-  },
-  "anim-studio.studio.panels-shown": {
-    "text": "{panels} getoond",
-    "hash": "755f1a3b"
-  },
   "anim-studio.studio.particles-play-on-the-whole-element": {
     "text": "Deeltjes spelen op het hele element.",
     "hash": "2b24c6c6"
@@ -5379,18 +5347,6 @@
     "text": "Reeksen die hem afspelen, slaan die stap over: {names}.",
     "hash": "085fb906"
   },
-  "anim-studio.studio.shortcut-keys": {
-    "text": "Sneltoets: {keys}",
-    "hash": "2fc10998"
-  },
-  "anim-studio.studio.show-noun-keys": {
-    "text": "Toon {noun} ({keys})",
-    "hash": "7a362b14"
-  },
-  "anim-studio.studio.some-panels-are-hidden-as-you-left-them": {
-    "text": "Een paar panelen zijn verborgen, zoals je ze had achtergelaten. Gebruik de pijlen aan de randen om ze te tonen.",
-    "hash": "dab30b27"
-  },
   "anim-studio.studio.stage-actions": {
     "text": "Podiumacties",
     "hash": "d2870e80"
@@ -5427,17 +5383,9 @@
     "text": "Het import- en exportgereedschap kon niet worden geladen. Laad de pagina opnieuw en probeer het nog eens.",
     "hash": "893e9387"
   },
-  "anim-studio.studio.the-layers-panel-is-hidden-as-you": {
-    "text": "Het paneel lagen is verborgen, zoals je het eerder had ingeklapt. Gebruik de pijl aan de rand om het te tonen.",
-    "hash": "272dd454"
-  },
   "anim-studio.studio.the-new-animation-name-was-not-saved": {
     "text": "De nieuwe animatie \"{name}\" is de vorige keer niet opgeslagen.",
     "hash": "149d3be3"
-  },
-  "anim-studio.studio.the-noun-panel-is-hidden-as-you-left-it": {
-    "text": "Het paneel {noun} is verborgen, zoals je het had achtergelaten. Gebruik de pijl aan de rand om het te tonen.",
-    "hash": "cca8a786"
   },
   "anim-studio.studio.the-point-it-scales-and-turns-around": {
     "text": "Het punt waaromheen het schaalt en draait.",

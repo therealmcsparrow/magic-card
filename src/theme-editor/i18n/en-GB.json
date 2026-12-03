@@ -849,14 +849,14 @@
     "note": "Heading and tab name of the panel that shows sample cards in the open theme. Noun.",
     "max": 15
   },
-  "theme-editor.editor-view.preview-paused": {
-    "text": "Preview paused",
-    "note": "Spoken status when a side panel slides and the theme preview holds still. Pairs with Preview live.",
-    "max": 24
-  },
   "theme-editor.editor-view.preview-live": {
     "text": "Preview live",
     "note": "Spoken status when the side panel has stopped moving and the theme preview runs again. Pairs with Preview paused.",
+    "max": 24
+  },
+  "theme-editor.editor-view.preview-paused": {
+    "text": "Preview paused",
+    "note": "Spoken status when a side panel slides and the theme preview holds still. Pairs with Preview live.",
     "max": 24
   },
   "theme-editor.editor-view.read-only": {
@@ -2126,15 +2126,6 @@
     "note": "Action that replaces a translated legal text with the English original.",
     "max": 20
   },
-  "theme-editor.lips.hide-noun-keys": {
-    "text": "Hide {noun} ({keys})",
-    "note": "Tooltip on a side panel edge tab. {noun} is the panel name, such as 'variables' or 'preview'; {keys} is the keyboard shortcut, such as Ctrl+B; do not translate it.",
-    "max": 35,
-    "vars": {
-      "keys": "The value that replaces keys in the text.",
-      "noun": "The value that replaces noun in the text."
-    }
-  },
   "theme-editor.lips.panels-hidden": {
     "text": "{panels} hidden",
     "note": "Screen-reader announcement after hiding panels. {panels} is the name of the panel or panels hidden, such as 'Preview'.",
@@ -2150,28 +2141,6 @@
     "vars": {
       "panels": "The value that replaces panels in the text."
     }
-  },
-  "theme-editor.lips.shortcut-keys": {
-    "text": "Shortcut: {keys}",
-    "note": "Tooltip text. {keys} is a keyboard shortcut, such as Ctrl+B; do not translate it.",
-    "max": 30,
-    "vars": {
-      "keys": "The value that replaces keys in the text."
-    }
-  },
-  "theme-editor.lips.show-noun-keys": {
-    "text": "Show {noun} ({keys})",
-    "note": "Tooltip on a side panel edge tab when the panel is hidden. {noun} is the panel name, such as 'variables'; {keys} is the keyboard shortcut; do not translate it.",
-    "max": 35,
-    "vars": {
-      "keys": "The value that replaces keys in the text.",
-      "noun": "The value that replaces noun in the text."
-    }
-  },
-  "theme-editor.lips.variables": {
-    "text": "variables",
-    "note": "Lower-case panel name inside a sentence such as 'variables hidden'. Same English as the Variables heading.",
-    "max": 15
   },
   "theme-editor.lips.variables-panel": {
     "text": "Variables panel",

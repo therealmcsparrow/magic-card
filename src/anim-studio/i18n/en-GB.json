@@ -7083,11 +7083,6 @@
     "note": "Said once by the screen reader live region when the stage is held while a sidebar slides in or out.",
     "max": 20
   },
-  "anim-studio.studio.frame-settings": {
-    "text": "Settings",
-    "note": "Bar button on a narrow screen that opens the settings sheet with the inspector.",
-    "max": 14
-  },
   "anim-studio.studio.frame-start-hint": {
     "text": "Start here: pick a layer.",
     "note": "Quiet line at the top of the Layers column until something is picked after the editor opens.",
@@ -7098,24 +7093,10 @@
     "note": "Accessible name of the group of zoom controls over the stage.",
     "max": 10
   },
-  "anim-studio.studio.got-it": {
-    "text": "Got it",
-    "note": "Button that dismisses a one-time hint in the studio.",
-    "max": 10
-  },
   "anim-studio.studio.has-errors": {
     "text": "Has errors",
     "note": "Badge on an animation whose fields contain invalid values, so it cannot be saved.",
     "max": 20
-  },
-  "anim-studio.studio.hide-noun-keys": {
-    "text": "Hide {noun} ({keys})",
-    "note": "Tooltip of the panel collapse arrow. Noun is the panel name; keys is the keyboard shortcut.",
-    "max": 35,
-    "vars": {
-      "keys": "The value that replaces keys in the text.",
-      "noun": "The value that replaces noun in the text."
-    }
   },
   "anim-studio.studio.hide-solo-and-lock-only-change-this": {
     "text": "Hide, solo and lock only change this preview.",
@@ -7175,20 +7156,10 @@
     "note": "Option for the repeat count: the animation repeats forever.",
     "max": 15
   },
-  "anim-studio.studio.inspector": {
-    "text": "inspector",
-    "note": "Lower-case panel name inserted into the Hide and Show panel tooltips.",
-    "max": 15
-  },
   "anim-studio.studio.inspector-2": {
     "text": "Inspector",
     "note": "Capitalised heading of the right-hand inspector panel.",
     "max": 15
-  },
-  "anim-studio.studio.inspector-panel": {
-    "text": "Inspector panel",
-    "note": "Accessible name of the inspector region for screen readers.",
-    "max": 25
   },
   "anim-studio.studio.it-is-used-by-count-they-stop-playing-it": {
     "text": "It is used by {count, plural, one {# card} other {# cards}}; they stop playing it, unless they embed a copy.",
@@ -7233,11 +7204,6 @@
       "label": "The value that replaces label in the text.",
       "tile": "The value that replaces tile in the text."
     }
-  },
-  "anim-studio.studio.layers": {
-    "text": "layers",
-    "note": "Lower-case plural noun used inside a sentence, such as a count of layers in a hint.",
-    "max": 10
   },
   "anim-studio.studio.layers-2": {
     "text": "Layers",
@@ -7437,22 +7403,6 @@
     "note": "Field label for the point an animation scales or turns around (transform origin).",
     "max": 10
   },
-  "anim-studio.studio.panels-hidden": {
-    "text": "{panels} hidden",
-    "note": "Screen reader announcement after hiding panels. Panels is an already-translated panel name or list.",
-    "max": 25,
-    "vars": {
-      "panels": "The value that replaces panels in the text."
-    }
-  },
-  "anim-studio.studio.panels-shown": {
-    "text": "{panels} shown",
-    "note": "Screen reader announcement after showing panels. Panels is an already-translated panel name or list.",
-    "max": 25,
-    "vars": {
-      "panels": "The value that replaces panels in the text."
-    }
-  },
   "anim-studio.studio.particles-play-on-the-whole-element": {
     "text": "Particles play on the whole element.",
     "note": "Hint shown in the target field when the animation type is particles, which ignore the target.",
@@ -7609,28 +7559,6 @@
       "names": "The value that replaces names in the text."
     }
   },
-  "anim-studio.studio.shortcut-keys": {
-    "text": "Shortcut: {keys}",
-    "note": "Tooltip line naming a keyboard shortcut. Keys is already formatted, such as Ctrl+S.",
-    "max": 30,
-    "vars": {
-      "keys": "The value that replaces keys in the text."
-    }
-  },
-  "anim-studio.studio.show-noun-keys": {
-    "text": "Show {noun} ({keys})",
-    "note": "Tooltip of the panel expand arrow. Noun is the panel name; keys is the keyboard shortcut.",
-    "max": 35,
-    "vars": {
-      "keys": "The value that replaces keys in the text.",
-      "noun": "The value that replaces noun in the text."
-    }
-  },
-  "anim-studio.studio.some-panels-are-hidden-as-you-left-them": {
-    "text": "Some panels are hidden, as you left them. Use the arrows on the edges to show them.",
-    "note": "Notice in the studio when several side panels are collapsed; tells the user to use the edge arrows to show them.",
-    "max": 135
-  },
   "anim-studio.studio.stage-actions": {
     "text": "Stage actions",
     "note": "Accessible name of the menu that opens on a right-click or long press on the preview stage.",
@@ -7676,25 +7604,12 @@
     "note": "Error in the studio when the import and export tool fails to load; tells the user to reload the page.",
     "max": 125
   },
-  "anim-studio.studio.the-layers-panel-is-hidden-as-you": {
-    "text": "The layers panel is hidden, as you collapsed it before. Use the arrow on the edge to show it.",
-    "note": "Notice in the studio when the layers panel is collapsed; tells the user to use the edge arrow to show it.",
-    "max": 150
-  },
   "anim-studio.studio.the-new-animation-name-was-not-saved": {
     "text": "The new animation \"{name}\" was not saved last time.",
     "note": "Offer to restore an unsaved new animation from the previous session. Name is its name.",
     "max": 85,
     "vars": {
       "name": "The value that replaces name in the text."
-    }
-  },
-  "anim-studio.studio.the-noun-panel-is-hidden-as-you-left-it": {
-    "text": "The {noun} panel is hidden, as you left it. Use the arrow on the edge to show it.",
-    "note": "Hint shown when a panel starts hidden. Noun is the already-translated panel name.",
-    "max": 130,
-    "vars": {
-      "noun": "The value that replaces noun in the text."
     }
   },
   "anim-studio.studio.the-point-it-scales-and-turns-around": {

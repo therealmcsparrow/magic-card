@@ -1563,10 +1563,6 @@
     "text": "Show English",
     "hash": "f827a651"
   },
-  "theme-editor.lips.hide-noun-keys": {
-    "text": "Hide {noun} ({keys})",
-    "hash": "62432946"
-  },
   "theme-editor.lips.panels-hidden": {
     "text": "{panels} hidden",
     "hash": "8048104c"
@@ -1574,18 +1570,6 @@
   "theme-editor.lips.panels-shown": {
     "text": "{panels} shown",
     "hash": "755f1a3b"
-  },
-  "theme-editor.lips.shortcut-keys": {
-    "text": "Shortcut: {keys}",
-    "hash": "2fc10998"
-  },
-  "theme-editor.lips.show-noun-keys": {
-    "text": "Show {noun} ({keys})",
-    "hash": "7a362b14"
-  },
-  "theme-editor.lips.variables": {
-    "text": "variables",
-    "hash": "7af0b3e4"
   },
   "theme-editor.lips.variables-panel": {
     "text": "Variables panel",

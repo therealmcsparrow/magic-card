@@ -1711,10 +1711,6 @@
     "text": "Selected point",
     "hash": "53f29419"
   },
-  "svg-editor.views.settings": {
-    "text": "Settings",
-    "hash": "74a883a0"
-  },
   "svg-editor.views.shape-actions": {
     "text": "Shape actions",
     "hash": "adce761a"

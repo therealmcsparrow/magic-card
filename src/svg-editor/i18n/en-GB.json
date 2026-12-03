@@ -2347,11 +2347,6 @@
     "note": "Heading of the inspector section with fields for the one path point that is selected.",
     "max": 25
   },
-  "svg-editor.views.settings": {
-    "text": "Settings",
-    "note": "Button in the image editor bar on a narrow screen that opens the Inspector and Layers sheet.",
-    "max": 15
-  },
   "svg-editor.views.shape-actions": {
     "text": "Shape actions",
     "note": "Accessible name of the group of buttons that act on the selected shape, such as duplicate or flip.",
