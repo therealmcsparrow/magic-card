@@ -899,7 +899,8 @@ export class StudioCanvas extends LitElement {
     const wait = card ? card.updateComplete : Promise.resolve(true);
     wait.then(() => requestAnimationFrame(() => {
       this._placeQueued = false;
-      if (!this.isConnected) return;
+      // a slide that started after this was queued: nothing is read now, the slide's end places once
+      if (!this.isConnected || this._sliding) return;
       this._measureFill();
       if (!this.live) this._place();
       this._reportMeasure();

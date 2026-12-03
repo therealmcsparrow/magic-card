@@ -30,6 +30,7 @@ import { TILES, type PreviewTile } from './tiles';
 import type { TargetRef } from './model';
 import { ORIGIN_GRID, ORIGIN_NAMES, TIMELINE_NARROW, laneTimes, targetIcon, targetLabel, timelineTracks, tkeyExists, usedLanes } from './editors/keyframes-utils';
 import { docSizeError } from './editors/draw-utils';
+import { holdReadouts } from './editors/readout-throttle';
 import { EMPTY_LAYER_VIEW, type LayerView, type LayerViewChangeDetail } from '../contracts/studio-layers';
 import { applyLayerView, hiddenCount, pruneLayerView, selectionKeys, selectionLocked } from './layer-view';
 import { lockBanner, lockBannerStyles } from './editors/lock-banner';
@@ -478,6 +479,7 @@ export class AnimationStudio extends LitElement {
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
+    holdReadouts(false);
     if (this._slideWork !== undefined) cancelAnimationFrame(this._slideWork);
     this._slideWork = undefined;
     this.removeEventListener('keydown', this._onKeydown);
@@ -1536,6 +1538,7 @@ export class AnimationStudio extends LitElement {
     const { phase } = (e as CustomEvent<FrameSlideChange>).detail;
     const stage = this._stage();
     if (phase === 'start') {
+      holdReadouts(true);
       if (!this._slidePaused && stage?.playing) {
         this._slidePaused = true;
         stage.pause();
@@ -1543,6 +1546,7 @@ export class AnimationStudio extends LitElement {
       return;
     }
     if (f.sliding) return;
+    holdReadouts(false);
     if (this._slidePaused) {
       this._slidePaused = false;
       if (stage && !stage.playing) stage.play();

@@ -68,7 +68,7 @@ export class AnimSequenceEditor extends LitElement {
   /** The library by id: step names, durations and the picker's "My animations". */
   @property({ attribute: false }) library?: AnimationLibraryMap;
   /** Current scrub position, 0-1 of one cycle. */
-  @property({ type: Number })
+  @property({ type: Number, noAccessor: true })
   get time(): number {
     return this._time;
   }
@@ -82,7 +82,7 @@ export class AnimSequenceEditor extends LitElement {
     }
     // the playhead moves by a style write; the live step refreshes a few times a second
     const head = this.renderRoot.querySelector<HTMLElement>('.playhead');
-    if (head) head.style.left = `${Math.min(1, Math.max(0, v)) * 100}%`;
+    if (head) head.style.setProperty('--t', String(Math.min(1, Math.max(0, v))));
     this._readouts.poke();
   }
   private _time = 0;
@@ -430,7 +430,7 @@ export class AnimSequenceEditor extends LitElement {
               >${w >= 6 ? e.index + 1 : ''}</span
             >`;
           })}
-          ${total ? html`<span class="playhead" style="left:${clamp(this.time, 0, 1) * 100}%"></span>` : nothing}
+          ${total ? html`<span class="playhead" style="--t:${clamp(this.time, 0, 1)}"></span>` : nothing}
         </div>
         <div class="ruler" aria-hidden="true">
           <span>0 s</span>
@@ -747,6 +747,7 @@ export class AnimSequenceEditor extends LitElement {
         border-radius: var(--mc-radius);
         background: var(--mc-surface-2);
         border: 1px solid var(--mc-divider);
+        container-type: inline-size; /* the playhead moves by transform in cqw units */
       }
       .blk {
         position: absolute;
@@ -794,8 +795,10 @@ export class AnimSequenceEditor extends LitElement {
         position: absolute;
         top: -5px;
         bottom: -5px;
+        left: 0; /* physical */
         width: 2px;
         margin-left: -1px; /* physical */
+        transform: translateX(calc(100cqw * var(--t, 0)));
         background: var(--mc-accent);
         border-radius: 1px;
         pointer-events: none;

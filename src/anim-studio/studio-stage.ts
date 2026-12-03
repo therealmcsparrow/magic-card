@@ -1,4 +1,5 @@
 import { LitElement, html, css, nothing, PropertyValues, TemplateResult, unsafeCSS } from 'lit';
+import { live } from 'lit/directives/live.js';
 import { property, state } from 'lit/decorators.js';
 import { editorTokens } from '../css/editor-system';
 import { editorPrimitives } from '../ui-kit/css/primitives';
@@ -11,6 +12,7 @@ import { EMPTY_LAYER_VIEW, type LayerView, type LayerViewChangeDetail, type Stag
 import { StageSheets, stageHide } from './stage-hide';
 import { DEFAULT_SIM, SIM_ENTITY, applyPreviewChange, simulates, withSimEntity, type PreviewSim } from './editors/states-sim';
 import { t, m, type MessageId } from './i18n';
+import { ReadoutThrottle } from './editors/readout-throttle';
 
 // The studio preview stage: the real `magic-card` playing the edited document on an icon, button or text tile, with speed,
 // play / pause, scrub and reduced-motion preview. The card is scaled to fit the canvas or, with `zoomIcon`, zoomed
@@ -139,8 +141,9 @@ export class AnimationStage extends LitElement {
   @state() reduced = false;
   @state() speed = 1;
   @state() playing = true;
-  /** Position in the cycle, seconds. */
-  @state() private _t = 0;
+  /** Position in the cycle, seconds. Not reactive: a playing stage moves the transport by direct writes (see _paintTime), never a render per frame. */
+  private _t = 0;
+  private _timeText = new ReadoutThrottle(() => this._paintText());
   /** The card's scale in the canvas (fit) and its unscaled height. */
   @state() private _k = 1;
   @state() private _fh = 0;
@@ -237,11 +240,30 @@ export class AnimationStage extends LitElement {
   seek(seconds: number): void {
     this.playing = false;
     this._t = Math.min(this.cycle, Math.max(0, seconds));
+    this.requestUpdate();
     for (const a of this._anims()) {
       a.pause();
       a.currentTime = this._t * 1000;
     }
     this._emitTime(true);
+  }
+
+  /** A playing stage moves the scrub thumb, its value text and the time label a few times a second: a range thumb or a text change lays the transport out, and a write per frame did that 60 times a second. */
+  private _paintTime(): void {
+    this._timeText.poke();
+  }
+
+  private _paintText(): void {
+    const cycle = this.cycle;
+    const now = Math.min(this._t, cycle);
+    const scrub = this.renderRoot.querySelector<HTMLInputElement>('.scrub');
+    if (scrub) {
+      scrub.setAttribute('aria-valuetext', t('anim-studio.studio-stage.now-of-total-seconds', { now: now.toFixed(2), total: cycle.toFixed(2) }));
+      if (scrub.value !== String(now)) scrub.value = String(now);
+    }
+    const label = this.renderRoot.querySelector('.time');
+    const text = `${now.toFixed(2)} / ${cycle.toFixed(2)} s`;
+    if (label && label.textContent !== text) label.textContent = text;
   }
 
   /** `stage-time` { time: 0-1 }: the scrub position, for the editors' playheads (about 30 per second). */
@@ -251,6 +273,7 @@ export class AnimationStage extends LitElement {
     if (!force && (now - this._lastTimeEvent < 33 || time === this._sentTime)) return;
     this._lastTimeEvent = now;
     this._sentTime = time;
+    this._paintTime();
     this.dispatchEvent(new CustomEvent('stage-time', { detail: { time } }));
   }
 
@@ -627,12 +650,12 @@ export class AnimationStage extends LitElement {
           max=${cycle}
           step="0.01"
           aria-label=${t('anim-studio.studio-stage.position-in-the-cycle')}
-          aria-valuetext=${t('anim-studio.studio-stage.now-of-total-seconds', { now: now.toFixed(2), total: cycle.toFixed(2) })}
-          .value=${String(now)}
+          aria-valuetext=${live(t('anim-studio.studio-stage.now-of-total-seconds', { now: now.toFixed(2), total: cycle.toFixed(2) }))}
+          .value=${live(String(now))}
           ?disabled=${this.reduced || !defined}
           @input=${(e: Event) => this.seek(Number((e.target as HTMLInputElement).value))}
         />
-        <span class="time mono" aria-hidden="true">${now.toFixed(2)} / ${cycle.toFixed(2)} s</span>
+        <span class="time mono" aria-hidden="true" .textContent=${live(`${now.toFixed(2)} / ${cycle.toFixed(2)} s`)}></span>
         <label class="speed">
           <span class="sr-only">${t('anim-studio.studio-stage.speed')}</span>
           <div class="select">

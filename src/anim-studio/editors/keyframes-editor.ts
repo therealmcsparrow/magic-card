@@ -114,7 +114,7 @@ export class AnimKeyframesEditor extends LitElement {
   @property({ attribute: false }) hass?: unknown;
   @property({ attribute: false }) library?: Record<string, AnimationDoc>;
   /** Playhead, 0-1 of the cycle. */
-  @property({ type: Number })
+  @property({ type: Number, noAccessor: true })
   get time(): number {
     return this._time;
   }
@@ -1128,6 +1128,7 @@ export class AnimKeyframesEditor extends LitElement {
         border-radius: var(--mc-radius-lg);
         background: var(--mc-surface);
         direction: ltr; /* time runs left to right */
+        container-type: inline-size; /* the playhead line moves by transform in cqw units */
         overflow: hidden;
         user-select: none;
         -webkit-user-select: none;
@@ -1186,6 +1187,7 @@ export class AnimKeyframesEditor extends LitElement {
         position: relative;
         cursor: ew-resize;
         touch-action: none;
+        container-type: inline-size; /* the playhead tag moves by transform in cqw units */
         overflow: hidden;
       }
       .ruler-track:focus-visible {
@@ -1223,8 +1225,8 @@ export class AnimKeyframesEditor extends LitElement {
       .ph-tag {
         position: absolute;
         top: 3px;
-        left: calc(var(--inset) + (100% - 2 * var(--inset)) * var(--t)); /* physical */
-        transform: translateX(-50%);
+        left: 0; /* physical */
+        transform: translateX(calc(var(--inset) + (100cqw - 2 * var(--inset)) * var(--t))) translateX(-50%);
         z-index: 4;
         padding: 2px 6px;
         border-radius: 6px;
@@ -1256,7 +1258,8 @@ export class AnimKeyframesEditor extends LitElement {
         bottom: 0;
         width: 2px;
         margin-left: -1px; /* physical */
-        left: calc(var(--head) + var(--inset) + (100% - var(--head) - 2 * var(--inset)) * var(--t)); /* physical */
+        left: 0; /* physical */
+        transform: translateX(calc(var(--head) + var(--inset) + (100cqw - var(--head) - 2 * var(--inset)) * var(--t)));
         background: var(--ph);
         z-index: 3;
         pointer-events: none;
