@@ -299,7 +299,10 @@ export class PresetGrid extends LitElement {
     if (was) return;
     this._playing = key;
     this._timer = setTimeout(() => this._stop(), previewMs(tileDoc(s)));
-    if (cell) this._unwatch = watchMotion(cell, (run) => run || this._stop());
+    if (!cell) return;
+    const off = watchMotion(cell, (run) => run || this._stop());
+    if (this._playing === key) this._unwatch = off;
+    else off();
   }
 
   private _setQuiet(): void {

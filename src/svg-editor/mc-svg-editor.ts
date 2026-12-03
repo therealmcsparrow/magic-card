@@ -455,6 +455,7 @@ export class McSvgEditor extends LitElement implements StageHost {
     this.note = undefined;
     this.base = doc;
     this.held = [];
+    this.railUsed = false;
     this.setDoc(doc);
     this.baseline = this.stamp(doc);
     this.sel = [];

@@ -297,8 +297,8 @@ export class MagicCard extends LitElement {
   private _customRendered = false;
   /** A render met a design with animations before the `anim` chunk installed: one render-again callback per card is waiting. */
   private _animWait = false;
-  /** Re-render on library changes; only once a custom animation was looked up. */
   private _offMotion?: () => void;
+  /** Re-render on library changes; only once a custom animation was looked up. */
   private _unsubLibrary?: () => void;
   /** Custom sequences of the shadow root, by element (src/card/sequence-player.ts). */
   private readonly _sequences = new Map<Element, SequencePlayer>();

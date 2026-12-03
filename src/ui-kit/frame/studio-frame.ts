@@ -139,7 +139,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     this._flipFrames.clear();
     this._freeze = false;
     this._live = false;
-    this._pend.forEach((r) => clearTimeout(r.timer));
+    this.removeAttribute('data-sliding');
     this._observer?.disconnect();
     this._observer = null;
     this._contentObserver?.disconnect();
