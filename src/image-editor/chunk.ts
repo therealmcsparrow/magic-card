@@ -1118,8 +1118,8 @@ export class ImageExt implements ImageUi {
     disposeField(this);
   }
 
-  slot(slot: Parameters<ImageUi['slot']>[0], size: 'sm' | 'md', tight: boolean): TemplateResult {
-    return slot === 'transfer' ? html`${slotView(this, 'animate', size, tight)}${slotView(this, slot, size, tight)}` : slotView(this, slot, size, tight);
+  slot(slot: Parameters<ImageUi['slot']>[0], size: 'sm' | 'md', tight: boolean, bar?: Parameters<typeof slotView>[4]): TemplateResult {
+    return slot === 'transfer' ? html`${slotView(this, 'animate', size, tight, bar)}${slotView(this, slot, size, tight, bar)}` : slotView(this, slot, size, tight, bar);
   }
 
   barTail(): TemplateResult {

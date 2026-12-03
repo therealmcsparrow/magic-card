@@ -18,6 +18,8 @@ import { ACCENT, MAIN, cssOf, gradGeo, paintOf, stopsOf, type Box, type Grad } f
 
 const aria = (b: boolean): string => (b ? 'true' : 'false');
 
+type BarBtn = (o: Parameters<typeof button>[0]) => TemplateResult;
+
 function meter(x: ImageExt): TemplateResult {
   const o = x.shell.out;
   const bytes = o.error === 'empty' ? 0 : o.bytes;
@@ -36,25 +38,26 @@ function meter(x: ImageExt): TemplateResult {
 }
 
 /** Animate in the top bar; when it is unavailable the reason stays visible next to it and is its accessible description. */
-function animateSlot(x: ImageExt, size: 'sm' | 'md'): TemplateResult {
+function animateSlot(x: ImageExt, size: 'sm' | 'md', bar?: BarBtn): TemplateResult {
   const why = x.animateReason;
-  if (!why) return button({ label: t('image-editor.ui.animate'), variant: 'secondary', size, onClick: (e) => x.openAnimator(e.currentTarget as HTMLElement) });
-  return html`<button type="button" class=${`btn btn-secondary${size === 'sm' ? ' btn-sm' : ''}`} aria-disabled="true" aria-describedby="img-animate-why">${t('image-editor.ui.animate')}</button><span id="img-animate-why" class="help">${why}</span>`;
+  if (!why) return (bar ?? button)({ label: t('image-editor.ui.animate'), variant: 'secondary', size, onClick: (e) => x.openAnimator(e.currentTarget as HTMLElement) });
+  return html`<button type="button" class=${bar ? 'bar-btn' : `btn btn-secondary${size === 'sm' ? ' btn-sm' : ''}`} aria-disabled="true" aria-describedby="img-animate-why">${t('image-editor.ui.animate')}</button><span id="img-animate-why" class="help">${why}</span>`;
 }
 
 /** The image profile's own slots of the shell's top bar (the Save button and the rest are the shell's). */
-export function slotView(x: ImageExt, slot: 'canvas' | 'reference' | 'transfer' | 'animate' | 'more', size: 'sm' | 'md', tight: boolean): TemplateResult {
+export function slotView(x: ImageExt, slot: 'canvas' | 'reference' | 'transfer' | 'animate' | 'more', size: 'sm' | 'md', tight: boolean, bar?: BarBtn): TemplateResult {
+  const b = bar ?? button;
   switch (slot) {
     case 'animate':
-      return animateSlot(x, size);
+      return animateSlot(x, size, bar);
     case 'canvas':
-      return button({ label: t('image-editor.ui.canvas-size'), glyph: 'resizeCorner', variant: 'secondary', size, iconOnly: tight, haspopup: 'dialog', onClick: (e) => x.openSize(e.currentTarget as HTMLElement) });
+      return b({ label: t('image-editor.ui.canvas-size'), glyph: 'resizeCorner', variant: 'secondary', size, iconOnly: tight, haspopup: 'dialog', onClick: (e) => x.openSize(e.currentTarget as HTMLElement) });
     case 'reference':
-      return refButton(x, size === 'sm', tight);
+      return refButton(x, size === 'sm', tight, !!bar);
     case 'transfer':
-      return button({ label: t('image-editor.ui.export-file'), glyph: 'swapVertical', variant: 'secondary', size, iconOnly: tight, disabledReason: x.shell.out.svg ? undefined : t('image-editor.ui.nothing-to-export-yet'), onClick: () => x.download() });
+      return b({ label: t('image-editor.ui.export-file'), glyph: 'swapVertical', variant: 'secondary', size, iconOnly: tight, disabledReason: x.shell.out.svg ? undefined : t('image-editor.ui.nothing-to-export-yet'), onClick: () => x.download() });
     default:
-      return button({ label: t('image-editor.ui.more'), glyph: 'dotsHorizontal', variant: 'secondary', size, iconOnly: tight, haspopup: 'menu', onClick: (e) => x.openMenu(e.currentTarget as HTMLElement) });
+      return b({ label: t('image-editor.ui.more'), glyph: 'dotsHorizontal', variant: 'secondary', size, iconOnly: tight, haspopup: 'menu', onClick: (e) => x.openMenu(e.currentTarget as HTMLElement) });
   }
 }
 

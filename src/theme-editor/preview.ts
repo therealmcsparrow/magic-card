@@ -291,8 +291,11 @@ export class McteThemePreview extends LitElement {
     return best;
   }
 
+  /** True while the studio frame slides a sidebar: the hover outline holds still. */
+  frozen = false;
+
   private _onStageMove(e: PointerEvent): void {
-    if (!this.pickable || e.pointerType === 'touch') return;
+    if (this.frozen || !this.pickable || e.pointerType === 'touch') return;
     const hit = this._hit(e.clientX, e.clientY);
     if (!hit) {
       if (this._hover) this._hover = null;

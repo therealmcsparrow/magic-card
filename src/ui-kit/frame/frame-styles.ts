@@ -128,20 +128,27 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     min-block-size: 0;
     position: relative;
     display: grid;
-    grid-template-columns: var(--lw, 0px) minmax(0, 1fr) var(--dw, 0px);
+    grid-template-columns: 0px minmax(0, 1fr) 0px;
   }
+  /* The columns are written out per state: a custom property that changes here would restyle everything inside the studio. */
   .work[data-start] {
-    --lw: var(--bp-layers-w);
+    grid-template-columns: var(--bp-layers-w) minmax(0, 1fr) 0px;
   }
   .work[data-open] {
-    --dw: var(--bp-drawer-w);
+    grid-template-columns: 0px minmax(0, 1fr) var(--bp-drawer-w);
   }
-  .work[data-narrow] {
-    --lw: 0px;
-    --dw: 0px;
+  .work[data-start][data-open] {
+    grid-template-columns: var(--bp-layers-w) minmax(0, 1fr) var(--bp-drawer-w);
   }
-  .work[data-start][data-narrow][data-rail] {
-    --lw: var(--bp-rail-w, 72px);
+  .work[data-narrow],
+  .work[data-start][data-narrow],
+  .work[data-open][data-narrow],
+  .work[data-start][data-open][data-narrow] {
+    grid-template-columns: 0px minmax(0, 1fr) 0px;
+  }
+  .work[data-start][data-narrow][data-rail],
+  .work[data-start][data-open][data-narrow][data-rail] {
+    grid-template-columns: var(--bp-rail-w, 72px) minmax(0, 1fr) 0px;
   }
 
   [data-bp="start"] {
@@ -551,11 +558,6 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
 
   [data-bp="sheet"][hidden] {
     display: none;
-  }
-  /* A studio child never inherits the column widths a slide changes. */
-  ::slotted(*) {
-    --lw: initial;
-    --dw: initial;
   }
   .stage-hint {
     position: absolute;

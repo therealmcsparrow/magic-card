@@ -69,7 +69,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
       }
       .bar {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: 8px;
         align-items: center;
         padding-inline: 12px;
@@ -79,7 +79,12 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
         margin: 0;
         flex: 1 1 8em;
         min-inline-size: 0;
-        overflow-wrap: anywhere;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .bar .bar-btn {
+        flex: none;
       }
       .body {
         display: grid;

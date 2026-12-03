@@ -1483,7 +1483,7 @@ export class McteEditorView extends LitElement {
     this._drawerOpen = (e as CustomEvent<{ open: boolean }>).detail.open;
     if (this._narrow) return;
     setTimeout(() => {
-      if (this.isConnected && !this._frame()?.sliding) this.requestUpdate();
+      if (this.isConnected) this.requestUpdate();
     }, 0);
   };
 
@@ -1493,8 +1493,9 @@ export class McteEditorView extends LitElement {
   /** From 'start' to 'end' the preview holds still: its running animations pause, and nothing re-renders until the slide is over. */
   private _onFrameSlide = (e: Event): void => {
     const phase = (e as CustomEvent<{ phase: string }>).detail.phase;
+    const preview = this.renderRoot.querySelector<HTMLElement & { frozen?: boolean }>('mcte-theme-preview');
+    if (preview) preview.frozen = phase === 'start';
     if (phase === 'start') {
-      const preview = this.renderRoot.querySelector('mcte-theme-preview');
       if (!preview || typeof document.getAnimations !== 'function') return;
       for (const a of document.getAnimations()) {
         const target = (a.effect as KeyframeEffect | null)?.target;

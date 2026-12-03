@@ -97,7 +97,7 @@ export interface ImageUi extends ImageEditorExt {
   /** The toolbar's "As on a card" toggle. */
   previewButton(): TemplateResult;
   /** One slot of the shell's top bar that only the image profile has (or draws its own way). */
-  slot(slot: 'canvas' | 'reference' | 'transfer' | 'more', size: 'sm' | 'md', tight: boolean): TemplateResult;
+  slot(slot: 'canvas' | 'reference' | 'transfer' | 'more', size: 'sm' | 'md', tight: boolean, bar?: (o: KitButtonOptions) => TemplateResult): TemplateResult;
   /** What follows the bar: the size meter, the file input of Import, the reference picture's pill and panel, the conflict notice. */
   barTail(): TemplateResult;
   dialogs(): TemplateResult | undefined;

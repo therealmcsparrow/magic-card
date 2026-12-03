@@ -10,8 +10,9 @@ import { fit, pick, remove, reset, setAlign, turn } from './reference';
 
 const aria = (b: boolean): string => (b ? 'true' : 'false');
 
-export function refButton(x: ImageExt, small: boolean, tight: boolean): TemplateResult {
+export function refButton(x: ImageExt, small: boolean, tight: boolean, bar = false): TemplateResult {
   const label = t('image-editor.reference-ui.reference-picture');
+  if (bar) return html`<button type="button" id="ref-btn" class="bar-btn" aria-label=${tight ? label : nothing} title=${tight ? label : nothing} aria-expanded=${aria(x.refOpen)} aria-controls="ref-panel" @click=${() => toggle(x)}>${glyph('eyeOn', 18)}${tight ? nothing : label}</button>`;
   return html`<button type="button" id="ref-btn" class=${tight ? `icon-btn${small ? ' sm' : ''}` : `btn btn-secondary${small ? ' btn-sm' : ''}`} aria-label=${tight ? label : nothing} title=${tight ? label : nothing} aria-expanded=${aria(x.refOpen)} aria-controls="ref-panel" @click=${() => toggle(x)}>${glyph('eyeOn', tight ? 20 : 18)}${tight ? nothing : label}</button>`;
 }
 

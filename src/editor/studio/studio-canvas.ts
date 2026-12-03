@@ -889,7 +889,14 @@ export class StudioCanvas extends LitElement {
   setSliding(on: boolean): void {
     if (on === this._sliding) return;
     this._sliding = on;
-    if (!on) this._queuePlace();
+    if (on) return;
+    // 'end' goes out in the frame that commits the columns: with the card settled, place there and then
+    const card = this._card;
+    if (!this._placeQueued && this.isConnected && !(card as { isUpdatePending?: boolean } | undefined)?.isUpdatePending) {
+      this._measureFill();
+      if (!this.live) this._place();
+      this._reportMeasure();
+    } else this._queuePlace();
   }
 
   private _queuePlace = (): void => {
