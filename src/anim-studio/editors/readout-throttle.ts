@@ -2,7 +2,19 @@
 export const READOUT_MS = 250;
 
 const waiting = new Set<ReadoutThrottle>();
+const deferred = new Map<object, () => void>();
 let held = false;
+
+/** Runs a size reaction now, or, while a slide holds the studio, once on release (the latest one per owner). */
+export function runWhenReleased(owner: object, fn: () => void): void {
+  if (held) deferred.set(owner, fn);
+  else fn();
+}
+
+/** Drops a reaction that a hold delayed (the owner went away). */
+export function dropDeferred(owner: object): void {
+  deferred.delete(owner);
+}
 
 /** While a sidebar slides no read-out refresh runs (it would lay the studio out mid-slide); the held ones run once on release. */
 export function holdReadouts(on: boolean): void {
@@ -11,6 +23,9 @@ export function holdReadouts(on: boolean): void {
   if (on) return;
   const due = [...waiting];
   waiting.clear();
+  const sizes = [...deferred.values()];
+  deferred.clear();
+  for (const fn of sizes) fn();
   for (const t of due) t.flush();
 }
 

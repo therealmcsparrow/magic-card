@@ -12,7 +12,7 @@ import { EMPTY_LAYER_VIEW, type LayerView, type LayerViewChangeDetail, type Stag
 import { StageSheets, stageHide } from './stage-hide';
 import { DEFAULT_SIM, SIM_ENTITY, applyPreviewChange, simulates, withSimEntity, type PreviewSim } from './editors/states-sim';
 import { t, m, type MessageId } from './i18n';
-import { ReadoutThrottle } from './editors/readout-throttle';
+import { ReadoutThrottle, dropDeferred, runWhenReleased } from './editors/readout-throttle';
 
 // The studio preview stage: the real `magic-card` playing the edited document on an icon, button or text tile, with speed,
 // play / pause, scrub and reduced-motion preview. The card is scaled to fit the canvas or, with `zoomIcon`, zoomed
@@ -194,6 +194,7 @@ export class AnimationStage extends LitElement {
   disconnectedCallback(): void {
     super.disconnectedCallback();
     window.removeEventListener(I18N_WRAP_EVENT, this._onWrap);
+    dropDeferred(this);
     this._ro?.disconnect();
     this._ro = undefined;
     this._mo?.disconnect();
@@ -288,7 +289,7 @@ export class AnimationStage extends LitElement {
     const frame = this.shadowRoot?.querySelector<HTMLElement>('.frame');
     const canvas = this.shadowRoot?.querySelector<HTMLElement>('.area');
     if (!frame || !canvas || this._ro || typeof ResizeObserver === 'undefined') return;
-    this._ro = new ResizeObserver(() => this._fit());
+    this._ro = new ResizeObserver(() => runWhenReleased(this, () => this._fit()));
     this._ro.observe(frame);
     this._ro.observe(canvas);
   }
