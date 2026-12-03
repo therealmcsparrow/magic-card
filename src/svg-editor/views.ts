@@ -555,7 +555,8 @@ function studioFrame(ed: McSvgEditor): TemplateResult {
     .measure=${stageMeasure(ed, b)}
     @mc-frame-drawer=${(e: CustomEvent<FrameDrawerChange>) => (ed.drawer = e.detail.open)}
     @mc-frame-slide=${ed.onFrameSlide}
-    @mc-frame-modified=${(e: CustomEvent<FrameModifiedChange>) => (ed.modOnly = e.detail.on)}    <div slot="top" class="ftop">${topBar(ed, false)}</div>
+    @mc-frame-modified=${(e: CustomEvent<FrameModifiedChange>) => (ed.modOnly = e.detail.on)}>
+    <div slot="top" class="ftop">${topBar(ed, false)}</div>
     <div slot="start" class="frail">${rail(ed)}</div>
     ${stageSection(ed, true)}
     <div slot="zoom" class="zoomp">${zoomGroup(ed, !!ed.img)}</div>

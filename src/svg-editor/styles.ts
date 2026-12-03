@@ -659,13 +659,37 @@ export const editorStyles: CSSResult[] = [
     .ftop .topbar {
       flex: 1 1 0;
       min-width: 0;
-      flex-wrap: wrap;
-      row-gap: 4px;
-      min-height: 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: var(--bp-s-4, 8px);
+      min-block-size: 0;
       padding: 0;
-      padding-block: 4px;
       border: 0;
       background: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ftop .topbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* the reason a button is disabled is read out through aria-describedby and never takes room in the bar */
+    .ftop .topbar .help {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .ftop .topbar .nm-field {
+      min-width: auto;
+    }
+    .ftop .topbar .spacer {
+      margin-inline-start: calc(-1 * var(--bp-s-4, 8px));
+    }
+    .ftop .topbar .name .input {
+      block-size: var(--bp-hit, 32px);
     }
     /* Done keeps the accent fill; size, icon and focus ring come from the shared bar button */
     .ftop .bar-btn.is-primary,
