@@ -54,9 +54,9 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   @state() private _open = false;
   @state() private _freeze = false;
   private _live = false;
-  private _flipFrames = new Map<FrameSide, number[]>();
   private _skipSync = false;
-  @state() private _said = '';
+  /** The live region's text: written to its node directly, so an announcement is not a render of the frame. */
+  private _said = '';
   /** The start column as a sheet below the push breakpoint opens from the toggle only. */
   @state() private _startNarrow = false;
   @state() private _pinned = false;
@@ -80,6 +80,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   private _pend = new Map<FrameSide, { open: boolean; ready: boolean; timer: ReturnType<typeof setTimeout> | undefined }>();
   private _sayTimer: ReturnType<typeof setTimeout> | undefined;
   /** Frame and timer handles of 'end' events that wait for the commit paint. */
+  private _flipFrames = new Map<FrameSide, number[]>();
   private _endFrames = new Set<number>();
   private _endTimers = new Set<ReturnType<typeof setTimeout>>();
   private _detachRuler: (() => void) | null = null;
@@ -137,10 +138,10 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     for (const t of this._endTimers) clearTimeout(t);
     this._endFrames.clear();
     this._endTimers.clear();
-    this._freeze = false;
-    this._live = false;
     for (const ids of this._flipFrames.values()) for (const id of ids) window.cancelAnimationFrame(id);
     this._flipFrames.clear();
+    this._freeze = false;
+    this._live = false;
     this._pend.forEach((r) => clearTimeout(r.timer));
     this._observer?.disconnect();
     this._observer = null;
@@ -223,6 +224,8 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   }
 
   stageWork(): void {
+    // the stage is shielded and held while a sidebar fades: a close now would retarget the slide and re-lay the columns
+    if (this._freeze) return;
     if (this._open && !this._pinned && !this.fixedDrawer) this.closeDrawer('stage');
   }
 
@@ -315,8 +318,14 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
 
   private _say(text: string): void {
     clearTimeout(this._sayTimer);
+    this._writeSaid(text);
+    if (text) this._sayTimer = setTimeout(() => this._writeSaid(''), 2000);
+  }
+
+  private _writeSaid(text: string): void {
     this._said = text;
-    if (text) this._sayTimer = setTimeout(() => { this._said = ''; }, 2000);
+    const node = this.renderRoot.querySelector('.live');
+    if (node && node.textContent !== text) node.textContent = text;
   }
 
   /** Starts, or retargets, the slide of one sidebar: the panel fades in or out over the stage while the columns keep their old values. */
@@ -339,6 +348,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
       this._live = true;
       this._say(this.strings.previewPaused ?? '');
     }
+    if (!had) this._prepare(side, open);
     this._fire<FrameSlideChange>(FRAME_SLIDE_EVENT, { phase: 'start', side, open });
     this.requestUpdate();
     if (!had && open) {
@@ -357,6 +367,19 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
         }));
       });
     }
+  }
+
+  /**
+   * The slide's one layout, done before 'start' goes out: the panel leaves the columns and lies over the stage, and the
+   * announcement text lands. The fade after it is opacity only, so no layout event falls inside it.
+   */
+  private _prepare(side: FrameSide, open: boolean): void {
+    const panel = this.renderRoot.querySelector<HTMLElement>(`[data-bp="${side}"]`);
+    this.toggleAttribute('data-sliding', true);
+    if (!panel) return;
+    panel.hidden = false;
+    panel.setAttribute('data-slide', open ? 'from' : 'out');
+    void panel.offsetWidth;
   }
 
   private _endSlide(side: FrameSide): void {
@@ -536,7 +559,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
         </div>
       </div>
       ${hint ? html`<p class="stage-hint">${hint}</p>` : nothing}
-      ${this._freeze ? html`<div class="shield" aria-hidden="true"></div>` : nothing}
+      <div class="shield" aria-hidden="true"></div>
       <div class="zoomrow">
         <div data-bp="zoom" role="group" aria-label=${this.strings.zoom} ?data-empty=${!this._has('zoom')}>
           <slot name="zoom" @slotchange=${this._onSlot}></slot>
@@ -615,7 +638,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
         ${narrow ? nothing : this._drawer()}
       </div>
       ${narrow ? this._sheet() : nothing}
-      <div class="live" aria-live="polite" aria-atomic="true">${this._said}</div>
+      <div class="live" aria-live="polite" aria-atomic="true"></div>
     </div>`;
   }
 }

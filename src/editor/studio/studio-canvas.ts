@@ -866,7 +866,7 @@ export class StudioCanvas extends LitElement {
   };
 
   private _onPointerLeave = (): void => {
-    if (this.live) return;
+    if (this.live || this._sliding) return;
     this._hoverEl = null;
     this._hoverSel = null;
     this._placeHover();

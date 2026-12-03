@@ -231,9 +231,13 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     pointer-events: none;
   }
   [data-bp="stage"] .shield {
+    display: none;
     position: absolute;
     inset: 0;
     z-index: 30;
+  }
+  :host([data-sliding]) [data-bp="stage"] .shield {
+    display: block;
   }
   [data-bp="stage"][data-rulers="off"] {
     grid-template-columns: 0 minmax(0, 1fr);

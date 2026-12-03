@@ -8,6 +8,7 @@ import type { StudioSelection } from '../slots';
 import type { StageMenuEntry } from '../editor-slots';
 import type { LayerView } from '../../contracts/studio-layers';
 import { isLocked, lanesOf } from '../layer-view';
+import { ReadoutThrottle } from './readout-throttle';
 import './bezier-editor';
 import './key-inspector';
 import {
@@ -113,7 +114,25 @@ export class AnimKeyframesEditor extends LitElement {
   @property({ attribute: false }) hass?: unknown;
   @property({ attribute: false }) library?: Record<string, AnimationDoc>;
   /** Playhead, 0-1 of the cycle. */
-  @property({ type: Number }) time = 0;
+  @property({ type: Number })
+  get time(): number {
+    return this._time;
+  }
+  set time(v: number) {
+    const old = this._time;
+    if (v === old) return;
+    this._time = v;
+    if (!this.hasUpdated) {
+      this.requestUpdate('time', old);
+      return;
+    }
+    // the playhead moves by a style write; the read-outs and the lane values refresh a few times a second
+    const at = String(Math.min(1, Math.max(0, v)));
+    for (const el of this.renderRoot.querySelectorAll<HTMLElement>('.ph-line, .ph-tag')) el.style.setProperty('--t', at);
+    this._readouts.poke();
+  }
+  private _time = 0;
+  private _readouts = new ReadoutThrottle(() => this.requestUpdate());
   @property({ type: Boolean, reflect: true }) disabled = false;
   /** Preview-only lock of lanes and targets: their keys cannot be added, moved or deleted. */
   @property({ attribute: false }) layerView?: LayerView;
@@ -208,6 +227,7 @@ export class AnimKeyframesEditor extends LitElement {
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
+    this._readouts.cancel();
     this._ro?.disconnect();
     this._ro = undefined;
     this._bodyRo?.disconnect();
