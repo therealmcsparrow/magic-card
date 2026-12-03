@@ -37,6 +37,8 @@ If Magic Card Utils is installed but the gallery is off, the card editor shows o
 
 The preview is a still picture of the card's style. It does not show hover or tap styles, so check those after you keep the look. An animated look can slow older tablets and wall displays, and the bar warns you before you keep one. Under reduced motion the preview stays paused.
 
+Gallery tiles show still pictures too. A tile's play button plays a live preview of that look, and pressing it again stops it. The **Quiet** switch turns the previews off, and with reduced motion on they stay still. The arrow keys, Home and End move between tiles.
+
 A tile that has no picture is still a usable look. You can preview and keep it the same way.
 
 At a narrow width, **Show my card** scrolls to your card so you can see the preview.

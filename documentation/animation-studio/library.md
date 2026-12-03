@@ -51,12 +51,14 @@ A new animation is not in the library until you save it. The editor marks it wit
 
 ## Customise a preset
 
-Customise a preset… opens a window with every preset as a tile. Each tile holds a small Magic Card (icon, name and background) that plays the preset, with its glow, border or particles. The tiles are grouped as in the card editor's Preset list: the built-in groups first, then the catalogue themes (Fire & heat, Cleaning, Christmas, Halloween, Valentine and Home automation). Catalogue presets in Light & colour sit in the built-in Light & colour group. Each heading shows how many tiles it holds.
+Customise a preset… opens a window with every preset as a tile. Each tile holds a small Magic Card (icon, name and background) that shows the preset as a still picture. The tiles are grouped as in the card editor's Preset list: the built-in groups first, then the catalogue themes (Fire & heat, Cleaning, Christmas, Halloween, Valentine and Home automation). Catalogue presets in Light & colour sit in the built-in Light & colour group. Each heading shows how many tiles it holds.
 
 -   Search presets filters the tiles by name, id and group name, and for catalogue presets also by their tags. With several words, every word has to match. Groups without a match are hidden. When nothing matches, the window says "No presets match "…"" with a Clear search button.
--   Only tiles on screen play. Tap presets (marked Tap) and heavy scenes, such as the seasonal scenes, stay still until you hover or focus the tile. The play button in the corner of such a tile plays it once, which helps on a touch screen.
--   With reduced motion turned on, every tile stays still.
--   Click a tile, or press Enter or Space on a focused one, to open the preset in the editor as a new animation.
+-   Nothing plays until you ask. The play button in the corner of a tile plays that preview; press it again to stop. Only one tile plays at a time. A playing tile stops when the tab is hidden or the tile scrolls off screen.
+-   The **Quiet** switch above the tiles turns every preview off. While it is on, the play buttons do nothing and a note says so.
+-   With reduced motion turned on, every tile stays still and a note beside the switch reads "Motion: reduced. Previews stay still."
+-   Tab enters the tiles at one tile. The arrow keys move between tiles, and Home and End go to the first and last. Enter or Space on a tile picks it. The play button is a separate button in the tab order.
+-   Click a tile to open the preset in the editor as a new animation.
 -   The catalogue comes from `magic-card-preset-catalogue.js`. If it cannot load, the window says "More presets could not load. The built-in presets still work."
 
 What the new animation holds depends on the preset:
