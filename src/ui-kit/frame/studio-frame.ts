@@ -82,7 +82,6 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   /** Frame and timer handles of 'end' events that wait for the commit paint. */
   private _flipFrames = new Map<FrameSide, number[]>();
   private _endFrames = new Set<number>();
-  private _endTimers = new Set<ReturnType<typeof setTimeout>>();
   private _detachRuler: (() => void) | null = null;
   private _observer: ResizeObserver | null = null;
   private _contentObserver: ResizeObserver | null = null;
@@ -135,9 +134,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     this._pend.clear();
     clearTimeout(this._sayTimer);
     for (const id of this._endFrames) window.cancelAnimationFrame(id);
-    for (const t of this._endTimers) clearTimeout(t);
     this._endFrames.clear();
-    this._endTimers.clear();
     for (const ids of this._flipFrames.values()) for (const id of ids) window.cancelAnimationFrame(id);
     this._flipFrames.clear();
     this._freeze = false;
@@ -378,6 +375,8 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     this.toggleAttribute('data-sliding', true);
     if (!panel) return;
     panel.hidden = false;
+    // inert changes restyle every form control inside (their inner DIVs), so it flips here, inside the forced Layout below, not in the render after 'start'
+    panel.toggleAttribute('inert', !open);
     panel.setAttribute('data-slide', open ? 'from' : 'out');
     void panel.offsetWidth;
   }
@@ -398,17 +397,13 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     this._fireEndLater(side, rec.open);
   }
 
-  /** 'end' goes out in its own task after the frame that commits the columns has painted. */
+  /** 'end' goes out in the frame that commits the columns, right after the sync. */
   private _fireEndLater(side: FrameSide, open: boolean): void {
     const frame = window.requestAnimationFrame(() => {
       this._endFrames.delete(frame);
       this._syncOff();
-      const timer = setTimeout(() => {
-        this._endTimers.delete(timer);
-        if (this._pend.size === 0 && this._endFrames.size === 0 && this._endTimers.size === 0) this._live = false;
-        if (this.isConnected) this._fire<FrameSlideChange>(FRAME_SLIDE_EVENT, { phase: 'end', side, open });
-      }, 0);
-      this._endTimers.add(timer);
+      if (this._pend.size === 0 && this._endFrames.size === 0) this._live = false;
+      if (this.isConnected) this._fire<FrameSlideChange>(FRAME_SLIDE_EVENT, { phase: 'end', side, open });
     });
     this._endFrames.add(frame);
   }
