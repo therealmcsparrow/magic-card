@@ -91,9 +91,10 @@ export interface FrameStartChange {
 }
 
 /**
- * (1.4.0) detail of FRAME_SLIDE_EVENT. A slide runs only at wide widths without reduced motion: the sidebar panel moves
- * with transform and opacity over the stage while the grid columns keep their old values, so the stage keeps its size
- * and its start corner (top-left LTR, top-right RTL). On transitionend the columns take their new values in one step.
+ * (1.4.0) detail of FRAME_SLIDE_EVENT. A slide runs only at wide widths without reduced motion: the sidebar panel fades
+ * in or out with opacity over the stage, without moving, while the grid columns keep their old values, so the stage keeps
+ * its size and its start corner (top-left LTR, top-right RTL). On the opacity transitionend the columns take their new
+ * values in one step.
  * 'start' fires before the first frame; 'end' fires once the first frame with the committed columns has painted, in its
  * own task, so a studio's 'end' work never shares a task with the commit. A studio with a live preview pauses its own
  * preview work (resize observers, re-measure, re-render, playback ticks that write layout) from 'start' to 'end', and
@@ -220,7 +221,11 @@ export interface StudioFrameElement extends HTMLElement {
    * the first selection. A studio with its own start view (theme editor) never sets it.
    */
   empty?: boolean;
-  /** (1.4.0) True between a slide's 'start' and 'end'. */
+  /**
+   * (1.4.0) True from a slide's 'start' until its 'end' goes out, including the frame that commits the columns. It turns
+   * false just before the last pending 'end' is dispatched, so a listener of that 'end' reads false; an 'end' that goes out
+   * while another slide is still pending reads true.
+   */
   readonly sliding?: boolean;
   readonly drawerOpen: boolean;
   readonly pinned: boolean;
