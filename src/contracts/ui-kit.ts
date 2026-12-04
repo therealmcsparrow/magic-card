@@ -1,7 +1,6 @@
-// Contract: ui kit. Version 1.6.0. The card editor (src/editor/ + src/css/editor-system) is the base look; the kit
-// is extracted FROM it (single source), not designed in parallel, so every screen has the same look and feel.
-// Tags are `mc-ui-*`; `mc-*` alone is the namespace of the card's own elements such as mc-path-menu.
-// 1.6.0 (revision 8): studio frame 1.4.0, the `bar-btn` and `bar-seg` classes for top bar buttons and the grid mode of RovingFocus.
+// Contract: ui kit. Version 1.6.0. The card editor (src/editor/ + src/css/editor-system) is the base look; the kit is
+// extracted from it, so every screen has the same look and feel. Tags are `mc-ui-*`; `mc-*` alone is the namespace of the
+// card's own elements such as mc-path-menu. 1.6.0: studio frame 1.4.0, the `bar-btn` and `bar-seg` classes, grid mode of RovingFocus.
 
 export * from './ui-kit-lips';
 export * from './studio-frame';

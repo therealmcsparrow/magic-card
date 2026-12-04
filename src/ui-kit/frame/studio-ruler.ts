@@ -1,4 +1,4 @@
-import { FRAME_BAR_SPEC } from '../../contracts/studio-frame';
+import { FRAME_BAR_SPEC } from '../../contracts/ui-kit';
 
 // Development-only overlay: outlines every top bar item and flags one that is off FRAME_BAR_SPEC.
 

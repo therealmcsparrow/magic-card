@@ -2,14 +2,10 @@ import { LitElement, html, nothing, svg, type PropertyValues, type TemplateResul
 import { property, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import {
-  UI_KIT_CONTRACT_REVISION, FRAME_DRAWER_EVENT, FRAME_MODIFIED_EVENT, FRAME_PIN_EVENT, FRAME_WIDE_MIN_PX,
+  UI_KIT_CONTRACT_REVISION, FRAME_SLIDE_EVENT, FRAME_START_EVENT, FRAME_TOGGLE_LABEL_MIN_PX, FRAME_DRAWER_EVENT, FRAME_MODIFIED_EVENT, FRAME_PIN_EVENT, FRAME_WIDE_MIN_PX,
   type FrameDrawerChange, type FrameDrawerReason, type FrameMeasure, type FrameModifiedChange, type FramePinChange,
-  type FrameScheme, type FrameSlot, type FrameStudioId, type StudioFrameElement, type StudioFrameStrings,
+  type FrameScheme, type FrameSide, type FrameSlideChange, type FrameStartChange, type FrameToggleIcons, type FrameSlot, type FrameStudioId, type StudioFrameElement, type StudioFrameStrings,
 } from '../../contracts/ui-kit';
-import {
-  FRAME_SLIDE_EVENT, FRAME_START_EVENT, FRAME_TOGGLE_LABEL_MIN_PX,
-  type FrameSide, type FrameSlideChange, type FrameStartChange, type FrameToggleIcons,
-} from '../../contracts/studio-frame';
 import { kitBlueprint } from '../css/blueprint';
 import { glyph } from '../glyphs';
 import { frameStyles } from './frame-styles';

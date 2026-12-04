@@ -54,15 +54,8 @@ export interface MotionGateApi {
 }
 
 /**
- * Rules every preset picker follows (animation studio preset grid, animated icon grid, look gallery).
- * - Open: every tile shows a still thumbnail; nothing plays on open, on hover or on focus.
- * - Each tile has one real preview button (a <button>, aria-pressed, name "Play preview" / "Stop preview" from the
- *   picker's own i18n namespace). Click, Enter or Space plays that tile and stops any other tile; again stops it.
- * - A picker-local Quiet switch (role switch, not stored, off on every open): on = every tile still, preview buttons
- *   aria-disabled with the Quiet note as description; they stay focusable.
- * - prefers-reduced-motion: a "Motion: reduced" note shows next to the previews and the preview buttons behave as under Quiet.
- * - A playing preview also stops on hidden tab and off screen (watchMotion).
- * - Keyboard: the tile list is one tab stop (roving focus, grid mode): arrows move by tile and row, Home/End to the ends,
- *   Enter/Space picks; Tab from a tile goes to that tile's preview button. The tile's accessible name is the preset name.
+ * Rules every preset picker follows: tiles show stills and nothing plays on open, hover or focus; one aria-pressed
+ * preview button per tile plays it and stops the others; Quiet and reduced motion keep tiles still (buttons
+ * aria-disabled, focusable); hidden tab or off screen stops a preview; the tile list is one roving-focus tab stop.
  */
 export const PICKER_MOTION_RULES_VERSION = '1.0.0';
