@@ -33,9 +33,12 @@ async function open(width: number) {
   };
   return { el, root, settle };
 }
-const layersToggle = (root: ShadowRoot): HTMLButtonElement => root.querySelector<HTMLButtonElement>('.layers-toggle[aria-controls="layers"]')!;
-const drawerToggle = (root: ShadowRoot): HTMLButtonElement => root.querySelector<HTMLButtonElement>('.insp-toggle[aria-controls="inspector"]')!;
-const frameOf = (root: ShadowRoot) => root.querySelector('mc-ui-studio-frame') as unknown as { drawerOpen: boolean; strings: { drawer: string } };
+type Frame = HTMLElement & { drawerOpen: boolean; startOpen: boolean; strings: { drawer: string; startToggle?: string }; updateComplete: Promise<unknown> };
+const frameOf = (root: ShadowRoot) => root.querySelector('mc-ui-studio-frame') as unknown as Frame;
+/** The sidebar toggles live in the frame's shadow bar (no lips, no studio-owned toggles). */
+const layersToggle = (root: ShadowRoot): HTMLButtonElement => frameOf(root).shadowRoot!.querySelector<HTMLButtonElement>('[data-bp="toggle-start"]')!;
+const drawerToggle = (root: ShadowRoot): HTMLButtonElement => frameOf(root).shadowRoot!.querySelector<HTMLButtonElement>('[data-bp="toggle-drawer"]')!;
+const startPanel = (root: ShadowRoot): HTMLElement => frameOf(root).shadowRoot!.querySelector<HTMLElement>('[data-bp="start"]')!;
 const ctrlBackslash = (): KeyboardEvent => new KeyboardEvent('keydown', { key: '\\', code: 'Backslash', ctrlKey: true, bubbles: true, composed: true, cancelable: true });
 
 describe('animation studio panels in the frame', () => {
@@ -59,9 +62,11 @@ describe('animation studio panels in the frame', () => {
     const t = await open(1440);
     expect(layersToggle(t.root).getAttribute('aria-label')).toBe('Layers');
     expect(layersToggle(t.root).getAttribute('aria-expanded')).toBe('true');
+    expect(layersToggle(t.root).getAttribute('aria-controls')).toBe('bp-start');
+    expect(drawerToggle(t.root).getAttribute('aria-controls')).toBe('bp-drawer');
     expect(t.root.getElementById('layers')!.getAttribute('aria-label')).toBe('Layers panel');
-    expect(t.root.querySelector('.lip-status[role="status"]')).not.toBeNull();
-    const buttons = [...t.root.querySelectorAll<HTMLElement>('.fr-bar button')];
+    expect(frameOf(t.root).shadowRoot!.querySelector('.live[aria-live="polite"]')).not.toBeNull(); // the frame's status region
+    const buttons = [...frameOf(t.root).shadowRoot!.querySelectorAll<HTMLElement>('[data-bp="bar"] button')];
     expect(buttons.indexOf(layersToggle(t.root))).toBeLessThan(buttons.indexOf(drawerToggle(t.root)));
   });
 
@@ -73,16 +78,21 @@ describe('animation studio panels in the frame', () => {
     expect(t.root.querySelector('.layers-head h2')!.textContent).toBe('Layers');
   });
 
-  it('hiding Layers removes the panel from the frame; the next opening shows it again', async () => {
+  it('hiding Layers keeps the panel mounted but hidden and inert; the next opening shows it again', async () => {
     const t = await open(1440);
+    expect(startPanel(t.root).hasAttribute('inert')).toBe(false);
     layersToggle(t.root).click();
     await t.settle();
-    expect(t.root.querySelector('#layers')).toBeNull();
+    expect(frameOf(t.root).startOpen).toBe(false);
+    expect(t.root.querySelector('#layers')).not.toBeNull(); // kept, so reopening is instant
+    expect(startPanel(t.root).hasAttribute('inert')).toBe(true);
+    expect(startPanel(t.root).hasAttribute('hidden')).toBe(true);
     expect(layersToggle(t.root).getAttribute('aria-expanded')).toBe('false');
     t.el.remove();
 
     const again = await open(1440);
-    expect(again.root.querySelector('#layers')).not.toBeNull();
+    expect(startPanel(again.root).hasAttribute('inert')).toBe(false);
+    expect(startPanel(again.root).hasAttribute('hidden')).toBe(false);
     expect(layersToggle(again.root).getAttribute('aria-expanded')).toBe('true');
   });
 
@@ -112,19 +122,32 @@ describe('animation studio panels in the frame', () => {
 
   it('below 1024 px Layers is a sheet behind its bar toggle and the Inspector opens from Settings', async () => {
     const t = await open(800);
+    // jsdom measures no width: the frame learns it is narrow the way its resize observer would tell it
+    (frameOf(t.root) as unknown as { _width: number })._width = 800;
+    await frameOf(t.root).updateComplete;
+    await t.settle();
     expect(layersToggle(t.root).getAttribute('aria-expanded')).toBe('false');
-    expect(t.root.querySelector('#layers')).toBeNull();
+    expect(layersToggle(t.root).getAttribute('aria-haspopup')).toBe('dialog');
+    expect(startPanel(t.root).hasAttribute('inert')).toBe(true);
+    expect(startPanel(t.root).hasAttribute('hidden')).toBe(true);
     expect(drawerToggle(t.root).getAttribute('aria-haspopup')).toBe('dialog');
+    layersToggle(t.root).click();
+    await t.settle();
+    expect(layersToggle(t.root).getAttribute('aria-expanded')).toBe('true');
+    expect(startPanel(t.root).getAttribute('role')).toBe('dialog');
+    expect(startPanel(t.root).hasAttribute('inert')).toBe(false);
+    layersToggle(t.root).click();
     drawerToggle(t.root).click();
     await t.settle();
     expect(frameOf(t.root).drawerOpen).toBe(true);
   });
 
-  it('a Layers choice left by an earlier visit opens shown', async () => {
-    localStorage.setItem('mc-panels:anim-studio', 'layers');
+  it('a Layers choice left by the old lips is no longer remembered: both panels open shown', async () => {
+    localStorage.setItem('mc-panels:anim-studio', 'drawer');
     const t = await open(1440);
-    expect(t.root.querySelector('#layers')).not.toBeNull();
+    expect(startPanel(t.root).hasAttribute('inert')).toBe(false);
     expect(layersToggle(t.root).getAttribute('aria-expanded')).toBe('true');
+    expect(drawerToggle(t.root).getAttribute('aria-expanded')).toBe('true');
   });
 
   it('wide: no lip, no pin and no hint; Layers and the Inspector are open and the frame keeps its drawer fixed', async () => {
@@ -144,11 +167,13 @@ describe('animation studio panels in the frame', () => {
     t.root.querySelector('mcas-stage')!.dispatchEvent(ctrlBackslash());
     await t.settle();
     expect(frameOf(t.root).drawerOpen).toBe(false);
-    expect(t.root.querySelector('#layers')).toBeNull();
+    expect(frameOf(t.root).startOpen).toBe(false);
+    expect(startPanel(t.root).hasAttribute('inert')).toBe(true);
     t.root.querySelector('mcas-stage')!.dispatchEvent(ctrlBackslash());
     await t.settle();
     expect(frameOf(t.root).drawerOpen).toBe(true);
-    expect(t.root.querySelector('#layers')).not.toBeNull();
+    expect(frameOf(t.root).startOpen).toBe(true);
+    expect(startPanel(t.root).hasAttribute('inert')).toBe(false);
   });
 
   it('the stylesheet: no rail rules and no column tracks of the old layout', () => {

@@ -4,6 +4,7 @@ import { defineBgStack, type McBgStack } from '../src/layers/stack/mc-bg-stack';
 import { provideBgFx } from '../src/layers/stack/fx-slot';
 import type { BackgroundLayerConfig, BgLayerStatus, BgStackHost } from '../src/contracts/bg-stack';
 import type { HomeAssistant } from '../src/types';
+import { installMotion, resetMotion, setHidden, setReduced } from './motion-page-lite';
 
 // ── fakes ──
 const decodes: string[] = [];
@@ -71,8 +72,8 @@ const setOffscreen = async (off: boolean) => {
   await flush();
 };
 
-const realMatchMedia = window.matchMedia;
 beforeEach(() => {
+  installMotion();
   vi.useFakeTimers();
   vi.stubGlobal('Image', FakeImage);
   defineBgStack();
@@ -89,12 +90,12 @@ beforeEach(() => {
 });
 afterEach(() => {
   el?.remove();
+  resetMotion();
   provideBgFx(undefined);
   badge.remove();
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
-  window.matchMedia = realMatchMedia;
 });
 
 describe('<mc-bg-stack> definition', () => {
@@ -179,9 +180,7 @@ describe('<mc-bg-stack> image layers', () => {
   describe('arrival fade', () => {
     const fading = () => el.shadowRoot!.querySelectorAll('.img.in').length;
     const layer: BackgroundLayerConfig[] = [{ type: 'image', image: '/local/a.jpg' }];
-    const reduced = () => {
-      window.matchMedia = ((q: string) => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {} })) as never;
-    };
+    const reduced = () => setReduced(true);
 
     it('an active on-screen card fades the first picture in', async () => {
       await mount(layer);
@@ -410,15 +409,13 @@ describe('<mc-bg-stack> pan / zoom', () => {
     expect(motion()).toBe('pause');
     await setOffscreen(false);
     expect(motion()).toBe('play');
-    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
-    document.dispatchEvent(new Event('visibilitychange'));
+    setHidden(true);
     await flush();
     expect(motion()).toBe('pause');
   });
 
   it('rests at the start framing under reduced motion; the studio preview overrides', async () => {
-    const mq = { matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() };
-    window.matchMedia = (() => mq) as never;
+    setReduced(true);
     await mount([layer]);
     expect(motion()).toBe('start');
     el.preview = 'play';
@@ -477,8 +474,7 @@ describe('<mc-bg-stack> camera refresh and stale', () => {
     await setOffscreen(false);
     await flush();
     expect(decodes).toHaveLength(2); // one immediate refresh, it was due
-    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
-    document.dispatchEvent(new Event('visibilitychange'));
+    setHidden(true);
     await flush(400); // the 300 ms crossfade of the frame just swapped in may still run
     expect(vi.getTimerCount()).toBe(0);
     await flush(60_000);
@@ -622,7 +618,7 @@ describe('<mc-bg-stack> without the layers chunk, and when it installs', () => {
   });
 
   it('installing under reduced motion switches at once, no fade', async () => {
-    window.matchMedia = ((q: string) => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {} })) as never;
+    setReduced(true);
     provideBgFx(undefined);
     await mount([moving]);
     await flush(1);

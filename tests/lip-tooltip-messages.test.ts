@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 
-const NAMESPACES = ['editor', 'svg-editor', 'shape-editor', 'anim-studio', 'theme-editor'];
+// The shape, animation and theme studios moved to the frame's bar toggles and dropped these messages with their lips.
+const NAMESPACES = ['editor', 'svg-editor'];
 const LOCALES = ['en-US', 'nl'];
 
 describe('lip tooltips come from one message with {noun} and {keys}', () => {
