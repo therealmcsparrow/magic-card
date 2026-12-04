@@ -237,7 +237,7 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
           grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
           gap: 8px;
         }
-        .tiles {
+        .aig-tiles {
           display: grid;
           gap: 12px;
         }
@@ -688,7 +688,7 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
               ? html`<p class="motion-note" id="aig-note-quiet">${t('icon-animator.animated-icon-grid.quiet-is-on-so-previews-stay-still')}</p>`
               : nothing}
         </div>
-        <div class="tiles" @keydown=${this._onTileKey}>
+        <div class="tiles aig-tiles" @keydown=${this._onTileKey}>
         ${mine.length
           ? html`<section aria-labelledby="aig-mine">
               <h3 id="aig-mine">${t('icon-animator.animated-icon-grid.my-animations')}</h3>

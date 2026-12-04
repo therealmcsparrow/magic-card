@@ -181,6 +181,8 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
       this._opener = at && !this._inDrawer(at) && !this._holdsFrame(at) ? at : null;
     }
     if (this._open) return;
+    // one narrow sheet at a time: the start sheet makes the bar, stage and drawer inert, so it gives way
+    if (this._startSheet()) this.setStartOpen(false, 'user');
     this._open = true;
     this._begin('drawer', true);
     this._fire<FrameDrawerChange>(FRAME_DRAWER_EVENT, { open: true, reason });
@@ -253,8 +255,16 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
       e.preventDefault();
       e.stopPropagation();
       this.closeDrawer('escape');
-    } else if (e.key === 'Tab' && this._open && this.narrow) this._trap(e);
+    } else if (e.key === 'Tab') {
+      if (this._open && this.narrow) this._trap(e);
+      else if (this._startSheet() && this._inStart(this._deepActive())) this._trap(e, '[data-bp="start"]');
+    }
   };
+
+  /** The start column is open as a modal sheet (narrow, not a rail). */
+  private _startSheet(): boolean {
+    return !!this.toggles && this.narrow && this.startMode !== 'rail' && this._wantStart();
+  }
 
   private _deepActive(): HTMLElement | null {
     let a: Element | null = document.activeElement;
@@ -296,10 +306,15 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   setStartOpen(open: boolean, reason: FrameStartChange['reason'] = 'user'): void {
     if (!this.toggles || !this._has('start') || this._wantStart() === open) return;
     const inside = !open && this._inStart(this._deepActive());
-    if (this.narrow && this.startMode !== 'rail') this._startNarrow = open;
+    const sheetMode = this.narrow && this.startMode !== 'rail';
+    // one narrow sheet at a time: the drawer sheet gives way and focus moves into the start sheet
+    const swap = open && sheetMode && this._open;
+    if (swap) this.closeDrawer('stage');
+    if (sheetMode) this._startNarrow = open;
     else this.startOpen = open;
     this._fire<FrameStartChange>(FRAME_START_EVENT, { open, reason });
     if (inside) this.renderRoot.querySelector<HTMLElement>('[data-bp="toggle-start"]')?.focus();
+    if (swap) void this.updateComplete.then(() => this.querySelector<HTMLElement>('[slot="start"] button')?.focus());
   }
 
   /** A slide needs toggles, a wide frame and a non-zero transition time (reduced motion makes it 0). */
@@ -451,8 +466,8 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   }
 
   /** Keeps Tab inside the sheet: wraps from the last tab stop to the first and back. */
-  private _trap(e: KeyboardEvent): void {
-    const sheet = this.renderRoot.querySelector('[data-bp="sheet"]');
+  private _trap(e: KeyboardEvent, sel = '[data-bp="sheet"]'): void {
+    const sheet = this.renderRoot.querySelector(sel);
     if (!sheet) return;
     const list: HTMLElement[] = [];
     for (const c of Array.from(sheet.children)) this._stops(c, list);
@@ -539,7 +554,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     const m = this._m();
     const z = m && m.zoom > 0 ? m.zoom : 1;
     const step = m && m.grid > 0 ? m.grid * z : 0;
-    const sheet = this._open && this.narrow;
+    const sheet = (this._open && this.narrow) || this._startSheet();
     const hint = this.narrow && this.empty && !this._open ? this.strings.emptyHint : undefined;
     const box = m && !m.origin ? `min-inline-size:${m.width * z}px;min-block-size:${m.height * z}px` : '';
     return html`<div data-bp="stage" data-rulers=${this.rulers ? 'on' : 'off'} ?inert=${sheet}>
@@ -610,7 +625,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
     const icon = start ? this.toggleIcons?.start : this.toggleIcons?.drawer;
     const expanded = start ? this._wantStart() : this._open;
     return html`<button type="button" class="bar-btn tgl" data-bp=${start ? 'toggle-start' : 'toggle-drawer'} aria-label=${label} title=${label} aria-disabled=${ifDefined(this.togglesDisabled ? 'true' : undefined)}
-      aria-expanded=${expanded ? 'true' : 'false'} aria-controls=${start ? 'bp-start' : 'bp-drawer'} @click=${start ? this._toggleStart : this._toggleDrawer}>
+      aria-haspopup=${ifDefined(this.narrow && (!start || this.startMode !== 'rail') ? 'dialog' : undefined)} aria-expanded=${expanded ? 'true' : 'false'} aria-controls=${start ? 'bp-start' : 'bp-drawer'} @click=${start ? this._toggleStart : this._toggleDrawer}>
       <span class="ico" aria-hidden="true">${icon}</span>${this._width >= FRAME_TOGGLE_LABEL_MIN_PX ? html`<span class="lbl">${label}</span>` : nothing}
     </button>`;
   }
@@ -618,6 +633,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
   render(): TemplateResult {
     const narrow = this.narrow;
     const sheet = this._open && narrow;
+    const startSheet = this._startSheet();
     const tg = this.toggles;
     const startShown = this._laidStart || this._pend.has('start');
     const startHint = this.empty ? this.strings.startHint : undefined;
@@ -626,7 +642,7 @@ export class StudioFrame extends LitElement implements StudioFrameElement {
         ${tg && this._has('start') ? this._toggle('start') : nothing}<slot name="top"></slot>${tg ? this._toggle('drawer') : nothing}
       </div>
       <div class="work" ?data-start=${this._laidStart} ?data-open=${this._laidOpen} ?data-narrow=${narrow} ?data-rail=${this.startMode === 'rail'}>
-        <div id="bp-start" data-bp="start" data-slide=${ifDefined(this._slideAttr('start'))} ?hidden=${tg && !startShown} ?inert=${sheet || (tg && !this._wantStart())} @transitionend=${this._startEnd}>
+        <div id="bp-start" data-bp="start" data-slide=${ifDefined(this._slideAttr('start'))} ?hidden=${tg && !startShown} role=${ifDefined(startSheet ? 'dialog' : undefined)} aria-modal=${ifDefined(startSheet ? 'true' : undefined)} aria-label=${ifDefined(startSheet ? this.strings.startToggle : undefined)} ?inert=${sheet || (tg && !this._wantStart())} @transitionend=${this._startEnd}>
           ${startHint ? html`<p class="start-hint">${startHint}</p>` : nothing}<slot name="start" @slotchange=${this._onSlot}></slot>
         </div>
         ${this._stage()}

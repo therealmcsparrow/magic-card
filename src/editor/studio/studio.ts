@@ -806,17 +806,9 @@ export class Studio extends LitElement {
       .live-chip[hidden] {
         display: none;
       }
-      .bar-seg {
+      .bar-row .bar-seg {
         border: 0;
         box-shadow: 0 0 0 1px var(--bp-line);
-      }
-      .bar-seg[hidden] {
-        display: none;
-      }
-      .bar-seg > .bar-btn[aria-selected='true'],
-      .bar-seg > .bar-btn[aria-checked='true'] {
-        background: var(--bp-acc-soft, var(--mc-accent-tint));
-        color: var(--bp-acc, var(--mc-accent-ink));
       }
       mc-template-bar.dim,
       .mode button:disabled {
@@ -949,7 +941,7 @@ export class Studio extends LitElement {
           text-overflow: ellipsis;
           white-space: nowrap;
         }
-        .bar-btn .lbl {
+        .bar-row .bar-btn .lbl {
           position: absolute;
           width: 1px;
           height: 1px;

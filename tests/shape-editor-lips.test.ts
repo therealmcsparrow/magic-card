@@ -30,10 +30,13 @@ async function mount(language?: string): Promise<McShapeStudio> {
   return el;
 }
 const q = <T extends Element>(el: McShapeStudio, s: string): T | null => el.shadowRoot!.querySelector<T>(s);
-const lip = (el: McShapeStudio, id: string): HTMLButtonElement => q<HTMLButtonElement>(el, `button[aria-controls="${id}"]`)!;
+/** The two sidebar toggles live in the frame's shadow bar (no lips). */
+const toggle = (el: McShapeStudio, id: 'side' | 'inspector'): HTMLButtonElement =>
+  frame(el).shadowRoot!.querySelector<HTMLButtonElement>(`[data-bp="${id === 'side' ? 'toggle-start' : 'toggle-drawer'}"]`)!;
+const startPanel = (el: McShapeStudio): HTMLElement => frame(el).shadowRoot!.querySelector<HTMLElement>('[data-bp="start"]')!;
 const ctrlBackslash = (init: KeyboardEventInit = {}): KeyboardEvent => new KeyboardEvent('keydown', { key: '\\', code: 'Backslash', ctrlKey: true, bubbles: true, composed: true, cancelable: true, ...init });
 const css = (): string => studioStyles.map((s) => s.cssText).join('\n');
-const frame = (el: McShapeStudio): HTMLElement & { drawerOpen: boolean } => q<HTMLElement & { drawerOpen: boolean }>(el, 'mc-ui-studio-frame')!;
+const frame = (el: McShapeStudio): HTMLElement & { drawerOpen: boolean; startOpen: boolean } => q<HTMLElement & { drawerOpen: boolean; startOpen: boolean }>(el, 'mc-ui-studio-frame')!;
 const wide = async (el: McShapeStudio): Promise<void> => {
   (el as unknown as { narrowFrame: boolean }).narrowFrame = false;
   await el.updateComplete;
@@ -45,22 +48,23 @@ describe('Shape studio panel lips', () => {
     await wide(el);
     expect(el.shadowRoot!.querySelectorAll('.lip, .lip-hint').length).toBe(0);
     expect(frame(el).hasAttribute('fixed-drawer')).toBe(true);
-    expect(lip(el, 'side').getAttribute('aria-expanded')).toBe('true');
-    expect(lip(el, 'inspector').getAttribute('aria-expanded')).toBe('true');
-    expect(lip(el, 'inspector').getAttribute('aria-label')).toBe('Inspector panel');
+    expect(toggle(el, 'side').getAttribute('aria-expanded')).toBe('true');
+    expect(toggle(el, 'inspector').getAttribute('aria-expanded')).toBe('true');
+    expect(toggle(el, 'inspector').getAttribute('aria-label')).toBe('Inspector panel');
     expect(frame(el).drawerOpen).toBe(true);
-    expect(q<HTMLElement>(el, '#side')!.dataset.lip).toBe('shown');
-    expect(q(el, '.lip-status[role="status"]')).not.toBeNull();
+    expect(startPanel(el).hasAttribute('inert')).toBe(false);
+    expect(startPanel(el).hasAttribute('hidden')).toBe(false);
+    expect(frame(el).shadowRoot!.querySelector('.live[aria-live="polite"]')).not.toBeNull(); // the frame's status region
     expect(q(el, '#inspector')!.getAttribute('slot')).toBe('drawer');
     expect(frame(el).shadowRoot!.querySelector('[data-bp="pin"]')).toBeNull();
   });
 
-  it('a side panel left hidden by an earlier visit opens shown', async () => {
+  it('a side panel choice left by the old lips is no longer remembered: it opens shown', async () => {
     localStorage.setItem('mc-panels:shape-studio', 'side');
     const el = await mount();
     await wide(el);
-    expect(q<HTMLElement>(el, '#side')!.dataset.lip).toBe('shown');
-    expect(lip(el, 'side').getAttribute('aria-expanded')).toBe('true');
+    expect(startPanel(el).hasAttribute('inert')).toBe(false);
+    expect(toggle(el, 'side').getAttribute('aria-expanded')).toBe('true');
   });
 
   it('Ctrl and backslash hide both panels and show both again', async () => {
@@ -70,24 +74,26 @@ describe('Shape studio panel lips', () => {
     stage.dispatchEvent(ctrlBackslash());
     await el.updateComplete;
     expect(frame(el).drawerOpen).toBe(false);
-    expect(lip(el, 'side').getAttribute('aria-expanded')).toBe('false');
+    expect(toggle(el, 'side').getAttribute('aria-expanded')).toBe('false');
     stage.dispatchEvent(ctrlBackslash());
     await el.updateComplete;
     expect(frame(el).drawerOpen).toBe(true);
-    expect(lip(el, 'side').getAttribute('aria-expanded')).toBe('true');
+    expect(toggle(el, 'side').getAttribute('aria-expanded')).toBe('true');
   });
 
 
-  it('hiding the side panel keeps it mounted and inert, and remembers it', async () => {
+  it('hiding the side panel keeps it mounted, hidden and inert, and no longer remembers it', async () => {
     const el = await mount();
     await wide(el);
     const side = q<HTMLElement>(el, '#side')!;
-    lip(el, 'side').click();
+    toggle(el, 'side').click();
     await el.updateComplete;
-    expect(q(el, '#side')).toBe(side);
-    expect(side.dataset.lip).toBe('hidden');
-    expect(side.hasAttribute('inert')).toBe(true);
-    expect(localStorage.getItem('mc-panels:shape-studio')).toBe('side');
+    expect(q(el, '#side')).toBe(side); // kept, so reopening is instant
+    expect(frame(el).startOpen).toBe(false);
+    expect(startPanel(el).hasAttribute('hidden')).toBe(true);
+    expect(startPanel(el).hasAttribute('inert')).toBe(true);
+    expect(toggle(el, 'side').getAttribute('aria-expanded')).toBe('false');
+    expect(localStorage.getItem('mc-panels:shape-studio')).toBeNull();
   });
 
   it('Ctrl and backslash from the stage toggles the inspector drawer', async () => {
@@ -120,10 +126,10 @@ describe('Shape studio panel lips', () => {
   it('Tab wrapping skips controls inside a hidden panel', async () => {
     const el = await mount();
     await wide(el);
-    lip(el, 'side').click();
+    toggle(el, 'side').click();
     await el.updateComplete;
     (el as unknown as { wrapFocus(end: boolean): void }).wrapFocus(true);
-    expect(el.shadowRoot!.activeElement?.closest('[data-lip="hidden"]') ?? null).toBeNull();
+    expect(el.shadowRoot!.activeElement?.closest('#side') ?? null).toBeNull();
   });
 
   it('Skip to inspector opens a closed inspector drawer first', async () => {
