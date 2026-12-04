@@ -17,6 +17,10 @@ Magic Card uses calendar versions: year, month and a release number within the m
 -   **Saving a new image never overwrites another one.** New images, copies and duplicates are saved create-only. If the id is taken, the card picks a free one and tries again, up to 3 times. This needs the matching Magic Card Utils. See [Saving a new image](documentation/sharing-safety/svg-allowlist.md#saving-a-new-image).
 
 ### Fixed
+-   **A new card from a template can get rows.** Add row works on a card that has no rows yet, and the card stays without a `rows:` line until you add one.
+-   **Narrow studio panels act as dialogs.** Below 1024 px the Layers or tool panel holds the keyboard while it is open: Tab stays inside, Escape or Close returns to its button, and opening the settings panel closes it first. Both panel buttons announce that they open a dialog.
+-   **Image sequences settle under reduced motion.** A sequence shows its resting picture instead of stopping halfway, and plays again when reduced motion is turned off.
+-   **Disabled top-bar buttons in the image and shape editors look disabled,** and their icons show again.
 -   **A hostile style sheet in an image is refused sooner.** The card sums the size of the declarations before it changes the image, so a style sheet that is too complex is refused without touching it, and similar elements share one result. See [Style sheets](documentation/sharing-safety/svg-allowlist.md#style-sheets).
 -   **The build refuses a second copy of a loader's state.** A top-level promise cache that would be bundled into two files is now caught, and the image animator takes the animation loader from the image file instead of holding its own.
 
