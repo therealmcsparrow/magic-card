@@ -1,4 +1,5 @@
 import { hashString, type Schedule } from '../anim-studio/compile';
+import type { MotionStopReason } from '../contracts/motion-gate';
 import { watchMotion } from '../utils/motion-gate';
 import { reducedMotion } from '../utils/reduced-motion';
 
@@ -90,10 +91,15 @@ class Run {
     );
   }
 
-  visible(on: boolean): void {
+  /** `on` false pauses; `why` 'reduced' cancels instead, so the element shows its own style (the rest frame), and a later run starts over. */
+  visible(on: boolean, why?: MotionStopReason | null): void {
     if (this._stopped) return;
     this._on = on;
-    if (!on) for (const a of this._anims) a.pause();
+    if (why === 'reduced') {
+      for (const a of this._anims) a.cancel();
+      this._anims = [];
+      this._cycle = 0;
+    } else if (!on) for (const a of this._anims) a.pause();
     else if (this._anims.length) for (const a of this._anims) a.play();
     else if (this._cycle === 0) this._start();
   }
@@ -124,7 +130,7 @@ export class SequencePlayer {
       .filter((r): r is SequenceRun => !!r)
       .map((r) => new Run(el, r));
     // the gate decides: hidden tab, reduced motion, off screen (no IntersectionObserver counts as on screen)
-    this._unwatch = watchMotion(el, (run) => this._runs.forEach((r) => r.visible(run)));
+    this._unwatch = watchMotion(el, (run, why) => this._runs.forEach((r) => r.visible(run, why)));
   }
 
   /** Some step is playing now (tests, probes). */

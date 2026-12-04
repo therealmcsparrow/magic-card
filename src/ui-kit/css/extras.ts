@@ -407,6 +407,22 @@ export const kitTopbar: CSSResult = /* @__PURE__ */ css`
   .bar-seg > .bar-btn + .bar-btn {
     border-inline-start: 1px solid var(--bp-line, var(--mc-divider));
   }
+  .bar-seg[hidden] {
+    display: none;
+  }
+  .bar-seg > .bar-btn[aria-checked="true"],
+  .bar-seg > .bar-btn[aria-selected="true"] {
+    background: var(--bp-acc-soft, var(--mc-accent-tint));
+    color: var(--bp-acc, var(--mc-accent-ink));
+  }
+  @media (forced-colors: active) {
+    .bar-seg > .bar-btn[aria-checked="true"],
+  .bar-seg > .bar-btn[aria-selected="true"] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
 `;
 
 /** Panel headings: plain (.group-head in editorPrimitives) and the collapsible head that wraps .sector-btn. */

@@ -9,6 +9,7 @@ import { HA_SECONDARY_OPACITY, type SvgArrange } from '../contracts/svg-editor';
 import { haWarns } from './ha';
 import { groupBlocked, layerTree, subject } from './layers';
 import { glyph, type GlyphName } from '../ui-kit/glyphs';
+import { iconOf } from '../ui-kit/templates';
 import { button, chip, empty, field, notice, row, sectionHead, seg, switchRow, tiles, toolbar } from '../ui-kit/templates';
 import type { KitButtonOptions } from '../contracts/ui-kit';
 import { byId, isOff, round2, shapeBox, type Doc, type Paint, type Shape } from './model';
@@ -90,7 +91,7 @@ function btn(label: string, g: GlyphName | undefined, on: () => void, o: BtnOpts
 }
 
 /** A button in the frame's top bar: the shared `bar-btn` class sizes it, so no studio rule does. Same ARIA as the kit button; Done takes the accent fill. */
-function barBtn(o: KitButtonOptions & { primary?: boolean }): TemplateResult {
+export function barBtn(o: KitButtonOptions & { primary?: boolean }): TemplateResult {
   const blocked = !!o.disabledReason;
   return html`<button
     type="button"
@@ -103,10 +104,11 @@ function barBtn(o: KitButtonOptions & { primary?: boolean }): TemplateResult {
     aria-expanded=${o.expanded === undefined ? nothing : String(o.expanded)}
     aria-controls=${o.controls ?? nothing}
     aria-keyshortcuts=${o.keys ?? nothing}
+    ?disabled=${o.disabled}
     @click=${(e: MouseEvent) => {
       if (!blocked) o.onClick(e);
     }}
-  >${o.glyph ? glyph(o.glyph as GlyphName, 18) : nothing}${o.iconOnly ? nothing : o.label}</button>`;
+  >${iconOf(o)}${o.iconOnly ? nothing : o.label}</button>`;
 }
 
 function numField(id: string, label: string, v: number | undefined, on: (n: number) => void, o: { field?: string; min?: number; max?: number; step?: number; disabled?: boolean; back?: () => void; hint?: string } = {}): TemplateResult {

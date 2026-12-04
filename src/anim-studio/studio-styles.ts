@@ -84,7 +84,7 @@ export const studioStyles: CSSResult[] = [
     }
 
     /* top bar buttons: size, icon and focus ring come from the shared bar button; accent fill, switch state and disabled here */
-    .bar-btn ha-icon {
+    .fr-bar .bar-btn ha-icon {
       --mdc-icon-size: 18px;
     }
     .bar-btn.is-primary,
@@ -95,11 +95,11 @@ export const studioStyles: CSSResult[] = [
     .bar-btn.is-primary:hover {
       box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.1);
     }
-    .bar-btn[aria-checked='true'] {
+    .fr-bar .bar-btn[aria-checked='true'] {
       background: var(--bp-acc-soft, rgba(127, 127, 127, 0.14));
       color: var(--bp-acc, inherit);
     }
-    .bar-btn:disabled {
+    .fr-bar .bar-btn:disabled {
       opacity: 0.5;
       cursor: default;
     }
