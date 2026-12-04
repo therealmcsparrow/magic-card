@@ -4,7 +4,9 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
-## Unreleased
+## 2026.12.01 (2026-12-04)
+
+Install Magic Card Utils 2026.12.01 first, then update Magic Card. This release also contains everything in 2026.11.11-beta.1 and 2026.11.11-beta.2 below.
 
 ### Added
 -   **Animated icons can follow the entity.** A glowing animated icon or catalogue preset has a **Follows entity** control. The glow then takes the entity's colour and brightness while it is active, and rests in the icon's own colours while it is off. On a light card the glow is deeper and has no halo. The entry stores `icon_follows: entity` and a `glow_theme` colour pair. See [Follows entity](documentation/design/quick-icon-animator.md#follows-entity).
