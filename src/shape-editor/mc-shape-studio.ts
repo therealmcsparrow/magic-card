@@ -18,7 +18,7 @@ import type { ShapeOptions } from '../types';
 import { loadCustomShapes } from '../utils/shape-custom-loader';
 import { resolveCustomShape } from '../utils/shape-ref';
 import { clamp, shapePath } from '../utils/shape-path';
-import { RovingFocus, button, chip, defineUiKit, empty, glyph as kitGlyph, loadStudioFonts, notice, row, sectionHead, slider, switchRow, toolbar, topBar } from '../ui-kit';
+import { RovingFocus, button, chip, defineUiKit, empty, glyph as kitGlyph, loadStudioFonts, notice, row, sectionHead, slider, switchRow, toolbar } from '../ui-kit';
 import { glyph } from './glyphs';
 import { deleteShape, freeId, listShapes, LibraryError, lookupFor, saveShape, slug, tooBig, watchLibrary, type Hass, type LibraryProblem } from './library';
 import {
@@ -28,13 +28,11 @@ import {
 import { isCut, selfCrosses, solveSpace } from './space';
 import { setI18nLocale } from '../i18n/runtime';
 import { t, locale } from './i18n';
-import { PanelLips } from '../ui-kit/controllers/panel-lips';
 import { DirectionController } from '../ui-kit/controllers/direction';
 import { FRAME_WIDE_MIN_PX, UI_STUDIO_FRAME_TAG, type FrameMeasure, type StudioFrameElement, type StudioFrameStrings } from '../contracts/studio-frame';
-import { lipSpecs, lipStrings } from './lips';
 import { BOX, CORNER, DIST, EDIT_AT, FAIL, HANDLE, OPS, presetName, PRIM, SAMPLE, SHORT, SHORTCUTS, SIDE, SIZE, STARTER, TYPE, TYPE_HELP } from './names';
 import { studioStyles } from './styles';
-import { btn, num, r1, seg } from './ui';
+import { barBtn, btn, num, r1, seg } from './ui';
 
 // mc-shape-studio: the card shape editor; changes fire `mc-shape-change`. Templates are compact on purpose: keep prettier off them.
 
@@ -121,7 +119,6 @@ export class McShapeStudio extends LitElement {
   @state() older = false;
   @state() showText = true;
   @state() panel: 'outline' | 'library' = 'outline';
-  @state() sheet = false;
   @state() layout: 'wide' | 'mid' | 'compact' | 'stacked' = 'wide';
   @state() caption = '';
   @state() notice = '';
@@ -193,13 +190,10 @@ export class McShapeStudio extends LitElement {
   /** The control that had focus when a window opened: focus returns there. */
   private back?: HTMLElement;
   private roving = new RovingFocus({ items: '.pk', orientation: 'both' });
-  /** The side panel column, shown and hidden by the top bar button; Ctrl/Cmd + backslash toggles it and the inspector together. Every opening starts with both shown. */
-  private readonly lips = new PanelLips(this, { editor: 'shape-studio', keys: 'manual', panels: lipSpecs(), strings: lipStrings('en') });
-  private lipLocale = 'en';
   /** The studio is narrower than the frame's wide width: the side panel is a sheet and the inspector drawer a full-height sheet. */
   @state() narrowFrame = false;
-  /** The drawer is open (mirrors the frame). */
-  @state() drawerOpen = false;
+  /** Nothing has been picked since the studio opened: the frame shows its hints until the first click or selection. */
+  @state() private unpicked = true;
   /** Modified only is on: the drawer shows the groups that differ from the shape as it was opened. */
   @state() modOnly = false;
   /** The canvas zoom in CSS px per frame unit and the zoom that fits the frame; their ratio is the zoom shown. */
@@ -209,9 +203,7 @@ export class McShapeStudio extends LitElement {
   private fitZoom = 0;
   private frameKey = '';
   private drawerInit = false;
-  private wasReady = false;
   private wasNarrow = false;
-  private sheetWas = false;
 
   // ── lifecycle ──
 
@@ -264,16 +256,6 @@ export class McShapeStudio extends LitElement {
 
   protected willUpdate(changed: PropertyValues): void {
     if (changed.has('hass') && this.hass) setI18nLocale(this.hass as unknown as LocaleHassLike);
-    const language = (this.hass as unknown as LocaleHassLike | undefined)?.locale?.language ?? 'en';
-    if (language !== this.lipLocale) {
-      this.lipLocale = language;
-      this.lips.setPanels(lipSpecs(), lipStrings(language));
-    }
-    // the side panel is a column beside the stage; below the frame's wide width it is a sheet
-    this.lips.columns({ side: this.ready && !this.narrowFrame });
-    // every opening shows the side panel, whatever an earlier visit left behind
-    if (this.ready && !this.wasReady) this.lips.show('side');
-    this.wasReady = this.ready;
     // the host feeds our own changes back through `value`: only something else (or a new preset) reopens
     const foreign = this.host !== 'mcu' && changed.has('value') && !!this.value && JSON.stringify(this.value.shape_options) !== this.sent;
     if (this.ready && this.opened && (foreign || changed.has('preset'))) this.open();
@@ -328,8 +310,6 @@ export class McShapeStudio extends LitElement {
         }
       });
     }
-    if (this.sheet && !this.sheetWas) this.shadowRoot?.querySelector<HTMLElement>('.side-close')?.focus();
-    this.sheetWas = this.sheet;
     const sw = this.shadowRoot?.querySelector('.stage')?.clientWidth ?? 0;
     if (sw && sw !== this.stageW) this.stageW = sw;
     this.watchStage();
@@ -380,11 +360,11 @@ export class McShapeStudio extends LitElement {
   }
 
   private measure(): void {
+    if (this.frame()?.sliding) return;
     this.syncDrawn();
     const w = this.getBoundingClientRect().width || (typeof innerWidth === 'number' ? innerWidth : 1280);
     this.layout = w > 1180 ? 'wide' : w > 900 ? 'mid' : w > 640 ? 'compact' : 'stacked';
     this.narrowFrame = w < FRAME_WIDE_MIN_PX;
-    if (!this.narrowFrame) this.sheet = false;
   }
 
   // ── opening ──
@@ -603,8 +583,7 @@ export class McShapeStudio extends LitElement {
     }
     if (e.key === 'Escape') {
       // the canvas ends a drag and clears its selection first (and stops the event then); what reaches here is ours
-      if (this.sheet) this.sheet = false;
-      else if (this.pointSel !== undefined) this.selectPoint(undefined);
+      if (this.pointSel !== undefined) this.selectPoint(undefined);
       else if (!this.escHinted) {
         this.escHinted = true;
         this.toastShow(this.host === 'mcu' ? t('shape-editor.mc-shape-studio.esc-doesn-t-close-the-editor-use-close') : t('shape-editor.mc-shape-studio.esc-doesn-t-close-the-editor-use-done-or'));
@@ -1408,14 +1387,17 @@ export class McShapeStudio extends LitElement {
     return (this.hass as unknown as { themes?: { darkMode?: boolean } } | undefined)?.themes?.darkMode ? 'dark' : 'light';
   }
 
-  private strings?: { language: string; value: StudioFrameStrings };
+  private strings?: { key: string; value: StudioFrameStrings };
+
+  /** Icons of the frame's two toggles. */
+  private readonly toggleIcons = { start: kitGlyph('shapeOutline', 18), drawer: kitGlyph('tuneVariant', 18) };
 
   /** The frame's words in the studio's language (one object per language, so the frame re-renders only when it changes). */
   private frameStrings(): StudioFrameStrings {
-    const language = locale();
-    if (this.strings?.language !== language) {
+    const key = locale();
+    if (this.strings?.key !== key) {
       this.strings = {
-        language,
+        key,
         value: {
           pin: t('shape-editor.mc-shape-studio.frame-pin'),
           modifiedOnly: t('shape-editor.mc-shape-studio.frame-modified-only'),
@@ -1423,6 +1405,12 @@ export class McShapeStudio extends LitElement {
           close: t('shape-editor.mc-shape-studio.frame-close'),
           drawer: t('shape-editor.mc-shape-studio.inspector-panel'),
           zoom: t('shape-editor.mc-shape-studio.frame-zoom'),
+          startToggle: t('shape-editor.mc-shape-studio.side-panel'),
+          drawerToggle: t('shape-editor.mc-shape-studio.inspector-panel'),
+          previewPaused: t('shape-editor.mc-shape-studio.frame-preview-paused'),
+          previewLive: t('shape-editor.mc-shape-studio.frame-preview-live'),
+          emptyHint: t('shape-editor.mc-shape-studio.frame-empty-hint'),
+          startHint: t('shape-editor.mc-shape-studio.frame-start-hint'),
         },
       };
     }
@@ -1446,8 +1434,16 @@ export class McShapeStudio extends LitElement {
     else this.openDrawer(opener);
   }
 
-  private onFrameDrawer = (e: Event): void => {
-    this.drawerOpen = (e as CustomEvent<{ open: boolean }>).detail.open;
+  /** The first click or selection in the studio's own areas (side panel, stage, inspector) clears the frame's first-open hints. */
+  private onFramePick = (e: Event): void => {
+    if (!this.unpicked) return;
+    const inside = e.composedPath().some((n) => n instanceof HTMLElement && (n.classList.contains('fr-start') || n.classList.contains('center') || n.classList.contains('insp')));
+    if (inside) this.unpicked = false;
+  };
+
+  /** The preview holds still from a slide's start to its end; the measure that was skipped runs once at the end. */
+  private onFrameSlide = (e: Event): void => {
+    if ((e as CustomEvent<{ phase: string }>).detail?.phase === 'end') this.measure();
   };
 
   private onFrameModified = (e: Event): void => {
@@ -1462,23 +1458,19 @@ export class McShapeStudio extends LitElement {
       this.toggleDrawer();
       return;
     }
-    if (this.lips.isHidden('side') || !f.drawerOpen) {
-      this.lips.show('side');
+    if (!f.startOpen || !f.drawerOpen) {
+      f.setStartOpen(true, 'user');
       f.openDrawer(null, 'user');
     } else {
-      this.lips.hide('side');
+      f.setStartOpen(false, 'user');
       f.closeDrawer('user');
     }
   }
 
-  /** The side panel is a column (wide, unless hidden from the bar) or a sheet opened from the bar (narrow). */
-  get sideShown(): boolean {
-    return this.narrowFrame ? this.sheet : !this.lips.isHidden('side');
-  }
-
-  private toggleSide(): void {
-    if (this.narrowFrame) this.sheet = !this.sheet;
-    else this.lips.toggle('side');
+  /** The Messages button: opens the side panel on its Messages tab. */
+  private showMessages(): void {
+    this.side = 'messages';
+    this.frame()?.setStartOpen(true, 'user');
   }
 
   /** Which groups of the drawer differ from the shape as it was opened (what Modified only keeps). */
@@ -1578,11 +1570,10 @@ export class McShapeStudio extends LitElement {
     const inPath = this.tab === 'path';
     return html`<div class="layer" lang=${locale()} role="dialog" aria-modal="true" aria-label=${title} tabindex="-1" data-layout=${this.layout}>
 <span class="sentinel" tabindex="0" @focus=${() => this.wrapFocus(true)}></span>
-${this.lips.status()}
 <div class="skips">${btn(t('shape-editor.mc-shape-studio.skip-to-canvas'), () => this.focusTo('.stage mc-path-canvas, .stage svg'))}${this.pointSel !== undefined ? btn(t('shape-editor.mc-shape-studio.skip-to-point-fields'), () => this.focusTo('#fx')) : nothing}${btn(t('shape-editor.mc-shape-studio.skip-to-inspector'), () => (this.openDrawer(), void this.updateComplete.then(() => this.focusTo('.insp button, .insp input'))))}</div>
-<mc-ui-studio-frame class=${this.narrowFrame ? 'narrow' : ''} studio="shape-studio" fixed-drawer .scheme=${this.scheme} .strings=${this.frameStrings()} .selectionLabel=${this.selectionLabel()} .measure=${this.frameMeasure()} .rulers=${this.ready} @mc-frame-drawer=${this.onFrameDrawer} @mc-frame-modified=${this.onFrameModified} @mc-path-view=${this.onPathView}>
+<mc-ui-studio-frame class=${this.narrowFrame ? 'narrow' : ''} studio="shape-studio" fixed-drawer toggles .toggleIcons=${this.toggleIcons} .empty=${this.ready && this.unpicked} .scheme=${this.scheme} .strings=${this.frameStrings()} .selectionLabel=${this.selectionLabel()} .measure=${this.frameMeasure()} .rulers=${this.ready} @click=${this.onFramePick} @change=${this.onFramePick} @mc-frame-slide=${this.onFrameSlide} @mc-frame-modified=${this.onFrameModified} @mc-path-view=${this.onPathView}>
 <div slot="top" class="fr-bar">${this.top(title)}</div>
-${this.ready ? html`<div class="fr-start" slot="start" ?hidden=${!this.sideShown}><aside class="left" id="side" ?inert=${this.lips.isHidden('side')} data-lip=${this.lips.state('side')} data-dir=${this.lips.dir} aria-label=${t('shape-editor.mc-shape-studio.side-panel')}>${this.narrowFrame ? html`<button type="button" class="side-close btn btn-secondary btn-sm" @click=${() => this.toggleSide()}>${t('shape-editor.mc-shape-studio.close')}</button>` : nothing}${this.sideTabs()}${this.side === 'messages' ? this.msgList() : html`${this.host === 'mcu' ? nothing : seg('', [['outline', inPath ? t('shape-editor.mc-shape-studio.points') : t('shape-editor.mc-shape-studio.outline')], ['library', t('shape-editor.mc-shape-studio.library')]], this.panel, (p) => this.showPanel(p), true)}${this.panel === 'library' ? this.libPanel() : inPath && this.doc.mode === 'path' ? this.pointRows() : this.cornerRows()}`}</aside></div>` : nothing}
+${this.ready ? html`<div class="fr-start" slot="start"><aside class="left" id="side" aria-label=${t('shape-editor.mc-shape-studio.side-panel')}>${this.sideTabs()}${this.side === 'messages' ? this.msgList() : html`${this.host === 'mcu' ? nothing : seg('', [['outline', inPath ? t('shape-editor.mc-shape-studio.points') : t('shape-editor.mc-shape-studio.outline')], ['library', t('shape-editor.mc-shape-studio.library')]], this.panel, (p) => this.showPanel(p), true)}${this.panel === 'library' ? this.libPanel() : inPath && this.doc.mode === 'path' ? this.pointRows() : this.cornerRows()}`}</aside></div>` : nothing}
 <main class="center" slot="stage">${this.ready ? html`<div class="stagewrap">${inPath ? this.rail() : nothing}${this.stage()}</div>` : html`<div class="msg" role=${this.failed ? 'alert' : 'status'}>${this.failed ? html`<p>${t('shape-editor.mc-shape-studio.the-shape-editor-could-not-load-check')}</p>${btn(t('shape-editor.mc-shape-studio.try-again'), () => void this.boot())}` : t('shape-editor.mc-shape-studio.loading-the-shape-editor')}</div>`}</main>
 ${this.zoomPill()}
 ${this.ready ? html`<div class="insp" id="inspector" slot="drawer" ?hidden=${this.modOnly && !this.anyModified()}>${inPath ? this.pathInspector() : this.cornersInspector()}${this.modOnly ? nothing : this.previewSection()}</div>` : nothing}
@@ -1617,23 +1608,21 @@ ${this.msgOpen ? this.msgWin() : nothing}${this.picker ? this.pickerWin() : noth
   // prettier-ignore
   private top(title: string): TemplateResult {
     const mcu = this.host === 'mcu';
-    const actions: KitButtonOptions[] = [];
-    // narrow window or 200 % zoom: shorter words, Export / Import as a glyph, the title for screen readers only (styles.ts), so the bar needs one or two rows
+    // narrow window or 200 % zoom: Export / Import as a glyph and the title for screen readers only (styles.ts), so the bar needs one or two rows
     const tight = this.layout === 'compact' || this.layout === 'stacked';
-    actions.push({ label: t('shape-editor.mc-shape-studio.export-import'), icon: 'mdi:swap-vertical', iconOnly: tight, haspopup: 'menu', expanded: this.menu?.kind === 'xfer', onClick: (e) => (Date.now() - this.xferClosed < 400 ? (this.xferClosed = 0) : this.openXferMenu(e)) });
-    if (mcu) actions.push({ label: t('shape-editor.mc-shape-studio.save'), variant: 'primary', disabledReason: this.saveBusy ? t('shape-editor.mc-shape-studio.working') : undefined, onClick: () => void this.saveMcu() });
-    else actions.push({ label: t('shape-editor.mc-shape-studio.save-to-library'), onClick: () => this.openSave() }, { label: t('shape-editor.mc-shape-studio.done'), variant: 'primary', onClick: () => this.done() });
-    actions.push({ label: `${this.tab === 'path' ? t('shape-editor.mc-shape-studio.points') : t('shape-editor.mc-shape-studio.outline')}${this.msgCount() ? ` (${this.msgCount()})` : ''}`, controls: 'side', expanded: this.sideShown, onClick: () => this.toggleSide() });
-    actions.push({ label: this.narrowFrame ? t('shape-editor.mc-shape-studio.frame-settings') : t('shape-editor.mc-shape-studio.inspector-panel'), icon: 'mdi:tune-variant', iconOnly: true, haspopup: this.narrowFrame ? 'dialog' : undefined, controls: 'inspector', expanded: this.drawerOpen, onClick: (e) => this.toggleDrawer(e.currentTarget as HTMLElement) });
-    return topBar({
-      back: { label: t('shape-editor.mc-shape-studio.close'), onClick: () => (mcu ? this.close() : this.leave(false)) },
-      title,
-      name: { label: t('shape-editor.mc-shape-studio.shape-name'), placeholder: mcu ? t('shape-editor.mc-shape-studio.shape-name') : undefined, value: this.name, error: mcu && this.nameErr ? t('shape-editor.mc-shape-studio.give-the-shape-a-name') : undefined, onInput: (v) => ((this.name = v), (this.nameErr = false)) },
-      undo: { label: t('shape-editor.mc-shape-studio.undo'), glyph: 'undo', keys: 'Control+Z', disabledReason: this.canUndo ? undefined : t('shape-editor.mc-shape-studio.nothing-to-undo'), onClick: () => this.undo() },
-      redo: { label: t('shape-editor.mc-shape-studio.redo'), glyph: 'redo', keys: 'Control+Shift+Z', disabledReason: this.future.length ? undefined : t('shape-editor.mc-shape-studio.nothing-to-redo'), onClick: () => this.redo() },
-      actions,
-      help: { label: t('shape-editor.mc-shape-studio.shortcuts'), glyph: 'helpCircle', haspopup: 'dialog', expanded: this.helpOpen, controls: 'help-pop', onClick: (e) => this.togglePop(e, 'help') },
-    });
+    const count = this.msgCount();
+    const nameErr = mcu && this.nameErr;
+    return html`<header class="topbar">
+${barBtn({ label: t('shape-editor.mc-shape-studio.close'), glyph: 'arrowLeft', iconOnly: tight, onClick: () => (mcu ? this.close() : this.leave(false)) })}
+<h1 class="title">${title}</h1>
+<div class="name"><input class="input" type="text" aria-label=${t('shape-editor.mc-shape-studio.shape-name')} placeholder=${mcu ? t('shape-editor.mc-shape-studio.shape-name') : ''} aria-invalid=${nameErr ? 'true' : nothing} aria-describedby=${nameErr ? 'name-err' : nothing} .value=${this.name} @input=${(e: Event) => ((this.name = (e.target as HTMLInputElement).value), (this.nameErr = false))} />${nameErr ? html`<p class="help error" id="name-err">${t('shape-editor.mc-shape-studio.give-the-shape-a-name')}</p>` : nothing}</div>
+<span class="spacer"></span>
+${barBtn({ label: t('shape-editor.mc-shape-studio.undo'), glyph: 'undo', iconOnly: true, keys: 'Control+Z', disabledReason: this.canUndo ? undefined : t('shape-editor.mc-shape-studio.nothing-to-undo'), onClick: () => this.undo() })}${barBtn({ label: t('shape-editor.mc-shape-studio.redo'), glyph: 'redo', iconOnly: true, keys: 'Control+Shift+Z', disabledReason: this.future.length ? undefined : t('shape-editor.mc-shape-studio.nothing-to-redo'), onClick: () => this.redo() })}
+${barBtn({ label: t('shape-editor.mc-shape-studio.export-import'), glyph: 'swapVertical', iconOnly: tight, haspopup: 'menu', expanded: this.menu?.kind === 'xfer', onClick: (e) => (Date.now() - this.xferClosed < 400 ? (this.xferClosed = 0) : this.openXferMenu(e)) })}
+${count ? barBtn({ label: `${t('shape-editor.mc-shape-studio.messages')} (${count})`, controls: 'side', onClick: () => this.showMessages() }) : nothing}
+${mcu ? barBtn({ label: t('shape-editor.mc-shape-studio.save'), primary: true, disabledReason: this.saveBusy ? t('shape-editor.mc-shape-studio.working') : undefined, onClick: () => void this.saveMcu() }) : html`${barBtn({ label: t('shape-editor.mc-shape-studio.save-to-library'), onClick: () => this.openSave() })}${barBtn({ label: t('shape-editor.mc-shape-studio.done'), primary: true, onClick: () => this.done() })}`}
+${barBtn({ label: t('shape-editor.mc-shape-studio.shortcuts'), glyph: 'helpCircle', iconOnly: true, haspopup: 'dialog', expanded: this.helpOpen, controls: 'help-pop', onClick: (e) => this.togglePop(e, 'help') })}
+</header>`;
   }
 
   /** Every warning and error of the editor, in the order they are shown in Messages. */

@@ -8427,6 +8427,11 @@
       "panels": "The value that replaces panels in the text."
     }
   },
+  "card-editor.studio.pick-a-layer-in-the-list-to-edit-it": {
+    "text": "Pick a layer in the list to edit it",
+    "note": "One quiet line in the settings panel while nothing is selected. The list is the Layers panel.",
+    "max": 50
+  },
   "card-editor.studio.pin-panel": {
     "text": "Pin the panel",
     "note": "Accessible name of the button that keeps the settings panel open while you work on the card.",
@@ -8446,6 +8451,16 @@
     "text": "Preview (Esc to return)",
     "note": "Label of the studio Preview toggle while it is on; tells the user Esc returns to editing.",
     "max": 40
+  },
+  "card-editor.studio.preview-live": {
+    "text": "Preview live",
+    "note": "Spoken status when the side panel has stopped moving and the card preview runs again. Pairs with Preview paused.",
+    "max": 24
+  },
+  "card-editor.studio.preview-paused": {
+    "text": "Preview paused",
+    "note": "Spoken status when a side panel slides and the card preview holds still. Pairs with Preview live.",
+    "max": 24
   },
   "card-editor.studio.preview-the-card-with-live-actions": {
     "text": "Preview the card with live actions",
@@ -8478,6 +8493,11 @@
     "text": "Some panels are hidden, as you left them. Use the arrows on the edges to show them.",
     "note": "Hint in the studio when side panels are collapsed from an earlier session; tells the user to use the edge arrows to reopen them.",
     "max": 135
+  },
+  "card-editor.studio.start-here": {
+    "text": "Start here",
+    "note": "Small hint at the top of the Layers panel while nothing is selected, pointing at the list.",
+    "max": 16
   },
   "card-editor.studio.the-noun-panel-is-hidden-as-you-left-it": {
     "text": "The {noun} panel is hidden, as you left it. Use the arrow on the edge to show it.",

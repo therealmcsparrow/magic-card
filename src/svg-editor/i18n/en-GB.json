@@ -1738,6 +1738,26 @@
     "note": "Hint under the icon name field. mdi:lightbulb is a literal icon id and stays as written.",
     "max": 125
   },
+  "svg-editor.views.frame-empty-hint": {
+    "text": "Pick a layer to edit it.",
+    "note": "One quiet line in the Inspector drawer of the icon and image editors while nothing is selected.",
+    "max": 40
+  },
+  "svg-editor.views.frame-preview-live": {
+    "text": "Preview live",
+    "note": "Said once by the screen reader live region when the stage is live again after a sidebar finished sliding.",
+    "max": 24
+  },
+  "svg-editor.views.frame-preview-paused": {
+    "text": "Preview paused",
+    "note": "Said once by the screen reader live region when the stage is held while a sidebar slides in or out.",
+    "max": 20
+  },
+  "svg-editor.views.frame-start-hint": {
+    "text": "Pick a tool",
+    "note": "Quiet start-here line above the tool rail while nothing is selected. The rail is narrow, so keep it short.",
+    "max": 20
+  },
   "svg-editor.views.getting-big-tidy-reduces-precision-and": {
     "text": "Getting big. Tidy reduces precision and drops hidden layers.",
     "note": "Warning under the size meter when the drawing nears the size limit. Tidy is the button that shrinks it.",
@@ -2326,11 +2346,6 @@
     "text": "Selected point",
     "note": "Heading of the inspector section with fields for the one path point that is selected.",
     "max": 25
-  },
-  "svg-editor.views.settings": {
-    "text": "Settings",
-    "note": "Button in the image editor bar on a narrow screen that opens the Inspector and Layers sheet.",
-    "max": 15
   },
   "svg-editor.views.shape-actions": {
     "text": "Shape actions",

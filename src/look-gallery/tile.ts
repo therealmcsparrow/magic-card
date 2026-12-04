@@ -1,4 +1,4 @@
-import { html, nothing, type TemplateResult } from 'lit';
+import { html, nothing, svg, type TemplateResult } from 'lit';
 import { GALLERY_REPORT_URL } from '../contracts/look-index';
 import { glyph } from '../ui-kit';
 import { t } from './i18n';
@@ -58,6 +58,13 @@ export interface TileView {
   selected: boolean;
   tabindex: number;
   onPick: () => void;
+  /** This tile's preview is playing. */
+  playing: boolean;
+  /** Quiet is on or the device asks for reduced motion: the preview button stays focusable but does nothing. */
+  still: boolean;
+  /** Id of the element that says why previews stay still. */
+  noteId: string;
+  onPreview: () => void;
 }
 
 export const tileTemplate = (tile: GalleryTile, v: TileView): TemplateResult => {
@@ -70,25 +77,47 @@ export const tileTemplate = (tile: GalleryTile, v: TileView): TemplateResult => 
   });
   // an image only from a preview that passed its check (blob URL); anything else is the no-image state
   const img = tile.previewUrl && tile.previewUrl.startsWith('blob:') ? tile.previewUrl : null;
-  return html`<div
-    class="lg-tile"
-    role="radio"
-    aria-checked=${v.selected ? 'true' : 'false'}
-    aria-label=${label}
-    tabindex=${v.tabindex}
-    data-id=${tile.id}
-    @click=${v.onPick}
-  >
-    <div class="thumb">${img ? html`<img src=${img} alt="" />` : html`<span class="initial" aria-hidden="true">${Array.from(tile.name)[0] ?? ''}</span>`}</div>
-    <span class="name">${tile.name}</span>
-    <span class="meta">${t('look-gallery.tile.by', { author: tile.author })}</span>
-    <span class="meta">${t('look-gallery.tile.licence', { spdx: tile.licence })}</span>
-    <div class="chips">
-      <span class="pill">${t('look-gallery.tile.chip')}</span>
-      ${tile.fonts.length ? html`<span class="pill">${t('look-gallery.tile.font')}</span>` : nothing}
-      ${tile.animated ? html`<span class="pill warn">${t('look-gallery.tile.animated')}</span>` : nothing}
+  const name = v.playing ? t('look-gallery.tile.stop', { name: tile.name }) : t('look-gallery.tile.play', { name: tile.name });
+  return html`<div class="lg-cell" role="presentation">
+    <div
+      class="lg-tile"
+      role="radio"
+      aria-checked=${v.selected ? 'true' : 'false'}
+      aria-label=${label}
+      tabindex=${v.tabindex}
+      data-id=${tile.id}
+      @click=${v.onPick}
+    >
+      <div class="thumb">
+        ${v.playing && tile.look
+          ? html`<div class="pv-live" aria-hidden="true"><magic-card inert></magic-card></div>`
+          : img
+            ? html`<img src=${img} alt="" />`
+            : html`<span class="initial" aria-hidden="true">${Array.from(tile.name)[0] ?? ''}</span>`}
+      </div>
+      <span class="name">${tile.name}</span>
+      <span class="meta">${t('look-gallery.tile.by', { author: tile.author })}</span>
+      <span class="meta">${t('look-gallery.tile.licence', { spdx: tile.licence })}</span>
+      <div class="chips">
+        <span class="pill">${t('look-gallery.tile.chip')}</span>
+        ${tile.fonts.length ? html`<span class="pill">${t('look-gallery.tile.font')}</span>` : nothing}
+        ${tile.animated ? html`<span class="pill warn">${t('look-gallery.tile.animated')}</span>` : nothing}
+      </div>
+      ${v.selected ? html`<span class="lg-check" data-check>${glyph('check', 14)}</span>` : nothing}
     </div>
-    ${v.selected ? html`<span class="lg-check" data-check>${glyph('check', 14)}</span>` : nothing}
+    <button
+      type="button"
+      class="pv-btn"
+      aria-label=${name}
+      aria-pressed=${v.playing ? 'true' : 'false'}
+      aria-disabled=${v.still ? 'true' : nothing}
+      aria-describedby=${v.still ? v.noteId : nothing}
+      @click=${v.onPreview}
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+        ${v.playing ? svg`<path d="M6 6h12v12H6z" />` : svg`<path d="M8 5v14l11-7z" />`}
+      </svg>
+    </button>
   </div>`;
 };
 

@@ -3819,21 +3819,33 @@
     "text": "Clear search",
     "hash": "3b7ea517"
   },
+  "anim-studio.preset-grid.motion-reduced-note": {
+    "text": "Motion: reduced. Previews stay still.",
+    "hash": "fc977aba"
+  },
   "anim-studio.preset-grid.no-presets-match-query": {
     "text": "No presets match \"{query}\".",
     "hash": "ad52fc1a"
+  },
+  "anim-studio.preset-grid.play-preview": {
+    "text": "Play preview",
+    "hash": "a3247032"
   },
   "anim-studio.preset-grid.plays-on-tap": {
     "text": "Plays on tap",
     "hash": "536da94f"
   },
-  "anim-studio.preset-grid.prefers-reduced-motion-reduce": {
-    "text": "(prefers-reduced-motion: reduce)",
-    "hash": "fce63bfb"
+  "anim-studio.preset-grid.quiet": {
+    "text": "Quiet",
+    "hash": "c0ebb7d6"
   },
-  "anim-studio.preset-grid.preview": {
-    "text": "Preview",
-    "hash": "324b134f"
+  "anim-studio.preset-grid.quiet-note": {
+    "text": "Quiet is on, so previews are off.",
+    "hash": "74237cac"
+  },
+  "anim-studio.preset-grid.stop-preview": {
+    "text": "Stop preview",
+    "hash": "178940d0"
   },
   "anim-studio.preset-grid.tap": {
     "text": "Tap",
@@ -4983,6 +4995,10 @@
     "text": "Close inspector",
     "hash": "5ac712f4"
   },
+  "anim-studio.studio.frame-empty-hint": {
+    "text": "Pick a layer or the animation to edit it",
+    "hash": "677dec8c"
+  },
   "anim-studio.studio.frame-modified-only": {
     "text": "Modified only",
     "hash": "d5f0ab19"
@@ -4995,25 +5011,25 @@
     "text": "Keep inspector open",
     "hash": "a35fcfe5"
   },
-  "anim-studio.studio.frame-settings": {
-    "text": "Settings",
-    "hash": "74a883a0"
+  "anim-studio.studio.frame-preview-live": {
+    "text": "Preview live",
+    "hash": "0a50ff3d"
+  },
+  "anim-studio.studio.frame-preview-paused": {
+    "text": "Preview paused",
+    "hash": "580511c3"
+  },
+  "anim-studio.studio.frame-start-hint": {
+    "text": "Start here: pick a layer.",
+    "hash": "03ee4451"
   },
   "anim-studio.studio.frame-zoom": {
     "text": "Zoom",
     "hash": "509c517e"
   },
-  "anim-studio.studio.got-it": {
-    "text": "Got it",
-    "hash": "5ad3dbd1"
-  },
   "anim-studio.studio.has-errors": {
     "text": "Has errors",
     "hash": "d4da6e30"
-  },
-  "anim-studio.studio.hide-noun-keys": {
-    "text": "Hide {noun} ({keys})",
-    "hash": "62432946"
   },
   "anim-studio.studio.hide-solo-and-lock-only-change-this": {
     "text": "Hide, solo and lock only change this preview.",
@@ -5059,17 +5075,9 @@
     "text": "Infinite",
     "hash": "c1c929eb"
   },
-  "anim-studio.studio.inspector": {
-    "text": "inspector",
-    "hash": "98fe4422"
-  },
   "anim-studio.studio.inspector-2": {
     "text": "Inspector",
     "hash": "da188e3b"
-  },
-  "anim-studio.studio.inspector-panel": {
-    "text": "Inspector panel",
-    "hash": "20f92072"
   },
   "anim-studio.studio.it-is-used-by-count-they-stop-playing-it": {
     "text": "It is used by {count, plural, one {# card} other {# cards}}; they stop playing it, unless they embed a copy.",
@@ -5094,10 +5102,6 @@
   "anim-studio.studio.label-the-animation-moves-it-not-on-the": {
     "text": "{label} (the animation moves it) · not on the {tile} tile",
     "hash": "dc064ef2"
-  },
-  "anim-studio.studio.layers": {
-    "text": "layers",
-    "hash": "e3b81689"
   },
   "anim-studio.studio.layers-2": {
     "text": "Layers",
@@ -5235,14 +5239,6 @@
     "text": "Origin",
     "hash": "d3e1c5f8"
   },
-  "anim-studio.studio.panels-hidden": {
-    "text": "{panels} hidden",
-    "hash": "8048104c"
-  },
-  "anim-studio.studio.panels-shown": {
-    "text": "{panels} shown",
-    "hash": "755f1a3b"
-  },
   "anim-studio.studio.particles-play-on-the-whole-element": {
     "text": "Particles play on the whole element.",
     "hash": "2b24c6c6"
@@ -5351,18 +5347,6 @@
     "text": "Sequences that play it skip that step: {names}.",
     "hash": "085fb906"
   },
-  "anim-studio.studio.shortcut-keys": {
-    "text": "Shortcut: {keys}",
-    "hash": "2fc10998"
-  },
-  "anim-studio.studio.show-noun-keys": {
-    "text": "Show {noun} ({keys})",
-    "hash": "7a362b14"
-  },
-  "anim-studio.studio.some-panels-are-hidden-as-you-left-them": {
-    "text": "Some panels are hidden, as you left them. Use the arrows on the edges to show them.",
-    "hash": "dab30b27"
-  },
   "anim-studio.studio.stage-actions": {
     "text": "Stage actions",
     "hash": "d2870e80"
@@ -5399,17 +5383,9 @@
     "text": "The import and export tool could not be loaded. Reload the page and try again.",
     "hash": "893e9387"
   },
-  "anim-studio.studio.the-layers-panel-is-hidden-as-you": {
-    "text": "The layers panel is hidden, as you collapsed it before. Use the arrow on the edge to show it.",
-    "hash": "272dd454"
-  },
   "anim-studio.studio.the-new-animation-name-was-not-saved": {
     "text": "The new animation \"{name}\" was not saved last time.",
     "hash": "149d3be3"
-  },
-  "anim-studio.studio.the-noun-panel-is-hidden-as-you-left-it": {
-    "text": "The {noun} panel is hidden, as you left it. Use the arrow on the edge to show it.",
-    "hash": "cca8a786"
   },
   "anim-studio.studio.the-point-it-scales-and-turns-around": {
     "text": "The point it scales and turns around.",

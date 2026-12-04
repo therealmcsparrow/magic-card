@@ -45,7 +45,7 @@ export class McteSaveBar extends LitElement {
       ${this.reason ? html`<span class="sr-only" id="reason">${this.reason.text}</span>` : nothing}
       <button
         type="button"
-        class="btn btn-primary save"
+        class="bar-btn is-primary save"
         aria-disabled=${off ? 'true' : 'false'}
         aria-busy=${this.saving ? 'true' : 'false'}
         aria-describedby=${ifDefined(this.reason ? 'reason' : undefined)}

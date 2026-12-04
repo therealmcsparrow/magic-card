@@ -1,5 +1,6 @@
 import { DEFAULT_GEOMETRY, PARTICLES_V2_CAPS, type BakeGeometry, type ParticlesSpecV2 } from '../contracts/particles-v2';
 import { watchOffscreen, unwatchOffscreen } from '../icons/offscreen';
+import { motionState, onMotionChange } from '../utils/motion-gate';
 import { deriveSeed, mulberry32, uniform, type Rng } from './rng';
 import { createWorld, radiusOf, sample, shapeOf, spawnParent, stepParticle, type Emit, type Hit, type Particle, type World } from './sim';
 import { childCount, spawnChildren } from './children';
@@ -218,9 +219,13 @@ interface Entry {
 const entries = new Map<HTMLElement, Entry>();
 let raf = 0;
 let last = 0;
-let listening = false;
+let unsubMotion: (() => void) | undefined;
 
-const pageVisible = (): boolean => typeof document === 'undefined' || document.visibilityState !== 'hidden';
+/** The page may animate: tab shown and no reduced motion (the still frame stays). */
+const pageVisible = (): boolean => {
+  const s = motionState();
+  return !s.hidden && !s.reduced;
+};
 const anyOn = (): boolean => {
   for (const e of entries.values()) if (e.on) return true;
   return false;
@@ -278,10 +283,7 @@ export function startLive(layer: HTMLElement, spec: ParticlesSpecV2, period: num
   const live = entries.get(layer);
   if (live?.key === key) return;
   stopLive(layer);
-  if (!listening && typeof document !== 'undefined') {
-    document.addEventListener('visibilitychange', onVisibility);
-    listening = true;
-  }
+  unsubMotion ??= onMotionChange(onVisibility);
   const sims = partSims(spec, period, geometry, part);
   const e: Entry = { el: layer, sims, key, on: false, acc: 0 };
   entries.set(layer, e);
@@ -318,6 +320,6 @@ export function liveState(): { layers: number; active: number; scheduled: boolea
 export function __resetLiveForTests(): void {
   for (const el of [...entries.keys()]) stopLive(el);
   halt();
-  if (listening && typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility);
-  listening = false;
+  unsubMotion?.();
+  unsubMotion = undefined;
 }

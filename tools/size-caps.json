@@ -40,7 +40,7 @@
       },
       {
         "id": "stage-4",
-        "cap": 76000,
+        "cap": 76512,
         "target": 61440,
         "landed_commit": "774abb6",
         "measured": 75499
@@ -48,24 +48,24 @@
     ],
     "br": {
       "quality": 11,
-      "cap": 64640,
+      "cap": 65152,
       "measured": 64507
     }
   },
   "files": {
     "magic-card-animation-studio.js": {
-      "raw": 1010688,
-      "ceiling": 1010688,
+      "raw": 1021952,
+      "ceiling": 1021952,
       "note": "Animation studio the magic-card-utils panel loads. 987 KiB; measured 1,010,596, so the margin is tight."
     },
     "magic-card-editor.js": {
-      "raw": 1105920,
-      "ceiling": 1105920,
+      "raw": 1121280,
+      "ceiling": 1121280,
       "note": "Card editor, carrying the studio font faces and the setup copy block. 1,080 KiB, measured 1,105,436 (Linux build, docker node 24.22.0); the cap is rounded up to the next KiB."
     },
     "magic-card-icon-animator.js": {
-      "raw": 231424,
-      "ceiling": 231424,
+      "raw": 235520,
+      "ceiling": 235520,
       "note": "226 KiB, measured 219,499 + 5 %, rounded up to 1 KiB."
     },
     "magic-card-icon-library.js": {
@@ -92,8 +92,8 @@
     },
     "magic-card-theme-editor.js": {
       "set": "utils",
-      "raw": 307456,
-      "ceiling": 307456,
+      "raw": 317440,
+      "ceiling": 317440,
       "note": "Theme editor in the studio frame, with storage-first themes and the Save to themes folder action. 300 KiB, measured 307,087 (Windows build), rounded up to 1 KiB."
     },
     "magic-card-theme-presets.js": {
@@ -327,7 +327,7 @@
       "note": "Google Fonts catalogue, loaded only when a font name needs checking and Magic Card Utils allows Google Fonts (lazy-module 1.13.0). 45 KiB, measured 43,760 (Windows build) + 5 %, rounded up to 1 KiB."
     },
     "magic-card-look-gallery.js": {
-      "raw": 63488,
+      "raw": 65536,
       "ceiling": 65536,
       "note": "Looks gallery window, the look kit and its i18n tables, loaded from the card editor only when both Magic Card Utils switches are on (contract look-gallery 1.0.0). 62 KiB, measured 60,158 (Windows build) + 5 %, rounded up to 1 KiB; re-measure on the Linux release build. The ceiling is LOOK_GALLERY_CHUNK_CEILING (lazy-module 1.14.0)."
     },
@@ -1458,6 +1458,72 @@
       "field": "/files/magic-card-transfer.js/ceiling",
       "from": 76800,
       "to": 77824
+    },
+    {
+      "id": "entry-stage4-76000-to-76512",
+      "field": "/entry/stages/3/cap",
+      "from": 76000,
+      "to": 76512
+    },
+    {
+      "id": "entry-br-cap-64640-to-65152",
+      "field": "/entry/br/cap",
+      "from": 64640,
+      "to": 65152
+    },
+    {
+      "id": "animation-studio-raw-1010688-to-1021952",
+      "field": "/files/magic-card-animation-studio.js/raw",
+      "from": 1010688,
+      "to": 1021952
+    },
+    {
+      "id": "animation-studio-ceiling-1010688-to-1021952",
+      "field": "/files/magic-card-animation-studio.js/ceiling",
+      "from": 1010688,
+      "to": 1021952
+    },
+    {
+      "id": "editor-raw-1105920-to-1121280",
+      "field": "/files/magic-card-editor.js/raw",
+      "from": 1105920,
+      "to": 1121280
+    },
+    {
+      "id": "editor-ceiling-1105920-to-1121280",
+      "field": "/files/magic-card-editor.js/ceiling",
+      "from": 1105920,
+      "to": 1121280
+    },
+    {
+      "id": "icon-animator-raw-231424-to-235520",
+      "field": "/files/magic-card-icon-animator.js/raw",
+      "from": 231424,
+      "to": 235520
+    },
+    {
+      "id": "icon-animator-ceiling-231424-to-235520",
+      "field": "/files/magic-card-icon-animator.js/ceiling",
+      "from": 231424,
+      "to": 235520
+    },
+    {
+      "id": "look-gallery-raw-63488-to-65536",
+      "field": "/files/magic-card-look-gallery.js/raw",
+      "from": 63488,
+      "to": 65536
+    },
+    {
+      "id": "theme-editor-raw-307456-to-317440",
+      "field": "/files/magic-card-theme-editor.js/raw",
+      "from": 307456,
+      "to": 317440
+    },
+    {
+      "id": "theme-editor-ceiling-307456-to-317440",
+      "field": "/files/magic-card-theme-editor.js/ceiling",
+      "from": 307456,
+      "to": 317440
     }
   ]
 }

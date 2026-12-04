@@ -6183,6 +6183,10 @@
     "text": "{panels} getoond",
     "hash": "755f1a3b"
   },
+  "card-editor.studio.pick-a-layer-in-the-list-to-edit-it": {
+    "text": "Kies een laag in de lijst om hem te bewerken",
+    "hash": "7d43331b"
+  },
   "card-editor.studio.pin-panel": {
     "text": "Paneel vastzetten",
     "hash": "d5b1453b"
@@ -6198,6 +6202,14 @@
   "card-editor.studio.preview-esc-to-return": {
     "text": "Voorbeeld (Esc om terug te gaan)",
     "hash": "f5d98a6f"
+  },
+  "card-editor.studio.preview-live": {
+    "text": "Voorbeeld live",
+    "hash": "0a50ff3d"
+  },
+  "card-editor.studio.preview-paused": {
+    "text": "Voorbeeld gepauzeerd",
+    "hash": "580511c3"
   },
   "card-editor.studio.preview-the-card-with-live-actions": {
     "text": "De kaart bekijken met live acties",
@@ -6218,6 +6230,10 @@
   "card-editor.studio.some-panels-are-hidden-as-you-left-them": {
     "text": "Een paar panelen zijn verborgen, zoals je ze had achtergelaten. Gebruik de pijlen aan de randen om ze te tonen.",
     "hash": "dab30b27"
+  },
+  "card-editor.studio.start-here": {
+    "text": "Begin hier",
+    "hash": "2adc964c"
   },
   "card-editor.studio.the-noun-panel-is-hidden-as-you-left-it": {
     "text": "Het paneel {noun} is verborgen, zoals je het had achtergelaten. Gebruik de pijl aan de rand om het te tonen.",

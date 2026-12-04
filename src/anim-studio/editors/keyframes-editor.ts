@@ -8,6 +8,7 @@ import type { StudioSelection } from '../slots';
 import type { StageMenuEntry } from '../editor-slots';
 import type { LayerView } from '../../contracts/studio-layers';
 import { isLocked, lanesOf } from '../layer-view';
+import { ReadoutThrottle, dropDeferred, runWhenReleased } from './readout-throttle';
 import './bezier-editor';
 import './key-inspector';
 import {
@@ -113,7 +114,25 @@ export class AnimKeyframesEditor extends LitElement {
   @property({ attribute: false }) hass?: unknown;
   @property({ attribute: false }) library?: Record<string, AnimationDoc>;
   /** Playhead, 0-1 of the cycle. */
-  @property({ type: Number }) time = 0;
+  @property({ type: Number, noAccessor: true })
+  get time(): number {
+    return this._time;
+  }
+  set time(v: number) {
+    const old = this._time;
+    if (v === old) return;
+    this._time = v;
+    if (!this.hasUpdated) {
+      this.requestUpdate('time', old);
+      return;
+    }
+    // the playhead moves by a style write; the read-outs and the lane values refresh a few times a second
+    const at = String(Math.min(1, Math.max(0, v)));
+    for (const el of this.renderRoot.querySelectorAll<HTMLElement>('.ph-line, .ph-tag')) el.style.setProperty('--t', at);
+    this._readouts.poke();
+  }
+  private _time = 0;
+  private _readouts = new ReadoutThrottle(() => this.requestUpdate());
   @property({ type: Boolean, reflect: true }) disabled = false;
   /** Preview-only lock of lanes and targets: their keys cannot be added, moved or deleted. */
   @property({ attribute: false }) layerView?: LayerView;
@@ -144,7 +163,7 @@ export class AnimKeyframesEditor extends LitElement {
 
   private _drag?: DragState;
   private _ro?: ResizeObserver;
-  private _bodyRo?: ResizeObserver;
+  private _bodyEl?: Element;
   private _pendingFocus?: string;
   /** Range selection anchor (the last plainly clicked key). */
   private _anchor?: TKey;
@@ -191,9 +210,15 @@ export class AnimKeyframesEditor extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     if (typeof ResizeObserver !== 'undefined') {
+      // one observer for the host, the body and the track: a sidebar commit resizes all three, and they must share one render
       this._ro = new ResizeObserver((entries) => {
-        const w = Math.round(entries[0]?.contentRect.width ?? 0);
-        if (w && w !== this._width) this._width = w;
+        for (const entry of entries) {
+          if (entry.target === this) this._seen.w = Math.round(entry.contentRect.width);
+          else if (entry.target === this._bodyEl) this._seen.v = Math.round(entry.contentRect.width);
+          else if (entry.target === this._trackEl) this._seen.t = entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width;
+        }
+        // while a sidebar slides the columns commit once, and the sizes follow in one render after it
+        runWhenReleased(this, this._applySizes);
       });
       this._ro.observe(this);
     }
@@ -208,16 +233,33 @@ export class AnimKeyframesEditor extends LitElement {
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
+    this._readouts.cancel();
+    dropDeferred(this);
+    this._seen = {};
     this._ro?.disconnect();
     this._ro = undefined;
-    this._bodyRo?.disconnect();
-    this._bodyRo = undefined;
+    this._bodyEl = undefined;
+    this._trackEl = undefined;
+    this._trackW = 0;
     this._unsubClip?.();
     this._endKeyPress();
     this.removeEventListener('touchmove', this._onTouchMove);
     this._cancelHold();
     cancelAnimationFrame(this._selFrame);
   }
+
+  private _seen: { w?: number; v?: number; t?: number } = {};
+
+  private _applySizes = (): void => {
+    const { w, v, t } = this._seen;
+    this._seen = {};
+    if (w && w !== this._width) this._width = w;
+    if (v && v !== this._viewW) this._viewW = v;
+    if (t && Math.abs(t - this._trackW) >= 0.5) {
+      this._trackW = t;
+      this.requestUpdate();
+    }
+  };
 
   private get _view(): AnimationDoc | undefined {
     return this._draft ?? this.doc;
@@ -297,13 +339,12 @@ export class AnimKeyframesEditor extends LitElement {
       this._pendingFocus = undefined;
       el?.focus();
     }
+    this._watchTrack();
     const body = this.renderRoot.querySelector<HTMLElement>('.tl-body');
-    if (body && !this._bodyRo && typeof ResizeObserver !== 'undefined') {
-      this._bodyRo = new ResizeObserver(() => {
-        const w = this.renderRoot.querySelector<HTMLElement>('.tl-body')?.clientWidth ?? 0;
-        if (w && w !== this._viewW) this._viewW = w;
-      });
-      this._bodyRo.observe(body);
+    if (body && body !== this._bodyEl && this._ro) {
+      if (this._bodyEl) this._ro.unobserve(this._bodyEl);
+      this._bodyEl = body;
+      this._ro.observe(body);
     }
     if (this._zoomAnchor && body) {
       const { at, clientX } = this._zoomAnchor;
@@ -403,9 +444,20 @@ export class AnimKeyframesEditor extends LitElement {
     return ((clientX - r.left - 12) / (r.width - 24)) * 100;
   }
 
+  /** The track's width as the observer last saw it: a render reads this, never the layout. */
+  private _trackW = 0;
+  private _trackEl?: Element;
+  private _watchTrack(): void {
+    const el = this.renderRoot.querySelector('.track, .ruler-track') ?? undefined;
+    if (el === this._trackEl || !this._ro) return;
+    if (this._trackEl) this._ro.unobserve(this._trackEl);
+    this._trackEl = el;
+    if (el) this._ro.observe(el);
+  }
+
   private _pxPerPct(): number {
-    const r = this._trackRect();
-    return r && r.width > 24 ? (r.width - 24) / 100 : 6;
+    const w = this._trackW || this._trackRect()?.width || 0;
+    return w > 24 ? (w - 24) / 100 : 6;
   }
 
   /** Times a drag snaps to: the playhead and every shown key but `exclude`. */
@@ -1083,6 +1135,7 @@ export class AnimKeyframesEditor extends LitElement {
         border-radius: var(--mc-radius-lg);
         background: var(--mc-surface);
         direction: ltr; /* time runs left to right */
+        container-type: inline-size; /* the playhead line moves by transform in cqw units */
         overflow: hidden;
         user-select: none;
         -webkit-user-select: none;
@@ -1141,6 +1194,7 @@ export class AnimKeyframesEditor extends LitElement {
         position: relative;
         cursor: ew-resize;
         touch-action: none;
+        container-type: inline-size; /* the playhead tag moves by transform in cqw units */
         overflow: hidden;
       }
       .ruler-track:focus-visible {
@@ -1178,8 +1232,8 @@ export class AnimKeyframesEditor extends LitElement {
       .ph-tag {
         position: absolute;
         top: 3px;
-        left: calc(var(--inset) + (100% - 2 * var(--inset)) * var(--t)); /* physical */
-        transform: translateX(-50%);
+        left: 0; /* physical */
+        transform: translateX(calc(var(--inset) + (100cqw - 2 * var(--inset)) * var(--t))) translateX(-50%);
         z-index: 4;
         padding: 2px 6px;
         border-radius: 6px;
@@ -1211,7 +1265,8 @@ export class AnimKeyframesEditor extends LitElement {
         bottom: 0;
         width: 2px;
         margin-left: -1px; /* physical */
-        left: calc(var(--head) + var(--inset) + (100% - var(--head) - 2 * var(--inset)) * var(--t)); /* physical */
+        left: 0; /* physical */
+        transform: translateX(calc(var(--head) + var(--inset) + (100cqw - var(--head) - 2 * var(--inset)) * var(--t)));
         background: var(--ph);
         z-index: 3;
         pointer-events: none;

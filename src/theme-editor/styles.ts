@@ -3,7 +3,7 @@ import type { CSSResult } from 'lit';
 import { editorTokens } from '../css/editor-system';
 import { editorPrimitives } from '../ui-kit/css/primitives';
 import { rtlSheet } from '../ui-kit/css/rtl';
-import { kitButtonExtras, kitChipExtras, kitCheck, kitNotice, kitTokens } from '../ui-kit/css/extras';
+import { kitButtonExtras, kitChipExtras, kitCheck, kitNotice, kitTokens, kitTopbar } from '../ui-kit/css/extras';
 
 // The theme editor's stylesheet (theme-editor 1.2.0, ui-kit 1.0.0), built on the kit with a fixed accent.
 
@@ -75,6 +75,26 @@ const local: CSSResult = css`
       color: HighlightText;
     }
   }
+  /* state colours only; the size, gap and hit area of .bar-btn and .bar-seg come from the kit */
+  .bar-seg > .bar-btn:is([aria-checked='true'], [aria-selected='true']) {
+    background: var(--bp-acc-soft, var(--mc-accent-tint));
+    color: var(--bp-acc, var(--mc-accent-ink));
+  }
+  .bar-btn.is-primary {
+    background: var(--mc-accent-fill);
+    color: var(--mc-on-accent, #fff);
+  }
+  .bar-btn.is-primary:hover {
+    background: var(--mc-accent-fill);
+    filter: brightness(1.08);
+  }
+  @media (forced-colors: active) {
+    .bar-seg > .bar-btn:is([aria-checked='true'], [aria-selected='true']) {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
   .spin {
     width: 16px;
     height: 16px;
@@ -90,4 +110,4 @@ const local: CSSResult = css`
   }
 `;
 
-export const base: CSSResult[] = [editorTokens, editorPrimitives, kitTokens, kitButtonExtras, kitChipExtras, kitNotice, kitCheck, themeAccent, rtlSheet, local];
+export const base: CSSResult[] = [editorTokens, editorPrimitives, kitTokens, kitButtonExtras, kitChipExtras, kitNotice, kitCheck, kitTopbar, themeAccent, rtlSheet, local];

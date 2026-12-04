@@ -110,6 +110,12 @@ const clock = (): string => new Date().toLocaleTimeString([], { hour: '2-digit',
  * Events up to the host: `mcte-back`, `mcte-dirty` { dirty }, `mcte-saved` { name }, `mcte-deleted` { name },
  * `mcte-recheck` (include).
  */
+/** Whether `node` is inside `root`, crossing shadow roots. */
+function inside(root: Node, node: Node): boolean {
+  for (let n: Node | null = node; n; n = n.parentNode ?? (n as ShadowRoot).host ?? null) if (n === root) return true;
+  return false;
+}
+
 export class McteEditorView extends LitElement {
   private readonly _dir = new DirectionController(this);
   static properties: PropertyDeclarations = {
@@ -137,7 +143,6 @@ export class McteEditorView extends LitElement {
     _query: { state: true },
     _q: { state: true },
     _onlyChanged: { state: true },
-    _drawerOpen: { state: true },
     _saving: { state: true },
     _savedAt: { state: true },
     _english: { state: true },
@@ -199,6 +204,7 @@ export class McteEditorView extends LitElement {
   private _query = '';
   private _q = '';
   private _onlyChanged = false;
+  /** Mirrors the frame's drawer for the stage measure only; not reactive, applied when the slide has ended. */
   private _drawerOpen = false;
   private _saving = false;
   private _savedAt = '';
@@ -285,7 +291,7 @@ export class McteEditorView extends LitElement {
   }
 
   private _focusTrialButton(): void {
-    const el = this.renderRoot.querySelector<HTMLElement>('.btn.try') ?? this.renderRoot.querySelector<HTMLElement>('.more');
+    const el = this.renderRoot.querySelector<HTMLElement>('.bar-btn.try') ?? this.renderRoot.querySelector<HTMLElement>('.more');
     if (el && (!document.activeElement || document.activeElement === document.body)) el.focus();
   }
 
@@ -1122,7 +1128,7 @@ export class McteEditorView extends LitElement {
     const on = !!this._trial;
     return html`<button
       type="button"
-      class=${inMenu ? 'mi' : 'btn btn-secondary try'}
+      class=${inMenu ? 'mi' : 'bar-btn try'}
       role=${inMenu ? 'menuitem' : 'button'}
       aria-pressed=${ifDefined(inMenu ? undefined : on ? 'true' : 'false')}
       aria-describedby="try-help"
@@ -1144,7 +1150,7 @@ export class McteEditorView extends LitElement {
   }
 
   private _menuEl(): TemplateResult {
-    const compact = this._w < 768;
+    const compact = this._w < 1024;
     // theme-files 2.0.0: a stored theme can always be deleted; a file-only one only while the folder option is on
     const canDelete = this.storage
       ? !this._isNew && this.draft.editable && (this._stored || this.writesEnabled !== false)
@@ -1152,7 +1158,7 @@ export class McteEditorView extends LitElement {
     return html`<div class="menuwrap" @focusout=${(e: FocusEvent) => {
       if (this._menu && !(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node | null)) this._menu = false;
     }}>
-      <button type="button" class="icon-btn more" aria-label=${t('theme-editor.editor-view.more-actions')} aria-haspopup="menu" aria-expanded=${this._menu ? 'true' : 'false'} @click=${(e: Event) => this._toggleMenu(e.currentTarget as HTMLElement)}>
+      <button type="button" class="bar-btn more" aria-label=${t('theme-editor.editor-view.more-actions')} aria-haspopup="menu" aria-expanded=${this._menu ? 'true' : 'false'} @click=${(e: Event) => this._toggleMenu(e.currentTarget as HTMLElement)}>
         ${glyph('dotsHorizontal')}
       </button>
       ${this._menu
@@ -1217,7 +1223,7 @@ export class McteEditorView extends LitElement {
     };
     return html`<button
         type="button"
-        class=${compact ? 'icon-btn publish' : 'btn btn-secondary btn-sm publish'}
+        class="bar-btn publish"
         data-publish
         aria-disabled=${off ? 'true' : 'false'}
         aria-busy=${this._saving ? 'true' : nothing}
@@ -1232,13 +1238,9 @@ export class McteEditorView extends LitElement {
 
   /** The bar of the frame: Back, the theme and its state, the trial and preset buttons, the drawer toggle, Save and the more menu. */
   private _bar(): TemplateResult {
-    const compact = this._w < 768;
-    const label = t('theme-editor.lips.variables-panel');
-    const keys = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘\\' : 'Ctrl+\\';
-    const noun = t('theme-editor.lips.variables');
-    const title = `${(this._drawerOpen ? t('theme-editor.lips.hide-noun-keys', { noun, keys }) : t('theme-editor.lips.show-noun-keys', { noun, keys }))} - ${t('theme-editor.lips.shortcut-keys', { keys })}`;
+    const compact = this._w < 1024;
     return html`<header class="fr-bar" slot="top" aria-label=${t('theme-editor.editor-view.editor-panels')}>
-      <button type="button" class="btn btn-text btn-sm back" @click=${() => this._back()}>${glyph('arrowLeft')} <span class="back-label">${t('theme-editor.editor-view.themes')}</span></button>
+      <button type="button" class="bar-btn back" @click=${() => this._back()}>${glyph('arrowLeft')} <span class="back-label">${t('theme-editor.editor-view.themes')}</span></button>
       <span class="vr" aria-hidden="true"></span>
       ${this._w < 1100 ? nothing : html`<strong class="studio-title">${t('theme-editor.editor-view.theme-editor')}</strong>`}
       <h2 class="tname" tabindex="-1">${this._name}</h2>
@@ -1246,23 +1248,10 @@ export class McteEditorView extends LitElement {
       <span class="spacer"></span>
       ${this._viewControls(this._w < 1100)}
       <div class="grp">
-        ${this.backend?.presets && this._w >= 900 ? html`<button type="button" class="btn btn-secondary btn-sm savepreset" @click=${() => this._presetDlg('save')}>${t('theme-editor.editor-view.save-as-my-preset')}</button>` : nothing}
+        ${this.backend?.presets && this._w >= 900 ? html`<button type="button" class="bar-btn savepreset" @click=${() => this._presetDlg('save')}>${t('theme-editor.editor-view.save-as-my-preset')}</button>` : nothing}
         ${compact ? nothing : this._tryButton()}
         <mcte-save-bar .reason=${this._reason} .saving=${this._saving} ?show-shortcut=${true} @mcte-save=${() => void this._saveClick()}></mcte-save-bar>
         ${this._publishButton(compact)}
-        <button
-          type="button"
-          class="icon-btn vars-toggle"
-          aria-controls="vars"
-          aria-expanded=${this._drawerOpen ? 'true' : 'false'}
-          aria-haspopup=${this._narrow ? 'dialog' : nothing}
-          aria-label=${label}
-          aria-keyshortcuts=${keys.startsWith('Ctrl') ? 'Control+Backslash' : 'Meta+Backslash'}
-          title=${title}
-          @click=${(e: Event) => this._toggleDrawer(e.currentTarget as HTMLElement)}
-        >
-          ${glyph('palette')}
-        </button>
         ${this._menuEl()}
       </div>
     </header>`;
@@ -1273,6 +1262,7 @@ export class McteEditorView extends LitElement {
     return html`<div class="grp view">
       ${this._hasModes
         ? html`<mcte-mode-switch
+            bar
             label=${t('theme-editor.preview.preview-mode')}
             .value=${this._mode}
             .options=${[
@@ -1488,8 +1478,36 @@ export class McteEditorView extends LitElement {
     else f.openDrawer(opener ?? null, 'user');
   }
 
+  /** The toggle click does no studio render: the new drawer state is applied once the slide has ended, or on the next task when there is no slide. */
   private _onFrameDrawer = (e: Event): void => {
     this._drawerOpen = (e as CustomEvent<{ open: boolean }>).detail.open;
+    if (this._narrow) return;
+    setTimeout(() => {
+      if (this.isConnected) this.requestUpdate();
+    }, 0);
+  };
+
+  /** Animations of the preview that this editor paused for a slide, so only those are resumed. */
+  private _held: Animation[] = [];
+
+  /** From 'start' to 'end' the preview holds still: its running animations pause, and nothing re-renders until the slide is over. */
+  private _onFrameSlide = (e: Event): void => {
+    const phase = (e as CustomEvent<{ phase: string }>).detail.phase;
+    const preview = this.renderRoot.querySelector<HTMLElement & { frozen?: boolean }>('mcte-theme-preview');
+    if (preview) preview.frozen = phase === 'start';
+    if (phase === 'start') {
+      if (!preview || typeof document.getAnimations !== 'function') return;
+      for (const a of document.getAnimations()) {
+        const target = (a.effect as KeyframeEffect | null)?.target;
+        if (a.playState !== 'running' || !target || !inside(preview, target)) continue;
+        a.pause();
+        this._held.push(a);
+      }
+    } else if (phase === 'end') {
+      for (const a of this._held) if (a.playState === 'paused') a.play();
+      this._held = [];
+      this.requestUpdate();
+    }
   };
 
   private _onFrameModified = (e: Event): void => {
@@ -1510,11 +1528,16 @@ export class McteEditorView extends LitElement {
           close: t('theme-editor.editor-view.frame-close'),
           drawer: t('theme-editor.editor-view.variables'),
           zoom: t('theme-editor.editor-view.frame-zoom'),
+          drawerToggle: t('theme-editor.editor-view.variables'),
+          previewPaused: t('theme-editor.editor-view.preview-paused'),
+          previewLive: t('theme-editor.editor-view.preview-live'),
         },
       };
     }
     return this._strings.value;
   }
+
+  private readonly _toggleIcons = { drawer: glyph('palette') };
 
   /** The scheme follows the Home Assistant theme, never the system setting. */
   private get _scheme(): 'light' | 'dark' {
@@ -1596,17 +1619,20 @@ export class McteEditorView extends LitElement {
 
   protected render(): TemplateResult {
     if (!this.draft) return html``;
-    const compact = this._w < 768;
+    const compact = this._w < 1024;
     return html`
       <mc-ui-studio-frame
         studio="theme-editor"
         fixed-drawer
+        toggles
+        .toggleIcons=${this._toggleIcons}
         .scheme=${this._scheme}
         .strings=${this._frameStrings()}
         .selectionLabel=${this._name}
         .measure=${this._measure()}
         .rulers=${true}
         @mc-frame-drawer=${this._onFrameDrawer}
+        @mc-frame-slide=${this._onFrameSlide}
         @mc-frame-modified=${this._onFrameModified}
       >
         ${this._bar()}
@@ -1672,8 +1698,8 @@ export class McteEditorView extends LitElement {
         display: flex;
         flex: 1;
         align-items: center;
-        flex-wrap: wrap;
-        gap: var(--bp-s-3);
+        flex-wrap: nowrap;
+        gap: var(--bp-s-4);
         min-inline-size: 0;
         block-size: 100%;
       }
@@ -1684,7 +1710,7 @@ export class McteEditorView extends LitElement {
         display: flex;
         flex: none;
         align-items: center;
-        gap: var(--bp-s-3);
+        gap: var(--bp-s-4);
       }
       .publish {
         flex: none;
@@ -1728,6 +1754,7 @@ export class McteEditorView extends LitElement {
       @media (max-width: 679px) {
         /* the name, the chips and the buttons wrap onto a second row instead of pushing a control off the screen */
         .fr-bar {
+          flex-wrap: wrap;
           padding-block: var(--bp-s-3);
         }
         .tname {

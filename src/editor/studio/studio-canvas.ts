@@ -851,7 +851,7 @@ export class StudioCanvas extends LitElement {
 
   /** Hover previews what a click would select: module, column, row, or the card itself. */
   private _onPointerMove = (e: PointerEvent): void => {
-    if (this.live) return;
+    if (this.live || this._sliding) return;
     const path = e.composedPath();
     const card = this._card;
     const hit = targetFromEvent(path)
@@ -866,7 +866,7 @@ export class StudioCanvas extends LitElement {
   };
 
   private _onPointerLeave = (): void => {
-    if (this.live) return;
+    if (this.live || this._sliding) return;
     this._hoverEl = null;
     this._hoverSel = null;
     this._placeHover();
@@ -882,14 +882,32 @@ export class StudioCanvas extends LitElement {
     if ((e.target as Element | null)?.classList?.contains('lip')) this._queuePlace();
   };
 
+  /** True between a sidebar slide's start and end: the stage keeps its size, so nothing here moves and nothing is measured. */
+  private _sliding = false;
+
+  /** The studio calls this from the frame's slide events; the end of a slide places everything once. */
+  setSliding(on: boolean): void {
+    if (on === this._sliding) return;
+    this._sliding = on;
+    if (on) return;
+    // 'end' goes out in the frame that commits the columns: with the card settled, place there and then
+    const card = this._card;
+    if (!this._placeQueued && this.isConnected && !(card as { isUpdatePending?: boolean } | undefined)?.isUpdatePending) {
+      this._measureFill();
+      if (!this.live) this._place();
+      this._reportMeasure();
+    } else this._queuePlace();
+  }
+
   private _queuePlace = (): void => {
-    if (this._placeQueued) return;
+    if (this._placeQueued || this._sliding) return;
     this._placeQueued = true;
     const card = this._card;
     const wait = card ? card.updateComplete : Promise.resolve(true);
     wait.then(() => requestAnimationFrame(() => {
       this._placeQueued = false;
-      if (!this.isConnected) return;
+      // a slide that started after this was queued: nothing is read now, the slide's end places once
+      if (!this.isConnected || this._sliding) return;
       this._measureFill();
       if (!this.live) this._place();
       this._reportMeasure();

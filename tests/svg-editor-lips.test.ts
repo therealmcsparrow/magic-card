@@ -31,7 +31,8 @@ async function open(parent: ParentNode = document.body, language?: string): Prom
   return el;
 }
 const q = <T extends Element>(el: Ed, s: string): T | null => el.renderRoot.querySelector<T>(s);
-const toggle = (el: Ed): HTMLButtonElement => q<HTMLButtonElement>(el, '.topbar button[aria-controls="drawer-body"]')!;
+const frameOf = (el: Ed): ShadowRoot => q<HTMLElement>(el, 'mc-ui-studio-frame')!.shadowRoot!;
+const toggle = (el: Ed): HTMLButtonElement => frameOf(el).querySelector<HTMLButtonElement>('[data-bp="toggle-drawer"]')!;
 const ctrlBackslash = (init: KeyboardEventInit = {}): KeyboardEvent => new KeyboardEvent('keydown', { key: '\\', code: 'Backslash', ctrlKey: true, bubbles: true, composed: true, cancelable: true, ...init });
 const css = (): string => editorStyles.map((s) => s.cssText).join('\n');
 
@@ -50,9 +51,9 @@ describe('SVG editor drawer and panel toggle', () => {
     const el = await open();
     expect(el.renderRoot.querySelectorAll('.lip, .lip-hint, [aria-label*="Keep"]').length).toBe(0);
     expect(q(el, '#side')).toBeNull();
-    const bar = [...el.renderRoot.querySelectorAll('.topbar > button')];
+    const bar = [...el.renderRoot.querySelectorAll('.bar-btn[aria-label]')];
     expect(bar[bar.length - 1].getAttribute('aria-label')).toBe('Shortcuts');
-    expect(bar[bar.length - 2]).toBe(toggle(el));
+    expect(frameOf(el).querySelectorAll('[data-bp="toggle-drawer"]').length).toBe(1);
     expect(toggle(el).getAttribute('aria-label')).toBe('Inspector');
     await until(() => el.drawer);
     expect(toggle(el).getAttribute('aria-expanded')).toBe('true');

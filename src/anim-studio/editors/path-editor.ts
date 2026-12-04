@@ -226,7 +226,8 @@ export class AnimPathEditor extends LitElement {
   @property({ attribute: false }) doc?: AnimationDoc;
   @property({ attribute: false }) hass?: unknown;
   @property({ attribute: false }) library?: Record<string, AnimationDoc>;
-  @property({ type: Number }) time = 0;
+  /** The playhead: kept for the studio's binding, nothing here draws it, so it does not render. */
+  time = 0;
   @property({ type: Boolean, reflect: true }) disabled = false;
   /** Preview-only locks: `path` (the points, units, rotation, look) and `subject` (what moves). */
   @property({ attribute: false }) layerView?: LayerView;

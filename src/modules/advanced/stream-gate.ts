@@ -1,4 +1,5 @@
 import { unwatchOffscreen, watchOffscreen } from '../../icons/offscreen';
+import { motionState, onMotionChange } from '../../utils/motion-gate';
 
 // Streaming backgrounds: a camera or video-bg used as a background decodes no frames while off screen, hidden or paused,
 // and resumes on return. `pauseInFlow` applies the same in flow.
@@ -27,6 +28,7 @@ export class StreamGate {
   /** _start ran (also true when there is no IntersectionObserver and nothing is watched). */
   private _watchAsked = false;
   private _listening = false;
+  private _unsub?: () => void;
 
   /** What the observer watches: the module wrapper (always a box); the host may be display:contents, which never reports on screen. */
   private _watched: HTMLElement;
@@ -42,7 +44,7 @@ export class StreamGate {
 
   get active(): boolean {
     if (!this._watching && !this.background) return true;
-    return this._onScreen && (!this.background || !document.hidden);
+    return this._onScreen && (!this.background || !motionState().hidden);
   }
 
   /** Re-read the placement (the wrapper attributes may land after connect) and follow it. */
@@ -75,12 +77,18 @@ export class StreamGate {
   }
 
   private _listen(): void {
-    document.addEventListener('visibilitychange', this._visibility);
+    let hidden = motionState().hidden;
+    this._unsub = onMotionChange((s) => {
+      if (s.hidden === hidden) return;
+      hidden = s.hidden;
+      this._visibility();
+    });
     this._listening = true;
   }
 
   private _unlisten(): void {
-    document.removeEventListener('visibilitychange', this._visibility);
+    this._unsub?.();
+    this._unsub = undefined;
     this._listening = false;
   }
 

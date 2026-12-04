@@ -1,10 +1,13 @@
 # The studio look
 
-All seven studios share one layout: the Studio, the animation studio, the image animator, the image editor, the look editor, the shape editor and the theme editor. Nothing was removed. Every field, button, menu item, shortcut and drag action is still there; the studios only look and sit differently.
+All eight studios share one layout: the Studio, the animation studio, the image animator, the image editor, the icon editor, the look editor, the shape editor and the theme editor. Nothing was removed. Every field, button, menu item, shortcut and drag action is still there; the studios only look and sit differently.
 
 -   [What you see](#what-you-see)
 -   [The drawer](#the-drawer)
 -   [No pin, no edge buttons](#no-pin-no-edge-buttons)
+-   [Panel buttons and labels](#panel-buttons-and-labels)
+-   [Nothing selected yet](#nothing-selected-yet)
+-   [Panels fade and the preview holds still](#panels-fade-and-the-preview-holds-still)
 -   [Modified only](#modified-only)
 -   [Narrow screens](#narrow-screens)
 -   [Keyboard](#keyboard)
@@ -29,6 +32,28 @@ No studio has a pin button or an edge button on its panels. At 1024 px wide and 
 
 Two buttons in the top bar show and hide the panels, as in the Studio: one for Layers (or the list) and one for the settings. Each button carries an icon and a name, and tells screen readers whether its panel is open. A studio with only a settings panel, such as the image animator and the look editors, has just the settings button. Hidden panels are not remembered: the next time you open a studio, both are showing again.
 
+## Panel buttons and labels
+
+The two panel buttons sit in the same place in every studio: the Layers (or list) button first in the bar, the settings button last. Their size, spacing and icon position are the same everywhere.
+
+When the studio is 1280 px wide or more, each button shows its name beside its icon. Below that, only the icon shows. The name is the same either way, so a screen reader reads the same word, and the tooltip still shows it.
+
+In the Studio, Preview keeps both buttons in the bar but switches them off while it runs, because both panels are closed then. They stay in the Tab order. Pressing one does nothing.
+
+## Nothing selected yet
+
+Open a studio with nothing selected and the settings panel shows one plain line that tells you what to pick, such as "Pick a layer in the list to edit it". The line has the studio's own words: the Studio, the animation studio, the shape editor, and the icon and image editors each have one. In the Layers or tool panel a short "start here" line sits at the top. Below 1024 px wide, where the settings are a sheet, the same plain line also shows in the corner of the stage while the sheet is closed.
+
+Both lines go away as soon as you select something. The image animator and the look editors have no such line. The theme editor keeps its own start view.
+
+## Panels fade and the preview holds still
+
+At 1024 px wide and more, the Layers panel and the settings panel fade in and out when you show or hide them. The stage does not move or resize during the fade, so the preview keeps its size and position. When the fade ends, the stage takes its new width in one step.
+
+While the stage is held, the preview pauses. A screen reader hears "Preview paused" when it starts and "Preview live" when it ends. Each is said once.
+
+When your device asks for reduced motion, the panels swap at once. There is no fade, the preview is not held, and nothing is announced. Below 1024 px the panels are sheets and do not fade either.
+
 ## Modified only
 
 Switch on Modified only at the top of the drawer to show just the fields that differ from their default. Switch it off to see every field again.
@@ -44,9 +69,13 @@ The Studio's Layers panel and the older breakpoints are unchanged: see [Layout a
 ## Keyboard
 
 -   Tab reaches every control, with a focus ring that the drawer or sheet does not hide.
--   Escape closes the drawer when it is a sheet, below 1024 px. Beside the stage it stays open. Focus returns to the control that opened it.
+-   The Tab order is the same in every studio: the top bar (the Layers button first, the settings button last), then the Layers or tool panel, then the stage, then the settings panel.
+-   Each panel button tells screen readers whether its panel is expanded or collapsed, and which panel it controls.
+-   When a panel closes while focus is inside it, focus moves to that panel's button in the top bar. This holds for the close button and for Escape.
+-   Escape inside the Layers or tool panel closes it.
+-   Escape closes the settings drawer when it is a sheet, below 1024 px. Beside the stage it stays open.
 -   In every studio, Ctrl+\ (Cmd+\ on a Mac) shows or hides both side panels together. See [Hiding the side panels](layout-and-toolbar.md#hiding-the-side-panels).
--   Drawer movement stops when your device asks for reduced motion.
+-   The panels do not fade when your device asks for reduced motion. See [Panels fade and the preview holds still](#panels-fade-and-the-preview-holds-still).
 
 ## Light, dark and fonts
 

@@ -6,6 +6,7 @@ import tseslint from 'typescript-eslint';
 // Add a file here only with a Contract change; moving a loader onto lazyChunk() shrinks the list.
 const REGISTERED_IMPORT_SITES = [
   'src/utils/lazy-chunks.ts',
+  'src/ui-kit/frame/ruler-gate.ts',
   'src/card/suggestions-loader.ts',
   'src/svg-image/anim-loader.ts',
   'src/modules/lazy/controls-chunk.ts',

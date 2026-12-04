@@ -1,11 +1,11 @@
 import type { AnimationDoc } from '../anim-studio/model';
 import type { AnimationGroup } from '../utils/animation-presets';
 
-/** Contract: preset catalogue and preset tiles. Version 1.2.0. Implementation: module `preset-catalogue`
+/** Contract: preset catalogue and preset tiles. Version 1.3.0 (1.3.0: tile rules 1.1.0). Implementation: module `preset-catalogue`
  * (src/preset-catalogue/, lazy chunk dist/magic-card-preset-catalogue.js, webpackChunkName "preset-catalogue" in both
  * loaders). Never part of magic-card.js or the studio entry. */
 
-export const PRESET_CATALOGUE_CONTRACT_VERSION = '1.2.0';
+export const PRESET_CATALOGUE_CONTRACT_VERSION = '1.3.0';
 
 /** New groups; 'Light & colour' is the existing built-in group (light presets join it). */
 export type CatalogueGroup = 'Fire & heat' | 'Cleaning' | 'Christmas' | 'Halloween' | 'Valentine' | 'Home automation' | 'Light & colour';
@@ -18,7 +18,7 @@ export interface CataloguePreset {
   group: CatalogueGroup;
   /** Extra search words. */
   tags: string[];
-  /** Tile stays still until hover / focus (P1-3): heavy scenes, live particles. */
+  /** Heavy scene or live particles. Since tile rules 1.1.0 every tile is still until its preview button plays it, so this only marks the cost. */
   heavy?: boolean;
   /** A suggested icon for the tile's mini card (default: the studio's preview icon). */
   icon?: string;
@@ -80,5 +80,10 @@ export interface PresetPickDetail {
   source: PresetTileSource;
 }
 
-/** Tile rules (P1-1..P1-4): play only while on screen; `tap` and `heavy` tiles still until hover or focus; prefers-reduced-motion: all still; live particle docs preview their bake. */
-export const PRESET_TILE_RULES_VERSION = '1.0.0';
+/**
+ * Tile rules 1.1.0: the picker motion rules of the motion gate contract (PICKER_MOTION_RULES_VERSION in ./motion-gate):
+ * every tile is still on open and on hover or focus, a tile plays only through its preview button, a picker-local Quiet
+ * switch and prefers-reduced-motion keep every tile still with a note, and a playing tile stops off screen and on a
+ * hidden tab. Live particle docs preview their bake. Picking (click, Enter, Space on the tile) is unchanged.
+ */
+export const PRESET_TILE_RULES_VERSION = '1.1.0';

@@ -21401,6 +21401,13 @@
     "x-max-length": 25,
     "x-source-hash": "755f1a3b"
   },
+  "card-editor.studio.pick-a-layer-in-the-list-to-edit-it": "Pick a layer in the list to edit it",
+  "@card-editor.studio.pick-a-layer-in-the-list-to-edit-it": {
+    "description": "One quiet line in the settings panel while nothing is selected. The list is the Layers panel. Max 50 characters.",
+    "source_text": "Pick a layer in the list to edit it",
+    "x-max-length": 50,
+    "x-source-hash": "7d43331b"
+  },
   "card-editor.studio.pin-panel": "Pin the panel",
   "@card-editor.studio.pin-panel": {
     "description": "Accessible name of the button that keeps the settings panel open while you work on the card. Max 20 characters.",
@@ -21428,6 +21435,20 @@
     "source_text": "Preview (Esc to return)",
     "x-max-length": 40,
     "x-source-hash": "f5d98a6f"
+  },
+  "card-editor.studio.preview-live": "Preview live",
+  "@card-editor.studio.preview-live": {
+    "description": "Spoken status when the side panel has stopped moving and the card preview runs again. Pairs with Preview paused. Max 24 characters.",
+    "source_text": "Preview live",
+    "x-max-length": 24,
+    "x-source-hash": "0a50ff3d"
+  },
+  "card-editor.studio.preview-paused": "Preview paused",
+  "@card-editor.studio.preview-paused": {
+    "description": "Spoken status when a side panel slides and the card preview holds still. Pairs with Preview live. Max 24 characters.",
+    "source_text": "Preview paused",
+    "x-max-length": 24,
+    "x-source-hash": "580511c3"
   },
   "card-editor.studio.preview-the-card-with-live-actions": "Preview the card with live actions",
   "@card-editor.studio.preview-the-card-with-live-actions": {
@@ -21463,6 +21484,13 @@
     "source_text": "Some panels are hidden, as you left them. Use the arrows on the edges to show them.",
     "x-max-length": 135,
     "x-source-hash": "dab30b27"
+  },
+  "card-editor.studio.start-here": "Start here",
+  "@card-editor.studio.start-here": {
+    "description": "Small hint at the top of the Layers panel while nothing is selected, pointing at the list. Max 16 characters.",
+    "source_text": "Start here",
+    "x-max-length": 16,
+    "x-source-hash": "2adc964c"
   },
   "card-editor.studio.the-noun-panel-is-hidden-as-you-left-it": "The {noun} panel is hidden, as you left it. Use the arrow on the edge to show it.",
   "@card-editor.studio.the-noun-panel-is-hidden-as-you-left-it": {
@@ -23851,6 +23879,13 @@
     "x-max-length": 60,
     "x-source-hash": "fbfe2c41"
   },
+  "icon-animator.animated-icon-grid.motion-reduced-previews-stay-still": "Motion: reduced. Previews stay still.",
+  "@icon-animator.animated-icon-grid.motion-reduced-previews-stay-still": {
+    "description": "Note shown when the device asks for reduced motion. Also read with each disabled preview button. Max 50 characters.",
+    "source_text": "Motion: reduced. Previews stay still.",
+    "x-max-length": 50,
+    "x-source-hash": "fc977aba"
+  },
   "icon-animator.animated-icon-grid.my-animation": "My animation",
   "@icon-animator.animated-icon-grid.my-animation": {
     "description": "Heading for one animation the user made themselves. Singular. Compare My animations. Max 20 characters.",
@@ -23893,6 +23928,13 @@
     "x-max-length": 115,
     "x-source-hash": "a08bef8b"
   },
+  "icon-animator.animated-icon-grid.play-preview": "Play preview",
+  "@icon-animator.animated-icon-grid.play-preview": {
+    "description": "Accessible name of the small button on an animation tile that plays that one tile. Play is a verb. Max 20 characters.",
+    "source_text": "Play preview",
+    "x-max-length": 20,
+    "x-source-hash": "a3247032"
+  },
   "icon-animator.animated-icon-grid.quiet": "Quiet",
   "@icon-animator.animated-icon-grid.quiet": {
     "description": "Name of an animation style: a calm version where one part moves a little. Pairs with Glow and Living. An adjective. Max 10 characters.",
@@ -23900,12 +23942,26 @@
     "x-max-length": 10,
     "x-source-hash": "c0ebb7d6"
   },
+  "icon-animator.animated-icon-grid.quiet-is-on-so-previews-stay-still": "Quiet is on, so previews stay still.",
+  "@icon-animator.animated-icon-grid.quiet-is-on-so-previews-stay-still": {
+    "description": "Short note read with a disabled preview button while the Quiet previews switch is on. Max 50 characters.",
+    "source_text": "Quiet is on, so previews stay still.",
+    "x-max-length": 50,
+    "x-source-hash": "4de4f896"
+  },
   "icon-animator.animated-icon-grid.quiet-one-part-moves-a-little-slower-for": "Quiet: one part moves a little, slower. For calm dashboards.",
   "@icon-animator.animated-icon-grid.quiet-one-part-moves-a-little-slower-for": {
     "description": "Tooltip that describes the Quiet style. Starts with the style name, which should match the translation of Quiet. Max 100 characters.",
     "source_text": "Quiet: one part moves a little, slower. For calm dashboards.",
     "x-max-length": 100,
     "x-source-hash": "a3464238"
+  },
+  "icon-animator.animated-icon-grid.quiet-previews": "Quiet previews",
+  "@icon-animator.animated-icon-grid.quiet-previews": {
+    "description": "Label of a switch in the animation grid. On keeps every tile still and disables the preview buttons. Not the Quiet animation style. Max 25 characters.",
+    "source_text": "Quiet previews",
+    "x-max-length": 25,
+    "x-source-hash": "205d629c"
   },
   "icon-animator.animated-icon-grid.search-animated-icons": "Search animated icons",
   "@icon-animator.animated-icon-grid.search-animated-icons": {
@@ -23934,6 +23990,13 @@
     "source_text": "Show matches only",
     "x-max-length": 30,
     "x-source-hash": "cb064dec"
+  },
+  "icon-animator.animated-icon-grid.stop-preview": "Stop preview",
+  "@icon-animator.animated-icon-grid.stop-preview": {
+    "description": "Accessible name of the same button while the tile plays. Stop is a verb. Max 20 characters.",
+    "source_text": "Stop preview",
+    "x-max-length": 20,
+    "x-source-hash": "178940d0"
   },
   "icon-animator.animated-icon-grid.style": "Style",
   "@icon-animator.animated-icon-grid.style": {
@@ -40167,6 +40230,13 @@
     "x-max-length": 24,
     "x-source-hash": "515df804"
   },
+  "look-gallery.tile.play": "Play preview: {name}",
+  "@look-gallery.tile.play": {
+    "description": "Accessible name of the preview button on a look tile. {name}: The look name. Max 60 characters.",
+    "source_text": "Play preview: {name}",
+    "x-max-length": 60,
+    "x-source-hash": "5ef6ad45"
+  },
   "look-gallery.tile.refused-section": "Not available ({count})",
   "@look-gallery.tile.refused-section": {
     "description": "Heading above the looks that are blocked. {count}: How many looks are blocked. Max 30 characters.",
@@ -40187,6 +40257,13 @@
     "source_text": "Tell the gallery owner about {name} (needs a GitHub account, opens in a new tab)",
     "x-max-length": 100,
     "x-source-hash": "a877263e"
+  },
+  "look-gallery.tile.stop": "Stop preview: {name}",
+  "@look-gallery.tile.stop": {
+    "description": "Accessible name of the preview button while that tile plays. {name}: The look name. Max 60 characters.",
+    "source_text": "Stop preview: {name}",
+    "x-max-length": 60,
+    "x-source-hash": "fee1dd64"
   },
   "look-gallery.window.back": "Back",
   "@look-gallery.window.back": {
@@ -40271,6 +40348,27 @@
     "source_text": "No looks to show",
     "x-max-length": 30,
     "x-source-hash": "cade3e99"
+  },
+  "look-gallery.window.quiet": "Quiet",
+  "@look-gallery.window.quiet": {
+    "description": "Switch in the gallery that keeps every preview still. Max 16 characters.",
+    "source_text": "Quiet",
+    "x-max-length": 16,
+    "x-source-hash": "c0ebb7d6"
+  },
+  "look-gallery.window.quiet-note": "Quiet is on. Previews stay still.",
+  "@look-gallery.window.quiet-note": {
+    "description": "Description of the preview buttons while Quiet is on. Max 60 characters.",
+    "source_text": "Quiet is on. Previews stay still.",
+    "x-max-length": 60,
+    "x-source-hash": "260d827c"
+  },
+  "look-gallery.window.reduced-note": "Motion: reduced. Previews stay still.",
+  "@look-gallery.window.reduced-note": {
+    "description": "Shown when the device asks for reduced motion; the preview buttons stay still. Max 60 characters.",
+    "source_text": "Motion: reduced. Previews stay still.",
+    "x-max-length": 60,
+    "x-source-hash": "fc977aba"
   },
   "look-gallery.window.report": "Tell the gallery owner",
   "@look-gallery.window.report": {

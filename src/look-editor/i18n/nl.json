@@ -287,6 +287,14 @@
     "text": "Voorinstellingen",
     "hash": "954f93fe"
   },
+  "look-editor.element.preview-live": {
+    "text": "Voorbeeld live",
+    "hash": "0a50ff3d"
+  },
+  "look-editor.element.preview-paused": {
+    "text": "Voorbeeld gepauzeerd",
+    "hash": "580511c3"
+  },
   "look-editor.element.pulse": {
     "text": "Puls",
     "hash": "f7a403c6"
@@ -762,6 +770,14 @@
   "look-editor.mc-slider-look-editor.presets": {
     "text": "Voorinstellingen",
     "hash": "954f93fe"
+  },
+  "look-editor.mc-slider-look-editor.preview-live": {
+    "text": "Voorbeeld live",
+    "hash": "0a50ff3d"
+  },
+  "look-editor.mc-slider-look-editor.preview-paused": {
+    "text": "Voorbeeld gepauzeerd",
+    "hash": "580511c3"
   },
   "look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": {
     "text": "Vervangt de stops door dit aantal, verdeeld van {min} tot {max}.",

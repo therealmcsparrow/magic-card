@@ -1,6 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { reducedMotion } from '../utils/reduced-motion';
+import { motionState, watchMotion } from '../utils/motion-gate';
 import { t } from './i18n';
 import { strictValue } from './strict';
 import type { StrictType } from '../contracts/share-kit';
@@ -106,34 +106,26 @@ export class AnimPreview extends LitElement {
 
   private _anim?: Animation;
   private _visible = true;
-  private _mq?: MediaQueryList;
-  private _io?: IntersectionObserver;
-  private readonly _onMotion = (): void => {
-    if (reducedMotion()) this._stop();
-  };
+  private _unwatch?: () => void;
 
   connectedCallback(): void {
     super.connectedCallback();
-    if (typeof matchMedia === 'function') {
-      this._mq = matchMedia('(prefers-reduced-motion: reduce)');
-      this._mq.addEventListener('change', this._onMotion);
-    }
-    if (typeof IntersectionObserver === 'function') {
-      this._io = new IntersectionObserver((entries) => {
-        this._visible = entries[entries.length - 1]?.isIntersecting ?? true;
-        this._sync();
-      });
-      this._io.observe(this);
-    }
-    if (!reducedMotion()) this._playing = true;
+    this._playing = !motionState().reduced;
+    this._unwatch = watchMotion(this, (run, why) => {
+      this._visible = run;
+      if (why === 'reduced') this._stop();
+      else if (run && !this._playing && this._wasReduced) this._playing = true;
+      this._wasReduced = why === 'reduced';
+      this._sync();
+    });
   }
+
+  private _wasReduced = false;
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this._mq?.removeEventListener('change', this._onMotion);
-    this._mq = undefined;
-    this._io?.disconnect();
-    this._io = undefined;
+    this._unwatch?.();
+    this._unwatch = undefined;
     this._anim?.cancel();
     this._anim = undefined;
   }

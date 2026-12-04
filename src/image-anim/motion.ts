@@ -1,8 +1,8 @@
 import { PAUSE_WANT_ATTRIBUTE } from '../contracts/card-pause.needs';
+import { motionState, onMotionChange } from '../utils/motion-gate';
 
 // What the viewer allows: live reduced motion, whether the pointer can hover, and the card's pause button.
 
-const REDUCE = '(prefers-reduced-motion: reduce)';
 const HOVER = '(hover: hover)';
 
 const query = (q: string): MediaQueryList | undefined => (typeof matchMedia === 'function' ? matchMedia(q) : undefined);
@@ -19,17 +19,13 @@ export interface MotionWatch {
 
 /** Reads prefers-reduced-motion live: `onChange` runs with the new value each time the setting flips. */
 export function watchMotion(onChange: (reduced: boolean) => void): MotionWatch {
-  const mql = query(REDUCE);
-  const listener = (): void => onChange(mql?.matches === true);
-  if (mql?.addEventListener) mql.addEventListener('change', listener);
-  else mql?.addListener?.(listener);
-  return {
-    reduced: () => mql?.matches === true,
-    stop() {
-      if (mql?.removeEventListener) mql.removeEventListener('change', listener);
-      else mql?.removeListener?.(listener);
-    },
-  };
+  let last = motionState().reduced;
+  const off = onMotionChange((s) => {
+    if (s.reduced === last) return;
+    last = s.reduced;
+    onChange(s.reduced);
+  });
+  return { reduced: () => motionState().reduced, stop: off };
 }
 
 const wanting = new WeakMap<Element, number>();

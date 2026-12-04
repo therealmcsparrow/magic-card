@@ -2,10 +2,10 @@ import { LitElement, html, nothing, type PropertyValues, type TemplateResult } f
 import { property, state } from 'lit/decorators.js';
 import type { ImageAnimation, ImageClip } from '../contracts/image-animation';
 import { IMAGE_ANIMATOR_SAVED_EVENT, type ImageAnimatorSaved } from '../contracts/image-animator';
-import { FRAME_WIDE_MIN_PX, UI_STUDIO_FRAME_TAG, type FrameDrawerChange, type FrameMeasure, type FrameModifiedChange, type StudioFrameElement, type StudioFrameStrings } from '../contracts/studio-frame';
+import { FRAME_WIDE_MIN_PX, UI_STUDIO_FRAME_TAG, type FrameDrawerChange, type FrameMeasure, type FrameModifiedChange, type FrameSlideChange, type StudioFrameElement, type StudioFrameStrings } from '../contracts/studio-frame';
 import type { HomeAssistant } from '../types';
 import { editorSystem } from '../css/editor-stack';
-import { kitButtonExtras } from '../ui-kit/css/extras';
+import { kitButtonExtras, kitTopbar } from '../ui-kit/css/extras';
 import { defineKitElements } from '../ui-kit/define-parts';
 import { loadStudioFonts } from '../ui-kit';
 import { StudioFrame } from '../ui-kit/frame/studio-frame';
@@ -65,8 +65,18 @@ export class McImageAnimator extends LitElement {
   @state() private _clipMessage = '';
   /** The drawing's size in its own units and the scale it is shown at, so the rulers read in drawing units. */
   @state() private _view = { width: 100, height: 100, zoom: 1 };
-  @state() private _drawerOpen = false;
-  @state() private _narrow = false;
+  /** Mirrors of the frame's state; no render reads them, so a toggle click re-renders nothing here. */
+  private _drawerOpen = false;
+  private _narrow = false;
+  /** True from a sidebar slide's 'start' to its 'end': the preview holds and the size follow waits. */
+  private _held = false;
+  private _heldPausedBefore = false;
+  private _pendingFit?: { width: number; height: number };
+  /** The picked part's box in drawing units, read when the pick changes so the render reads no layout. */
+  private _selBox: FrameMeasure['selection'] = null;
+  private _measured?: { key: string; value: FrameMeasure };
+  private _framed?: { key: string; value: StudioFrameStrings };
+  private readonly _toggleIcons = { drawer: html`<ha-icon icon="mdi:tune-variant"></ha-icon>` };
   @state() private _modifiedOnly = false;
   private _frame?: StudioFrameElement;
   private _observer?: ResizeObserver;
@@ -77,7 +87,7 @@ export class McImageAnimator extends LitElement {
   private _preview?: Preview;
   private _kit?: PreviewKit;
 
-  static styles = [editorSystem, kitButtonExtras, animatorStyles];
+  static styles = [editorSystem, kitButtonExtras, kitTopbar, animatorStyles];
 
   connectedCallback(): void {
     super.connectedCallback();
@@ -217,6 +227,8 @@ export class McImageAnimator extends LitElement {
     this._observer?.disconnect();
     this._observer = undefined;
     this._frame = undefined;
+    this._held = false;
+    this._pendingFit = undefined;
     super.disconnectedCallback();
   }
 
@@ -239,11 +251,15 @@ export class McImageAnimator extends LitElement {
     this._observer.observe(frame);
     const box = frame.getBoundingClientRect();
     this._fit(box.width, box.height);
-    if (!this._narrow) frame.openDrawer(this.renderRoot.querySelector<HTMLElement>('.settings'), 'user');
+    if (!this._narrow) void (frame as unknown as LitElement).updateComplete.then(() => (this._frame === frame && !this._narrow ? frame.openDrawer(null, 'user') : undefined));
   }
 
   /** Chooses the scale that shows the whole drawing in the room the stage has, between a quarter and six times. */
   private _fit(width: number, height: number): void {
+    if (this._held) {
+      this._pendingFit = { width, height };
+      return;
+    }
     const wasNarrow = this._narrow;
     this._narrow = width > 0 && width < FRAME_WIDE_MIN_PX;
     // the settings stay open beside the stage; the window narrowing into the sheet width closes them, and widening opens them again
@@ -272,6 +288,7 @@ export class McImageAnimator extends LitElement {
     this._view = { ...this._view, width: w > 0 ? w : 100, height: h > 0 ? h : 100 };
     this._fit(this._frame?.clientWidth ?? 0, this._frame?.clientHeight ?? 0);
     this._targets = listTargets(this._svg);
+    this._mark(this._target);
     this._replay();
   }
 
@@ -281,7 +298,39 @@ export class McImageAnimator extends LitElement {
     this._preview = undefined;
     const anim = this._opened?.animation;
     if (this._svg && this._kit && anim?.clips.length) this._preview = startPreview(this._svg, anim, this._clip(anim)?.id ?? anim.clips[0].id, this._kit);
+    if (this._held) this._holdPreview(true);
   }
+
+  /** Stops or resumes the drawing's CSS and SMIL motion while a sidebar slides; a preview that was already held stays held. */
+  private _holdPreview(on: boolean): void {
+    const svg = this._svg;
+    const stage = svg?.parentElement;
+    if (!svg || !stage) return;
+    if (on) {
+      this._heldPausedBefore = typeof svg.animationsPaused === 'function' && svg.animationsPaused();
+      svg.pauseAnimations?.();
+      stage.setAttribute('data-held', '');
+    } else {
+      stage.removeAttribute('data-held');
+      if (!this._heldPausedBefore) svg.unpauseAnimations?.();
+    }
+  }
+
+  private _onSlide = (e: Event): void => {
+    const { phase } = (e as CustomEvent<FrameSlideChange>).detail;
+    if (phase === 'start') {
+      if (this._held) return;
+      this._held = true;
+      this._holdPreview(true);
+      return;
+    }
+    if (!this._held) return;
+    this._holdPreview(false);
+    this._held = false;
+    const fit = this._pendingFit;
+    this._pendingFit = undefined;
+    if (fit) this._fit(fit.width, fit.height);
+  };
 
   private _clip(anim: ImageAnimation | undefined): ImageClip | undefined {
     return anim?.clips.find((c) => c.id === this._clipId) ?? anim?.clips[0];
@@ -389,6 +438,14 @@ export class McImageAnimator extends LitElement {
   private _mark(target: ImageTarget): void {
     this._svg?.querySelector('[data-mc-picked]')?.removeAttribute('data-mc-picked');
     if (target.element) target.element.setAttribute('data-mc-picked', '');
+    this._selBox = null;
+    try {
+      const el = target.element;
+      const b = el && 'getBBox' in el ? (el as unknown as SVGGraphicsElement).getBBox() : undefined;
+      if (b && b.width > 0 && b.height > 0) this._selBox = { x: b.x, y: b.y, width: b.width, height: b.height };
+    } catch {
+      this._selBox = null;
+    }
   }
 
   private _pick(target: ImageTarget | undefined): void {
@@ -408,33 +465,34 @@ export class McImageAnimator extends LitElement {
     if (win && !win.contains(this.shadowRoot?.activeElement ?? null)) (this.renderRoot.querySelector<HTMLElement>('#title') ?? win).focus({ preventScroll: true });
   }
 
-  private _toggleDrawer(e: Event): void {
-    if (this._drawerOpen) this._frame?.closeDrawer('user');
-    else this._frame?.openDrawer(e.currentTarget as HTMLElement, 'user');
-  }
-
+  /** One object per language, so a render that changes no word leaves the frame alone. */
   private _strings(): StudioFrameStrings {
-    return {
+    const drawerToggle = t('image-animator.mc-image-animator.settings');
+    if (this._framed?.key === drawerToggle) return this._framed.value;
+    const value: StudioFrameStrings = {
       pin: t('image-animator.mc-image-animator.keep-settings-open'),
       modifiedOnly: t('image-animator.mc-image-animator.modified-only'),
       noneModified: t('image-animator.mc-image-animator.nothing-modified'),
       close: t('image-animator.mc-image-animator.close-settings'),
       drawer: t('image-animator.mc-image-animator.settings'),
       zoom: t('image-animator.mc-image-animator.zoom'),
+      drawerToggle,
+      previewPaused: t('image-animator.mc-image-animator.preview-paused'),
+      previewLive: t('image-animator.mc-image-animator.preview-live'),
     };
+    this._framed = { key: drawerToggle, value };
+    return value;
   }
 
   /** The drawing's size for the rulers and the picked part's box for the callout, both in drawing units. */
   private _measure(): FrameMeasure {
-    let selection: FrameMeasure['selection'] = null;
-    try {
-      const b = this._target.element && 'getBBox' in this._target.element ? (this._target.element as unknown as SVGGraphicsElement).getBBox() : undefined;
-      if (b && b.width > 0 && b.height > 0) selection = { x: b.x, y: b.y, width: b.width, height: b.height };
-    } catch {
-      selection = null;
-    }
     const { width, height, zoom } = this._view;
-    return { width, height, grid: 10, selection, zoom };
+    const b = this._selBox;
+    const key = `${width}|${height}|${zoom}|${b ? `${b.x}|${b.y}|${b.width}|${b.height}` : ''}`;
+    if (this._measured?.key === key) return this._measured.value;
+    const value: FrameMeasure = { width, height, grid: 10, selection: b, zoom };
+    this._measured = { key, value };
+    return value;
   }
 
   private _pickRef(ref: ImageTarget['ref']): void {
@@ -711,35 +769,28 @@ export class McImageAnimator extends LitElement {
     const ready = this._phase === 'ready' && !!o;
     const title = html`<h2 id="title" tabindex="-1">${o ? t('image-animator.mc-image-animator.animate-name', { name: o.name }) : t('image-animator.mc-image-animator.animate-image')}</h2>`;
     const close = html`<button class="btn btn-secondary close back" type="button" @click=${this._close}><ha-icon icon="mdi:arrow-left"></ha-icon>${t('image-animator.mc-image-animator.close')}</button>`;
+    const barClose = html`<button class="bar-btn back close" type="button" @click=${this._close}><ha-icon icon="mdi:arrow-left"></ha-icon>${t('image-animator.mc-image-animator.close')}</button>`;
     return html`<div class="backdrop" @click=${this._close} aria-hidden="true"></div>
       <div class="window" role="dialog" aria-modal="true" aria-labelledby="title" @keydown=${this._onKey}>
         ${ready
           ? html`<mc-ui-studio-frame
               studio="image-animator"
               fixed-drawer
+              toggles
+              .toggleIcons=${this._toggleIcons}
               .scheme=${this.hass?.themes?.darkMode ? 'dark' : 'light'}
               .strings=${this._strings()}
               .selectionLabel=${targetName(this._target)}
               .measure=${this._measure()}
               @mc-frame-drawer=${(e: CustomEvent<FrameDrawerChange>) => (this._drawerOpen = e.detail.open)}
+              @mc-frame-slide=${this._onSlide}
               @mc-frame-modified=${(e: CustomEvent<FrameModifiedChange>) => (this._modifiedOnly = e.detail.on)}
             >
               <div slot="top" class="bar">
-                ${close}
+                ${barClose}
                 ${title}
                 ${this._status()}
-                <button class="btn btn-primary" type="button" ?disabled=${!o.canSave || this._saving || !!this._ask || !!this._leaving} @click=${this._save}>${t('image-animator.mc-image-animator.save')}</button>
-                <button
-                  class="btn btn-secondary settings"
-                  type="button"
-                  aria-label=${t('image-animator.mc-image-animator.settings')}
-                  aria-controls="ia-drawer"
-                  aria-expanded=${this._drawerOpen ? 'true' : 'false'}
-                  aria-haspopup=${this._narrow ? 'dialog' : nothing}
-                  @click=${this._toggleDrawer}
-                >
-                  ${t('image-animator.mc-image-animator.settings')}
-                </button>
+                <button class="bar-btn is-primary save" type="button" ?disabled=${!o.canSave || this._saving || !!this._ask || !!this._leaving} @click=${this._save}>${t('image-animator.mc-image-animator.save')}</button>
               </div>
               ${this._stageSlot(o)} ${this._drawerSlot(o)}
             </mc-ui-studio-frame>`

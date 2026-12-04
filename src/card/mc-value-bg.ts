@@ -4,12 +4,13 @@ import type { ResolvedValueBackground } from '../utils/value-background';
 import { sparklineHistory, sparklinePath } from './value-bg-sparkline';
 import { entityNumber, isUnavailable } from '../utils/entity-value';
 import { CachedHistory, getHistory, HISTORY_TTL_MS, HistorySample, peekHistory } from '../services/history-cache';
+import { onMotionChange } from '../utils/motion-gate';
+import { reducedMotion } from '../utils/reduced-motion';
 import { unwatchOffscreen, watchOffscreen } from '../icons/offscreen';
 import { borderBoxSize, unwatchSize, watchSize } from './size-watch';
 
 /** <mc-value-bg>: the aria-hidden value background layer (design `value_background`): tank fill or sparkline. */
 
-const REDUCED = '(prefers-reduced-motion: reduce)';
 /** The wave strip: four periods over twice the layer's width, scrolled by half of it per cycle. */
 const WAVE_PATH = 'M0 5Q12.5 0 25 5T50 5T75 5T100 5T125 5T150 5T175 5T200 5V10H0Z';
 /** The sparkline keeps out of the top 35% (where a module's text usually sits). */
@@ -131,7 +132,7 @@ export class McValueBg extends LitElement {
   private _size?: { w: number; h: number };
 
   private _hass?: HomeAssistant;
-  private _media?: MediaQueryList;
+  private _motion?: () => void;
   private _onMedia = () => this.requestUpdate();
   private _onFetched = () => this.requestUpdate();
   private _watchingSize = false;
@@ -161,15 +162,14 @@ export class McValueBg extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     this.setAttribute('aria-hidden', 'true');
-    this._media = typeof window.matchMedia === 'function' ? window.matchMedia(REDUCED) : undefined;
-    this._media?.addEventListener?.('change', this._onMedia);
+    this._motion = onMotionChange(this._onMedia);
     if (this.hasUpdated) this._sync();
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this._media?.removeEventListener?.('change', this._onMedia);
-    this._media = undefined;
+    this._motion?.();
+    this._motion = undefined;
     this._unwatchSize();
     this._unwatchScreen();
     this._clearTimer();
@@ -182,7 +182,7 @@ export class McValueBg extends LitElement {
   }
 
   private _reduced(): boolean {
-    return !!this._media?.matches;
+    return reducedMotion();
   }
 
   /** The wave scrolls: a fill with a wave, partly full, motion allowed. */

@@ -147,6 +147,10 @@
     "text": "Licentie: {spdx}",
     "hash": "515df804"
   },
+  "look-gallery.tile.play": {
+    "text": "Voorbeeld afspelen: {name}",
+    "hash": "5ef6ad45"
+  },
   "look-gallery.tile.refused-section": {
     "text": "Niet beschikbaar ({count})",
     "hash": "976a69a0"
@@ -158,6 +162,10 @@
   "look-gallery.tile.report-label": {
     "text": "Meld {name} bij de galerijbeheerder (GitHub-account nodig, opent in een nieuw tabblad)",
     "hash": "a877263e"
+  },
+  "look-gallery.tile.stop": {
+    "text": "Voorbeeld stoppen: {name}",
+    "hash": "fee1dd64"
   },
   "look-gallery.window.back": {
     "text": "Terug",
@@ -206,6 +214,18 @@
   "look-gallery.window.offline-title": {
     "text": "Geen looks om te tonen",
     "hash": "cade3e99"
+  },
+  "look-gallery.window.quiet": {
+    "text": "Rustig",
+    "hash": "c0ebb7d6"
+  },
+  "look-gallery.window.quiet-note": {
+    "text": "Rustig staat aan. Voorbeelden blijven stil.",
+    "hash": "260d827c"
+  },
+  "look-gallery.window.reduced-note": {
+    "text": "Beweging: beperkt. Voorbeelden blijven stil.",
+    "hash": "fc977aba"
   },
   "look-gallery.window.report": {
     "text": "Meld het bij de galerijbeheerder",

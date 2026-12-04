@@ -607,6 +607,14 @@
     "text": "Voorbeeld",
     "hash": "324b134f"
   },
+  "theme-editor.editor-view.preview-live": {
+    "text": "Voorbeeld live",
+    "hash": "0a50ff3d"
+  },
+  "theme-editor.editor-view.preview-paused": {
+    "text": "Voorbeeld gepauzeerd",
+    "hash": "580511c3"
+  },
   "theme-editor.editor-view.read-only": {
     "text": "Alleen-lezen",
     "hash": "8ac76735"
@@ -1555,10 +1563,6 @@
     "text": "Toon Engels",
     "hash": "f827a651"
   },
-  "theme-editor.lips.hide-noun-keys": {
-    "text": "Verberg {noun} ({keys})",
-    "hash": "62432946"
-  },
   "theme-editor.lips.panels-hidden": {
     "text": "{panels} verborgen",
     "hash": "8048104c"
@@ -1566,18 +1570,6 @@
   "theme-editor.lips.panels-shown": {
     "text": "{panels} getoond",
     "hash": "755f1a3b"
-  },
-  "theme-editor.lips.shortcut-keys": {
-    "text": "Sneltoets: {keys}",
-    "hash": "2fc10998"
-  },
-  "theme-editor.lips.show-noun-keys": {
-    "text": "Toon {noun} ({keys})",
-    "hash": "7a362b14"
-  },
-  "theme-editor.lips.variables": {
-    "text": "variabelen",
-    "hash": "7af0b3e4"
   },
   "theme-editor.lips.variables-panel": {
     "text": "Variabelenpaneel",

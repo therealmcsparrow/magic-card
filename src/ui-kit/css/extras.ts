@@ -346,6 +346,67 @@ export const kitTopbar: CSSResult = /* @__PURE__ */ css`
     font-weight: 600;
     white-space: nowrap;
   }
+  /* The shared top bar button: hit-size tall, icon 18 px, centred (FRAME_BAR_SPEC). */
+  .bar-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bp-s-3, 4px);
+    block-size: var(--bp-hit, 32px);
+    min-inline-size: var(--bp-hit, 32px);
+    padding: 0 var(--bp-s-4, 8px);
+    border: 0;
+    border-radius: var(--bp-r-s, 6px);
+    background: none;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .bar-btn:hover {
+    background: var(--bp-surf2, var(--mc-surface-variant, rgba(127, 127, 127, 0.14)));
+  }
+  .bar-btn[aria-pressed="true"],
+  .bar-btn[aria-expanded="true"] {
+    background: var(--bp-acc-soft, rgba(127, 127, 127, 0.14));
+    color: var(--bp-acc, inherit);
+  }
+  .bar-btn:focus-visible {
+    outline: var(--bp-focus-w, 2px) solid var(--bp-acc, currentColor);
+    outline-offset: var(--bp-focus-off, 2px);
+  }
+  .bar-btn svg {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+  .bar-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .bar-btn[aria-disabled="true"]:hover {
+    background: none;
+  }
+  /* A segmented group in the top bar: segments touch and the group draws one track (FRAME_BAR_SPEC.segGap). */
+  .bar-seg {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    border: 1px solid var(--bp-line, var(--mc-divider));
+    border-radius: var(--bp-r-s, 6px);
+    overflow: hidden;
+  }
+  .bar-seg > .bar-btn {
+    block-size: var(--bp-hit, 32px);
+    min-inline-size: var(--bp-hit, 32px);
+    border-radius: 0;
+  }
+  .bar-seg > .bar-btn + .bar-btn {
+    border-inline-start: 1px solid var(--bp-line, var(--mc-divider));
+  }
 `;
 
 /** Panel headings: plain (.group-head in editorPrimitives) and the collapsible head that wraps .sector-btn. */

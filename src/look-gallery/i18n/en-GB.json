@@ -218,6 +218,14 @@
       "spdx": "The licence identifier, such as MIT."
     }
   },
+  "look-gallery.tile.play": {
+    "text": "Play preview: {name}",
+    "note": "Accessible name of the preview button on a look tile.",
+    "max": 60,
+    "vars": {
+      "name": "The look name."
+    }
+  },
   "look-gallery.tile.refused-section": {
     "text": "Not available ({count})",
     "note": "Heading above the looks that are blocked.",
@@ -235,6 +243,14 @@
     "text": "Tell the gallery owner about {name} (needs a GitHub account, opens in a new tab)",
     "note": "Accessible name of the report link on a blocked look.",
     "max": 100,
+    "vars": {
+      "name": "The look name."
+    }
+  },
+  "look-gallery.tile.stop": {
+    "text": "Stop preview: {name}",
+    "note": "Accessible name of the preview button while that tile plays.",
+    "max": 60,
     "vars": {
       "name": "The look name."
     }
@@ -305,6 +321,21 @@
     "text": "No looks to show",
     "note": "Heading of the empty state when the gallery cannot be reached and nothing is saved.",
     "max": 30
+  },
+  "look-gallery.window.quiet": {
+    "text": "Quiet",
+    "note": "Switch in the gallery that keeps every preview still.",
+    "max": 16
+  },
+  "look-gallery.window.quiet-note": {
+    "text": "Quiet is on. Previews stay still.",
+    "note": "Description of the preview buttons while Quiet is on.",
+    "max": 60
+  },
+  "look-gallery.window.reduced-note": {
+    "text": "Motion: reduced. Previews stay still.",
+    "note": "Shown when the device asks for reduced motion; the preview buttons stay still.",
+    "max": 60
   },
   "look-gallery.window.report": {
     "text": "Tell the gallery owner",

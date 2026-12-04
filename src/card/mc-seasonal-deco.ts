@@ -3,11 +3,12 @@ import type { SceneId } from '../utils/seasonal';
 import { sceneDecorations, type DecoMotif } from '../utils/seasonal-scenes';
 import { layoutDeco, type DecoBox, type DecoLayout } from '../utils/seasonal-deco';
 import { readRadii } from '../utils/ring-path';
+import { onMotionChange } from '../utils/motion-gate';
+import { reducedMotion } from '../utils/reduced-motion';
 import { unwatchOffscreen, watchOffscreen } from '../icons/offscreen';
 import { borderBoxSize, unwatchSize, watchSize } from './size-watch';
 import type { ResolvedShape } from './shape-resolve';
 
-const REDUCED = '(prefers-reduced-motion: reduce)';
 
 /** Bulb colours, cycled along the string (and through time). */
 export const LIGHT_COLOURS = ['#ff4040', '#ffc61a', '#2fbf4f', '#2f8cff', '#ff5cc8'];
@@ -399,10 +400,10 @@ export class McSeasonalDeco extends LitElement {
   private _mutations?: MutationObserver;
   /** A measure waiting for the next frame (style / class mutations, coalesced). */
   private _frame?: number;
-  private _media?: MediaQueryList;
+  private _motion?: () => void;
   private _watchingScreen = false;
   private _onMedia = () => {
-    this._static = !!this._media?.matches;
+    this._static = reducedMotion();
   };
 
   /** The motifs this element draws. */
@@ -413,16 +414,16 @@ export class McSeasonalDeco extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     this.setAttribute('aria-hidden', 'true');
-    this._media = typeof window.matchMedia === 'function' ? window.matchMedia(REDUCED) : undefined;
-    this._media?.addEventListener?.('change', this._onMedia);
-    this._static = !!this._media?.matches;
+    this._motion = onMotionChange(this._onMedia);
+    this._static = reducedMotion();
     this._sync();
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
     this._unobserve();
-    this._media?.removeEventListener?.('change', this._onMedia);
+    this._motion?.();
+    this._motion = undefined;
   }
 
   private _unobserve(): void {

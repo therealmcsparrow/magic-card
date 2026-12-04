@@ -83,6 +83,27 @@ export const studioStyles: CSSResult[] = [
       box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.1);
     }
 
+    /* top bar buttons: size, icon and focus ring come from the shared bar button; accent fill, switch state and disabled here */
+    .bar-btn ha-icon {
+      --mdc-icon-size: 18px;
+    }
+    .bar-btn.is-primary,
+    .bar-btn.is-primary:hover {
+      background: var(--mc-accent-fill);
+      color: var(--mc-on-accent);
+    }
+    .bar-btn.is-primary:hover {
+      box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.1);
+    }
+    .bar-btn[aria-checked='true'] {
+      background: var(--bp-acc-soft, rgba(127, 127, 127, 0.14));
+      color: var(--bp-acc, inherit);
+    }
+    .bar-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
     /* new animation menu */
     .menu-anchor {
       position: relative;
@@ -155,6 +176,23 @@ export const studioStyles: CSSResult[] = [
       flex: 0 1 auto;
       flex-wrap: wrap;
     }
+    /* narrow: one row of hit-size buttons; titles and labels give way, accessible names stay */
+    mc-ui-studio-frame.narrow .fr-bar,
+    mc-ui-studio-frame.narrow .fr-bar .grp,
+    mc-ui-studio-frame.narrow .fr-bar .title {
+      flex-wrap: nowrap;
+    }
+    mc-ui-studio-frame.narrow .fr-bar .studio-title,
+    mc-ui-studio-frame.narrow .fr-bar .vr,
+    mc-ui-studio-frame.narrow .fr-bar .chip,
+    mc-ui-studio-frame.narrow .fr-bar .pseudo-switch .lbl {
+      display: none;
+    }
+    mc-ui-studio-frame.narrow .fr-bar .doc-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .fr-bar .doc-name {
       font-size: var(--bp-t-bar);
     }
@@ -163,15 +201,6 @@ export const studioStyles: CSSResult[] = [
       flex-direction: column;
       flex: 1;
       min-block-size: 0;
-      background: var(--bp-sheet);
-    }
-    /* narrow: Layers is a sheet over the stage area, so the top bar stays in view */
-    .layers-sheet {
-      position: absolute;
-      inset: 0;
-      z-index: 6;
-      display: flex;
-      flex-direction: column;
       background: var(--bp-sheet);
     }
     /* the stage and the timeline fill the frame's stage area (its bar, ruler and padding taken off) */
@@ -394,6 +423,9 @@ export const studioStyles: CSSResult[] = [
       font-weight: 500;
       text-align: start;
       transition: background-color 0.15s ease-out;
+    }
+    .layer-anim {
+      margin-block-end: var(--bp-s-2);
     }
     .layer ha-icon {
       --mdc-icon-size: 18px;

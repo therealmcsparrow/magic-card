@@ -1,7 +1,6 @@
 import { css, type CSSResult } from 'lit';
 import { editorTokens } from '../css/editor-system';
 import { editorPrimitives, kitCss } from '../ui-kit';
-import { kitLip } from '../ui-kit/css/lip';
 
 // Styles of <mc-shape-studio>: the card editor tokens and the kit parts (ui-kit 1.0.0), then this layer own layout only.
 // prettier-ignore
@@ -22,15 +21,19 @@ mc-ui-studio-frame .switch{background:var(--bp-mute)}
 mc-ui-studio-frame .switch::after{background:var(--bp-sheet)}
 mc-ui-studio-frame .switch[aria-checked='true']{background:var(--bp-acc)}
 mc-ui-studio-frame .switch[aria-checked='true']::after{background:var(--bp-acc-ink)}
-.fr-bar{display:flex;flex:1;align-items:center;min-inline-size:0;block-size:100%}
-.fr-bar .topbar{flex:1;min-inline-size:0}
+.fr-bar{display:contents}
+.fr-bar .topbar{flex:1 1 0;display:flex;align-items:center;flex-wrap:nowrap;gap:var(--bp-s-4,8px);min-inline-size:0;min-block-size:0;padding:0;border:0;background:none}
+.fr-bar .topbar .title{flex:none}
+.fr-bar .topbar .name{flex:0 1 180px;min-inline-size:96px;max-inline-size:40vw;position:relative}
+.fr-bar .topbar .name .input{block-size:var(--bp-hit,32px)}
+.fr-bar .topbar .name .help{position:absolute;inset-block-start:100%;z-index:2;white-space:nowrap}
+.fr-bar .bar-btn.is-primary{background:var(--mc-accent-fill);color:var(--mc-on-accent)}
+.fr-bar .bar-btn.is-primary:hover{box-shadow:inset 0 0 0 999px rgba(255,255,255,.1)}
 [data-layout=compact] .topbar .title,[data-layout=stacked] .topbar .title{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fr-start{position:relative;display:flex;flex-direction:column;flex:1;min-block-size:0;background:var(--bp-sheet)}
 .fr-start[hidden]{display:none}
-.left{--mc-lip-off:-100%;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow:auto;padding:12px;background:var(--mc-surface)}
+.left{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow:auto;padding:12px;background:var(--mc-surface)}
 .left>*{flex:none}
-.side-close{display:none;align-self:flex-start}
-.narrow .side-close{display:inline-flex}
 .insp{display:flex;flex-direction:column;gap:12px;min-inline-size:0;padding:12px}
 .insp[hidden]{display:none}
 .center{display:flex;flex-direction:column;inline-size:100%;min-inline-size:0;block-size:max(360px,calc(100dvh - var(--bp-bar-h) - var(--bp-ruler) - 120px))}
@@ -113,4 +116,4 @@ details>summary{min-height:32px;cursor:pointer;font-size:.8125rem}
 @media(forced-colors:active){.ctiles [aria-checked=true],.cmini [aria-checked=true],.pv[aria-pressed=true]{outline:2px solid Highlight}.handle{stroke:Highlight}}
 `;
 
-export const studioStyles: CSSResult[] = [editorTokens, editorPrimitives, ...kitCss, kitLip, layout];
+export const studioStyles: CSSResult[] = [editorTokens, editorPrimitives, ...kitCss, layout];

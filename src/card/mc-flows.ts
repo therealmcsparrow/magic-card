@@ -6,10 +6,11 @@ import type { ResolvedFlow } from '../utils/flow';
 import { anchorSides, flowPath, spreadAnchors, type FlowGeometry, type Point, type Rect } from '../utils/flow-geometry';
 import { flattenPath, travelFrames } from '../utils/flow-motion';
 import { pauseOffscreen } from '../icons/offscreen';
+import { motionState, onMotionChange } from '../utils/motion-gate';
+import { reducedMotion } from '../utils/reduced-motion';
 import { flowLookSlot } from './flow-look-slot';
 import { flowsOverlayStyles } from './flows-css';
 
-const REDUCED = '(prefers-reduced-motion: reduce)';
 /** Most moving elements one card animates at once (each moving flow keeps at least one). */
 const MAX_CARD_DOTS = 40;
 
@@ -269,8 +270,12 @@ export class McFlows extends LitElement {
   private _observed = new Set<Element>();
   private _content?: HTMLElement;
   private _raf = 0;
-  private _media?: MediaQueryList;
-  private _onMedia = () => this.requestUpdate();
+  private _motion?: () => void;
+  /** The gate's change: page-hidden on the host (the CSS pauses classic dots and dashes, the chunk's css its animations), and a redraw for reduced motion. */
+  private _onMedia = (s: { hidden: boolean }) => {
+    this.toggleAttribute('page-hidden', s.hidden);
+    this.requestUpdate();
+  };
   private _schedule = () => {
     if (this._raf || !this.isConnected) return;
     this._raf = requestAnimationFrame(() => {
@@ -282,27 +287,22 @@ export class McFlows extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     this.setAttribute('aria-hidden', 'true');
-    this._media = typeof window.matchMedia === 'function' ? window.matchMedia(REDUCED) : undefined;
-    this._media?.addEventListener?.('change', this._onMedia);
+    this._motion = onMotionChange(this._onMedia);
     this._watch();
     document.fonts?.addEventListener?.('loadingdone', this._onFonts);
     document.fonts?.ready?.then(this._onFonts, () => undefined);
-    this.toggleAttribute('page-hidden', document.visibilityState === 'hidden');
-    document.addEventListener('visibilitychange', this._onVisibility);
+    this.toggleAttribute('page-hidden', motionState().hidden);
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this._media?.removeEventListener?.('change', this._onMedia);
+    this._motion?.();
+    this._motion = undefined;
     document.fonts?.removeEventListener?.('loadingdone', this._onFonts);
     this._unwatch();
     if (this._raf) cancelAnimationFrame(this._raf);
     this._raf = 0;
-    document.removeEventListener('visibilitychange', this._onVisibility);
   }
-
-  /** page-hidden on the host: the CSS pauses classic dots and dashes, the chunk's css its animations. */
-  private _onVisibility = () => this.toggleAttribute('page-hidden', document.visibilityState === 'hidden');
 
   /** Watch the overlay's card content; true when it is a new one. */
   private _watch(): boolean {
@@ -475,7 +475,7 @@ export class McFlows extends LitElement {
   }
 
   protected render(): TemplateResult {
-    const reduced = !!this._media?.matches;
+    const reduced = reducedMotion();
     const slot = flowLookSlot.get();
     const back: SVGTemplateResult[] = [];
     const front: SVGTemplateResult[] = [];

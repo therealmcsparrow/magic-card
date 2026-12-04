@@ -339,6 +339,14 @@
     "text": "Opening the image…",
     "hash": "ea80ea6d"
   },
+  "image-animator.mc-image-animator.preview-live": {
+    "text": "Preview live",
+    "hash": "0a50ff3d"
+  },
+  "image-animator.mc-image-animator.preview-paused": {
+    "text": "Preview paused",
+    "hash": "580511c3"
+  },
   "image-animator.mc-image-animator.save": {
     "text": "Save",
     "hash": "1509f561"

@@ -142,18 +142,60 @@ export const galleryStyles = [
     :host([data-ink='text']) .lg-tile[aria-checked='true'] {
       border-color: var(--mc-text);
     }
-    .lg-tile:focus {
+    .lg-tile:focus-visible {
       outline: 2px solid var(--mc-text);
       outline-offset: 2px;
     }
-    @supports selector(:focus-visible) {
-      .lg-tile:focus:not(:focus-visible) {
-        outline: none;
-      }
-      .lg-tile:focus-visible {
-        outline: 2px solid var(--mc-text);
-        outline-offset: 2px;
-      }
+    .lg-cell {
+      position: relative;
+      display: grid;
+      min-width: 0;
+    }
+    .pv-btn {
+      position: absolute;
+      inset-block-end: 8px;
+      inset-inline-end: 8px;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid var(--mc-divider);
+      border-radius: 50%;
+      background: var(--mc-surface);
+      color: var(--mc-text);
+      cursor: pointer;
+    }
+    .pv-btn[aria-disabled='true'] {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .pv-btn:focus-visible {
+      outline: 2px solid var(--mc-text);
+      outline-offset: 2px;
+    }
+    .pv-live {
+      width: 100%;
+      pointer-events: none;
+    }
+    .motion {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+    }
+    .motion .note {
+      margin: 0;
+      font-size: 0.8125rem;
+    }
+    .quiet[aria-checked='true'] {
+      border-color: var(--mc-text);
+      background: var(--mc-accent-tint);
+    }
+    .quiet:focus-visible {
+      outline: 2px solid var(--mc-text);
+      outline-offset: 2px;
     }
     .lg-check {
       position: absolute;

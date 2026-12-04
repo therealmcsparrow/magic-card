@@ -54,7 +54,7 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     min-width: 0;
     display: flex;
     align-items: center;
-    gap: var(--bp-s-3);
+    gap: var(--bp-s-4);
     min-block-size: var(--bp-bar-h);
     padding: 0 var(--bp-s-5);
     border-block-end: 1px solid var(--bp-line);
@@ -68,27 +68,87 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
   [data-bp="bar"] slot {
     display: contents;
   }
+  [data-bp="toggle-drawer"] {
+    margin-inline-start: auto;
+  }
+  .ico {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 18px;
+    block-size: 18px;
+  }
+  .ico:empty {
+    display: none;
+  }
+  .bar-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bp-s-3, 4px);
+    block-size: var(--bp-hit, 32px);
+    min-inline-size: var(--bp-hit, 32px);
+    padding: 0 var(--bp-s-4, 8px);
+    border: 0;
+    border-radius: var(--bp-r-s, 6px);
+    background: none;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .bar-btn:hover {
+    background: var(--bp-surf2, var(--mc-surface-variant, rgba(127, 127, 127, 0.14)));
+  }
+  .bar-btn[aria-pressed="true"],
+  .bar-btn[aria-expanded="true"] {
+    background: var(--bp-acc-soft, rgba(127, 127, 127, 0.14));
+    color: var(--bp-acc, inherit);
+  }
+  .bar-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .bar-btn[aria-disabled="true"]:hover {
+    background: none;
+  }
+  .bar-btn:focus-visible {
+    outline: var(--bp-focus-w, 2px) solid var(--bp-acc, currentColor);
+    outline-offset: var(--bp-focus-off, 2px);
+  }
+  .bar-btn svg {
+    inline-size: 18px;
+    block-size: 18px;
+  }
 
   .work {
     flex: 1;
     min-width: 0;
     min-block-size: 0;
+    position: relative;
     display: grid;
-    grid-template-columns: var(--lw, 0px) minmax(0, 1fr) var(--dw, 0px);
-    transition: grid-template-columns var(--bp-dur-sheet) ease;
+    grid-template-columns: 0px minmax(0, 1fr) 0px;
   }
+  /* The columns are written out per state: a custom property that changes here would restyle everything inside the studio. */
   .work[data-start] {
-    --lw: var(--bp-layers-w);
+    grid-template-columns: var(--bp-layers-w) minmax(0, 1fr) 0px;
   }
   .work[data-open] {
-    --dw: var(--bp-drawer-w);
+    grid-template-columns: 0px minmax(0, 1fr) var(--bp-drawer-w);
   }
-  .work[data-narrow] {
-    --lw: 0px;
-    --dw: 0px;
+  .work[data-start][data-open] {
+    grid-template-columns: var(--bp-layers-w) minmax(0, 1fr) var(--bp-drawer-w);
   }
-  .work[data-start][data-narrow][data-rail] {
-    --lw: var(--bp-rail-w, 72px);
+  .work[data-narrow],
+  .work[data-start][data-narrow],
+  .work[data-open][data-narrow],
+  .work[data-start][data-open][data-narrow] {
+    grid-template-columns: 0px minmax(0, 1fr) 0px;
+  }
+  .work[data-start][data-narrow][data-rail],
+  .work[data-start][data-open][data-narrow][data-rail] {
+    grid-template-columns: var(--bp-rail-w, 72px) minmax(0, 1fr) 0px;
   }
 
   [data-bp="start"] {
@@ -112,6 +172,56 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     border: 0;
   }
 
+  :host([toggles]) .work[data-start][data-narrow]:not([data-rail]) [data-bp="start"] {
+    inset-block-start: var(--bp-bar-h);
+  }
+  .start-hint,
+  .hint {
+    margin: 0;
+    padding: var(--bp-s-7) var(--bp-s-6);
+    color: var(--bp-mute);
+    font-size: var(--bp-t-label);
+  }
+  .hint {
+    padding-inline: 0;
+  }
+  .live {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Sidebar slide: the panel fades over the stage with opacity while the grid columns keep their old values. */
+  [data-bp="start"],
+  [data-bp="drawer"] {
+    transition: opacity var(--bp-dur-sheet) ease;
+  }
+  [data-bp="start"][data-slide],
+  [data-bp="drawer"][data-slide] {
+    position: absolute;
+    inset-block: 0;
+    z-index: 4;
+  }
+  [data-bp="start"][data-slide] {
+    display: flex;
+    flex-direction: column;
+    inset-inline-start: 0;
+    inline-size: var(--bp-layers-w);
+  }
+  [data-bp="drawer"][data-slide] {
+    inset-inline-end: 0;
+    inline-size: var(--bp-drawer-w);
+  }
+  [data-bp="start"][data-slide="from"],
+  [data-bp="start"][data-slide="out"],
+  [data-bp="drawer"][data-slide="from"],
+  [data-bp="drawer"][data-slide="out"] {
+    opacity: 0;
+  }
+
   [data-bp="stage"] {
     grid-column: 2;
     grid-row: 1;
@@ -123,6 +233,18 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     grid-template-columns: var(--bp-ruler) minmax(0, 1fr);
     grid-template-rows: var(--bp-ruler) minmax(0, 1fr);
     background: var(--bp-bg);
+  }
+  :host([data-sliding]) :is([data-bp="start"], [data-bp="drawer"]) {
+    pointer-events: none;
+  }
+  [data-bp="stage"] .shield {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+  }
+  :host([data-sliding]) [data-bp="stage"] .shield {
+    display: block;
   }
   [data-bp="stage"][data-rulers="off"] {
     grid-template-columns: 0 minmax(0, 1fr);
@@ -434,6 +556,19 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     display: none;
   }
 
+  [data-bp="sheet"][hidden] {
+    display: none;
+  }
+  .stage-hint {
+    position: absolute;
+    inset-inline: var(--bp-s-6);
+    inset-block-start: var(--bp-s-7);
+    margin: 0;
+    color: var(--bp-mute);
+    font-size: var(--bp-t-label);
+    text-align: center;
+    pointer-events: none;
+  }
   [data-bp="sheet"] {
     position: fixed;
     inset: 0;

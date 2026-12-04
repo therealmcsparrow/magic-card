@@ -1239,6 +1239,22 @@
     "text": "For example mdi:lightbulb. Home Assistant icons and installed icon packs work.",
     "hash": "0f42affd"
   },
+  "svg-editor.views.frame-empty-hint": {
+    "text": "Pick a layer to edit it.",
+    "hash": "3c6f93c0"
+  },
+  "svg-editor.views.frame-preview-live": {
+    "text": "Preview live",
+    "hash": "0a50ff3d"
+  },
+  "svg-editor.views.frame-preview-paused": {
+    "text": "Preview paused",
+    "hash": "580511c3"
+  },
+  "svg-editor.views.frame-start-hint": {
+    "text": "Pick a tool",
+    "hash": "d81dddae"
+  },
   "svg-editor.views.getting-big-tidy-reduces-precision-and": {
     "text": "Getting big. Tidy reduces precision and drops hidden layers.",
     "hash": "a4433342"
@@ -1694,10 +1710,6 @@
   "svg-editor.views.selected-point": {
     "text": "Selected point",
     "hash": "53f29419"
-  },
-  "svg-editor.views.settings": {
-    "text": "Settings",
-    "hash": "74a883a0"
   },
   "svg-editor.views.shape-actions": {
     "text": "Shape actions",

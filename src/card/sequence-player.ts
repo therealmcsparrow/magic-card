@@ -1,5 +1,5 @@
 import { hashString, type Schedule } from '../anim-studio/compile';
-import { unwatchOffscreen, watchOffscreen } from '../icons/offscreen';
+import { watchMotion } from '../utils/motion-gate';
 import { reducedMotion } from '../utils/reduced-motion';
 
 /** Custom sequences on Web Animations: one player per marked element, on screen only. */
@@ -112,6 +112,7 @@ class Run {
 /** The sequences of one element. */
 export class SequencePlayer {
   private readonly _runs: Run[];
+  private readonly _unwatch: () => void;
 
   constructor(
     readonly el: HTMLElement,
@@ -122,8 +123,8 @@ export class SequencePlayer {
       .map((k) => registry.get(k))
       .filter((r): r is SequenceRun => !!r)
       .map((r) => new Run(el, r));
-    // without an IntersectionObserver nothing reports: start right away
-    if (!watchOffscreen(el, (on) => this._runs.forEach((r) => r.visible(on)))) this._runs.forEach((r) => r.visible(true));
+    // the gate decides: hidden tab, reduced motion, off screen (no IntersectionObserver counts as on screen)
+    this._unwatch = watchMotion(el, (run) => this._runs.forEach((r) => r.visible(run)));
   }
 
   /** Some step is playing now (tests, probes). */
@@ -137,7 +138,7 @@ export class SequencePlayer {
   }
 
   stop(): void {
-    unwatchOffscreen(this.el);
+    this._unwatch();
     this._runs.forEach((r) => r.stop());
   }
 }

@@ -5,7 +5,8 @@ import type { HassEntity, HomeAssistant, IconFxConfig } from '../types';
 import { entityIcon, isIconStateOn, stateIcon } from '../utils/entity-icon';
 import { IconGeometry, StrokeShape, onIconGeometry, peekIconGeometry, peekSvgMarkup, registerSvgGeometry, resolveIconGeometry, svgError } from './icon-source';
 import { iconBaseStyles } from './icon-css';
-import { offscreenObserver, __resetOffscreenObserverForTests } from './offscreen';
+import { reducedMotion } from '../utils/reduced-motion';
+import { offscreenObserver,__resetOffscreenObserverForTests } from './offscreen';
 import { resolveIconFx, ResolvedIconFx } from './icon-fx';
 import { linearGradientSvg } from '../utils/gradient';
 import { interpolate, matchShapes } from '../path/core';
@@ -40,8 +41,6 @@ const MAX_OUTGOING = 3;
 const MORPH_MS = 400;
 const XFADE_MS = 250;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-const reducedMotion = (): boolean =>
-  typeof matchMedia === 'function' && !!matchMedia('(prefers-reduced-motion: reduce)')?.matches;
 const geomKey = (g: IconGeometry): string =>
   `${g.viewBox}|${g.paths.join(' ')}|${(g.secondary ?? []).join(' ')}|${(g.strokes ?? []).map((s) => `${s.d}@${s.width}`).join(' ')}`;
 

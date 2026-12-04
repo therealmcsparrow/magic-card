@@ -3,8 +3,9 @@ import { property, state } from 'lit/decorators.js';
 import { GALLERY_REPORT_URL } from '../contracts/look-index';
 import type { HomeAssistant, MagicCardConfig } from '../types';
 import { glyph, notice } from '../ui-kit';
+import { motionState, onMotionChange, watchMotion } from '../utils/motion-gate';
 import { t } from './i18n';
-import { barTemplate, buildPreview, mountPreview, stageTemplate, type Preview } from './preview';
+import { barTemplate, buildPreview, mountPreview, mountTilePreview, stageTemplate, type Preview } from './preview';
 import { loadGallery, revokePreviews, type GalleryState, type GalleryTile } from './store';
 import { galleryStyles, resolvedColour, selectedBorder } from './styles';
 import { indexReason, reasonText, refusedTemplate, tileTemplate } from './tile';
@@ -33,6 +34,11 @@ export class MagicCardLookGallery extends LitElement {
   @state() private _failed = false;
   @state() private _preview: Preview | null = null;
   @state() private _stop = 0;
+  @state() private _quiet = false;
+  @state() private _playing: string | null = null;
+  private _unwatch: (() => void) | null = null;
+  private _unsub: (() => void) | null = null;
+  private _watched: string | null = null;
   private _focusFirst = false;
   private _run = 0;
 
@@ -52,6 +58,10 @@ export class MagicCardLookGallery extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     window.addEventListener('mcu-settings', this._onSettings);
+    this._unsub = onMotionChange((m) => {
+      if (m.reduced) this._playing = null;
+      this.requestUpdate();
+    });
     void this._load();
   }
 
@@ -59,6 +69,10 @@ export class MagicCardLookGallery extends LitElement {
     super.disconnectedCallback();
     window.removeEventListener('mcu-settings', this._onSettings);
     this._run++;
+    this._unsub?.();
+    this._unsub = null;
+    this._stopWatch();
+    this._playing = null;
     this.onLeave();
   }
 
@@ -103,6 +117,26 @@ export class MagicCardLookGallery extends LitElement {
     void this.updateComplete.then(() => this._radios()[i]?.focus());
   }
 
+  private _stopWatch(): void {
+    this._unwatch?.();
+    this._unwatch = null;
+    this._watched = null;
+  }
+
+  private _still(): boolean {
+    return this._quiet || motionState().reduced;
+  }
+
+  private _togglePreview(id: string): void {
+    if (this._still()) return;
+    this._playing = this._playing === id ? null : id;
+  }
+
+  private _setQuiet(): void {
+    this._quiet = !this._quiet;
+    if (this._quiet) this._playing = null;
+  }
+
   private _pick(tile: GalleryTile): void {
     const p = buildPreview(this.config, tile);
     if (!p) return;
@@ -144,6 +178,7 @@ export class MagicCardLookGallery extends LitElement {
       else this.removeAttribute('data-ink');
     }
     if (this._preview) mountPreview(this.renderRoot, this._preview, this.hass);
+    this._syncPlaying();
     if (this._focusFirst && (this._s || this._failed)) {
       this._focusFirst = false;
       (this._radios()[0] ?? this.renderRoot.querySelector<HTMLElement>('[role=alert] button'))?.focus();
@@ -151,6 +186,33 @@ export class MagicCardLookGallery extends LitElement {
     const bar = this.renderRoot.querySelector<HTMLElement>('.bar');
     if (bar) this.style.setProperty('--bar-h', `${bar.offsetHeight}px`);
     else this.style.removeProperty('--bar-h');
+  }
+
+  /** Mounts the playing tile's card and stops it on a hidden tab, off screen or reduced motion. */
+  private _syncPlaying(): void {
+    const id = this._playing;
+    if (id !== this._watched) this._stopWatch();
+    if (!id) return;
+    const tile = this._tiles().find((x) => x.id === id);
+    const el = this.renderRoot.querySelector<HTMLElement>(`.lg-tile[data-id="${CSS.escape(id)}"]`);
+    if (!tile || !el) {
+      this._playing = null;
+      return;
+    }
+    mountTilePreview(this.renderRoot, id, this.config, tile, this.hass);
+    if (this._watched === id) return;
+    this._watched = id;
+    this._unwatch = watchMotion(el, (run) => {
+      if (!run && this._playing === id) this._playing = null;
+    });
+  }
+
+  private _controls(): TemplateResult {
+    const reduced = motionState().reduced;
+    return html`<div class="motion">
+      <button type="button" class="btn btn-secondary quiet" role="switch" aria-checked=${this._quiet ? 'true' : 'false'} @click=${() => this._setQuiet()}>${t('look-gallery.window.quiet')}</button>
+      ${reduced ? html`<p id="lg-motion-note" class="note">${t('look-gallery.window.reduced-note')}</p>` : this._quiet ? html`<p id="lg-motion-note" class="note">${t('look-gallery.window.quiet-note')}</p>` : nothing}
+    </div>`;
   }
 
   private _report(label: string): TemplateResult {
@@ -206,12 +268,17 @@ export class MagicCardLookGallery extends LitElement {
         ? nothing
         : html`<div class="notices"><h3>${t('look-gallery.window.zero-title')}</h3></div>`}
       ${this._preview ? stageTemplate(this._preview) : nothing}
+      ${tiles.length ? this._controls() : nothing}
       <div class="grid" role="radiogroup" aria-label=${t('look-gallery.window.grid-label')} @keydown=${(e: KeyboardEvent) => this._key(e)}>
         ${tiles.map((x, i) =>
           tileTemplate(x, {
             selected: this._preview?.tile === x,
             tabindex: i === this._stop ? 0 : -1,
             onPick: () => this._pick(x),
+            playing: this._playing === x.id,
+            still: this._still(),
+            noteId: 'lg-motion-note',
+            onPreview: () => this._togglePreview(x.id),
           }),
         )}
       </div>

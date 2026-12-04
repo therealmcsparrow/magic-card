@@ -2,6 +2,7 @@ import {
   IDLE_PAUSE_MS, STALE_FAILED_REFRESHES, STALE_MIN_AGE_MS,
   type BgPanZoom, type BgStackFx, type BgStackItem, type BgStackRun, type BgStackView,
 } from '../../contracts/bg-stack';
+import { motionState, onMotionChange } from '../../utils/motion-gate';
 import { anchorXY, isAnchor, num } from './values';
 
 // The motion and refresh part of <mc-bg-stack>: pan / zoom settings and state, camera snapshot refresh, the stale state
@@ -9,7 +10,6 @@ import { anchorXY, isAnchor, num } from './values';
 // Nothing runs while the stack is off screen, the page is hidden or the card is paused.
 
 const PILL_TICK_MS = 60_000;
-const REDUCED = '(prefers-reduced-motion: reduce)';
 const PILL_STYLE = 'display:inline-block;font:13px/1.4 sans-serif;color:#fff;background:rgba(0,0,0,.85);padding:2px 8px;border-radius:999px';
 const INPUT_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart'] as const;
 
@@ -69,10 +69,10 @@ const refreshOf = (i: BgStackItem): number => {
 
 class StackRun implements BgStackRun {
   private _onScreen: boolean;
-  private _visible = document.visibilityState !== 'hidden';
-  private _reduced: boolean;
+  private _visible = !motionState().hidden;
+  private _reduced = motionState().reduced;
   private _idle = false;
-  private _mq?: MediaQueryList;
+  private _unsub?: () => void;
   private _mo: MutationObserver;
   private _stopInput?: () => void;
   private _idleTimer?: ReturnType<typeof setTimeout>;
@@ -81,17 +81,13 @@ class StackRun implements BgStackRun {
 
   constructor(private readonly _el: BgStackView) {
     this._onScreen = !_el.hasAttribute('offscreen');
-    this._mq = typeof window.matchMedia === 'function' ? window.matchMedia(REDUCED) : undefined;
-    this._reduced = !!this._mq?.matches;
-    this._mq?.addEventListener?.('change', this._onMotion);
-    document.addEventListener('visibilitychange', this._onVisibility);
+    this._unsub = onMotionChange(this._onMotion);
     this._mo = new MutationObserver(this._onOffscreen);
     this._mo.observe(_el, { attributes: true, attributeFilter: ['offscreen'] });
   }
 
   stop(): void {
-    this._mq?.removeEventListener?.('change', this._onMotion);
-    document.removeEventListener('visibilitychange', this._onVisibility);
+    this._unsub?.();
     this._mo.disconnect();
     this._disarm();
     this._removePill();
@@ -109,14 +105,12 @@ class StackRun implements BgStackRun {
     this._el.requestUpdate();
   };
 
-  private _onVisibility = (): void => {
-    this._visible = document.visibilityState !== 'hidden';
-    this.arm();
-    this._el.requestUpdate();
-  };
-
-  private _onMotion = (): void => {
-    this._reduced = !!this._mq?.matches;
+  private _onMotion = (s: { hidden: boolean; reduced: boolean }): void => {
+    const visible = !s.hidden;
+    const hiddenFlip = visible !== this._visible;
+    this._visible = visible;
+    this._reduced = s.reduced;
+    if (hiddenFlip) this.arm();
     this._el.requestUpdate();
   };
 

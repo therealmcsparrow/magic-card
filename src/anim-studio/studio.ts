@@ -30,17 +30,16 @@ import { TILES, type PreviewTile } from './tiles';
 import type { TargetRef } from './model';
 import { ORIGIN_GRID, ORIGIN_NAMES, TIMELINE_NARROW, laneTimes, targetIcon, targetLabel, timelineTracks, tkeyExists, usedLanes } from './editors/keyframes-utils';
 import { docSizeError } from './editors/draw-utils';
+import { holdReadouts } from './editors/readout-throttle';
 import { EMPTY_LAYER_VIEW, type LayerView, type LayerViewChangeDetail } from '../contracts/studio-layers';
 import { applyLayerView, hiddenCount, pruneLayerView, selectionKeys, selectionLocked } from './layer-view';
 import { lockBanner, lockBannerStyles } from './editors/lock-banner';
 import { stageParticlesOf } from './stage-particles';
 import type { UiMenuElement, UiMenuEntry, UiMenuPick, UiWindowElement } from '../contracts/ui-kit';
-import { FRAME_WIDE_MIN_PX, UI_STUDIO_FRAME_TAG, type FrameMeasure, type StudioFrameElement, type StudioFrameStrings } from '../contracts/studio-frame';
+import { FRAME_WIDE_MIN_PX, UI_STUDIO_FRAME_TAG, type FrameMeasure, type FrameSlideChange, type StudioFrameElement, type StudioFrameStrings } from '../contracts/studio-frame';
 import { deepActive, studioWindow } from './window';
 import { validationText } from './validation-text';
 import { sectionHead } from '../ui-kit/templates/layout';
-import { PanelLips } from '../ui-kit/controllers/panel-lips';
-import type { PanelLipSpec, PanelLipStrings } from '../contracts/ui-kit';
 import { seg } from '../ui-kit/templates/choice';
 import { field } from '../ui-kit/templates/field';
 import type { CataloguePreset, PresetPickDetail, PresetTileSource } from '../contracts/preset-catalogue';
@@ -176,35 +175,6 @@ export const RAIL_BELOW = 1000;
 export const COMPACT_BELOW = 1100;
 export const SLIDE_BELOW = 900;
 
-/** Ctrl+\ on most systems, the command key on Apple ones. */
-function shortcutKeys(): string {
-  return /Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘\\' : 'Ctrl+\\';
-}
-
-/** The lip of each side panel: fixed name, noun for announcements, and the tooltips. */
-function lipSpecs(): PanelLipSpec[] {
-  const keys = shortcutKeys();
-  return [
-    { id: 'layers', side: 'start', controls: 'layers', name: t('anim-studio.studio.layers-panel'), noun: t('anim-studio.studio.layers'),
-      hideLabel: t('anim-studio.studio.hide-noun-keys', { noun: t('anim-studio.studio.layers'), keys }), showLabel: t('anim-studio.studio.show-noun-keys', { noun: t('anim-studio.studio.layers'), keys }) },
-    { id: 'inspector', side: 'end', controls: 'inspector', name: t('anim-studio.studio.inspector-panel'), noun: t('anim-studio.studio.inspector'),
-      hideLabel: t('anim-studio.studio.hide-noun-keys', { noun: t('anim-studio.studio.inspector'), keys }), showLabel: t('anim-studio.studio.show-noun-keys', { noun: t('anim-studio.studio.inspector'), keys }) },
-  ];
-}
-
-function lipStrings(language: string): PanelLipStrings {
-  return {
-    locale: language,
-    hidden: t('anim-studio.studio.panels-hidden', { panels: '{panels}' }),
-    shown: t('anim-studio.studio.panels-shown', { panels: '{panels}' }),
-    hintOne: t('anim-studio.studio.the-noun-panel-is-hidden-as-you-left-it', { noun: '{noun}' }),
-    hintMany: t('anim-studio.studio.some-panels-are-hidden-as-you-left-them'),
-    hintMigrated: t('anim-studio.studio.the-layers-panel-is-hidden-as-you'),
-    hintShortcut: t('anim-studio.studio.shortcut-keys', { keys: shortcutKeys() }),
-    gotIt: t('anim-studio.studio.got-it'),
-  };
-}
-
 function readStore(key: string): string | null {
   try {
     return localStorage.getItem(key);
@@ -333,23 +303,15 @@ export class AnimationStudio extends LitElement {
   @state() private _tile: PreviewTile = 'icon';
   /** The stage's share of the centre column (0-1). */
   @state() private _split = readSplit();
-  /** Layers column state and the Ctrl/Cmd + \ shortcut; the top bar buttons show and hide the panels, nothing is left hidden for the next visit. */
-  private readonly _lips = new PanelLips(this, {
-    editor: 'anim-studio',
-    keys: 'manual',
-    panels: lipSpecs(),
-    strings: lipStrings('en'),
-  });
-  private _lipLocale = 'en';
   private _wasEditing = false;
   /** The frame the drawer was last set up for, and whether the studio was narrow then. */
   private _drawerFrame?: StudioFrameElement;
   private _drawerNarrow = false;
-  /** Below FRAME_WIDE_MIN_PX the Layers column is an overlay that starts closed. */
-  @state() private _layersSheet = false;
-  private _layersWas = false;
-  private _barInert = false;
-  private _wrapBack = false;
+  /** Nothing was picked since the editor opened: the frame shows its start and drawer hints. */
+  private _firstOpen = true;
+  /** A sidebar slide runs: the preview is held, and only the stage is paused by this studio (not a viewer's own pause). */
+  private _slidePaused = false;
+  private _slideWork?: number;
   /** Modified only is on: the settings show only what changed. */
   @state() private _modOnly = false;
   /** The studio's own width (compact-rows and slide-over breakpoints). */
@@ -357,8 +319,6 @@ export class AnimationStudio extends LitElement {
   @state() private _height = 0;
   /** The user set the split (dragged, keys, or remembered): no automatic split. */
   private _userSplit = readStore(SPLIT_KEY) !== null;
-  /** The drawer is open (mirrors the frame). */
-  @state() private _drawerOpen = false;
   /** Collapsed inspector sections. */
   @state() private _collapsed = readCollapsed();
   private _ro?: ResizeObserver;
@@ -385,15 +345,10 @@ export class AnimationStudio extends LitElement {
     }
     // WCAG 3.1.2: the studio's language, for a screen reader (the inherited language is the page's)
     if (this.lang !== locale()) this.lang = locale();
-    const language = locale();
-    if (language !== this._lipLocale) {
-      this._lipLocale = language;
-      this._lips.setPanels(lipSpecs(), lipStrings(language));
-    }
     const editing = this._view === 'editor' && !!this._doc;
-    this._lips.columns({ layers: editing });
-    // every opening of the editor shows Layers beside the stage, whatever an earlier visit left behind
-    if (editing && !this._wasEditing) this._lips.show('layers');
+    // every opening of the editor shows its hints until something is picked
+    if (editing && !this._wasEditing) this._firstOpen = true;
+    if (this._selection.kind !== 'none') this._firstOpen = false;
     this._wasEditing = editing;
     if (changed.has('library')) this._docs = libraryDocs(this.library);
     if (changed.has('library') || changed.has('_docs')) {
@@ -433,18 +388,8 @@ export class AnimationStudio extends LitElement {
     }
     // the automatic split: on open and resize; an edit only grows the timeline (no jumping stage)
     const prev = changed.get('_doc') as AnimationDoc | undefined;
-    // (the layers column opening or closing changes the timeline's width: lanes or its keyframe list)
-    const shown = this._layersShown;
-    const lipMoved = shown !== this._layersWas || changed.has('_drawerOpen');
-    this._layersWas = shown;
-    // the Layers sheet covers the stage: what lies under it is not reachable by Tab while it is open
-    const under = this._narrow && shown;
-    for (const el of this.shadowRoot?.querySelectorAll<HTMLElement>('.center > :not(.layers-sheet)') ?? []) el.toggleAttribute('inert', under);
-    // the sheet is modal: the top bar waits too, and goes back to its own state on close or at a wide width
-    const bar = this.shadowRoot?.querySelector<HTMLElement>('.fr-bar');
-    if (bar && (under || this._barInert)) bar.toggleAttribute('inert', under);
-    this._barInert = under;
-    if (changed.has('_height') || changed.has('_width') || lipMoved || changed.has('_view') || (changed.has('_doc') && prev?.id !== this._doc?.id)) this._autoSplit();
+    // (a sidebar opening or closing changes the timeline's width: that is re-read when the frame has settled, see _onSidebarSettled)
+    if (changed.has('_height') || changed.has('_width') || changed.has('_view') || (changed.has('_doc') && prev?.id !== this._doc?.id)) this._autoSplit();
     else if (changed.has('_doc')) this._autoSplit(true);
     // a shape was drawn: its row is in view in the layers column (a short window scrolls the column)
     if (changed.has('_doc') && this._doc && prev && prev.id === this._doc.id && (this._doc.rig?.shapes?.length ?? 0) > (prev.rig?.shapes?.length ?? 0)) {
@@ -534,6 +479,9 @@ export class AnimationStudio extends LitElement {
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
+    holdReadouts(false);
+    if (this._slideWork !== undefined) cancelAnimationFrame(this._slideWork);
+    this._slideWork = undefined;
     this.removeEventListener('keydown', this._onKeydown);
     window.removeEventListener('beforeunload', this._onBeforeUnload);
     this._endStagePress();
@@ -822,7 +770,6 @@ export class AnimationStudio extends LitElement {
     this._time = 0;
     this._selection = NO_SELECTION;
     this._preview = undefined;
-    this._drawerOpen = false;
     this._view = 'editor';
     this._focusSel = '.back';
     if (announce && !isNew) this._select(doc.id);
@@ -884,7 +831,8 @@ export class AnimationStudio extends LitElement {
   }
 
   /** The stage's scrub position (0-1), for the editors' playheads. */
-  @state() private _time = 0;
+  /** The playhead second. Not reactive: a tick goes straight to the editors that show it (see _onStageTime), the studio does not render per tick. */
+  private _time = 0;
   /** The preview card's size (the path overlay covers it). */
   @state() private _stageRect?: { width: number; height: number };
   /** The preview's scale in the stage canvas, for the frame's rulers. */
@@ -1047,12 +995,14 @@ export class AnimationStudio extends LitElement {
   private _pseudoSwitch(): TemplateResult {
     return html`<button
       type="button"
-      class="btn ${this._pseudo ? 'btn-primary' : 'btn-secondary'} btn-sm pseudo-switch"
+      class="bar-btn pseudo-switch"
+      aria-label=${t('anim-studio.studio.pseudo-rtl')}
+      title=${t('anim-studio.studio.pseudo-rtl')}
       role="switch"
       aria-checked=${this._pseudo ? 'true' : 'false'}
       @click=${() => void this._togglePseudo()}
     >
-      <ha-icon icon="mdi:format-textdirection-r-to-l"></ha-icon>${t('anim-studio.studio.pseudo-rtl')}
+      <ha-icon icon="mdi:format-textdirection-r-to-l"></ha-icon><span class="lbl">${t('anim-studio.studio.pseudo-rtl')}</span>
     </button>`;
   }
 
@@ -1235,11 +1185,6 @@ export class AnimationStudio extends LitElement {
         return;
       }
       if (e.key === 'Escape' && !isTyping(e)) {
-        if (this._narrow && this._layersSheet) {
-          e.preventDefault();
-          this._closeLayersSheet();
-          return;
-        }
         if (this._selection.kind !== 'none') {
           e.preventDefault();
           // focus inside the inspector would be lost with its panel: it goes to the inspector itself
@@ -1302,7 +1247,7 @@ export class AnimationStudio extends LitElement {
     return html`<div class="menu-anchor">
       <button
         type="button"
-        class="btn btn-primary new-btn"
+        class="bar-btn is-primary new-btn"
         aria-haspopup="menu"
         aria-expanded=${this._menu ? 'true' : 'false'}
         @click=${() => this._toggleNewMenu()}
@@ -1435,19 +1380,18 @@ export class AnimationStudio extends LitElement {
     return this._frameHost(
       html`
       <header class="fr-bar" slot="top">
-        <button type="button" class="btn btn-secondary btn-sm back" @click=${() => this._closeStudio()}><ha-icon icon="mdi:arrow-left"></ha-icon>${t('anim-studio.studio.close')}</button>
+        <button type="button" class="bar-btn back" @click=${() => this._closeStudio()}><ha-icon icon="mdi:arrow-left"></ha-icon>${t('anim-studio.studio.close')}</button>
         <span class="vr" aria-hidden="true"></span>
         <strong class="studio-title">${t('anim-studio.studio.animation-studio')}</strong>
         <span class="spacer"></span>
         <div class="grp bar">
-          <button type="button" class="btn btn-secondary btn-sm" ?disabled=${!shown.length} @click=${() => this._export(picked.length ? picked : shown)}>
+          <button type="button" class="bar-btn" ?disabled=${!shown.length} @click=${() => this._export(picked.length ? picked : shown)}>
             <ha-icon icon="mdi:export-variant"></ha-icon>${picked.length ? t('anim-studio.studio.export-n-selected', { n: picked.length }) : t('anim-studio.studio.export-all')}
           </button>
           ${this._renderNewButton()}
-          <button type="button" class="btn btn-secondary btn-sm" @click=${() => void this._openTransfer({ type: 'import' })}>
+          <button type="button" class="bar-btn" @click=${() => void this._openTransfer({ type: 'import' })}>
             <ha-icon icon="mdi:import"></ha-icon>${t('anim-studio.studio.import')}
           </button>
-          ${this._drawerToggle()}
         </div>
       </header>
       <main class="lib" slot="stage">
@@ -1548,19 +1492,14 @@ export class AnimationStudio extends LitElement {
       this._toggleDrawer();
       return;
     }
-    const show = this._lips.isHidden('layers') || !f.drawerOpen;
-    if (show) {
-      this._lips.show('layers');
+    const layersOpen = f.startOpen !== false;
+    if (!layersOpen || !f.drawerOpen) {
+      f.setStartOpen(true, 'user');
       f.openDrawer(null, 'user');
     } else {
-      if (this._layersHasFocus()) this._focusSel = '.layers-toggle';
-      this._lips.hide('layers');
+      f.setStartOpen(false, 'user');
       f.closeDrawer('user');
     }
-  }
-
-  private _layersHasFocus(): boolean {
-    return !!this.shadowRoot?.querySelector('#layers')?.matches(':focus-within');
   }
 
   /** The Inspector opens beside the stage at the wide width and stays; it closes when the window narrows into the sheet width and opens again on widening. */
@@ -1575,7 +1514,6 @@ export class AnimationStudio extends LitElement {
       this._drawerFrame = f;
       this._drawerNarrow = narrow;
       if (!narrow) f.openDrawer(null, 'user');
-      this._drawerOpen = f.drawerOpen;
     } else if (narrow !== this._drawerNarrow) {
       this._drawerNarrow = narrow;
       if (narrow) f.closeDrawer('stage');
@@ -1583,54 +1521,67 @@ export class AnimationStudio extends LitElement {
     }
   }
 
-  private _onFrameDrawer = (e: Event): void => {
-    this._drawerOpen = (e as CustomEvent<{ open: boolean }>).detail.open;
+  /**
+   * A drawer or Layers change needs no render of the studio: the frame owns the toggles and their state. Once the frame has
+   * settled (no slide, or the slide ended) the timeline's width is read again, in one step.
+   */
+  private _onSidebar = (e: Event): void => {
+    const f = e.currentTarget as StudioFrameElement;
+    void (f as unknown as { updateComplete: Promise<unknown> }).updateComplete.then(() => {
+      if (!f.sliding) this._settle();
+    });
   };
+
+  /** Holds the preview from a slide's start to its end, so the stage does no work while the sidebar moves. */
+  private _onFrameSlide = (e: Event): void => {
+    const f = e.currentTarget as StudioFrameElement;
+    const { phase } = (e as CustomEvent<FrameSlideChange>).detail;
+    const stage = this._stage();
+    if (phase === 'start') {
+      holdReadouts(true);
+      if (!this._slidePaused && stage?.playing) {
+        this._slidePaused = true;
+        stage.pause();
+      }
+      return;
+    }
+    if (f.sliding) return;
+    holdReadouts(false);
+    if (this._slidePaused) {
+      this._slidePaused = false;
+      if (stage && !stage.playing) stage.play();
+    }
+    this._settle();
+  };
+
+  /** Re-reads the split once, after the sidebars rest (the timeline may have changed width). */
+  private _settle(): void {
+    if (this._slideWork !== undefined) cancelAnimationFrame(this._slideWork);
+    this._slideWork = requestAnimationFrame(() => {
+      this._slideWork = undefined;
+      this._autoSplit();
+    });
+  }
 
   private _onFrameModified = (e: Event): void => {
     this._modOnly = (e as CustomEvent<{ on: boolean }>).detail.on;
   };
-
-  /** Layers is shown as a column (wide, unless hidden) or as the overlay opened from the bar (narrow). */
-  private get _layersShown(): boolean {
-    return this._narrow ? this._layersSheet : !this._lips.isHidden('layers');
-  }
-
-  private _toggleLayers(): void {
-    if (this._narrow) {
-      if (this._layersSheet) this._closeLayersSheet();
-      else {
-        this._layersSheet = true;
-        void this.updateComplete.then(() => this.shadowRoot?.querySelector<HTMLElement>('.layers-close')?.focus());
-      }
-    } else this._lips.toggle('layers');
-  }
-
-  /** Tab wraps inside the modal sheet: past the end it goes to Close; back from Close it steps from the end stop. */
-  private _sheetTab(e: KeyboardEvent): void {
-    if (e.key !== 'Tab' || !e.shiftKey) return;
-    if ((e.composedPath()[0] as HTMLElement | undefined)?.classList?.contains('layers-close')) {
-      this._wrapBack = true;
-      this.shadowRoot?.querySelector<HTMLElement>('.sheet-end')?.focus();
-    }
-  }
-
-  private _sheetEnd(): void {
-    if (this._wrapBack) this._wrapBack = false;
-    else this.shadowRoot?.querySelector<HTMLElement>('.layers-close')?.focus();
-  }
-
-  /** Close the Layers sheet and give focus back to the bar's Layers button. */
-  private _closeLayersSheet(): void {
-    this._layersSheet = false;
-    void this.updateComplete.then(() => this.shadowRoot?.querySelector<HTMLElement>('.layers-toggle')?.focus());
-  }
 
   private _setSelection(sel: StudioSelection): void {
     this._selection = sel;
     // a selection opens the drawer; on a narrow screen only picked keys open the sheet (tools and stage taps keep the stage in view)
     if (sel.kind !== 'none' && (!this._narrow || sel.kind === 'keys')) this._frame()?.openDrawer(null, 'selection');
   }
+
+  /** The playhead moved: hand it to the editors that show it, without a render of the studio. */
+  private _onStageTime = (e: Event): void => {
+    // a held preview moves no playhead: the pause that starts a slide reports its time too
+    if (this._slidePaused) return;
+    const time = (e as CustomEvent<{ time: number }>).detail.time;
+    if (time === this._time) return;
+    this._time = time;
+    for (const el of this.shadowRoot?.querySelectorAll<HTMLElement & { time?: number }>([...TIME_TAGS].join(',')) ?? []) el.time = time;
+  };
 
   private _onSelection = (e: Event): void => {
     e.stopPropagation();
@@ -2162,6 +2113,28 @@ export class AnimationStudio extends LitElement {
     </ul>`;
   }
 
+  /** The animation itself as a row of the Layers list: it shows the animation's own settings in the drawer. */
+  private _renderAnimationRow(): TemplateResult {
+    const on = !this._firstOpen && this._selection.kind === 'none';
+    return html`<button
+      type="button"
+      class="layer layer-anim"
+      data-target="animation"
+      aria-pressed=${on ? 'true' : 'false'}
+      @click=${() => this._pickAnimation()}
+    >
+      <ha-icon icon="mdi:movie-open-outline"></ha-icon>
+      <span class="layer-name">${t('anim-studio.studio.animation')}</span>
+    </button>`;
+  }
+
+  private _pickAnimation(): void {
+    this._firstOpen = false;
+    this._selection = NO_SELECTION;
+    this.requestUpdate();
+    this._frame()?.openDrawer(null, 'selection');
+  }
+
   /** Select a target (Ctrl, Cmd or Shift: add it to / take it from the selected targets; again: none). */
   private _pickLayer(t: TargetRef, add: boolean): void {
     const sel = this._selection;
@@ -2193,14 +2166,14 @@ export class AnimationStudio extends LitElement {
         </section>`,
     );
     const sheet = this._narrow;
-    return html`<nav class="layers" id="layers" aria-label=${t('anim-studio.studio.layers-panel')} ?inert=${!sheet && this._lips.isHidden('layers')} data-lip=${this._lips.state('layers')} data-dir=${this._lips.dir}>
+    return html`<nav class="layers" id="layers" aria-label=${t('anim-studio.studio.layers-panel')}>
       <div class="layers-head">
         <h2>${t('anim-studio.studio.layers-2')}</h2>
-        ${sheet ? html`<button type="button" class="icon-btn layers-close" aria-label=${t('anim-studio.studio.close-layers')} title=${t('anim-studio.studio.close-layers')} @click=${() => this._closeLayersSheet()}>
+        ${sheet ? html`<button type="button" class="icon-btn layers-close" aria-label=${t('anim-studio.studio.close-layers')} title=${t('anim-studio.studio.close-layers')} @click=${() => this._frame()?.setStartOpen(false, 'user')}>
           <ha-icon icon="mdi:close"></ha-icon>
         </button>` : nothing}
       </div>
-      <div class="layers-body">${panels.length ? html`${panels}<p class="help layers-help">${t('anim-studio.studio.hide-solo-and-lock-only-change-this')}</p>` : this._renderLayerList(d)}</div>
+      <div class="layers-body">${this._renderAnimationRow()}${panels.length ? html`${panels}<p class="help layers-help">${t('anim-studio.studio.hide-solo-and-lock-only-change-this')}</p>` : this._renderLayerList(d)}</div>
     </nav>`;
   }
 
@@ -2307,10 +2280,18 @@ export class AnimationStudio extends LitElement {
   /** The frame's strings, in the studio's language (one object per language, so the frame re-renders only when it changes). */
   private _frameStrings(): StudioFrameStrings {
     const language = locale();
-    if (this._strings?.language !== language) {
+    const narrow = this._narrow;
+    if (this._strings?.language !== language || this._strings.narrow !== narrow) {
       this._strings = {
         language,
+        narrow,
         value: {
+          startToggle: t('anim-studio.studio.layers-2'),
+          drawerToggle: t('anim-studio.studio.inspector-2'),
+          previewPaused: t('anim-studio.studio.frame-preview-paused'),
+          previewLive: t('anim-studio.studio.frame-preview-live'),
+          emptyHint: t('anim-studio.studio.frame-empty-hint'),
+          startHint: t('anim-studio.studio.frame-start-hint'),
           pin: t('anim-studio.studio.frame-pin'),
           modifiedOnly: t('anim-studio.studio.frame-modified-only'),
           noneModified: t('anim-studio.studio.frame-none-modified'),
@@ -2322,7 +2303,13 @@ export class AnimationStudio extends LitElement {
     }
     return this._strings.value;
   }
-  private _strings?: { language: string; value: StudioFrameStrings };
+  private _strings?: { language: string; narrow: boolean; value: StudioFrameStrings };
+
+  /** Icons of the frame's two toggles (one object, so the frame does not re-render for them). */
+  private readonly _toggleIcons = {
+    start: html`<ha-icon icon="mdi:layers-outline"></ha-icon>`,
+    drawer: html`<ha-icon icon="mdi:tune-variant"></ha-icon>`,
+  };
 
   /** The scheme follows the Home Assistant theme, never the system setting. */
   private get _scheme(): 'light' | 'dark' {
@@ -2340,36 +2327,23 @@ export class AnimationStudio extends LitElement {
     return { width: r?.width || 400, height: r?.height || 240, grid: 20, selection, zoom, ...(o ? { origin: { x: o.x, y: o.y } } : {}) };
   }
 
-  /** The drawer toggle of the bar: on a narrow screen the Settings button that opens the sheet. */
-  private _drawerToggle(): TemplateResult {
-    const narrow = this._narrow;
-    const label = narrow ? t('anim-studio.studio.frame-settings') : t('anim-studio.studio.inspector-2');
-    return html`<button
-      type="button"
-      class="icon-btn insp-toggle"
-      aria-controls="inspector"
-      aria-expanded=${this._drawerOpen ? 'true' : 'false'}
-      aria-haspopup=${narrow ? 'dialog' : nothing}
-      aria-label=${label}
-      title=${label}
-      @click=${(e: Event) => this._toggleDrawer(e.currentTarget as HTMLElement)}
-    >
-      <ha-icon icon="mdi:tune-variant"></ha-icon>
-    </button>`;
-  }
-
-  private _frameHost(inner: unknown, label: string, rulers = true): TemplateResult {
+  private _frameHost(inner: unknown, label: string, rulers = true, empty = false): TemplateResult {
     return html`<mc-ui-studio-frame
       class=${this._narrow ? 'narrow' : ''}
       studio="anim-studio"
       fixed-drawer
+      toggles
+      .toggleIcons=${this._toggleIcons}
+      .empty=${empty}
       .scheme=${this._scheme}
       .strings=${this._frameStrings()}
       .selectionLabel=${label}
       .measure=${rulers ? this._measure() : null}
       .rulers=${rulers}
       @selection-change=${this._onSelection}
-      @mc-frame-drawer=${this._onFrameDrawer}
+      @mc-frame-drawer=${this._onSidebar}
+      @mc-frame-start=${this._onSidebar}
+      @mc-frame-slide=${this._onFrameSlide}
       @mc-frame-modified=${this._onFrameModified}
       @preview-change=${this._onPreviewChange}
       @layer-view-change=${this._onLayerView}
@@ -2384,7 +2358,6 @@ export class AnimationStudio extends LitElement {
     const lv = this._viewOf(d);
     const playing = this._playable ?? d;
     const hidden = hiddenCount(playing, lv);
-    const layersShown = this._layersShown;
     const name = d.name.trim() || t('anim-studio.studio.untitled-animation');
     const what = this._selectionWhat(d);
     const label = what ? `${name} · ${what}` : name;
@@ -2394,7 +2367,7 @@ export class AnimationStudio extends LitElement {
       html`
       <header class="fr-bar" slot="top">
         <div class="grp">
-          <button type="button" class="btn btn-secondary btn-sm back" @click=${() => this._back()}><ha-icon icon="mdi:arrow-left"></ha-icon>${t('anim-studio.studio.library')}</button>
+          <button type="button" class="bar-btn back" @click=${() => this._back()}><ha-icon icon="mdi:arrow-left"></ha-icon>${t('anim-studio.studio.library')}</button>
           <span class="vr" aria-hidden="true"></span>
           <strong class="studio-title">${t('anim-studio.studio.animation-studio')}</strong>
           <div class="title">
@@ -2408,7 +2381,7 @@ export class AnimationStudio extends LitElement {
           ${this._pseudoSwitch()}
           <button
             type="button"
-            class="icon-btn"
+            class="bar-btn"
             aria-label=${t('anim-studio.studio.undo-ctrl-z')}
             title=${t('anim-studio.studio.undo-ctrl-z')}
             ?disabled=${!this._history.canUndo()}
@@ -2418,7 +2391,7 @@ export class AnimationStudio extends LitElement {
           </button>
           <button
             type="button"
-            class="icon-btn"
+            class="bar-btn"
             aria-label=${t('anim-studio.studio.redo-ctrl-y')}
             title=${t('anim-studio.studio.redo-ctrl-y')}
             ?disabled=${!this._history.canRedo()}
@@ -2428,31 +2401,18 @@ export class AnimationStudio extends LitElement {
           </button>
           <button
             type="button"
-            class="btn btn-primary btn-sm save"
+            class="bar-btn is-primary save"
             ?disabled=${this._busy || (!dirty && !!this._saved)}
             title=${t('anim-studio.studio.save-ctrl-s')}
             @click=${() => this.save()}
           >
             <ha-icon icon=${this._busy ? 'mdi:progress-upload' : 'mdi:content-save-outline'}></ha-icon>${this._busy ? t('anim-studio.studio.saving') : t('anim-studio.studio.save')}
           </button>
-          <button
-            type="button"
-            class="icon-btn layers-toggle"
-            aria-controls="layers"
-            aria-expanded=${layersShown ? 'true' : 'false'}
-            aria-label=${t('anim-studio.studio.layers-2')}
-            title=${t('anim-studio.studio.layers-2')}
-            @click=${() => this._toggleLayers()}
-          >
-            <ha-icon icon="mdi:layers-outline"></ha-icon>
-          </button>
-          ${this._drawerToggle()}
         </div>
       </header>
       <output class="zoom-read" slot="zoom">${new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 0 }).format(this._stageScale > 0 ? this._stageScale : 1)}</output>
-      ${layersShown && !this._narrow ? html`<div class="fr-start" slot="start">${this._renderLayers(d)}</div>` : nothing}
+      <div class="fr-start" slot="start">${this._renderLayers(d)}</div>
       <div class="center ${panel ? 'with-panel' : ''}" slot="stage" style="--split: ${this._split}${this._narrow ? `;max-inline-size: calc(${this._width}px - 2 * var(--bp-s-6))` : ''}">
-        ${layersShown && this._narrow ? html`<div class="layers-sheet" @keydown=${(e: KeyboardEvent) => this._sheetTab(e)}>${this._renderLayers(d)}<span class="sheet-end" tabindex="0" @focus=${() => this._sheetEnd()}></span></div>` : nothing}
         <mcas-stage
           dir=${this._pseudo ? 'rtl' : nothing}
           .doc=${this._previewDoc(playing, lv)}
@@ -2472,7 +2432,7 @@ export class AnimationStudio extends LitElement {
           @contextmenu=${this._onStageContext}
           @keydown=${this._onStageKey}
           @stage-tile=${(e: CustomEvent) => (this._tile = e.detail.tile)}
-          @stage-time=${(e: CustomEvent) => (this._time = e.detail.time)}
+          @stage-time=${this._onStageTime}
           @stage-rect=${this._onStageRect}
         >
           ${d.kind === 'path' && editorDefined(PATH_HOST_TAG) ? this._editorEl(PATH_HOST_TAG, d, { slot: 'canvas', stageRect: this._stageRect, subjectRect: this._subjectRect }) : nothing}
@@ -2505,6 +2465,8 @@ export class AnimationStudio extends LitElement {
       ${empty ? nothing : html`<div class="insp" id="inspector" slot="drawer" tabindex="-1">${this._renderInspector(d)}</div>`}
     `,
       label,
+      true,
+      this._firstOpen,
     );
   }
 
@@ -2654,7 +2616,6 @@ export class AnimationStudio extends LitElement {
       <div class="shell" data-view=${d ? 'editor' : 'library'}>${d ? this._renderEditor(d) : this._renderLibrary()}</div>
       ${this._renderDialog()}
       <div class="sr-only" role="status" aria-live="polite">${this._status}</div>
-      ${this._lips.status()}
       ${this._status ? html`<div class="toast" aria-hidden="true">${this._status}</div>` : nothing}
     `;
   }

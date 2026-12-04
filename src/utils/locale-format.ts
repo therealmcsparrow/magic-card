@@ -52,13 +52,24 @@ export function numberLocale(hass: LocaleHass): string | undefined {
   }
 }
 
+/** Formatters by locale and digits: building one is slow, and a studio asks for dozens in the frame that commits a slide. */
+const numberFormats = new Map<string, Intl.NumberFormat>();
+
 /** A number in the user's number format (at most `maxDecimals` decimals). */
 export function formatNumber(hass: LocaleHass, value: number, maxDecimals = 1): string {
-  const opts: Intl.NumberFormatOptions = { maximumFractionDigits: maxDecimals };
-  if (hass?.locale?.number_format === 'none') opts.useGrouping = false;
+  const grouping = hass?.locale?.number_format !== 'none';
+  const tag = numberLocale(hass);
+  const key = `${tag ?? ''}|${maxDecimals}|${grouping ? 1 : 0}`;
   let out: string;
   try {
-    out = new Intl.NumberFormat(numberLocale(hass), opts).format(value);
+    let nf = numberFormats.get(key);
+    if (!nf) {
+      const opts: Intl.NumberFormatOptions = { maximumFractionDigits: maxDecimals };
+      if (!grouping) opts.useGrouping = false;
+      nf = new Intl.NumberFormat(tag, opts);
+      numberFormats.set(key, nf);
+    }
+    out = nf.format(value);
   } catch {
     out = String(value);
   }

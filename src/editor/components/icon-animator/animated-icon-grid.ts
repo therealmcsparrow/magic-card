@@ -9,9 +9,11 @@ import { defineFollowControl } from './follow-control';
 import { fold } from '../../../i18n/fold';
 import { t, m } from '../../../icon-anim/i18n';
 import type { MessageIndex } from '../../../contracts/i18n';
+import { motionState, onMotionChange, watchMotion } from '../../../utils/motion-gate';
+import { RovingFocus } from '../../../ui-kit/controllers/roving-focus';
 
-// The animated icon grid (lazy icon-animator chunk): live tiles for My animations and the icon library.
-// Only emits `animated-icon-pick`.
+// The animated icon grid (lazy icon-animator chunk): still tiles for My animations and the icon library, each with a
+// preview button that plays that one tile. Only emits `animated-icon-pick`.
 
 export const ANIMATED_ICON_GRID_TAG = 'mc-animated-icon-grid';
 const THUMB_TAG = 'mc-animated-icon-thumb';
@@ -37,6 +39,7 @@ const domainName = (d: string, hass?: unknown): string =>
 interface CardElement extends HTMLElement {
   setConfig(c: unknown): void;
   hass?: unknown;
+  previewPaused: boolean;
 }
 
 /** Define <mc-animated-icon-grid> with the card bundle's modules from `h` (loader.ts `host`). */
@@ -57,6 +60,7 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
       icon: { attribute: false },
       iconStyle: { attribute: false },
       size: { type: Number },
+      playing: { type: Boolean },
       hass: { attribute: false },
       _visible: { state: true },
     };
@@ -100,6 +104,8 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
     iconStyle: IconStyle = DEFAULT_ICON_STYLE;
     /** The box height in px; the icon is 5/8 of it. */
     size = 64;
+    /** True while this tile's preview plays; otherwise the thumbnail is a still. */
+    playing = false;
     hass?: unknown;
     private _visible = typeof IntersectionObserver === 'undefined';
     private _card?: CardElement;
@@ -125,9 +131,11 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
 
     protected willUpdate(changed: PropertyValues): void {
       if (changed.has('size')) this.style.setProperty('--mc-thumb-size', `${this.size}px`);
+      if (changed.has('playing')) this.toggleAttribute('still', !this.playing);
       if (changed.has('source') || changed.has('icon') || changed.has('iconStyle') || changed.has('size')) this._card = undefined;
       if (this._card) {
         if (changed.has('hass') && this.hass) this._card.hass = this.hass;
+        if (changed.has('playing')) this._card.previewPaused = !this.playing;
         return;
       }
       if (!this._visible || !this.source || !customElements.get('magic-card')) return;
@@ -153,6 +161,7 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
       } catch {
         return;
       }
+      card.previewPaused = !this.playing;
       if (this.hass) card.hass = this.hass;
       this._card = card;
     }
@@ -181,6 +190,10 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
       _query: { state: true },
       _domain: { state: true },
       _all: { state: true },
+      _quiet: { state: true },
+      _reduced: { state: true },
+      _playing: { state: true },
+      _rove: { state: true },
     };
 
     static styles = [
@@ -224,8 +237,80 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
           grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
           gap: 8px;
         }
+        .tiles {
+          display: grid;
+          gap: 12px;
+        }
         .grid > li {
+          position: relative;
           display: flex;
+        }
+        .motion {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 8px 12px;
+        }
+        .quiet {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          min-height: 32px;
+          padding: 2px 10px;
+          border: 1px solid var(--mc-text-2, var(--secondary-text-color, #727272));
+          border-radius: 16px;
+          background: transparent;
+          color: var(--mc-text, var(--primary-text-color, #212121));
+          font: inherit;
+          font-size: 0.8125rem;
+          cursor: pointer;
+        }
+        .quiet[aria-checked='true'] {
+          border-color: var(--mc-accent-ink, #01579b);
+          background: var(--mc-accent-tint, color-mix(in srgb, var(--primary-color, #03a9f4) 12%, transparent));
+          font-weight: 700;
+        }
+        .quiet:focus-visible {
+          outline: 2px solid var(--mc-accent-ink, #01579b);
+          outline-offset: 2px;
+        }
+        .quiet ha-icon {
+          --mdc-icon-size: 16px;
+        }
+        .motion-note {
+          margin: 0;
+          font-size: 0.8125rem;
+          color: var(--mc-text-2, var(--secondary-text-color, #5f6368));
+        }
+        .pv-btn {
+          position: absolute;
+          top: 6px;
+          inset-inline-start: 6px;
+          display: grid;
+          place-items: center;
+          width: 28px;
+          height: 28px;
+          padding: 0;
+          border: 1px solid var(--mc-text-2, var(--secondary-text-color, #727272));
+          border-radius: 50%;
+          background: var(--mc-surface, var(--card-background-color, #fff));
+          color: var(--mc-text, var(--primary-text-color, #212121));
+          cursor: pointer;
+        }
+        .pv-btn[aria-pressed='true'] {
+          border-color: var(--mc-accent-ink, #01579b);
+          color: var(--mc-accent-ink, #01579b);
+        }
+        .pv-btn[aria-disabled='true'] {
+          opacity: 0.55;
+          cursor: not-allowed;
+        }
+        .pv-btn:focus-visible {
+          outline: 2px solid var(--mc-accent-ink, #01579b);
+          outline-offset: 2px;
+        }
+        .pv-btn ha-icon {
+          --mdc-icon-size: 16px;
         }
         .entry {
           position: relative;
@@ -355,18 +440,69 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
     private _query = '';
     private _domain = '';
     private _all = false;
+    private _quiet = false;
+    private _reduced = motionState().reduced;
+    private _playing = '';
+    private _rove = '';
+    private _tabId = '';
     private _unsub?: () => void;
+    private _offMotion?: () => void;
+    private _unwatch?: () => void;
+    private readonly _roving = new RovingFocus({ items: '.entry', grid: true, wrap: false, orientation: 'both', onMove: (el) => (this._rove = el.dataset.id ?? '') });
 
     connectedCallback(): void {
       super.connectedCallback();
       this._unsub = h.library.subscribe(() => this.requestUpdate());
+      this._reduced = motionState().reduced;
+      this._offMotion = onMotionChange((s) => {
+        this._reduced = s.reduced;
+        if (s.reduced) this._stopPreview();
+      });
     }
 
     disconnectedCallback(): void {
       super.disconnectedCallback();
       this._unsub?.();
       this._unsub = undefined;
+      this._offMotion?.();
+      this._offMotion = undefined;
+      this._stopPreview();
     }
+
+    private get _still(): boolean {
+      return this._quiet || this._reduced;
+    }
+
+    private _stopPreview(): void {
+      this._playing = '';
+      const un = this._unwatch;
+      this._unwatch = undefined;
+      un?.();
+    }
+
+    /** Plays the tile `id` (and stops any other); pressing it again stops it. Hidden tab, off screen and reduced motion stop it. */
+    private _togglePreview(id: string, tile: Element | null): void {
+      if (this._still) return;
+      const was = this._playing === id;
+      this._stopPreview();
+      if (was || !tile) return;
+      this._playing = id;
+      const un = watchMotion(tile, (run) => {
+        if (!run && this._playing === id) this._stopPreview();
+      });
+      if (this._playing === id) this._unwatch = un;
+      else un();
+    }
+
+    private _setQuiet(): void {
+      this._quiet = !this._quiet;
+      if (this._quiet) this._stopPreview();
+    }
+
+    private _onTileKey = (e: KeyboardEvent): void => {
+      const from = e.composedPath()[0];
+      if (from instanceof HTMLElement && from.classList.contains('entry')) this._roving.onKeydown(e);
+    };
 
     protected willUpdate(changed: PropertyValues): void {
       if (changed.has('iconStyle')) this._style = isStyle(this.iconStyle) ? this.iconStyle : DEFAULT_ICON_STYLE;
@@ -470,12 +606,36 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
       style: IconStyle = DEFAULT_ICON_STYLE,
       isNew = false,
     ): TemplateResult {
+      const on = this._playing === id;
+      const still = this._still;
+      const nameId = `aig-nm-${id.replace(/[^\w-]/g, '_')}`;
+      const noteId = this._reduced ? 'aig-note-reduced' : 'aig-note-quiet';
       return html`<li>
-        <button type="button" class="entry" data-id=${id} title="${name} (${icon})" aria-pressed=${id === this.current ? 'true' : 'false'} @click=${() => this._emit(pick)}>
-          <mc-animated-icon-thumb .source=${source} .icon=${icon} .iconStyle=${style} .hass=${this.hass}></mc-animated-icon-thumb>
+        <button
+          type="button"
+          class="entry"
+          data-id=${id}
+          title="${name} (${icon})"
+          tabindex=${id === this._tabId ? '0' : '-1'}
+          aria-pressed=${id === this.current ? 'true' : 'false'}
+          @focus=${() => (this._rove = id)}
+          @click=${() => this._emit(pick)}
+        >
+          <mc-animated-icon-thumb .source=${source} .icon=${icon} .iconStyle=${style} .playing=${on} .hass=${this.hass}></mc-animated-icon-thumb>
           ${isNew ? html`<span class="new-mark" aria-hidden="true"></span><span class="sr-only">${t('icon-animator.animated-icon-grid.new-in-this-release')}</span>` : nothing}
-          <span class="nm">${name}</span>
+          <span class="nm" id=${nameId}>${name}</span>
           <span class="dm">${label}</span>
+        </button>
+        <button
+          type="button"
+          class="pv-btn"
+          aria-label=${on ? t('icon-animator.animated-icon-grid.stop-preview') : t('icon-animator.animated-icon-grid.play-preview')}
+          aria-pressed=${on ? 'true' : 'false'}
+          aria-disabled=${still ? 'true' : nothing}
+          aria-describedby=${still ? `${nameId} ${noteId}` : nameId}
+          @click=${(e: Event) => this._togglePreview(id, (e.currentTarget as HTMLElement).closest('li'))}
+        >
+          <ha-icon icon=${on ? 'mdi:stop' : 'mdi:play'} aria-hidden="true"></ha-icon>
         </button>
       </li>`;
     }
@@ -499,6 +659,7 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
             </button>
           </div>`;
       }
+      this._tabId = [...mine.map((d) => d.id), ...builtIns.map((e) => `lib:${e.id}`)].find((id) => id === this._rove) ?? (mine[0]?.id || (builtIns[0] ? `lib:${builtIns[0].id}` : ''));
       return html`
         <div class="filters">
           <div class="with-icon grow">
@@ -517,6 +678,17 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
             ${[...LIBRARY_DOMAINS].sort((a, b) => domainName(a, this.hass).localeCompare(domainName(b, this.hass))).map((d) => html`<option value=${d} ?selected=${d === this._domain}>${domainName(d, this.hass)}</option>`)}
           </select>
         </div>
+        <div class="motion">
+          <button type="button" class="quiet" role="switch" aria-checked=${this._quiet ? 'true' : 'false'} @click=${() => this._setQuiet()}>
+            <ha-icon icon=${this._quiet ? 'mdi:check' : 'mdi:circle-outline'} aria-hidden="true"></ha-icon>${t('icon-animator.animated-icon-grid.quiet-previews')}
+          </button>
+          ${this._reduced
+            ? html`<p class="motion-note" id="aig-note-reduced">${t('icon-animator.animated-icon-grid.motion-reduced-previews-stay-still')}</p>`
+            : this._quiet
+              ? html`<p class="motion-note" id="aig-note-quiet">${t('icon-animator.animated-icon-grid.quiet-is-on-so-previews-stay-still')}</p>`
+              : nothing}
+        </div>
+        <div class="tiles" @keydown=${this._onTileKey}>
         ${mine.length
           ? html`<section aria-labelledby="aig-mine">
               <h3 id="aig-mine">${t('icon-animator.animated-icon-grid.my-animations')}</h3>
@@ -544,6 +716,7 @@ export function defineAnimatedIconGrid(h: IconAnimatorHost): void {
           : mine.length
             ? nothing
             : html`<p class="help no-results">${t('icon-animator.animated-icon-grid.no-icon-animations-match-query', { query: this._query })}</p>`}
+        </div>
       `;
     }
   }

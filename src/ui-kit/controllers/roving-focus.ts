@@ -37,11 +37,36 @@ export function rovingTarget(
   return step(current < 0 ? (back ? 0 : -1) : current, back ? -1 : 1);
 }
 
+/** The index one visual row above (`dir` -1) or below (1) `current`, nearest by left edge; `current` when there is no such row. */
+function gridRowTarget(els: readonly HTMLElement[], current: number, dir: 1 | -1): number {
+  if (current < 0) return dir === 1 ? 0 : els.length - 1;
+  const rects = els.map((el) => el.getBoundingClientRect());
+  const cur = rects[current];
+  const tol = 1;
+  let rowTop = NaN;
+  rects.forEach((r, i) => {
+    if (els[i].hasAttribute('disabled')) return;
+    const beyond = dir === 1 ? r.top > cur.top + tol : r.top < cur.top - tol;
+    if (beyond && (Number.isNaN(rowTop) || (dir === 1 ? r.top < rowTop : r.top > rowTop))) rowTop = r.top;
+  });
+  if (Number.isNaN(rowTop)) return current;
+  let best = current;
+  let bestDist = Infinity;
+  rects.forEach((r, i) => {
+    if (els[i].hasAttribute('disabled') || Math.abs(r.top - rowTop) > tol) return;
+    const d = Math.abs(r.left - cur.left);
+    if (d < bestDist) { bestDist = d; best = i; }
+  });
+  return best;
+}
+
 export interface RovingFocusOptions {
   /** Selector of the items inside the group element. */
   items: string;
   orientation?: RovingOrientation;
   wrap?: boolean;
+  /** Wrapping tile grid: Up and Down move by visual row, keeping the column; Left, Right, Home and End move by item. */
+  grid?: boolean;
   /** Called after focus moved; a seg that selects on arrows picks here. */
   onMove?: (el: HTMLElement, index: number) => void;
 }
@@ -55,7 +80,10 @@ export class RovingFocus {
     const group = e.currentTarget as HTMLElement;
     const els = Array.from(group.querySelectorAll<HTMLElement>(this.opts.items));
     const cur = els.indexOf(e.composedPath().find((n) => els.includes(n as HTMLElement)) as HTMLElement);
-    const to = rovingTarget(e.key, cur, els.map((el) => ({ disabled: el.hasAttribute('disabled') })), this.opts.orientation, this.opts.wrap, readDirection(group) === 'rtl');
+    const vertical = this.opts.grid && (e.key === 'ArrowUp' || e.key === 'ArrowDown');
+    const to = vertical
+      ? gridRowTarget(els, cur, e.key === 'ArrowDown' ? 1 : -1)
+      : rovingTarget(e.key, cur, els.map((el) => ({ disabled: el.hasAttribute('disabled') })), this.opts.orientation, this.opts.wrap, readDirection(group) === 'rtl');
     if (to < 0) return;
     e.preventDefault();
     e.stopPropagation();

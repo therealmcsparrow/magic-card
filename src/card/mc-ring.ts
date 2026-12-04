@@ -8,7 +8,8 @@ import type { ResolvedRing } from '../utils/ring';
 import { mirrorSweep, ringInset, ringStroke, ringTimerTick } from './ring-stroke';
 import { TimerTick } from '../utils/timer';
 
-const REDUCED = '(prefers-reduced-motion: reduce)';
+import { onMotionChange } from '../utils/motion-gate';
+import { reducedMotion } from '../utils/reduced-motion';
 
 /** Two resolved rings draw the same (a card render makes a new object every time). */
 function sameRing(a: ResolvedRing | undefined, b: ResolvedRing | undefined): boolean {
@@ -103,7 +104,7 @@ export class McRing extends LitElement {
 
   private _observed?: Element;
   private _mutations?: MutationObserver;
-  private _media?: MediaQueryList;
+  private _motion?: () => void;
   private _onMedia = () => this.requestUpdate();
   /** Only for a running timer ring: redraws every second while on screen (one shared ticker). */
   private _tick?: TimerTick;
@@ -115,8 +116,7 @@ export class McRing extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     this.setAttribute('aria-hidden', 'true');
-    this._media = typeof window.matchMedia === 'function' ? window.matchMedia(REDUCED) : undefined;
-    this._media?.addEventListener?.('change', this._onMedia);
+    this._motion = onMotionChange(this._onMedia);
     this._observe();
     this._timer();
     watchDirection(this);
@@ -126,7 +126,8 @@ export class McRing extends LitElement {
     super.disconnectedCallback();
     this._tick?.run(false);
     this._unobserve();
-    this._media?.removeEventListener?.('change', this._onMedia);
+    this._motion?.();
+    this._motion = undefined;
     unwatchDirection(this);
   }
 
@@ -197,7 +198,7 @@ export class McRing extends LitElement {
     const d = this.shape
       ? shapeRingPath(this.shape.kind, b.w, b.h, this.shape.options, opts)
       : ringPath(b.w, b.h, b.radii, opts);
-    const s = ringStroke(r, !!this._media?.matches);
+    const s = ringStroke(r, reducedMotion());
     if (!d) return nothing;
     // a gradient ring (until a threshold or a timer tick moves the colour off its first stop)
     const g = parseGradient(r.paint);

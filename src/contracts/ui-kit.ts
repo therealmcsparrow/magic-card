@@ -1,12 +1,13 @@
-// Contract: ui kit. Version 1.5.0. The card editor (src/editor/ + src/css/editor-system) is the base look; the kit
+// Contract: ui kit. Version 1.6.0. The card editor (src/editor/ + src/css/editor-system) is the base look; the kit
 // is extracted FROM it (single source), not designed in parallel, so every screen has the same look and feel.
 // Tags are `mc-ui-*`; `mc-*` alone is the namespace of the card's own elements such as mc-path-menu.
+// 1.6.0 (revision 8): studio frame 1.4.0, the `bar-btn` and `bar-seg` classes for top bar buttons and the grid mode of RovingFocus.
 
 export * from './ui-kit-lips';
 export * from './studio-frame';
 
-export const UI_KIT_CONTRACT_VERSION = '1.5.0';
-export const UI_KIT_CONTRACT_REVISION = 7;
+export const UI_KIT_CONTRACT_VERSION = '1.6.0';
+export const UI_KIT_CONTRACT_REVISION = 8;
 
 /**
  * (1.5.0) Tags the Magic Card Utils tools define from their own copy of the kit, so the card and the tools can both
@@ -44,8 +45,34 @@ export const KIT_CLASSES = [
   'color', 'swatch', 'field-reset', 'check', 'switch', 'switch-row', 'chip', 'seg', 'tiles', 'tile',
   'group', 'group-head', 'sectors', 'sector', 'sector-btn', 'sector-body', 'rows', 'row',
   'toolbar', 'rail', 'topbar', 'notice', 'result-note', 'toast', 'empty', 'slider-row', 'menu', 'lip',
+  'bar-btn', 'bar-seg',
 ] as const;
 export type KitClass = (typeof KIT_CLASSES)[number];
+
+/**
+ * (1.6.0) `bar-btn`: every button a studio puts in the frame's `top` slot. The rule lives in the `kitTopbar` part (in kitCss),
+ * which each studio adopts in its own shadow root and the frame adopts for its toggles; it sizes the button to FRAME_BAR_SPEC.
+ * A studio sets no size, gap, padding or icon size on it.
+ */
+export const KIT_BAR_BUTTON_CLASS = 'bar-btn';
+
+/**
+ * (1.6.0) `bar-seg`: a segmented control in the frame's `top` slot (one setting, two or more `bar-btn` segments). The rule
+ * lives in the `kitTopbar` part next to `bar-btn`: segments touch (FRAME_BAR_SPEC.segGap), the group draws one track
+ * with rounded ends, and the selected segment (aria-selected, aria-checked or aria-pressed true) gets the accent fill.
+ * A studio uses it in place of `seg` in the bar and sets no size, gap or padding on it.
+ */
+export const KIT_BAR_SEGMENT_CLASS = 'bar-seg';
+
+/**
+ * (1.6.0) Extra option of RovingFocusOptions (src/ui-kit/controllers/roving-focus.ts). `grid: true` with
+ * orientation 'both': Left/Right move by one item (swapped in RTL), Up/Down move by one row, where a row is the items
+ * whose top edge equals the current item's (read from the layout, so wrapping tile grids need no column count);
+ * Home/End go to the first/last item. Without it the controller behaves as in 1.5.0.
+ */
+export interface KitRovingGridOption {
+  grid?: boolean;
+}
 
 /** Colour and base tokens the kit reads. They live in editorTokens (Core). */
 export const KIT_TOKENS = [
