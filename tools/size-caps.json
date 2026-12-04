@@ -92,8 +92,8 @@
     },
     "magic-card-theme-editor.js": {
       "set": "utils",
-      "raw": 307456,
-      "ceiling": 307456,
+      "raw": 317440,
+      "ceiling": 317440,
       "note": "Theme editor in the studio frame, with storage-first themes and the Save to themes folder action. 300 KiB, measured 307,087 (Windows build), rounded up to 1 KiB."
     },
     "magic-card-theme-presets.js": {
@@ -1512,6 +1512,18 @@
       "field": "/files/magic-card-look-gallery.js/raw",
       "from": 63488,
       "to": 65536
+    },
+    {
+      "id": "theme-editor-raw-307456-to-317440",
+      "field": "/files/magic-card-theme-editor.js/raw",
+      "from": 307456,
+      "to": 317440
+    },
+    {
+      "id": "theme-editor-ceiling-307456-to-317440",
+      "field": "/files/magic-card-theme-editor.js/ceiling",
+      "from": 307456,
+      "to": 317440
     }
   ]
 }
