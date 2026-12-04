@@ -141,8 +141,29 @@ export class EditorStateManager {
     };
 
     this.dispatchConfigChanged = debounce((config: MagicCardConfig) => {
-      this.fireEvent(config);
+      this.emit(config);
     }, EDITOR_DEBOUNCE_MS);
+  }
+
+  /** True while the stored config came without a `rows` key and still has no row. */
+  private rowsAbsent = false;
+
+  /** A clone of `config` with `rows` defaulted to [] (the caller's object stays untouched); notes whether the key was missing. */
+  private _withRows(config: MagicCardConfig): MagicCardConfig {
+    const next = deepClone(config);
+    if (next.rows === undefined) this.rowsAbsent = true;
+    else if (next.rows.length) this.rowsAbsent = false;
+    next.rows ??= [];
+    return next;
+  }
+
+  /** config-changed: a config that arrived without `rows` and has none yet goes out without the key. */
+  private emit(config: MagicCardConfig): void {
+    if (this.rowsAbsent && !config.rows?.length) {
+      const lean = { ...config } as Partial<MagicCardConfig>;
+      delete lean.rows;
+      this.fireEvent(lean as MagicCardConfig);
+    } else this.fireEvent(config);
   }
 
   // ── config-changed toward HA ──
@@ -161,7 +182,7 @@ export class EditorStateManager {
     const config = this.dragNext;
     this.dragNext = this.dragPace = undefined;
     if (!config) return;
-    this.fireEvent(config);
+    this.emit(config);
     if (more) this.dragPace = setTimeout(() => this.dragSend(), EDITOR_DRAG_SEND_MS);
   }
 
@@ -250,7 +271,8 @@ export class EditorStateManager {
   }
 
   setConfig(config: MagicCardConfig): void {
-    const next = deepClone(config);
+    this.rowsAbsent = false;
+    const next = this._withRows(config);
     this.state = {
       ...this.state,
       config: next,
@@ -275,7 +297,7 @@ export class EditorStateManager {
       if (this.typingUndone === false) this.typingUndone = true;
     }
     // kept copies of saved icons and shapes nothing uses any more go (library.ts; not while typing YAML)
-    const cloned = deepClone(config);
+    const cloned = this._withRows(config);
     const next = this.state.editorMode === 'yaml' ? cloned : prunedConfig(cloned);
     this.state = {
       ...this.state,
