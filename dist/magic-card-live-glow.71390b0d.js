@@ -1,0 +1,22 @@
+"use strict";export const __webpack_esm_ids__=[3161];export const __webpack_esm_modules__={936(t,e,o){o.d(e,["F3",0,"mc-live","SV",0,{color:"--mc-glow-color",fill:"--mc-glow-fill",halo:"--mc-glow-halo",bloom:"--mc-glow-bloom"},"el",0,"mc-live-quiet","z3",0,{lighten:.4,iconMix:.45,deep:.7,floor:.4,bloom:{dark:.3,light:.12}}])},5240(t,e,o){o.d(e,{ZF:()=>i,x5:()=>n});const r="--mc-glow-bg";function n(t){const e=(t??"").trim().toLowerCase();let o=/^#([0-9a-f]{3}|[0-9a-f]{6})$/.exec(e);if(o){const t=3===o[1].length?[...o[1]].map(t=>t+t).join(""):o[1];return[0,2,4].map(e=>parseInt(t.slice(e,e+2),16))}return o=/^rgba?\(\s*(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)\s*(?:[,/]\s*[\d.]+%?\s*)?\)$/.exec(e),o?[1,2,3].map(t=>Math.min(255,Math.round(Number(o[t])))):void 0}const l=`var(${r},var(--ha-card-background,var(--card-background-color,#fff)))`;function i(t,e){const o=o=>{const r=t[o],n=Math.round(1e3*(e[o]-r))/1e3;return n?`calc(${r} ${n<0?"-":"+"} ${Math.abs(n)} * clamp(0, r * 0.0133 + g * 0.0447 + b * 0.0045 - 9.5, 1))`:String(r)};return`rgb(from ${l} ${o(0)} ${o(1)} ${o(2)} / ${o(3)})`}o.d(e,["BG",0,l,"kV",0,r])},7417(t,e,o){o.r(e),o.d(e,{BUILD:()=>f.Q,applyLive:()=>h,clearLive:()=>y,install:()=>d,styles:()=>m});var r=o(936),n=o(5240);const l=t=>Math.min(1,Math.max(0,t)),i=(t,e,o)=>t+(e-t)*o,c=(t,e,o)=>[i(t[0],e[0],o),i(t[1],e[1],o),i(t[2],e[2],o)],a=[255,255,255],s=[0,0,0];function u(t,e){if(e<=0)return"transparent";const[o,r,n]=t.map(t=>Math.round(Math.min(255,Math.max(0,t))));return`rgba(${o}, ${r}, ${n}, ${Math.round(1e3*Math.min(1,e))/1e3})`}const m=o(2618).AH`
+  :where([mc-live='on']) {
+    position: relative;
+    isolation: isolate;
+  }
+  [mc-live='on']::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(circle, var(--mc-glow-bloom, transparent) 0%, transparent 70%);
+  }
+  [mc-live-quiet][mc-live='off'],
+  [mc-live-quiet][mc-live='off'] * {
+    animation: none !important;
+  }
+`;var f=o(2231);function d(){}const b=[n.kV,"--ha-card-background","--card-background-color"];let g;function p(t){if(!t)return;if((0,n.x5)(t)&&function(t){const e=/\/\s*([\d.]+)(%?)\s*\)$/.exec(t)??/^rgba?\([^,/)]+,[^,/)]+,[^,/)]+,\s*([\d.]+)(%?)\s*\)$/i.exec(t.trim());return!e||(e[2]?Number(e[1])/100:Number(e[1]))>=1}(t))return t;if(void 0===g)try{g=document.createElement("canvas").getContext("2d",{willReadFrequently:!0})}catch{g=null}if(!g)return;const e=e=>(g.clearRect(0,0,1,1),g.fillStyle=e,g.fillStyle=t,g.fillRect(0,0,1,1),g.getImageData(0,0,1,1).data),o=e("#000"),r=e("#fff");return o[3]<255||o[0]!==r[0]||o[1]!==r[1]||o[2]!==r[2]?void 0:`rgb(${o[0]}, ${o[1]}, ${o[2]})`}function v(t,e,o){null===o?t.hasAttribute(e)&&t.removeAttribute(e):t.getAttribute(e)!==o&&t.setAttribute(e,o)}function h(t,e,o){const m=function(t,e,o){const m=new Map;if(!e.active||"quiet"===t.mode)return m;const f=function(t){const e=(0,n.x5)(t);return e?l((.2126*e[0]+.7152*e[1]+.0722*e[2]-152)/16):0}(o.background),d="number"==typeof(b=e.brightness)&&Number.isFinite(b)?r.z3.floor+(1-r.z3.floor)*l(b/255):1;var b;const g=t=>c(t,c(t,s,1-r.z3.deep),f),p=(0,n.x5)(t.color),v=(0,n.x5)(t.theme?.[0]),h=(0,n.x5)(t.theme?.[1]);let y;var $;return p?y=g(p):($=e.rgb,y=Array.isArray($)&&3===$.length&&$.every(t=>"number"==typeof t&&Number.isFinite(t))?g(c(e.rgb,a,r.z3.lighten)):v&&h?c(v,h,f):g(c((0,n.x5)(o.iconColor)??a,a,1-r.z3.iconMix))),m.set(r.SV.bloom,u(y,i(r.z3.bloom.dark,r.z3.bloom.light,f)*d)),"colours"===t.mode?m.set(r.SV.color,u(y,d)):(m.set(r.SV.color,u(y,1)),m.set(r.SV.fill,u(y,1)),m.set(r.SV.halo,u(y,d*(1-f)))),m}(e,o,o.active&&"quiet"!==e.mode?function(t){const e="function"==typeof getComputedStyle?getComputedStyle(t):void 0,o=o=>(t.style.getPropertyValue(o)||e?.getPropertyValue(o)||"").trim();let r;for(const t of b)if(r=p(o(t)))break;return{background:r??"#ffffff",iconColor:p((t.style.color||e?.color||"").trim())}}(t):{});for(const e of Object.values(r.SV)){const o=m.get(e),r=t.style.getPropertyValue(e);void 0===o?r&&t.style.removeProperty(e):r!==o&&t.style.setProperty(e,o)}v(t,r.el,"quiet"===e.mode?"":null),v(t,r.F3,o.active?"on":"off")}function y(t){for(const e of Object.values(r.SV))t.style.getPropertyValue(e)&&t.style.removeProperty(e);v(t,r.F3,null),v(t,r.el,null)}}};
