@@ -5914,11 +5914,23 @@
     "x-max-length": 20,
     "x-source-hash": "3b7ea517"
   },
+  "anim-studio.preset-grid.motion-reduced-note": "Motion: reduced. Previews stay still.",
+  "@anim-studio.preset-grid.motion-reduced-note": {
+    "description": "Note next to the previews when the device asks for reduced motion. The preview buttons are then off. Max 50 characters.",
+    "x-max-length": 50,
+    "x-source-hash": "fc977aba"
+  },
   "anim-studio.preset-grid.no-presets-match-query": "No presets match \"{query}\".",
   "@anim-studio.preset-grid.no-presets-match-query": {
     "description": "Empty state of the preset search. Query is the text the user typed. {query}: The value that replaces query in the text. Max 50 characters.",
     "x-max-length": 50,
     "x-source-hash": "ad52fc1a"
+  },
+  "anim-studio.preset-grid.play-preview": "Play preview",
+  "@anim-studio.preset-grid.play-preview": {
+    "description": "Button on a preset tile that plays that one preset as a preview. Also its accessible name. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "a3247032"
   },
   "anim-studio.preset-grid.plays-on-tap": "Plays on tap",
   "@anim-studio.preset-grid.plays-on-tap": {
@@ -5926,17 +5938,23 @@
     "x-max-length": 20,
     "x-source-hash": "536da94f"
   },
-  "anim-studio.preset-grid.prefers-reduced-motion-reduce": "(prefers-reduced-motion: reduce)",
-  "@anim-studio.preset-grid.prefers-reduced-motion-reduce": {
-    "description": "CSS media query name shown as a technical hint next to the reduced-motion notice. Do not translate the query. Max 55 characters.",
-    "x-max-length": 55,
-    "x-source-hash": "fce63bfb"
+  "anim-studio.preset-grid.quiet": "Quiet",
+  "@anim-studio.preset-grid.quiet": {
+    "description": "Label of a switch above the preset tiles. When on, no tile can play a preview. Max 12 characters.",
+    "x-max-length": 12,
+    "x-source-hash": "c0ebb7d6"
   },
-  "anim-studio.preset-grid.preview": "Preview",
-  "@anim-studio.preset-grid.preview": {
-    "description": "Button or label on a preset card that plays the animation as a preview. Max 15 characters.",
-    "x-max-length": 15,
-    "x-source-hash": "324b134f"
+  "anim-studio.preset-grid.quiet-note": "Quiet is on, so previews are off.",
+  "@anim-studio.preset-grid.quiet-note": {
+    "description": "Description of the preview buttons while the Quiet switch is on. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "74237cac"
+  },
+  "anim-studio.preset-grid.stop-preview": "Stop preview",
+  "@anim-studio.preset-grid.stop-preview": {
+    "description": "Button on a preset tile while its preview plays; stops the preview. Also its accessible name. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "178940d0"
   },
   "anim-studio.preset-grid.tap": "Tap",
   "@anim-studio.preset-grid.tap": {
@@ -7704,6 +7722,12 @@
     "x-max-length": 20,
     "x-source-hash": "5ac712f4"
   },
+  "anim-studio.studio.frame-empty-hint": "Pick a layer or the animation to edit it",
+  "@anim-studio.studio.frame-empty-hint": {
+    "description": "One quiet line in the inspector drawer until something is picked after the editor opens. Max 44 characters.",
+    "x-max-length": 44,
+    "x-source-hash": "677dec8c"
+  },
   "anim-studio.studio.frame-modified-only": "Modified only",
   "@anim-studio.studio.frame-modified-only": {
     "description": "Label of the switch that shows only the animation fields that differ from their starting values. Max 18 characters.",
@@ -7722,11 +7746,23 @@
     "x-max-length": 28,
     "x-source-hash": "a35fcfe5"
   },
-  "anim-studio.studio.frame-settings": "Settings",
-  "@anim-studio.studio.frame-settings": {
-    "description": "Bar button on a narrow screen that opens the settings sheet with the inspector. Max 14 characters.",
-    "x-max-length": 14,
-    "x-source-hash": "74a883a0"
+  "anim-studio.studio.frame-preview-live": "Preview live",
+  "@anim-studio.studio.frame-preview-live": {
+    "description": "Said once by the screen reader live region when the stage plays again after a sidebar finished sliding. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "0a50ff3d"
+  },
+  "anim-studio.studio.frame-preview-paused": "Preview paused",
+  "@anim-studio.studio.frame-preview-paused": {
+    "description": "Said once by the screen reader live region when the stage is held while a sidebar slides in or out. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "580511c3"
+  },
+  "anim-studio.studio.frame-start-hint": "Start here: pick a layer.",
+  "@anim-studio.studio.frame-start-hint": {
+    "description": "Quiet line at the top of the Layers column until something is picked after the editor opens. Max 34 characters.",
+    "x-max-length": 34,
+    "x-source-hash": "03ee4451"
   },
   "anim-studio.studio.frame-zoom": "Zoom",
   "@anim-studio.studio.frame-zoom": {
@@ -7734,23 +7770,11 @@
     "x-max-length": 10,
     "x-source-hash": "509c517e"
   },
-  "anim-studio.studio.got-it": "Got it",
-  "@anim-studio.studio.got-it": {
-    "description": "Button that dismisses a one-time hint in the studio. Max 10 characters.",
-    "x-max-length": 10,
-    "x-source-hash": "5ad3dbd1"
-  },
   "anim-studio.studio.has-errors": "Has errors",
   "@anim-studio.studio.has-errors": {
     "description": "Badge on an animation whose fields contain invalid values, so it cannot be saved. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "d4da6e30"
-  },
-  "anim-studio.studio.hide-noun-keys": "Hide {noun} ({keys})",
-  "@anim-studio.studio.hide-noun-keys": {
-    "description": "Tooltip of the panel collapse arrow. Noun is the panel name; keys is the keyboard shortcut. {keys}: The value that replaces keys in the text. {noun}: The value that replaces noun in the text. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "62432946"
   },
   "anim-studio.studio.hide-solo-and-lock-only-change-this": "Hide, solo and lock only change this preview.",
   "@anim-studio.studio.hide-solo-and-lock-only-change-this": {
@@ -7822,23 +7846,11 @@
     "x-max-length": 15,
     "x-source-hash": "c1c929eb"
   },
-  "anim-studio.studio.inspector": "inspector",
-  "@anim-studio.studio.inspector": {
-    "description": "Lower-case panel name inserted into the Hide and Show panel tooltips. Max 15 characters.",
-    "x-max-length": 15,
-    "x-source-hash": "98fe4422"
-  },
   "anim-studio.studio.inspector-2": "Inspector",
   "@anim-studio.studio.inspector-2": {
     "description": "Capitalised heading of the right-hand inspector panel. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "da188e3b"
-  },
-  "anim-studio.studio.inspector-panel": "Inspector panel",
-  "@anim-studio.studio.inspector-panel": {
-    "description": "Accessible name of the inspector region for screen readers. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "20f92072"
   },
   "anim-studio.studio.it-is-used-by-count-they-stop-playing-it": "It is used by {count, plural, one {# card} other {# cards}}; they stop playing it, unless they embed a copy.",
   "@anim-studio.studio.it-is-used-by-count-they-stop-playing-it": {
@@ -7879,12 +7891,6 @@
     "description": "Combines two target warnings: moved by the animation and missing from the tile. Label and tile as before. {label}: The value that replaces label in the text. {tile}: The value that replaces tile in the text. Max 95 characters.",
     "x-max-length": 95,
     "x-source-hash": "dc064ef2"
-  },
-  "anim-studio.studio.layers": "layers",
-  "@anim-studio.studio.layers": {
-    "description": "Lower-case plural noun used inside a sentence, such as a count of layers in a hint. Max 10 characters.",
-    "x-max-length": 10,
-    "x-source-hash": "e3b81689"
   },
   "anim-studio.studio.layers-2": "Layers",
   "@anim-studio.studio.layers-2": {
@@ -8090,18 +8096,6 @@
     "x-max-length": 10,
     "x-source-hash": "d3e1c5f8"
   },
-  "anim-studio.studio.panels-hidden": "{panels} hidden",
-  "@anim-studio.studio.panels-hidden": {
-    "description": "Screen reader announcement after hiding panels. Panels is an already-translated panel name or list. {panels}: The value that replaces panels in the text. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "8048104c"
-  },
-  "anim-studio.studio.panels-shown": "{panels} shown",
-  "@anim-studio.studio.panels-shown": {
-    "description": "Screen reader announcement after showing panels. Panels is an already-translated panel name or list. {panels}: The value that replaces panels in the text. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "755f1a3b"
-  },
   "anim-studio.studio.particles-play-on-the-whole-element": "Particles play on the whole element.",
   "@anim-studio.studio.particles-play-on-the-whole-element": {
     "description": "Hint shown in the target field when the animation type is particles, which ignore the target. Max 60 characters.",
@@ -8264,24 +8258,6 @@
     "x-max-length": 80,
     "x-source-hash": "085fb906"
   },
-  "anim-studio.studio.shortcut-keys": "Shortcut: {keys}",
-  "@anim-studio.studio.shortcut-keys": {
-    "description": "Tooltip line naming a keyboard shortcut. Keys is already formatted, such as Ctrl+S. {keys}: The value that replaces keys in the text. Max 30 characters.",
-    "x-max-length": 30,
-    "x-source-hash": "2fc10998"
-  },
-  "anim-studio.studio.show-noun-keys": "Show {noun} ({keys})",
-  "@anim-studio.studio.show-noun-keys": {
-    "description": "Tooltip of the panel expand arrow. Noun is the panel name; keys is the keyboard shortcut. {keys}: The value that replaces keys in the text. {noun}: The value that replaces noun in the text. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "7a362b14"
-  },
-  "anim-studio.studio.some-panels-are-hidden-as-you-left-them": "Some panels are hidden, as you left them. Use the arrows on the edges to show them.",
-  "@anim-studio.studio.some-panels-are-hidden-as-you-left-them": {
-    "description": "Notice in the studio when several side panels are collapsed; tells the user to use the edge arrows to show them. Max 135 characters.",
-    "x-max-length": 135,
-    "x-source-hash": "dab30b27"
-  },
   "anim-studio.studio.stage-actions": "Stage actions",
   "@anim-studio.studio.stage-actions": {
     "description": "Accessible name of the menu that opens on a right-click or long press on the preview stage. Max 30 characters.",
@@ -8336,23 +8312,11 @@
     "x-max-length": 125,
     "x-source-hash": "893e9387"
   },
-  "anim-studio.studio.the-layers-panel-is-hidden-as-you": "The layers panel is hidden, as you collapsed it before. Use the arrow on the edge to show it.",
-  "@anim-studio.studio.the-layers-panel-is-hidden-as-you": {
-    "description": "Notice in the studio when the layers panel is collapsed; tells the user to use the edge arrow to show it. Max 150 characters.",
-    "x-max-length": 150,
-    "x-source-hash": "272dd454"
-  },
   "anim-studio.studio.the-new-animation-name-was-not-saved": "The new animation \"{name}\" was not saved last time.",
   "@anim-studio.studio.the-new-animation-name-was-not-saved": {
     "description": "Offer to restore an unsaved new animation from the previous session. Name is its name. {name}: The value that replaces name in the text. Max 85 characters.",
     "x-max-length": 85,
     "x-source-hash": "149d3be3"
-  },
-  "anim-studio.studio.the-noun-panel-is-hidden-as-you-left-it": "The {noun} panel is hidden, as you left it. Use the arrow on the edge to show it.",
-  "@anim-studio.studio.the-noun-panel-is-hidden-as-you-left-it": {
-    "description": "Hint shown when a panel starts hidden. Noun is the already-translated panel name. {noun}: The value that replaces noun in the text. Max 130 characters.",
-    "x-max-length": 130,
-    "x-source-hash": "cca8a786"
   },
   "anim-studio.studio.the-point-it-scales-and-turns-around": "The point it scales and turns around.",
   "@anim-studio.studio.the-point-it-scales-and-turns-around": {
@@ -24935,6 +24899,18 @@
     "x-max-length": 37,
     "x-source-hash": "ea80ea6d"
   },
+  "image-animator.mc-image-animator.preview-live": "Preview live",
+  "@image-animator.mc-image-animator.preview-live": {
+    "description": "Spoken status when the side panel has stopped moving and the drawing preview runs again. Pairs with Preview paused. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "0a50ff3d"
+  },
+  "image-animator.mc-image-animator.preview-paused": "Preview paused",
+  "@image-animator.mc-image-animator.preview-paused": {
+    "description": "Spoken status when a side panel slides and the drawing preview holds still. Pairs with Preview live. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "580511c3"
+  },
   "image-animator.mc-image-animator.save": "Save",
   "@image-animator.mc-image-animator.save": {
     "description": "Button in the image animator that saves the image and its animations to the library. Max 10 characters.",
@@ -33155,6 +33131,18 @@
     "x-max-length": 20,
     "x-source-hash": "954f93fe"
   },
+  "look-editor.element.preview-live": "Preview live",
+  "@look-editor.element.preview-live": {
+    "description": "Said once by the screen reader live region after the sidebar has slid and the preview moves again. Short status, no full stop. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "0a50ff3d"
+  },
+  "look-editor.element.preview-paused": "Preview paused",
+  "@look-editor.element.preview-paused": {
+    "description": "Said once by the screen reader live region when a sidebar slides and the preview stops moving. Short status, no full stop. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "580511c3"
+  },
   "look-editor.element.pulse": "Pulse",
   "@look-editor.element.pulse": {
     "description": "Option in the Motion button group: shapes swell and fade in place instead of travelling. Also used as part of a summary. A noun or verb of the effect, not a heartbeat. Max 10 characters.",
@@ -33205,7 +33193,7 @@
   },
   "look-editor.element.settings": "Settings",
   "@look-editor.element.settings": {
-    "description": "Button in the top bar of a narrow look editor that opens the look settings as a sheet. Max 15 characters.",
+    "description": "Label of the top bar toggle that opens or closes the look settings; icon plus this word at wide widths. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "74a883a0"
   },
@@ -33889,6 +33877,18 @@
     "x-max-length": 20,
     "x-source-hash": "954f93fe"
   },
+  "look-editor.mc-slider-look-editor.preview-live": "Preview live",
+  "@look-editor.mc-slider-look-editor.preview-live": {
+    "description": "Said once by the screen reader live region after the sidebar has slid and the preview moves again. Short status, no full stop. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "0a50ff3d"
+  },
+  "look-editor.mc-slider-look-editor.preview-paused": "Preview paused",
+  "@look-editor.mc-slider-look-editor.preview-paused": {
+    "description": "Said once by the screen reader live region when a sidebar slides and the preview stops moving. Short status, no full stop. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "580511c3"
+  },
   "look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": "Replaces the stops with this many, spread from {min} to {max}.",
   "@look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": {
     "description": "Help text for a stop-count field. 'this many' refers to the number typed in that field. {min} and {max} are the slider's lowest and highest values (numbers). {max}: The value that replaces max in the text. {min}: The value that replaces min in the text. Max 100 characters.",
@@ -33927,7 +33927,7 @@
   },
   "look-editor.mc-slider-look-editor.settings": "Settings",
   "@look-editor.mc-slider-look-editor.settings": {
-    "description": "Button in the top bar of a narrow look editor that opens the look settings as a sheet. Max 15 characters.",
+    "description": "Label of the top bar toggle that opens or closes the look settings; icon plus this word at wide widths. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "74a883a0"
   },
@@ -36751,78 +36751,6 @@
     "x-max-length": 30,
     "x-source-hash": "43f777b7"
   },
-  "shape-editor.lips.got-it": "Got it",
-  "@shape-editor.lips.got-it": {
-    "description": "Button that dismisses the hint about hidden editor panels. Max 10 characters.",
-    "x-max-length": 10,
-    "x-source-hash": "5ad3dbd1"
-  },
-  "shape-editor.lips.hide-noun-keys": "Hide {noun} ({keys})",
-  "@shape-editor.lips.hide-noun-keys": {
-    "description": "Tooltip on a lip button. {noun} is the panel name (Inspector panel or Side panel), {keys} is its keyboard shortcut. {keys}: The value that replaces keys in the text. {noun}: The value that replaces noun in the text. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "62432946"
-  },
-  "shape-editor.lips.inspector": "inspector",
-  "@shape-editor.lips.inspector": {
-    "description": "Lower-case word for the inspector panel, used inside a sentence as {noun}. Keep it lower case. Max 15 characters.",
-    "x-max-length": 15,
-    "x-source-hash": "98fe4422"
-  },
-  "shape-editor.lips.inspector-panel": "Inspector panel",
-  "@shape-editor.lips.inspector-panel": {
-    "description": "Name of the panel with the point and corner fields, used as {noun} or in {panels}. Same English as the studio label. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "20f92072"
-  },
-  "shape-editor.lips.panels-hidden": "{panels} hidden",
-  "@shape-editor.lips.panels-hidden": {
-    "description": "Screen reader message after hiding panels. {panels} is the panel name or names, for example Side panel. {panels}: The value that replaces panels in the text. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "8048104c"
-  },
-  "shape-editor.lips.panels-shown": "{panels} shown",
-  "@shape-editor.lips.panels-shown": {
-    "description": "Screen reader message after showing panels. {panels} is the panel name or names, for example Side panel. {panels}: The value that replaces panels in the text. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "755f1a3b"
-  },
-  "shape-editor.lips.shortcut-keys": "Shortcut: {keys}",
-  "@shape-editor.lips.shortcut-keys": {
-    "description": "Tooltip line naming a keyboard shortcut. {keys} is the key combination, for example Ctrl+B. Keep key names as shown. {keys}: The value that replaces keys in the text. Max 30 characters.",
-    "x-max-length": 30,
-    "x-source-hash": "2fc10998"
-  },
-  "shape-editor.lips.show-noun-keys": "Show {noun} ({keys})",
-  "@shape-editor.lips.show-noun-keys": {
-    "description": "Tooltip on a lip button. {noun} is the panel name (Inspector panel or Side panel), {keys} is its keyboard shortcut. {keys}: The value that replaces keys in the text. {noun}: The value that replaces noun in the text. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "7a362b14"
-  },
-  "shape-editor.lips.side-panel": "Side panel",
-  "@shape-editor.lips.side-panel": {
-    "description": "Name of the panel beside the canvas, with a capital S. Used as {noun} or in {panels}. Same English as the studio label. Max 20 characters.",
-    "x-max-length": 20,
-    "x-source-hash": "c28cdd98"
-  },
-  "shape-editor.lips.side-panel-2": "side panel",
-  "@shape-editor.lips.side-panel-2": {
-    "description": "Lower-case word for the side panel, used inside a sentence as {noun}. Keep it lower case. Max 20 characters.",
-    "x-max-length": 20,
-    "x-source-hash": "faaafb22"
-  },
-  "shape-editor.lips.some-panels-are-hidden-as-you-left-them": "Some panels are hidden, as you left them. Use the arrows on the edges to show them.",
-  "@shape-editor.lips.some-panels-are-hidden-as-you-left-them": {
-    "description": "Hint in the shape studio when side panels are collapsed. Tells the user the edge arrows bring the panels back. Max 135 characters.",
-    "x-max-length": 135,
-    "x-source-hash": "dab30b27"
-  },
-  "shape-editor.lips.the-noun-is-hidden-as-you-left-it-use": "The {noun} is hidden, as you left it. Use the arrow on the edge to show it.",
-  "@shape-editor.lips.the-noun-is-hidden-as-you-left-it-use": {
-    "description": "Hint when one panel is hidden. {noun} is the lower-case panel name (inspector or side panel). Singular counterpart of the plural hint. {noun}: The value that replaces noun in the text. Max 120 characters.",
-    "x-max-length": 120,
-    "x-source-hash": "16ec095c"
-  },
   "shape-editor.mc-shape-studio.a-shape-holds-up-to-max-points": "{max, plural, one {A shape holds up to # point.} other {A shape holds up to # points.}}",
   "@shape-editor.mc-shape-studio.a-shape-holds-up-to-max-points": {
     "description": "Message when the point limit is reached. {max} is the largest allowed number of points, a plain number. {max}: The most points a shape can have. Max 55 characters.",
@@ -37261,6 +37189,12 @@
     "x-max-length": 20,
     "x-source-hash": "5ac712f4"
   },
+  "shape-editor.mc-shape-studio.frame-empty-hint": "Pick a point or a corner to edit it.",
+  "@shape-editor.mc-shape-studio.frame-empty-hint": {
+    "description": "One quiet line in the inspector drawer of the shape studio while nothing has been picked yet; on a narrow window it also shows in the top corner of the stage. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "9869c3fa"
+  },
   "shape-editor.mc-shape-studio.frame-modified-only": "Modified only",
   "@shape-editor.mc-shape-studio.frame-modified-only": {
     "description": "Label of the switch that shows only the shape settings that differ from the shape as it was opened. Max 18 characters.",
@@ -37279,11 +37213,23 @@
     "x-max-length": 28,
     "x-source-hash": "a35fcfe5"
   },
-  "shape-editor.mc-shape-studio.frame-settings": "Settings",
-  "@shape-editor.mc-shape-studio.frame-settings": {
-    "description": "Accessible name of the bar button that opens the inspector as a full-height sheet on a narrow window. Max 14 characters.",
-    "x-max-length": 14,
-    "x-source-hash": "74a883a0"
+  "shape-editor.mc-shape-studio.frame-preview-live": "Preview live",
+  "@shape-editor.mc-shape-studio.frame-preview-live": {
+    "description": "Said once by the screen reader live region when the stage is live again after a sidebar finished sliding. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "0a50ff3d"
+  },
+  "shape-editor.mc-shape-studio.frame-preview-paused": "Preview paused",
+  "@shape-editor.mc-shape-studio.frame-preview-paused": {
+    "description": "Said once by the screen reader live region when the stage is held while a sidebar slides in or out. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "580511c3"
+  },
+  "shape-editor.mc-shape-studio.frame-start-hint": "Start here",
+  "@shape-editor.mc-shape-studio.frame-start-hint": {
+    "description": "Quiet start-here line above the side panel while nothing has been picked yet. The panel is narrow, so keep it short. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "2adc964c"
   },
   "shape-editor.mc-shape-studio.frame-zoom": "Zoom",
   "@shape-editor.mc-shape-studio.frame-zoom": {
@@ -40999,6 +40945,30 @@
     "x-max-length": 125,
     "x-source-hash": "0f42affd"
   },
+  "svg-editor.views.frame-empty-hint": "Pick a layer to edit it.",
+  "@svg-editor.views.frame-empty-hint": {
+    "description": "One quiet line in the Inspector drawer of the icon and image editors while nothing is selected. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "3c6f93c0"
+  },
+  "svg-editor.views.frame-preview-live": "Preview live",
+  "@svg-editor.views.frame-preview-live": {
+    "description": "Said once by the screen reader live region when the stage is live again after a sidebar finished sliding. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "0a50ff3d"
+  },
+  "svg-editor.views.frame-preview-paused": "Preview paused",
+  "@svg-editor.views.frame-preview-paused": {
+    "description": "Said once by the screen reader live region when the stage is held while a sidebar slides in or out. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "580511c3"
+  },
+  "svg-editor.views.frame-start-hint": "Pick a tool",
+  "@svg-editor.views.frame-start-hint": {
+    "description": "Quiet start-here line above the tool rail while nothing is selected. The rail is narrow, so keep it short. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "d81dddae"
+  },
   "svg-editor.views.getting-big-tidy-reduces-precision-and": "Getting big. Tidy reduces precision and drops hidden layers.",
   "@svg-editor.views.getting-big-tidy-reduces-precision-and": {
     "description": "Warning under the size meter when the drawing nears the size limit. Tidy is the button that shrinks it. Max 100 characters.",
@@ -41686,12 +41656,6 @@
     "description": "Heading of the inspector section with fields for the one path point that is selected. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "53f29419"
-  },
-  "svg-editor.views.settings": "Settings",
-  "@svg-editor.views.settings": {
-    "description": "Button in the image editor bar on a narrow screen that opens the Inspector and Layers sheet. Max 15 characters.",
-    "x-max-length": 15,
-    "x-source-hash": "74a883a0"
   },
   "svg-editor.views.shape-actions": "Shape actions",
   "@svg-editor.views.shape-actions": {
@@ -43023,6 +42987,18 @@
     "description": "Heading and tab name of the panel that shows sample cards in the open theme. Noun. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "324b134f"
+  },
+  "theme-editor.editor-view.preview-live": "Preview live",
+  "@theme-editor.editor-view.preview-live": {
+    "description": "Spoken status when the side panel has stopped moving and the theme preview runs again. Pairs with Preview paused. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "0a50ff3d"
+  },
+  "theme-editor.editor-view.preview-paused": "Preview paused",
+  "@theme-editor.editor-view.preview-paused": {
+    "description": "Spoken status when a side panel slides and the theme preview holds still. Pairs with Preview live. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "580511c3"
   },
   "theme-editor.editor-view.read-only": "Read only",
   "@theme-editor.editor-view.read-only": {
@@ -44446,12 +44422,6 @@
     "x-max-length": 20,
     "x-source-hash": "f827a651"
   },
-  "theme-editor.lips.hide-noun-keys": "Hide {noun} ({keys})",
-  "@theme-editor.lips.hide-noun-keys": {
-    "description": "Tooltip on a side panel edge tab. {noun} is the panel name, such as 'variables' or 'preview'; {keys} is the keyboard shortcut, such as Ctrl+B; do not translate it. {keys}: The value that replaces keys in the text. {noun}: The value that replaces noun in the text. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "62432946"
-  },
   "theme-editor.lips.panels-hidden": "{panels} hidden",
   "@theme-editor.lips.panels-hidden": {
     "description": "Screen-reader announcement after hiding panels. {panels} is the name of the panel or panels hidden, such as 'Preview'. {panels}: The value that replaces panels in the text. Max 25 characters.",
@@ -44463,24 +44433,6 @@
     "description": "Screen-reader announcement after showing panels. {panels} is the name of the panel or panels shown, such as 'Preview'. {panels}: The value that replaces panels in the text. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "755f1a3b"
-  },
-  "theme-editor.lips.shortcut-keys": "Shortcut: {keys}",
-  "@theme-editor.lips.shortcut-keys": {
-    "description": "Tooltip text. {keys} is a keyboard shortcut, such as Ctrl+B; do not translate it. {keys}: The value that replaces keys in the text. Max 30 characters.",
-    "x-max-length": 30,
-    "x-source-hash": "2fc10998"
-  },
-  "theme-editor.lips.show-noun-keys": "Show {noun} ({keys})",
-  "@theme-editor.lips.show-noun-keys": {
-    "description": "Tooltip on a side panel edge tab when the panel is hidden. {noun} is the panel name, such as 'variables'; {keys} is the keyboard shortcut; do not translate it. {keys}: The value that replaces keys in the text. {noun}: The value that replaces noun in the text. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "7a362b14"
-  },
-  "theme-editor.lips.variables": "variables",
-  "@theme-editor.lips.variables": {
-    "description": "Lower-case panel name inside a sentence such as 'variables hidden'. Same English as the Variables heading. Max 15 characters.",
-    "x-max-length": 15,
-    "x-source-hash": "7af0b3e4"
   },
   "theme-editor.lips.variables-panel": "Variables panel",
   "@theme-editor.lips.variables-panel": {
