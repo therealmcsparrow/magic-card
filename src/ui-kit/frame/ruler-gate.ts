@@ -1,4 +1,4 @@
-import { STUDIO_RULER_STORAGE_KEY } from '../../contracts/studio-frame';
+import { STUDIO_RULER_STORAGE_KEY } from '../../contracts/ui-kit';
 
 declare const __MC_STUDIO_RULER__: boolean | undefined;
 

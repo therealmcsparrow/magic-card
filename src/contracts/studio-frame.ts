@@ -1,9 +1,6 @@
-// Contract: studio frame. Version 1.4.0 (1.2.0 adds the optional `fixed-drawer` and `centre-stage` attributes; 1.3.0 adds the optional `edge-to-edge` attribute and `FrameMeasure.origin`;
-// 1.4.0 adds the opt-in sidebar toggles and `toggles-disabled`, the start sidebar state, the sidebar slide with its frozen stage and announcements, the empty-selection hints
-// (in the stage below the push breakpoint), the bar spec with its segment rule and the ruler's one import() site). Part of the ui kit (re-exported by ./ui-kit from ui-kit 1.4.0).
-// The shared shell of every studio: top bar, rulers, measured grid stage with a zoom pill, and an end-side drawer (pushes the stage at 1024 px+, full-height sheet below).
-// The frame owns layout, rulers, grid, drawer, pin, "Modified only" and the sheet; the studio owns every field, tool and string (all words come in through `strings`).
-// With `toggles` the frame also owns both sidebar toggle buttons, the start sidebar's open state and the focus return to the toggles.
+// Contract: studio frame. Version 1.4.0 (1.2.0 fixed-drawer, centre-stage; 1.3.0 edge-to-edge, FrameMeasure.origin; 1.4.0 toggles, slide, hints, bar spec, ruler).
+// Part of the ui kit. The shared shell of every studio: top bar, rulers, measured grid stage with a zoom pill, and an end-side drawer (a push at 1024 px+, a sheet below).
+// The frame owns layout, rulers, grid, drawer, pin, "Modified only", sheet and sidebar toggles; the studio owns every field, tool and string (via `strings`).
 
 export const STUDIO_FRAME_CONTRACT_VERSION = '1.4.0';
 
@@ -66,12 +63,10 @@ export interface StudioFrameStrings {
 export const FRAME_TOGGLE_LABEL_MIN_PX = 1280;
 
 /**
- * (1.4.0) The one top bar spec every studio meets. Every focusable bar item (frame toggles and slotted `bar-btn` buttons)
- * is `hit` tall and at least `hit` wide, items sit `gap` apart, icons are `icon` px and share one baseline (vertically centred in `hit`).
- * Values are token names so the coarse-pointer sizes follow the blueprint media block.
- * Segment rule: a segmented control in the bar (tabs, radios or pressed buttons of one setting) is one element with the
- * kit class `bar-seg` (KIT_BAR_SEGMENT_CLASS) whose buttons each carry `bar-btn`. Each segment meets `hit` and `icon` like
- * any bar item; segments of one group sit `segGap` px apart, and the group sits `gap` from its neighbours.
+ * (1.4.0) The one top bar spec every studio meets. Each focusable bar item (frame toggles, slotted `bar-btn` buttons) is
+ * `hit` tall and at least `hit` wide; items sit `gap` apart; icons are `icon` px, vertically centred in `hit`. Values are
+ * token names so coarse-pointer sizes follow the blueprint media block. A segmented control in the bar is one element
+ * with the kit class `bar-seg` (KIT_BAR_SEGMENT_CLASS) whose buttons each carry `bar-btn`; segments sit `segGap` px apart.
  */
 export const FRAME_BAR_SPEC = { hit: '--bp-hit', gap: '--bp-s-4', icon: 18, segGap: 0 } as const;
 
@@ -91,16 +86,10 @@ export interface FrameStartChange {
 }
 
 /**
- * (1.4.0) detail of FRAME_SLIDE_EVENT. A slide runs only at wide widths without reduced motion: the sidebar panel fades
- * in or out with opacity over the stage, without moving, while the grid columns keep their old values, so the stage keeps
- * its size and its start corner (top-left LTR, top-right RTL). On the opacity transitionend the columns take their new
- * values in one step.
- * 'start' fires before the first frame; 'end' fires once the first frame with the committed columns has painted, in its
- * own task, so a studio's 'end' work never shares a task with the commit. A studio with a live preview pauses its own
- * preview work (resize observers, re-measure, re-render, playback ticks that write layout) from 'start' to 'end', and
- * does no full re-render of itself inside the toggle's click task. Under reduced motion (computed duration 0) the
- * columns commit at once and no slide event, freeze or announcement happens. Below FRAME_WIDE_MIN_PX nothing slides
- * (the drawer and the start sidebar are sheets) and no FRAME_SLIDE_EVENT fires.
+ * (1.4.0) detail of FRAME_SLIDE_EVENT. At wide widths without reduced motion the panel fades over the stage while the
+ * grid columns keep their old values, then commit in one step on transitionend. 'start' fires before the first frame,
+ * 'end' after the committed frame painted; a live studio pauses preview work between them. Under reduced motion or
+ * below FRAME_WIDE_MIN_PX the columns commit at once and no slide event, freeze or announcement happens.
  */
 export interface FrameSlideChange {
   phase: 'start' | 'end';
@@ -190,13 +179,9 @@ export interface StudioFrameElement extends HTMLElement {
   edgeToEdge?: boolean;
   /**
    * (1.4.0) Attribute `toggles` (default false). On: the frame renders the start toggle first and the drawer toggle last
-   * in its bar, around the `top` slot. Each is a <button> with aria-expanded and aria-controls pointing at its own start
-   * column or drawer in the frame's shadow root, named by strings.startToggle / drawerToggle, labelled at
-   * FRAME_TOGGLE_LABEL_MIN_PX and wider. The target is in the shadow tree at every width: below FRAME_WIDE_MIN_PX the
-   * drawer target is the sheet, kept in the tree with `hidden` while closed, so aria-controls always resolves.
-   * No start toggle while the `start` slot is empty. When a sidebar closes with focus
-   * inside it (its toggle, its close button or Escape), focus moves to that sidebar's toggle. The studio stops rendering
-   * its own sidebar buttons. Tab order is fixed by the shadow tree: bar, start, stage, drawer.
+   * in its bar, each a <button> with aria-expanded and aria-controls into the shadow root, named by strings.startToggle /
+   * drawerToggle, labelled from FRAME_TOGGLE_LABEL_MIN_PX. No start toggle while `start` is empty; closing a sidebar
+   * with focus inside moves focus to its toggle. Tab order: bar, start, stage, drawer.
    */
   toggles?: boolean;
   /**
@@ -214,11 +199,10 @@ export interface StudioFrameElement extends HTMLElement {
    */
   startOpen?: boolean;
   /**
-   * (1.4.0) Attribute `empty` (default false): nothing is selected. With strings.emptyHint the drawer body shows that one
-   * line in place of the `drawer` slot, and with strings.startHint the start column shows its quiet line on top. Below
-   * FRAME_WIDE_MIN_PX the stage also shows the emptyHint line while the sheet is closed (the editing area is the sheet
-   * there), and the start sheet shows startHint on top when opened. Clear it on
-   * the first selection. A studio with its own start view (theme editor) never sets it.
+   * (1.4.0) Attribute `empty` (default false): nothing is selected. With strings.emptyHint the drawer body shows that
+   * line in place of the `drawer` slot (below FRAME_WIDE_MIN_PX also on the stage while the sheet is closed); with
+   * strings.startHint the start column and start sheet show their quiet line on top. Clear it on the first selection.
+   * A studio with its own start view (theme editor) never sets it.
    */
   empty?: boolean;
   /**
