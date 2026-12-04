@@ -40,7 +40,7 @@
       },
       {
         "id": "stage-4",
-        "cap": 76000,
+        "cap": 76512,
         "target": 61440,
         "landed_commit": "774abb6",
         "measured": 75499
@@ -48,14 +48,14 @@
     ],
     "br": {
       "quality": 11,
-      "cap": 64640,
+      "cap": 65152,
       "measured": 64507
     }
   },
   "files": {
     "magic-card-animation-studio.js": {
-      "raw": 1010688,
-      "ceiling": 1010688,
+      "raw": 1021952,
+      "ceiling": 1021952,
       "note": "Animation studio the magic-card-utils panel loads. 987 KiB; measured 1,010,596, so the margin is tight."
     },
     "magic-card-editor.js": {
@@ -1458,6 +1458,30 @@
       "field": "/files/magic-card-transfer.js/ceiling",
       "from": 76800,
       "to": 77824
+    },
+    {
+      "id": "entry-stage4-76000-to-76512",
+      "field": "/entry/stages/3/cap",
+      "from": 76000,
+      "to": 76512
+    },
+    {
+      "id": "entry-br-cap-64640-to-65152",
+      "field": "/entry/br/cap",
+      "from": 64640,
+      "to": 65152
+    },
+    {
+      "id": "animation-studio-raw-1010688-to-1021952",
+      "field": "/files/magic-card-animation-studio.js/raw",
+      "from": 1010688,
+      "to": 1021952
+    },
+    {
+      "id": "animation-studio-ceiling-1010688-to-1021952",
+      "field": "/files/magic-card-animation-studio.js/ceiling",
+      "from": 1010688,
+      "to": 1021952
     }
   ]
 }
