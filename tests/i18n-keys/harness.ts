@@ -38,6 +38,12 @@ function template(): string {
   if (templateDir) return templateDir;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-i18n-keys-tpl-'));
   copyDir(path.join(REPO, 'tools'), path.join(dir, 'tools'), (r) => r.startsWith('node_modules'));
+  // tools/card-suggestions-build.mjs (loaded by check-i18n) imports js-yaml as an ES module, and ES module resolution
+  // ignores NODE_PATH, so the packages it needs sit beside the copied tools.
+  for (const pkg of ['js-yaml', 'argparse']) copyDir(path.join(REPO, 'node_modules', pkg), path.join(dir, 'tools/node_modules', pkg));
+  // check-i18n first compiles the card picker templates, so the project carries the real templates and their catalogue.
+  copyDir(path.join(REPO, 'src/card-suggestions/templates'), path.join(dir, 'src/card-suggestions/templates'));
+  copyDir(path.join(REPO, 'src/card-suggestions/i18n'), path.join(dir, 'src/card-suggestions/i18n'));
   // Test-suite validation only: MC_QA_TOOLS_OVERLAY=<dir> lays reference tools over the copy to prove the tests themselves
   if (process.env.MC_QA_TOOLS_OVERLAY) copyDir(process.env.MC_QA_TOOLS_OVERLAY, path.join(dir, 'tools'));
   fs.mkdirSync(path.join(dir, 'src/i18n'), { recursive: true });

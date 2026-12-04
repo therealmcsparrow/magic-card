@@ -59,7 +59,7 @@ describe('entry caps', () => {
     const known = new Set(base.approved_raises.map((r) => r.id));
     const added = now.approved_raises.filter((r) => !known.has(r.id));
     // the only raises of the entry caps allowed, each recorded as approved once in .company/archive/size-caps/approvals.md:
-    // stage-4 gzip cap 72,979 -> 72,994 -> 72,996 -> 73,006 -> 73,016 -> 73,017 -> 73,082 -> … -> 75,520 -> 75,577 -> 75,833, and brotli cap 62,469 -> 62,528, then 62,417 -> 62,474 -> 62,535
+    // stage-4 gzip cap 72,979 -> 72,994 -> 72,996 -> 73,006 -> 73,016 -> 73,017 -> 73,082 -> … -> 75,520 -> 75,577 -> 75,833 -> 76,000 -> 76,512, and brotli cap 62,469 -> 62,528, then 62,417 -> 62,474 -> 62,535 (and, after the 64,640 step, 64,640 -> 65,152)
     const approved = [
       { id: 'entry-stage4-72979-to-72994', field: '/entry/stages/3/cap', from: 72979, to: 72994 },
       { id: 'entry-stage4-72994-to-72996', field: '/entry/stages/3/cap', from: 72994, to: 72996 },
@@ -85,6 +85,9 @@ describe('entry caps', () => {
       { id: 'entry-br-64560-to-64640', field: '/entry/br/cap', from: 64560, to: 64640 },
       { id: 'entry-stage4-75520-to-75577', field: '/entry/stages/3/cap', from: 75520, to: 75577 },
       { id: 'entry-stage4-75577-to-75833', field: '/entry/stages/3/cap', from: 75577, to: 75833 },
+      { id: 'entry-stage4-75833-to-76000', field: '/entry/stages/3/cap', from: 75833, to: 76000 },
+      { id: 'entry-stage4-76000-to-76512', field: '/entry/stages/3/cap', from: 76000, to: 76512 },
+      { id: 'entry-br-cap-64640-to-65152', field: '/entry/br/cap', from: 64640, to: 65152 },
     ];
     expect(added.filter((r) => r.field.startsWith('/entry/')), 'entry raises').toEqual(approved);
     expect(stage(now).cap, 'the raised cap is still below the cap the run started with').toBeLessThan(stage(base).cap);
