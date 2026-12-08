@@ -23,6 +23,17 @@ The icon, shape and image editors need Magic Card 2026.10.11-beta.1 or newer. Wh
 
 The Library tab holds the icons and shapes you saved. Choose an item to open it in its editor. Search, rename, delete and export work here too. For a file format and import rules, see [Presets and the library](../presets/README.md) and [Export and import](../presets/export-and-import.md).
 
+### Cards or rows
+
+The library view lists items as rows by default. A host can ask for cards instead (`layout = 'cards'`): a grid that fits its width, with a larger preview, the name, the id, an **Edit** button and a **⋯** menu on each card. The menu holds the other actions: Rename, Duplicate, Map entities, Export and Delete, with the same rules as the rows. The tick box on a card adds it to the selection for Export.
+
+-   Click or tap a card to select it. Double-click or Enter opens it; Space selects it. Where an item has nothing to open (animations, theme presets), Enter selects it.
+-   On the **⋯** button, Enter, Space or the Down arrow open the menu. The arrow keys move, Escape closes it and focus returns to the button.
+-   The selected card has a dark border, an accent ring and a check mark, so it stands out in any theme and in forced-colours mode.
+-   If the cards cannot load, the rows are shown.
+
+A host with its own toolbar sets `toolbar = false`. The view then shows no search, kind tabs, source switch or button row, and no count. The host sets `filter` and calls `setKind`, `setSource`, `create`, `importFile`, `exportAll`, `exportSelected`, `selectAll` and `clearSelection`. The view reports what the toolbar may offer in the event `mc-library-state`. Messages, such as a failed rename, still show in the view.
+
 Saving or deleting an animation needs an admin user. Any signed-in user can read the animations, so cards play them on every dashboard.
 
 ## Use a saved icon in a card

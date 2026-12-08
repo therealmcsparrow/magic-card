@@ -1,5 +1,5 @@
-import { LitElement, html, css, nothing } from 'lit';
-import type { TemplateResult, PropertyValues } from 'lit';
+import { LitElement, html, css, nothing, adoptStyles } from 'lit';
+import type { TemplateResult, PropertyValues, CSSResultOrNative } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { editorTokens } from '../css/editor-system';
 import { button, defineUiKit, editorPrimitives, empty, field, kitCss, notice, row, seg } from '../ui-kit';
@@ -11,12 +11,14 @@ import type { ItemMeta, SavedIcon, SavedShape, SavedThemePreset } from '../contr
 import { IMAGES_MIN_CONTRACT_REVISION } from '../contracts/mcu-library-images';
 import type { ImageSummary } from '../contracts/mcu-library-images';
 import type { ThemePresetStore } from '../contracts/theme-editor';
-import { HOST_KINDS, LIBRARY_OPEN_EVENT } from '../contracts/preset-transfer';
-import type { ImageTransfer, ImageTransferText, LibraryListing, LibraryOpenDetail, LibrarySource, LibraryViewContext, TransferItem, TransferKind } from '../contracts/preset-transfer';
+import { HOST_KINDS, LIBRARY_OPEN_EVENT, LIBRARY_STATE_EVENT } from '../contracts/preset-transfer';
+import type { ImageTransfer, ImageTransferText, LibraryCard, LibraryCardMenuItem, LibraryCards, LibraryLayout, LibraryListing, LibraryOpenDetail, LibrarySource, LibraryStateDetail, LibraryViewApi, LibraryViewContext, TransferItem, TransferKind } from '../contracts/preset-transfer';
+import type { UiMenuElement } from '../contracts/ui-kit';
 import { SVG_EDITOR_CONTRACT_REVISION } from '../contracts/svg-editor';
 import { setI18nLocale } from '../i18n/runtime';
 import { count } from './count';
 import { loadImageTransfer } from './image-transfer-loader';
+import { loadLibraryCards } from './library-cards-loader';
 import { locale, t } from './i18n';
 import { loadMapStep } from './share-kit-loader';
 import './panel';
@@ -48,6 +50,23 @@ interface Hass extends LibraryHass {
 }
 type Source = 'mcu' | 'card';
 type Status = 'loading' | 'ok' | 'missing' | 'error';
+/** One thing a saved item can do; rows show them as icon buttons (`rowLabel` names the item), a card's "..." menu as text (`label`). */
+interface Act {
+  id: 'edit' | 'map' | 'duplicate' | 'rename' | 'export' | 'delete';
+  rowLabel: string;
+  label: string;
+  icon: string;
+  danger?: boolean;
+  run: () => void;
+}
+const PLACEHOLDER: Record<TransferKind, string> = { animation: 'mdi:motion-play-outline', shape: 'mdi:shape-outline', icon: 'mdi:star-four-points-outline', image: 'mdi:image-outline', theme: 'mdi:palette-outline', card: 'mdi:card-outline' };
+const ICON_PREVIEWS = 60;
+const ICON_PARALLEL = 4;
+const deepActive = (): HTMLElement | undefined => {
+  let a: Element | null = document.activeElement;
+  while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement;
+  return a && a !== document.body ? (a as HTMLElement) : undefined;
+};
 
 const SAVE_ANIM = 'magic_card_utils/save_animation';
 const DEL_ANIM = 'magic_card_utils/delete_animation';
@@ -86,7 +105,7 @@ function commandSource(): LibrarySource {
 }
 
 @customElement('mc-library-view')
-export class LibraryView extends LitElement {
+export class LibraryView extends LitElement implements LibraryViewApi {
   /** The Magic Card Utils panel gates on this (svg-editor contract), so the Library tab needs no SVG editor fetch. */
   static contractRevision = Math.max(SVG_EDITOR_CONTRACT_REVISION, IMAGES_MIN_CONTRACT_REVISION);
   /** The card editor opens the mapping step of a card through this (loads <mc-map-entities>). */
@@ -151,9 +170,23 @@ export class LibraryView extends LitElement {
   /** In 'mcu-panel': the id of the item the host shows in its inspector; that row is marked. */
   @property({ type: String }) selectedId = '';
 
+  /** `rows` (default) or `cards`: a responsive grid with Edit and a "..." menu on each card. The card markup is a lazy chunk; until it is there, or when it cannot load, the rows show. */
+  @property({ type: String }) layout: LibraryLayout = 'rows';
+  /** false: no kind tabs, source switch, search, button row or count; the host drives the view with `filter` and the methods and reads `mc-library-state`. Notices stay. */
+  @property({ converter: { fromAttribute: (v: string | null) => v !== 'false' && v !== '0' } }) toolbar = true;
+  /** The search text; the built-in search field writes it too. */
+  @property({ type: String }) filter = '';
+
   @state() private _kind: TransferKind = 'animation';
   @state() private _source: Source = 'mcu';
-  @state() private _q = '';
+  @state() private _cards?: LibraryCards;
+  @state() private _cardsFailed = false;
+  @state() private _menu?: { id: string; anchor: HTMLElement };
+  private _menuClosed = { id: '', at: 0 };
+  @state() private _icons = new Map<string, { box: string; d: string; d2?: string }>();
+  private _iconAsked = new Set<string>();
+  private _stateJson = '';
+  private _cardsBusy = false;
   @state() private _status: Status = 'loading';
   @state() private _rows: Row[] = [];
   @state() private _sel = new Set<string>();
@@ -190,6 +223,24 @@ export class LibraryView extends LitElement {
       setI18nLocale(this.hass as never);
       animLibrary().ensure(this.hass);
     }
+    if (changed.has('layout')) this._cardsFailed = false;
+    if (this.layout === 'cards' && !this._cards && !this._cardsFailed && !this._cardsBusy) this._loadCards();
+  }
+
+  private _loadCards(): void {
+    this._cardsBusy = true;
+    void loadLibraryCards().then((c) => {
+      this._cardsBusy = false;
+      if (c) {
+        adoptStyles(this.renderRoot as ShadowRoot, [...((LibraryView.styles as unknown[]).flat(Infinity) as CSSResultOrNative[]), c.styles]);
+        this._cards = c;
+      } else this._cardsFailed = true;
+    });
+  }
+
+  /** The card layout is showing. */
+  private get _cardsOn(): boolean {
+    return this.layout === 'cards' && !!this._cards;
   }
 
   protected updated(changed: PropertyValues): void {
@@ -205,6 +256,101 @@ export class LibraryView extends LitElement {
     }
     if (changed.has('hass') && !changed.get('hass') && this.hass) void this._load();
     if (changed.has('config') || changed.has('presets')) void this._load();
+    const menu = this._menu ? this.renderRoot.querySelector<UiMenuElement>('mc-ui-menu') : null;
+    if (menu && !menu.open) menu.show();
+    this._loadIcons();
+    this._emitState();
+  }
+
+  /** The list holds no path of a saved icon: a card reads it, a few at a time, once. */
+  private _loadIcons(): void {
+    if (!this._cardsOn || this._kind !== 'icon' || this._source !== 'mcu' || this._status !== 'ok') return;
+    const ids = this._shown().map((r) => r.id).slice(0, ICON_PREVIEWS).filter((id) => !this._iconAsked.has(id));
+    ids.forEach((id) => this._iconAsked.add(id));
+    const next = async (): Promise<void> => {
+      for (let id = ids.shift(); id; id = ids.shift()) {
+        const full = await this._src.getIcon(this.hass, id).catch(() => undefined);
+        if (full?.path) this._icons = new Map(this._icons).set(id, { box: full.view_box, d: full.path, ...(full.secondary_path ? { d2: full.secondary_path } : {}) });
+      }
+    };
+    for (let i = 0; i < ICON_PARALLEL; i++) void next();
+  }
+
+  private _shown(): Row[] {
+    const q = this.filter.trim().toLowerCase();
+    return this._rows.filter((r) => r.words.includes(q));
+  }
+
+  private _stateDetail(): LibraryStateDetail {
+    const shown = this._shown().length;
+    const can = this._admin && this._source === 'mcu' && this._status === 'ok';
+    const k = this._kind;
+    return {
+      kind: k,
+      kinds: [...this._kinds],
+      source: this._source,
+      status: this._status,
+      count: shown,
+      total: this._rows.length,
+      selectedCount: this._sel.size,
+      can: {
+        create: this._panelCtx && (k === 'icon' || k === 'shape' || (k === 'image' && can)),
+        importFile: can || (this.inline && k !== 'image'),
+        exportAll: shown > 0,
+        exportSelected: this._sel.size > 0,
+        source: k !== 'theme' && k !== 'image' && !this._panelCtx,
+      },
+    };
+  }
+
+  /** Tells a host with its own toolbar what the view shows; only when it changed. */
+  private _emitState(): void {
+    const detail = this._stateDetail();
+    const json = JSON.stringify(detail);
+    if (json === this._stateJson) return;
+    this._stateJson = json;
+    this.dispatchEvent(new CustomEvent<LibraryStateDetail>(LIBRARY_STATE_EVENT, { detail, bubbles: true, composed: true }));
+  }
+
+  // The host's own toolbar drives the view through these (LibraryViewApi).
+  setKind(kind: TransferKind): void {
+    if (this._kinds.includes(kind) && kind !== this._kind) this._go(kind, this._source);
+  }
+
+  setSource(source: Source): void {
+    if (this._stateDetail().can.source && source !== this._source) this._go(this._kind, source);
+  }
+
+  create(): boolean {
+    if (!this._stateDetail().can.create) return false;
+    this._open(this._kind as 'icon' | 'shape' | 'image');
+    return true;
+  }
+
+  importFile(opener?: HTMLElement): void {
+    if (!this._stateDetail().can.importFile) return;
+    this._opener = opener ?? deepActive();
+    this._panel = { mode: 'import' };
+  }
+
+  exportAll(opener?: HTMLElement): void {
+    if (!this._rows.length) return;
+    this._opener = opener ?? deepActive();
+    void this._export(this._rows.map((r) => r.id));
+  }
+
+  exportSelected(opener?: HTMLElement): void {
+    if (!this._sel.size) return;
+    this._opener = opener ?? deepActive();
+    void this._export([...this._sel]);
+  }
+
+  selectAll(): void {
+    this._sel = new Set(this._shown().map((r) => r.id));
+  }
+
+  clearSelection(): void {
+    this._sel = new Set();
   }
 
   private get _kinds(): readonly TransferKind[] {
@@ -292,7 +438,8 @@ export class LibraryView extends LitElement {
     this._source = kind === 'image' ? 'mcu' : source;
     this._sel = new Set();
     this._edit = undefined;
-    this._q = '';
+    this._menu = undefined;
+    if (this.toolbar) this.filter = '';
     this._msg = '';
     this._bad = false;
     this._status = 'loading';
@@ -360,8 +507,12 @@ export class LibraryView extends LitElement {
   }
 
   /** Focus must not fall to the page when a row button is pressed: put it on `q` inside the row once it is drawn. */
-  private _fr(id: string, q: string): void {
-    void this.updateComplete.then(() => (this.renderRoot as ShadowRoot).getElementById(`row-${id}-check`)?.closest('.row')?.querySelector<HTMLElement>(q)?.focus());
+  private _fr(id: string, q: string, cardQ = q): void {
+    void this.updateComplete.then(() => {
+      const root = this.renderRoot as ShadowRoot;
+      if (this._cardsOn) root.querySelector(`[data-card="${CSS.escape(id)}"]`)?.querySelector<HTMLElement>(cardQ)?.focus();
+      else root.getElementById(`row-${id}-check`)?.closest('.row')?.querySelector<HTMLElement>(q)?.focus();
+    });
   }
 
   private async _rename(r: Row, raw: string): Promise<void> {
@@ -384,7 +535,7 @@ export class LibraryView extends LitElement {
         await this._call({ type: k === 'icon' ? CMD.iconsSave : CMD.shapesSave, [key]: { ...rest(full as never), id: r.id, name }, base_updated_at: (full as SavedIcon).updated_at });
       }
       await this._after(t('transfer.library-view.renamed-to-name', { name }));
-      this._fr(r.id, '.acts button:nth-last-child(2)');
+      this._fr(r.id, '.acts button:nth-last-child(2)', '.more');
     } catch (e) {
       this._fail(e);
     }
@@ -438,17 +589,21 @@ export class LibraryView extends LitElement {
       else if (k === 'image') await this._ix!.remove(this.hass as never, r.id);
       else await this._call(k === 'icon' ? { type: CMD.iconsDelete, icon_id: r.id } : { type: CMD.shapesDelete, shape_id: r.id });
       await this._after(t('transfer.library-view.deleted-name', { name: r.name }));
-      // the row is gone: focus goes to the search field
-      void this.updateComplete.then(() => (this.renderRoot as ShadowRoot).getElementById('q')?.focus());
+      // the item is gone: focus goes to the search field; cards, or no toolbar, put it on the first item left
+      void this.updateComplete.then(() => {
+        const root = this.renderRoot as ShadowRoot;
+        const first = root.querySelector<HTMLElement>('[data-card], .row input, .row button');
+        (this._cardsOn ? (first ?? root.getElementById('q')) : (root.getElementById('q') ?? first))?.focus();
+      });
     } catch (e) {
       this._fail(e);
     }
   }
 
-  /** The rows as export items (selected rows, or all listed when none is selected). */
-  private async _export(): Promise<void> {
+  /** The rows as export items: those named, else the selected rows, or all listed when none is selected. */
+  private async _export(ids?: string[]): Promise<void> {
     const kind = this._kind;
-    const pick = this._rows.filter((r) => (this._sel.size ? this._sel.has(r.id) : true));
+    const pick = this._rows.filter((r) => (ids ? ids.includes(r.id) : this._sel.size ? this._sel.has(r.id) : true));
     const items: TransferItem[] = [];
     if (kind === 'image') {
       try {
@@ -520,9 +675,38 @@ export class LibraryView extends LitElement {
     this._panel = undefined;
   };
 
+  /** Kind tabs, source switch, search and the button row; a host with its own toolbar sets `toolbar` false. */
+  private _toolbar(shown: Row[], can: boolean, ask: (mode: 'import' | 'export', run?: () => void) => (e: MouseEvent) => void): TemplateResult {
+    return html`
+      ${this._kinds.length > 1 ? seg({ role: 'tablist', label: t('transfer.library-view.kind'), value: this._kind, items: this._kinds.map((k) => ({ value: k, label: LABEL(k) })), onChange: (k) => this._go(k, this._source) }) : nothing}
+      ${!this._stateDetail().can.source
+        ? nothing
+        : seg({
+            role: 'radiogroup',
+            label: t('transfer.library-view.source'),
+            value: this._source,
+            items: [
+              { value: 'mcu' as const, label: t('transfer.library-view.magic-card-utils') },
+              { value: 'card' as const, label: t('transfer.library-view.this-card') },
+            ],
+            onChange: (s) => this._go(this._kind, s),
+          })}
+      ${field({
+        id: 'q',
+        label: t('transfer.library-view.kind-2', { kind: this._kind }),
+        control: html`<div class="with-icon"><ha-icon icon="mdi:magnify"></ha-icon><input id="q" class="input" type="search" .value=${this.filter} @input=${(e: Event) => (this.filter = (e.target as HTMLInputElement).value)} /></div>`,
+      })}
+      <div class="bar">
+        ${button({ label: this._sel.size ? t('transfer.library-view.export-n-selected', { n: this._sel.size }) : this._kind === 'image' && this._ix ? this._word('export_all') : t('transfer.library-view.export-all'), icon: 'mdi:export-variant', disabled: !shown.length, onClick: (e) => ask('export', () => void this._export())(e) })}
+        ${this._panelCtx && (this._kind === 'icon' || this._kind === 'shape') ? button({ label: this._kind === 'icon' ? t('transfer.library-view.new-icon') : t('transfer.library-view.new-shape'), variant: 'primary', icon: 'mdi:plus', onClick: () => this._open(this._kind as 'icon' | 'shape') }) : nothing}
+        ${this._panelCtx && this._kind === 'image' && can ? button({ label: this._word('new'), variant: 'primary', icon: 'mdi:plus', onClick: () => this._open('image') }) : nothing}
+        ${can || (this.inline && this._kind !== 'image') ? button({ label: t('transfer.library-view.import'), icon: 'mdi:import', onClick: ask('import') }) : nothing}
+      </div>
+    `;
+  }
+
   render(): TemplateResult {
-    const q = this._q.trim().toLowerCase();
-    const shown = this._rows.filter((r) => r.words.includes(q));
+    const shown = this._shown();
     const can = this._admin && this._source === 'mcu' && this._status === 'ok';
     const p = this._panel;
     const ask = (mode: 'import' | 'export', run?: () => void) => (e: MouseEvent): void => {
@@ -532,33 +716,10 @@ export class LibraryView extends LitElement {
     };
     return html`
       <div class="wrap" lang=${locale()}>
-        ${this._kinds.length > 1 ? seg({ role: 'tablist', label: t('transfer.library-view.kind'), value: this._kind, items: this._kinds.map((k) => ({ value: k, label: LABEL(k) })), onChange: (k) => this._go(k, this._source) }) : nothing}
-        ${this._kind === 'theme' || this._kind === 'image' || this._panelCtx
-          ? nothing
-          : seg({
-              role: 'radiogroup',
-              label: t('transfer.library-view.source'),
-              value: this._source,
-              items: [
-                { value: 'mcu' as const, label: t('transfer.library-view.magic-card-utils') },
-                { value: 'card' as const, label: t('transfer.library-view.this-card') },
-              ],
-              onChange: (s) => this._go(this._kind, s),
-            })}
-        ${field({
-          id: 'q',
-          label: t('transfer.library-view.kind-2', { kind: this._kind }),
-          control: html`<div class="with-icon"><ha-icon icon="mdi:magnify"></ha-icon><input id="q" class="input" type="search" .value=${this._q} @input=${(e: Event) => (this._q = (e.target as HTMLInputElement).value)} /></div>`,
-        })}
-        <div class="bar">
-          ${button({ label: this._sel.size ? t('transfer.library-view.export-n-selected', { n: this._sel.size }) : this._kind === 'image' && this._ix ? this._word('export_all') : t('transfer.library-view.export-all'), icon: 'mdi:export-variant', disabled: !shown.length, onClick: (e) => ask('export', () => void this._export())(e) })}
-          ${this._panelCtx && (this._kind === 'icon' || this._kind === 'shape') ? button({ label: this._kind === 'icon' ? t('transfer.library-view.new-icon') : t('transfer.library-view.new-shape'), variant: 'primary', icon: 'mdi:plus', onClick: () => this._open(this._kind as 'icon' | 'shape') }) : nothing}
-          ${this._panelCtx && this._kind === 'image' && can ? button({ label: this._word('new'), variant: 'primary', icon: 'mdi:plus', onClick: () => this._open('image') }) : nothing}
-          ${can || (this.inline && this._kind !== 'image') ? button({ label: t('transfer.library-view.import'), icon: 'mdi:import', onClick: ask('import') }) : nothing}
-        </div>
+        ${this.toolbar ? this._toolbar(shown, can, ask) : nothing}
         ${this.inline && this._source === 'card' ? html`<p class="help">${t('transfer.library-view.imported-items-are-saved-in-this-card')}</p>` : nothing}
         ${this._msg ? notice({ tone: this._bad ? 'error' : 'success', text: this._msg, transient: true }) : nothing}
-        <div role="status" aria-live="polite" class="help">${this._msg ? '' : this._status === 'ok' ? count(shown.length, this._kind) : ''}</div>
+        ${this.toolbar ? html`<div role="status" aria-live="polite" class="help">${this._msg ? '' : this._status === 'ok' ? count(shown.length, this._kind) : ''}</div>` : nothing}
         ${this._body(shown, can)}
       </div>
       ${p
@@ -606,16 +767,22 @@ export class LibraryView extends LitElement {
         action: s === 'error' ? { label: t('transfer.library-view.try-again'), onClick: () => { this._src.reset(); void this._load(); } } : undefined,
       });
     }
-    if (!shown.length) return empty({ icon: 'mdi:tray-remove', title: this._q ? t('transfer.library-view.kind-3', { kind: this._kind, q: this._q }) : t('transfer.library-view.kind-4', { kind: this._kind }) });
+    if (!shown.length) return empty({ icon: 'mdi:tray-remove', title: this.filter ? t('transfer.library-view.kind-3', { kind: this._kind, q: this.filter }) : t('transfer.library-view.kind-4', { kind: this._kind }) });
+    if (this.layout === 'cards' && !this._cardsFailed) {
+      // the card markup is a lazy chunk; the rows wait for it rather than flash
+      if (!this._cards) return html`<p class="help">${t('transfer.library-view.loading')}</p>`;
+      return this._renderCards(shown, can, this._cards);
+    }
     return html`<div class="rows" role="list">${shown.map((r) => this._item(r, can))}</div>`;
   }
 
-  private _item(r: Row, can: boolean): TemplateResult {
+  /** What one item shows and can do, for the row and the card alike. */
+  private _parts(r: Row, can: boolean, card: boolean) {
     const e = this._edit?.id === r.id ? this._edit.kind : undefined;
     const set = (kind: 'rename' | 'delete' | 'duplicate' | undefined) => () => {
       const back = `.acts button:nth-last-child(${this._edit?.kind === 'delete' ? 1 : this._edit?.kind === 'duplicate' ? 3 : 2})`;
       this._edit = kind ? { id: r.id, kind } : undefined;
-      this._fr(r.id, kind ? (kind === 'delete' ? ':scope > button:last-child' : '.input') : back);
+      this._fr(r.id, kind ? (kind === 'delete' ? ':scope > button:last-child' : '.input') : back, kind ? (kind === 'delete' ? '.edit button:last-of-type' : '.input') : '.more');
     };
     const edit = this._panelCtx && !e && (this._kind === 'icon' || this._kind === 'shape' || this._kind === 'image');
     const image = this._kind === 'image' ? (r.src as ImageSummary) : undefined;
@@ -626,28 +793,48 @@ export class LibraryView extends LitElement {
         set(undefined)();
       }
     };
+    const x = this.rowExtra?.(this._kind, r.id);
+    const typed = (ev: Event): string => (ev.currentTarget as HTMLElement).closest('.row, .card')!.querySelector<HTMLInputElement>('.input')!.value;
+    const line = image && this._ix?.row(image);
+    const sub = line ? [r.id, line.meta].filter(Boolean).join(' · ') : x?.meta ? `${r.id} · ${x.meta}` : r.id;
+    const input = (aria: string, value: string, run: (v: string) => void) => html`<input class="input" aria-label=${aria} .value=${value} maxlength="80" @keydown=${keyed(run)} />`;
+    const field =
+      this._mapping?.id === r.id
+        ? html`<mc-map-entities .value=${this._mapping.data} .entities=${this._entityIds()} @mc-map-apply=${(ev: CustomEvent<{ data: unknown }>) => void this._mapSave(r, this._mapping!.item, ev.detail.data)} @mc-map-cancel=${() => (this._mapping = undefined)}></mc-map-entities>`
+        : e === 'rename'
+          ? input(t('transfer.library-view.new-name-for-name', { name: r.name }), r.name, (v) => void this._rename(r, v))
+          : e === 'duplicate'
+            ? input(this._word('copy_label', { name: r.name }), this._word('copy_name', { name: r.name }), (v) => void this._duplicate(r, v))
+            : undefined;
+    const trail =
+      e === 'rename' || e === 'duplicate'
+        ? html`${button({ label: e === 'rename' ? t('transfer.library-view.save') : this._word('create_copy'), size: 'sm', onClick: (ev) => void (e === 'rename' ? this._rename(r, typed(ev)) : this._duplicate(r, typed(ev))) })}${button({ label: t('transfer.library-view.cancel'), variant: 'text', size: 'sm', onClick: set(undefined) })}`
+        : e === 'delete'
+          ? html`<span class="help" role="alert">${this._kind === 'theme' ? t('transfer.library-view.delete-name-themes-you-applied-stay', { name: r.name }) : this._kind === 'image' ? this._word('delete_confirm', { name: r.name }) : t('transfer.library-view.delete-name-cards-that-use-it-keep-their', { name: r.name })}</span>
+                ${button({ label: t('transfer.library-view.delete'), variant: 'danger', size: 'sm', onClick: () => void this._delete(r) })}${button({ label: t('transfer.library-view.cancel'), variant: 'text', size: 'sm', onClick: set(undefined) })}`
+          : undefined;
+    const view = image && !this._admin;
+    const act = (id: Act['id'], rowLabel: string, label: string, icon: string, run: () => void, danger = false): Act => ({ id, rowLabel, label, icon, run, danger });
+    const acts: Act[] = [
+      ...(edit ? [act('edit', view ? this._word('view', { name: r.name }) : t('transfer.library-view.edit-name', { name: r.name }), view ? t('transfer.library-view.view') : t('transfer.library-view.edit'), view ? 'mdi:eye-outline' : 'mdi:pencil-outline', () => this._open(this._kind as 'icon' | 'shape' | 'image', r.id))] : []),
+      ...(can && !e && image?.bindings ? [act('map', t('transfer.library-view.map-entities-for-name', { name: r.name }), t('transfer.library-view.map-entities'), 'mdi:link-variant', () => void this._mapOpen(r))] : []),
+      ...(can && !e && image ? [act('duplicate', this._word('duplicate', { name: r.name }), t('transfer.library-view.duplicate'), 'mdi:content-copy', set('duplicate'))] : []),
+      ...(can && !e ? [act('rename', t('transfer.library-view.rename-name', { name: r.name }), t('transfer.library-view.rename'), 'mdi:rename-box', set('rename'))] : []),
+      // only a card's menu has room for Export; a row has the buttons above the list
+      ...(card && !e ? [act('export', t('transfer.library-view.export'), t('transfer.library-view.export'), 'mdi:export-variant', () => void this._export([r.id]))] : []),
+      ...(can && !e ? [act('delete', t('transfer.library-view.delete-name', { name: r.name }), t('transfer.library-view.delete'), 'mdi:delete-outline', set('delete'), true)] : []),
+    ];
+    return { e, set, image, sub, x, line, field, trail, acts };
+  }
 
+  private _item(r: Row, can: boolean): TemplateResult {
+    const { sub, x, line, field, trail, acts } = this._parts(r, can, false);
+    const thumb = line?.thumb ? html`<img class="thumb" src=${line.thumb} alt="" loading="lazy" />` : undefined;
     const check = {
       label: t('transfer.library-view.select-name', { name: r.name }),
       checked: this._sel.has(r.id),
-      onChange: (on: boolean) => {
-        const n = new Set(this._sel);
-        if (on) n.add(r.id);
-        else n.delete(r.id);
-        this._sel = n;
-      },
+      onChange: (on: boolean) => this._pick(r.id, on),
     };
-    const act = (label: string, icon: string, onClick: () => void, variant?: 'danger') => ({ label, icon, iconOnly: true as const, variant, onClick });
-    const x = this.rowExtra?.(this._kind, r.id);
-    const typed = (ev: Event): string => (ev.currentTarget as HTMLElement).closest('.row')!.querySelector<HTMLInputElement>('.input')!.value;
-    const line = image && this._ix?.row(image);
-    const thumb = line?.thumb ? html`<img class="thumb" src=${line.thumb} alt="" loading="lazy" />` : undefined;
-    const sub = line
-      ? [r.id, line.meta].filter(Boolean).join(' · ')
-      : x?.meta
-        ? `${r.id} · ${x.meta}`
-        : r.id;
-    const input = (aria: string, value: string, run: (v: string) => void) => html`<input class="input" aria-label=${aria} .value=${value} maxlength="80" @keydown=${keyed(run)} />`;
     return row({
       id: r.id,
       name: r.name,
@@ -655,29 +842,89 @@ export class LibraryView extends LitElement {
       lead: thumb ?? x?.thumb,
       check,
       selected: this._panelCtx && !!this.selectedId && this.selectedId === r.id,
-      content:
-        this._mapping?.id === r.id
-          ? html`<mc-map-entities .value=${this._mapping.data} .entities=${this._entityIds()} @mc-map-apply=${(ev: CustomEvent<{ data: unknown }>) => void this._mapSave(r, this._mapping!.item, ev.detail.data)} @mc-map-cancel=${() => (this._mapping = undefined)}></mc-map-entities>`
-          : e === 'rename'
-          ? input(t('transfer.library-view.new-name-for-name', { name: r.name }), r.name, (v) => void this._rename(r, v))
-          : e === 'duplicate'
-            ? input(this._word('copy_label', { name: r.name }), this._word('copy_name', { name: r.name }), (v) => void this._duplicate(r, v))
-            : this._panelCtx
-              ? html`<button type="button" class="name" aria-current=${this.selectedId === r.id ? 'true' : 'false'} @click=${() => void this._select(r)}><bdi>${r.name}</bdi><small>${sub}</small></button>`
-              : undefined,
-      actions: [
-        ...(edit ? [act(image && !this._admin ? this._word('view', { name: r.name }) : t('transfer.library-view.edit-name', { name: r.name }), image && !this._admin ? 'mdi:eye-outline' : 'mdi:pencil-outline', () => this._open(this._kind as 'icon' | 'shape' | 'image', r.id))] : []),
-        ...(can && !e && image?.bindings ? [act(t('transfer.library-view.map-entities-for-name', { name: r.name }), 'mdi:link-variant', () => void this._mapOpen(r))] : []),
-        ...(can && !e && image ? [act(this._word('duplicate', { name: r.name }), 'mdi:content-copy', set('duplicate'))] : []),
-        ...(can && !e ? [act(t('transfer.library-view.rename-name', { name: r.name }), 'mdi:rename-box', set('rename')), act(t('transfer.library-view.delete-name', { name: r.name }), 'mdi:delete-outline', set('delete'), 'danger')] : []),
-      ],
-      trail:
-        e === 'rename' || e === 'duplicate'
-          ? html`${button({ label: e === 'rename' ? t('transfer.library-view.save') : this._word('create_copy'), size: 'sm', onClick: (ev) => void (e === 'rename' ? this._rename(r, typed(ev)) : this._duplicate(r, typed(ev))) })}${button({ label: t('transfer.library-view.cancel'), variant: 'text', size: 'sm', onClick: set(undefined) })}`
-          : e === 'delete'
-            ? html`<span class="help" role="alert">${this._kind === 'theme' ? t('transfer.library-view.delete-name-themes-you-applied-stay', { name: r.name }) : this._kind === 'image' ? this._word('delete_confirm', { name: r.name }) : t('transfer.library-view.delete-name-cards-that-use-it-keep-their', { name: r.name })}</span>
-                ${button({ label: t('transfer.library-view.delete'), variant: 'danger', size: 'sm', onClick: () => void this._delete(r) })}${button({ label: t('transfer.library-view.cancel'), variant: 'text', size: 'sm', onClick: set(undefined) })}`
-            : undefined,
+      content: field ?? (this._panelCtx ? html`<button type="button" class="name" aria-current=${this.selectedId === r.id ? 'true' : 'false'} @click=${() => void this._select(r)}><bdi>${r.name}</bdi><small>${sub}</small></button>` : undefined),
+      actions: acts.map((a) => ({ label: a.rowLabel, icon: a.icon, iconOnly: true as const, variant: a.danger ? ('danger' as const) : undefined, onClick: a.run })),
+      trail,
+    });
+  }
+
+  private _pick(id: string, on: boolean): void {
+    const n = new Set(this._sel);
+    if (on) n.add(id);
+    else n.delete(id);
+    this._sel = n;
+  }
+
+  private _card(r: Row, can: boolean): LibraryCard {
+    const { image, sub, x, line, field, trail, acts, e } = this._parts(r, can, true);
+    const primary = acts.find((a) => a.id === 'edit');
+    const path = this._kind === 'icon' ? this._icons.get(r.id) : undefined;
+    const mapping = this._mapping?.id === r.id;
+    return {
+      id: r.id,
+      name: r.name,
+      sub,
+      preview: line?.thumb ? { src: line.thumb } : x?.thumb ? { node: x.thumb } : image?.thumb ? { src: image.thumb } : path ? { path } : undefined,
+      placeholder: PLACEHOLDER[this._kind],
+      selected: this._panelCtx && !!this.selectedId && this.selectedId === r.id,
+      picked: this._sel.has(r.id),
+      selectedLabel: t('transfer.library-view.selected'),
+      checkLabel: t('transfer.library-view.select-name', { name: r.name }),
+      moreLabel: t('transfer.library-view.more-actions-for-name', { name: r.name }),
+      primary: primary ? { label: primary.label, aria: primary.rowLabel } : undefined,
+      menu: acts.filter((a) => a.id !== 'edit').map(this._menuItem),
+      edit: e && !mapping ? html`${field}${trail}` : undefined,
+      wide: mapping ? field : undefined,
+    };
+  }
+
+  private _menuItem = (a: Act): LibraryCardMenuItem => ({ id: a.id, label: a.label, icon: a.icon, ...(a.danger ? { danger: true } : {}), ...(a.id === 'export' || a.id === 'delete' ? { separatorBefore: true } : {}) });
+
+  private _renderCards(shown: Row[], can: boolean, cards: LibraryCards): TemplateResult {
+    const byId = (id: string): Row | undefined => this._rows.find((r) => r.id === id);
+    const open = (id: string): void => {
+      const r = byId(id);
+      if (r) this._parts(r, can, true).acts.find((a) => a.id === 'edit')?.run();
+    };
+    const tap = (id: string): void => {
+      const r = byId(id);
+      if (!r) return;
+      if (this._panelCtx) void this._select(r);
+      else this._pick(id, !this._sel.has(id));
+    };
+    const m = this._menu;
+    const mr = m && byId(m.id);
+    return cards.render({
+      label: LABEL(this._kind),
+      cards: shown.map((r) => this._card(r, can)),
+      menu: m && mr ? { id: m.id, anchor: m.anchor, label: t('transfer.library-view.more-actions-for-name', { name: mr.name }), items: this._parts(mr, can, true).acts.filter((a) => a.id !== 'edit').map(this._menuItem) } : undefined,
+      on: {
+        tap,
+        // Enter or a double click opens; an item with nothing to open (animations, themes) is picked instead
+        open: (id) => {
+          const r = byId(id);
+          if (r) (this._parts(r, can, true).acts.some((a) => a.id === 'edit') ? open : tap)(id);
+        },
+        check: (id, on) => this._pick(id, on),
+        primary: open,
+        more: (id, anchor) => {
+          // the press on the button that closed the menu is not a second press that opens it again
+          if (this._menu?.id === id) this._menu = undefined;
+          else if (this._menuClosed.id !== id || Date.now() - this._menuClosed.at > 400) this._menu = { id, anchor };
+        },
+        pick: (id, item) => {
+          const r = byId(id);
+          this._menu = undefined;
+          if (!r) return;
+          // an export window hands focus back to the "..." button; the other items move focus on their own
+          this._opener = m?.anchor ?? this._opener;
+          this._parts(r, can, true).acts.find((a) => a.id === item)?.run();
+        },
+        close: (reason) => {
+          if (reason === 'outside' && this._menu) this._menuClosed = { id: this._menu.id, at: Date.now() };
+          this._menu = undefined;
+        },
+      },
     });
   }
 }

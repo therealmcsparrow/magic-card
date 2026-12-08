@@ -158,9 +158,9 @@
       "note": "Manifest of the hashed chunk file names, imported only after a chunk failed to load; 3,106 B measured with 34 chunks (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB, cap 4 KiB."
     },
     "magic-card-transfer.js": {
-      "raw": 77824,
-      "ceiling": 77824,
-      "note": "Preset transfer with the import allow-list and legal text. 75 KiB, measured 75,490 (Linux build)."
+      "raw": 88064,
+      "ceiling": 88064,
+      "note": "Preset transfer with the import allow-list and legal text, and the library view with its host toolbar API (contract preset-transfer 2.1.0). 86 KiB, measured 83,368 (Windows build, node 26) + 5 %, rounded up to 1 KiB."
     },
     "magic-card-share-kit.js": {
       "raw": 45056,
@@ -191,6 +191,11 @@
       "raw": 7168,
       "ceiling": 16384,
       "note": "Image side of the transfer panel and the library view: the image reader, the images_* calls, the row text and the image-only words. A child of the transfer chunk, no SVG sink. 7 KiB, measured 6,513 (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB. The contract ceiling is 16,384 B (IMAGE_TRANSFER_CHUNK_CEILING)."
+    },
+    "magic-card-library-cards.js": {
+      "raw": 8192,
+      "ceiling": 12288,
+      "note": "Card layout of the library view (contract preset-transfer 2.1.0): the grid, the cards and the menu hookup, no text of its own. A child of the transfer chunk, no SVG sink. 8 KiB, measured 7,737 (Windows build, node 26) + 5 %, rounded up to 1 KiB. The contract ceiling is 12,288 B (LIBRARY_CARDS_CHUNK_CEILING)."
     },
     "magic-card-image-tools.js": {
       "raw": 29696,
@@ -1524,6 +1529,18 @@
       "field": "/files/magic-card-theme-editor.js/ceiling",
       "from": 307456,
       "to": 317440
+    },
+    {
+      "id": "transfer-raw-77824-to-88064",
+      "field": "/files/magic-card-transfer.js/raw",
+      "from": 77824,
+      "to": 88064
+    },
+    {
+      "id": "transfer-ceiling-77824-to-88064",
+      "field": "/files/magic-card-transfer.js/ceiling",
+      "from": 77824,
+      "to": 88064
     }
   ]
 }

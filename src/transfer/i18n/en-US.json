@@ -263,6 +263,14 @@
     "text": "Deleted {name}.",
     "hash": "1f9ebcfd"
   },
+  "transfer.library-view.duplicate": {
+    "text": "Duplicate",
+    "hash": "02cdaabf"
+  },
+  "transfer.library-view.edit": {
+    "text": "Edit",
+    "hash": "464c4ffd"
+  },
   "transfer.library-view.edit-name": {
     "text": "Edit {name}",
     "hash": "2313fe21"
@@ -335,6 +343,10 @@
     "text": "Magic Card Utils",
     "hash": "b19971b3"
   },
+  "transfer.library-view.map-entities": {
+    "text": "Map entities",
+    "hash": "18d3b884"
+  },
   "transfer.library-view.map-entities-for-name": {
     "text": "Map entities for {name}",
     "hash": "4525b461"
@@ -346,6 +358,10 @@
   "transfer.library-view.maximise": {
     "text": "Maximize",
     "hash": "1c9fcada"
+  },
+  "transfer.library-view.more-actions-for-name": {
+    "text": "More actions for {name}",
+    "hash": "fa2c04db"
   },
   "transfer.library-view.move-window": {
     "text": "Move window",
@@ -371,6 +387,10 @@
     "text": "New shape",
     "hash": "02601748"
   },
+  "transfer.library-view.rename": {
+    "text": "Rename",
+    "hash": "3064d79a"
+  },
   "transfer.library-view.rename-name": {
     "text": "Rename {name}",
     "hash": "e84e258e"
@@ -394,6 +414,10 @@
   "transfer.library-view.select-name": {
     "text": "Select {name}",
     "hash": "cbe2f067"
+  },
+  "transfer.library-view.selected": {
+    "text": "Selected",
+    "hash": "57fd7a0c"
   },
   "transfer.library-view.shapes": {
     "text": "Shapes",
@@ -426,6 +450,10 @@
   "transfer.library-view.update-magic-card-utils-to-keep-theme": {
     "text": "Update Magic Card Utils to keep theme presets.",
     "hash": "d832ef2b"
+  },
+  "transfer.library-view.view": {
+    "text": "View",
+    "hash": "dcc839a4"
   },
   "transfer.library-view.your-account-can-use-the-library-but-not": {
     "text": "Your account can use the library but not change it. Ask an admin.",

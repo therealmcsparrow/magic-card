@@ -1,3 +1,4 @@
+import type { CSSResult, TemplateResult } from 'lit';
 import type { AnimationDoc } from '../anim-studio/model';
 import type { CustomShapeOptions } from './custom-shape';
 import type { ThemeDoc } from './theme-editor';
@@ -7,11 +8,11 @@ import type { SanitizeOptions, SvgImageApi } from './svg-image';
 import type { SvgCssResolve } from './svg-safety';
 import type { CardKeyLists, EntityPlaceholder, ShareKit, SharedCardConfig, StrictRuleId, ValueRefusal } from './share-kit';
 
-/** Contract: preset files (export / import) and the transfer chunk. Version 2.0.0 (TRANSFER_CONTRACT_VERSION). Kinds:
+/** Contract: preset files (export / import) and the transfer chunk. Version 2.1.0 (TRANSFER_CONTRACT_VERSION). Kinds:
  * animation, theme, shape, icon, image, card. Image code lives in the image-transfer child chunk (ImageReader), value
  * checks, entity placeholders and the card reader in the share-kit child chunk (ShareKit). */
 
-export const TRANSFER_CONTRACT_VERSION = '2.0.0';
+export const TRANSFER_CONTRACT_VERSION = '2.1.0';
 /** File format marker value written by this version; files of every 1.x format still read. */
 export const TRANSFER_FORMAT = '1.1';
 export const TRANSFER_MAJOR = 1;
@@ -20,8 +21,17 @@ export const TRANSFER_MARKER_KEY = 'magic_card_export';
 export const TRANSFER_CHUNK = 'transfer';
 export const TRANSFER_CHUNK_FILE = 'magic-card-transfer.js';
 /** Hard ceiling of the transfer chunk (codec, safe parse, validators, transfer panel, library view, svg-css loader). */
-export const TRANSFER_CHUNK_CEILING = 76_800; // 75 KiB
+export const TRANSFER_CHUNK_CEILING = 88_064; // 86 KiB
 export const LOAD_TIMEOUT_MS = 8000;
+
+export const LIBRARY_CARDS_CHUNK = 'library-cards';
+export const LIBRARY_CARDS_CHUNK_FILE = 'magic-card-library-cards.js';
+/** Hard ceiling of the library-cards chunk (card layout of <mc-library-view>: markup and styles, no text of its own). */
+export const LIBRARY_CARDS_CHUNK_CEILING = 12 * 1024;
+/** The one import() site of the library-cards chunk. */
+export const LIBRARY_CARDS_LOADER = 'src/transfer/library-cards-loader.ts';
+/** LibraryCards.revision the loader accepts. */
+export const LIBRARY_CARDS_REVISION = 1;
 
 export const IMAGE_TRANSFER_CHUNK = 'image-transfer';
 export const IMAGE_TRANSFER_CHUNK_FILE = 'magic-card-image-transfer.js';
@@ -183,6 +193,104 @@ export interface LibrarySource {
 
 /** Where <mc-library-view> runs. */
 export type LibraryViewContext = 'card-editor' | 'mcu-panel';
+/** `rows` (default): the checkbox list. `cards`: a responsive card grid with Edit and a "..." menu. */
+export type LibraryLayout = 'rows' | 'cards';
+/** Fired (bubbles, composed) when what a host's own toolbar shows changes; also once after the first render. */
+export const LIBRARY_STATE_EVENT = 'mc-library-state';
+export interface LibraryStateDetail {
+  kind: TransferKind;
+  /** The kinds the view offers; a host with `toolbar` false switches with setKind. */
+  kinds: TransferKind[];
+  /** 'card' is the card editor's "This card" list; setSource switches. */
+  source: 'mcu' | 'card';
+  status: 'loading' | 'ok' | 'missing' | 'error';
+  /** Items shown (after `filter`) and items listed. */
+  count: number;
+  total: number;
+  selectedCount: number;
+  can: {
+    /** create() opens New (panel context: icon, shape; image when saving is allowed). */
+    create: boolean;
+    importFile: boolean;
+    /** exportAll(): something is shown. */
+    exportAll: boolean;
+    exportSelected: boolean;
+    /** setSource: the card editor's Magic Card Utils / This card switch exists for this kind. */
+    source: boolean;
+  };
+}
+/** One entry of a card's "..." menu. */
+export interface LibraryCardMenuItem {
+  id: string;
+  label: string;
+  /** mdi icon name. */
+  icon: string;
+  danger?: boolean;
+  separatorBefore?: boolean;
+}
+/** One card of the card layout. Every text is already translated by the view. */
+export interface LibraryCard {
+  id: string;
+  name: string;
+  sub: string;
+  /** An image URL, a path drawn in `box`, or a host node; none = the `placeholder` icon. */
+  preview?: { src?: string; node?: unknown; path?: { box: string; d: string; d2?: string } };
+  placeholder: string;
+  selected: boolean;
+  picked: boolean;
+  selectedLabel: string;
+  checkLabel: string;
+  moreLabel: string;
+  primary?: { label: string; aria: string };
+  menu: LibraryCardMenuItem[];
+  /** Replaces the name and the buttons while the card is being renamed, copied or deleted. */
+  edit?: TemplateResult;
+  /** Fills the whole grid row (the entity mapping step). */
+  wide?: TemplateResult;
+}
+/** What the view hands LibraryCards.render. */
+export interface LibraryCardsView {
+  label: string;
+  cards: LibraryCard[];
+  menu?: { id: string; anchor: HTMLElement; label: string; items: LibraryCardMenuItem[] };
+  on: {
+    tap(id: string): void;
+    open(id: string): void;
+    check(id: string, on: boolean): void;
+    primary(id: string): void;
+    more(id: string, anchor: HTMLElement): void;
+    pick(id: string, item: string): void;
+    close(reason: string): void;
+  };
+}
+/** The entry of the library-cards chunk. */
+export interface LibraryCards {
+  revision: typeof LIBRARY_CARDS_REVISION;
+  styles: CSSResult;
+  render(view: LibraryCardsView): TemplateResult;
+}
+/**
+ * Members of <mc-library-view> added in 2.1.0. `toolbar` false: no search, kind tabs, source switch or button row;
+ * the host drives them with `filter` and these methods. Parts: card, card-selected, card-preview, card-check,
+ * card-name, card-sub, card-actions, card-primary, card-more.
+ */
+export interface LibraryViewApi {
+  layout: LibraryLayout;
+  /** Default true. */
+  toolbar: boolean;
+  /** Search text; the built-in search field writes it too. */
+  filter: string;
+  setKind(kind: TransferKind): void;
+  setSource(source: 'mcu' | 'card'): void;
+  /** Fires `mc-library-open` for a new item; false when `can.create` is false. */
+  create(): boolean;
+  /** Opens the import window; focus returns to `opener` (default: the focused element) when it closes. */
+  importFile(opener?: HTMLElement): void;
+  exportAll(opener?: HTMLElement): void;
+  exportSelected(opener?: HTMLElement): void;
+  selectAll(): void;
+  clearSelection(): void;
+}
 /** Fired by the library view in 'mcu-panel': New (no id) or Edit of an icon or shape. */
 export const LIBRARY_OPEN_EVENT = 'mc-library-open';
 export interface LibraryOpenDetail {
