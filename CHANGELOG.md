@@ -4,6 +4,13 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
+## 2026.12.02 (2026-12-08)
+
+Magic Card Utils 2026.12.02 uses the new card layout of the library view. Older Magic Card Utils versions keep working with this release.
+
+### Added
+-   **The library view can show cards, and can leave its toolbar to the host.** `<mc-library-view>` takes `layout = 'cards'` for a grid with a larger preview, the name, the id, an **Edit** button and a **⋯** menu per card (Rename, Duplicate, Map entities, Export, Delete), and `toolbar = false` to hide its search, tabs and buttons while the host drives it through `filter`, `setKind`, `setSource`, `create`, `importFile`, `exportAll`, `exportSelected`, `selectAll`, `clearSelection` and the event `mc-library-state`. The default stays the rows. The cards load as their own small file, and the rows show if it cannot load. Preset transfer contract 2.1.0; hosts that know 2.0.0 keep working. See [Cards or rows](documentation/magic-card-utils/README.md#cards-or-rows).
+
 ## 2026.12.01 (2026-12-04)
 
 Install Magic Card Utils 2026.12.01 first, then update Magic Card. This release also contains everything in 2026.11.11-beta.1 and 2026.11.11-beta.2 below.

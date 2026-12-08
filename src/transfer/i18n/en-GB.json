@@ -418,6 +418,16 @@
       "name": "The value that replaces name in the text."
     }
   },
+  "transfer.library-view.duplicate": {
+    "text": "Duplicate",
+    "note": "Entry in the more-actions menu of an image card; saves a copy under a new name. Verb.",
+    "max": 15
+  },
+  "transfer.library-view.edit": {
+    "text": "Edit",
+    "note": "Main button on a library card in the card layout; opens the item in its editor. Verb.",
+    "max": 12
+  },
   "transfer.library-view.edit-name": {
     "text": "Edit {name}",
     "note": "Accessible label for a row's edit button, read by screen readers. {name} is the item's name.",
@@ -528,6 +538,11 @@
     "note": "Product name of the companion add-on, used as the label of the storage source. Do not translate.",
     "max": 30
   },
+  "transfer.library-view.map-entities": {
+    "text": "Map entities",
+    "note": "Entry in the more-actions menu of an image card that has entity placeholders; opens the mapping step. Verb.",
+    "max": 25
+  },
   "transfer.library-view.map-entities-for-name": {
     "text": "Map entities for {name}",
     "note": "Tooltip and screen-reader name of the row button that opens the entity mapping step for one saved image. {name} is the image name.",
@@ -548,6 +563,14 @@
     "text": "Maximise",
     "note": "Button that enlarges the library window to fill the screen. Pairs with 'Restore size'. Verb.",
     "max": 15
+  },
+  "transfer.library-view.more-actions-for-name": {
+    "text": "More actions for {name}",
+    "note": "Accessible name of the three-dot button and of its menu on a library card. {name} is the item name.",
+    "max": 40,
+    "vars": {
+      "name": "The value that replaces name in the text."
+    }
   },
   "transfer.library-view.move-window": {
     "text": "Move window",
@@ -586,6 +609,11 @@
   "transfer.library-view.new-shape": {
     "text": "New shape",
     "note": "Button that opens the shape editor with an empty shape.",
+    "max": 15
+  },
+  "transfer.library-view.rename": {
+    "text": "Rename",
+    "note": "Entry in the more-actions menu of a library card; starts renaming the item. Verb.",
     "max": 15
   },
   "transfer.library-view.rename-name": {
@@ -627,6 +655,11 @@
       "name": "The value that replaces name in the text."
     }
   },
+  "transfer.library-view.selected": {
+    "text": "Selected",
+    "note": "Hidden text read by screen readers on the library card the host shows in its details pane.",
+    "max": 15
+  },
   "transfer.library-view.shapes": {
     "text": "Shapes",
     "note": "Tab name in the library window. Lists saved card shapes (plural noun).",
@@ -666,6 +699,11 @@
     "text": "Update Magic Card Utils to keep theme presets.",
     "note": "Hint in the library window's Theme presets tab when the installed add-on is too old. Same English as the panel hint. Keep the product name unchanged.",
     "max": 75
+  },
+  "transfer.library-view.view": {
+    "text": "View",
+    "note": "Main button on an image card in the card layout when the account cannot change images; opens the image read only. Verb.",
+    "max": 12
   },
   "transfer.library-view.your-account-can-use-the-library-but-not": {
     "text": "Your account can use the library but not change it. Ask an admin.",

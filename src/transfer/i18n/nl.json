@@ -263,6 +263,14 @@
     "text": "{name} verwijderd.",
     "hash": "1f9ebcfd"
   },
+  "transfer.library-view.duplicate": {
+    "text": "Dupliceren",
+    "hash": "02cdaabf"
+  },
+  "transfer.library-view.edit": {
+    "text": "Bewerken",
+    "hash": "464c4ffd"
+  },
   "transfer.library-view.edit-name": {
     "text": "{name} bewerken",
     "hash": "2313fe21"
@@ -335,6 +343,10 @@
     "text": "Magic Card Utils",
     "hash": "b19971b3"
   },
+  "transfer.library-view.map-entities": {
+    "text": "Entiteiten koppelen",
+    "hash": "18d3b884"
+  },
   "transfer.library-view.map-entities-for-name": {
     "text": "Entiteiten koppelen voor {name}",
     "hash": "4525b461"
@@ -346,6 +358,10 @@
   "transfer.library-view.maximise": {
     "text": "Maximaliseren",
     "hash": "1c9fcada"
+  },
+  "transfer.library-view.more-actions-for-name": {
+    "text": "Meer acties voor {name}",
+    "hash": "fa2c04db"
   },
   "transfer.library-view.move-window": {
     "text": "Venster verplaatsen",
@@ -371,6 +387,10 @@
     "text": "Nieuwe vorm",
     "hash": "02601748"
   },
+  "transfer.library-view.rename": {
+    "text": "Hernoemen",
+    "hash": "3064d79a"
+  },
   "transfer.library-view.rename-name": {
     "text": "{name} hernoemen",
     "hash": "e84e258e"
@@ -394,6 +414,10 @@
   "transfer.library-view.select-name": {
     "text": "{name} selecteren",
     "hash": "cbe2f067"
+  },
+  "transfer.library-view.selected": {
+    "text": "Geselecteerd",
+    "hash": "57fd7a0c"
   },
   "transfer.library-view.shapes": {
     "text": "Vormen",
@@ -426,6 +450,10 @@
   "transfer.library-view.update-magic-card-utils-to-keep-theme": {
     "text": "Werk Magic Card Utils bij om themapresets te bewaren.",
     "hash": "d832ef2b"
+  },
+  "transfer.library-view.view": {
+    "text": "Bekijken",
+    "hash": "dcc839a4"
   },
   "transfer.library-view.your-account-can-use-the-library-but-not": {
     "text": "Je account kan de bibliotheek gebruiken maar niet wijzigen. Vraag het een beheerder.",
