@@ -4,7 +4,9 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
-## Unreleased
+## 2026.12.03-beta.1 (2026-12-09)
+
+A pre-release. Magic Card Utils 2026.12.02 works with it.
 
 ### Changed
 -   **The card resizes in the sections view.** Home Assistant's Layout tab no longer warns that the card doesn't fully support resizing. A card without `grid_options` now starts half the section wide (6 of 12 columns) instead of full width, and stays as tall as its content. If you want a card full width again, set its width in the Layout tab or add `grid_options: { columns: full }`. With a fixed number of rows, the card fills its cell, its content stays at the top and anything that doesn't fit is cut off. The smallest size is 3 columns by 1 row. The studio's preview width for the sections view follows the same default. See [Home Assistant layout keys](documentation/card/card-options.md#home-assistant-layout-keys).
