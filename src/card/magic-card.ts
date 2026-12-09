@@ -648,17 +648,19 @@ export class MagicCard extends LitElement {
   }
 
   /**
-   * Sections view: HA merges these with the user's own `grid_options` (the user's win). Nothing for
-   * a normal card (HA's defaults, as before); a live pop-up is one auto-height full-width cell that
-   * the card then takes out of the flow (see PopupController).
+   * Sections view: HA merges these with the user's own `grid_options` (the user's win). A normal card
+   * starts half wide with its content's height; a fixed size from the Layout tab stretches the card to
+   * the cell and clips what does not fit. A live pop-up is one auto-height full-width cell that the
+   * card then takes out of the flow (see PopupController). An empty object would make HA's Layout tab
+   * warn that the card does not support resizing.
    */
   getGridOptions(): Record<string, unknown> {
-    return this._popupHidden ? { columns: 'full', rows: 'auto', min_rows: 0 } : {};
+    return this._popupHidden ? { columns: 'full', rows: 'auto', min_rows: 0 } : { columns: 6, rows: 'auto', min_columns: 3, min_rows: 1 };
   }
 
-  /** Older HA (before getGridOptions). */
+  /** Older HA (before getGridOptions): 4 columns per section. */
   getLayoutOptions(): Record<string, unknown> {
-    return this._popupHidden ? { grid_columns: 'full', grid_rows: 'auto', grid_min_rows: 0 } : {};
+    return this._popupHidden ? { grid_columns: 'full', grid_rows: 'auto', grid_min_rows: 0 } : { grid_columns: 2, grid_rows: 'auto', grid_min_columns: 1, grid_min_rows: 1 };
   }
 
   connectedCallback(): void {

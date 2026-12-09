@@ -1,4 +1,6 @@
 import { t, m, type MessageIndex } from '../i18n';
+import { isPopupEnabled } from '../../utils/popup';
+import type { PopupConfig } from '../../types';
 // Which dashboard view the card sits in, and how wide the studio canvas should be to match.
 // Pure helpers; the view comes from the page URL.
 
@@ -9,7 +11,7 @@ export interface DetectedView {
   kind: ViewKind;
   /** Why the view is unknown: the label's right-hand text. */
   reason: string;
-  /** Sections: the card's `grid_options.columns` of HA's 12, when set. */
+  /** Sections: the card's `grid_options.columns` of HA's 12, else the card's default of 6 (none for a pop-up). */
   columns?: number;
   /** Sections: how many section columns wide the section is (1 when unknown). */
   span?: number;
@@ -74,7 +76,7 @@ export function detectView(lovelace: unknown, pathname: string, cardConfig?: Rec
   if (type === 'sections') {
     const grid = cardConfig?.grid_options as { columns?: unknown } | undefined;
     const c = grid?.columns;
-    const columns = c === 'full' ? 12 : typeof c === 'number' && c >= 1 && c <= 12 ? Math.round(c) : undefined;
+    const columns = c === 'full' ? 12 : typeof c === 'number' && c >= 1 && c <= 12 ? Math.round(c) : isPopupEnabled(cardConfig?.popup as PopupConfig | undefined) ? undefined : 6;
     return { kind: 'sections', reason: '', columns, span: 1 };
   }
   if (type === 'sidebar') {

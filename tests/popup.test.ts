@@ -153,9 +153,10 @@ describe('pop-up card on a dashboard', () => {
     expect(el.shadowRoot!.querySelector('ha-card')).not.toBeNull();
   });
 
-  it('a normal card keeps HA\'s default size options', async () => {
+  it('a normal card offers resizable size options (half wide, auto height)', async () => {
     const el = await mount(config());
-    expect(el.getGridOptions()).toEqual({});
+    expect(el.getGridOptions()).toEqual({ columns: 6, rows: 'auto', min_columns: 3, min_rows: 1 });
+    expect((el as unknown as { getLayoutOptions(): object }).getLayoutOptions()).toEqual({ grid_columns: 2, grid_rows: 'auto', grid_min_columns: 1, grid_min_rows: 1 });
     expect(el.getCardSize()).toBe(1);
     expect(dialog(el)).toBeNull();
   });

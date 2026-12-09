@@ -1183,7 +1183,7 @@ Looks list the author's name or GitHub username and a licence. That is public in
     -   A saved icon appears as a one-colour silhouette in Home Assistant's own cards.
     -   A new icon appears in Home Assistant's icon picker after you reload the page.
     -   The Home Assistant companion apps are not verified with the editors and the new features yet.
--   Sections view: the card supplies no fixed size, so the Layout tab of the card (`grid_options`) controls its columns and rows as usual. A live pop-up asks for a full-width, auto-height cell with no minimum rows and takes itself out of the flow. The older `layout_options` are supported as well.
+-   Sections view: a new card is half the section wide and as tall as its content. The Layout tab of the card (`grid_options`) resizes it as usual, down to 3 columns and 1 row. With a fixed height, the card fills its cell, the content stays at the top and anything that doesn't fit is cut off. A live pop-up asks for a full-width, auto-height cell with no minimum rows and takes itself out of the flow. The older `layout_options` are supported as well.
 -   The `grid_options`, `layout_options`, `visibility` and `view_layout` keys that Home Assistant stores in the card config are kept when you edit the card or link it to a template.
 
 ### Older Android tablets
