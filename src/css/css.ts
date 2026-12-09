@@ -19,12 +19,16 @@ const SHRINKING_ROOTS = ['.mc-horizontal', '.mc-vertical', '.mc-gauge'].join(', 
 /*  MAGIC CARD STYLES                                                  */
 /* ================================================================== */
 const magicCardLocalStyles = css`
+  /* A fixed-size grid cell (sections Layout tab): the card fills it, content stays at the top and
+     what does not fit is clipped. In an auto-height place both heights resolve to the content. */
   :host {
     display: block;
     box-sizing: border-box;
+    height: 100%;
   }
 
   ha-card {
+    box-sizing: border-box;
     overflow: hidden;
     height: 100%;
   }
@@ -37,9 +41,6 @@ const magicCardLocalStyles = css`
   }
 
   /* Failure notice (mc-fail): ha-card scrolls, the card keeps its grid cell. */
-  :host([mc-fail]) {
-    height: 100%;
-  }
   :host([mc-fail]) ha-card {
     display: flex;
     flex-direction: column;

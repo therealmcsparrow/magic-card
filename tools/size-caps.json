@@ -48,7 +48,7 @@
     ],
     "br": {
       "quality": 11,
-      "cap": 65152,
+      "cap": 65280,
       "measured": 64507
     }
   },
@@ -1541,6 +1541,12 @@
       "field": "/files/magic-card-transfer.js/ceiling",
       "from": 77824,
       "to": 88064
+    },
+    {
+      "id": "entry-br-cap-65152-to-65280",
+      "field": "/entry/br/cap",
+      "from": 65152,
+      "to": 65280
     }
   ]
 }

@@ -178,6 +178,8 @@ grid_options:
 
 These keys belong to one card on one dashboard, so they are never saved into a template or taken from one.
 
+In the sections view, a card without `grid_options` is 6 of the 12 columns wide and as tall as its content. The Layout tab can make it as narrow as 3 columns and as short as 1 row. When you give it a fixed number of rows, the card's background fills the whole cell and the content stays at the top. Content that doesn't fit is cut off, so make the card taller or the content smaller. A `card_height` larger than the cell still wins and lets the card overflow its cell.
+
 A card in pop-up mode tells the sections view to give it a full-width, auto-height cell, which it then takes out of the layout. Your own `grid_options` win over that.
 
 ## Example
