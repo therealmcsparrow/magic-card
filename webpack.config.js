@@ -107,9 +107,9 @@ const build = (kind, isProduction) => {
     module: {
       rules: [
         {
-          // keep import.meta.url as written (it is the entry's own URL at run time, not the source path)
+          // keep import.meta.url and new URL(..., import.meta.url) as written (the entry's own URL at run time, not the source path)
           test: /\.ts$/,
-          parser: { importMeta: false },
+          parser: { importMeta: false, url: false },
         },
         {
           test: /\.ts$/,
