@@ -4,6 +4,15 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
+## 2026.12.03 (2026-12-15)
+
+Install Magic Card Utils 2026.12.03 with it. This release also contains everything in 2026.12.03-beta.1 below.
+
+### Changed
+-   **Markdown modules use marked 18.4.0.** It fixes two cases where very long lines of text took far too long to parse, and a few smaller parsing errors. The markdown file that loads with these modules is about 8 KB bigger.
+-   **Dependency updates.** The build tools (webpack, eslint, prettier, vitest, terser and others) and the release workflow are on their latest versions.
+-   **The README's Marketplace steps search for Magic Card first.** Adding it by its link is still described for when the search doesn't find it.
+
 ## 2026.12.03-beta.1 (2026-12-09)
 
 A pre-release. Magic Card Utils 2026.12.02 works with it.
