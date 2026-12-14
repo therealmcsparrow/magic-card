@@ -148,9 +148,9 @@
       "note": "71 KiB: measured 69,155 plus a margin. Ceiling 81,920."
     },
     "magic-card-markdown.js": {
-      "raw": 57600,
-      "ceiling": 57600,
-      "note": "56.25 KiB, sized for the style allow-list tokenizer."
+      "raw": 66560,
+      "ceiling": 66560,
+      "note": "65 KiB, sized for the style allow-list tokenizer and marked 18.4.0 (65,581 B measured on the Linux build)."
     },
     "magic-card-manifest.js": {
       "raw": 4096,
@@ -1547,6 +1547,18 @@
       "field": "/entry/br/cap",
       "from": 65152,
       "to": 65280
+    },
+    {
+      "id": "markdown-raw-57600-to-66560",
+      "field": "/files/magic-card-markdown.js/raw",
+      "from": 57600,
+      "to": 66560
+    },
+    {
+      "id": "markdown-ceiling-57600-to-66560",
+      "field": "/files/magic-card-markdown.js/ceiling",
+      "from": 57600,
+      "to": 66560
     }
   ]
 }
