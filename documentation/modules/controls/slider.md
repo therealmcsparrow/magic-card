@@ -20,6 +20,8 @@ A slider for an entity's numeric value. What it sets depends on the entity's dom
 | Max | `max` | number | the entity's maximum | Narrows the range. |
 | Step | `step` | number above 0 | the entity's step | The step. |
 | Show value | `show_value` | boolean | `true` | Shows the value next to the slider. `false` hides it. |
+| Decimals | `decimals` | 0 to 6 | from the step | Rounds the shown value. Also used for the value and the min and max labels of a slider look. See [Number format](../../yaml/value-syntax.md#number-format). |
+| Minimum digits | `min_digits` | 1 to 10 | off | Pads the whole-number part with zeros, so 5 shows as 005. |
 | Direction | `direction` | `horizontal`, `vertical` | `horizontal` | Orientation. |
 | Slider color | `slider_color` | colour, or an entity colour | design text colour, else theme primary | Colour of the slider. See [Entity colours](#entity-colours). |
 | Track color | `track_color` | colour, or an entity colour | design `background`, else the default track | Colour of the track. See [Entity colours](#entity-colours). |
@@ -163,6 +165,7 @@ The track and fill are clipped to the shape. The handle stays on the track and i
 
 - Stops outside Min and Max are ignored.
 - A label shows up to 8 characters on the card. The full text is in the editor and for screen readers.
+- A stop label can be a [Jinja template](../../yaml/value-syntax.md#jinja-templates). The card renders it first, then cuts the result to 8 characters.
 - Home and End go to the first and last stop.
 
 ### Big fill
@@ -234,4 +237,11 @@ Any other domain or attribute is read-only: the slider shows the numeric value b
   entity: light.desk
   attribute: color_temp_kelvin
   direction: vertical
+```
+
+```yaml
+- type: slider
+  entity: input_number.volume
+  decimals: 1
+  min_digits: 2
 ```

@@ -10,6 +10,7 @@ import {
   renderColorField,
 } from '../../../utils/form-utils';
 import { renderColorRangesField } from '../../components/color-ranges-field';
+import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
@@ -37,7 +38,7 @@ export const barEditor: ModuleEditor = {
         })}
         ${renderToggleField(t('card-editor.bar-editor.show-value'), c.show_value !== false, (v) => onChange({ ...c, show_value: v }), 'show_value', syncCtx)}
         ${c.show_value !== false
-          ? renderNumberField(t('card-editor.bar-editor.decimals'), c.decimals, (v) => onChange({ ...c, decimals: Number.isFinite(v) ? v : undefined }), { min: 0, max: 6, optional: true, placeholder: t('card-editor.bar-editor.automatic') }, 'decimals', syncCtx)
+          ? renderNumberFormatFields(c, (p) => onChange(Object.fromEntries(Object.entries({ ...c, ...p }).filter(([, v]) => v !== undefined)) as BarModuleConfig), syncCtx)
           : nothing}
         ${renderSelectField(
           t('card-editor.bar-editor.direction'),

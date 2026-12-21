@@ -12,25 +12,28 @@ export const COMMON_MODULE_KEYS: readonly string[] = [
 /** Keys of modules that draw a main icon through renderIcon(). */
 const ICON_FX = ['icon_fx', 'icon_on', 'icon_off', 'svg'] as const;
 
+/** Number format keys shared by every module that shows an entity number. */
+const NUMBER_FORMAT = ['decimals', 'min_digits'] as const;
+
 /**
  * The keys each module type reads besides the common ones (editor only: Replace with… keeps the old
  * module's value for a key the new type lists, and drops the rest).
  */
 const KEYS = {
-  text: ['text', 'use_template', 'use_entity', 'entity_display'],
+  text: ['text', 'use_template', 'use_entity', 'entity_display', ...NUMBER_FORMAT],
   icon: ['icon', 'size', 'icon_color', 'use_entity_icon', 'use_entity_color', ...ICON_FX],
-  info: ['prefix', 'suffix', 'show_name', 'show_state', 'show_unit', 'secondary_info', 'show_icon', 'icon', ...ICON_FX],
+  info: ['prefix', 'suffix', 'show_name', 'show_state', 'show_unit', 'secondary_info', 'show_icon', 'icon', ...NUMBER_FORMAT, ...ICON_FX],
   image: ['image', 'entity_picture', 'aspect_ratio', 'fit'],
   markdown: ['content'],
-  bar: ['min', 'max', 'severity', 'decimals', 'bar_height', 'bar_color', 'bar_background', 'show_value', 'direction'],
-  graphs: ['hours_to_show', 'points_per_hour', 'line_color', 'line_width', 'fill', 'fill_color', 'show_points', 'show_labels', 'height'],
+  bar: ['min', 'max', 'severity', ...NUMBER_FORMAT, 'bar_height', 'bar_color', 'bar_background', 'show_value', 'direction'],
+  graphs: ['hours_to_show', 'points_per_hour', 'line_color', 'line_width', 'fill', 'fill_color', 'show_points', 'show_labels', 'height', ...NUMBER_FORMAT],
   camera: ['aspect_ratio', 'camera_view', 'refresh_interval', 'show_controls'],
-  button: ['label', 'icon', 'show_state', 'use_entity_icon', 'use_entity_color', 'button_style', ...ICON_FX],
-  slider: ['show_value', 'min', 'max', 'step', 'slider_color', 'track_color', 'direction', ...SLIDER_LOOK_KEYS],
-  spinbox: ['min', 'max', 'step'],
+  button: ['label', 'icon', 'show_state', 'use_entity_icon', 'use_entity_color', 'button_style', ...NUMBER_FORMAT, ...ICON_FX],
+  slider: ['show_value', 'min', 'max', 'step', 'slider_color', 'track_color', 'direction', ...NUMBER_FORMAT, ...SLIDER_LOOK_KEYS],
+  spinbox: ['min', 'max', 'step', ...NUMBER_FORMAT],
   dropdown: ['options'],
   light: ['icon', 'show_brightness', 'show_color_temp', 'show_color', 'show_effect', 'compact', ...ICON_FX],
-  gauge: ['min', 'max', 'severity', 'needle', 'show_name', 'show_unit', 'decimals', 'gauge_style'],
+  gauge: ['min', 'max', 'severity', 'needle', 'show_name', 'show_unit', ...NUMBER_FORMAT, 'gauge_style'],
   horizontal: ['modules', 'gap', 'align', 'justify', 'share_entity'],
   vertical: ['modules', 'gap', 'align', 'justify', 'share_entity'],
   row: ['columns', 'layout', 'column_widths', 'gap', 'padding', 'share_entity'],

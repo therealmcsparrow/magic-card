@@ -39,6 +39,27 @@ A few keys take a plain number of pixels:
 
 Keys such as `min`, `max`, `step`, `decimals`, `dots`, `intensity` take numbers. Numeric strings (`"100"`) are read as numbers in rings, flows, icon effects and animations.
 
+### Number format
+
+Modules that show a number from an entity's state or attribute take two keys: `decimals` and `min_digits`. These are the info, text (with Use entity), button (with Show state), bar, gauge, slider, spinbox and graphs modules, the slider look, and flows with `label: value`.
+
+| Key | Values | Effect |
+| --- | --- | --- |
+| `decimals` | 0 to 6 in the editor | Rounds to this many decimals, in your number format. Empty keeps Home Assistant's own precision. |
+| `min_digits` | 1 to 10 | Pads the whole-number part with zeros: 5 shows as 005 and -5 as -005. Empty or 1 adds no zeros. |
+
+-   `min_digits` on its own keeps the number of decimals Home Assistant shows.
+-   Setting `min_digits` turns thousands separators off.
+-   A state that is not a number (`on`, `unavailable`, text) is shown unchanged.
+-   The slider look's value and its min and max labels follow the slider's `decimals` and `min_digits`.
+
+```yaml
+- type: info
+  entity: sensor.outdoor_temperature
+  decimals: 1
+  min_digits: 3      # 5.25 shows as 005.3
+```
+
 A `design` value can be a string or a number. A number gets the unit the key needs: `px` for lengths (`padding`, `margin`, `width`, `font_size`, `border_width`, `gap` and the per-side keys), `s` for `transition_duration`, `transition_delay`, `animation_duration` and `animation_delay`, and `%` for `border_length`. Every other key takes the number as it is: `opacity: 0.8`, `font_weight: 600`, `z_index: 2`, `flex_grow: 1`, `line_height: 1.4`. Quoted numbers (`"0.8"`) still work and are written as they are.
 
 Booleans are `true` and `false`. A module toggle that is on for a new module from the editor is also on when the key is missing, for example `show_value` on a bar, `fill` on a graph, `needle` on a gauge, `show_date` on a clock, `show_temperature` and `animated_icons` on a weather module, `pagination` on a slider layout. Set it to `false` to turn it off. Toggles that start off stay off when missing (`show_state` on a button, `show_seconds` on a clock, `show_color` on a light). The `info` module shows name and state when both `show_name` and `show_state` are missing; with only one of them set, the other is off. [Modules](../modules/README.md) lists each module's keys.
@@ -124,15 +145,23 @@ Jinja is read in these places only:
 | Where | Key | Notes |
 | --- | --- | --- |
 | `text` module | `text` with `use_template: true` | Only when the text contains `{{`, `{%` or `{#`. Errors show inline as "Template error: ...". Empty while pending. |
+| `info` module | `prefix`, `suffix` | `entity` is the module's entity, `card_entity` the card's. |
+| `button` module | `label` | As above. |
+| `tabs` module | `tabs[].label` | As above. |
+| `dropdown` module | `options[].label` | As above. |
+| Pop-up | `popup.title` | As above. |
+| Slider look | `stops[].label` | Rendered first, then cut to 8 characters. |
 | `markdown` module | `content` | Markdown with Jinja. With `entity` set, the variable `entity` holds the entity id (`{{ states(entity) }}`); with `attribute` also set, `attribute_name` holds the attribute. |
 | Display conditions, conditional design, conditional appearance | `template` | Met when the result is `true`, `yes`, `on`, `enable` or a non-zero number |
-| Flows | `label_template` with `label: template` | Shows nothing until it has a result |
+| Flows | `label_template` with `label: template` | Shows nothing until it has a result. `entity` is the flow's entity. |
 
-Templates are not read anywhere else: not in design values, icons, labels, entity ids or actions. The card-level `template` key is a Magic Card template name, not Jinja.
+Templates are not read anywhere else: not in style, colour, size, entity or action fields. The card-level `template` key is a Magic Card template name, not Jinja.
+
+In the fields that show text, a template shows nothing while Home Assistant renders it. Without a connection (for example in the studio canvas) the raw text shows. A template error shows a short "Template error" notice where the card can show markup, and nothing in plain-text spots such as a dropdown option or a stop label. Text without Jinja opens no subscription. Each different template on a card is one more subscription, so many templated labels cost Home Assistant a little more work.
 
 The markdown module also fills the old placeholders `{{ state }}`, `{{ attribute }}` and `{{ entity }}` from its entity. With only those placeholders in the content, they are filled in the browser without a server call.
 
-A template condition is not met while its result is pending or when the template fails. Without a websocket connection (editor thumbnails), text and markdown show the raw text.
+A template condition is not met while its result is pending or when the template fails. Without a websocket connection (editor thumbnails), templated text shows the raw text.
 
 ## ids
 

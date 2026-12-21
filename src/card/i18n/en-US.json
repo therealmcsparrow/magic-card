@@ -175,6 +175,10 @@
     "text": "Loading card...",
     "hash": "838af343"
   },
+  "card.display-text.template-error": {
+    "text": "Template error: {error}",
+    "hash": "3dcf33da"
+  },
   "card.forecast-module.day-n": {
     "text": "Day {n}",
     "hash": "192106af"
@@ -302,10 +306,6 @@
   "card.text-module.entity-is-required": {
     "text": "Entity is required",
     "hash": "2aed30df"
-  },
-  "card.text-module.template-error-error": {
-    "text": "Template error: {error}",
-    "hash": "3dcf33da"
   },
   "card.text-module.template-is-required": {
     "text": "Template is required",

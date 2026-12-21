@@ -175,6 +175,10 @@
     "text": "Kaart laden...",
     "hash": "838af343"
   },
+  "card.display-text.template-error": {
+    "text": "Templatefout: {error}",
+    "hash": "3dcf33da"
+  },
   "card.forecast-module.day-n": {
     "text": "Dag {n}",
     "hash": "192106af"
@@ -302,10 +306,6 @@
   "card.text-module.entity-is-required": {
     "text": "Een entiteit is verplicht",
     "hash": "2aed30df"
-  },
-  "card.text-module.template-error-error": {
-    "text": "Templatefout: {error}",
-    "hash": "3dcf33da"
   },
   "card.text-module.template-is-required": {
     "text": "Een template is verplicht",

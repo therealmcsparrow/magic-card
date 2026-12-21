@@ -5,6 +5,7 @@ import { runServiceCall, ServiceCall } from '../../utils/entity-control';
 import { selectValue } from '../../utils/select-value';
 import { stopControlEvent } from '../../utils/slider-track';
 import { entityDisplayName } from '../../utils/entity-value';
+import { displayString } from '../../utils/display-text';
 import { t } from './i18n';
 import { adapterFor, normalizeOptions, validOptions, type DropdownOption, type SelectAdapter } from './dropdown-options';
 
@@ -32,7 +33,7 @@ export class DropdownView implements ModuleView {
     // Custom options relabel / pick from the entity's options; without an entity they are a static list.
     let options: Array<DropdownOption & { disabled?: boolean }>;
     if (custom.length) {
-      options = custom.map((o) => ({ ...o, disabled: !!stateObj && (!ad || !valid.includes(o.value)) }));
+      options = custom.map((o) => ({ ...o, label: displayString(o.label, c.entity), disabled: !!stateObj && (!ad || !valid.includes(o.value)) }));
     } else if (stateObj && ad) {
       options = valid.map((v) => ({ label: this._optionLabel(hass, stateObj, ad, v), value: v }));
     } else {

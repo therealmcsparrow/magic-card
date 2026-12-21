@@ -15,7 +15,7 @@ A button with an icon, a label and optionally the entity's state. What it does i
 | Label | Key | Type / values | Default | Effect |
 | --- | --- | --- | --- | --- |
 | Entity | `entity` | entity id | none | The entity for state, icon, colour and actions. |
-| Label | `label` | string | `Button` | The button text. |
+| Label | `label` | string | `Button` | The button text. A Jinja template works here. |
 | Use entity icon | `use_entity_icon` | boolean | `false` | Uses the entity's icon as Home Assistant picks it. Only shown with an entity. |
 | Icon | `icon` | icon name | none | The icon. Hidden while Use entity icon is on. `svg` draws your own SVG. |
 | Icon effects | `icon_fx`, `icon_on`, `icon_off`, `svg` | | none | See [Icon effects](../../icon-effects/README.md). |
@@ -23,10 +23,14 @@ A button with an icon, a label and optionally the entity's state. What it does i
 | Button style | `button_style` | `default`, `outline`, `flat`, `icon-only` | `default` | The look. Icon only hides the label and shows it as a tooltip. |
 | Show state | `show_state` | boolean | `false` | Shows the state next to the label. |
 | Attribute | `attribute` | attribute name | none | With Show state: shows this attribute instead of the state. |
+| Decimals | `decimals` | 0 to 6 | the entity's display precision | With Show state: rounds the shown number. See [Number format](../../yaml/value-syntax.md#number-format). |
+| Minimum digits | `min_digits` | 1 to 10 | off | With Show state: pads the whole-number part with zeros, so 5 shows as 005. |
 
 Without `icon` the button shows no icon, unless `icon_on` or `icon_off` gives one for the current state.
 
-The state and attribute are formatted by Home Assistant, with the unit.
+The state and attribute are formatted by Home Assistant, with the unit. Decimals and Minimum digits change this for a number.
+
+The label can be a [Jinja template](../../yaml/value-syntax.md#jinja-templates). `entity` is the button's entity and `card_entity` is the card's. The tooltip and the accessible name use the rendered text.
 
 ## Icon and text
 
@@ -86,6 +90,7 @@ After that the actions are yours to change. A button without actions does nothin
   use_entity_color: true
   show_state: true
   attribute: brightness
+  decimals: 0
   button_style: outline
   actions:
     tap_action:

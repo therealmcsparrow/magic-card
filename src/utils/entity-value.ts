@@ -1,4 +1,4 @@
-import type { HassEntity, HomeAssistant } from '../types';
+import type { HassEntity, HomeAssistant, NumberFormat } from '../types';
 import { numberLocale } from './locale-format';
 
 /** One part of a formatted value, like HA's formatEntityStateToParts (value / unit / literal). */
@@ -42,11 +42,15 @@ export function entityNumber(stateObj: HassEntity | undefined, attribute?: strin
   return Number.isFinite(n) ? n : undefined;
 }
 
-/** A number with exactly `decimals` decimals in the user's number format. */
-export function formatFixed(hass: HomeAssistant | undefined, value: number, decimals: number): string {
+/** A number with exactly `decimals` decimals in the user's number format, zero-padded to `minDigits` integer digits. */
+export function formatFixed(hass: HomeAssistant | undefined, value: number, decimals: number, minDigits?: number): string {
   const d = Math.max(0, Math.min(10, Math.round(decimals)));
   const opts: Intl.NumberFormatOptions = { minimumFractionDigits: d, maximumFractionDigits: d };
   if (hass?.locale?.number_format === 'none') opts.useGrouping = false;
+  if (Number(minDigits) > 1) {
+    opts.minimumIntegerDigits = Math.min(10, Math.round(Number(minDigits)));
+    opts.useGrouping = false;
+  }
   try {
     return new Intl.NumberFormat(hass ? numberLocale(hass) : undefined, opts).format(value);
   } catch {
@@ -76,7 +80,7 @@ export function formatEntityValue(
   hass: HomeAssistant | undefined,
   stateObj: HassEntity,
   attribute?: string,
-  opts: { decimals?: number } = {},
+  opts: NumberFormat = {},
 ): FormattedValue {
   const h = hass as PartsHass | undefined;
   let out: FormattedValue | undefined;
@@ -106,14 +110,22 @@ export function formatEntityValue(
       out = { value: text, unit: '', text };
     }
   }
-  const n = opts.decimals !== undefined && opts.decimals !== null && Number.isFinite(Number(opts.decimals))
-    ? entityNumber(stateObj, attribute)
-    : undefined;
+  const given = opts.decimals !== undefined && opts.decimals !== null && Number.isFinite(Number(opts.decimals));
+  const n = given || Number(opts.min_digits) > 1 ? entityNumber(stateObj, attribute) : undefined;
   if (n !== undefined) {
-    const value = formatFixed(hass, n, Number(opts.decimals));
+    const value = formatFixed(hass, n, given ? Number(opts.decimals) : shownDecimals(hass, stateObj, attribute, out.value), opts.min_digits);
     out = { value, unit: out.unit, text: joinUnit(value, out.unit) };
   }
   return out;
+}
+
+/** Fraction digits HA shows for the value (locale separator); the raw value's when HA gave no text. */
+function shownDecimals(hass: HomeAssistant | undefined, stateObj: HassEntity, attribute: string | undefined, shown: string): number {
+  const raw = String((attribute ? stateObj.attributes?.[attribute] : stateObj.state) ?? '');
+  if (shown === raw) return raw.split('.')[1]?.length ?? 0;
+  const sep = new Intl.NumberFormat(hass ? numberLocale(hass) : undefined).formatToParts(1.1).find((p) => p.type === 'decimal')?.value;
+  const rest = sep ? shown.split(sep)[1] : undefined;
+  return rest ? (/^\d+/.exec(rest)?.[0].length ?? 0) : 0;
 }
 
 /** The entity's display name: HA's formatEntityName when present, else friendly_name, else the id. */

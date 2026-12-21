@@ -4,6 +4,15 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
+## Unreleased
+
+### Added
+-   **Decimals and Minimum digits for numbers.** The info, text (with Use entity), button (with Show state), bar, gauge, slider, spinbox and graphs modules, the slider look and flow value labels take `decimals` (0 to 6 in the editor) and `min_digits` (1 to 10). Decimals rounds a state or attribute. Minimum digits pads the whole-number part with zeros, so 5 shows as 005 and -5 as -005. Minimum digits alone keeps Home Assistant's own precision, and it turns thousands separators off. A state that is not a number is shown unchanged. Bar and gauge already had Decimals and gain Minimum digits. See [Number format](documentation/yaml/value-syntax.md#number-format). (#119)
+-   **Jinja templates in the text the card shows.** Info prefix and suffix, button label, tab labels, dropdown option labels, the pop-up title and slider look stop labels now render Jinja, as the text module already did. The flow label template now gets `entity`, the flow's entity. A templated field is empty while Home Assistant renders it, shows its raw text without a connection (for example in the studio canvas), and shows a short "Template error" notice where the card can show markup. Style, colour, size, entity and action fields do not read Jinja. See [Jinja templates](documentation/yaml/value-syntax.md#jinja-templates). (#119)
+
+### Changed
+-   **The text module passes `entity` and `card_entity` to its template.** Earlier versions needed the entity id written out in the template.
+
 ## 2026.12.03 (2026-12-15)
 
 Install Magic Card Utils 2026.12.03 with it. This release also contains everything in 2026.12.03-beta.1 below.

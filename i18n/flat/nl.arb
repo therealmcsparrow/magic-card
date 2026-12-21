@@ -11167,13 +11167,6 @@
     "x-max-length": 15,
     "x-source-hash": "1d289028"
   },
-  "card-editor.bar-editor.automatic": "Automatisch",
-  "@card-editor.bar-editor.automatic": {
-    "description": "Dropdown option meaning the bar picks its colour or range by itself from the entity. Max 15 characters.",
-    "source_text": "Automatic",
-    "x-max-length": 15,
-    "x-source-hash": "d461a493"
-  },
   "card-editor.bar-editor.bar-background": "Achtergrond van de balk",
   "@card-editor.bar-editor.bar-background": {
     "description": "Label of the colour picker for the empty track behind the filled part of the bar. Max 25 characters.",
@@ -11201,13 +11194,6 @@
     "source_text": "Colour ranges",
     "x-max-length": 25,
     "x-source-hash": "8de38687"
-  },
-  "card-editor.bar-editor.decimals": "Decimalen",
-  "@card-editor.bar-editor.decimals": {
-    "description": "Label of the number field for how many digits after the decimal point the value shows. Max 15 characters.",
-    "source_text": "Decimals",
-    "x-max-length": 15,
-    "x-source-hash": "74672912"
   },
   "card-editor.bar-editor.direction": "Richting",
   "@card-editor.bar-editor.direction": {
@@ -15619,26 +15605,12 @@
     "x-max-length": 15,
     "x-source-hash": "1d289028"
   },
-  "card-editor.gauge-editor.automatic": "Automatisch",
-  "@card-editor.gauge-editor.automatic": {
-    "description": "Option that lets the gauge choose its own colour or range instead of a fixed setting. Max 15 characters.",
-    "source_text": "Automatic",
-    "x-max-length": 15,
-    "x-source-hash": "d461a493"
-  },
   "card-editor.gauge-editor.colour-ranges": "Kleurbereiken",
   "@card-editor.gauge-editor.colour-ranges": {
     "description": "Heading of the list that maps value ranges to gauge colours. Max 25 characters.",
     "source_text": "Colour ranges",
     "x-max-length": 25,
     "x-source-hash": "8de38687"
-  },
-  "card-editor.gauge-editor.decimals": "Decimalen",
-  "@card-editor.gauge-editor.decimals": {
-    "description": "Label of the field for how many decimal places the gauge value shows. Max 15 characters.",
-    "source_text": "Decimals",
-    "x-max-length": 15,
-    "x-source-hash": "74672912"
   },
   "card-editor.gauge-editor.entity": "Entiteit",
   "@card-editor.gauge-editor.entity": {
@@ -18437,6 +18409,41 @@
     "source_text": "Search modules",
     "x-max-length": 25,
     "x-source-hash": "a67f6147"
+  },
+  "card-editor.number-format.automatic": "Automatisch",
+  "@card-editor.number-format.automatic": {
+    "description": "Placeholder of the Decimals field meaning the number keeps its natural number of decimals. Max 15 characters.",
+    "source_text": "Automatic",
+    "x-max-length": 15,
+    "x-source-hash": "d461a493"
+  },
+  "card-editor.number-format.decimals": "Decimalen",
+  "@card-editor.number-format.decimals": {
+    "description": "Label of the field that sets how many decimals a number shows. Max 15 characters.",
+    "source_text": "Decimals",
+    "x-max-length": 15,
+    "x-source-hash": "74672912"
+  },
+  "card-editor.number-format.min-digits": "Minimaal aantal cijfers",
+  "@card-editor.number-format.min-digits": {
+    "description": "Label of the field that sets the least number of digits before the decimal point, padded with zeros. Max 25 characters.",
+    "source_text": "Minimum digits",
+    "x-max-length": 25,
+    "x-source-hash": "37646f0c"
+  },
+  "card-editor.number-format.min-digits-help": "Vult het getal aan met nullen: 5 wordt dan 005.",
+  "@card-editor.number-format.min-digits-help": {
+    "description": "Help line under the Minimum digits field; the example shows 5 padded to three digits. Max 60 characters.",
+    "source_text": "Pads the number with zeros, so 5 shows as 005.",
+    "x-max-length": 60,
+    "x-source-hash": "188bced0"
+  },
+  "card-editor.number-format.off": "Uit",
+  "@card-editor.number-format.off": {
+    "description": "Placeholder of the Minimum digits field meaning no zero padding is applied. Max 10 characters.",
+    "source_text": "Off",
+    "x-max-length": 10,
+    "x-source-hash": "ca7981b4"
   },
   "card-editor.pane-editor.card-settings": "Kaartinstellingen",
   "@card-editor.pane-editor.card-settings": {
@@ -23091,6 +23098,13 @@
     "x-max-length": 25,
     "x-source-hash": "838af343"
   },
+  "card.display-text.template-error": "Templatefout: {error}",
+  "@card.display-text.template-error": {
+    "description": "Error in a text shown by the card. Template here is a Home Assistant Jinja text template. {error} is a technical message and is not translated. {error}: The value that replaces error in the text. Max 40 characters.",
+    "source_text": "Template error: {error}",
+    "x-max-length": 40,
+    "x-source-hash": "3dcf33da"
+  },
   "card.forecast-module.day-n": "Dag {n}",
   "@card.forecast-module.day-n": {
     "description": "Placeholder label for a forecast day in the editor preview. {n} is the day number, starting at 1. {n}: The value that replaces n in the text. Max 15 characters.",
@@ -23314,13 +23328,6 @@
     "source_text": "Entity is required",
     "x-max-length": 30,
     "x-source-hash": "2aed30df"
-  },
-  "card.text-module.template-error-error": "Templatefout: {error}",
-  "@card.text-module.template-error-error": {
-    "description": "Error in a text module. Template here is a Home Assistant Jinja text template. {error} is a technical message and is not translated. {error}: The value that replaces error in the text. Max 40 characters.",
-    "source_text": "Template error: {error}",
-    "x-max-length": 40,
-    "x-source-hash": "3dcf33da"
   },
   "card.text-module.template-is-required": "Een template is verplicht",
   "@card.text-module.template-is-required": {
@@ -56225,6 +56232,20 @@
     "x-max-length": 25,
     "x-source-hash": "1f9ebcfd"
   },
+  "transfer.library-view.duplicate": "Dupliceren",
+  "@transfer.library-view.duplicate": {
+    "description": "Entry in the more-actions menu of an image card; saves a copy under a new name. Verb. Max 15 characters.",
+    "source_text": "Duplicate",
+    "x-max-length": 15,
+    "x-source-hash": "02cdaabf"
+  },
+  "transfer.library-view.edit": "Bewerken",
+  "@transfer.library-view.edit": {
+    "description": "Main button on a library card in the card layout; opens the item in its editor. Verb. Max 12 characters.",
+    "source_text": "Edit",
+    "x-max-length": 12,
+    "x-source-hash": "464c4ffd"
+  },
   "transfer.library-view.edit-name": "{name} bewerken",
   "@transfer.library-view.edit-name": {
     "description": "Accessible label for a row's edit button, read by screen readers. {name} is the item's name. {name}: The value that replaces name in the text. Max 20 characters.",
@@ -56351,6 +56372,13 @@
     "x-max-length": 30,
     "x-source-hash": "b19971b3"
   },
+  "transfer.library-view.map-entities": "Entiteiten koppelen",
+  "@transfer.library-view.map-entities": {
+    "description": "Entry in the more-actions menu of an image card that has entity placeholders; opens the mapping step. Verb. Max 25 characters.",
+    "source_text": "Map entities",
+    "x-max-length": 25,
+    "x-source-hash": "18d3b884"
+  },
   "transfer.library-view.map-entities-for-name": "Entiteiten koppelen voor {name}",
   "@transfer.library-view.map-entities-for-name": {
     "description": "Tooltip and screen-reader name of the row button that opens the entity mapping step for one saved image. {name} is the image name. {name}: The name of the saved image. Max 45 characters.",
@@ -56371,6 +56399,13 @@
     "source_text": "Maximise",
     "x-max-length": 15,
     "x-source-hash": "1c9fcada"
+  },
+  "transfer.library-view.more-actions-for-name": "Meer acties voor {name}",
+  "@transfer.library-view.more-actions-for-name": {
+    "description": "Accessible name of the three-dot button and of its menu on a library card. {name} is the item name. {name}: The value that replaces name in the text. Max 40 characters.",
+    "source_text": "More actions for {name}",
+    "x-max-length": 40,
+    "x-source-hash": "fa2c04db"
   },
   "transfer.library-view.move-window": "Venster verplaatsen",
   "@transfer.library-view.move-window": {
@@ -56414,6 +56449,13 @@
     "x-max-length": 15,
     "x-source-hash": "02601748"
   },
+  "transfer.library-view.rename": "Hernoemen",
+  "@transfer.library-view.rename": {
+    "description": "Entry in the more-actions menu of a library card; starts renaming the item. Verb. Max 15 characters.",
+    "source_text": "Rename",
+    "x-max-length": 15,
+    "x-source-hash": "3064d79a"
+  },
   "transfer.library-view.rename-name": "{name} hernoemen",
   "@transfer.library-view.rename-name": {
     "description": "Accessible label for a row's rename button, read by screen readers. {name} is the item's name. {name}: The value that replaces name in the text. Max 25 characters.",
@@ -56455,6 +56497,13 @@
     "source_text": "Select {name}",
     "x-max-length": 25,
     "x-source-hash": "cbe2f067"
+  },
+  "transfer.library-view.selected": "Geselecteerd",
+  "@transfer.library-view.selected": {
+    "description": "Hidden text read by screen readers on the library card the host shows in its details pane. Max 15 characters.",
+    "source_text": "Selected",
+    "x-max-length": 15,
+    "x-source-hash": "57fd7a0c"
   },
   "transfer.library-view.shapes": "Vormen",
   "@transfer.library-view.shapes": {
@@ -56511,6 +56560,13 @@
     "source_text": "Update Magic Card Utils to keep theme presets.",
     "x-max-length": 75,
     "x-source-hash": "d832ef2b"
+  },
+  "transfer.library-view.view": "Bekijken",
+  "@transfer.library-view.view": {
+    "description": "Main button on an image card in the card layout when the account cannot change images; opens the image read only. Verb. Max 12 characters.",
+    "source_text": "View",
+    "x-max-length": 12,
+    "x-source-hash": "dcc839a4"
   },
   "transfer.library-view.your-account-can-use-the-library-but-not": "Je account kan de bibliotheek gebruiken maar niet wijzigen. Vraag het een beheerder.",
   "@transfer.library-view.your-account-can-use-the-library-but-not": {

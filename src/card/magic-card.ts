@@ -69,7 +69,8 @@ import { templatesIfLoaded } from './templates-seam';
 import { ConfigValidator } from '../services/config-validator';
 import { ConditionsService } from '../services/conditions-service';
 import { collectDependencies, CardDependencies } from '../services/card-dependencies';
-import { hasJinja, TemplateController, templateResultToString } from '../services/template-controller';
+import { TemplateController } from '../services/template-controller';
+import { displayString } from '../utils/display-text';
 import { SubscriptionController } from '../services/subscription-controller';
 import { MediaResolver } from '../services/media-resolver';
 import { mediaCssImage } from '../utils/media';
@@ -1130,7 +1131,7 @@ export class MagicCard extends LitElement {
           </ha-card>
         `
       : nothing;
-    const label = config.popup?.title?.trim() || config.name || t('card.magic-card.pop-up');
+    const label = displayString(config.popup?.title?.trim()) || config.name || t('card.magic-card.pop-up');
     const dialog = popupCtl.renderDialog(surface, label, titleId, resolved.border_radius);
     if (popupHere) return dialog;
     // in an editor the card stays inline, marked as a pop-up
@@ -1189,22 +1190,12 @@ export class MagicCard extends LitElement {
       this._lookWait = true;
       lazyChunks['flow-look'].whenReady(() => this.requestUpdate());
     }
-    return mod.api.resolveCardFlows(c, this._resolvedConfig ?? this._config ?? c, this.hass, (template) =>
-      hasJinja(template) ? (this._templates.get(template).status === 'ok' ? this._templateText(template) : '') : template,
-    );
+    return mod.api.resolveCardFlows(c, this._resolvedConfig ?? this._config ?? c, this.hass, displayString);
   }
   private _flowsWait = false;
   private _flowsReady = (): void => {
     if (this.isConnected) this.requestUpdate();
   };
-
-  /** A template's current text: the raw text without Jinja or without a connection; '' while pending / on error. */
-  private _templateText(template: string): string {
-    if (!hasJinja(template)) return template;
-    const state = this._templates.get(template);
-    if (state.status === 'ok') return templateResultToString(state.result);
-    return state.status === 'unavailable' ? template : '';
-  }
 
   private _resolveCardAppearance(c: MagicCardConfig): MagicCardConfig {
     const rules = c.conditional_appearance;
@@ -1792,7 +1783,7 @@ export class MagicCard extends LitElement {
   }
 
   private _getActionLabel(mod: CardModule): string {
-    const customLabel = (mod.label as string | undefined) || (mod.name as string | undefined);
+    const customLabel = displayString(mod.label || mod.name, mod.entity as string | undefined);
     return customLabel ? t('card.magic-card.activate-name', { name: customLabel }) : t('card.magic-card.activate-type-module', { type: mod.type });
   }
 

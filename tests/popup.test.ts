@@ -4,6 +4,8 @@ import type { MagicCardConfig, PopupConfig } from '../src/types';
 import { isValidPopupHash, normalizePopupHash } from '../src/utils/popup-hash';
 import { SwipeTracker, backdropOpacity, hashMatches, popupStyleVars, triggerFired } from '../src/utils/popup-run';
 import { popupCoordinator } from '../src/card/popup-coordinator';
+import { clearTemplateCache } from '../src/services/template-controller';
+import { fakeConnection, makeHass } from './helpers/fake-hass';
 import { CARD_SYNC_KEYS, mergeTemplateWithOverrides } from '../src/services/template-merge';
 
 type Card = HTMLElement & {
@@ -398,5 +400,31 @@ describe('pop-up ID error text', () => {
     expect(host.querySelector('p.help.error')?.textContent).toBe('Use letters, digits, - and _ only (no spaces).');
     render(renderActionConfig({ action: 'popup', hash: 'kitchen' } as never, () => {}), host);
     expect(host.querySelector('p.help.error')).toBeNull();
+  });
+});
+
+describe('pop-up title templates', () => {
+  it('renders a Jinja title and uses it as the dialog name', async () => {
+    clearTemplateCache();
+    const fc = fakeConnection({ "{{ states('sensor.room') }} room": 'Kitchen room' });
+    const hass = makeHass({}, { connection: fc.connection });
+    const el = await mount(config({ enabled: true, hash: 'kitchen', title: "{{ states('sensor.room') }} room" }), { hass });
+    navigate('kitchen');
+    await settle(el);
+    await wait(80);
+    await settle(el);
+    const h2 = el.shadowRoot!.querySelector('.mc-popup-title')!;
+    expect(h2.textContent!.trim()).toBe('Kitchen room');
+    expect(dialog(el)!.getAttribute('aria-labelledby')).toBe(h2.id);
+  });
+
+  it('a plain title opens no subscription', async () => {
+    clearTemplateCache();
+    const fc = fakeConnection({});
+    const el = await mount(config({ enabled: true, hash: 'kitchen', title: 'Kitchen' }), { hass: makeHass({}, { connection: fc.connection }) });
+    navigate('kitchen');
+    await settle(el);
+    expect(el.shadowRoot!.querySelector('.mc-popup-title')!.textContent!.trim()).toBe('Kitchen');
+    expect(fc.subscribeMessage).not.toHaveBeenCalled();
   });
 });

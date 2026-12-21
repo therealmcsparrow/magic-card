@@ -7,6 +7,7 @@ import {
   renderSelectField,
   renderNumberField,
 } from '../../../utils/form-utils';
+import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { renderColorRangesField } from '../../components/color-ranges-field';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
@@ -40,8 +41,7 @@ export const gaugeEditor: ModuleEditor = {
         ${renderToggleField(t('card-editor.gauge-editor.show-needle'), c.needle !== false, (v) => onChange({ ...c, needle: v }), 'needle', syncCtx)}
         ${renderToggleField(t('card-editor.gauge-editor.show-name'), c.show_name !== false, (v) => onChange({ ...c, show_name: v }), 'show_name', syncCtx)}
         ${renderToggleField(t('card-editor.gauge-editor.show-unit'), c.show_unit !== false, (v) => onChange({ ...c, show_unit: v }), 'show_unit', syncCtx)}
-        ${renderNumberField(t('card-editor.gauge-editor.decimals'), c.decimals, (v) => onChange({ ...c, decimals: Number.isFinite(v) ? v : undefined }),
-          { min: 0, max: 6, optional: true, placeholder: t('card-editor.gauge-editor.automatic') }, 'decimals', syncCtx)}
+        ${renderNumberFormatFields(c, (patch) => onChange({ ...c, ...patch }), syncCtx)}
         ${renderColorRangesField(t('card-editor.gauge-editor.colour-ranges'), c.severity, (v) => onChange({ ...c, severity: v }), {
           min: c.min ?? 0, max: c.max ?? 100, propertyName: 'severity', syncCtx,
           help: t('card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest'),

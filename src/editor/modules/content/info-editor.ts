@@ -10,6 +10,7 @@ import {
 import { entityIcon } from '../../../utils/entity-icon';
 import { infoToggles } from '../../../modules/content/info-module';
 import { renderIconFxEditor } from '../../components/icon-fx-editor';
+import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
@@ -45,6 +46,9 @@ export const infoEditor: ModuleEditor = {
               allowStateIcons: !!eid,
               syncCtx,
             })
+          : nothing}
+        ${shown.state
+          ? renderNumberFormatFields(c, (p) => onChange(Object.fromEntries(Object.entries({ ...c, ...p }).filter(([, v]) => v !== undefined)) as InfoModuleConfig), syncCtx)
           : nothing}
         ${renderTextField(t('card-editor.info-editor.prefix'), c.prefix, (v) => onChange({ ...c, prefix: v }), 'prefix', syncCtx)}
         ${renderTextField(t('card-editor.info-editor.suffix'), c.suffix, (v) => onChange({ ...c, suffix: v }), 'suffix', syncCtx)}

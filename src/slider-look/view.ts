@@ -116,11 +116,11 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const step = ctrl?.step ?? c.step ?? 1;
   const range = max - min;
   const value = ctrl ? pendingValue(key, ctrl.value) ?? ctrl.value : undefined;
-  const fmt = (v: number) => (ctrl ? formatControlValue(hass, ctrl, v) : String(v));
+  const fmt = (v: number) => (ctrl ? formatControlValue(hass, ctrl, v, c) : String(v));
   const valueText = ctrl && value !== undefined
     ? fmt(value)
     : stateObj
-      ? formatEntityValue(hass, stateObj).text
+      ? formatEntityValue(hass, stateObj, undefined, c).text
       : '';
   const name = (stateObj ? entityDisplayName(hass, stateObj) : t('card.view.slider')).slice(0, MAX_NAME);
   const frac = value === undefined || range <= 0 ? 0 : Math.max(0, Math.min(1, (value - min) / range));
@@ -128,7 +128,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   st.text = valueText;
 
   // ── stops, snapping and the spoken value
-  const stops = stopsIn(look, min, max);
+  const stops = stopsIn(look, min, max, c.entity);
   const snapping = look.snap && stops.length > 0;
   const onStop = value === undefined ? undefined : stops.find((s) => Math.abs(s.value - value) < 1e-9);
   const spoken = onStop?.label ? `${onStop.label}, ${valueText}` : valueText;

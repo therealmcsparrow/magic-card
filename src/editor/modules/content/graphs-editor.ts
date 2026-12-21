@@ -4,6 +4,7 @@ import type { GraphsModuleConfig } from '../../../types';
 import { renderNumberField, renderToggleField, renderAttributeField, renderColorField, renderFieldHint } from '../../../utils/form-utils';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
 
 export const graphsEditor: ModuleEditor = {
@@ -24,6 +25,7 @@ export const graphsEditor: ModuleEditor = {
         ${renderNumberField(t('card-editor.graphs-editor.points-per-hour'), c.points_per_hour, (v) => onChange({ ...c, points_per_hour: Number.isFinite(v) && v > 0 ? v : undefined }),
           { min: 0.1, max: 60, step: 0.1, optional: true, placeholder: t('card-editor.graphs-editor.every-change') }, 'points_per_hour', syncCtx)}
         ${renderFieldHint(t('card-editor.graphs-editor.values-are-averaged-per-period-2-every'))}
+        ${renderNumberFormatFields(c, (patch) => onChange({ ...c, ...patch }), syncCtx)}
         ${renderColorField(t('card-editor.graphs-editor.line-colour'), c.line_color, (v) => onChange({ ...c, line_color: v }), 'line_color', syncCtx)}
         ${renderNumberField(t('card-editor.graphs-editor.line-width'), c.line_width, (v) => onChange({ ...c, line_width: v }), { min: 1, max: 10 }, 'line_width', syncCtx)}
         ${renderToggleField(t('card-editor.graphs-editor.fill'), c.fill !== false, (v) => onChange({ ...c, fill: v }), 'fill', syncCtx)}

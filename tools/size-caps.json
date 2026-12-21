@@ -48,7 +48,7 @@
     ],
     "br": {
       "quality": 11,
-      "cap": 65280,
+      "cap": 65294,
       "measured": 64507
     }
   },
@@ -59,9 +59,9 @@
       "note": "Animation studio the magic-card-utils panel loads. 987 KiB; measured 1,010,596, so the margin is tight."
     },
     "magic-card-editor.js": {
-      "raw": 1121280,
-      "ceiling": 1121280,
-      "note": "Card editor, carrying the studio font faces and the setup copy block. 1,080 KiB, measured 1,105,436 (Linux build, docker node 24.22.0); the cap is rounded up to the next KiB."
+      "raw": 1122304,
+      "ceiling": 1122304,
+      "note": "Card editor, carrying the studio font faces and the setup copy block. 1,096 KiB, measured 1,121,450 (Linux build, docker node 24.22.0); the cap is rounded up to the next KiB."
     },
     "magic-card-icon-animator.js": {
       "raw": 235520,
@@ -1565,6 +1565,24 @@
       "field": "/entry/stages/3/cap",
       "from": 76512,
       "to": 76800
+    },
+    {
+      "id": "entry-br-cap-65280-to-65294",
+      "field": "/entry/br/cap",
+      "from": 65280,
+      "to": 65294
+    },
+    {
+      "id": "editor-raw-1121280-to-1122304",
+      "field": "/files/magic-card-editor.js/raw",
+      "from": 1121280,
+      "to": 1122304
+    },
+    {
+      "id": "editor-ceiling-1121280-to-1122304",
+      "field": "/files/magic-card-editor.js/ceiling",
+      "from": 1121280,
+      "to": 1122304
     }
   ]
 }

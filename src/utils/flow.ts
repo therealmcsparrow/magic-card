@@ -34,6 +34,8 @@ export interface ResolvedFlow {
   label?: string;
   /** Template to render as the label (label: template). */
   labelTemplate?: string;
+  /** The flow's source entity, the `entity` variable of the label template. */
+  entity?: string;
   labelPosition: 'auto' | 'line' | 'side' | 'hidden';
   /** False: draw nothing (missing / same endpoints, or idle with show_when: flowing). */
   visible: boolean;
@@ -155,7 +157,7 @@ export function resolveFlow(
   const label = f.label ?? FLOW_DEFAULTS.label;
   let labelText: string | undefined;
   let labelTemplate: string | undefined;
-  if (label === 'value' && stateObj) labelText = formatEntityValue(hass, stateObj, f.attribute || undefined).text;
+  if (label === 'value' && stateObj) labelText = formatEntityValue(hass, stateObj, f.attribute || undefined, f).text;
   else if (label === 'template' && typeof f.label_template === 'string' && f.label_template) labelTemplate = f.label_template;
 
   const from = typeof f.from === 'string' ? f.from : '';
@@ -188,7 +190,10 @@ export function resolveFlow(
       typeof f.label_position === 'string' && LABEL_POSITIONS.has(f.label_position) ? f.label_position : FLOW_DEFAULTS.label_position,
   };
   if (labelText !== undefined) out.label = labelText;
-  if (labelTemplate !== undefined) out.labelTemplate = labelTemplate;
+  if (labelTemplate !== undefined) {
+    out.labelTemplate = labelTemplate;
+    if (f.entity) out.entity = f.entity;
+  }
   if (value !== undefined) out.value = value;
   if (f.from_anchor === 'box') out.fromBox = true;
   if (f.to_anchor === 'box') out.toBox = true;

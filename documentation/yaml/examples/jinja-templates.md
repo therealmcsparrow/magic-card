@@ -63,6 +63,10 @@ Notes:
 -   In markdown, `entity` is a template variable holding the module's entity id. With `attribute` set as well, `attribute_name` holds the attribute.
 -   The template condition is not met while the first result is pending, so the row appears a moment after the card.
 -   Quote a template that starts with `{`, or use a block scalar (`>-` or `|`). A bare `{` starts a YAML map.
+-   In a flow label template, `entity` is the flow's entity.
 -   The flow has no `id`. It gets `charger>car` as its id.
+
+-   Home Assistant turns a result that looks like a plain number back into a number. `{{ '%.2f' | format(21.5) }}` therefore shows 21.5, not 21.50. Add a unit or other text (`{{ '%.2f' | format(21.5) }} °C`), or use the Decimals option of the module instead. A zero-padded result such as `005` stays as typed.
+-   Other display text fields take Jinja too: info prefix and suffix, button label, tab labels, dropdown option labels, the pop-up title and slider look stop labels. `entity` is the module's entity and `card_entity` the card's. See [Jinja templates](../value-syntax.md#jinja-templates).
 
 See also: [Jinja templates](../value-syntax.md#jinja-templates).

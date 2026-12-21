@@ -4,25 +4,12 @@ import { MagicModuleMetadata } from '../module-types';
 import { CardModule, HassEntity, HomeAssistant, TextModuleConfig } from '../../types';
 import { ModuleRegistry } from '../module-registry';
 import { generateId } from '../../utils/id-generator';
-import { currentRenderContext } from '../../services/render-context';
 import { timerCountdown } from '../../utils/timer';
 import { countdown } from '../../utils/timer-countdown';
-import { hasJinja, templateResultToString } from '../../services/template-controller';
-import { templateVars } from '../../utils/entity-scope';
+import { formatEntityValue } from '../../utils/entity-value';
+import { displayText } from '../../utils/display-text';
 import { t } from '../../card/i18n';
 import { lm } from '../../i18n/labels/mark';
-
-/** HA's formatters when present (localised, with units); raw values otherwise. */
-function entityState(hass: HomeAssistant, stateObj: HassEntity, attribute?: string): string {
-  if (attribute) {
-    const formatted = hass.formatEntityAttributeValue?.(stateObj, attribute);
-    return formatted ?? String(stateObj.attributes[attribute] ?? '');
-  }
-  const formatted = hass.formatEntityState?.(stateObj);
-  if (formatted !== undefined) return formatted;
-  const unit = stateObj.attributes.unit_of_measurement;
-  return `${stateObj.state}${unit ? ` ${String(unit)}` : ''}`;
-}
 
 function entityName(hass: HomeAssistant, stateObj: HassEntity): string {
   const fmt = (hass as { formatEntityName?: (s: HassEntity) => string | undefined }).formatEntityName;
@@ -52,29 +39,8 @@ class TextModule extends BaseMagicModule {
     if (textConfig.use_entity && textConfig.entity) {
       return html`<div class="mc-module mc-text" data-mc-part="name">${this._entityText(textConfig, hass)}</div>`;
     }
-    if (textConfig.use_template) return html`<div class="mc-module mc-text" data-mc-part="name">${this._templateText(textConfig)}</div>`;
+    if (textConfig.use_template) return html`<div class="mc-module mc-text" data-mc-part="name">${displayText(textConfig.text, textConfig.entity)}</div>`;
     return html`<div class="mc-module mc-text" data-mc-part="name">${textConfig.text || ''}</div>`;
-  }
-
-  /**
-   * "Use template": the text is a Jinja template rendered by Home Assistant (render_template
-   * subscription of the card). Outside a live card (no connection) the raw text is shown.
-   */
-  private _templateText(c: TextModuleConfig): TemplateResult | string {
-    const text = c.text === undefined || c.text === null ? '' : String(c.text);
-    const ctx = currentRenderContext();
-    if (!ctx || !hasJinja(text)) return text;
-    const result = ctx.template(text, templateVars(text, c.entity, ctx.cardEntity));
-    switch (result.status) {
-      case 'ok':
-        return templateResultToString(result.result);
-      case 'pending':
-        return '';
-      case 'error':
-        return html`<span class="mc-template-error" role="status" title=${result.error}>${t('card.text-module.template-error-error', { error: result.error })}</span>`;
-      default:
-        return text;
-    }
   }
 
   /** One line: the state, the name, or "Name: state". A missing entity shows its id + "unavailable". */
@@ -86,7 +52,7 @@ class TextModule extends BaseMagicModule {
     if (display === 'name') return entityName(hass, stateObj);
     // a timer's live countdown; idle (and other entities) show the state
     if (display === 'remaining' && !c.attribute && timerCountdown(stateObj) !== undefined) return html`<span class="mc-text-countdown">${countdown(stateObj)}</span>`;
-    const state = entityState(hass, stateObj, c.attribute);
+    const state = formatEntityValue(hass, stateObj, c.attribute || undefined, c).text;
     return display === 'name_state' ? `${entityName(hass, stateObj)}: ${state}` : state;
   }
 

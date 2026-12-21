@@ -8,6 +8,7 @@ import { entityStateColor } from '../../utils/entity-color';
 import { renderIcon } from '../../icons/render-icon';
 import { stateIcon } from '../../utils/entity-icon';
 import { formatEntityValue } from '../../utils/entity-value';
+import { displayString, displayText } from '../../utils/display-text';
 import { t } from '../../card/i18n';
 import { lm } from '../../i18n/labels/mark';
 import { truncates } from '../../utils/button-parts';
@@ -36,8 +37,8 @@ class ButtonModule extends BaseMagicModule {
     const c = config as ButtonModuleConfig;
     const entity = c.entity && hass ? hass.states[c.entity] : undefined;
     // the attribute (formatted by HA, with its unit) or the state
-    const state = entity && c.show_state ? formatEntityValue(hass, entity, c.attribute || undefined).text : undefined;
-    const label = c.label || t('card.button-module.button');
+    const state = entity && c.show_state ? formatEntityValue(hass, entity, c.attribute || undefined, c).text : undefined;
+    const raw = c.label || t('card.button-module.button');
     const isIconOnly = c.button_style === 'icon-only';
     const icon = c.icon || '';
     const iconFx = { hass, className: 'mc-anim-icon', part: 'icon', fx: c.icon_fx, iconOn: c.icon_on, iconOff: c.icon_off, svg: c.svg, fallbackIcon: 'mdi:gesture-tap' };
@@ -56,10 +57,10 @@ class ButtonModule extends BaseMagicModule {
           type="button"
           tabindex="-1"
           class="mc-button-inner mc-button-inner--${c.button_style || 'default'} ${isIconOnly ? 'mc-button-inner--icon-only' : ''}"
-          title=${isIconOnly || truncates(c.design) ? label : nothing}
+          title=${isIconOnly || truncates(c.design) ? displayString(raw, c.entity) : nothing}
         >
           ${iconColor && iconEl !== nothing ? html`<span class="mc-button-icon" style="color: ${iconColor}">${iconEl}</span>` : iconEl}
-          ${!isIconOnly ? html`<span data-mc-part="name">${label}</span>` : nothing}
+          ${!isIconOnly ? html`<span data-mc-part="name">${displayText(raw, c.entity)}</span>` : nothing}
           ${state
             ? html`<span class="mc-button-state" data-mc-part="state">${state}</span>`
             : nothing}

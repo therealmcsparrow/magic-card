@@ -41,6 +41,8 @@ Every key of a `flows` entry, with its label in the Flows tab. See [Flow lines](
 | Min speed (s) | `min_speed` | Seconds, 0.2 or more | `8` |
 | Label | `label` | `none`, `value`, `template` | `none` |
 | Label template | `label_template` | Text or a Jinja template | |
+| Decimals | `decimals` | 0 to 6 | The entity's display precision |
+| Minimum digits | `min_digits` | 1 to 10 | Off |
 | Label position | `label_position` | `auto`, `line`, `side`, `hidden` | `auto` |
 | Show | `show_when` | `always`, `flowing` | `always` |
 | Layer | `layer` | `back`, `front` | `back` |
@@ -145,7 +147,18 @@ A label sits at the middle of the line in a small pill with the line's colour as
 | Value | `value` | The entity's value, formatted like Home Assistant (with its unit). Needs an entity: "Pick an entity: a value label needs one." |
 | Template | `template` | `label_template`: plain text, or a Jinja template rendered by Home Assistant |
 
-A Jinja label shows nothing until Home Assistant has rendered it.
+A Jinja label shows nothing until Home Assistant has rendered it. In the template, `entity` is the flow's entity and `card_entity` is the card's.
+
+With label Value, `decimals` rounds the shown number and `min_digits` pads its whole-number part with zeros, as in [Number format](../yaml/value-syntax.md#number-format). The editor shows Decimals and Minimum digits while Label is Value.
+
+```yaml
+flows:
+  - from: charger
+    to: car
+    entity: sensor.charger_power
+    label: value
+    decimals: 1
+```
 
 Label position (shown while a label is set):
 

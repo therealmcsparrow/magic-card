@@ -1,4 +1,4 @@
-import type { ActionConfig, ActionsConfig, HassEntity, HomeAssistant } from '../types';
+import type { ActionConfig, ActionsConfig, HassEntity, HomeAssistant, NumberFormat } from '../types';
 import { entityNumber, formatFixed, joinUnit } from './entity-value';
 import { pendingAttributeValue, pendingScope } from './pending-value';
 
@@ -365,9 +365,9 @@ export function numericControl(
 }
 
 /** The value with the decimals its step needs and its unit ("21.5 °C", "40%"). */
-export function formatControlValue(hass: HomeAssistant | undefined, ctrl: NumericControl, value: number): string {
-  const d = Math.max(stepDecimals(ctrl.step) ?? 0, Math.min(2, stepDecimals(value) ?? 2));
-  return joinUnit(formatFixed(hass, value, d), ctrl.unit);
+export function formatControlValue(hass: HomeAssistant | undefined, ctrl: NumericControl, value: number, opts?: NumberFormat): string {
+  const d = opts?.decimals ?? Math.max(stepDecimals(ctrl.step) ?? 0, Math.min(2, stepDecimals(value) ?? 2));
+  return joinUnit(formatFixed(hass, value, d, opts?.min_digits), ctrl.unit);
 }
 
 export function runServiceCall(hass: HomeAssistant, c: ServiceCall, onError?: (err: unknown) => void, onOk?: () => void): void {

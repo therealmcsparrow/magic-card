@@ -5,6 +5,7 @@ import { CardModule, HassEntity, HomeAssistant, InfoModuleConfig } from '../../t
 import { ModuleRegistry } from '../module-registry';
 import { generateId } from '../../utils/id-generator';
 import { entityDisplayName, formatEntityValue } from '../../utils/entity-value';
+import { displayText } from '../../utils/display-text';
 import { renderIcon } from '../../icons/render-icon';
 import { entityStateColor } from '../../utils/entity-color';
 import { timerCountdown } from '../../utils/timer';
@@ -63,7 +64,7 @@ class InfoModule extends BaseMagicModule {
       // an active / paused timer: its remaining time, counting down live
       state = countdown(entity);
     } else if (entity) {
-      const v = formatEntityValue(hass, entity, c.attribute || undefined);
+      const v = formatEntityValue(hass, entity, c.attribute || undefined, c);
       state = c.show_unit === false ? v.value : v.text;
     }
     const secondary =
@@ -76,7 +77,7 @@ class InfoModule extends BaseMagicModule {
     const lines = html`
       ${showName ? html`<span class="mc-info-name" data-mc-part="name">${name}</span>` : nothing}
       ${showState
-        ? html`<span class="mc-info-state" data-mc-part="state">${c.prefix || ''}${state}${c.suffix || ''}</span>`
+        ? html`<span class="mc-info-state" data-mc-part="state">${displayText(c.prefix, c.entity)}${state}${displayText(c.suffix, c.entity)}</span>`
         : nothing}
       ${secondary ? html`<span class="mc-info-secondary">${secondary}</span>` : nothing}
     `;

@@ -19,6 +19,8 @@ Shows a line of text. The text can be static, a Jinja template rendered by Home 
 | Use entity | `use_entity` | boolean | `false` | Shows the entity instead of `text`. |
 | Entity | `entity` | entity id | none | The entity shown with Use entity. |
 | Attribute | `attribute` | string | none | Shows this attribute instead of the state. |
+| Decimals | `decimals` | 0 to 6 | the entity's display precision | With Use entity: rounds the state or attribute. See [Number format](../../yaml/value-syntax.md#number-format). |
+| Minimum digits | `min_digits` | 1 to 10 | off | With Use entity: pads the whole-number part with zeros, so 5 shows as 005. |
 | Display | `entity_display` | `state`, `name`, `name_state`, `remaining` | `state` | With Use entity: the state, the name, `Name: state`, or a timer's time left. Remaining is offered for `timer` entities. |
 
 Entity, Attribute and Display only appear while Use entity is on. Use template only appears while it is off.
@@ -40,7 +42,7 @@ With Use template on, `text` is rendered by Home Assistant when it contains `{{`
 -   A template error shows "Template error: ..." in place of the text.
 -   The field hint in the editor is `{{ states('sensor.temp') }}`.
 
-The module entity is not passed to the template. Write the entity id in the template.
+In the template, `entity` is the module's entity and `card_entity` is the card's. Without a connection to Home Assistant, for example in the studio canvas, the raw text is shown.
 
 ## Examples
 
@@ -67,4 +69,11 @@ The module entity is not passed to the template. Write the entity id in the temp
   use_entity: true
   entity: timer.tea
   entity_display: remaining
+```
+
+```yaml
+- type: text
+  use_entity: true
+  entity: sensor.outdoor_temperature
+  decimals: 1
 ```

@@ -45,6 +45,8 @@ The gallery groups its cards in eight families, shown above. Nothing in the pict
 -   Icon effects: liquid fill, device animations, line draw, morphing state icons, duotone and gradient colours, and your own SVG icons.
 -   Tap, hold and double-tap actions, including opening and closing pop-ups.
 -   Display conditions on cards, rows, columns and modules (state, attribute, time, template).
+-   Number format: round a state or attribute to a set number of decimals, and pad it with zeros to a minimum number of digits (5 shows as 005). See [Number format](documentation/yaml/value-syntax.md#number-format).
+-   Jinja templates in the text a card shows: names, labels, titles, and the prefix and suffix next to a value. See [Jinja templates](documentation/yaml/value-syntax.md#jinja-templates).
 -   Card design rules: a rule can change the card's ring, shape, value background or seasonal scene while its conditions match.
 -   Gradients for backgrounds, rings, icons and text, written as CSS gradients. See [Gradients](documentation/design/gradients.md).
 -   Pop-up mode: show a card as a bottom sheet or dialog, opened by a `#hash`, an action or an entity state.

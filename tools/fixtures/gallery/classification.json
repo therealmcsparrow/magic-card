@@ -1,6 +1,6 @@
 {
   "description": "Allowlist of config keys that load no chunk (plain keys), with the feature and host keys",
-  "plain_keys_sha256": "824c8f7d042f34bd14ce4e2e9206d468e47e2d48d2e92d3f043389349a135913",
+  "plain_keys_sha256": "037cb585cd0bea59aff57d142d1b27abf21915190bdb763a24b8a85709213a7d",
   "count": 140,
   "plain": 13,
   "feature": 127,

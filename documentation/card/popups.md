@@ -40,7 +40,7 @@ All keys go under `popup`.
 | --- | --- | --- | --- |
 | `enabled` | `true` / `false` | `false` | Turns pop-up mode on. Only `true` counts. |
 | `hash` | Letters, digits, `-`, `_`; starts with a letter or digit | none | The pop-up ID. The pop-up is open while the page URL ends in `#<hash>`. Case-sensitive. Store it without `#`. An invalid ID is ignored. |
-| `title` | Text | none | Header text. Also the dialog's accessible name; without it the card's `name` is used, else "Pop-up". |
+| `title` | Text | none | Header text. A [Jinja template](../yaml/value-syntax.md#jinja-templates) works here. Also the dialog's accessible name; without it the card's `name` is used, else "Pop-up". |
 | `style` | `sheet`, `dialog` | `sheet` | `sheet` slides up from the bottom; `dialog` is centred. |
 | `width` | CSS length (a bare number is px) | `600px` | Maximum width. |
 | `max_height` | CSS length (a bare number is px) | `90vh` | Maximum height. Longer content scrolls. |

@@ -1,6 +1,7 @@
 import type { SliderModuleConfig } from '../types';
 import type { SliderThumb, SliderTrackStyle } from '../contracts/slider-look';
 import { safeColor } from '../utils/safe-css';
+import { displayString } from '../utils/display-text';
 
 // Config to a plain, clamped look model (CFG rules): every number is narrowed and clamped, every colour goes through
 // safeColor, every enum falls back to its default. Style keys of another style are kept in YAML and ignored here.
@@ -78,7 +79,7 @@ export function resolveLook(c: Partial<SliderModuleConfig>): Look {
     // an unquoted YAML Off / On is a boolean: show it as the word (YAML 1.1), not as a missing label
     const raw: unknown = s.label;
     const label = typeof raw === 'string' && raw.trim() ? raw.trim() : typeof raw === 'boolean' ? (raw ? 'On' : 'Off') : undefined;
-    rawStops.push({ value: s.value, label, short: label ? [...label].slice(0, MAX_LABEL).join('') : undefined });
+    rawStops.push({ value: s.value, label });
   }
   const colour = (v: unknown) => safeColor(v);
   return {
@@ -111,12 +112,16 @@ export function resolveLook(c: Partial<SliderModuleConfig>): Look {
   };
 }
 
-/** Stops inside [min, max], sorted, one per value. */
-export function stopsIn(look: Look, min: number, max: number): Stop[] {
+/** Stops inside [min, max], sorted, one per value. A label is rendered first (Jinja, with `entity`), then cut for `short`. */
+export function stopsIn(look: Look, min: number, max: number, entity?: string): Stop[] {
   const seen = new Set<number>();
   return look.rawStops
     .filter((s) => s.value >= min && s.value <= max && !seen.has(s.value) && !!seen.add(s.value))
-    .sort((a, b) => a.value - b.value);
+    .sort((a, b) => a.value - b.value)
+    .map((s) => {
+      const label = s.label && displayString(s.label, entity);
+      return { value: s.value, label, short: label ? [...label].slice(0, MAX_LABEL).join('') : undefined };
+    });
 }
 
 /** Segment count: the config, else from the step (at most 20). */

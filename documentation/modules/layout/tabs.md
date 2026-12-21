@@ -18,7 +18,7 @@ A row of tab buttons with the content of the selected tab below. Each tab holds 
 | Default tab | `active_tab` | tab index, from 0 | `0` | The tab shown first. Only in the editor with two or more tabs. |
 | Icon effects | `icon_fx`, `svg` | | none | Applies to every tab icon. Only in the editor when a tab has an icon. See [Icon effects](../../icon-effects/README.md). |
 | (tree) | `tabs` | list | two tabs | The tabs, in order. Each is an item in the structure tree. |
-| Label (tab) | `tabs[].label` | text | `Tab N` | The text on the tab button. Set it when the tab is selected, or rename the tab in the tree. |
+| Label (tab) | `tabs[].label` | text | `Tab N` | The text on the tab button. A [Jinja template](../../yaml/value-syntax.md#jinja-templates) works here. Set it when the tab is selected, or rename the tab in the tree. |
 | Icon (tab) | `tabs[].icon` | icon name | none | An icon before the label. Set it when the tab is selected. |
 | Icon when active (tab) | `tabs[].active_icon` | icon name | none | The icon the tab shows while it is the active tab. Without it, the tab keeps `icon`. Set it when the tab is selected, under Icon when active. |
 | (tree) | `tabs[].modules` | list of modules | empty | The tab's children. |

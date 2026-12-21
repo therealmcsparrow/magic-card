@@ -6,6 +6,7 @@ import { CardModule, DesignConfig, HomeAssistant, TabsModuleConfig } from '../..
 import { layoutChildren, renderEmptySlot } from '../render-module';
 import { currentRenderContext } from '../../services/render-context';
 import { t } from '../i18n';
+import { displayText } from '../../utils/display-text';
 import { tabTypeStyle } from '../../utils/css-utils';
 import { tabAnims, tabIconFx } from './tabs-anim';
 import { tabLook } from './tabs-look';
@@ -78,6 +79,7 @@ export class TabsView implements ModuleView {
             const a = anims && (off.has(i) ? anims.disabled : active ? anims.active : anims.base);
             const ref = [active ? tab?.active_icon : undefined, tab?.icon].find((v): v is string => typeof v === 'string' && v !== '');
             const fx = tabIconFx(c.icon_fx, design, active, off.has(i));
+            const text = displayText(tab?.label, c.entity);
             return html`
               <button type="button" role="tab" class="mc-tab-button ${i === activeIdx ? 'active' : ''}" data-mc-hidden=${tab?.hidden ? '' : nothing}
                 data-mc-anim=${a?.targets ?? nothing} style=${a ? a.style : nothing}
@@ -90,7 +92,7 @@ export class TabsView implements ModuleView {
                     ? renderIcon({ icon: ref, hass, fx, svg: c.svg, className: anims?.icon ? 'mc-anim-icon' : undefined })
                     : html`<ha-icon icon=${ref}></ha-icon>`
                   : nothing}
-                ${anims?.label ? html`<span data-mc-part="name">${tab?.label ?? ''}</span>` : tab?.label ?? ''}
+                ${anims?.label ? html`<span data-mc-part="name">${text}</span>` : text}
               </button>
             `;
           })}

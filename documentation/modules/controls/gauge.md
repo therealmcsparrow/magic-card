@@ -23,6 +23,7 @@ An arc gauge for a numeric value: a half circle, a full circle or a quarter. It 
 | Show name | `show_name` | boolean | `true` | Shows the entity's name under the gauge. |
 | Show unit | `show_unit` | boolean | `true` | Shows the unit after the value. |
 | Decimals | `decimals` | 0 to 6 | the entity's display precision | Rounds the value. |
+| Minimum digits | `min_digits` | 1 to 10 | off | Pads the whole-number part with zeros, so 5 shows as 005. See [Number format](../../yaml/value-syntax.md#number-format). |
 | Color ranges | `severity` | list of `{ from, color }` | none | Arc colour by value. |
 
 ## Behaviour
@@ -41,6 +42,8 @@ An arc gauge for a numeric value: a half circle, a full circle or a quarter. It 
   entity: sensor.cpu_load
   gauge_style: full
   needle: false
+  decimals: 1
+  min_digits: 2
   show_name: true
   severity:
     - from: 0
