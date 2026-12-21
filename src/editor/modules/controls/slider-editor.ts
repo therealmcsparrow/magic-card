@@ -14,6 +14,7 @@ import { entityStateColor } from '../../../utils/entity-color';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
+import { renderNumberFormatFields } from '../../components/number-format-fields';
 import '../../components/slider-look-host';
 
 const optional = (v: number) => (Number.isFinite(v) ? v : undefined);
@@ -41,6 +42,7 @@ export const sliderEditor: ModuleEditor = {
         ${renderFieldHint(t("card-editor.slider-editor.empty-the-entity-s-own-range-and-step"))}
         ${renderToggleField(t('card-editor.slider-editor.show-value'), c.show_value !== false, (v) => onChange({ ...c, show_value: v }), 'show_value', syncCtx)}
         ${renderFieldHint(t('card-editor.slider-editor.same-as-where-in-look'))}
+        ${renderNumberFormatFields(c, (patch) => onChange({ ...c, ...patch }), syncCtx)}
         ${renderSelectField(
           t('card-editor.slider-editor.direction'),
           c.direction,

@@ -557,11 +557,6 @@
     "note": "Label of the field for the entity attribute the bar measures instead of the main state.",
     "max": 15
   },
-  "card-editor.bar-editor.automatic": {
-    "text": "Automatic",
-    "note": "Dropdown option meaning the bar picks its colour or range by itself from the entity.",
-    "max": 15
-  },
   "card-editor.bar-editor.bar-background": {
     "text": "Bar background",
     "note": "Label of the colour picker for the empty track behind the filled part of the bar.",
@@ -581,11 +576,6 @@
     "text": "Colour ranges",
     "note": "Section heading for the list that sets the bar colour by value range, such as red above 80.",
     "max": 25
-  },
-  "card-editor.bar-editor.decimals": {
-    "text": "Decimals",
-    "note": "Label of the number field for how many digits after the decimal point the value shows.",
-    "max": 15
   },
   "card-editor.bar-editor.direction": {
     "text": "Direction",
@@ -3972,20 +3962,10 @@
     "note": "Label of the field for the entity attribute the gauge reads instead of the state.",
     "max": 15
   },
-  "card-editor.gauge-editor.automatic": {
-    "text": "Automatic",
-    "note": "Option that lets the gauge choose its own colour or range instead of a fixed setting.",
-    "max": 15
-  },
   "card-editor.gauge-editor.colour-ranges": {
     "text": "Colour ranges",
     "note": "Heading of the list that maps value ranges to gauge colours.",
     "max": 25
-  },
-  "card-editor.gauge-editor.decimals": {
-    "text": "Decimals",
-    "note": "Label of the field for how many decimal places the gauge value shows.",
-    "max": 15
   },
   "card-editor.gauge-editor.entity": {
     "text": "Entity",

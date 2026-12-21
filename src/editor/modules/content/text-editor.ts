@@ -11,6 +11,7 @@ import {
 } from '../../../utils/form-utils';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t, m, tl, type MessageIndex } from '../../i18n';
+import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
 
 type EntityDisplay = NonNullable<TextModuleConfig['entity_display']>;
@@ -50,6 +51,9 @@ export const textEditor: ModuleEditor = {
               ${renderEntitySourceField(t('card-editor.text-editor.entity'), c, onChange, hass, scope, { syncCtx })}
               ${renderAttributeField(t('card-editor.text-editor.attribute'), c.attribute, (v) => onChange({ ...c, attribute: v || undefined }),
                 hass, eid, 'attribute', syncCtx, attributeCaption(scope))}
+              ${c.use_template
+                ? nothing
+                : renderNumberFormatFields(c, (p) => onChange(Object.fromEntries(Object.entries({ ...c, ...p }).filter(([, v]) => v !== undefined)) as TextModuleConfig), syncCtx)}
               ${renderSegField(t('card-editor.text-editor.display'), c.entity_display, tl(isTimer(eid) || c.entity_display === 'remaining' ? TIMER_DISPLAY_OPTIONS : DISPLAY_OPTIONS),
                 (v) => onChange({ ...c, entity_display: v as EntityDisplay }), 'entity_display', syncCtx)}
             `

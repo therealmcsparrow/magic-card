@@ -13,6 +13,7 @@ import { deepClone } from '../../utils/deep-merge';
 import { entityStateColor } from '../../utils/entity-color';
 import { FlowModuleOption, TEMPLATE_ID_HINT, flowModuleOptions, newFlow, resolveFlowEndpoint } from '../state/flows';
 import { fieldReset } from './field-reset';
+import { renderNumberFormatFields } from './number-format-fields';
 import { t, m, tl, type MessageIndex } from '../i18n';
 
 import './color-picker';
@@ -603,6 +604,7 @@ export class FlowsEditor extends LitElement {
           html`
             ${this._keyField(index, f, 'label', t('card-editor.flows-editor.label'), this._seg(t('card-editor.flows-editor.label'), label, tl(LABELS), (v) => this._patch(index, { label: v === 'none' ? undefined : v }), label === 'value' && !entity ? id('label-help') : undefined))}
             ${label === 'value' && !entity ? html`<p class="help" id=${id('label-help')}>${t('card-editor.flows-editor.pick-an-entity-a-value-label-needs-one')}</p>` : nothing}
+            ${label === 'value' ? renderNumberFormatFields(f, (patch) => this._patch(index, patch)) : nothing}
             ${label === 'template'
               ? this._keyField(
                   index,

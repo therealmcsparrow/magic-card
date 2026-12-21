@@ -11,6 +11,7 @@ import {
 import { defaultButtonActions } from '../../../utils/entity-control';
 import { entityIcon } from '../../../utils/entity-icon';
 import { renderIconFxEditor } from '../../components/icon-fx-editor';
+import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
 import { attributeCaption, renderEntitySourceField, withEntityKey } from '../../components/entity-source';
@@ -76,6 +77,9 @@ export const buttonEditor: ModuleEditor = {
         )}
         ${c.show_state
           ? renderAttributeField(t('card-editor.button-editor.attribute'), c.attribute, (v) => onChange({ ...c, attribute: v || undefined }), hass, eid, 'attribute', syncCtx, attributeCaption(scope))
+          : nothing}
+        ${c.show_state
+          ? renderNumberFormatFields(c, (p) => onChange(Object.fromEntries(Object.entries({ ...c, ...p }).filter(([, v]) => v !== undefined)) as ButtonModuleConfig), syncCtx)
           : nothing}
       </div>
     `;

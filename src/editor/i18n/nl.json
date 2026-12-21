@@ -411,10 +411,6 @@
     "text": "Attribuut",
     "hash": "1d289028"
   },
-  "card-editor.bar-editor.automatic": {
-    "text": "Automatisch",
-    "hash": "d461a493"
-  },
   "card-editor.bar-editor.bar-background": {
     "text": "Achtergrond van de balk",
     "hash": "b4efb545"
@@ -430,10 +426,6 @@
   "card-editor.bar-editor.colour-ranges": {
     "text": "Kleurbereiken",
     "hash": "8de38687"
-  },
-  "card-editor.bar-editor.decimals": {
-    "text": "Decimalen",
-    "hash": "74672912"
   },
   "card-editor.bar-editor.direction": {
     "text": "Richting",
@@ -2939,17 +2931,9 @@
     "text": "Attribuut",
     "hash": "1d289028"
   },
-  "card-editor.gauge-editor.automatic": {
-    "text": "Automatisch",
-    "hash": "d461a493"
-  },
   "card-editor.gauge-editor.colour-ranges": {
     "text": "Kleurbereiken",
     "hash": "8de38687"
-  },
-  "card-editor.gauge-editor.decimals": {
-    "text": "Decimalen",
-    "hash": "74672912"
   },
   "card-editor.gauge-editor.entity": {
     "text": "Entiteit",

@@ -6,6 +6,7 @@ import { numericControl } from '../../../utils/entity-control';
 import { climateRange } from '../../../modules/controls/spinbox-range';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
 
 const optional = (v: number) => (Number.isFinite(v) ? v : undefined);
@@ -33,6 +34,7 @@ export const spinboxEditor: ModuleEditor = {
         ${renderNumberField(t('card-editor.spinbox-editor.max'), c.max, (v) => onChange({ ...c, max: optional(v) }), { optional: true, placeholder: own ? String(own.max) : '100' }, 'max', syncCtx)}
         ${renderNumberField(t('card-editor.spinbox-editor.step'), c.step, (v) => onChange({ ...c, step: optional(v) }), { optional: true, min: 0, placeholder: own ? String(own.step) : '1' }, 'step', syncCtx)}
         ${renderFieldHint(t("card-editor.spinbox-editor.empty-the-entity-s-own-range-and-step"))}
+        ${renderNumberFormatFields(c, (patch) => onChange({ ...c, ...patch }), syncCtx)}
       </div>
     `;
   },
