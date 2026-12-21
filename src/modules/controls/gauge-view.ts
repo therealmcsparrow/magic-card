@@ -29,7 +29,7 @@ export class GaugeView implements ModuleView {
       if (num === undefined && attribute && entity.attributes[attribute] === undefined) {
         valueText = hass!.formatEntityState?.(entity, 'unavailable') || t('card.gauge-view.unavailable');
       } else {
-        const v = formatEntityValue(hass, entity, attribute, { decimals: c.decimals });
+        const v = formatEntityValue(hass, entity, attribute, c);
         valueText = num === undefined ? v.text : v.value;
         unit = num === undefined || c.show_unit === false ? '' : v.unit;
       }

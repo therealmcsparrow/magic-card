@@ -55,7 +55,7 @@ class BarModule extends BaseMagicModule {
     if (entity && unavailable && attribute && entity.attributes[attribute] === undefined) {
       valueText = hass!.formatEntityState?.(entity, 'unavailable') || t('card.bar-module.unavailable');
     } else if (entity) {
-      valueText = formatEntityValue(hass, entity, attribute, { decimals: c.decimals }).text;
+      valueText = formatEntityValue(hass, entity, attribute, c).text;
     }
     const value = c.show_value !== false
       ? html`<span class="mc-bar-value" data-mc-part="state">${valueText}</span>`

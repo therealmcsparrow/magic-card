@@ -65,9 +65,9 @@ export class SliderView implements ModuleView {
     const value = ctrl ? pendingValue(key, ctrl.value) ?? ctrl.value : undefined;
     const ctx = currentRenderContext();
     const valueText = ctrl && value !== undefined
-      ? formatControlValue(hass, ctrl, value)
+      ? formatControlValue(hass, ctrl, value, c)
       : stateObj
-        ? formatEntityValue(hass, stateObj).text
+        ? formatEntityValue(hass, stateObj, undefined, c).text
         : '';
     const name = stateObj ? entityDisplayName(hass, stateObj) : t('card.slider-view.slider');
 

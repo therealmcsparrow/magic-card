@@ -466,14 +466,6 @@
     "note": "Configuration error of the text module. An entity is a Home Assistant device or sensor.",
     "max": 30
   },
-  "card.text-module.template-error-error": {
-    "text": "Template error: {error}",
-    "note": "Error in a text module. Template here is a Home Assistant Jinja text template. {error} is a technical message and is not translated.",
-    "max": 40,
-    "vars": {
-      "error": "The value that replaces error in the text."
-    }
-  },
   "card.text-module.template-is-required": {
     "text": "Template is required",
     "note": "Configuration error of the text module. Template here is a Home Assistant Jinja text template, not a saved card template.",

@@ -24,9 +24,9 @@ export class SpinboxView implements ModuleView {
 
     const range = ctrl && value === undefined ? climateRange(stateObj, c.attribute) : undefined;
     let text: string;
-    if (ctrl && value !== undefined) text = formatControlValue(hass, ctrl, value);
-    else if (ctrl && range) text = `${formatControlValue(hass, { ...ctrl, unit: '' }, range[0])} – ${formatControlValue(hass, ctrl, range[1])}`;
-    else if (stateObj) text = formatEntityValue(hass, stateObj).text;
+    if (ctrl && value !== undefined) text = formatControlValue(hass, ctrl, value, c);
+    else if (ctrl && range) text = `${formatControlValue(hass, { ...ctrl, unit: '' }, range[0], c)} – ${formatControlValue(hass, ctrl, range[1], c)}`;
+    else if (stateObj) text = formatEntityValue(hass, stateObj, undefined, c).text;
     else text = '–';
 
     // without a current value there is nothing to step from (no jump to an end of the range)

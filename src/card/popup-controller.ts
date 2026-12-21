@@ -1,6 +1,7 @@
 import { html, nothing, TemplateResult, ReactiveController, ReactiveControllerHost } from 'lit';
 import type { HomeAssistant, PopupConfig } from '../types';
 import { isPopupEnabled } from '../utils/popup';
+import { displayString, displayText } from '../utils/display-text';
 import { popupHash, urlWithHash } from '../utils/popup-hash';
 import { SwipeTracker, autoCloseMs, hashMatches, navigateToPopup, popupStyle, popupStyleVars, triggerFired } from '../utils/popup-run';
 import { popupCoordinator } from './popup-coordinator';
@@ -323,7 +324,7 @@ export class PopupController implements ReactiveController, PopupHandle {
   renderHead(titleId: string): TemplateResult {
     const popup = this.opts.config();
     const sheet = popupStyle(popup) === 'sheet';
-    const title = popup?.title?.trim();
+    const title = displayText(popup?.title?.trim());
     const showClose = popup?.show_close !== false;
     if (!sheet && !title && !showClose) return html``;
     return html`
@@ -348,7 +349,7 @@ export class PopupController implements ReactiveController, PopupHandle {
   /** The `<dialog>` (always rendered in pop-up mode; `surface` only while open). */
   renderDialog(surface: TemplateResult | typeof nothing, label: string, titleId: string, cardRadius?: string): TemplateResult {
     const popup = this.opts.config();
-    const titled = !!popup?.title?.trim();
+    const titled = !!displayString(popup?.title?.trim());
     return html`
       <dialog
         class="mc-popup"

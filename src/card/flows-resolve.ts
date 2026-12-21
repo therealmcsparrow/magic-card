@@ -8,7 +8,7 @@ export function resolveCardFlows(
   c: MagicCardConfig,
   entityConfig: MagicCardConfig,
   hass: HomeAssistant | undefined,
-  label: (template: string) => string,
+  label: (template: string, entity?: string) => string,
 ): ResolvedFlow[] | undefined {
   if (!Array.isArray(c.flows) || !c.flows.length) return undefined;
   const entities = flowModuleEntities(entityConfig);
@@ -22,7 +22,7 @@ export function resolveCardFlows(
       const r = resolveFlow(f, hass, entities.get(f.from), i, look);
       r.id = keys[i];
       if (r.labelTemplate) {
-        const text = label(r.labelTemplate);
+        const text = label(r.labelTemplate, r.entity);
         if (text) r.label = text;
       }
       return r;

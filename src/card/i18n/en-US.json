@@ -307,10 +307,6 @@
     "text": "Entity is required",
     "hash": "2aed30df"
   },
-  "card.text-module.template-error-error": {
-    "text": "Template error: {error}",
-    "hash": "3dcf33da"
-  },
   "card.text-module.template-is-required": {
     "text": "Template is required",
     "hash": "07f7a1b8"

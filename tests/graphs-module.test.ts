@@ -113,4 +113,11 @@ describe('graphs module', () => {
     expect(hint({ attribute: 'current_temperature', hours_to_show: 24 })).toBe(false);
     expect(hint({ hours_to_show: 168 })).toBe(false);
   });
+
+  it('shows the value with the module decimals and min_digits, and leaves text states alone', async () => {
+    const meta = (card: HTMLElement) => sr(card).querySelector('.mc-graphs-meta')!.textContent!;
+    expect(meta(await mount([{ id: 'gd', type: 'graphs', entity: 'sensor.temp', decimals: 0 }], hassWith(STATES)))).toContain('21 °C');
+    expect(meta(await mount([{ id: 'gm', type: 'graphs', entity: 'sensor.hum', min_digits: 3 }], hassWith(STATES)))).toContain('045');
+    expect(meta(await mount([{ id: 'gt', type: 'graphs', entity: 'sensor.washer', decimals: 1, min_digits: 3 }], hassWith(STATES)))).not.toMatch(/\d\.\d/);
+  });
 });

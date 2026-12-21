@@ -89,7 +89,7 @@ export class GraphsView implements ModuleView {
     }
 
     let value = '';
-    if (entity) value = formatEntityValue(hass, entity, c.attribute || undefined).text;
+    if (entity) value = formatEntityValue(hass, entity, c.attribute || undefined, c).text;
     return html`
       <div class="mc-module mc-graphs">
         ${body}
