@@ -22,8 +22,10 @@ Shows an entity's name and state, with an optional prefix, suffix, icon and one 
 | Show icon | `show_icon` | boolean | `false` | Shows an icon in front of the text. |
 | Icon | `icon` | icon name | the entity's icon | The icon, with Show icon on. `svg` draws your own SVG. |
 | Icon effects | `icon_fx`, `icon_on`, `icon_off`, `svg` | | none | With Show icon on. See [Icon effects](../../icon-effects/README.md). |
-| Prefix | `prefix` | string | none | Text before the value. |
-| Suffix | `suffix` | string | none | Text after the value. |
+| Decimals | `decimals` | 0 to 6 | the entity's display precision | Rounds the state or attribute. See [Number format](../../yaml/value-syntax.md#number-format). |
+| Minimum digits | `min_digits` | 1 to 10 | off | Pads the whole-number part with zeros: 5 shows as 005. |
+| Prefix | `prefix` | string | none | Text before the value. A Jinja template works here. |
+| Suffix | `suffix` | string | none | Text after the value. A Jinja template works here. |
 | Secondary info | `secondary_info` | attribute name | none | A third line with this attribute, formatted by Home Assistant. Choose Last changed in the editor, or write `last-changed`, to show how long ago the entity last changed instead. |
 
 ## Name and state defaults
@@ -34,7 +36,8 @@ Shows an entity's name and state, with an optional prefix, suffix, icon and one 
 
 ## Display
 
--   Values are formatted by Home Assistant: translated, with the unit and display precision.
+-   Values are formatted by Home Assistant: translated, with the unit and display precision. Decimals and Minimum digits change this for a number. They apply to the state or the chosen attribute, not to Secondary info.
+-   Prefix and Suffix can hold [Jinja](../../yaml/value-syntax.md#jinja-templates). In the template, `entity` is the module's entity and `card_entity` is the card's. A template error shows a short "Template error" notice.
 -   Without an entity the name reads "No entity" and the state "—".
 -   A `timer` entity (with no attribute set) shows the time left instead of its state: `H:MM:SS`, or `M:SS` under an hour. While the timer runs it counts down every second, but only while the module is on screen. A paused timer shows the time left when it was paused. An idle timer shows its state ("Idle") as usual. There is no option for this.
 -   The icon takes the entity's state colour. A design text colour overrides it.
@@ -62,4 +65,12 @@ With `secondary_info: last-changed` the third line shows when the entity last ch
   show_icon: true
   prefix: "Now "
   secondary_info: hvac_action
+```
+
+Show a counter as three digits:
+
+```yaml
+- type: info
+  entity: sensor.parcels_waiting
+  min_digits: 3
 ```

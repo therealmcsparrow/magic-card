@@ -6,6 +6,7 @@ import { t } from '../card/i18n';
 
 /** The text to show, or the template error; Jinja is rendered by the card's subscription. */
 function resolve(raw: unknown, entity?: string): { text: string } | { error: string } {
+  if (typeof raw === 'number') return { text: String(raw) };
   if (typeof raw !== 'string' || !raw) return { text: '' };
   const ctx = currentRenderContext();
   if (!ctx || !hasJinja(raw)) return { text: raw };

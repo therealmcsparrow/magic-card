@@ -43,6 +43,7 @@ Other entities have nothing a dropdown can set. The select is disabled and the e
 -   Custom options rename the entity's options or offer only some of them. An option whose value the entity does not offer is shown disabled, and the editor flags it.
 -   For `input_text` and `text` the custom options are the choices.
 -   Without an entity, custom options are a static list and the select is disabled.
+-   An option label can be a [Jinja template](../../yaml/value-syntax.md#jinja-templates). A template error leaves the label empty.
 -   YAML may list plain strings: `options: [eco, comfort]` uses each string as label and value.
 
 In the editor each custom option has a Label and a Value field and a remove button. Add option adds the first entity option not in the list yet.

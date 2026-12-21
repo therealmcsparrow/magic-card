@@ -24,6 +24,8 @@ A line graph of an entity's history, with an optional label line under it.
 | Fill color | `fill_color` | colour | theme primary colour | Fill colour, drawn at 15% opacity. Only in the editor while Fill is on. |
 | Show points | `show_points` | boolean | `false` | Draws a dot on each point. |
 | Show labels | `show_labels` | boolean | `true` | A line under the graph with the name (and attribute), the current value and the period, for example `21.5 °C · 24h`. |
+| Decimals | `decimals` | 0 to 6 | the entity's display precision | Rounds the current value in the label line. See [Number format](../../yaml/value-syntax.md#number-format). |
+| Minimum digits | `min_digits` | 1 to 10 | off | Pads the whole-number part of that value with zeros, so 5 shows as 005. |
 
 ## Behaviour
 
@@ -47,4 +49,5 @@ Instead of a graph the module can show "No entity", "Loading history…", "Histo
   line_color: "#ff9800"
   fill: true
   show_labels: true
+  decimals: 1
 ```

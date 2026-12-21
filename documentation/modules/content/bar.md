@@ -24,6 +24,7 @@ A progress bar that fills between a minimum and a maximum, with optional colour 
 | Color ranges | `severity` | list of `{ from, color }` | none | Fill colour by value, see below. |
 | Show value | `show_value` | boolean | `true` | Shows the value as text. `false` hides it. |
 | Decimals | `decimals` | 0 to 6 | the entity's display precision | Rounds the shown value. Only in the editor while Show value is on. |
+| Minimum digits | `min_digits` | 1 to 10 | off | Pads the whole-number part of the shown value with zeros, so 5 shows as 005. See [Number format](../../yaml/value-syntax.md#number-format). |
 | Direction | `direction` | `horizontal`, `vertical` | `horizontal` | A vertical bar fills from the bottom, with the value above it. |
 
 ## Behaviour
@@ -46,6 +47,8 @@ In the editor, Color ranges is a list with From and Color per range, a delete bu
 - type: bar
   entity: sensor.phone_battery
   show_value: true
+  decimals: 0
+  min_digits: 3
   bar_height: 10px
   severity:
     - from: 0
