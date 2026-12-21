@@ -159,7 +159,7 @@ Each module's keys are in [Modules](../modules/README.md).
 
 -   `text` modules need `use_template: true`. Without it the text is shown as written.
 -   A template error shows as "Template error: ..." in the text or markdown module. Test the template in Developer tools, Template.
--   Jinja is only read in text, markdown, template conditions and flow labels. Design values, labels and icons are not templated.
+-   Jinja is only read in the places listed in [Jinja templates](value-syntax.md#jinja-templates): text the card shows, such as labels and titles, and template conditions. Style, colour, size, icon, entity and action fields are not templated.
 -   Editor thumbnails have no connection and show the raw text. The dashboard and the editor preview render it.
 
 ## A background image does not show

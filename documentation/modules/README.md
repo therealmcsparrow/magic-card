@@ -137,12 +137,17 @@ Layout modules have their own list of children in their General tab, with a type
 
 ## Templates
 
-Two modules render Home Assistant (Jinja) templates:
+These modules render Home Assistant (Jinja) templates:
 
 -   [Text](content/text.md) with Use template on.
 -   [Markdown](content/markdown.md), always.
+-   [Info](content/info.md), in the prefix and suffix.
+-   [Button](controls/button.md), in the label.
+-   [Dropdown](controls/dropdown.md), in the option labels.
+-   [Slider](controls/slider.md), in the stop labels of a slider look.
+-   [Tabs](layout/tabs.md), in the tab labels.
 
-Text is treated as a template when it contains `{{`, `{%` or `{#`. Home Assistant renders it and the card updates when the result changes. Other modules do not render templates in their fields. Display conditions have a template condition type, see [Card, rows and columns](../card/README.md).
+Text is treated as a template when it contains `{{`, `{%` or `{#`. Home Assistant renders it and the card updates when the result changes. Other module fields do not render templates. See [Jinja templates](../yaml/value-syntax.md#jinja-templates) for the full list. Display conditions have a template condition type, see [Card, rows and columns](../card/README.md).
 
 ## Hints and errors while editing
 
