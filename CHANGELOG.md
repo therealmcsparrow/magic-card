@@ -4,7 +4,9 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
-## Unreleased
+## 2026.12.04-beta.1 (2026-12-21)
+
+A pre-release. Magic Card Utils 2026.12.03 works with it.
 
 ### Added
 -   **Decimals and Minimum digits for numbers.** The info, text (with Use entity), button (with Show state), bar, gauge, slider, spinbox and graphs modules, the slider look and flow value labels take `decimals` (0 to 6 in the editor) and `min_digits` (1 to 10). Decimals rounds a state or attribute. Minimum digits pads the whole-number part with zeros, so 5 shows as 005 and -5 as -005. Minimum digits alone keeps Home Assistant's own precision, and it turns thousands separators off. A state that is not a number is shown unchanged. Bar and gauge already had Decimals and gain Minimum digits. See [Number format](documentation/yaml/value-syntax.md#number-format). (#119)
