@@ -209,7 +209,7 @@ export interface SeasonalConfig {
 export type FlowSide = 'top' | 'right' | 'bottom' | 'left';
 
 /** One animated flow line between two modules (by module id), driven by an optional entity value. */
-export interface FlowConfig extends FlowLookConfig {
+export interface FlowConfig extends FlowLookConfig, NumberFormat {
   /** Stable id of the flow (editor generated). */
   id: string;
   /** Module ids of the start and end module (any module, nested children included). */
@@ -894,7 +894,14 @@ export interface IconFxKeys {
 
 // ── Module-Specific Config Extensions ──
 
-export interface TextModuleConfig extends CardModule {
+/** How a shown number is written: decimals (default: HA's display precision) and zero-padded integer digits. */
+export interface NumberFormat {
+  decimals?: number;
+  /** Minimum integer digits, 1-10: 5 with 3 digits shows 005. */
+  min_digits?: number;
+}
+
+export interface TextModuleConfig extends CardModule, NumberFormat {
   type: 'text';
   text?: string;
   use_template?: boolean;
@@ -927,7 +934,7 @@ export interface IconModuleConfig extends CardModule, IconFxKeys {
   use_entity_color?: boolean;
 }
 
-export interface InfoModuleConfig extends CardModule, IconFxKeys {
+export interface InfoModuleConfig extends CardModule, IconFxKeys, NumberFormat {
   type: 'info';
   attribute?: string;
   prefix?: string;
@@ -961,13 +968,11 @@ export interface MarkdownModuleConfig extends CardModule {
   content?: string;
 }
 
-export interface BarModuleConfig extends CardModule {
+export interface BarModuleConfig extends CardModule, NumberFormat {
   type: 'bar';
   min?: number;
   max?: number;
   severity?: ColorRange[];
-  /** Decimals of the shown value (default: the entity's display precision). */
-  decimals?: number;
   bar_height?: string;
   bar_color?: string;
   bar_background?: string;
@@ -975,7 +980,7 @@ export interface BarModuleConfig extends CardModule {
   direction?: 'horizontal' | 'vertical';
 }
 
-export interface GraphsModuleConfig extends CardModule {
+export interface GraphsModuleConfig extends CardModule, NumberFormat {
   type: 'graphs';
   hours_to_show?: number;
   points_per_hour?: number;
@@ -996,7 +1001,7 @@ export interface CameraModuleConfig extends CardModule {
   show_controls?: boolean;
 }
 
-export interface ButtonModuleConfig extends CardModule, IconFxKeys {
+export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat {
   type: 'button';
   label?: string;
   icon?: string;
@@ -1010,7 +1015,7 @@ export interface ButtonModuleConfig extends CardModule, IconFxKeys {
   button_style?: 'default' | 'outline' | 'flat' | 'icon-only';
 }
 
-export interface SliderModuleConfig extends CardModule, SliderLookConfig {
+export interface SliderModuleConfig extends CardModule, SliderLookConfig, NumberFormat {
   type: 'slider';
   attribute?: string;
   show_value?: boolean;
@@ -1023,7 +1028,7 @@ export interface SliderModuleConfig extends CardModule, SliderLookConfig {
   direction?: 'horizontal' | 'vertical';
 }
 
-export interface SpinboxModuleConfig extends CardModule {
+export interface SpinboxModuleConfig extends CardModule, NumberFormat {
   type: 'spinbox';
   min?: number;
   max?: number;
@@ -1050,7 +1055,7 @@ export interface LightModuleConfig extends CardModule, IconFxKeys {
   compact?: boolean;
 }
 
-export interface GaugeModuleConfig extends CardModule {
+export interface GaugeModuleConfig extends CardModule, NumberFormat {
   type: 'gauge';
   min?: number;
   max?: number;
@@ -1058,7 +1063,6 @@ export interface GaugeModuleConfig extends CardModule {
   needle?: boolean;
   show_name?: boolean;
   show_unit?: boolean;
-  decimals?: number;
   gauge_style?: 'full' | 'half' | 'quarter';
 }
 

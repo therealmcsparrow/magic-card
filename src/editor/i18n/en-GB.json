@@ -6160,6 +6160,31 @@
     "note": "Placeholder and label of the search box in the module selector.",
     "max": 25
   },
+  "card-editor.number-format.automatic": {
+    "text": "Automatic",
+    "note": "Placeholder of the Decimals field meaning the number keeps its natural number of decimals.",
+    "max": 15
+  },
+  "card-editor.number-format.decimals": {
+    "text": "Decimals",
+    "note": "Label of the field that sets how many decimals a number shows.",
+    "max": 15
+  },
+  "card-editor.number-format.min-digits": {
+    "text": "Minimum digits",
+    "note": "Label of the field that sets the least number of digits before the decimal point, padded with zeros.",
+    "max": 25
+  },
+  "card-editor.number-format.min-digits-help": {
+    "text": "Pads the number with zeros, so 5 shows as 005.",
+    "note": "Help line under the Minimum digits field; the example shows 5 padded to three digits.",
+    "max": 60
+  },
+  "card-editor.number-format.off": {
+    "text": "Off",
+    "note": "Placeholder of the Minimum digits field meaning no zero padding is applied.",
+    "max": 10
+  },
   "card-editor.pane-editor.card-settings": {
     "text": "Card settings",
     "note": "Heading of the pane with settings for the whole card rather than one module.",

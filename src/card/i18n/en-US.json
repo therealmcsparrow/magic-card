@@ -175,6 +175,10 @@
     "text": "Loading card...",
     "hash": "838af343"
   },
+  "card.display-text.template-error": {
+    "text": "Template error: {error}",
+    "hash": "3dcf33da"
+  },
   "card.forecast-module.day-n": {
     "text": "Day {n}",
     "hash": "192106af"

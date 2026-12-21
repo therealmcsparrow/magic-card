@@ -175,6 +175,10 @@
     "text": "Kaart laden...",
     "hash": "838af343"
   },
+  "card.display-text.template-error": {
+    "text": "Templatefout: {error}",
+    "hash": "3dcf33da"
+  },
   "card.forecast-module.day-n": {
     "text": "Dag {n}",
     "hash": "192106af"

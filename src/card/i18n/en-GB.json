@@ -274,6 +274,14 @@
     "note": "Shown while the embedded card loads, on the dashboard. Same English as the key in the custom card module.",
     "max": 25
   },
+  "card.display-text.template-error": {
+    "text": "Template error: {error}",
+    "note": "Error in a text shown by the card. Template here is a Home Assistant Jinja text template. {error} is a technical message and is not translated.",
+    "max": 40,
+    "vars": {
+      "error": "The value that replaces error in the text."
+    }
+  },
   "card.forecast-module.day-n": {
     "text": "Day {n}",
     "note": "Placeholder label for a forecast day in the editor preview. {n} is the day number, starting at 1.",

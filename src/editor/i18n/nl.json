@@ -4523,6 +4523,26 @@
     "text": "Modules zoeken",
     "hash": "a67f6147"
   },
+  "card-editor.number-format.automatic": {
+    "text": "Automatisch",
+    "hash": "d461a493"
+  },
+  "card-editor.number-format.decimals": {
+    "text": "Decimalen",
+    "hash": "74672912"
+  },
+  "card-editor.number-format.min-digits": {
+    "text": "Minimaal aantal cijfers",
+    "hash": "37646f0c"
+  },
+  "card-editor.number-format.min-digits-help": {
+    "text": "Vult het getal aan met nullen: 5 wordt dan 005.",
+    "hash": "188bced0"
+  },
+  "card-editor.number-format.off": {
+    "text": "Uit",
+    "hash": "ca7981b4"
+  },
   "card-editor.pane-editor.card-settings": {
     "text": "Kaartinstellingen",
     "hash": "75f3a8e9"
