@@ -1,6 +1,6 @@
 # Jinja templates
 
-Every place the card reads Jinja, in one card: a text line, a markdown block that uses its module entity, a template condition and a flow label.
+Four places the card reads Jinja, in one card: a text line, a markdown block that uses its module entity, a template condition and a flow label. The notes below name the others.
 
 ```yaml
 type: custom:magic-card

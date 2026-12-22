@@ -331,25 +331,25 @@ Every module accepts `entity` where it makes sense, plus `design`, `actions` and
 
 | `type` | What it does | Key options |
 | --- | --- | --- |
-| `text` | Static text, a template or an entity value | `text`, `use_template` (Jinja in `text`), `use_entity`, `entity`, `attribute`, `entity_display` (`state`, `name`, `name_state`) |
+| `text` | Static text, a template or an entity value | `text`, `use_template` (Jinja in `text`), `use_entity`, `entity`, `attribute`, `entity_display` (`state`, `name`, `name_state`), `decimals`, `min_digits` |
 | `icon` | An icon | `icon`, `size`, `icon_color`, `use_entity_icon`, `use_entity_color`, `entity` |
-| `info` | Name, state and unit of an entity | `entity`, `attribute`, `show_name`, `show_state`, `show_unit`, `show_icon`, `icon`, `prefix`, `suffix`, `secondary_info` (an attribute name, or `last-changed` to show when the entity last changed, as Home Assistant's relative time) |
+| `info` | Name, state and unit of an entity | `entity`, `attribute`, `show_name`, `show_state`, `show_unit`, `decimals`, `min_digits`, `show_icon`, `icon`, `prefix`, `suffix`, `secondary_info` (an attribute name, or `last-changed` to show when the entity last changed, as Home Assistant's relative time) |
 | `image` | An image from a URL, media or an entity | `image`, `entity`, `entity_picture`, `attribute`, `aspect_ratio` (`16:9`, `1.5`, `56.25%`), `fit` (`contain`, `cover`, `fill`, `none`) |
 | `markdown` | Markdown with templates | `content`, `entity`, `attribute` |
-| `bar` | A progress bar | `entity`, `attribute`, `min`, `max`, `severity` (colour ranges), `decimals`, `bar_height`, `bar_color`, `bar_background`, `show_value`, `direction` (`horizontal`, `vertical`) |
-| `graphs` | A history line graph | `entity`, `attribute`, `hours_to_show`, `points_per_hour` (empty draws every recorded change), `line_color`, `line_width`, `fill`, `fill_color`, `show_points`, `show_labels` |
+| `bar` | A progress bar | `entity`, `attribute`, `min`, `max`, `severity` (colour ranges), `decimals`, `min_digits`, `bar_height`, `bar_color`, `bar_background`, `show_value`, `direction` (`horizontal`, `vertical`) |
+| `graphs` | A history line graph | `entity`, `attribute`, `hours_to_show`, `points_per_hour` (empty draws every recorded change), `line_color`, `line_width`, `fill`, `fill_color`, `show_points`, `show_labels`, `decimals`, `min_digits` |
 | `camera` | A camera stream or snapshot | `entity`, `camera_view` (`live`, `snapshot`; without the key it shows a snapshot, new modules get `live`), `refresh_interval` (seconds), `show_controls`, `aspect_ratio` |
 
 ### Controls
 
 | `type` | What it does | Key options |
 | --- | --- | --- |
-| `button` | A button that runs its actions | `label`, `icon`, `entity`, `use_entity_icon`, `use_entity_color`, `show_state`, `attribute`, `button_style` (`default`, `outline`, `flat`, `icon-only`). Design keys for the icon and text: `icon_position`, `content_align`, `content_vertical_align`, `icon_size`, `icon_gap`, `icon_color`, `icon_background`, `icon_background_shape`, `label_overflow`, `label_color`, `label_font_family`, `label_font_size`, `label_font_weight`, `label_text_transform`, `state_position`, `state_color`, `state_font_size` (see [Button](documentation/modules/controls/button.md#icon-and-text)) |
-| `slider` | Sets a number, a light brightness and similar | `entity`, `attribute`, `min`, `max`, `step`, `show_value`, `slider_color`, `track_color`, `direction` |
-| `spinbox` | Plus and minus buttons for a number | `entity`, `attribute`, `min`, `max`, `step` |
+| `button` | A button that runs its actions | `label`, `icon`, `entity`, `use_entity_icon`, `use_entity_color`, `show_state`, `attribute`, `decimals`, `min_digits`, `button_style` (`default`, `outline`, `flat`, `icon-only`). Design keys for the icon and text: `icon_position`, `content_align`, `content_vertical_align`, `icon_size`, `icon_gap`, `icon_color`, `icon_background`, `icon_background_shape`, `label_overflow`, `label_color`, `label_font_family`, `label_font_size`, `label_font_weight`, `label_text_transform`, `state_position`, `state_color`, `state_font_size` (see [Button](documentation/modules/controls/button.md#icon-and-text)) |
+| `slider` | Sets a number, a light brightness and similar | `entity`, `attribute`, `min`, `max`, `step`, `show_value`, `decimals`, `min_digits`, `slider_color`, `track_color`, `direction` |
+| `spinbox` | Plus and minus buttons for a number | `entity`, `attribute`, `min`, `max`, `step`, `decimals`, `min_digits` |
 | `dropdown` | Select from options | `entity`, `attribute`, `options` (a list of `{label, value}` or plain strings; empty uses the entity's own options) |
 | `light` | Light controls | `entity`, `show_brightness`, `show_color_temp`, `show_color`, `show_effect`, `compact`, `icon` |
-| `gauge` | A gauge | `entity`, `attribute`, `min`, `max`, `gauge_style` (`half`, `full`, `quarter`), `needle`, `show_name`, `show_unit`, `decimals`, `severity` |
+| `gauge` | A gauge | `entity`, `attribute`, `min`, `max`, `gauge_style` (`half`, `full`, `quarter`), `needle`, `show_name`, `show_unit`, `decimals`, `min_digits`, `severity` |
 
 `severity` is a list of colour ranges, for example `[{ from: 0, color: red }, { from: 30, color: green }]`. The range with the highest `from` at or below the value applies.
 
