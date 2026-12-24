@@ -14,6 +14,7 @@ import { renderIconFxEditor } from '../../components/icon-fx-editor';
 import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { jinjaHelp } from '../../components/jinja-hint';
 import { attributeCaption, renderEntitySourceField, withEntityKey } from '../../components/entity-source';
 
 /**
@@ -36,7 +37,7 @@ export const buttonEditor: ModuleEditor = {
     return html`
       <div class="mc-tab-content">
         ${renderEntitySourceField(t('card-editor.button-editor.entity'), c, onChange, hass, scope, { syncCtx, write: (m, e) => withEntity(m, e, eid) })}
-        ${renderTextField(t('card-editor.button-editor.label'), c.label, (v) => onChange({ ...c, label: v }), 'label', syncCtx)}
+        ${renderTextField(t('card-editor.button-editor.label'), c.label, (v) => onChange({ ...c, label: v }), 'label', syncCtx, { help: jinjaHelp() })}
         ${eid
           ? renderToggleField(t('card-editor.button-editor.use-entity-icon'), c.use_entity_icon, (v) => onChange({ ...c, use_entity_icon: v }), 'use_entity_icon', syncCtx)
           : nothing}

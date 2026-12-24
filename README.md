@@ -349,7 +349,7 @@ Every module accepts `entity` where it makes sense, plus `design`, `actions` and
 | `spinbox` | Plus and minus buttons for a number | `entity`, `attribute`, `min`, `max`, `step`, `decimals`, `min_digits` |
 | `dropdown` | Select from options | `entity`, `attribute`, `options` (a list of `{label, value}` or plain strings; empty uses the entity's own options) |
 | `light` | Light controls | `entity`, `show_brightness`, `show_color_temp`, `show_color`, `show_effect`, `compact`, `icon` |
-| `gauge` | A gauge | `entity`, `attribute`, `min`, `max`, `gauge_style` (`half`, `full`, `quarter`), `needle`, `show_name`, `show_unit`, `decimals`, `min_digits`, `severity` |
+| `gauge` | A gauge | `entity`, `attribute`, `min`, `max`, `gauge_style` (`half`, `full`, `quarter`, `three-quarter`), `needle`, `show_name`, `show_unit`, `decimals`, `min_digits`, `severity`, and for the look `size`, `thickness`, `track_color`, `range_style` (`solid`, `segments`, `gradient`), `needle_style` (`line`, `pointer`, `dot`), `needle_color`, `show_min_max`, `ticks`, `value_size`, `value_range_color` (see [Gauge](documentation/modules/controls/gauge.md)) |
 
 `severity` is a list of colour ranges, for example `[{ from: 0, color: red }, { from: 30, color: green }]`. The range with the highest `from` at or below the value applies.
 

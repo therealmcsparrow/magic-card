@@ -886,6 +886,14 @@
     "note": "Accessible name of the look settings panel; the name of the look follows it.",
     "max": 20
   },
+  "look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": {
+    "text": "Jinja templates work in each Label field, for example {example}",
+    "note": "Help line under the list of slider stops. Label is the name of the field of each stop. {example} is template code; keep Jinja untranslated.",
+    "max": 110,
+    "vars": {
+      "example": "A sample Jinja template, shown as code."
+    }
+  },
   "look-editor.mc-slider-look-editor.keep-inspector-open": {
     "text": "Keep settings open",
     "note": "Accessible name of the pin button that keeps the look settings open while you work on the preview.",

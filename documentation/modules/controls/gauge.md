@@ -1,6 +1,6 @@
 # Gauge
 
-An arc gauge for a numeric value: a half circle, a full circle or a quarter. It only displays the value.
+An arc gauge for a numeric value: a half circle, a full circle, a quarter or three quarters of a circle. It only displays the value.
 
 | | |
 | --- | --- |
@@ -18,7 +18,7 @@ An arc gauge for a numeric value: a half circle, a full circle or a quarter. It 
 | Attribute | `attribute` | attribute name | none | Reads this attribute instead of the state. |
 | Min | `min` | number | `0` | Start of the arc. |
 | Max | `max` | number | `100` | End of the arc. |
-| Gauge style | `gauge_style` | `half`, `full`, `quarter` | `half` | Half (semicircle), Full (circle) or Quarter. |
+| Gauge style | `gauge_style` | `half`, `full`, `quarter`, `three-quarter` | `half` | Half (semicircle), Full (circle), Quarter, or Three-quarter (270 degrees, open at the bottom). |
 | Show needle | `needle` | boolean | `true` | Draws a needle at the value. `false` leaves it out. |
 | Show name | `show_name` | boolean | `true` | Shows the entity's name under the gauge. |
 | Show unit | `show_unit` | boolean | `true` | Shows the unit after the value. |
@@ -26,14 +26,40 @@ An arc gauge for a numeric value: a half circle, a full circle or a quarter. It 
 | Minimum digits | `min_digits` | 1 to 10 | off | Pads the whole-number part with zeros, so 5 shows as 005. See [Number format](../../yaml/value-syntax.md#number-format). |
 | Color ranges | `severity` | list of `{ from, color }` | none | Arc colour by value. |
 
+The Look group under these fields is folded until one of its options is set.
+
+| Label | Key | Type / values | Default | Effect |
+| --- | --- | --- | --- | --- |
+| Size | `size` | 40 to 600 | `140` for the half gauge, `120` for the others | Width of the gauge in pixels. The height follows. |
+| Arc thickness | `thickness` | 2 to 20 | `8` | Thickness of the arc, measured on a gauge that is 100 wide. |
+| Track colour | `track_color` | colour | the theme's divider colour | Colour of the empty part of the arc. |
+| Colour ranges show as | `range_style` | `solid`, `segments`, `gradient` | `solid` | One colour, Segments or Gradient. See [Colour ranges on the arc](#colour-ranges-on-the-arc). |
+| Needle style | `needle_style` | `line`, `pointer`, `dot` | `line` | Line, a tapered Pointer, or a Dot on the arc at the value. Shown when Show needle is on. |
+| Needle colour | `needle_color` | colour | the colour of the value's range | Colour of the needle. Shown when Show needle is on. |
+| Show min and max | `show_min_max` | boolean | `true` for the half gauge, `false` for the others | Shows min and max at the ends of the arc. Not on the full gauge. |
+| Tick marks | `ticks` | 0 to 40 | `0` (none) | The number of equal steps marked along the inside of the arc. |
+| Value size | `value_size` | 6 to 40 | `14` half, `16` full and three-quarter, `18` quarter | Font size of the value, measured on a gauge that is 100 wide. |
+| Value in range colour | `value_range_color` | boolean | `false` | The value takes the colour of its range. |
+
 ## Behaviour
 
 -   The arc colour comes from the colour ranges, as for the [bar](../content/bar.md#colour-ranges). Without a matching range it is the theme's primary colour.
 -   The value is clamped to min and max.
--   The half style shows min and max at the ends of the arc.
+-   The half style shows min and max at the ends of the arc. The quarter and three-quarter styles show them when Show min and max is on. A full circle starts and ends at the same point, so it has no min and max labels.
+-   A line or pointer needle takes the middle of the gauge, so the value moves below or beside it. A dot needle rides on the arc and the value stays in the middle.
+-   Without a colour range, the needle and the value arc use the theme's primary colour.
+-   A gauge in a narrow column scales down from its size.
 -   An entity without a number shows an empty arc with the state as text.
 -   Without an entity yet, the gauge shows a preview at the middle of the range.
 -   Min greater than or equal to max shows "Min must be less than max".
+
+## Colour ranges on the arc
+
+Colour ranges show as One colour by default: the filled part of the arc takes the colour of the range the value is in.
+
+With Segments, every range is drawn along the arc at its own place. The part up to the value shows in full colour, the rest shows faintly, so the whole scale stays readable. With Gradient the colours blend from one range into the next. Each colour sits at the `from` of its range.
+
+In both, the filled part ends flat, exactly at the value. A part of the scale without a range uses the track colour, and the theme's primary colour once the value reaches it. Without any colour range the gauge draws as with One colour. Gradient needs a browser that supports `color-mix`. An older browser shows the range colours without the blend.
 
 ## Example
 
@@ -51,5 +77,29 @@ An arc gauge for a numeric value: a half circle, a full circle or a quarter. It 
     - from: 60
       color: "#ff9800"
     - from: 85
+      color: "#f44336"
+```
+
+A three-quarter gauge with a gradient scale, a dot on the arc and the value in the colour of its range:
+
+```yaml
+- type: gauge
+  entity: sensor.living_room_temperature
+  min: 10
+  max: 30
+  gauge_style: three-quarter
+  size: 180
+  thickness: 12
+  range_style: gradient
+  needle_style: dot
+  show_min_max: true
+  ticks: 10
+  value_range_color: true
+  severity:
+    - from: 10
+      color: "#2196f3"
+    - from: 20
+      color: "#4caf50"
+    - from: 26
       color: "#f44336"
 ```

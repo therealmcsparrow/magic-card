@@ -61,6 +61,7 @@ export const dropdownEditor: ModuleEditor = {
             t("card-editor.dropdown-editor.leave-empty-to-offer-the-entity-s-own"),
             'mc-field-hint-with-margin',
           )}
+          ${options.length ? renderFieldHint(t('card-editor.dropdown-editor.jinja-templates-work-in-each-label-field', { example: '{{ states(entity) }}' }), 'mc-field-hint-with-margin') : nothing}
           <div class="mc-options-list">
             ${options.map(
               (opt, i) => html`

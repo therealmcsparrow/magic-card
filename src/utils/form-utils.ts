@@ -128,7 +128,7 @@ export function renderTextField(
   onChange: (value: string) => void,
   propertyName?: string,
   syncContext?: SyncContext,
-  options?: { placeholder?: string; mono?: boolean },
+  options?: { placeholder?: string; mono?: boolean; help?: string },
 ): TemplateResult {
   if (skipField(label, value)) return html``;
   return html`
@@ -142,7 +142,7 @@ export function renderTextField(
         placeholder=${options?.placeholder ?? nothing}
         .value=${value || ''}
         @input=${(e: InputEvent) => onChange((e.target as HTMLInputElement).value)}
-      />
+      />${options?.help ? html`<p class="help">${options.help}</p>` : nothing}
     </div>
   `;
 }

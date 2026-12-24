@@ -6,6 +6,7 @@ import { POPUP_DEFAULTS, isValidPopupHash, normalizePopupHash } from '../../util
 import { popupIfLoaded } from '../../card/popup-seam';
 import { lazyChunks } from '../../utils/lazy-chunks';
 import { fieldReset } from './field-reset';
+import { jinjaHelp } from './jinja-hint';
 
 import './unit-field';
 import './entity-picker';
@@ -239,7 +240,7 @@ export class PopupSettings extends LitElement {
     return html`
       <div class="popup-ed">
         ${this._field(t('card-editor.popup-settings.pop-up-id'), 'hash', this._text('popup-hash', 'hash', 'kitchen', true), 'popup-hash', pathRow)}
-        ${this._field(t('card-editor.popup-settings.title'), 'title', this._text('popup-title', 'title', t('card-editor.popup-settings.no-header-text')), 'popup-title')}
+        ${this._field(t('card-editor.popup-settings.title'), 'title', this._text('popup-title', 'title', t('card-editor.popup-settings.no-header-text')), 'popup-title', html`<p class="help">${jinjaHelp("{{ states('sensor.temperature') }}")}</p>`)}
         ${this._field(t('card-editor.popup-settings.style'), 'style', this._seg(t('card-editor.popup-settings.style'), p.style === 'dialog' ? 'dialog' : 'sheet', tl(STYLES) as unknown as Opt[], (v) => this._set({ style: v as PopupConfig['style'] })))}
         <div class="two">
           ${this._field(t('card-editor.popup-settings.width'), 'width', this._unit('width', t('card-editor.popup-settings.width'), ['px', '%', 'vw', 'rem', 'em'], POPUP_DEFAULTS.width.replace('px', '')))}

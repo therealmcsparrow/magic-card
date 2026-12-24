@@ -56,7 +56,7 @@ export function controlReserve(type: string, config: unknown): number | undefine
             (c.show_effect ? LIGHT_EFFECT : 0);
     case 'gauge': {
       const style = c.gauge_style;
-      const drawing = style === 'full' || style === 'quarter' ? GAUGE_FULL : c.needle === false ? GAUGE_HALF_NO_NEEDLE : GAUGE_HALF;
+      const drawing = style && style !== 'half' ? GAUGE_FULL : c.needle === false ? GAUGE_HALF_NO_NEEDLE : GAUGE_HALF;
       return drawing + (c.entity && c.show_name !== false ? GAUGE_NAME : 0);
     }
     default:

@@ -13,6 +13,7 @@ import { deepClone } from '../../utils/deep-merge';
 import { entityStateColor } from '../../utils/entity-color';
 import { FlowModuleOption, TEMPLATE_ID_HINT, flowModuleOptions, newFlow, resolveFlowEndpoint } from '../state/flows';
 import { fieldReset } from './field-reset';
+import { jinjaHelp } from './jinja-hint';
 import { renderNumberFormatFields } from './number-format-fields';
 import { t, m, tl, type MessageIndex } from '../i18n';
 
@@ -618,7 +619,8 @@ export class FlowsEditor extends LitElement {
                     placeholder="{{ states('sensor.solar_power') | int }} W"
                     .value=${f.label_template || ''}
                     @input=${(e: InputEvent) => this._patch(index, { label_template: (e.target as HTMLTextAreaElement).value })}
-                  ></textarea>`,
+                  ></textarea>
+                    <p class="help">${jinjaHelp()}</p>`,
                   id('tpl'),
                 )
               : nothing}

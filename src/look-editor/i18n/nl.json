@@ -683,6 +683,10 @@
     "text": "Lookinstellingen",
     "hash": "8139cf4d"
   },
+  "look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": {
+    "text": "Jinja-sjablonen werken in elk veld Label, bijvoorbeeld {example}",
+    "hash": "55372044"
+  },
   "look-editor.mc-slider-look-editor.keep-inspector-open": {
     "text": "Instellingen open houden",
     "hash": "23a9037e"

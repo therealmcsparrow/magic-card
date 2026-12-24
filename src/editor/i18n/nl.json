@@ -2227,6 +2227,10 @@
     "text": "Entiteit",
     "hash": "2ed3bb60"
   },
+  "card-editor.dropdown-editor.jinja-templates-work-in-each-label-field": {
+    "text": "Jinja-sjablonen werken in elk veld Label, bijvoorbeeld {example}",
+    "hash": "55372044"
+  },
   "card-editor.dropdown-editor.label": {
     "text": "Label",
     "hash": "0e66373f"
@@ -2927,6 +2931,10 @@
     "text": "Weerentiteit",
     "hash": "64dca57b"
   },
+  "card-editor.gauge-editor.arc-thickness": {
+    "text": "Boogdikte",
+    "hash": "3d383425"
+  },
   "card-editor.gauge-editor.attribute": {
     "text": "Attribuut",
     "hash": "1d289028"
@@ -2934,6 +2942,14 @@
   "card-editor.gauge-editor.colour-ranges": {
     "text": "Kleurbereiken",
     "hash": "8de38687"
+  },
+  "card-editor.gauge-editor.colour-ranges-show-as": {
+    "text": "Kleurbereiken tonen als",
+    "hash": "b1782f63"
+  },
+  "card-editor.gauge-editor.dot": {
+    "text": "Stip",
+    "hash": "599079bc"
   },
   "card-editor.gauge-editor.entity": {
     "text": "Entiteit",
@@ -2947,9 +2963,21 @@
     "text": "Meterstijl",
     "hash": "4ffda456"
   },
+  "card-editor.gauge-editor.gradient": {
+    "text": "Verloop",
+    "hash": "2523561c"
+  },
   "card-editor.gauge-editor.half-semicircle": {
     "text": "Half (halve cirkel)",
     "hash": "814df010"
+  },
+  "card-editor.gauge-editor.line": {
+    "text": "Lijn",
+    "hash": "d7852cd0"
+  },
+  "card-editor.gauge-editor.look": {
+    "text": "Uiterlijk",
+    "hash": "a0de5719"
   },
   "card-editor.gauge-editor.max": {
     "text": "Max",
@@ -2959,9 +2987,33 @@
     "text": "Min",
     "hash": "dea79332"
   },
+  "card-editor.gauge-editor.needle-colour": {
+    "text": "Naaldkleur",
+    "hash": "7d462013"
+  },
+  "card-editor.gauge-editor.needle-style": {
+    "text": "Naaldstijl",
+    "hash": "5ff805cc"
+  },
+  "card-editor.gauge-editor.one-colour": {
+    "text": "Eén kleur",
+    "hash": "95230b16"
+  },
+  "card-editor.gauge-editor.pointer": {
+    "text": "Wijzer",
+    "hash": "d00f1e4d"
+  },
   "card-editor.gauge-editor.quarter": {
     "text": "Kwart",
     "hash": "b474b397"
+  },
+  "card-editor.gauge-editor.segments": {
+    "text": "Segmenten",
+    "hash": "48c64fe0"
+  },
+  "card-editor.gauge-editor.show-min-and-max": {
+    "text": "Min en max tonen",
+    "hash": "21efa7ca"
   },
   "card-editor.gauge-editor.show-name": {
     "text": "Naam tonen",
@@ -2975,9 +3027,37 @@
     "text": "Eenheid tonen",
     "hash": "eaef0003"
   },
+  "card-editor.gauge-editor.size": {
+    "text": "Grootte",
+    "hash": "1af85190"
+  },
+  "card-editor.gauge-editor.size-is-the-width-in-pixels-thickness": {
+    "text": "Grootte is de breedte in pixels. Boogdikte en waardegrootte gelden voor een meter van 100 breed.",
+    "hash": "61d08e48"
+  },
   "card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": {
     "text": "De boog krijgt de kleur van het hoogste bereik op of onder de waarde.",
     "hash": "ff7f78ac"
+  },
+  "card-editor.gauge-editor.three-quarter": {
+    "text": "Driekwart",
+    "hash": "2d0a83e7"
+  },
+  "card-editor.gauge-editor.tick-marks": {
+    "text": "Maatstreepjes",
+    "hash": "ac870439"
+  },
+  "card-editor.gauge-editor.track-colour": {
+    "text": "Kleur van het spoor",
+    "hash": "35fa3b90"
+  },
+  "card-editor.gauge-editor.value-in-range-colour": {
+    "text": "Waarde in bereikkleur",
+    "hash": "7b4f06b3"
+  },
+  "card-editor.gauge-editor.value-size": {
+    "text": "Waardegrootte",
+    "hash": "6487036b"
   },
   "card-editor.gradient-editor.a-gradient-needs-at-least-2-stops": {
     "text": "Een kleurverloop heeft minstens 2 kleurpunten nodig",
@@ -4214,6 +4294,10 @@
   "card-editor.item-menu.wrap-in-layout": {
     "text": "In indeling plaatsen",
     "hash": "2ae0390a"
+  },
+  "card-editor.jinja-hint.jinja-templates-work-in-this-field-for": {
+    "text": "Jinja-sjablonen werken in dit veld, bijvoorbeeld {example}",
+    "hash": "fca09058"
   },
   "card-editor.layer-editor-loader.layer-settings-could-not-load-reload-the": {
     "text": "De laaginstellingen konden niet worden geladen. Laad de pagina opnieuw.",
