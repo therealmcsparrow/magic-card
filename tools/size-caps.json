@@ -48,7 +48,7 @@
     ],
     "br": {
       "quality": 11,
-      "cap": 65294,
+      "cap": 65378,
       "measured": 64507
     }
   },
@@ -1601,6 +1601,12 @@
       "field": "/files/magic-card-controls.js/raw",
       "from": 23552,
       "to": 27648
+    },
+    {
+      "id": "entry-br-cap-65294-to-65378",
+      "field": "/entry/br/cap",
+      "from": 65294,
+      "to": 65378
     }
   ]
 }
