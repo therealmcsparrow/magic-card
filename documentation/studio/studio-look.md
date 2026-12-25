@@ -42,7 +42,7 @@ In the Studio, Preview keeps both buttons in the bar but switches them off while
 
 ## Nothing selected yet
 
-Open a studio with nothing selected and the settings panel shows one plain line that tells you what to pick, such as "Pick a layer in the list to edit it". The line has the studio's own words: the Studio, the animation studio, the shape editor, and the icon and image editors each have one. In the Layers or tool panel a short "start here" line sits at the top. Below 1024 px wide, where the settings are a sheet, the same plain line also shows in the corner of the stage while the sheet is closed.
+Open a studio with nothing selected and the settings panel shows one plain line that tells you what to pick, such as "Pick a layer in the list to edit it". The line has the studio's own words: the Studio, the animation studio, the shape editor, and the icon and image editors each have one. In the Studio, picking Card in Layers replaces the line with the card settings. In the Layers or tool panel a short "start here" line sits at the top. Below 1024 px wide, where the settings are a sheet, the same plain line also shows in the corner of the stage while the sheet is closed.
 
 Both lines go away as soon as you select something. The image animator and the look editors have no such line. The theme editor keeps its own start view.
 

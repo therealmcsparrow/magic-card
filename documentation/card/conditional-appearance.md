@@ -1,6 +1,6 @@
 # Conditional appearance
 
-Conditional appearance changes card fields, like the background or the theme, while conditions are met. It works on the card only; rows, columns and modules use conditional design rules instead (see [Design](../design/README.md)). In the editor it is the first section of the card's [Conditions tab](../inspector/conditions-tab.md#conditional-appearance-card-only). Back to [Card configuration](README.md).
+Conditional appearance changes card fields, like the background or the theme, while conditions are met. It works on the card only; rows, columns and modules use conditional design rules instead (see [Design](../design/README.md)). In the editor the rules are on the card's [Design tab](../inspector/card-design.md#conditional-rules), under Editing design for. Back to [Card configuration](README.md).
 
 ## Rule keys
 

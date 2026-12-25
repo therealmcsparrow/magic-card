@@ -11,7 +11,7 @@ The inspector is the settings panel for whatever is selected: the card, a row, a
 -   [Module: General tab](module-general.md): module options, and where the children of layout modules are edited
 -   [Tabs and row-module columns](tabs-and-nested-columns.md): a tab's label and icon, and a Row module column's General, Conditions and Design tabs
 -   [Actions tab](actions-tab.md): tap, hold and double tap on modules and rows
--   [Conditions tab](conditions-tab.md): display conditions, and conditional appearance on the card
+-   [Conditions tab](conditions-tab.md): display conditions
 
 The YAML keys behind these fields are described in [Card configuration](../card/README.md).
 

@@ -143,6 +143,11 @@ export class Studio extends LitElement {
   };
   @state() private _canvasMeasure: CanvasMeasure | null = null;
   private _lastPath = '';
+  /** The selection count when the studio opened, and at the last look. */
+  private _seqAtOpen = 0;
+  private _lastSeq = 0;
+  /** Something was selected since the studio opened. Card and "nothing" are both a null path, so the path alone cannot tell. */
+  private _picked = false;
 
   private _unsubscribe?: () => void;
   private _subscribedTo?: EditorStateManager;
@@ -195,7 +200,10 @@ export class Studio extends LitElement {
       this._modifiedOnly = false;
       this._live = false;
       if (this.open) this._lips.restore();
+      this._picked = false;
+      this._seqAtOpen = this.stateManager?.selectionSeq ?? 0;
     }
+    if (this._state?.selectedPath || this._state?.selectedFlow || (this.stateManager?.selectionSeq ?? 0) !== this._seqAtOpen) this._picked = true;
     const language = this.hass?.locale?.language ?? 'en';
     if (language !== this._lipLocale) {
       this._lipLocale = language;
@@ -247,10 +255,14 @@ export class Studio extends LitElement {
   /** A new selection opens the drawer; an open or pinned drawer just follows it. */
   private _followSelection(): void {
     const path = this._state?.selectedPath ?? null;
-    const key = path ? JSON.stringify(path) : '';
+    const seq = this.stateManager?.selectionSeq ?? 0;
+    const chosen = seq !== this._lastSeq;
+    this._lastSeq = seq;
+    const key = path ? JSON.stringify(path) : this._picked ? 'card' : '';
     if (key === this._lastPath) return;
     this._lastPath = key;
-    if (path && this.open && !this._live) this._frame?.openDrawer(null, 'selection');
+    // the card also becomes the selection when the selected item disappears: that opens nothing
+    if ((path || chosen) && this.open && !this._live) this._frame?.openDrawer(null, 'selection');
   }
 
   /** Opens the inspector beside the stage; the frame's drawer toggle takes focus back when it closes with focus inside. */
@@ -656,7 +668,7 @@ export class Studio extends LitElement {
                 ?toggles-disabled=${live}
                 .toggleIcons=${this._toggleIcons}
                 .startOpen=${this._layersOpen}
-                .empty=${!s.selectedPath && !s.selectedFlow}
+                .empty=${!this._picked}
                 @mc-frame-start=${this._onFrameStart}
                 @mc-frame-slide=${this._onFrameSlide}
                 @mc-frame-modified=${(e: CustomEvent<{ on: boolean }>) => { this._modifiedOnly = e.detail.on; }}

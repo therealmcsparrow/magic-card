@@ -955,10 +955,6 @@
     "text": "Add a rule to change the look when conditions match.",
     "hash": "25cfe033"
   },
-  "card-editor.card-settings.add-appearance-rule": {
-    "text": "Add appearance rule",
-    "hash": "6d2d65cc"
-  },
   "card-editor.card-settings.add-condition": {
     "text": "Add condition",
     "hash": "60a0d835"
@@ -990,10 +986,6 @@
   "card-editor.card-settings.any-matches-or": {
     "text": "Any matches (OR)",
     "hash": "786639fc"
-  },
-  "card-editor.card-settings.appearance-overrides": {
-    "text": "Appearance overrides",
-    "hash": "014d45a8"
   },
   "card-editor.card-settings.applied-to-the-card-s-content-e-g-letter": {
     "text": "Applied to the card's content, e.g. letter-spacing: 0.5px",
@@ -1063,29 +1055,13 @@
     "text": "Card theme",
     "hash": "ba3776ce"
   },
-  "card-editor.card-settings.change-card-fields-like-background": {
-    "text": "Change card fields, like background color, while conditions match. For ring, shape and more, use a design rule on the Design tab.",
-    "hash": "ebc18b43"
-  },
   "card-editor.card-settings.changed-on-this-card": {
     "text": "Changed on this card",
     "hash": "a712a67a"
   },
-  "card-editor.card-settings.collapse-rule": {
-    "text": "Collapse rule",
-    "hash": "a3fb3b9c"
-  },
   "card-editor.card-settings.condition-match": {
     "text": "Condition match",
     "hash": "4d74e48b"
-  },
-  "card-editor.card-settings.conditional-appearance": {
-    "text": "Conditional appearance",
-    "hash": "4ddb0a39"
-  },
-  "card-editor.card-settings.conditions": {
-    "text": "Conditions",
-    "hash": "97d4be89"
   },
   "card-editor.card-settings.corner": {
     "text": "Corner",
@@ -1118,10 +1094,6 @@
   "card-editor.card-settings.effects": {
     "text": "Effects",
     "hash": "358511c8"
-  },
-  "card-editor.card-settings.expand-rule": {
-    "text": "Expand rule",
-    "hash": "42d79b7f"
   },
   "card-editor.card-settings.flows": {
     "text": "Flows",
@@ -1183,17 +1155,9 @@
     "text": "{n, plural, one {# tile needs another device.} other {# tiles need another device.}}",
     "hash": "3bd174e0"
   },
-  "card-editor.card-settings.n-3": {
-    "text": "+ {n, plural, one {# design field} other {# design fields}}",
-    "hash": "0eef7b6f"
-  },
-  "card-editor.card-settings.n-cond": {
-    "text": "{n} cond.",
-    "hash": "614a990e"
-  },
-  "card-editor.card-settings.n-same-rules-as-the-conditions-tab-rules": {
-    "text": "{n, plural, one {# conditional rule} other {# conditional rules}}. Same rules as the Conditions tab. Rules override Default only while their conditions match. A later rule wins over an earlier one.",
-    "hash": "b50aefd6"
+  "card-editor.card-settings.n-rules-override-default-only-while": {
+    "text": "{n, plural, one {# conditional rule} other {# conditional rules}}. Rules override Default only while their conditions match. A later rule wins over an earlier one.",
+    "hash": "22d11265"
   },
   "card-editor.card-settings.n-set": {
     "text": "{n} set",
@@ -1203,10 +1167,6 @@
     "text": "Name",
     "hash": "dcd1d522"
   },
-  "card-editor.card-settings.no-appearance-rules": {
-    "text": "No appearance rules",
-    "hash": "8a28d628"
-  },
   "card-editor.card-settings.no-conditions-yet-the-rule-applies-once": {
     "text": "No conditions yet. The rule applies once a condition is added and matches.",
     "hash": "7c7fa976"
@@ -1215,29 +1175,13 @@
     "text": "Not set in this rule: Default applies.",
     "hash": "e6a333ea"
   },
-  "card-editor.card-settings.only-fields-you-set-override-leave-blank": {
-    "text": "Only fields you set override. Leave blank to fall through to the base settings.",
-    "hash": "ab53a4e6"
-  },
   "card-editor.card-settings.opacity": {
     "text": "Opacity",
     "hash": "6062652e"
   },
-  "card-editor.card-settings.open-conditions": {
-    "text": "Open Conditions",
-    "hash": "d4cfe2f8"
-  },
-  "card-editor.card-settings.open-design": {
-    "text": "Open Design",
-    "hash": "8a19f36c"
-  },
   "card-editor.card-settings.optional": {
     "text": "Optional",
     "hash": "59be7133"
-  },
-  "card-editor.card-settings.override-appearance-fields-while": {
-    "text": "Override appearance fields while conditions match. Rules apply in order; later rules win.",
-    "hash": "4d86650f"
   },
   "card-editor.card-settings.override-dashboard-theme": {
     "text": "Override dashboard theme",
@@ -1262,10 +1206,6 @@
   "card-editor.card-settings.problem": {
     "text": "Problem",
     "hash": "a1c5ae7b"
-  },
-  "card-editor.card-settings.remove-rule": {
-    "text": "Remove rule",
-    "hash": "3fab7379"
   },
   "card-editor.card-settings.ring": {
     "text": "Ring",
@@ -1647,10 +1587,6 @@
     "text": "Add a condition to show this row only when it matters.",
     "hash": "a7d08936"
   },
-  "card-editor.conditions-list.add-a-condition-to-show-this-rule-only": {
-    "text": "Add a condition to show this rule only when it matters.",
-    "hash": "01bcbb01"
-  },
   "card-editor.conditions-list.add-condition": {
     "text": "Add condition",
     "hash": "60a0d835"
@@ -1730,10 +1666,6 @@
   "card-editor.conditions-list.show-this-row-when": {
     "text": "Show this row when…",
     "hash": "b8e84644"
-  },
-  "card-editor.conditions-list.show-this-rule-when": {
-    "text": "Show this rule when…",
-    "hash": "7679380a"
   },
   "card-editor.conditions-list.state": {
     "text": "State",
@@ -3002,10 +2934,6 @@
   "card-editor.gauge-editor.pointer": {
     "text": "Pointer",
     "hash": "d00f1e4d"
-  },
-  "card-editor.gauge-editor.quarter": {
-    "text": "Quarter",
-    "hash": "b474b397"
   },
   "card-editor.gauge-editor.segments": {
     "text": "Segments",

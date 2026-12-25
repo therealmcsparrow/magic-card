@@ -66,7 +66,7 @@ export function controlReserve(type: string, config: unknown): number | undefine
             (c.show_color ? LIGHT_COLOR : 0) +
             (c.show_effect ? LIGHT_EFFECT : 0);
     case 'gauge': {
-      const half = !c.gauge_style || c.gauge_style === 'half';
+      const half = c.gauge_style !== 'full' && c.gauge_style !== 'three-quarter';
       const hand = c.needle !== false && c.needle_style !== 'dot';
       const size = bound(c.size, 40, 600, 0);
       const thick = bound(c.thickness, 2, 20, 8);

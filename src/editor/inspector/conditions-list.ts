@@ -39,14 +39,12 @@ const OPERATORS = [
 
 /** The empty-state sentence and the lead-in of the list name the thing the conditions belong to (whole sentences, so each language can agree the words). */
 const emptyHint = (subject: string): string =>
-  subject === 'rule' ? t('card-editor.conditions-list.add-a-condition-to-show-this-rule-only')
-    : subject === 'card' ? t('card-editor.conditions-list.add-a-condition-to-show-this-card-only')
+  subject === 'card' ? t('card-editor.conditions-list.add-a-condition-to-show-this-card-only')
     : subject === 'row' ? t('card-editor.conditions-list.add-a-condition-to-show-this-row-only')
     : subject === 'column' ? t('card-editor.conditions-list.add-a-condition-to-show-this-column-only')
     : t('card-editor.conditions-list.add-a-condition-to-show-this-module-only');
 const leadIn = (subject: string): string =>
-  subject === 'rule' ? t('card-editor.conditions-list.show-this-rule-when')
-    : subject === 'card' ? t('card-editor.conditions-list.show-this-card-when')
+  subject === 'card' ? t('card-editor.conditions-list.show-this-card-when')
     : subject === 'row' ? t('card-editor.conditions-list.show-this-row-when')
     : subject === 'column' ? t('card-editor.conditions-list.show-this-column-when')
     : t('card-editor.conditions-list.show-this-module-when');

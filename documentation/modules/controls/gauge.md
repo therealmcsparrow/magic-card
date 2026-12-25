@@ -1,6 +1,6 @@
 # Gauge
 
-An arc gauge for a numeric value: a half circle, a full circle, a quarter or three quarters of a circle. It only displays the value.
+An arc gauge for a numeric value: a half circle, a full circle or three quarters of a circle. It only displays the value.
 
 | | |
 | --- | --- |
@@ -18,7 +18,7 @@ An arc gauge for a numeric value: a half circle, a full circle, a quarter or thr
 | Attribute | `attribute` | attribute name | none | Reads this attribute instead of the state. |
 | Min | `min` | number | `0` | Start of the arc. |
 | Max | `max` | number | `100` | End of the arc. |
-| Gauge style | `gauge_style` | `half`, `full`, `quarter`, `three-quarter` | `half` | Half (semicircle), Full (circle), Quarter, or Three-quarter (270 degrees, open at the bottom). |
+| Gauge style | `gauge_style` | `half`, `full`, `three-quarter` | `half` | Half (semicircle), Full (circle) or Three-quarter (270 degrees, open at the bottom). Any other value, like `quarter` from earlier versions, draws as Half. |
 | Show needle | `needle` | boolean | `true` | Draws a needle at the value. `false` leaves it out. |
 | Show name | `show_name` | boolean | `true` | Shows the entity's name under the gauge. |
 | Show unit | `show_unit` | boolean | `true` | Shows the unit after the value. |
@@ -38,15 +38,15 @@ The Look group under these fields is folded until one of its options is set.
 | Needle colour | `needle_color` | colour | the colour of the value's range | Colour of the needle. Shown when Show needle is on. |
 | Show min and max | `show_min_max` | boolean | `true` for the half gauge, `false` for the others | Shows min and max at the ends of the arc. Not on the full gauge. |
 | Tick marks | `ticks` | 0 to 40 | `0` (none) | The number of equal steps marked along the inside of the arc. |
-| Value size | `value_size` | 6 to 40 | `14` half, `16` full and three-quarter, `18` quarter | Font size of the value, measured on a gauge that is 100 wide. |
+| Value size | `value_size` | 6 to 40 | `14` half, `16` full and three-quarter | Font size of the value, measured on a gauge that is 100 wide. |
 | Value in range colour | `value_range_color` | boolean | `false` | The value takes the colour of its range. |
 
 ## Behaviour
 
 -   The arc colour comes from the colour ranges, as for the [bar](../content/bar.md#colour-ranges). Without a matching range it is the theme's primary colour.
 -   The value is clamped to min and max.
--   The half style shows min and max at the ends of the arc. The quarter and three-quarter styles show them when Show min and max is on. A full circle starts and ends at the same point, so it has no min and max labels.
--   A line or pointer needle takes the middle of the gauge, so the value moves below or beside it. A dot needle rides on the arc and the value stays in the middle.
+-   The half style shows min and max at the ends of the arc. The three-quarter style shows them when Show min and max is on. A full circle starts and ends at the same point, so it has no min and max labels.
+-   A line or pointer needle takes the middle of the gauge, so the value moves below it. Without a needle, or with a dot needle on the arc, the value sits on the bottom line of the half gauge and in the centre of the full and three-quarter gauges.
 -   Without a colour range, the needle and the value arc use the theme's primary colour.
 -   A gauge in a narrow column scales down from its size.
 -   An entity without a number shows an empty arc with the state as text.

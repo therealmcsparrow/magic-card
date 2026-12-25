@@ -27,7 +27,7 @@ export const gaugeEditor: ModuleEditor = {
     const c = config as GaugeModuleConfig;
     const eid = entityFor(c, scope);
     const full = c.gauge_style === 'full';
-    const half = !c.gauge_style || c.gauge_style === 'half';
+    const half = !full && c.gauge_style !== 'three-quarter';
     // A cleared number field removes its key, so the gauge falls back to its default.
     const num = (key: 'size' | 'thickness' | 'ticks' | 'value_size') => (v: number) => onChange({ ...c, [key]: Number.isFinite(v) ? v : undefined });
     const lookSet = LOOK_KEYS.some((k) => c[k] !== undefined);
@@ -39,11 +39,10 @@ export const gaugeEditor: ModuleEditor = {
         ${renderNumberField(t('card-editor.gauge-editor.max'), c.max, (v) => onChange({ ...c, max: v }), undefined, 'max', syncCtx)}
         ${renderSelectField(
           t('card-editor.gauge-editor.gauge-style'),
-          c.gauge_style,
+          (c.gauge_style as string) === 'quarter' ? 'half' : c.gauge_style,
           [
             { label: t('card-editor.gauge-editor.half-semicircle'), value: 'half' },
             { label: t('card-editor.gauge-editor.full-circle'), value: 'full' },
-            { label: t('card-editor.gauge-editor.quarter'), value: 'quarter' },
             { label: t('card-editor.gauge-editor.three-quarter'), value: 'three-quarter' },
           ],
           (v) => onChange({ ...c, gauge_style: v as GaugeModuleConfig['gauge_style'] }),

@@ -30,7 +30,6 @@ card-editor	card-editor.button-editor.colours-the-icon-like-home-assistant	Color
 card-editor	card-editor.button-editor.use-entity-colour	Use entity color
 card-editor	card-editor.card-settings.background-colour	Background color
 card-editor	card-editor.card-settings.card-backdrop-layers-sit-on-top-of-this	Card backdrop layers sit on top of this color and image.
-card-editor	card-editor.card-settings.change-card-fields-like-background	Change card fields, like background color, while conditions match. For ring, shape and more, use a design rule on the Design tab.
 card-editor	card-editor.color-picker.colour	color
 card-editor	card-editor.color-picker.colour-format	Color format
 card-editor	card-editor.color-picker.colour-from	Color from

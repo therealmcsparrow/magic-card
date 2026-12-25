@@ -182,7 +182,7 @@ The editor in the card dialog has these parts:
     | Column | General, Conditions, Design |
     | Module | General, Actions, Conditions, Design |
 
-    General holds the item's own options, Actions the tap, hold and double-tap actions, Conditions the display conditions (on the card it also holds the conditional appearance rules), and Design the styling, animations and ring. The card's Flows tab holds its flow lines.
+    General holds the item's own options, Actions the tap, hold and double-tap actions, Conditions the display conditions, and Design the styling, animations and ring (on the card it also holds the conditional rules). The card's Flows tab holds its flow lines.
 -   Undo and redo buttons for every change (up to 50 steps). The keyboard shortcuts only work in the studio. The history is lost when Home Assistant's card dialog closes.
 
 Every item in the outline has a menu. Right-click it, long-press it on a touch screen, press Shift+F10 or the Menu key, or use its three-dot button. The same menu opens on the Studio canvas. Next to the add, duplicate, move, delete and design copy and paste items, it has:
@@ -349,7 +349,7 @@ Every module accepts `entity` where it makes sense, plus `design`, `actions` and
 | `spinbox` | Plus and minus buttons for a number | `entity`, `attribute`, `min`, `max`, `step`, `decimals`, `min_digits` |
 | `dropdown` | Select from options | `entity`, `attribute`, `options` (a list of `{label, value}` or plain strings; empty uses the entity's own options) |
 | `light` | Light controls | `entity`, `show_brightness`, `show_color_temp`, `show_color`, `show_effect`, `compact`, `icon` |
-| `gauge` | A gauge | `entity`, `attribute`, `min`, `max`, `gauge_style` (`half`, `full`, `quarter`, `three-quarter`), `needle`, `show_name`, `show_unit`, `decimals`, `min_digits`, `severity`, and for the look `size`, `thickness`, `track_color`, `range_style` (`solid`, `segments`, `gradient`), `needle_style` (`line`, `pointer`, `dot`), `needle_color`, `show_min_max`, `ticks`, `value_size`, `value_range_color` (see [Gauge](documentation/modules/controls/gauge.md)) |
+| `gauge` | A gauge | `entity`, `attribute`, `min`, `max`, `gauge_style` (`half`, `full`, `three-quarter`), `needle`, `show_name`, `show_unit`, `decimals`, `min_digits`, `severity`, and for the look `size`, `thickness`, `track_color`, `range_style` (`solid`, `segments`, `gradient`), `needle_style` (`line`, `pointer`, `dot`), `needle_color`, `show_min_max`, `ticks`, `value_size`, `value_range_color` (see [Gauge](documentation/modules/controls/gauge.md)) |
 
 `severity` is a list of colour ranges, for example `[{ from: 0, color: red }, { from: 30, color: green }]`. The range with the highest `from` at or below the value applies.
 

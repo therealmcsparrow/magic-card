@@ -56,9 +56,7 @@ import {
   CardUpdate,
   CardPatch,
   FlowsState,
-  RulesState,
   DesignViewState,
-  cardThemeOptions,
   renderCardConditions,
   renderCardDesign,
   renderCardFlows,
@@ -125,7 +123,6 @@ export class Inspector extends LitElement {
 
   @state() private _state?: EditorState;
   @state() private _tabs: Record<Kind, EditorTab> = { card: 'general', row: 'general', column: 'general', module: 'general', slot: 'general' };
-  @state() private _expandedRules = new Set<string>();
   @state() private _expandedFlows = new Set<string>();
   /** Flow blocks: disclosure states and the look editor's one-level Undo snapshots, per flow key, for the session (never YAML). */
   @state() private _flowSections = new Map<string, boolean>();
@@ -340,27 +337,6 @@ export class Inspector extends LitElement {
       }
     }
   };
-
-  private get _rulesState(): RulesState {
-    const set = (next: Set<string>) => {
-      this._expandedRules = next;
-    };
-    return {
-      expanded: this._expandedRules,
-      toggle: (id) => {
-        const next = new Set(this._expandedRules);
-        if (next.has(id)) next.delete(id);
-        else next.add(id);
-        set(next);
-      },
-      expand: (id) => set(new Set(this._expandedRules).add(id)),
-      collapse: (id) => {
-        const next = new Set(this._expandedRules);
-        next.delete(id);
-        set(next);
-      },
-    };
-  }
 
   private get _designState(): DesignViewState {
     return {
@@ -632,7 +608,7 @@ export class Inspector extends LitElement {
       sm.updateConfig(next as unknown as MagicCardConfig);
     };
     if (tab === 'design') {
-      return renderCardDesign(config, update, syncCtx, this.hass, patch, sm.getState().templateAnimations, (next) => sm.updateConfig(next), this._designState, (t) => this.setTab(t));
+      return renderCardDesign(config, update, syncCtx, this.hass, patch, sm.getState().templateAnimations, (next) => sm.updateConfig(next), this._designState);
     }
     if (tab === 'conditions') {
       return renderCardConditions(
@@ -640,10 +616,6 @@ export class Inspector extends LitElement {
         (d: DisplayConfig) => update('display', d),
         syncCtx,
         this.hass,
-        update,
-        cardThemeOptions(this.hass),
-        this._rulesState,
-        (t) => this.setTab(t),
       );
     }
     if (tab === 'flows') {
