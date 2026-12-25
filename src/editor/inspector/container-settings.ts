@@ -27,6 +27,7 @@ import '../components/unit-field';
 import type { UnitField } from '../components/unit-field';
 import '../components/sync-indicator';
 import { fieldReset } from '../components/field-reset';
+import { jinjaHelp } from '../components/jinja-hint';
 import { GridRowLike, hasColumnWidths, normalizeWidth } from '../../utils/column-widths';
 import { applyRowLayout, effectiveWidths, widthWeights } from '../../utils/column-widths-edit';
 import { toggleNotSynced } from '../state/template-sync';
@@ -393,7 +394,7 @@ export function renderTabGeneral(at: SlotOwner, slot: number, mod: TabsModuleCon
   return html`
     <div class="group">
       <div style="display: contents" @change=${restore}>
-        ${renderTextField(t('card-editor.container-settings.label'), tab?.label, (v) => { if (v.trim()) update({ label: v }); })}
+        ${renderTextField(t('card-editor.container-settings.label'), tab?.label, (v) => { if (v.trim()) update({ label: v }); }, undefined, undefined, { help: jinjaHelp() })}
       </div>
       ${renderIconField(t('card-editor.container-settings.icon'), tab?.icon, (v) => update({ icon: v || undefined }), hass)}
       ${renderIconField(t('card-editor.container-settings.icon-when-active'), tab?.active_icon, (v) => update({ active_icon: v || undefined }), hass)}

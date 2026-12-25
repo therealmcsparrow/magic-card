@@ -53,7 +53,12 @@ card-editor	card-editor.design-panel.text-uses-this-gradient-as-its-fill	Text us
 card-editor	card-editor.flows-editor.colour	Color
 card-editor	card-editor.flows-editor.idle-colour	Idle color
 card-editor	card-editor.gauge-editor.colour-ranges	Color ranges
+card-editor	card-editor.gauge-editor.colour-ranges-show-as	Color ranges show as
+card-editor	card-editor.gauge-editor.needle-colour	Needle color
+card-editor	card-editor.gauge-editor.one-colour	One color
 card-editor	card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest	The arc takes the color of the highest range at or below the value.
+card-editor	card-editor.gauge-editor.track-colour	Track color
+card-editor	card-editor.gauge-editor.value-in-range-colour	Value in range color
 card-editor	card-editor.gradient-editor.colour	color
 card-editor	card-editor.gradient-editor.stop-num-colour	Stop {num} color
 card-editor	card-editor.gradient-editor.use-a-hex-colour-rgb-a-or-var-name	Use a hex color, rgb(a) or var(--name).

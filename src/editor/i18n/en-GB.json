@@ -2989,6 +2989,14 @@
     "note": "Label of the entity picker for the entity the dropdown controls.",
     "max": 10
   },
+  "card-editor.dropdown-editor.jinja-templates-work-in-each-label-field": {
+    "text": "Jinja templates work in each Label field, for example {example}",
+    "note": "Hint above the dropdown options. Label is the name of the field of each option. {example} is template code; keep Jinja untranslated.",
+    "max": 110,
+    "vars": {
+      "example": "A sample Jinja template, shown as code."
+    }
+  },
   "card-editor.dropdown-editor.label": {
     "text": "Label",
     "note": "Label of the text field for what the user sees for one custom dropdown option.",
@@ -3957,6 +3965,11 @@
     "note": "Label of the entity picker for the weather entity that supplies the forecast.",
     "max": 25
   },
+  "card-editor.gauge-editor.arc-thickness": {
+    "text": "Arc thickness",
+    "note": "Label of the number field for how thick the arc of the gauge is drawn.",
+    "max": 25
+  },
   "card-editor.gauge-editor.attribute": {
     "text": "Attribute",
     "note": "Label of the field for the entity attribute the gauge reads instead of the state.",
@@ -3966,6 +3979,16 @@
     "text": "Colour ranges",
     "note": "Heading of the list that maps value ranges to gauge colours.",
     "max": 25
+  },
+  "card-editor.gauge-editor.colour-ranges-show-as": {
+    "text": "Colour ranges show as",
+    "note": "Label of the choice of how colour ranges are drawn on the gauge arc: one colour, segments or a gradient.",
+    "max": 35
+  },
+  "card-editor.gauge-editor.dot": {
+    "text": "Dot",
+    "note": "Needle style option: a round dot on the arc at the value.",
+    "max": 12
   },
   "card-editor.gauge-editor.entity": {
     "text": "Entity",
@@ -3982,10 +4005,25 @@
     "note": "Label of the dropdown that picks the dial shape: full, half or quarter.",
     "max": 20
   },
+  "card-editor.gauge-editor.gradient": {
+    "text": "Gradient",
+    "note": "Option: the colours of the ranges blend into each other along the arc.",
+    "max": 15
+  },
   "card-editor.gauge-editor.half-semicircle": {
     "text": "Half (semicircle)",
     "note": "Gauge style option: the dial is drawn as a 180 degree semicircle.",
     "max": 30
+  },
+  "card-editor.gauge-editor.line": {
+    "text": "Line",
+    "note": "Needle style option: a thin straight line from the centre.",
+    "max": 12
+  },
+  "card-editor.gauge-editor.look": {
+    "text": "Look",
+    "note": "Heading of the collapsible group with the settings for how the gauge looks.",
+    "max": 20
   },
   "card-editor.gauge-editor.max": {
     "text": "Max",
@@ -3997,10 +4035,40 @@
     "note": "Label of the number field for the value at the empty end of the gauge scale.",
     "max": 5
   },
+  "card-editor.gauge-editor.needle-colour": {
+    "text": "Needle colour",
+    "note": "Label of the colour field for the needle of the gauge.",
+    "max": 25
+  },
+  "card-editor.gauge-editor.needle-style": {
+    "text": "Needle style",
+    "note": "Label of the choice of how the needle of the gauge is drawn.",
+    "max": 25
+  },
+  "card-editor.gauge-editor.one-colour": {
+    "text": "One colour",
+    "note": "Option: the whole arc takes the colour of the range the value is in.",
+    "max": 15
+  },
+  "card-editor.gauge-editor.pointer": {
+    "text": "Pointer",
+    "note": "Needle style option: a needle that tapers to a point.",
+    "max": 12
+  },
   "card-editor.gauge-editor.quarter": {
     "text": "Quarter",
     "note": "Gauge style option: the dial is drawn as a 90 degree quarter circle.",
     "max": 15
+  },
+  "card-editor.gauge-editor.segments": {
+    "text": "Segments",
+    "note": "Option: every colour range is drawn as its own piece of the arc.",
+    "max": 15
+  },
+  "card-editor.gauge-editor.show-min-and-max": {
+    "text": "Show min and max",
+    "note": "Switch label: show the lowest and highest value at the two ends of the arc.",
+    "max": 30
   },
   "card-editor.gauge-editor.show-name": {
     "text": "Show name",
@@ -4017,10 +4085,45 @@
     "note": "Toggle label: print the unit of measurement, such as % or W, beside the value.",
     "max": 15
   },
+  "card-editor.gauge-editor.size": {
+    "text": "Size",
+    "note": "Label of the number field for the width of the gauge in pixels.",
+    "max": 20
+  },
+  "card-editor.gauge-editor.size-is-the-width-in-pixels-thickness": {
+    "text": "Size is the width in pixels. Arc thickness and value size are measured on a gauge that is 100 wide.",
+    "note": "Hint under the Size and Arc thickness fields of the gauge. The names match those field labels.",
+    "max": 150
+  },
   "card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": {
     "text": "The arc takes the colour of the highest range at or below the value.",
     "note": "Hint under the colour ranges in the gauge editor; explains which range colour the arc uses.",
     "max": 110
+  },
+  "card-editor.gauge-editor.three-quarter": {
+    "text": "Three-quarter",
+    "note": "Gauge style option: an arc of three quarters of a circle, open at the bottom.",
+    "max": 20
+  },
+  "card-editor.gauge-editor.tick-marks": {
+    "text": "Tick marks",
+    "note": "Label of the number field for how many small scale marks are drawn along the arc.",
+    "max": 20
+  },
+  "card-editor.gauge-editor.track-colour": {
+    "text": "Track colour",
+    "note": "Label of the colour field for the empty part of the gauge arc.",
+    "max": 30
+  },
+  "card-editor.gauge-editor.value-in-range-colour": {
+    "text": "Value in range colour",
+    "note": "Switch label: the value text takes the colour of the colour range it is in.",
+    "max": 35
+  },
+  "card-editor.gauge-editor.value-size": {
+    "text": "Value size",
+    "note": "Label of the number field for the font size of the value in the gauge.",
+    "max": 20
   },
   "card-editor.gradient-editor.a-gradient-needs-at-least-2-stops": {
     "text": "A gradient needs at least 2 stops",
@@ -5725,6 +5828,14 @@
     "text": "Wrap in layout",
     "note": "Item menu entry that puts the selected module inside a new layout module.",
     "max": 25
+  },
+  "card-editor.jinja-hint.jinja-templates-work-in-this-field-for": {
+    "text": "Jinja templates work in this field, for example {example}",
+    "note": "Help line under a text field that Home Assistant renders as a Jinja template. {example} is template code; keep Jinja untranslated.",
+    "max": 110,
+    "vars": {
+      "example": "A sample Jinja template, shown as code."
+    }
   },
   "card-editor.layer-editor-loader.layer-settings-could-not-load-reload-the": {
     "text": "Layer settings could not load. Reload the page.",

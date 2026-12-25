@@ -12358,6 +12358,12 @@
     "x-max-length": 10,
     "x-source-hash": "2ed3bb60"
   },
+  "card-editor.dropdown-editor.jinja-templates-work-in-each-label-field": "Jinja templates work in each Label field, for example {example}",
+  "@card-editor.dropdown-editor.jinja-templates-work-in-each-label-field": {
+    "description": "Hint above the dropdown options. Label is the name of the field of each option. {example} is template code; keep Jinja untranslated. {example}: A sample Jinja template, shown as code. Max 110 characters.",
+    "x-max-length": 110,
+    "x-source-hash": "55372044"
+  },
   "card-editor.dropdown-editor.label": "Label",
   "@card-editor.dropdown-editor.label": {
     "description": "Label of the text field for what the user sees for one custom dropdown option. Max 10 characters.",
@@ -13412,6 +13418,12 @@
     "x-max-length": 25,
     "x-source-hash": "64dca57b"
   },
+  "card-editor.gauge-editor.arc-thickness": "Arc thickness",
+  "@card-editor.gauge-editor.arc-thickness": {
+    "description": "Label of the number field for how thick the arc of the gauge is drawn. Max 25 characters.",
+    "x-max-length": 25,
+    "x-source-hash": "3d383425"
+  },
   "card-editor.gauge-editor.attribute": "Attribute",
   "@card-editor.gauge-editor.attribute": {
     "description": "Label of the field for the entity attribute the gauge reads instead of the state. Max 15 characters.",
@@ -13423,6 +13435,18 @@
     "description": "Heading of the list that maps value ranges to gauge colours. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "8de38687"
+  },
+  "card-editor.gauge-editor.colour-ranges-show-as": "Colour ranges show as",
+  "@card-editor.gauge-editor.colour-ranges-show-as": {
+    "description": "Label of the choice of how colour ranges are drawn on the gauge arc: one colour, segments or a gradient. Max 35 characters.",
+    "x-max-length": 35,
+    "x-source-hash": "b1782f63"
+  },
+  "card-editor.gauge-editor.dot": "Dot",
+  "@card-editor.gauge-editor.dot": {
+    "description": "Needle style option: a round dot on the arc at the value. Max 12 characters.",
+    "x-max-length": 12,
+    "x-source-hash": "599079bc"
   },
   "card-editor.gauge-editor.entity": "Entity",
   "@card-editor.gauge-editor.entity": {
@@ -13442,11 +13466,29 @@
     "x-max-length": 20,
     "x-source-hash": "4ffda456"
   },
+  "card-editor.gauge-editor.gradient": "Gradient",
+  "@card-editor.gauge-editor.gradient": {
+    "description": "Option: the colours of the ranges blend into each other along the arc. Max 15 characters.",
+    "x-max-length": 15,
+    "x-source-hash": "2523561c"
+  },
   "card-editor.gauge-editor.half-semicircle": "Half (semicircle)",
   "@card-editor.gauge-editor.half-semicircle": {
     "description": "Gauge style option: the dial is drawn as a 180 degree semicircle. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "814df010"
+  },
+  "card-editor.gauge-editor.line": "Line",
+  "@card-editor.gauge-editor.line": {
+    "description": "Needle style option: a thin straight line from the centre. Max 12 characters.",
+    "x-max-length": 12,
+    "x-source-hash": "d7852cd0"
+  },
+  "card-editor.gauge-editor.look": "Look",
+  "@card-editor.gauge-editor.look": {
+    "description": "Heading of the collapsible group with the settings for how the gauge looks. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "a0de5719"
   },
   "card-editor.gauge-editor.max": "Max",
   "@card-editor.gauge-editor.max": {
@@ -13460,11 +13502,47 @@
     "x-max-length": 5,
     "x-source-hash": "dea79332"
   },
+  "card-editor.gauge-editor.needle-colour": "Needle colour",
+  "@card-editor.gauge-editor.needle-colour": {
+    "description": "Label of the colour field for the needle of the gauge. Max 25 characters.",
+    "x-max-length": 25,
+    "x-source-hash": "7d462013"
+  },
+  "card-editor.gauge-editor.needle-style": "Needle style",
+  "@card-editor.gauge-editor.needle-style": {
+    "description": "Label of the choice of how the needle of the gauge is drawn. Max 25 characters.",
+    "x-max-length": 25,
+    "x-source-hash": "5ff805cc"
+  },
+  "card-editor.gauge-editor.one-colour": "One colour",
+  "@card-editor.gauge-editor.one-colour": {
+    "description": "Option: the whole arc takes the colour of the range the value is in. Max 15 characters.",
+    "x-max-length": 15,
+    "x-source-hash": "95230b16"
+  },
+  "card-editor.gauge-editor.pointer": "Pointer",
+  "@card-editor.gauge-editor.pointer": {
+    "description": "Needle style option: a needle that tapers to a point. Max 12 characters.",
+    "x-max-length": 12,
+    "x-source-hash": "d00f1e4d"
+  },
   "card-editor.gauge-editor.quarter": "Quarter",
   "@card-editor.gauge-editor.quarter": {
     "description": "Gauge style option: the dial is drawn as a 90 degree quarter circle. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "b474b397"
+  },
+  "card-editor.gauge-editor.segments": "Segments",
+  "@card-editor.gauge-editor.segments": {
+    "description": "Option: every colour range is drawn as its own piece of the arc. Max 15 characters.",
+    "x-max-length": 15,
+    "x-source-hash": "48c64fe0"
+  },
+  "card-editor.gauge-editor.show-min-and-max": "Show min and max",
+  "@card-editor.gauge-editor.show-min-and-max": {
+    "description": "Switch label: show the lowest and highest value at the two ends of the arc. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "21efa7ca"
   },
   "card-editor.gauge-editor.show-name": "Show name",
   "@card-editor.gauge-editor.show-name": {
@@ -13484,11 +13562,53 @@
     "x-max-length": 15,
     "x-source-hash": "eaef0003"
   },
+  "card-editor.gauge-editor.size": "Size",
+  "@card-editor.gauge-editor.size": {
+    "description": "Label of the number field for the width of the gauge in pixels. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "1af85190"
+  },
+  "card-editor.gauge-editor.size-is-the-width-in-pixels-thickness": "Size is the width in pixels. Arc thickness and value size are measured on a gauge that is 100 wide.",
+  "@card-editor.gauge-editor.size-is-the-width-in-pixels-thickness": {
+    "description": "Hint under the Size and Arc thickness fields of the gauge. The names match those field labels. Max 150 characters.",
+    "x-max-length": 150,
+    "x-source-hash": "61d08e48"
+  },
   "card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": "The arc takes the colour of the highest range at or below the value.",
   "@card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": {
     "description": "Hint under the colour ranges in the gauge editor; explains which range colour the arc uses. Max 110 characters.",
     "x-max-length": 110,
     "x-source-hash": "ff7f78ac"
+  },
+  "card-editor.gauge-editor.three-quarter": "Three-quarter",
+  "@card-editor.gauge-editor.three-quarter": {
+    "description": "Gauge style option: an arc of three quarters of a circle, open at the bottom. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "2d0a83e7"
+  },
+  "card-editor.gauge-editor.tick-marks": "Tick marks",
+  "@card-editor.gauge-editor.tick-marks": {
+    "description": "Label of the number field for how many small scale marks are drawn along the arc. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "ac870439"
+  },
+  "card-editor.gauge-editor.track-colour": "Track colour",
+  "@card-editor.gauge-editor.track-colour": {
+    "description": "Label of the colour field for the empty part of the gauge arc. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "35fa3b90"
+  },
+  "card-editor.gauge-editor.value-in-range-colour": "Value in range colour",
+  "@card-editor.gauge-editor.value-in-range-colour": {
+    "description": "Switch label: the value text takes the colour of the colour range it is in. Max 35 characters.",
+    "x-max-length": 35,
+    "x-source-hash": "7b4f06b3"
+  },
+  "card-editor.gauge-editor.value-size": "Value size",
+  "@card-editor.gauge-editor.value-size": {
+    "description": "Label of the number field for the font size of the value in the gauge. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "6487036b"
   },
   "card-editor.gradient-editor.a-gradient-needs-at-least-2-stops": "A gradient needs at least 2 stops",
   "@card-editor.gradient-editor.a-gradient-needs-at-least-2-stops": {
@@ -15375,6 +15495,12 @@
     "description": "Item menu entry that puts the selected module inside a new layout module. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "2ae0390a"
+  },
+  "card-editor.jinja-hint.jinja-templates-work-in-this-field-for": "Jinja templates work in this field, for example {example}",
+  "@card-editor.jinja-hint.jinja-templates-work-in-this-field-for": {
+    "description": "Help line under a text field that Home Assistant renders as a Jinja template. {example} is template code; keep Jinja untranslated. {example}: A sample Jinja template, shown as code. Max 110 characters.",
+    "x-max-length": 110,
+    "x-source-hash": "fca09058"
   },
   "card-editor.layer-editor-loader.layer-settings-could-not-load-reload-the": "Layer settings could not load. Reload the page.",
   "@card-editor.layer-editor-loader.layer-settings-could-not-load-reload-the": {
@@ -33730,6 +33856,12 @@
     "description": "Accessible name of the look settings panel; the name of the look follows it. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "8139cf4d"
+  },
+  "look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": "Jinja templates work in each Label field, for example {example}",
+  "@look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": {
+    "description": "Help line under the list of slider stops. Label is the name of the field of each stop. {example} is template code; keep Jinja untranslated. {example}: A sample Jinja template, shown as code. Max 110 characters.",
+    "x-max-length": 110,
+    "x-source-hash": "55372044"
   },
   "look-editor.mc-slider-look-editor.keep-inspector-open": "Keep settings open",
   "@look-editor.mc-slider-look-editor.keep-inspector-open": {

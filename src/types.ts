@@ -1063,7 +1063,26 @@ export interface GaugeModuleConfig extends CardModule, NumberFormat {
   needle?: boolean;
   show_name?: boolean;
   show_unit?: boolean;
-  gauge_style?: 'full' | 'half' | 'quarter';
+  gauge_style?: 'full' | 'half' | 'quarter' | 'three-quarter';
+  /** Width of the drawing in px, 40-600 (default 140 for the half gauge, 120 for the others). */
+  size?: number;
+  /** Thickness of the arc, 2-20, where the gauge is 100 wide (default 8). */
+  thickness?: number;
+  /** Colour of the empty part of the arc (default: the theme's divider colour). */
+  track_color?: string;
+  /** How the colour ranges show: the whole arc in the colour of the value's range (default), every range along the arc, or blended. */
+  range_style?: 'solid' | 'segments' | 'gradient';
+  needle_style?: 'line' | 'pointer' | 'dot';
+  /** Colour of the needle (default: the colour of the value's range). */
+  needle_color?: string;
+  /** Min and max at the ends of the arc (default: on for the half gauge, off for the others; a full circle has none). */
+  show_min_max?: boolean;
+  /** Tick marks: the number of equal steps along the arc, 0-40 (default 0, none). */
+  ticks?: number;
+  /** Font size of the value, 6-40, where the gauge is 100 wide (default 14 to 18 by style). */
+  value_size?: number;
+  /** The value takes the colour of its range. */
+  value_range_color?: boolean;
 }
 
 export interface HorizontalModuleConfig extends CardModule {

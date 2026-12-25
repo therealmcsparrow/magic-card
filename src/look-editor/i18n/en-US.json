@@ -683,6 +683,10 @@
     "text": "Look settings",
     "hash": "8139cf4d"
   },
+  "look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": {
+    "text": "Jinja templates work in each Label field, for example {example}",
+    "hash": "55372044"
+  },
   "look-editor.mc-slider-look-editor.keep-inspector-open": {
     "text": "Keep settings open",
     "hash": "23a9037e"

@@ -13,6 +13,7 @@ import { renderIconFxEditor } from '../../components/icon-fx-editor';
 import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { jinjaHelp } from '../../components/jinja-hint';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
 
 export const infoEditor: ModuleEditor = {
@@ -50,8 +51,8 @@ export const infoEditor: ModuleEditor = {
         ${shown.state
           ? renderNumberFormatFields(c, (p) => onChange(Object.fromEntries(Object.entries({ ...c, ...p }).filter(([, v]) => v !== undefined)) as InfoModuleConfig), syncCtx)
           : nothing}
-        ${renderTextField(t('card-editor.info-editor.prefix'), c.prefix, (v) => onChange({ ...c, prefix: v }), 'prefix', syncCtx)}
-        ${renderTextField(t('card-editor.info-editor.suffix'), c.suffix, (v) => onChange({ ...c, suffix: v }), 'suffix', syncCtx)}
+        ${renderTextField(t('card-editor.info-editor.prefix'), c.prefix, (v) => onChange({ ...c, prefix: v }), 'prefix', syncCtx, { help: jinjaHelp() })}
+        ${renderTextField(t('card-editor.info-editor.suffix'), c.suffix, (v) => onChange({ ...c, suffix: v }), 'suffix', syncCtx, { help: jinjaHelp() })}
         ${renderAttributeField(t('card-editor.info-editor.secondary-info'), c.secondary_info, (v) =>
           onChange({ ...c, secondary_info: v }), hass, eid, 'secondary_info', syncCtx, attributeCaption(scope),
           [{ value: 'last-changed', label: t('card-editor.info-editor.last-changed') }])}

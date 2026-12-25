@@ -155,6 +155,8 @@ Jinja is read in these places only:
 | Display conditions, conditional design, conditional appearance | `template` | Met when the result is `true`, `yes`, `on`, `enable` or a non-zero number |
 | Flows | `label_template` with `label: template` | Shows nothing until it has a result. `entity` is the flow's entity. |
 
+In the editor, each of these fields has a line under it that says Jinja templates work there, with an example. A field without that line shows its text as typed.
+
 Templates are not read anywhere else: not in style, colour, size, entity or action fields. The card-level `template` key is a Magic Card template name, not Jinja.
 
 In the fields that show text, a template shows nothing while Home Assistant renders it. Without a connection (for example in the studio canvas) the raw text shows. A template error shows a short "Template error" notice where the card can show markup, and nothing in plain-text spots such as a dropdown option or a stop label. Text without Jinja opens no subscription. Each different template on a card is one more subscription, so many templated labels cost Home Assistant a little more work.

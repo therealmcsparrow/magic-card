@@ -37,7 +37,7 @@ The name is how the module is listed in the Add module picker. The `type` is the
 | [Spinbox](controls/spinbox.md) | `spinbox` | Minus and plus buttons for a numeric value |
 | [Dropdown](controls/dropdown.md) | `dropdown` | Picks an option: a select entity, an HVAC mode, a source, an effect |
 | [Light](controls/light.md) | `light` | A light with toggle, brightness, colour temperature, colour and effects |
-| [Gauge](controls/gauge.md) | `gauge` | An arc gauge for a numeric value (display only) |
+| [Gauge](controls/gauge.md) | `gauge` | An arc gauge for a numeric value, with segment or gradient scales (display only) |
 
 ### [Layout](layout/README.md)
 

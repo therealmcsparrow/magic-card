@@ -10,7 +10,7 @@ export interface NumberFormatFields {
 }
 
 /**
- * Decimals and Minimum digits fields. A cleared field removes its key, so the
+ * Decimals and Minimum digits fields, side by side. A cleared field removes its key, so the
  * number falls back to automatic decimals and no zero padding.
  */
 export function renderNumberFormatFields(
@@ -21,6 +21,7 @@ export function renderNumberFormatFields(
 ): TemplateResult {
   const keep = (v: number): number | undefined => (Number.isFinite(v) ? v : undefined);
   return html`
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end;">
     ${renderNumberField(
       t('card-editor.number-format.decimals'),
       c.decimals,
@@ -37,6 +38,7 @@ export function renderNumberFormatFields(
       'min_digits',
       syncCtx,
     )}
+    </div>
     <p class="help">${t('card-editor.number-format.min-digits-help')}</p>
   `;
 }

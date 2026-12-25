@@ -728,7 +728,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
             ${bad ? html`<p class="help error stop-err" id=${errId} role="alert">${t('look-editor.mc-slider-look-editor.stop-outside-the-range')}</p>` : nothing}
           </div>`;
         })}
-        ${stops.length ? html`<p class="help">${t('look-editor.mc-slider-look-editor.n-characters-of-each-label-show-on-the', { n: STOP_LABEL_CHARS })}</p>` : nothing}
+        ${stops.length ? html`<p class="help">${t('look-editor.mc-slider-look-editor.n-characters-of-each-label-show-on-the', { n: STOP_LABEL_CHARS })}</p><p class="help">${t('look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field', { example: '{{ states(entity) }}' })}</p>` : nothing}
         <div class="inline">
           <button type="button" class="btn secondary sm" ?disabled=${stops.length >= MAX_STOPS} @click=${() => this._setStops([...stops, { value: nextStopValue(stops, min, max, step) }])}>${t('look-editor.mc-slider-look-editor.add-stop')}</button>
           <button type="button" class="btn secondary sm" ?disabled=${sorted} @click=${() => this._setStops(sortStops(stops))}>${t('look-editor.mc-slider-look-editor.sort-by-value')}</button>

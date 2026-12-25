@@ -33,7 +33,7 @@ const KEYS = {
   spinbox: ['min', 'max', 'step', ...NUMBER_FORMAT],
   dropdown: ['options'],
   light: ['icon', 'show_brightness', 'show_color_temp', 'show_color', 'show_effect', 'compact', ...ICON_FX],
-  gauge: ['min', 'max', 'severity', 'needle', 'show_name', 'show_unit', ...NUMBER_FORMAT, 'gauge_style'],
+  gauge: ['min', 'max', 'severity', 'needle', 'show_name', 'show_unit', ...NUMBER_FORMAT, 'gauge_style', 'size', 'thickness', 'track_color', 'range_style', 'needle_style', 'needle_color', 'show_min_max', 'ticks', 'value_size', 'value_range_color'],
   horizontal: ['modules', 'gap', 'align', 'justify', 'share_entity'],
   vertical: ['modules', 'gap', 'align', 'justify', 'share_entity'],
   row: ['columns', 'layout', 'column_widths', 'gap', 'padding', 'share_entity'],

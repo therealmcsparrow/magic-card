@@ -62,7 +62,7 @@ The gallery groups its cards in eight families, shown above. Nothing in the pict
 
 ## Installation
 
-The current release is 2026.12.03.
+The current release is 2026.12.04.
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=therealmcsparrow&repository=magic-card&category=plugin)
 
@@ -78,7 +78,7 @@ If the search doesn't find it, add it by its link: choose **Add from link** and 
 
 The Marketplace downloads every file of the release into the folder `www/community/magic-card/`. Magic Card loads each one from there when a card or editor needs it. The table under [Loading the other files](#loading-the-other-files) lists them.
 
-With dashboards in YAML mode, the install dialog asks you to add the resource yourself. Use `url: /local/community/magic-card/magic-card.js?v=2026.12.03` with `type: module`, and change the version at every update, because browsers can keep a `/local/` file for 31 days. The older path `/hacsfiles/magic-card/magic-card.js` also works while the Marketplace is set up.
+With dashboards in YAML mode, the install dialog asks you to add the resource yourself. Use `url: /local/community/magic-card/magic-card.js?v=2026.12.04` with `type: module`, and change the version at every update, because browsers can keep a `/local/` file for 31 days. The older path `/hacsfiles/magic-card/magic-card.js` also works while the Marketplace is set up.
 
 ### HACS (Home Assistant before 2026.11)
 
@@ -349,7 +349,7 @@ Every module accepts `entity` where it makes sense, plus `design`, `actions` and
 | `spinbox` | Plus and minus buttons for a number | `entity`, `attribute`, `min`, `max`, `step`, `decimals`, `min_digits` |
 | `dropdown` | Select from options | `entity`, `attribute`, `options` (a list of `{label, value}` or plain strings; empty uses the entity's own options) |
 | `light` | Light controls | `entity`, `show_brightness`, `show_color_temp`, `show_color`, `show_effect`, `compact`, `icon` |
-| `gauge` | A gauge | `entity`, `attribute`, `min`, `max`, `gauge_style` (`half`, `full`, `quarter`), `needle`, `show_name`, `show_unit`, `decimals`, `min_digits`, `severity` |
+| `gauge` | A gauge | `entity`, `attribute`, `min`, `max`, `gauge_style` (`half`, `full`, `quarter`, `three-quarter`), `needle`, `show_name`, `show_unit`, `decimals`, `min_digits`, `severity`, and for the look `size`, `thickness`, `track_color`, `range_style` (`solid`, `segments`, `gradient`), `needle_style` (`line`, `pointer`, `dot`), `needle_color`, `show_min_max`, `ticks`, `value_size`, `value_range_color` (see [Gauge](documentation/modules/controls/gauge.md)) |
 
 `severity` is a list of colour ranges, for example `[{ from: 0, color: red }, { from: 30, color: green }]`. The range with the highest `from` at or below the value applies.
 

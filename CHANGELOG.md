@@ -4,6 +4,17 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
+## 2026.12.04 (2026-12-25)
+
+Magic Card Utils 2026.12.04 comes out with it; Magic Card Utils 2026.12.03 keeps working. This release also contains everything in 2026.12.04-beta.1 below.
+
+### Added
+-   **Look options for the gauge.** A folded Look group in the gauge's General tab sets the size, the arc thickness and the track colour. Colour ranges can show along the arc as segments or as a gradient, with the part past the value drawn faintly. The needle can be a line, a tapered pointer or a dot on the arc, in its own colour. Min and max labels can be switched on or off, tick marks added, and the value can get its own size and the colour of its range. A new Three-quarter gauge style draws a 270 degree arc that is open at the bottom. While the card loads, a gauge keeps the room its size and arc thickness need, so the page does not jump. Existing gauges look the same as before. See [Gauge](documentation/modules/controls/gauge.md).
+
+### Changed
+-   **Decimals and Minimum digits sit next to each other.** In every module that has them, and in the flow editor, the two fields share one line.
+-   **Fields that read Jinja say so.** Info prefix and suffix, button label, tab label, dropdown option labels, the pop-up title, slider look stop labels and the flow label template show a line under the field that says Jinja templates work there, with an example.
+
 ## 2026.12.04-beta.1 (2026-12-21)
 
 A pre-release. Magic Card Utils 2026.12.03 works with it.
