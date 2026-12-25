@@ -92,6 +92,7 @@ describe('entry caps', () => {
       { id: 'entry-stage4-76512-to-76800', field: '/entry/stages/3/cap', from: 76512, to: 76800 },
       { id: 'entry-br-cap-65280-to-65294', field: '/entry/br/cap', from: 65280, to: 65294 },
       { id: 'entry-br-cap-65294-to-65378', field: '/entry/br/cap', from: 65294, to: 65378 },
+      { id: 'entry-br-cap-65378-to-65634', field: '/entry/br/cap', from: 65378, to: 65634 },
     ];
     expect(added.filter((r) => r.field.startsWith('/entry/')), 'entry raises').toEqual(approved);
     expect(stage(now).cap, 'the raised cap is still below the cap the run started with').toBeLessThan(stage(base).cap);
