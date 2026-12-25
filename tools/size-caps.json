@@ -48,7 +48,7 @@
     ],
     "br": {
       "quality": 11,
-      "cap": 65378,
+      "cap": 65634,
       "measured": 64507
     }
   },
@@ -1607,6 +1607,12 @@
       "field": "/entry/br/cap",
       "from": 65294,
       "to": 65378
+    },
+    {
+      "id": "entry-br-cap-65378-to-65634",
+      "field": "/entry/br/cap",
+      "from": 65378,
+      "to": 65634
     }
   ]
 }
