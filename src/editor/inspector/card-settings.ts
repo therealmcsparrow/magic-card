@@ -68,14 +68,6 @@ export type CardPatch = (updates: Partial<Record<keyof MagicCardConfig, unknown>
 
 export type ThemeOption = { label: string; value: string };
 
-/** Which appearance rules are expanded; owned by the inspector so it survives re-renders. */
-export interface RulesState {
-  expanded: Set<string>;
-  toggle: (id: string) => void;
-  expand: (id: string) => void;
-  collapse: (id: string) => void;
-}
-
 export function cardThemeOptions(hass?: HomeAssistant): ThemeOption[] {
   const names = Object.keys(hass?.themes?.themes || {}).sort((a, b) =>
     a.localeCompare(b, undefined, { sensitivity: 'base' }),
@@ -252,9 +244,6 @@ const NO_VIEW: DesignViewState = { view: 'default', set: () => {}, open: new Map
 
 type Ov = Record<string, unknown>;
 
-/** The design keys a rule can hold beyond the legacy appearance fields (counted on the Conditions tab). */
-const DESIGN_KEYS = ['ring', 'shape', 'value_background', 'seasonal', 'background_layers'];
-
 /** Where a field reads and writes: the card itself (Default) or one rule's overrides. */
 interface DesignSource {
   rule: boolean;
@@ -276,7 +265,6 @@ export function renderCardDesign(
   templateDocs?: Array<Record<string, unknown>>,
   write?: (next: MagicCardConfig) => void,
   design: DesignViewState = NO_VIEW,
-  openTab?: (tab: string) => void,
 ): TemplateResult {
   const rules = config.conditional_appearance || [];
   const hover = design.view === HOVER_VIEW;
@@ -332,6 +320,13 @@ export function renderCardDesign(
     backdrop_filter: () =>
       html`${renderTextField(lt('labels.card-settings.backdrop-filter'), str('backdrop_filter'), (v) => src.set('backdrop_filter', v), 'backdrop_filter', sc, { placeholder: 'blur(8px)', mono: true })}
         <p class="help">${t('card-editor.card-settings.blurs-what-is-behind-the-card-it-only')}</p>${unset('backdrop_filter')}`,
+    // a rule can give the card its own theme; the card's own theme choice is on the General tab
+    theme: () => {
+      if (!src.rule) return nothing;
+      const own = src.get('use_page_theme') === false;
+      return html`${renderToggleField(t('card-editor.card-settings.override-dashboard-theme'), own, (v) => src.set('use_page_theme', v ? false : undefined))}
+        ${own ? renderSelectField(t('card-editor.card-settings.card-theme'), str('theme') || '__default__', cardThemeOptions(hass), (v) => src.set('theme', v === '__default__' ? undefined : v)) : nothing}`;
+    },
     background: () => html`${renderColorField(t('card-editor.card-settings.background-colour'), str('background'), (v) => src.set('background', v), 'background', sc, 'css')}${unset('background')}`,
     background_image: () =>
       html`${renderMediaField(t('card-editor.card-settings.background-image'), str('background_image'), (v) => src.set('background_image', v), hass, 'image', 'background_image', sc)}${unset('background_image')}`,
@@ -502,7 +497,7 @@ export function renderCardDesign(
       'style',
       t('card-editor.card-settings.style'),
       true,
-      [['background', 'background'], ['background_image', 'background_image'], ['style_hint'], ['border_radius', 'border_radius'], ['border_width', 'border_width'], ['border_style', 'border_style'], ['border_color', 'border_color'], ['box_shadow', 'box_shadow'], ['opacity', 'opacity'], ['backdrop_filter', 'backdrop_filter'], ['shape', 'shape'], ['value_background', 'value_background']],
+      [src.rule ? ['theme', 'use_page_theme'] : ['theme'], ['background', 'background'], ['background_image', 'background_image'], ['style_hint'], ['border_radius', 'border_radius'], ['border_width', 'border_width'], ['border_style', 'border_style'], ['border_color', 'border_color'], ['box_shadow', 'box_shadow'], ['opacity', 'opacity'], ['backdrop_filter', 'backdrop_filter'], ['shape', 'shape'], ['value_background', 'value_background']],
     ],
     ['backdrop', t('card-editor.card-settings.card-backdrop'), false, [['backdrop', 'background_layers']]],
     ['effects', t('card-editor.card-settings.effects'), false, [['ring', 'ring'], ['seasonal', 'seasonal'], ['animations', 'animations'], ['template_animations']]],
@@ -529,7 +524,7 @@ export function renderCardDesign(
   const help = hover
     ? t('card-editor.card-settings.applied-while-the-pointer-is-over-this')
     : n
-      ? t('card-editor.card-settings.n-same-rules-as-the-conditions-tab-rules', { n })
+      ? t('card-editor.card-settings.n-rules-override-default-only-while', { n })
       : t('card-editor.card-settings.add-a-rule-to-change-the-look-when');
   const mode = rule?.mode === 'any' ? 'any' : 'every';
   const conditions = rule?.conditions || [];
@@ -548,9 +543,6 @@ export function renderCardDesign(
     </div>
     <div class="rule-actions">
       <button type="button" class="btn btn-text btn-sm" @click=${addRule}><ha-icon icon="mdi:plus"></ha-icon>${t('card-editor.card-settings.add-conditional-rule')}</button>
-      ${n && openTab
-        ? html`<button type="button" class="btn btn-text btn-sm" data-open-tab="conditions" @click=${() => openTab('conditions')}>${t('card-editor.card-settings.open-conditions')}</button>`
-        : nothing}
     </div>
   </div>`;
 
@@ -655,164 +647,6 @@ ${mine ? btn(t('card-editor.card-settings.use-template'), () => write(dropOwnAni
     })}</div></section>`;
 }
 
-function renderConditionalAppearance(
-  config: MagicCardConfig,
-  update: CardUpdate,
-  hass: HomeAssistant | undefined,
-  themeOptions: ThemeOption[],
-  rulesState: RulesState,
-  openTab?: (tab: string) => void,
-): TemplateResult {
-  const rules = config.conditional_appearance || [];
-  const writeRules = (next: ConditionalCardAppearance[]) => update('conditional_appearance', next);
-
-  const addRule = () => {
-    const id = generateId('appr');
-    rulesState.expand(id);
-    writeRules([...rules, { id, name: t('card-editor.card-settings.rule-n', { n: rules.length + 1 }), conditions: [], mode: 'every', overrides: {} }]);
-  };
-  const removeRule = (id: string) => {
-    rulesState.collapse(id);
-    writeRules(rules.filter((r) => r.id !== id));
-  };
-  const updateRule = (id: string, patch: Partial<ConditionalCardAppearance>) =>
-    writeRules(rules.map((r) => (r.id === id ? { ...r, ...patch } : r)));
-
-  const designLink = openTab
-    ? html`<div><button type="button" class="btn btn-text btn-sm" data-open-tab="design" @click=${() => openTab('design')}>${t('card-editor.card-settings.open-design')}</button></div>`
-    : nothing;
-  return html`
-    <section class="group">
-      <div class="group-head">
-        <ha-icon icon="mdi:palette-swatch-outline"></ha-icon>
-        <h3>${t('card-editor.card-settings.conditional-appearance')}</h3>
-      </div>
-      ${rules.length
-        ? html`
-            <p class="help">${t('card-editor.card-settings.override-appearance-fields-while')}</p>
-            ${designLink}
-            ${rules.map((rule) => renderAppearanceRule(rule, hass, themeOptions, rulesState, updateRule, removeRule))}
-            <div>
-              <button type="button" class="btn btn-secondary btn-sm" @click=${addRule}>
-                <ha-icon icon="mdi:plus"></ha-icon>${t('card-editor.card-settings.add-appearance-rule')}
-              </button>
-            </div>
-          `
-        : html`
-            <div class="empty">
-              <ha-icon icon="mdi:palette-swatch-outline"></ha-icon>
-              <strong>${t('card-editor.card-settings.no-appearance-rules')}</strong>
-              <p>${t('card-editor.card-settings.change-card-fields-like-background')}</p>
-              ${designLink}
-              <button type="button" class="btn btn-secondary btn-sm" @click=${addRule}>
-                <ha-icon icon="mdi:plus"></ha-icon>${t('card-editor.card-settings.add-appearance-rule')}
-              </button>
-            </div>
-          `}
-    </section>
-  `;
-}
-
-function renderAppearanceRule(
-  rule: ConditionalCardAppearance,
-  hass: HomeAssistant | undefined,
-  themeOptions: ThemeOption[],
-  rulesState: RulesState,
-  updateRule: (id: string, patch: Partial<ConditionalCardAppearance>) => void,
-  removeRule: (id: string) => void,
-): TemplateResult {
-  const expanded = rulesState.expanded.has(rule.id);
-  const conditions = rule.conditions || [];
-  const overrides = rule.overrides || {};
-  const bodyId = `rule-body-${rule.id}`;
-
-  const updateOverride = (key: keyof CardAppearanceOverrides, value: unknown) => {
-    const next: Record<string, unknown> = { ...overrides };
-    if (value === undefined || value === '' || value === null) delete next[key];
-    else next[key] = value;
-    updateRule(rule.id, { overrides: next as CardAppearanceOverrides });
-  };
-  const usePageTheme = overrides.use_page_theme;
-  const designCount = DESIGN_KEYS.filter((k) => k in overrides).length;
-
-  return html`
-    <div class="cond rule">
-      <div class="cond-head">
-        <button
-          type="button"
-          class="icon-btn sm"
-          aria-expanded=${expanded ? 'true' : 'false'}
-          aria-controls=${bodyId}
-          aria-label=${expanded ? t('card-editor.card-settings.collapse-rule') : t('card-editor.card-settings.expand-rule')}
-          @click=${() => rulesState.toggle(rule.id)}
-        >
-          <ha-icon icon=${expanded ? 'mdi:chevron-down' : 'mdi:chevron-right'}></ha-icon>
-        </button>
-        <input
-          class="input rule-name"
-          type="text"
-          aria-label=${t('card-editor.card-settings.rule-name-2')}
-          placeholder=${t('card-editor.card-settings.rule-name-2')}
-          .value=${rule.name || ''}
-          @input=${(e: InputEvent) => updateRule(rule.id, { name: (e.target as HTMLInputElement).value })}
-        />
-        <span class="chip is-count">${t('card-editor.card-settings.n-cond', { n: conditions.length })}</span>
-        ${designCount ? html`<span class="chip">${t('card-editor.card-settings.n-3', { n: designCount })}</span>` : nothing}
-        <button
-          type="button"
-          class="icon-btn sm danger"
-          aria-label=${t('card-editor.card-settings.remove-rule')}
-          title=${t('card-editor.card-settings.remove-rule')}
-          @click=${() => removeRule(rule.id)}
-        >
-          <ha-icon icon="mdi:delete-outline"></ha-icon>
-        </button>
-      </div>
-      ${expanded
-        ? html`
-            <div class="rule-body" id=${bodyId}>
-              <div class="sub-head">${t('card-editor.card-settings.conditions')}</div>
-              ${renderConditionsList(
-                conditions,
-                rule.mode || 'every',
-                {
-                  onAdd: () => updateRule(rule.id, { conditions: [...conditions, newCondition()] }),
-                  onUpdate: (i, patch) =>
-                    updateRule(rule.id, { conditions: conditions.map((c, j) => (j === i ? { ...c, ...patch } : c)) }),
-                  onRemove: (i) => updateRule(rule.id, { conditions: conditions.filter((_c, j) => j !== i) }),
-                  onMode: (mode) => updateRule(rule.id, { mode }),
-                },
-                hass,
-                undefined,
-                'rule',
-              )}
-              <div class="sub-head">${t('card-editor.card-settings.appearance-overrides')}</div>
-              <p class="help">${t('card-editor.card-settings.only-fields-you-set-override-leave-blank')}</p>
-              ${renderColorField(t('card-editor.card-settings.background-colour'), overrides.background, (v) => updateOverride('background', v), undefined, undefined, 'css')}
-              ${renderMediaField(t('card-editor.card-settings.background-image'), overrides.background_image, (v) => updateOverride('background_image', v), hass, 'image')}
-              ${renderToggleField(t('card-editor.card-settings.override-dashboard-theme'), usePageTheme === false, (v) => updateOverride('use_page_theme', v ? false : undefined))}
-              ${usePageTheme === false
-                ? renderSelectField(t('card-editor.card-settings.card-theme'), overrides.theme || '__default__', themeOptions, (v) =>
-                    updateOverride('theme', v === '__default__' ? undefined : v),
-                  )
-                : nothing}
-              ${renderUnitField(t('card-editor.card-settings.border-radius'), overrides.border_radius, (v) => updateOverride('border_radius', v))}
-              ${renderBoxField(t('card-editor.card-settings.padding'), overrides.padding, (v) => updateOverride('padding', v), 'padding')}
-              ${renderBoxField(lt('labels.card-settings.margin'), overrides.margin as string | undefined, (v) => updateOverride('margin', v), 'margin')}
-              ${renderUnitField(lt('labels.card-settings.border-width'), overrides.border_width as string | undefined, (v) => updateOverride('border_width', v), undefined, undefined, undefined, BORDER_UNITS)}
-              ${renderSelectField(lt('labels.card-settings.border-style'), overrides.border_style ?? '', [{ label: t('card-editor.card-settings.theme-default'), value: '' }, ...BORDER_STYLE_OPTS.map((o) => ({ label: lt(o.label), value: o.value }))], (v) => updateOverride('border_style', v || undefined))}
-              ${renderColorField(lt('labels.card-settings.border-colour'), overrides.border_color, (v) => updateOverride('border_color', v))}
-              ${renderTextField(t('card-editor.card-settings.box-shadow'), overrides.box_shadow, (v) => updateOverride('box_shadow', v))}
-              ${renderNumberField(t('card-editor.card-settings.opacity'), overrides.opacity as number | undefined, (v) => updateOverride('opacity', Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : undefined), { min: 0, max: 1, step: 0.05, placeholder: '1', optional: true })}
-              ${renderTextField(lt('labels.card-settings.backdrop-filter'), overrides.backdrop_filter, (v) => updateOverride('backdrop_filter', v), undefined, undefined, { placeholder: 'blur(8px)', mono: true })}
-              ${renderUnitField(t('card-editor.card-settings.card-height'), overrides.card_height, (v) => updateOverride('card_height', v))}
-            </div>
-          `
-        : nothing}
-    </div>
-  `;
-}
-
 /** Which flow blocks are open and which flow is selected (canvas highlight); owned by the inspector. */
 export interface FlowsState {
   expanded: ReadonlySet<string>;
@@ -863,22 +697,17 @@ export function renderCardFlows(
   `;
 }
 
-/** The card's Conditions tab holds Conditional appearance, then Display conditions. */
+/** The card's Conditions tab: when the card is shown. Its conditional rules are on the Design tab. */
 export function renderCardConditions(
   config: MagicCardConfig,
   writeDisplay: (next: DisplayConfig) => void,
   syncCtx: SyncContext | undefined,
   hass: HomeAssistant | undefined,
-  update: CardUpdate,
-  themeOptions: ThemeOption[],
-  rulesState: RulesState,
-  openTab?: (tab: string) => void,
 ): TemplateResult {
   const display: DisplayConfig = config.display || {};
   const conditions = display.conditions || [];
   const updateDisplay = (patch: Partial<DisplayConfig>) => writeDisplay({ ...display, ...patch });
   return html`
-    ${renderConditionalAppearance(config, update, hass, themeOptions, rulesState, openTab)}
     <section class="group">
       <div class="group-head">
         <ha-icon icon="mdi:eye-outline"></ha-icon>

@@ -955,10 +955,6 @@
     "text": "Voeg een regel toe om het uiterlijk te wijzigen wanneer aan voorwaarden wordt voldaan.",
     "hash": "25cfe033"
   },
-  "card-editor.card-settings.add-appearance-rule": {
-    "text": "Uiterlijkregel toevoegen",
-    "hash": "6d2d65cc"
-  },
   "card-editor.card-settings.add-condition": {
     "text": "Voorwaarde toevoegen",
     "hash": "60a0d835"
@@ -990,10 +986,6 @@
   "card-editor.card-settings.any-matches-or": {
     "text": "Eén komt overeen (OF)",
     "hash": "786639fc"
-  },
-  "card-editor.card-settings.appearance-overrides": {
-    "text": "Uiterlijk overschrijven",
-    "hash": "014d45a8"
   },
   "card-editor.card-settings.applied-to-the-card-s-content-e-g-letter": {
     "text": "Toegepast op de inhoud van de kaart, bijv. letter-spacing: 0.5px",
@@ -1063,29 +1055,13 @@
     "text": "Kaartthema",
     "hash": "ba3776ce"
   },
-  "card-editor.card-settings.change-card-fields-like-background": {
-    "text": "Wijzig kaartvelden, zoals de achtergrondkleur, zolang aan voorwaarden wordt voldaan. Voor ring, vorm en meer gebruik je een ontwerpregel op het tabblad Ontwerp.",
-    "hash": "ebc18b43"
-  },
   "card-editor.card-settings.changed-on-this-card": {
     "text": "Gewijzigd op deze kaart",
     "hash": "a712a67a"
   },
-  "card-editor.card-settings.collapse-rule": {
-    "text": "Regel inklappen",
-    "hash": "a3fb3b9c"
-  },
   "card-editor.card-settings.condition-match": {
     "text": "Overeenkomst van voorwaarden",
     "hash": "4d74e48b"
-  },
-  "card-editor.card-settings.conditional-appearance": {
-    "text": "Voorwaardelijk uiterlijk",
-    "hash": "4ddb0a39"
-  },
-  "card-editor.card-settings.conditions": {
-    "text": "Voorwaarden",
-    "hash": "97d4be89"
   },
   "card-editor.card-settings.corner": {
     "text": "Hoek",
@@ -1118,10 +1094,6 @@
   "card-editor.card-settings.effects": {
     "text": "Effecten",
     "hash": "358511c8"
-  },
-  "card-editor.card-settings.expand-rule": {
-    "text": "Regel uitklappen",
-    "hash": "42d79b7f"
   },
   "card-editor.card-settings.flows": {
     "text": "Stromen",
@@ -1183,17 +1155,9 @@
     "text": "{n, plural, one {# tegel heeft een ander apparaat nodig.} other {# tegels hebben een ander apparaat nodig.}}",
     "hash": "3bd174e0"
   },
-  "card-editor.card-settings.n-3": {
-    "text": "+ {n, plural, one {# ontwerpveld} other {# ontwerpvelden}}",
-    "hash": "0eef7b6f"
-  },
-  "card-editor.card-settings.n-cond": {
-    "text": "{n} voorw.",
-    "hash": "614a990e"
-  },
-  "card-editor.card-settings.n-same-rules-as-the-conditions-tab-rules": {
-    "text": "{n, plural, one {# voorwaardelijke regel} other {# voorwaardelijke regels}}. Dezelfde regels als op het tabblad Voorwaarden. Regels overschrijven Standaard alleen zolang aan hun voorwaarden wordt voldaan. Een latere regel wint van een eerdere.",
-    "hash": "b50aefd6"
+  "card-editor.card-settings.n-rules-override-default-only-while": {
+    "text": "{n, plural, one {# voorwaardelijke regel} other {# voorwaardelijke regels}}. Regels overschrijven Standaard alleen zolang aan hun voorwaarden wordt voldaan. Een latere regel wint van een eerdere.",
+    "hash": "22d11265"
   },
   "card-editor.card-settings.n-set": {
     "text": "{n} ingesteld",
@@ -1203,10 +1167,6 @@
     "text": "Naam",
     "hash": "dcd1d522"
   },
-  "card-editor.card-settings.no-appearance-rules": {
-    "text": "Geen uiterlijkregels",
-    "hash": "8a28d628"
-  },
   "card-editor.card-settings.no-conditions-yet-the-rule-applies-once": {
     "text": "Nog geen voorwaarden. De regel geldt zodra er een voorwaarde is toegevoegd die overeenkomt.",
     "hash": "7c7fa976"
@@ -1215,29 +1175,13 @@
     "text": "Niet ingesteld in deze regel: Standaard geldt.",
     "hash": "e6a333ea"
   },
-  "card-editor.card-settings.only-fields-you-set-override-leave-blank": {
-    "text": "Alleen velden die je instelt overschrijven. Laat leeg om terug te vallen op de basisinstellingen.",
-    "hash": "ab53a4e6"
-  },
   "card-editor.card-settings.opacity": {
     "text": "Dekking",
     "hash": "6062652e"
   },
-  "card-editor.card-settings.open-conditions": {
-    "text": "Voorwaarden openen",
-    "hash": "d4cfe2f8"
-  },
-  "card-editor.card-settings.open-design": {
-    "text": "Ontwerp openen",
-    "hash": "8a19f36c"
-  },
   "card-editor.card-settings.optional": {
     "text": "Optioneel",
     "hash": "59be7133"
-  },
-  "card-editor.card-settings.override-appearance-fields-while": {
-    "text": "Overschrijf uiterlijkvelden zolang aan voorwaarden wordt voldaan. Regels gelden op volgorde; latere regels winnen.",
-    "hash": "4d86650f"
   },
   "card-editor.card-settings.override-dashboard-theme": {
     "text": "Dashboardthema overschrijven",
@@ -1262,10 +1206,6 @@
   "card-editor.card-settings.problem": {
     "text": "Probleem",
     "hash": "a1c5ae7b"
-  },
-  "card-editor.card-settings.remove-rule": {
-    "text": "Regel verwijderen",
-    "hash": "3fab7379"
   },
   "card-editor.card-settings.ring": {
     "text": "Ring",
@@ -1647,10 +1587,6 @@
     "text": "Voeg een voorwaarde toe om deze rij alleen te tonen wanneer dat nodig is.",
     "hash": "a7d08936"
   },
-  "card-editor.conditions-list.add-a-condition-to-show-this-rule-only": {
-    "text": "Voeg een voorwaarde toe om deze regel alleen te gebruiken wanneer dat nodig is.",
-    "hash": "01bcbb01"
-  },
   "card-editor.conditions-list.add-condition": {
     "text": "Voorwaarde toevoegen",
     "hash": "60a0d835"
@@ -1730,10 +1666,6 @@
   "card-editor.conditions-list.show-this-row-when": {
     "text": "Toon deze rij wanneer…",
     "hash": "b8e84644"
-  },
-  "card-editor.conditions-list.show-this-rule-when": {
-    "text": "Gebruik deze regel wanneer…",
-    "hash": "7679380a"
   },
   "card-editor.conditions-list.state": {
     "text": "Status",
@@ -3002,10 +2934,6 @@
   "card-editor.gauge-editor.pointer": {
     "text": "Wijzer",
     "hash": "d00f1e4d"
-  },
-  "card-editor.gauge-editor.quarter": {
-    "text": "Kwart",
-    "hash": "b474b397"
   },
   "card-editor.gauge-editor.segments": {
     "text": "Segmenten",

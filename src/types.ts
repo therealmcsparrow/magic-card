@@ -1063,7 +1063,7 @@ export interface GaugeModuleConfig extends CardModule, NumberFormat {
   needle?: boolean;
   show_name?: boolean;
   show_unit?: boolean;
-  gauge_style?: 'full' | 'half' | 'quarter' | 'three-quarter';
+  gauge_style?: 'full' | 'half' | 'three-quarter';
   /** Width of the drawing in px, 40-600 (default 140 for the half gauge, 120 for the others). */
   size?: number;
   /** Thickness of the arc, 2-20, where the gauge is 100 wide (default 8). */
@@ -1079,7 +1079,7 @@ export interface GaugeModuleConfig extends CardModule, NumberFormat {
   show_min_max?: boolean;
   /** Tick marks: the number of equal steps along the arc, 0-40 (default 0, none). */
   ticks?: number;
-  /** Font size of the value, 6-40, where the gauge is 100 wide (default 14 to 18 by style). */
+  /** Font size of the value, 6-40, where the gauge is 100 wide (default 14 for the half gauge, 16 for the others). */
   value_size?: number;
   /** The value takes the colour of its range. */
   value_range_color?: boolean;

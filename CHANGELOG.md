@@ -9,11 +9,19 @@ Magic Card uses calendar versions: year, month and a release number within the m
 Magic Card Utils 2026.12.04 comes out with it; Magic Card Utils 2026.12.03 keeps working. This release also contains everything in 2026.12.04-beta.1 below.
 
 ### Added
--   **Look options for the gauge.** A folded Look group in the gauge's General tab sets the size, the arc thickness and the track colour. Colour ranges can show along the arc as segments or as a gradient, with the part past the value drawn faintly. The needle can be a line, a tapered pointer or a dot on the arc, in its own colour. Min and max labels can be switched on or off, tick marks added, and the value can get its own size and the colour of its range. A new Three-quarter gauge style draws a 270 degree arc that is open at the bottom. While the card loads, a gauge keeps the room its size and arc thickness need, so the page does not jump. Existing gauges look the same as before. See [Gauge](documentation/modules/controls/gauge.md).
+-   **Look options for the gauge.** A folded Look group in the gauge's General tab sets the size, the arc thickness and the track colour. Colour ranges can show along the arc as segments or as a gradient, with the part past the value drawn faintly. The needle can be a line, a tapered pointer or a dot on the arc, in its own colour. Min and max labels can be switched on or off, tick marks added, and the value can get its own size and the colour of its range. A new Three-quarter gauge style draws a 270 degree arc that is open at the bottom. While the card loads, a gauge keeps the room its size and arc thickness need, so the page does not jump. See [Gauge](documentation/modules/controls/gauge.md).
 
 ### Changed
 -   **Decimals and Minimum digits sit next to each other.** In every module that has them, and in the flow editor, the two fields share one line.
 -   **Fields that read Jinja say so.** Info prefix and suffix, button label, tab label, dropdown option labels, the pop-up title, slider look stop labels and the flow label template show a line under the field that says Jinja templates work there, with an example.
+-   **The gauge value sits where you expect it.** Without a needle, or with a dot needle, the value of the half gauge is on the bottom line of the arc, and the value of the full and three-quarter gauges is in the exact centre at every value size. A line or pointer needle still has the value under it.
+-   **Conditional rules for the card are in one place.** The card's Conditions tab showed the same rules as the Design tab, so that copy is gone and the tab now holds only the display conditions. Edit the rules on the Design tab, under **Editing design for**. Override dashboard theme and Card theme moved there with them. Existing rules keep working and nothing changes in the YAML. See [Conditional rules](documentation/inspector/card-design.md#conditional-rules).
+
+### Removed
+-   **The Quarter gauge style.** A gauge that still has `gauge_style: quarter` draws as Half.
+
+### Fixed
+-   **The Studio shows the card settings again when you select the card.** The settings panel kept saying "Pick a layer in the list to edit it" when you picked the card. A closed panel now also opens when you go from another item to the card.
 
 ## 2026.12.04-beta.1 (2026-12-21)
 

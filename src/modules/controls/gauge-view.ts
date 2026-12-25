@@ -26,7 +26,6 @@ interface Arc {
 const ARCS: Record<NonNullable<GaugeModuleConfig['gauge_style']>, Arc> = {
   half: { cx: 50, cy: 55, r: 40, a0: 180, sweep: 180, round: true, hand: 40, font: 14 },
   full: { cx: 50, cy: 50, r: 40, a0: -90, sweep: 360, round: false, hand: 30, font: 16 },
-  quarter: { cx: 10, cy: 90, r: 44, a0: -90, sweep: 90, round: false, hand: 34, font: 18 },
   'three-quarter': { cx: 50, cy: 52, r: 40, a0: 135, sweep: 270, round: true, hand: 30, font: 16 },
 };
 
@@ -205,31 +204,25 @@ export class GaugeView implements ModuleView {
       }
     }
 
-    // Where the value sits: in the middle, or clear of a line or pointer needle.
+    // Where the value sits: on the bottom line of the half gauge, in the centre of the others, or under a line
+    // or pointer needle. Digits are about 0.71 em tall, so half of that puts their middle on the centre.
     const half = style === 'half';
-    const [tx, ty, anchor] = half
-      ? [50, hand ? 75 : 50, 'middle']
-      : full
-        ? [50, hand ? 74 : 54, 'middle']
-        : style === 'quarter'
-          ? [hand ? 60 : 20, hand ? 40 : 80, 'start']
-          : [50, hand ? 84 : 56, 'middle'];
     const font = clamp(c.value_size, 6, 40, arc.font);
+    const textSize = unavailable ? Math.min(font, 10) : font;
+    const ty = hand ? (half ? 75 : full ? 74 : 84) : r2(half ? cy + thick / 2 : cy + textSize * 0.355);
     const text = svg`
-      <text class="mc-gauge-text" data-mc-part="state" x=${tx} y=${ty} text-anchor=${anchor} font-size=${unavailable ? Math.min(font, 10) : font} font-weight="600" fill=${c.value_range_color && !unavailable ? color : 'currentColor'}>
+      <text class="mc-gauge-text" data-mc-part="state" x="50" y=${ty} text-anchor="middle" font-size=${textSize} font-weight="600" fill=${c.value_range_color && !unavailable ? color : 'currentColor'}>
         ${valueText}${unit ? svg`<tspan class="mc-gauge-unit" font-size=${Math.round(font * 0.55)} font-weight="400" dx="1">${unit}</tspan>` : nothing}
       </text>`;
 
     // Min and max at the ends of the arc; a full circle has no ends to label.
     const ends = !full && (c.show_min_max ?? half);
-    const endLabel = (x: number, y: number, value: number, at = 'middle') =>
-      svg`<text x=${x} y=${y} text-anchor=${at} font-size="8" fill="currentColor" opacity="0.6">${value}</text>`;
+    const endLabel = (x: number, y: number, value: number) =>
+      svg`<text x=${x} y=${y} text-anchor="middle" font-size="8" fill="currentColor" opacity="0.6">${value}</text>`;
     const labelY = r2(point(arc.a0)[1] + thick / 2 + 9);
     const endLabels = !ends
       ? nothing
-      : style === 'quarter'
-        ? svg`${endLabel(cx - thick / 2, r2(cy - r - thick / 2 - 3), min, 'start')}${endLabel(cx + r + thick / 2 + 3, cy + 3, max, 'start')}`
-        : svg`${endLabel(point(arc.a0)[0], labelY, min)}${endLabel(point(arc.a0 + arc.sweep)[0], labelY, max)}`;
+      : svg`${endLabel(point(arc.a0)[0], labelY, min)}${endLabel(point(arc.a0 + arc.sweep)[0], labelY, max)}`;
 
     // The drawing is 100 wide; the half gauge is as tall as its arc, needle text and labels need.
     const vbH = half ? (hand ? 76 : 70) + Math.max(0, (thick - 8) / 2) : 100;

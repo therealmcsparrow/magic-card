@@ -1244,11 +1244,6 @@
     "note": "Empty-state hint in the card settings Appearance rules list; the design panel shows it for design rules.",
     "max": 90
   },
-  "card-editor.card-settings.add-appearance-rule": {
-    "text": "Add appearance rule",
-    "note": "Button under the appearance rules list; adds a new rule that overrides fields while its conditions match.",
-    "max": 35
-  },
   "card-editor.card-settings.add-condition": {
     "text": "Add condition",
     "note": "Button that adds a new row to the list of conditions for the conditional appearance.",
@@ -1288,11 +1283,6 @@
     "text": "Any matches (OR)",
     "note": "Match-mode option for appearance rule conditions in the card settings; the design panel and conditions list repeat it.",
     "max": 30
-  },
-  "card-editor.card-settings.appearance-overrides": {
-    "text": "Appearance overrides",
-    "note": "Heading of the section where look settings replace the defaults when conditions match.",
-    "max": 35
   },
   "card-editor.card-settings.applied-to-the-card-s-content-e-g-letter": {
     "text": "Applied to the card's content, e.g. letter-spacing: 0.5px",
@@ -1379,35 +1369,15 @@
     "note": "Label of the dropdown that picks a Home Assistant theme for this card only.",
     "max": 20
   },
-  "card-editor.card-settings.change-card-fields-like-background": {
-    "text": "Change card fields, like background colour, while conditions match. For ring, shape and more, use a design rule on the Design tab.",
-    "note": "Intro under the appearance rules heading; says what rules can change and points to Design rules for more.",
-    "max": 210
-  },
   "card-editor.card-settings.changed-on-this-card": {
     "text": "Changed on this card",
     "note": "Label beside a field this card overrides; tells the user the value differs from the default.",
     "max": 35
   },
-  "card-editor.card-settings.collapse-rule": {
-    "text": "Collapse rule",
-    "note": "Label of the dropdown for when the card collapses to its heading, for example always or on a condition.",
-    "max": 25
-  },
   "card-editor.card-settings.condition-match": {
     "text": "Condition match",
     "note": "Label of the choice between all conditions having to match or any one of them.",
     "max": 30
-  },
-  "card-editor.card-settings.conditional-appearance": {
-    "text": "Conditional appearance",
-    "note": "Heading of the section where the card look changes depending on entity conditions.",
-    "max": 40
-  },
-  "card-editor.card-settings.conditions": {
-    "text": "Conditions",
-    "note": "Heading above the list of conditions, each testing an entity state.",
-    "max": 20
   },
   "card-editor.card-settings.corner": {
     "text": "Corner",
@@ -1448,11 +1418,6 @@
     "text": "Effects",
     "note": "Section heading for visual effects (glow, particles and similar) added to the card.",
     "max": 15
-  },
-  "card-editor.card-settings.expand-rule": {
-    "text": "Expand rule",
-    "note": "Tooltip on a collapsed rule row; opens it to show its settings.",
-    "max": 20
   },
   "card-editor.card-settings.flows": {
     "text": "Flows",
@@ -1535,25 +1500,9 @@
       "n": "The count the text is about."
     }
   },
-  "card-editor.card-settings.n-3": {
-    "text": "+ {n, plural, one {# design field} other {# design fields}}",
-    "note": "Short summary badge. {n} is the number of extra design fields that are set. Needs plural forms; keep the leading plus sign.",
-    "max": 30,
-    "vars": {
-      "n": "The count the text is about."
-    }
-  },
-  "card-editor.card-settings.n-cond": {
-    "text": "{n} cond.",
-    "note": "Compact badge. {n} is the number of conditions; cond. abbreviates conditions. Keep it very short.",
-    "max": 15,
-    "vars": {
-      "n": "The value that replaces n in the text."
-    }
-  },
-  "card-editor.card-settings.n-same-rules-as-the-conditions-tab-rules": {
-    "text": "{n, plural, one {# conditional rule} other {# conditional rules}}. Same rules as the Conditions tab. Rules override Default only while their conditions match. A later rule wins over an earlier one.",
-    "note": "Helper paragraph in card settings. {n} is the number of conditional rules. Conditions tab and Default are UI names; use the same wording as those labels.",
+  "card-editor.card-settings.n-rules-override-default-only-while": {
+    "text": "{n, plural, one {# conditional rule} other {# conditional rules}}. Rules override Default only while their conditions match. A later rule wins over an earlier one.",
+    "note": "Helper paragraph in card settings. {n} is the number of conditional rules. Default is a UI name; use the same wording as that label.",
     "max": 245,
     "vars": {
       "n": "The count the text is about."
@@ -1572,11 +1521,6 @@
     "note": "Label of the text field for a name you give to an item in card settings, such as a layer or rule.",
     "max": 10
   },
-  "card-editor.card-settings.no-appearance-rules": {
-    "text": "No appearance rules",
-    "note": "Empty state of the appearance rules list before any rule is added.",
-    "max": 35
-  },
   "card-editor.card-settings.no-conditions-yet-the-rule-applies-once": {
     "text": "No conditions yet. The rule applies once a condition is added and matches.",
     "note": "Hint under an empty appearance rule in the card settings; the design panel shows it for a design rule.",
@@ -1587,35 +1531,15 @@
     "note": "Placeholder on an empty field inside a rule; says the Default value is used.",
     "max": 65
   },
-  "card-editor.card-settings.only-fields-you-set-override-leave-blank": {
-    "text": "Only fields you set override. Leave blank to fall through to the base settings.",
-    "note": "Hint inside a rule; explains blank fields do not override and the base settings apply.",
-    "max": 130
-  },
   "card-editor.card-settings.opacity": {
     "text": "Opacity",
     "note": "Label of a slider for how see-through an element is; low values are more transparent.",
     "max": 15
   },
-  "card-editor.card-settings.open-conditions": {
-    "text": "Open Conditions",
-    "note": "Button that jumps to the Conditions tab of the editor to edit this rule's conditions.",
-    "max": 25
-  },
-  "card-editor.card-settings.open-design": {
-    "text": "Open Design",
-    "note": "Button that jumps to the Design tab of the editor to edit this rule's look.",
-    "max": 20
-  },
   "card-editor.card-settings.optional": {
     "text": "Optional",
     "note": "Small hint beside a field label saying it can be left empty.",
     "max": 15
-  },
-  "card-editor.card-settings.override-appearance-fields-while": {
-    "text": "Override appearance fields while conditions match. Rules apply in order; later rules win.",
-    "note": "Intro under the appearance rules list; explains rules apply top to bottom and the last match wins.",
-    "max": 145
   },
   "card-editor.card-settings.override-dashboard-theme": {
     "text": "Override dashboard theme",
@@ -1646,11 +1570,6 @@
     "text": "Problem",
     "note": "Label for the problem state, such as a device reporting a fault, used in state options.",
     "max": 15
-  },
-  "card-editor.card-settings.remove-rule": {
-    "text": "Remove rule",
-    "note": "Button or tooltip that takes one rule out of the list; same action as Delete rule in another place.",
-    "max": 20
   },
   "card-editor.card-settings.ring": {
     "text": "Ring",
@@ -2184,11 +2103,6 @@
     "note": "Empty state of a row's conditions list; invites the user to add a condition to show the row.",
     "max": 90
   },
-  "card-editor.conditions-list.add-a-condition-to-show-this-rule-only": {
-    "text": "Add a condition to show this rule only when it matters.",
-    "note": "Empty state of a rule's conditions list; invites the user to add a condition to apply the rule.",
-    "max": 90
-  },
   "card-editor.conditions-list.add-condition": {
     "text": "Add condition",
     "note": "Button under the conditions list that appends a new empty condition.",
@@ -2293,11 +2207,6 @@
   "card-editor.conditions-list.show-this-row-when": {
     "text": "Show this row when…",
     "note": "Heading above a row's conditions; introduces the conditions that must match to show the row.",
-    "max": 35
-  },
-  "card-editor.conditions-list.show-this-rule-when": {
-    "text": "Show this rule when…",
-    "note": "Heading above a rule's conditions; introduces the conditions that must match to apply the rule.",
     "max": 35
   },
   "card-editor.conditions-list.state": {
@@ -4002,7 +3911,7 @@
   },
   "card-editor.gauge-editor.gauge-style": {
     "text": "Gauge style",
-    "note": "Label of the dropdown that picks the dial shape: full, half or quarter.",
+    "note": "Label of the dropdown that picks the dial shape: half, full or three-quarter.",
     "max": 20
   },
   "card-editor.gauge-editor.gradient": {
@@ -4054,11 +3963,6 @@
     "text": "Pointer",
     "note": "Needle style option: a needle that tapers to a point.",
     "max": 12
-  },
-  "card-editor.gauge-editor.quarter": {
-    "text": "Quarter",
-    "note": "Gauge style option: the dial is drawn as a 90 degree quarter circle.",
-    "max": 15
   },
   "card-editor.gauge-editor.segments": {
     "text": "Segments",

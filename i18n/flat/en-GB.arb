@@ -10426,12 +10426,6 @@
     "x-max-length": 90,
     "x-source-hash": "25cfe033"
   },
-  "card-editor.card-settings.add-appearance-rule": "Add appearance rule",
-  "@card-editor.card-settings.add-appearance-rule": {
-    "description": "Button under the appearance rules list; adds a new rule that overrides fields while its conditions match. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "6d2d65cc"
-  },
   "card-editor.card-settings.add-condition": "Add condition",
   "@card-editor.card-settings.add-condition": {
     "description": "Button that adds a new row to the list of conditions for the conditional appearance. Max 25 characters.",
@@ -10479,12 +10473,6 @@
     "description": "Match-mode option for appearance rule conditions in the card settings; the design panel and conditions list repeat it. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "786639fc"
-  },
-  "card-editor.card-settings.appearance-overrides": "Appearance overrides",
-  "@card-editor.card-settings.appearance-overrides": {
-    "description": "Heading of the section where look settings replace the defaults when conditions match. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "014d45a8"
   },
   "card-editor.card-settings.applied-to-the-card-s-content-e-g-letter": "Applied to the card's content, e.g. letter-spacing: 0.5px",
   "@card-editor.card-settings.applied-to-the-card-s-content-e-g-letter": {
@@ -10588,41 +10576,17 @@
     "x-max-length": 20,
     "x-source-hash": "ba3776ce"
   },
-  "card-editor.card-settings.change-card-fields-like-background": "Change card fields, like background colour, while conditions match. For ring, shape and more, use a design rule on the Design tab.",
-  "@card-editor.card-settings.change-card-fields-like-background": {
-    "description": "Intro under the appearance rules heading; says what rules can change and points to Design rules for more. Max 210 characters.",
-    "x-max-length": 210,
-    "x-source-hash": "ebc18b43"
-  },
   "card-editor.card-settings.changed-on-this-card": "Changed on this card",
   "@card-editor.card-settings.changed-on-this-card": {
     "description": "Label beside a field this card overrides; tells the user the value differs from the default. Max 35 characters.",
     "x-max-length": 35,
     "x-source-hash": "a712a67a"
   },
-  "card-editor.card-settings.collapse-rule": "Collapse rule",
-  "@card-editor.card-settings.collapse-rule": {
-    "description": "Label of the dropdown for when the card collapses to its heading, for example always or on a condition. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "a3fb3b9c"
-  },
   "card-editor.card-settings.condition-match": "Condition match",
   "@card-editor.card-settings.condition-match": {
     "description": "Label of the choice between all conditions having to match or any one of them. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "4d74e48b"
-  },
-  "card-editor.card-settings.conditional-appearance": "Conditional appearance",
-  "@card-editor.card-settings.conditional-appearance": {
-    "description": "Heading of the section where the card look changes depending on entity conditions. Max 40 characters.",
-    "x-max-length": 40,
-    "x-source-hash": "4ddb0a39"
-  },
-  "card-editor.card-settings.conditions": "Conditions",
-  "@card-editor.card-settings.conditions": {
-    "description": "Heading above the list of conditions, each testing an entity state. Max 20 characters.",
-    "x-max-length": 20,
-    "x-source-hash": "97d4be89"
   },
   "card-editor.card-settings.corner": "Corner",
   "@card-editor.card-settings.corner": {
@@ -10671,12 +10635,6 @@
     "description": "Section heading for visual effects (glow, particles and similar) added to the card. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "358511c8"
-  },
-  "card-editor.card-settings.expand-rule": "Expand rule",
-  "@card-editor.card-settings.expand-rule": {
-    "description": "Tooltip on a collapsed rule row; opens it to show its settings. Max 20 characters.",
-    "x-max-length": 20,
-    "x-source-hash": "42d79b7f"
   },
   "card-editor.card-settings.flows": "Flows",
   "@card-editor.card-settings.flows": {
@@ -10776,27 +10734,11 @@
       "other"
     ]
   },
-  "card-editor.card-settings.n-3": "+ {n, plural, one {# design field} other {# design fields}}",
-  "@card-editor.card-settings.n-3": {
-    "description": "Short summary badge. {n} is the number of extra design fields that are set. Needs plural forms; keep the leading plus sign. {n}: The count the text is about. Max 30 characters.",
-    "x-max-length": 30,
-    "x-source-hash": "0eef7b6f",
-    "x-plural": [
-      "one",
-      "other"
-    ]
-  },
-  "card-editor.card-settings.n-cond": "{n} cond.",
-  "@card-editor.card-settings.n-cond": {
-    "description": "Compact badge. {n} is the number of conditions; cond. abbreviates conditions. Keep it very short. {n}: The value that replaces n in the text. Max 15 characters.",
-    "x-max-length": 15,
-    "x-source-hash": "614a990e"
-  },
-  "card-editor.card-settings.n-same-rules-as-the-conditions-tab-rules": "{n, plural, one {# conditional rule} other {# conditional rules}}. Same rules as the Conditions tab. Rules override Default only while their conditions match. A later rule wins over an earlier one.",
-  "@card-editor.card-settings.n-same-rules-as-the-conditions-tab-rules": {
-    "description": "Helper paragraph in card settings. {n} is the number of conditional rules. Conditions tab and Default are UI names; use the same wording as those labels. {n}: The count the text is about. Max 245 characters.",
+  "card-editor.card-settings.n-rules-override-default-only-while": "{n, plural, one {# conditional rule} other {# conditional rules}}. Rules override Default only while their conditions match. A later rule wins over an earlier one.",
+  "@card-editor.card-settings.n-rules-override-default-only-while": {
+    "description": "Helper paragraph in card settings. {n} is the number of conditional rules. Default is a UI name; use the same wording as that label. {n}: The count the text is about. Max 245 characters.",
     "x-max-length": 245,
-    "x-source-hash": "b50aefd6",
+    "x-source-hash": "22d11265",
     "x-plural": [
       "one",
       "other"
@@ -10814,12 +10756,6 @@
     "x-max-length": 10,
     "x-source-hash": "dcd1d522"
   },
-  "card-editor.card-settings.no-appearance-rules": "No appearance rules",
-  "@card-editor.card-settings.no-appearance-rules": {
-    "description": "Empty state of the appearance rules list before any rule is added. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "8a28d628"
-  },
   "card-editor.card-settings.no-conditions-yet-the-rule-applies-once": "No conditions yet. The rule applies once a condition is added and matches.",
   "@card-editor.card-settings.no-conditions-yet-the-rule-applies-once": {
     "description": "Hint under an empty appearance rule in the card settings; the design panel shows it for a design rule. Max 120 characters.",
@@ -10832,41 +10768,17 @@
     "x-max-length": 65,
     "x-source-hash": "e6a333ea"
   },
-  "card-editor.card-settings.only-fields-you-set-override-leave-blank": "Only fields you set override. Leave blank to fall through to the base settings.",
-  "@card-editor.card-settings.only-fields-you-set-override-leave-blank": {
-    "description": "Hint inside a rule; explains blank fields do not override and the base settings apply. Max 130 characters.",
-    "x-max-length": 130,
-    "x-source-hash": "ab53a4e6"
-  },
   "card-editor.card-settings.opacity": "Opacity",
   "@card-editor.card-settings.opacity": {
     "description": "Label of a slider for how see-through an element is; low values are more transparent. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "6062652e"
   },
-  "card-editor.card-settings.open-conditions": "Open Conditions",
-  "@card-editor.card-settings.open-conditions": {
-    "description": "Button that jumps to the Conditions tab of the editor to edit this rule's conditions. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "d4cfe2f8"
-  },
-  "card-editor.card-settings.open-design": "Open Design",
-  "@card-editor.card-settings.open-design": {
-    "description": "Button that jumps to the Design tab of the editor to edit this rule's look. Max 20 characters.",
-    "x-max-length": 20,
-    "x-source-hash": "8a19f36c"
-  },
   "card-editor.card-settings.optional": "Optional",
   "@card-editor.card-settings.optional": {
     "description": "Small hint beside a field label saying it can be left empty. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "59be7133"
-  },
-  "card-editor.card-settings.override-appearance-fields-while": "Override appearance fields while conditions match. Rules apply in order; later rules win.",
-  "@card-editor.card-settings.override-appearance-fields-while": {
-    "description": "Intro under the appearance rules list; explains rules apply top to bottom and the last match wins. Max 145 characters.",
-    "x-max-length": 145,
-    "x-source-hash": "4d86650f"
   },
   "card-editor.card-settings.override-dashboard-theme": "Override dashboard theme",
   "@card-editor.card-settings.override-dashboard-theme": {
@@ -10903,12 +10815,6 @@
     "description": "Label for the problem state, such as a device reporting a fault, used in state options. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "a1c5ae7b"
-  },
-  "card-editor.card-settings.remove-rule": "Remove rule",
-  "@card-editor.card-settings.remove-rule": {
-    "description": "Button or tooltip that takes one rule out of the list; same action as Delete rule in another place. Max 20 characters.",
-    "x-max-length": 20,
-    "x-source-hash": "3fab7379"
   },
   "card-editor.card-settings.ring": "Ring",
   "@card-editor.card-settings.ring": {
@@ -11480,12 +11386,6 @@
     "x-max-length": 90,
     "x-source-hash": "a7d08936"
   },
-  "card-editor.conditions-list.add-a-condition-to-show-this-rule-only": "Add a condition to show this rule only when it matters.",
-  "@card-editor.conditions-list.add-a-condition-to-show-this-rule-only": {
-    "description": "Empty state of a rule's conditions list; invites the user to add a condition to apply the rule. Max 90 characters.",
-    "x-max-length": 90,
-    "x-source-hash": "01bcbb01"
-  },
   "card-editor.conditions-list.add-condition": "Add condition",
   "@card-editor.conditions-list.add-condition": {
     "description": "Button under the conditions list that appends a new empty condition. Max 25 characters.",
@@ -11605,12 +11505,6 @@
     "description": "Heading above a row's conditions; introduces the conditions that must match to show the row. Max 35 characters.",
     "x-max-length": 35,
     "x-source-hash": "b8e84644"
-  },
-  "card-editor.conditions-list.show-this-rule-when": "Show this rule when…",
-  "@card-editor.conditions-list.show-this-rule-when": {
-    "description": "Heading above a rule's conditions; introduces the conditions that must match to apply the rule. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "7679380a"
   },
   "card-editor.conditions-list.state": "State",
   "@card-editor.conditions-list.state": {
@@ -13462,7 +13356,7 @@
   },
   "card-editor.gauge-editor.gauge-style": "Gauge style",
   "@card-editor.gauge-editor.gauge-style": {
-    "description": "Label of the dropdown that picks the dial shape: full, half or quarter. Max 20 characters.",
+    "description": "Label of the dropdown that picks the dial shape: half, full or three-quarter. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "4ffda456"
   },
@@ -13525,12 +13419,6 @@
     "description": "Needle style option: a needle that tapers to a point. Max 12 characters.",
     "x-max-length": 12,
     "x-source-hash": "d00f1e4d"
-  },
-  "card-editor.gauge-editor.quarter": "Quarter",
-  "@card-editor.gauge-editor.quarter": {
-    "description": "Gauge style option: the dial is drawn as a 90 degree quarter circle. Max 15 characters.",
-    "x-max-length": 15,
-    "x-source-hash": "b474b397"
   },
   "card-editor.gauge-editor.segments": "Segments",
   "@card-editor.gauge-editor.segments": {
@@ -34847,6 +34735,12 @@
     "x-max-length": 70,
     "x-source-hash": "bd93b912"
   },
+  "mcu-panel.panel.actions": "Actions",
+  "@mcu-panel.panel.actions": {
+    "description": "Hidden column heading, read by screen readers, above the buttons in the Forum shot table. Max 15 characters.",
+    "x-max-length": 15,
+    "x-source-hash": "ff8059dc"
+  },
   "mcu-panel.panel.also-remove-file": "Also remove {file} from the themes folder",
   "@mcu-panel.panel.also-remove-file": {
     "description": "Checkbox in the delete question of a theme. {file} is the path of the theme file, like /config/themes/ocean.yaml. {file}: The path of the theme file. Max 90 characters.",
@@ -34859,11 +34753,23 @@
     "x-max-length": 15,
     "x-source-hash": "1dd10f24"
   },
+  "mcu-panel.panel.animation-presets": "Animation presets",
+  "@mcu-panel.panel.animation-presets": {
+    "description": "Library filter chip that shows only the saved animation presets. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "54874703"
+  },
   "mcu-panel.panel.animations": "Animations",
   "@mcu-panel.panel.animations": {
     "description": "Label of the Animations tab in the panel tab bar. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "7f7c3306"
+  },
+  "mcu-panel.panel.animations-for-your-cards": "Animations for your cards.",
+  "@mcu-panel.panel.animations-for-your-cards": {
+    "description": "One-line description on the Animations card of the Home view. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "2fbdc8e0"
   },
   "mcu-panel.panel.available": "Available",
   "@mcu-panel.panel.available": {
@@ -34900,16 +34806,6 @@
     "description": "Tooltip on the greyed-out delete button of a template that cards still use. {n} is how many cards use it. {n}: The count the text is about. Max 50 characters.",
     "x-max-length": 50,
     "x-source-hash": "259c2b7a",
-    "x-plural": [
-      "one",
-      "other"
-    ]
-  },
-  "mcu-panel.panel.cannot-delete-name-linked-cards": "Cannot delete {name}: {n, plural, one {# linked card} other {# linked cards}}",
-  "@mcu-panel.panel.cannot-delete-name-linked-cards": {
-    "description": "Screen reader label of the greyed-out delete button on a template row. {name} is the template name, {n} how many cards use it. {n}: The count the text is about. {name}: The value that replaces name in the text. Max 60 characters.",
-    "x-max-length": 60,
-    "x-source-hash": "b411ae21",
     "x-plural": [
       "one",
       "other"
@@ -34985,6 +34881,12 @@
     "x-max-length": 150,
     "x-source-hash": "79e6d149"
   },
+  "mcu-panel.panel.copy": "Copy",
+  "@mcu-panel.panel.copy": {
+    "description": "Button in the YAML group of the template details that copies the YAML to the clipboard. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "e21f935f"
+  },
   "mcu-panel.panel.corner-shape": "Corner shape",
   "@mcu-panel.panel.corner-shape": {
     "description": "Detail line on a shape in the Shapes tab when the shape has no points of its own and is a corner shape. Max 20 characters.",
@@ -35021,6 +34923,26 @@
       "other"
     ]
   },
+  "mcu-panel.panel.count-items": "{n, plural, one {# item} other {# items}}",
+  "@mcu-panel.panel.count-items": {
+    "description": "Count above the Library cards (icons, shapes, images and presets), updated as you search. {n}: How many items are shown. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "ae0716da",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "mcu-panel.panel.count-n-of-total-items": "{n} of {total, plural, one {# item} other {# items}}",
+  "@mcu-panel.panel.count-n-of-total-items": {
+    "description": "Count above the Library cards while a search hides some of them: how many are shown out of how many there are. {n}: How many items are shown. {total}: How many items there are in all. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "7f500e0e",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
   "mcu-panel.panel.count-templates": "{n, plural, one {# template} other {# templates}}",
   "@mcu-panel.panel.count-templates": {
     "description": "Count above the template list, updated as you search. {n}: How many templates are shown. Max 30 characters.",
@@ -35040,6 +34962,12 @@
       "one",
       "other"
     ]
+  },
+  "mcu-panel.panel.create": "Create",
+  "@mcu-panel.panel.create": {
+    "description": "Heading of the row of quick-create buttons on the Home view. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "4759498a"
   },
   "mcu-panel.panel.custom-card-lock": "This card holds another card inside it (a custom-card module). That card can load pictures from outside Home Assistant and nothing here can check it, so this card cannot be used for a forum shot.",
   "@mcu-panel.panel.custom-card-lock": {
@@ -35076,12 +35004,6 @@
     "description": "Question when deleting a theme that is only a file in /config/themes. {file} is its path. {file}: The path of the theme file. Max 120 characters.",
     "x-max-length": 120,
     "x-source-hash": "f33f0168"
-  },
-  "mcu-panel.panel.delete-name": "Delete {name}",
-  "@mcu-panel.panel.delete-name": {
-    "description": "Screen reader label of the delete button on a template row. {name} is the template name. {name}: The value that replaces name in the text. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "3cf8146e"
   },
   "mcu-panel.panel.delete-name-this-action-cannot-be-undone": "Delete {name}? This action cannot be undone.",
   "@mcu-panel.panel.delete-name-this-action-cannot-be-undone": {
@@ -35125,6 +35047,12 @@
     "x-max-length": 14,
     "x-source-hash": "d6eafe82"
   },
+  "mcu-panel.panel.download-name": "Download {name}",
+  "@mcu-panel.panel.download-name": {
+    "description": "Screen reader label of the Download button on a Forum shot row. {name} is the card name. {name}: The value that replaces name in the text. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "c807156b"
+  },
   "mcu-panel.panel.drawing-icons-and-shapes-here-needs": "Drawing icons and shapes here needs Magic Card {version} or newer. Update Magic Card.",
   "@mcu-panel.panel.drawing-icons-and-shapes-here-needs": {
     "description": "Notice in the Icons and Shapes tabs when the installed Magic Card is too old. {version} is the lowest Magic Card version that can draw them. {version}: The value that replaces version in the text. Max 150 characters.",
@@ -35149,12 +35077,6 @@
     "x-max-length": 30,
     "x-source-hash": "9e3b1adc"
   },
-  "mcu-panel.panel.duplicate-name": "Duplicate {name}",
-  "@mcu-panel.panel.duplicate-name": {
-    "description": "Screen reader label of the duplicate button on a template row. {name} is the template name. {name}: The value that replaces name in the text. Max 30 characters.",
-    "x-max-length": 30,
-    "x-source-hash": "fe06d16b"
-  },
   "mcu-panel.panel.duplicate-template": "Duplicate template",
   "@mcu-panel.panel.duplicate-template": {
     "description": "Title of the window where you name and make a copy of a template. Max 30 characters.",
@@ -35175,7 +35097,7 @@
   },
   "mcu-panel.panel.edit-name": "Edit {name}",
   "@mcu-panel.panel.edit-name": {
-    "description": "Screen reader label of the edit button on a template row. {name} is the template name. {name}: The value that replaces name in the text. Max 20 characters.",
+    "description": "Screen reader label of the Edit button on a template card. {name} is the template name. {name}: The value that replaces name in the text. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "2313fe21"
   },
@@ -35184,12 +35106,6 @@
     "description": "Screen reader name of the template window while it is in edit mode. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "b42b895a"
-  },
-  "mcu-panel.panel.edit-template-2": "Edit template",
-  "@mcu-panel.panel.edit-template-2": {
-    "description": "Screen reader label of the button in the template preview that switches to editing. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "708c9a5c"
   },
   "mcu-panel.panel.edit-the-card-using-the-editor-on-the": "Edit the card using the editor on the right. Its changes are captured live.",
   "@mcu-panel.panel.edit-the-card-using-the-editor-on-the": {
@@ -35287,6 +35203,12 @@
     "x-max-length": 90,
     "x-source-hash": "87c3964a"
   },
+  "mcu-panel.panel.home": "Home",
+  "@mcu-panel.panel.home": {
+    "description": "Label of the Home tab in the panel tab bar: the start view with quick-create buttons and recent changes. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "3a786953"
+  },
   "mcu-panel.panel.icon": "Icon",
   "@mcu-panel.panel.icon": {
     "description": "Type line in the inspector for a saved icon. Max 15 characters.",
@@ -35298,6 +35220,12 @@
     "description": "Label of the Icons tab in the panel tab bar. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "eae96e02"
+  },
+  "mcu-panel.panel.icons-shapes-images-and-presets": "Icons, shapes, images and presets.",
+  "@mcu-panel.panel.icons-shapes-images-and-presets": {
+    "description": "One-line description on the Library card of the Home view. Max 50 characters.",
+    "x-max-length": 50,
+    "x-source-hash": "bdc19d80"
   },
   "mcu-panel.panel.id": "ID",
   "@mcu-panel.panel.id": {
@@ -35363,6 +35291,30 @@
     "x-max-length": 15,
     "x-source-hash": "f5387f9b"
   },
+  "mcu-panel.panel.kind-keyframes": "Keyframes",
+  "@mcu-panel.panel.kind-keyframes": {
+    "description": "Kind of an animation, shown on its card: it moves properties between key moments on a timeline. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "170414a6"
+  },
+  "mcu-panel.panel.kind-particles": "Particles",
+  "@mcu-panel.panel.kind-particles": {
+    "description": "Kind of an animation, shown on its card: it scatters many small moving particles. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "e73735cf"
+  },
+  "mcu-panel.panel.kind-path": "Path",
+  "@mcu-panel.panel.kind-path": {
+    "description": "Kind of an animation, shown on its card: it moves something along a drawn path. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "62fa5a5b"
+  },
+  "mcu-panel.panel.kind-sequence": "Sequence",
+  "@mcu-panel.panel.kind-sequence": {
+    "description": "Kind of an animation, shown on its card: it plays other animations one after the other. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "0740f4ba"
+  },
   "mcu-panel.panel.larger-rows": "Larger rows",
   "@mcu-panel.panel.larger-rows": {
     "description": "Accessible name of the button that makes the list rows larger. Max 20 characters.",
@@ -35375,17 +35327,47 @@
     "x-max-length": 15,
     "x-source-hash": "dc20b3d5"
   },
+  "mcu-panel.panel.library-content": "Library content",
+  "@mcu-panel.panel.library-content": {
+    "description": "Accessible name of the row of filter chips at the top of the Library tab. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "4f6ae31e"
+  },
   "mcu-panel.panel.light-and-dark": "Light and dark",
   "@mcu-panel.panel.light-and-dark": {
     "description": "Summary of a theme that has a light and a dark mode. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "59644334"
   },
+  "mcu-panel.panel.loading": "Loading",
+  "@mcu-panel.panel.loading": {
+    "description": "Accessible name of the loading placeholder on the Home view. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "dc380888"
+  },
+  "mcu-panel.panel.loading-animations": "Loading animations",
+  "@mcu-panel.panel.loading-animations": {
+    "description": "Screen reader label of the placeholder cards shown while the animations load. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "ff350cd8"
+  },
+  "mcu-panel.panel.loading-templates": "Loading templates",
+  "@mcu-panel.panel.loading-templates": {
+    "description": "Screen reader label of the placeholder cards shown while the templates load. Max 25 characters.",
+    "x-max-length": 25,
+    "x-source-hash": "c5c2c487"
+  },
   "mcu-panel.panel.loading-the-forum-shot": "Loading the forum shot",
   "@mcu-panel.panel.loading-the-forum-shot": {
     "description": "Spoken label of the progress indicator while the Forum shot tab loads. Max 35 characters.",
     "x-max-length": 35,
     "x-source-hash": "a2cc7b19"
+  },
+  "mcu-panel.panel.loading-themes": "Loading themes",
+  "@mcu-panel.panel.loading-themes": {
+    "description": "Screen reader label of the placeholder cards shown while the themes load. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "68dba03b"
   },
   "mcu-panel.panel.local-only": "The picture is made in your browser. Nothing leaves Home Assistant, and Magic Card does not keep a copy.",
   "@mcu-panel.panel.local-only": {
@@ -35483,6 +35465,12 @@
     "x-max-length": 25,
     "x-source-hash": "d5f0ab19"
   },
+  "mcu-panel.panel.more-actions-for-name": "More actions for {name}",
+  "@mcu-panel.panel.more-actions-for-name": {
+    "description": "Screen reader label and tooltip of the \"...\" button on a template card that opens its menu. {name} is the template name. {name}: The template name. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "fa2c04db"
+  },
   "mcu-panel.panel.n-linked-cards": "{n, plural, one {# linked card} other {# linked cards}}",
   "@mcu-panel.panel.n-linked-cards": {
     "description": "Part of the second line of a template row: how many cards use the template. {n}: How many cards use the template. Max 30 characters.",
@@ -35533,11 +35521,29 @@
     "x-max-length": 40,
     "x-source-hash": "6a434cf4"
   },
-  "mcu-panel.panel.new-animation": "Open animation studio",
+  "mcu-panel.panel.new-animation": "New animation",
   "@mcu-panel.panel.new-animation": {
-    "description": "Button above the animation list: opens the animation studio at its list, where animations are made, imported and edited. Max 24 characters.",
+    "description": "Primary button above the animation list: opens the animation studio on a new animation, where animations are made, imported and edited. Max 24 characters.",
     "x-max-length": 24,
-    "x-source-hash": "cb5ba04a"
+    "x-source-hash": "cd620440"
+  },
+  "mcu-panel.panel.new-icon": "New icon",
+  "@mcu-panel.panel.new-icon": {
+    "description": "Quick-create button on the Home view: opens the icon editor on an empty icon. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "01e1cc9d"
+  },
+  "mcu-panel.panel.new-image": "New image",
+  "@mcu-panel.panel.new-image": {
+    "description": "Quick-create button on the Home view: opens the image editor on an empty image. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "1699c319"
+  },
+  "mcu-panel.panel.new-shape": "New shape",
+  "@mcu-panel.panel.new-shape": {
+    "description": "Quick-create button on the Home view: opens the shape editor on an empty shape. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "02601748"
   },
   "mcu-panel.panel.new-template": "New template",
   "@mcu-panel.panel.new-template": {
@@ -35551,11 +35557,11 @@
     "x-max-length": 30,
     "x-source-hash": "0a05447d"
   },
-  "mcu-panel.panel.new-theme": "Open theme editor",
+  "mcu-panel.panel.new-theme": "New theme",
   "@mcu-panel.panel.new-theme": {
-    "description": "Button above the theme list: opens the theme editor at its list, where themes are made, imported and edited. Max 24 characters.",
+    "description": "Primary button above the theme list: opens the theme editor on a new theme, where themes are made, imported and edited. Max 24 characters.",
     "x-max-length": 24,
-    "x-source-hash": "38c4b2f1"
+    "x-source-hash": "56ce19dd"
   },
   "mcu-panel.panel.no-animations-match-search": "No animations match your search.",
   "@mcu-panel.panel.no-animations-match-search": {
@@ -35629,6 +35635,12 @@
     "x-max-length": 40,
     "x-source-hash": "fb75ab71"
   },
+  "mcu-panel.panel.nothing-has-changed-yet-create-something-above": "Nothing has changed yet. Create something above and it shows up here.",
+  "@mcu-panel.panel.nothing-has-changed-yet-create-something-above": {
+    "description": "Message on the Home view when no template, animation or theme has a change date yet, for example on a fresh install. Max 100 characters.",
+    "x-max-length": 100,
+    "x-source-hash": "4e11123a"
+  },
   "mcu-panel.panel.nothing-selected": "Nothing selected",
   "@mcu-panel.panel.nothing-selected": {
     "description": "Title of the details panel while no item is picked. Max 30 characters.",
@@ -35701,6 +35713,12 @@
     "x-max-length": 60,
     "x-source-hash": "66f0ba32"
   },
+  "mcu-panel.panel.pictures-of-your-cards-to-share": "Pictures of your cards to share.",
+  "@mcu-panel.panel.pictures-of-your-cards-to-share": {
+    "description": "One-line description on the Forum shot card of the Home view. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "06fdc218"
+  },
   "mcu-panel.panel.points": "{n, plural, one {# point} other {# points}}",
   "@mcu-panel.panel.points": {
     "description": "Detail line on a shape in the Shapes tab. {n} is how many points the shape has. {n}: The count the text is about. Max 15 characters.",
@@ -35729,6 +35747,12 @@
     "x-max-length": 40,
     "x-source-hash": "51beebfe"
   },
+  "mcu-panel.panel.preview-unavailable": "Preview unavailable",
+  "@mcu-panel.panel.preview-unavailable": {
+    "description": "Shown in the picture area of a template card when its live preview cannot be shown. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "b99fa6c0"
+  },
   "mcu-panel.panel.privacy-check": "Check the picture before you post it. A card can show names, places, camera images and the state of your devices, and everyone who sees your post can see them too.",
   "@mcu-panel.panel.privacy-check": {
     "description": "Privacy warning shown before the Download button. Max 190 characters.",
@@ -35740,6 +35764,18 @@
     "description": "Tag on a theme row that cannot be edited here. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "8ac76735"
+  },
+  "mcu-panel.panel.recent-label": "{name}, {kind}, {when}",
+  "@mcu-panel.panel.recent-label": {
+    "description": "Accessible name of a button in the Recently changed list on the Home view: the item name, its kind (template, animation or theme) and when it changed, separated so a screen reader reads them as three parts. {kind}: What it is: Template, Animation or Theme. {name}: The name of the template, animation or theme. {when}: When it was last changed, as a relative time such as 2 hours ago. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "7a7ba7ff"
+  },
+  "mcu-panel.panel.recently-changed": "Recently changed",
+  "@mcu-panel.panel.recently-changed": {
+    "description": "Heading of the Home list that shows the templates, animations and themes changed last. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "5c79d33c"
   },
   "mcu-panel.panel.remote-asset-lock": "This card loads an image, a web address or another file from outside Home Assistant that cannot be checked. It cannot be used for a forum shot, because making the picture would contact an unchecked server.",
   "@mcu-panel.panel.remote-asset-lock": {
@@ -35764,6 +35800,12 @@
     "description": "Accessible name of the draggable divider between the list and the details panel. Max 35 characters.",
     "x-max-length": 35,
     "x-source-hash": "53196438"
+  },
+  "mcu-panel.panel.reusable-card-setups": "Reusable card setups.",
+  "@mcu-panel.panel.reusable-card-setups": {
+    "description": "One-line description on the Templates card of the Home view. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "e68d7129"
   },
   "mcu-panel.panel.row-size": "Row size",
   "@mcu-panel.panel.row-size": {
@@ -35807,6 +35849,12 @@
     "x-max-length": 30,
     "x-source-hash": "8d0b0964"
   },
+  "mcu-panel.panel.search-library": "Search library",
+  "@mcu-panel.panel.search-library": {
+    "description": "Placeholder and accessible name of the search field above the Library cards. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "21a933ab"
+  },
   "mcu-panel.panel.search-templates": "Search templates",
   "@mcu-panel.panel.search-templates": {
     "description": "Label of the search field above the templates table. It filters rows by name, description or card type. Max 30 characters.",
@@ -35819,11 +35867,23 @@
     "x-max-length": 30,
     "x-source-hash": "22da14c0"
   },
+  "mcu-panel.panel.sections": "Sections",
+  "@mcu-panel.panel.sections": {
+    "description": "Heading of the Home cards that jump to the other tabs. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "9bae918a"
+  },
   "mcu-panel.panel.select-name": "Select {name}",
   "@mcu-panel.panel.select-name": {
     "description": "Screen reader label of the checkbox on a template row. {name} is the template name. {name}: The template name. Max 60 characters.",
     "x-max-length": 60,
     "x-source-hash": "cbe2f067"
+  },
+  "mcu-panel.panel.selected": "Selected",
+  "@mcu-panel.panel.selected": {
+    "description": "Hidden text read by a screen reader after the name of a selected card or table row, so that the selection is announced and not only drawn. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "57fd7a0c"
   },
   "mcu-panel.panel.shape": "Shape",
   "@mcu-panel.panel.shape": {
@@ -35861,11 +35921,23 @@
     "x-max-length": 15,
     "x-source-hash": "0575f29d"
   },
-  "mcu-panel.panel.template-preview": "Template Preview",
-  "@mcu-panel.panel.template-preview": {
-    "description": "Screen reader name of the template window while it only shows the card. Max 30 characters.",
+  "mcu-panel.panel.template-deleted": "Template deleted",
+  "@mcu-panel.panel.template-deleted": {
+    "description": "Brief message shown after a template was deleted. Max 25 characters.",
+    "x-max-length": 25,
+    "x-source-hash": "8fa9d4a8"
+  },
+  "mcu-panel.panel.template-duplicated": "Template duplicated",
+  "@mcu-panel.panel.template-duplicated": {
+    "description": "Brief message shown after a template was duplicated. Max 30 characters.",
     "x-max-length": 30,
-    "x-source-hash": "3fb9185a"
+    "x-source-hash": "58b4ef67"
+  },
+  "mcu-panel.panel.template-saved": "Template saved",
+  "@mcu-panel.panel.template-saved": {
+    "description": "Brief message shown after a template was saved. Max 25 characters.",
+    "x-max-length": 25,
+    "x-source-hash": "1b34f8ff"
   },
   "mcu-panel.panel.templates": "Templates",
   "@mcu-panel.panel.templates": {
@@ -35981,11 +36053,35 @@
     "x-max-length": 60,
     "x-source-hash": "16fecb1e"
   },
+  "mcu-panel.panel.the-yaml-could-not-be-copied": "The YAML could not be copied.",
+  "@mcu-panel.panel.the-yaml-could-not-be-copied": {
+    "description": "Error shown above the template list when copying the YAML to the clipboard failed. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "0fe0607b"
+  },
   "mcu-panel.panel.theme": "Theme",
   "@mcu-panel.panel.theme": {
     "description": "Type shown under the name of the selected theme and heading of its details group. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "efb52e71"
+  },
+  "mcu-panel.panel.theme-deleted": "Theme deleted",
+  "@mcu-panel.panel.theme-deleted": {
+    "description": "Brief message shown after a theme was deleted. Max 25 characters.",
+    "x-max-length": 25,
+    "x-source-hash": "0701ae82"
+  },
+  "mcu-panel.panel.theme-exported": "Theme exported",
+  "@mcu-panel.panel.theme-exported": {
+    "description": "Brief message shown after a theme was exported to a file. Max 25 characters.",
+    "x-max-length": 25,
+    "x-source-hash": "a01c0723"
+  },
+  "mcu-panel.panel.theme-files-for-your-dashboards": "Theme files for your dashboards.",
+  "@mcu-panel.panel.theme-files-for-your-dashboards": {
+    "description": "One-line description on the Themes card of the Home view. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "bff90bc6"
   },
   "mcu-panel.panel.theme-files-off": "Themes are saved in Magic Card Utils. Home Assistant applies a theme only once it is in the themes folder, and saving there is off. An administrator can turn on Allow themes to be saved in the themes folder in Settings > Devices & services > Magic Card Utils > Configure.",
   "@mcu-panel.panel.theme-files-off": {
@@ -36022,6 +36118,18 @@
     "description": "Status of a theme changed since it was last saved to /config/themes. Max 40 characters.",
     "x-max-length": 40,
     "x-source-hash": "75196545"
+  },
+  "mcu-panel.panel.theme-not-loaded": "Not loaded in Home Assistant",
+  "@mcu-panel.panel.theme-not-loaded": {
+    "description": "Shown on a theme card instead of its colours when Home Assistant has not loaded that theme yet. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "9ce29ce2"
+  },
+  "mcu-panel.panel.theme-presets": "Theme presets",
+  "@mcu-panel.panel.theme-presets": {
+    "description": "Library filter chip that shows only the saved theme presets. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "d14702fe"
   },
   "mcu-panel.panel.themes": "Themes",
   "@mcu-panel.panel.themes": {
@@ -36086,6 +36194,24 @@
     "description": "Caption under the item preview in the inspector. {w} and {h} are the width and height of the SVG view box. {h}: The view box height. {w}: The view box width. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "6bfc63a8"
+  },
+  "mcu-panel.panel.view-yaml": "View YAML",
+  "@mcu-panel.panel.view-yaml": {
+    "description": "Menu item on a template card that shows the template as YAML in the details pane. Max 15 characters.",
+    "x-max-length": 15,
+    "x-source-hash": "aaaafeac"
+  },
+  "mcu-panel.panel.yaml": "YAML",
+  "@mcu-panel.panel.yaml": {
+    "description": "Title of the group in the template details that holds the template as YAML text. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "9b6e8abe"
+  },
+  "mcu-panel.panel.yaml-copied": "YAML copied to the clipboard",
+  "@mcu-panel.panel.yaml-copied": {
+    "description": "Brief message shown after the template YAML was copied. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "394b3a0d"
   },
   "modules-extra.camera-view.no-camera": "No camera",
   "@modules-extra.camera-view.no-camera": {

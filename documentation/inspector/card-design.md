@@ -2,7 +2,7 @@
 
 The card's Design tab holds the card-level look. It is shorter than the design panel of rows, columns and modules (see [Design](../design/README.md)). Back to the [inspector overview](README.md).
 
-At the top, "Editing design for" picks Default, Hover or a rule. Hover is the design that applies while the pointer is over the card. A rule changes the fields it sets while its conditions match. The rules are the card's conditional appearance rules, the same ones listed on the Conditions tab. The fields are in headed groups, as in the module design panel. Animations and Custom CSS are Default only.
+At the top, "Editing design for" picks Default, Hover or a rule. Hover is the design that applies while the pointer is over the card. A rule changes the fields it sets while its conditions match. See [Conditional rules](#conditional-rules). The fields are in headed groups, as in the module design panel. Animations and Custom CSS are Default only.
 
 | UI label | YAML key | Type / values | Default | What it does |
 | --- | --- | --- | --- | --- |
@@ -31,6 +31,22 @@ When a shape or the seasonal border decorations are on, the card's padding grows
 
 On a card linked to a template, the shape and its options sync as one field.
 
+## Conditional rules
+
+A rule changes card fields, like the background colour, while its conditions match. Rules apply in order, and a later matching rule wins for the fields it sets. They are stored as `conditional_appearance`; the YAML form is in [Conditional appearance](../card/conditional-appearance.md).
+
+| UI label | YAML key | Values | Default | What it does |
+| --- | --- | --- | --- | --- |
+| Add conditional rule | `conditional_appearance` | List of rules | none | Adds a rule named `Rule N` and opens it. |
+| Rule name | `name` | Text | `Rule N` | A name for the rule. |
+| Match | `mode` | `every`, `any` | `every` | All conditions must match, or one is enough. |
+| Add condition | `conditions` | As [display conditions](conditions-tab.md#condition-fields) | none | When the rule applies. |
+| Delete rule | | | | Deletes the rule. |
+| Override dashboard theme | `overrides.use_page_theme` | Stored as `false` when on | off | In a rule only, under Style. Switches the card to its own theme while the rule matches. |
+| Card theme | `overrides.theme` | Theme name | Dashboard default | The theme to use. Shown while Override dashboard theme is on. |
+
+A rule changes nothing until it has at least one condition and every condition is filled in: an entity for State, an entity and an attribute for Attribute, After or Before for Time, and a template for Template. A field you do not set keeps the card's own setting. Rules are also applied in the editor preview, so you see the result while the conditions match.
+
 ## Template animations
 
 On a linked card, the Template animations section sits under Animations. It lists every animation document of the template by name, with a tag and a button:
@@ -43,6 +59,6 @@ On a linked card, the Template animations section sits under Animations. It list
 
 The sync indicator next to the section title keeps the whole list local (`custom_animations` in `not_synced`). The section then says "This card uses only its own custom_animations." See [Template animations](../editor/templates.md#template-animations).
 
-Background, background image, border radius, padding, box shadow, card height, theme, ring, shape, value background and seasonal can be overridden while conditions match. Animations and Custom CSS cannot. See [Conditional appearance](conditions-tab.md#conditional-appearance-card-only).
+Background, background image, border radius, padding, box shadow, card height, theme, ring, shape, value background and seasonal can be overridden while conditions match. Animations and Custom CSS cannot. See [Conditional rules](#conditional-rules).
 
 `overflow` (`visible`, `hidden` or `auto`) has no field in the editor and is YAML only. See [Card options](../card/card-options.md).
