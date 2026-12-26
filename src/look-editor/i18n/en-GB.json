@@ -760,11 +760,6 @@
     "note": "Button that closes the slider look editor panel. A verb, not 'near'.",
     "max": 10
   },
-  "look-editor.mc-slider-look-editor.close-inspector": {
-    "text": "Close settings",
-    "note": "Accessible name of the button that closes the look settings panel or sheet.",
-    "max": 20
-  },
   "look-editor.mc-slider-look-editor.colour-source-source": {
     "text": "Colour source: {source}.",
     "note": "Help text under the fill colour mode. {source} is where the slider fill colour comes from, for example the light's colour or a fixed colour.",
@@ -796,20 +791,10 @@
     "note": "Option in the icon source button group: use the icon of the Home Assistant entity the slider controls.",
     "max": 20
   },
-  "look-editor.mc-slider-look-editor.falls-back-to-slider-colour-when-the": {
-    "text": "Falls back to Slider colour when the light has no colour.",
-    "note": "Hint under the follow-the-light option in the slider look editor. Says the fill uses Slider colour if the light reports none.",
-    "max": 95
-  },
   "look-editor.mc-slider-look-editor.fill": {
     "text": "Fill",
     "note": "Section heading for the filled part of the slider track (the coloured bar showing the current value). A noun.",
     "max": 10
-  },
-  "look-editor.mc-slider-look-editor.following-the-light": {
-    "text": "Following the light",
-    "note": "Section heading in the slider look editor. Groups the settings that make the fill follow the light's colour.",
-    "max": 35
   },
   "look-editor.mc-slider-look-editor.gap-px": {
     "text": "Gap (px)",
@@ -881,11 +866,6 @@
     "note": "Help line in the slider look editor reduced-motion notice. Tells the user where the system setting lives on a generic device.",
     "max": 105
   },
-  "look-editor.mc-slider-look-editor.inspector": {
-    "text": "Look settings",
-    "note": "Accessible name of the look settings panel; the name of the look follows it.",
-    "max": 20
-  },
   "look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": {
     "text": "Jinja templates work in each Label field, for example {example}",
     "note": "Help line under the list of slider stops. Label is the name of the field of each stop. {example} is template code; keep Jinja untranslated.",
@@ -893,11 +873,6 @@
     "vars": {
       "example": "A sample Jinja template, shown as code."
     }
-  },
-  "look-editor.mc-slider-look-editor.keep-inspector-open": {
-    "text": "Keep settings open",
-    "note": "Accessible name of the pin button that keeps the look settings open while you work on the preview.",
-    "max": 25
   },
   "look-editor.mc-slider-look-editor.label": {
     "text": "Label",
@@ -931,11 +906,6 @@
     "text": "Min and max labels",
     "note": "Switch label in the slider look editor. Shows the lowest and highest values at the ends of the track.",
     "max": 30
-  },
-  "look-editor.mc-slider-look-editor.modified-only": {
-    "text": "Modified only",
-    "note": "Label of the switch that shows only the setting groups that differ from their default.",
-    "max": 20
   },
   "look-editor.mc-slider-look-editor.n-3": {
     "text": "{n, plural, one {# stop} other {# stops}}",
@@ -991,11 +961,6 @@
     "note": "Summary value shown when the slider has no colour stops, and an option meaning 'no effect' in button groups.",
     "max": 10
   },
-  "look-editor.mc-slider-look-editor.none-modified": {
-    "text": "Nothing here differs from the default",
-    "note": "Shown in the look settings when Modified only is on and no setting differs from its default.",
-    "max": 45
-  },
   "look-editor.mc-slider-look-editor.on-a-mac-system-settings-accessibility": {
     "text": "On a Mac: System Settings, Accessibility, Display.",
     "note": "Help line in the slider look editor reduced-motion notice. Gives the menu path for turning reduced motion on a Mac.",
@@ -1006,16 +971,6 @@
     "note": "Help line in the slider look editor reduced-motion notice. Gives the menu path for turning reduced motion on an iPad.",
     "max": 70
   },
-  "look-editor.mc-slider-look-editor.only-lights-have-a-colour-of-their-own": {
-    "text": "Only lights have a colour of their own.",
-    "note": "Hint in the slider look editor when the chosen entity is not a light. Explains why following the light's colour is unavailable.",
-    "max": 65
-  },
-  "look-editor.mc-slider-look-editor.pick-a-light-first": {
-    "text": "Pick a light first.",
-    "note": "Hint in the slider look editor when no entity is chosen yet. Asks the user to select a light before using the light's colour.",
-    "max": 35
-  },
   "look-editor.mc-slider-look-editor.pill": {
     "text": "Pill",
     "note": "Option in the slider shape button group: a fully rounded, capsule-shaped bar. Not a medicine.",
@@ -1025,16 +980,6 @@
     "text": "Presets",
     "note": "Section heading above the ready-made look tiles for the slider. A plural noun.",
     "max": 20
-  },
-  "look-editor.mc-slider-look-editor.preview-live": {
-    "text": "Preview live",
-    "note": "Said once by the screen reader live region after the sidebar has slid and the preview moves again. Short status, no full stop.",
-    "max": 30
-  },
-  "look-editor.mc-slider-look-editor.preview-paused": {
-    "text": "Preview paused",
-    "note": "Said once by the screen reader live region when a sidebar slides and the preview stops moving. Short status, no full stop.",
-    "max": 30
   },
   "look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": {
     "text": "Replaces the stops with this many, spread from {min} to {max}.",
@@ -1073,11 +1018,6 @@
     "note": "Hint under the Update while dragging switch in the slider look editor. Explains the send rate limit and that the final value is always sent.",
     "max": 160
   },
-  "look-editor.mc-slider-look-editor.settings": {
-    "text": "Settings",
-    "note": "Label of the top bar toggle that opens or closes the look settings; icon plus this word at wide widths.",
-    "max": 15
-  },
   "look-editor.mc-slider-look-editor.shape": {
     "text": "Shape",
     "note": "Label of the button group choosing the handle shape (Circle, Square, Line). Singular noun.",
@@ -1092,11 +1032,6 @@
     "text": "Slider colour",
     "note": "Label of the main colour of the slider fill, used when it does not follow the light.",
     "max": 30
-  },
-  "look-editor.mc-slider-look-editor.slider-look": {
-    "text": "Slider look",
-    "note": "Name of the slider look editor, shown above its settings. Noun phrase.",
-    "max": 20
   },
   "look-editor.mc-slider-look-editor.slider-shape": {
     "text": "Slider shape",
@@ -1254,16 +1189,6 @@
     "note": "Switch label in the slider look editor. Sends the value to the device during a drag, not only on release.",
     "max": 35
   },
-  "look-editor.mc-slider-look-editor.use-own-colour": {
-    "text": "Use own colour",
-    "note": "Option to colour the slider with a colour picked here instead of the light's colour.",
-    "max": 25
-  },
-  "look-editor.mc-slider-look-editor.use-the-light-s-colour": {
-    "text": "Use the light's colour",
-    "note": "Switch label in the slider look editor. Colours the fill with the colour the light is currently showing.",
-    "max": 40
-  },
   "look-editor.mc-slider-look-editor.used-by-the-segmented-track-style": {
     "text": "Used by the Segmented track style.",
     "note": "Hint under the Segments field of the slider look editor while another track style is chosen. The field has no effect until Segmented is picked.",
@@ -1311,11 +1236,6 @@
     "text": "Your system has reduced motion on, so this look stays still.",
     "note": "Notice in the slider look editor when the device asks for reduced motion. Explains why the preview does not animate.",
     "max": 100
-  },
-  "look-editor.mc-slider-look-editor.zoom": {
-    "text": "Zoom",
-    "note": "Accessible name of the zoom controls group beside the look preview.",
-    "max": 10
   },
   "look-editor.presets.big-fill": {
     "text": "Big fill",

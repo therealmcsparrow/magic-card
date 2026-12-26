@@ -211,7 +211,7 @@ A floating bar next to the selected module moves it up or down, duplicates it, d
 
 ### Hiding the side panels
 
-The card studio, the animation studio, the SVG editor, the shape studio and the theme editor have side panels, and the image animator and the look editors have a settings panel. There are no edge buttons and no pins. From 1024 px wide (900 px in the SVG editor) the panels are open when the editor opens and they stay open while you work on the canvas or the preview. Buttons in the top bar show and hide them: one for Layers, the list or the outline on the left, and one for the settings on the right. The canvas takes the width a hidden panel gives up. Press a button again to show the panel with the same selection and scroll position.
+The card studio, the animation studio, the SVG editor, the shape studio and the theme editor have side panels, and the image animator and the flow look editor have a settings panel. There are no edge buttons and no pins. From 1024 px wide (900 px in the SVG editor) the panels are open when the editor opens and they stay open while you work on the canvas or the preview. Buttons in the top bar show and hide them: one for Layers, the list or the outline on the left, and one for the settings on the right. The canvas takes the width a hidden panel gives up. Press a button again to show the panel with the same selection and scroll position.
 
 -   Ctrl+\ (Cmd+\ on a Mac) hides both side panels of the editor you are working in if either is shown. When both are hidden, it shows them again. On keyboard layouts that type \ with AltGr, such as German and Dutch, the shortcut types the character instead, so use the buttons.
 -   Hidden panels are not remembered. The next time you open an editor, both panels are showing.

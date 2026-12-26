@@ -331,14 +331,10 @@ look-editor	look-editor.mc-slider-look-editor.centre	Center
 look-editor	look-editor.mc-slider-look-editor.centre-needs-a-vertical-slider	Center needs a vertical slider.
 look-editor	look-editor.mc-slider-look-editor.colour-source-source	Color source: {source}.
 look-editor	look-editor.mc-slider-look-editor.end-colour	End color
-look-editor	look-editor.mc-slider-look-editor.falls-back-to-slider-colour-when-the	Falls back to Slider color when the light has no color.
 look-editor	look-editor.mc-slider-look-editor.gradient-light-s-colour-to-end-colour	Gradient, light's color to end color
 look-editor	look-editor.mc-slider-look-editor.light-s-colour	Light's color
-look-editor	look-editor.mc-slider-look-editor.only-lights-have-a-colour-of-their-own	Only lights have a color of their own.
 look-editor	look-editor.mc-slider-look-editor.slider-colour	Slider color
 look-editor	look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or	The light's color, if that is on, or Slider color is where the fill starts. Gradient and Auto build on it.
-look-editor	look-editor.mc-slider-look-editor.use-own-colour	Use own color
-look-editor	look-editor.mc-slider-look-editor.use-the-light-s-colour	Use the light's color
 forum-shot	forum-shot.element.modes-legend	Colors
 theme-presets	theme-presets.library.amber-on-blue-grey-mirage	Amber on blue-gray mirage.
 theme-presets	theme-presets.library.clean-primer-blues-and-neutral-greys	Clean Primer blues and neutral grays.

@@ -4,6 +4,11 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
+## Unreleased
+
+### Changed
+-   **The slider's Look is a plain list again.** The preview stage and the settings drawer are gone, so every setting is directly in the General tab: Undo and Reset look, the presets, then Track and fill, Handle, Value display, Shape and Stops. The track styles, with their pictures, come first in Track and fill. The Use the light's colour switch is no longer in the list. A slider with `use_entity_color` in its YAML looks the same as before, and saved looks do not change.
+
 ## 2026.12.05 (2026-12-26)
 
 ### Added

@@ -57,12 +57,14 @@ Add an opacity with a percentage: `entity 50%`, or `entity.rgb_color 50%`. Choos
 
 - An entity with no colour for the chosen source counts as not set. For example, a sensor has no state colour, and a missing or non-colour attribute gives none. The slider then uses its design colour, else its default.
 - Plain colours, such as `#ff9800` or a theme variable, work as before.
-- Use the light's colour still wins for the fill of a light, as described under [Look](#look).
+- `use_entity_color: true` still wins for the fill of a light, as described under [Look](#look).
 - On browsers without `color-mix()`, a theme colour at less than 100% shows at full opacity.
 
 ## Look
 
 A slider has a look when one of the look keys below is set. A slider without one looks and works as before, and the look code is not loaded. The Look block is in the General tab, under Track colour. Set the keys in YAML, or use the editor. The editor reads them back the same way, so opening and saving a slider without changes leaves its YAML as it was.
+
+The block is a plain list. At the top are the name of the current look, **Undo** and **Reset look**. Then come the presets, and the sections Track and fill, Handle, Value display, Shape and Stops. Track and fill starts with a picture of each track style. The slider in the card preview shows your changes.
 
 Presets are editor only. Picking one clears the look keys, then writes its own. Each setting stays editable afterwards.
 
@@ -74,7 +76,7 @@ Presets are editor only. Picking one clears the look keys, then writes its own. 
 | Glass | Glass track, pill handle, value in the track | See-through track, pill handle |
 | Big fill | Big fill track, no handle, value in the track, auto fill, updates while you drag | Large fill with icon and value. Updates while you drag. |
 
-Reset look removes the look keys, Slider colour and Track colour. After a preset or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays in the Look header until you change a look setting. Undo goes back one step.
+Reset look removes the look keys, Slider colour and Track colour. After a preset or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a look setting. Undo goes back one step.
 
 ### Track and fill
 
@@ -88,10 +90,10 @@ Reset look removes the look keys, Slider colour and Track colour. After a preset
 | Blur behind | `glass_blur` | `true`, `false` | `false` | Glass only. Blurs what is behind the track. Off gives a flat, see-through fill. Blur can slow down older wall tablets. |
 | Fill | `fill_mode` | `solid`, `gradient`, `auto` | `solid` | The shape of the fill. See below. |
 | End colour | `slider_color_to` | Any colour, or an entity colour | None | Gradient only. The fill runs from the start colour to this one. |
-| Use the light's colour | `use_entity_color` | `true`, `false` | `false` | Starts the fill with the light's own colour. Lights only. |
+| Not in the Look list | `use_entity_color` | `true`, `false` | `false` | Starts the fill with the light's own colour. Lights only. Set it in YAML. |
 | Update while dragging | `live` | `true`, `false` | `false` | Sends changes while you drag, at most 4 a second. The final value always goes out when you let go. Works on every track style. The Big fill preset turns it on. |
 
-The start colour is the light's own colour when Use the light's colour is on and the light has one. Otherwise it is Slider colour. Fill then sets the shape:
+The start colour is the light's own colour when `use_entity_color` is `true` and the light has one. Otherwise it is Slider colour. Fill then sets the shape:
 
 - Solid: the start colour everywhere.
 - Gradient: the start colour to End colour.
@@ -101,7 +103,7 @@ The start colour is the light's own colour when Use the light's colour is on and
 
 On a light card, the fill is darkened where it is too pale to show against the card (a contrast of 3:1), as the handle is. Dark cards are not changed.
 
-Use the light's colour combines with every fill. Auto works with brightness and colour temperature sliders. The editor disables it for other entities and says why.
+`use_entity_color` combines with every fill. Auto works with brightness and colour temperature sliders. The editor disables Auto for other entities and says why.
 
 ### Handle
 
