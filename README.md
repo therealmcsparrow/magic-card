@@ -56,6 +56,7 @@ The gallery groups its cards in eight families, shown above. Nothing in the pict
 -   Shape editor and custom shapes: corners with their own type and size, a free outline with the pen, combined shapes, saved shapes, and `shape: custom` in YAML. See [Shape editor](documentation/shape-editor/README.md).
 -   Presets and sharing: save animations, theme presets, icons and shapes in the Magic Card Utils library, and export them to a versioned YAML or JSON file that anyone can import with safety checks. See [Presets and the library](documentation/presets/README.md).
 -   Animation studio layers: hide, solo and lock parts in the preview, keyframe layers in one stack, particle layers, and several emitters, each drawn in front of or behind the card. See [Layers](documentation/animation-studio/layers.md).
+-   Slider builder (with Magic Card Utils): make your own slider look, with your own SVG drawings for the track, fill and handle, and pick it on any slider under My sliders. See [Slider builder](documentation/slider-builder/README.md).
 -   Library images (needs Magic Card Utils): draw pictures in the image editor, trace over a photo or floor plan, open or import SVG files, and show a library image in an image module or as a background behind the content. See [Images](documentation/images/README.md).
 -   Languages: English (UK), English (US) and Dutch. Magic Card follows the language in your Home Assistant profile. The Dutch text was drafted with machine help and has not been checked by a professional translator. Translations you contribute come under the project's MIT Licence. Legal text, such as the privacy warnings, is written in English, and the English text prevails over any translation. A translation of legal text is published only after a qualified lawyer has checked it. The animation studio has a Pseudo RTL switch that shows the editors and the card's sliders and rings mirrored for right-to-left reading. It is a testing aid that uses made-up text. Magic Card ships no right-to-left language yet, and the mirrored layout has not been tested with a screen reader or on real right-to-left devices. See [Languages](documentation/languages/README.md). To help translate, see [Translating](documentation/translating/README.md).
 -   Built to WCAG 2.2 AA, with keyboard routes for every drag and labelled fields. See [Accessibility](documentation/accessibility/README.md).
@@ -135,6 +136,7 @@ Only `magic-card.js` is a resource. The other files load from the same folder wh
 | `magic-card-decor.js` | Cards with a ring, an outline shape or a value background (also a ring animation). A card with a shape waits for this file before it shows, so its content never moves. |
 | `magic-card-flow-look.js` | Cards with a flow look (animated lines that run across the card). Loaded when the card config uses one. |
 | `magic-card-slider-look.js` | Cards with a slider look (the styled slider track, fill and handle). Loaded when the card config uses one. |
+| `magic-card-slider-drawings.js` | Cards with a slider that has its own SVG drawings (`drawings`). The slider shows its normal track, fill and handle until this file has loaded. |
 | `magic-card-layers.js` | Cards with a moving card backdrop (pan and zoom, or camera snapshots). Colour, gradient, pattern and picture backdrops draw without it. |
 | `magic-card-templates.js` | Cards linked to a template. Other cards never load it. A linked card shows its own settings until it arrives. |
 | `magic-card-path-core.js` | The path parser shared by animations, icons, decorations and slider looks. Plain cards never load it; cards that use those features load it alongside their own file. |
@@ -211,7 +213,7 @@ A floating bar next to the selected module moves it up or down, duplicates it, d
 
 ### Hiding the side panels
 
-The card studio, the animation studio, the SVG editor, the shape studio and the theme editor have side panels, and the image animator and the look editors have a settings panel. There are no edge buttons and no pins. From 1024 px wide (900 px in the SVG editor) the panels are open when the editor opens and they stay open while you work on the canvas or the preview. Buttons in the top bar show and hide them: one for Layers, the list or the outline on the left, and one for the settings on the right. The canvas takes the width a hidden panel gives up. Press a button again to show the panel with the same selection and scroll position.
+The card studio, the animation studio, the SVG editor, the shape studio and the theme editor have side panels, and the image animator and the flow look editor have a settings panel. There are no edge buttons and no pins. From 1024 px wide (900 px in the SVG editor) the panels are open when the editor opens and they stay open while you work on the canvas or the preview. Buttons in the top bar show and hide them: one for Layers, the list or the outline on the left, and one for the settings on the right. The canvas takes the width a hidden panel gives up. Press a button again to show the panel with the same selection and scroll position.
 
 -   Ctrl+\ (Cmd+\ on a Mac) hides both side panels of the editor you are working in if either is shown. When both are hidden, it shows them again. On keyboard layouts that type \ with AltGr, such as German and Dutch, the shortcut types the character instead, so use the buttons.
 -   Hidden panels are not remembered. The next time you open an editor, both panels are showing.
@@ -311,6 +313,7 @@ Card-level options:
 | `backdrop_filter` | Filter on what is behind the card, for example `blur(8px)`. It only shows through a see-through background |
 | `margin` | Space around the card, one to four lengths (a bare number is px) |
 | `card_height` | Minimum height of the card |
+| `content_position` | Where the rows sit when the card is taller than its content: `top` (the default), `center` or `spread`. No effect on a pop-up |
 | `overflow` | `visible`, `hidden` or `auto` |
 | `css` | Free CSS for the card's content, applied after the fields above (Custom CSS in the card's Design tab) |
 | `hover` | Design values applied while the pointer is over the card's content (see [Design](#design)) |
@@ -332,7 +335,7 @@ Every module accepts `entity` where it makes sense, plus `design`, `actions` and
 | `type` | What it does | Key options |
 | --- | --- | --- |
 | `text` | Static text, a template or an entity value | `text`, `use_template` (Jinja in `text`), `use_entity`, `entity`, `attribute`, `entity_display` (`state`, `name`, `name_state`), `decimals`, `min_digits` |
-| `icon` | An icon | `icon`, `size`, `icon_color`, `use_entity_icon`, `use_entity_color`, `entity` |
+| `icon` | An icon | `icon`, `size`, `icon_color`, `use_entity_icon`, `entity` |
 | `info` | Name, state and unit of an entity | `entity`, `attribute`, `show_name`, `show_state`, `show_unit`, `decimals`, `min_digits`, `show_icon`, `icon`, `prefix`, `suffix`, `secondary_info` (an attribute name, or `last-changed` to show when the entity last changed, as Home Assistant's relative time) |
 | `image` | An image from a URL, media or an entity | `image`, `entity`, `entity_picture`, `attribute`, `aspect_ratio` (`16:9`, `1.5`, `56.25%`), `fit` (`contain`, `cover`, `fill`, `none`) |
 | `markdown` | Markdown with templates | `content`, `entity`, `attribute` |
@@ -344,7 +347,7 @@ Every module accepts `entity` where it makes sense, plus `design`, `actions` and
 
 | `type` | What it does | Key options |
 | --- | --- | --- |
-| `button` | A button that runs its actions | `label`, `icon`, `entity`, `use_entity_icon`, `use_entity_color`, `show_state`, `attribute`, `decimals`, `min_digits`, `button_style` (`default`, `outline`, `flat`, `icon-only`). Design keys for the icon and text: `icon_position`, `content_align`, `content_vertical_align`, `icon_size`, `icon_gap`, `icon_color`, `icon_background`, `icon_background_shape`, `label_overflow`, `label_color`, `label_font_family`, `label_font_size`, `label_font_weight`, `label_text_transform`, `state_position`, `state_color`, `state_font_size` (see [Button](documentation/modules/controls/button.md#icon-and-text)) |
+| `button` | A button that runs its actions | `label`, `icon`, `icon_color`, `entity`, `use_entity_icon`, `show_state`, `attribute`, `decimals`, `min_digits`, `button_style` (`default`, `outline`, `flat`, `icon-only`). Design keys for the icon and text: `icon_position`, `content_align`, `content_vertical_align`, `icon_size`, `icon_gap`, `icon_color`, `icon_background`, `icon_background_shape`, `label_overflow`, `label_color`, `label_font_family`, `label_font_size`, `label_font_weight`, `label_text_transform`, `state_position`, `state_color`, `state_font_size` (see [Button](documentation/modules/controls/button.md#icon-and-text)) |
 | `slider` | Sets a number, a light brightness and similar | `entity`, `attribute`, `min`, `max`, `step`, `show_value`, `decimals`, `min_digits`, `slider_color`, `track_color`, `direction` |
 | `spinbox` | Plus and minus buttons for a number | `entity`, `attribute`, `min`, `max`, `step`, `decimals`, `min_digits` |
 | `dropdown` | Select from options | `entity`, `attribute`, `options` (a list of `{label, value}` or plain strings; empty uses the entity's own options) |
@@ -403,7 +406,7 @@ Border length. `border_length` (`%` or `px`; a bare number is `%`) shortens each
 
 Per-side values. Margin, padding and border radius edit all four sides (or corners), each with its own unit (`px`, `em`, `rem`, `%`, `vw`, `vh`). A link button keeps the sides equal. Different sides are stored as keys such as `padding_top`, `padding_left` and `border_top_left_radius`, which override the shorthand.
 
-Entity colour. In a colour field (`color`, `background_color`, `border_color`, `outline_color`, animation colours, ring colours) the value `entity` uses the colour Home Assistant gives the module's entity in its current state (a light's own colour when it is on). `entity 20%` is the same colour at 20% opacity. This works for the domains Home Assistant colours by state (light, switch, climate, cover and so on). Sensors have no state colour. `background` is a plain text property, so use `background_color` for an entity colour.
+Entity colour. In a colour field (`color`, `background_color`, `border_color`, `outline_color`, animation colours, ring colours, and a module's own colours such as `icon_color`, `bar_color` and `line_color`) the value `entity` uses the colour Home Assistant gives the module's entity in its current state (a light's own colour when it is on). `entity 20%` is the same colour at 20% opacity. This works for the domains Home Assistant colours by state (light, switch, climate, cover and so on). Sensors have no state colour. `background` is a plain text property, so use `background_color` for an entity colour.
 
 Reset, copy and paste. Each field has a reset button, each group a button that clears its values, and the top of the tab has Copy design and Paste design (replace or merge).
 
@@ -1010,7 +1013,7 @@ rows:
             entity: light.desk
             label: Desk lamp
             use_entity_icon: true
-            use_entity_color: true
+            icon_color: entity
             actions:
               tap_action:
                 action: toggle
@@ -1185,7 +1188,8 @@ Looks list the author's name or GitHub username and a licence. That is public in
     -   A saved icon appears as a one-colour silhouette in Home Assistant's own cards.
     -   A new icon appears in Home Assistant's icon picker after you reload the page.
     -   The Home Assistant companion apps are not verified with the editors and the new features yet.
--   Sections view: a new card is half the section wide and as tall as its content. The Layout tab of the card (`grid_options`) resizes it as usual, down to 3 columns and 1 row. With a fixed height, the card fills its cell, the content stays at the top and anything that doesn't fit is cut off. A live pop-up asks for a full-width, auto-height cell with no minimum rows and takes itself out of the flow. The older `layout_options` are supported as well.
+-   Sections view: a new card is as tall as its content and half the section wide, or the full width when it has three or more columns next to each other or a graph, camera, video, weather or forecast module. The Layout tab of the card (`grid_options`) resizes it as usual, down to 3 columns and 1 row. With a fixed height, the card fills its cell and anything that doesn't fit is cut off at the bottom. The content sits at the top, unless you choose Centre or Spread out under Content position in the Design tab of the card. A live pop-up asks for a full-width, auto-height cell with no minimum rows and takes itself out of the flow. The older `layout_options` are supported as well.
+-   Masonry view: the card tells Home Assistant how tall it is, so the columns end up at about the same height. Home Assistant asks before the card is drawn, so this is an estimate from the modules in the card, with Card height as the minimum.
 -   The `grid_options`, `layout_options`, `visibility` and `view_layout` keys that Home Assistant stores in the card config are kept when you edit the card or link it to a template.
 
 ### Older Android tablets

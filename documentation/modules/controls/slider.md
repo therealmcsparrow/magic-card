@@ -41,7 +41,7 @@ When the entity or attribute cannot be set, the slider is disabled and the edito
 
 ## Entity colours
 
-Slider color, Track color, End colour and Border colour take an entity colour, as other colour fields do. Turn on **Entity colour** for the field, then pick a source in **Colour from**:
+Slider color, Track color, End colour and Border colour take an entity colour, as other colour fields do. The field needs an entity. Turn on **Entity colour** for the field, then pick a source in **Colour from**:
 
 - **State colour** (`entity`): the entity's state colour. A light shows its own colour while it is on. Other entities use the theme colour for their state.
 - **An attribute** (`entity.<attr>`), for example `rgb_color` or `hs_color`. The list offers only the attributes of the entity that hold a colour.
@@ -57,24 +57,33 @@ Add an opacity with a percentage: `entity 50%`, or `entity.rgb_color 50%`. Choos
 
 - An entity with no colour for the chosen source counts as not set. For example, a sensor has no state colour, and a missing or non-colour attribute gives none. The slider then uses its design colour, else its default.
 - Plain colours, such as `#ff9800` or a theme variable, work as before.
-- Use the light's colour still wins for the fill of a light, as described under [Look](#look).
+- Picking the state colour at 100% as the Slider color of a light also stores `use_entity_color: true`. That key uses the light's own colour and keeps a dark one readable on the track. A slider with only `slider_color: entity` shows the plain state colour. An opacity or another colour takes the key out.
+- For a light, `use_entity_color: true` wins over `slider_color`, and the editor shows it as the entity colour in Slider color. Other entities ignore the key.
 - On browsers without `color-mix()`, a theme colour at less than 100% shows at full opacity.
 
 ## Look
 
 A slider has a look when one of the look keys below is set. A slider without one looks and works as before, and the look code is not loaded. The Look block is in the General tab, under Track colour. Set the keys in YAML, or use the editor. The editor reads them back the same way, so opening and saving a slider without changes leaves its YAML as it was.
 
-Presets are editor only. Picking one clears the look keys, then writes its own. Each setting stays editable afterwards.
+The block is a plain list. At the top are the name of the current look, or of the preset that a look of your own is closest to, **Undo** and **Reset look**. Then come the presets, **My sliders** when you have saved sliders, and the sections Track and fill, Handle, Value display, Shape and Stops. Track and fill starts with a picture of each track style. The slider in the card preview shows your changes.
+
+Presets are editor only. Picking one clears the look keys, then writes its own. Slider colour and Track colour stay as they are, also when Slider colour is the entity colour. Only Neon has colours of its own, and it uses them when the slider has none. Each setting stays editable afterwards.
 
 | Preset | Sets | Looks like |
 | --- | --- | --- |
 | Minimal | Thin track, round handle, value beside it | Thin line, round handle, value beside it |
 | Material | Standard bar, round handle with a border | Standard bar with a round handle |
-| Neon | Thin pink track, round glowing handle | Glowing line, round glowing handle |
+| Neon | Thin track, round glowing handle, pink if the slider has no colour yet | Glowing line, round glowing handle |
 | Glass | Glass track, pill handle, value in the track | See-through track, pill handle |
 | Big fill | Big fill track, no handle, value in the track, auto fill, updates while you drag | Large fill with icon and value. Updates while you drag. |
 
-Reset look removes the look keys, Slider colour and Track colour. After a preset or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays in the Look header until you change a look setting. Undo goes back one step.
+Reset look removes the look keys. Slider colour and Track colour stay, and so does `use_entity_color`. With only its colours set, a slider still says Default look here. After a preset, a saved slider or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a setting of the slider. Undo goes back one step.
+
+### My sliders
+
+My sliders lists the sliders you saved in the [slider builder](../../slider-builder/README.md) of Magic Card Utils. The list follows the library: a slider that you save there appears here, and one that you delete there disappears. It is not there when nothing is saved, or without a Magic Card Utils version with saved sliders.
+
+Picking one replaces the look keys with a copy of the saved ones, including its drawings, so the card does not need Magic Card Utils to show them. Slider colour, Track colour and the entity colour of the card stay. Where the card has none, it takes the saved colour. The notice says when the card kept colours that differ from the saved ones.
 
 ### Track and fill
 
@@ -88,10 +97,10 @@ Reset look removes the look keys, Slider colour and Track colour. After a preset
 | Blur behind | `glass_blur` | `true`, `false` | `false` | Glass only. Blurs what is behind the track. Off gives a flat, see-through fill. Blur can slow down older wall tablets. |
 | Fill | `fill_mode` | `solid`, `gradient`, `auto` | `solid` | The shape of the fill. See below. |
 | End colour | `slider_color_to` | Any colour, or an entity colour | None | Gradient only. The fill runs from the start colour to this one. |
-| Use the light's colour | `use_entity_color` | `true`, `false` | `false` | Starts the fill with the light's own colour. Lights only. |
+| - | `use_entity_color` | `true`, `false` | `false` | Starts the fill with the light's own colour. Lights only. Not in the Look list: the editor sets it when you pick the entity colour in Slider color. |
 | Update while dragging | `live` | `true`, `false` | `false` | Sends changes while you drag, at most 4 a second. The final value always goes out when you let go. Works on every track style. The Big fill preset turns it on. |
 
-The start colour is the light's own colour when Use the light's colour is on and the light has one. Otherwise it is Slider colour. Fill then sets the shape:
+The start colour is the light's own colour when `use_entity_color` is `true` and the light has one. Otherwise it is Slider colour. Fill then sets the shape:
 
 - Solid: the start colour everywhere.
 - Gradient: the start colour to End colour.
@@ -101,7 +110,7 @@ The start colour is the light's own colour when Use the light's colour is on and
 
 On a light card, the fill is darkened where it is too pale to show against the card (a contrast of 3:1), as the handle is. Dark cards are not changed.
 
-Use the light's colour combines with every fill. Auto works with brightness and colour temperature sliders. The editor disables it for other entities and says why.
+`use_entity_color` combines with every fill. Auto works with brightness and colour temperature sliders. The editor disables Auto for other entities and says why.
 
 ### Handle
 
@@ -116,7 +125,7 @@ Handle is the grip of the slider. The key is `thumb`.
 | Glow (px) | `thumb_glow` | 0 to 30 | `0` | Glows in the fill colour. |
 | Icon | `thumb_icon` | `mdi:name` | None | Circle, pill and square only. |
 
-Handle options apply to circle, pill and square. The Border and Icon keys are ignored for other handles.
+Handle options apply to circle, pill and square. The Border and Icon keys are ignored for other handles. With a [handle drawing](#drawings), no setting in this table has an effect.
 
 ### Value display
 
@@ -130,8 +139,8 @@ Handle options apply to circle, pill and square. The Border and Icon keys are ig
 
 - Show value and Where stay in step. Hidden writes `show_value: false`. Picking another position removes `show_value`.
 - Bubble: it shows while you drag, while the slider has keyboard focus, and for 2 seconds after you let go or tap. Touch screens have no hover, so this is how a value shows on them.
-- Hidden needs a handle. The editor refuses Hidden while Handle is None. If the YAML sets both, the card still draws it as written and the editor shows a warning.
-- Handle None while the value is hidden moves Where to Beside the slider, and the editor says so.
+- Hidden needs a handle, and a [handle drawing](#drawings) that can be shown counts as one. The editor refuses Hidden while Handle is None and there is no such drawing. If the YAML does it anyway, the card still draws it as written and the editor shows a warning.
+- Handle None while the value is hidden moves Where to Beside the slider, and the editor says so. With a handle drawing, the value stays hidden.
 - In the track: the value sits in a small chip, so it stays readable on any fill.
 - Min and max labels, tick labels and stop labels use rem, so they grow with the text size.
 
@@ -168,6 +177,47 @@ The track and fill are clipped to the shape. The handle stays on the track and i
 - A label shows up to 8 characters on the card. The full text is in the editor and for screen readers.
 - A stop label can be a [Jinja template](../../yaml/value-syntax.md#jinja-templates). The card renders it first, then cuts the result to 8 characters.
 - Home and End go to the first and last stop.
+
+### Drawings
+
+`drawings` holds your own SVG drawings for the slider, saved as text in the card. It has up to three parts: `track`, `fill` and `handle`. Draw them for a horizontal slider. You get them by picking a slider under [My sliders](#my-sliders), or by writing them in YAML.
+
+When a card has drawings, Track and fill and Handle show each one with a small picture and a **Remove** button. Remove takes out that drawing only, and Undo brings it back.
+
+| Key | Values | Default | Effect |
+| --- | --- | --- | --- |
+| `svg` | SVG text | None | The drawing. Every part needs one. |
+| `colour` | `slider` | The drawing's own colours | Fills the drawing with the slider's fill colour. |
+| `fit` | `repeat` | Stretched | `track` only, and the fill follows it. Repeats the drawing along the track. |
+| `width`, `height` | 8 to 96 | `32` | `handle` only. Its size in pixels. |
+
+```yaml
+- type: slider
+  entity: light.desk
+  drawings:
+    handle:
+      svg: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z"/></svg>
+      colour: slider
+      width: 28
+      height: 28
+```
+
+How the drawings are shown:
+
+- The track drawing takes the place of the track style's background, fill, segments, outline and rounded corners. Track colour, Track corners, Segments, Gap and Blur behind have no effect then. It is as long as the slider and as thick as Thickness. Without a fill drawing, the track drawing is faded for the empty part and shows at full strength up to the value.
+- The fill drawing lies over the track and shows up to the value. Without a track drawing it lies on the normal track. It takes the place of the segments, so Segments and Gap have no effect.
+- The handle drawing takes the place of the handle, also when Handle is None. Size, Border, Border colour, Glow and Icon have no effect then. Its centre is on the value. Its size does not change the area you can touch, which is the length of the slider and at least 40 px across.
+- `colour: slider` uses the shape of the drawing and fills it with the fill colour, gradient or entity colour of the slider.
+- On a vertical slider, the track and fill drawings are turned a quarter, so their left side is at the bottom. In a right-to-left language they are mirrored on a horizontal slider. The handle drawing always stays upright.
+- The value, ticks, stops, slider shape, focus ring and error mark work as on any slider.
+- When the browser or operating system forces its own colours (a contrast theme), each drawing shows as a plain silhouette in the system colours: the fill in the highlight colour, the handle in the text colour and the track in a faded text colour. Leave the background of a drawing transparent, or the silhouette is a rectangle.
+- The slider shows its normal parts until the drawings have loaded, and for a drawing that cannot be used.
+
+Limits:
+
+- All drawings of one slider together can be at most 32 KiB. Above that, the slider uses none of them.
+- The root needs `xmlns` and a `viewBox` of four numbers, with a width and height above 0. Its `width`, `height`, `x` and `y` are ignored.
+- Only shapes, groups, gradients, clip paths and masks are allowed. Text, titles, comments, styles, animation, scripts and links are not, and a reference has the form `url(#id)`. A mask or clip path cannot use another mask or clip path. Dashed lines (`stroke-dasharray`) are not allowed, because a small drawing with many dashes can freeze the browser. For the same reason a clip path can hold only one shape, a drawing can use masks and clip paths 8 times (fewer when they hold many shapes), and at most 64 elements can sit inside one another. A drawing with anything else is left out, and the slider shows its normal part.
 
 ### Big fill
 

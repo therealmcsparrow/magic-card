@@ -1,7 +1,7 @@
 import type { MagicCardConfig, CardModule } from '../../types';
 import { deepClone } from '../../utils/deep-merge';
 import { childSlots } from '../../utils/module-path';
-import { HA_INSTANCE_KEYS } from '../../services/template-merge';
+import { HA_INSTANCE_KEYS, SLIDER_OWN_KEYS } from '../../services/template-merge';
 import { animationDocList } from '../../utils/custom-animations';
 import { t } from '../i18n';
 
@@ -87,7 +87,8 @@ export function toggleNotSynced(list: string[] | undefined, path: string, curren
 /**
  * Wraps onChange to auto-detect changed top-level properties and add them to
  * not_synced (structural keys are ignored). Like the original, it sets
- * not_synced on the `updated` object it receives.
+ * not_synced on the `updated` object it receives. An `updated` with fewer marks
+ * than `current` is an earlier state (Undo): it keeps its own marks.
  */
 export function wrapOnChangeWithSync(
   current: CardModule,
@@ -95,16 +96,19 @@ export function wrapOnChangeWithSync(
 ): (m: CardModule) => void {
   return (updated: CardModule) => {
     const notSynced = new Set((updated.not_synced || []) as string[]);
+    if (((current.not_synced || []) as string[]).some((k) => !notSynced.has(k))) return onChange(updated);
     const oldRec = current as Record<string, unknown>;
     const newRec = updated as Record<string, unknown>;
 
     const skipKeys = new Set(['id', 'type', 'not_synced', 'design', 'actions', 'display']);
     for (const key of Object.keys(newRec)) {
       if (skipKeys.has(key)) continue;
-      if (newRec[key] !== oldRec[key]) notSynced.add(key);
+      if (newRec[key] !== oldRec[key] && JSON.stringify(newRec[key]) !== JSON.stringify(oldRec[key])) notSynced.add(key);
     }
-    // a removed entity (Same as card) must stay removed: the merge restores the template's unless it is marked
-    if (oldRec.entity !== undefined && !('entity' in newRec)) notSynced.add('entity');
+    // a removed entity (Same as card) or slider look setting must stay removed: the merge restores the template's unless it is marked
+    for (const key of current.type === 'slider' ? ['entity', ...SLIDER_OWN_KEYS] : ['entity']) {
+      if (oldRec[key] !== undefined && newRec[key] === undefined) notSynced.add(key);
+    }
 
     newRec.not_synced = Array.from(notSynced);
     onChange(updated);

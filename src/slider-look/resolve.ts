@@ -1,5 +1,6 @@
 import type { SliderModuleConfig } from '../types';
 import type { SliderThumb, SliderTrackStyle } from '../contracts/slider-look';
+import type { SliderDrawings } from '../contracts/slider-drawings';
 import { safeColor } from '../utils/safe-css';
 import { displayString } from '../utils/display-text';
 
@@ -47,6 +48,8 @@ export interface Look {
   thumbBorderColour: string;
   thumbGlow: number;
   thumbIcon?: string;
+  /** The user's own drawings as written; the slider-drawings chunk checks them. */
+  drawings?: SliderDrawings;
   /** Update the entity while dragging (any style). */
   live: boolean;
   /** big-fill: the icon (default on), an own icon id, and its place (centre only counts for vertical). */
@@ -98,6 +101,7 @@ export function resolveLook(c: Partial<SliderModuleConfig>): Look {
     thumbBorderColour: colour(c.thumb_border_color) ?? '#ffffff',
     thumbGlow: clamp(c.thumb_glow, 0, 30, 0),
     thumbIcon: typeof c.thumb_icon === 'string' && isIconId(c.thumb_icon) ? c.thumb_icon.trim() : undefined,
+    drawings: c.drawings,
     live: c.live === true,
     showIcon: c.show_icon !== false,
     icon: typeof c.icon === 'string' && isIconId(c.icon) ? c.icon.trim() : undefined,

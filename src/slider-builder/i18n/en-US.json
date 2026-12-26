@@ -1,0 +1,286 @@
+{
+  "slider-builder.drawing-field.bad-size": {
+    "text": "The width and height of the drawing must be between 1 and 4096 units.",
+    "hash": "39a97db8"
+  },
+  "slider-builder.drawing-field.bad-viewbox": {
+    "text": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
+    "hash": "120bdbab"
+  },
+  "slider-builder.drawing-field.could-not-open-images": {
+    "text": "The saved images could not be opened.",
+    "hash": "e6994ca8"
+  },
+  "slider-builder.drawing-field.could-not-read": {
+    "text": "The file could not be read.",
+    "hash": "f60f4735"
+  },
+  "slider-builder.drawing-field.empty": {
+    "text": "There is nothing to draw in this SVG.",
+    "hash": "b1adfa6f"
+  },
+  "slider-builder.drawing-field.fill": {
+    "text": "Fill drawing",
+    "hash": "886f59a7"
+  },
+  "slider-builder.drawing-field.fill-help": {
+    "text": "The fill uses the same fit as the track.",
+    "hash": "bf947788"
+  },
+  "slider-builder.drawing-field.fit": {
+    "text": "Fit",
+    "hash": "9f872ed4"
+  },
+  "slider-builder.drawing-field.from-images": {
+    "text": "From Images",
+    "hash": "8508cccd"
+  },
+  "slider-builder.drawing-field.handle": {
+    "text": "Handle drawing",
+    "hash": "23f89206"
+  },
+  "slider-builder.drawing-field.height-px": {
+    "text": "Height (px)",
+    "hash": "a8af39af"
+  },
+  "slider-builder.drawing-field.keeps-its-own-colours": {
+    "text": "The drawing keeps its own colors.",
+    "hash": "681a75ad"
+  },
+  "slider-builder.drawing-field.remove": {
+    "text": "Remove",
+    "hash": "c3812fc4"
+  },
+  "slider-builder.drawing-field.removed": {
+    "text": "Removed from the drawing: {list}",
+    "hash": "464542b6"
+  },
+  "slider-builder.drawing-field.removed-and-more": {
+    "text": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
+    "hash": "80b4fd19"
+  },
+  "slider-builder.drawing-field.repeat": {
+    "text": "Repeat",
+    "hash": "b6b7a006"
+  },
+  "slider-builder.drawing-field.replace-svg": {
+    "text": "Replace SVG",
+    "hash": "375a13e0"
+  },
+  "slider-builder.drawing-field.size-of-max": {
+    "text": "All drawings together: {size} of {max} KiB",
+    "hash": "5c761c33"
+  },
+  "slider-builder.drawing-field.stretch": {
+    "text": "Stretch",
+    "hash": "a33fbcf8"
+  },
+  "slider-builder.drawing-field.text": {
+    "text": "This SVG contains text. Convert the text to paths and try again.",
+    "hash": "ae23f290"
+  },
+  "slider-builder.drawing-field.the-drawing": {
+    "text": "The drawing as it is now",
+    "hash": "b3888163"
+  },
+  "slider-builder.drawing-field.the-shape-in-the-slider-colour": {
+    "text": "Only the shape of the drawing is used.",
+    "hash": "c8d3a0d0"
+  },
+  "slider-builder.drawing-field.too-large": {
+    "text": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
+    "hash": "ba28af09"
+  },
+  "slider-builder.drawing-field.too-large-together": {
+    "text": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
+    "hash": "fcc22944"
+  },
+  "slider-builder.drawing-field.track": {
+    "text": "Track drawing",
+    "hash": "156328ab"
+  },
+  "slider-builder.drawing-field.unsafe": {
+    "text": "This SVG contains code that could be unsafe, so it was not added.",
+    "hash": "f86b2c23"
+  },
+  "slider-builder.drawing-field.unusable": {
+    "text": "This file is not an SVG that can be used.",
+    "hash": "f97bf5cd"
+  },
+  "slider-builder.drawing-field.upload-svg": {
+    "text": "Upload SVG",
+    "hash": "25be4dcf"
+  },
+  "slider-builder.drawing-field.use-slider-colour": {
+    "text": "Use slider color",
+    "hash": "e738e1b3"
+  },
+  "slider-builder.drawing-field.width-px": {
+    "text": "Width (px)",
+    "hash": "bad5f0ee"
+  },
+  "slider-builder.preview.test-light": {
+    "text": "Test light",
+    "hash": "dc35b341"
+  },
+  "slider-builder.slider-builder.about-the-preview": {
+    "text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colors.",
+    "hash": "e8031434"
+  },
+  "slider-builder.slider-builder.all-settings-cleared": {
+    "text": "All settings cleared.",
+    "hash": "4409b725"
+  },
+  "slider-builder.slider-builder.close-without-saving": {
+    "text": "Close without saving?",
+    "hash": "e30d18d0"
+  },
+  "slider-builder.slider-builder.colours": {
+    "text": "Colors",
+    "hash": "88f20221"
+  },
+  "slider-builder.slider-builder.conflict": {
+    "text": "This slider was changed somewhere else after you opened it. Save yours as a copy to keep both.",
+    "hash": "fa4fcb6a"
+  },
+  "slider-builder.slider-builder.contrast-is-not-checked": {
+    "text": "Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.",
+    "hash": "2bdd6227"
+  },
+  "slider-builder.slider-builder.could-not-save": {
+    "text": "The slider could not be saved. Your work is still here. Try again.",
+    "hash": "e2b6afe5"
+  },
+  "slider-builder.slider-builder.dark": {
+    "text": "Dark",
+    "hash": "60acc53f"
+  },
+  "slider-builder.slider-builder.deleted": {
+    "text": "This slider was deleted after you opened it. Save yours as a copy to keep it.",
+    "hash": "6a7e32c9"
+  },
+  "slider-builder.slider-builder.direction": {
+    "text": "Direction",
+    "hash": "9c8a9579"
+  },
+  "slider-builder.slider-builder.discard-changes": {
+    "text": "Discard changes",
+    "hash": "f9bfa3dc"
+  },
+  "slider-builder.slider-builder.fields-did-not-load": {
+    "text": "The color, icon and shape fields did not load.",
+    "hash": "1ece0c36"
+  },
+  "slider-builder.slider-builder.handle-icon": {
+    "text": "Handle icon",
+    "hash": "481b19ec"
+  },
+  "slider-builder.slider-builder.horizontal": {
+    "text": "Horizontal",
+    "hash": "0abba441"
+  },
+  "slider-builder.slider-builder.keep-editing": {
+    "text": "Keep editing",
+    "hash": "e76fd2ad"
+  },
+  "slider-builder.slider-builder.left-out": {
+    "text": "Saved without: {list}. A saved slider cannot hold templates or the entity of one card.",
+    "hash": "356e1b07"
+  },
+  "slider-builder.slider-builder.library-full": {
+    "text": "The slider library is full. Delete a saved slider in Magic Card Utils in another tab, then save again.",
+    "hash": "c05f9193"
+  },
+  "slider-builder.slider-builder.light": {
+    "text": "Light",
+    "hash": "dbcd5e7b"
+  },
+  "slider-builder.slider-builder.light-or-dark": {
+    "text": "Light or dark",
+    "hash": "9c259901"
+  },
+  "slider-builder.slider-builder.name": {
+    "text": "Slider name",
+    "hash": "70097b2d"
+  },
+  "slider-builder.slider-builder.name-copy": {
+    "text": "{name} (copy)",
+    "hash": "83ad538b"
+  },
+  "slider-builder.slider-builder.needs-a-name": {
+    "text": "Give the slider a name before you save it.",
+    "hash": "12545921"
+  },
+  "slider-builder.slider-builder.needs-newer-utils": {
+    "text": "Saving sliders needs a newer version of Magic Card Utils.",
+    "hash": "23b8f0f9"
+  },
+  "slider-builder.slider-builder.not-accepted": {
+    "text": "Magic Card Utils did not accept this slider. Your work is still here.",
+    "hash": "09fe71b6"
+  },
+  "slider-builder.slider-builder.not-running": {
+    "text": "Magic Card Utils is not running. Check the integration, then save again.",
+    "hash": "e6bbc14e"
+  },
+  "slider-builder.slider-builder.only-an-administrator": {
+    "text": "Only an administrator can save sliders. Your work is still here.",
+    "hash": "4df53db0"
+  },
+  "slider-builder.slider-builder.redo": {
+    "text": "Redo",
+    "hash": "74273989"
+  },
+  "slider-builder.slider-builder.redone": {
+    "text": "Change made again.",
+    "hash": "8d4fee79"
+  },
+  "slider-builder.slider-builder.save": {
+    "text": "Save",
+    "hash": "1509f561"
+  },
+  "slider-builder.slider-builder.save-as-a-copy": {
+    "text": "Save as a copy",
+    "hash": "0ed28074"
+  },
+  "slider-builder.slider-builder.saved": {
+    "text": "{name} is saved.",
+    "hash": "aa161efb"
+  },
+  "slider-builder.slider-builder.saving": {
+    "text": "Saving…",
+    "hash": "23e39291"
+  },
+  "slider-builder.slider-builder.slider": {
+    "text": "Slider",
+    "hash": "14f34284"
+  },
+  "slider-builder.slider-builder.slider-builder": {
+    "text": "Slider builder",
+    "hash": "5414e2ab"
+  },
+  "slider-builder.slider-builder.start-empty": {
+    "text": "Start empty",
+    "hash": "c0adcac6"
+  },
+  "slider-builder.slider-builder.track-colour": {
+    "text": "Track color",
+    "hash": "35fa3b90"
+  },
+  "slider-builder.slider-builder.try-again": {
+    "text": "Try again",
+    "hash": "d8b8392e"
+  },
+  "slider-builder.slider-builder.undone": {
+    "text": "Change undone.",
+    "hash": "a31e4ded"
+  },
+  "slider-builder.slider-builder.vertical": {
+    "text": "Vertical",
+    "hash": "727cd3a6"
+  },
+  "slider-builder.slider-builder.your-changes-are-not-saved": {
+    "text": "Your changes to this slider are not saved yet.",
+    "hash": "b302faf9"
+  }
+}

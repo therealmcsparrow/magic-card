@@ -9,12 +9,13 @@ const DEFAULT_COLORS = ['#4caf50', '#ff9800', '#f44336', '#2196f3'];
 /**
  * Editor for colour ranges (the design system's repeatable-item list): one card per range with
  * From and Color, a delete button, and "Add range" below. A `to` from YAML is kept and noted.
+ * `entity`: the range colours also offer the entity colour.
  */
 export function renderColorRangesField(
   label: string,
   ranges: ColorRange[] | undefined,
   onChange: (ranges: ColorRange[] | undefined) => void,
-  opts: { min?: number; max?: number; help?: string; propertyName?: string; syncCtx?: SyncContext } = {},
+  opts: { min?: number; max?: number; help?: string; propertyName?: string; syncCtx?: SyncContext; entity?: { color?: string } } = {},
 ): TemplateResult {
   const list = Array.isArray(ranges) ? ranges : [];
   const write = (next: ColorRange[]) => onChange(next.length ? next : undefined);
@@ -49,7 +50,7 @@ export function renderColorRangesField(
               ${r.to !== undefined && r.to !== null ? html`<p class="help">${t('card-editor.color-ranges-field.ends-at-value-set-in-yaml', { value: r.to })}</p>` : nothing}
               <div class="two">
                 ${renderNumberField(t('card-editor.color-ranges-field.from'), r.from, (v) => update(i, { from: v }))}
-                ${renderColorField(t('card-editor.color-ranges-field.colour'), r.color, (v) => update(i, { color: v }))}
+                ${renderColorField(t('card-editor.color-ranges-field.colour'), r.color, (v) => update(i, { color: v }), undefined, undefined, '', '', opts.entity)}
               </div>
             </div>
           `,

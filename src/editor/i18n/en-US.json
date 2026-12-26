@@ -531,10 +531,6 @@
     "text": "Button style",
     "hash": "49ec8edb"
   },
-  "card-editor.button-editor.colours-the-icon-like-home-assistant": {
-    "text": "Colors the icon like Home Assistant does for this entity's state.",
-    "hash": "d2d5e1aa"
-  },
   "card-editor.button-editor.default": {
     "text": "Default",
     "hash": "21b111cb"
@@ -550,6 +546,10 @@
   "card-editor.button-editor.icon": {
     "text": "Icon",
     "hash": "a35abcd6"
+  },
+  "card-editor.button-editor.icon-colour": {
+    "text": "Icon color",
+    "hash": "691d6a25"
   },
   "card-editor.button-editor.icon-only": {
     "text": "Icon only",
@@ -570,10 +570,6 @@
   "card-editor.button-editor.shows-the-entity-s-state-or-the": {
     "text": "Shows the entity's state (or the attribute picked below) next to the label.",
     "hash": "d4d96d74"
-  },
-  "card-editor.button-editor.use-entity-colour": {
-    "text": "Use entity color",
-    "hash": "022a2a4b"
   },
   "card-editor.button-editor.use-entity-icon": {
     "text": "Use entity icon",
@@ -1062,6 +1058,26 @@
   "card-editor.card-settings.condition-match": {
     "text": "Condition match",
     "hash": "4d74e48b"
+  },
+  "card-editor.card-settings.content-position": {
+    "text": "Content position",
+    "hash": "2a873981"
+  },
+  "card-editor.card-settings.content-position-centre": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
+  "card-editor.card-settings.content-position-help": {
+    "text": "Used when the card is taller than its content. Content that is too tall is cut off at the bottom: give the card more rows or set its height to automatic. It has no effect on a pop-up.",
+    "hash": "0045d9ea"
+  },
+  "card-editor.card-settings.content-position-spread-out": {
+    "text": "Spread out",
+    "hash": "735249a0"
+  },
+  "card-editor.card-settings.content-position-top": {
+    "text": "Top",
+    "hash": "d5cdfcf7"
   },
   "card-editor.card-settings.corner": {
     "text": "Corner",
@@ -3147,10 +3163,6 @@
     "text": "Stretch",
     "hash": "a33fbcf8"
   },
-  "card-editor.icon-editor.colours-the-icon-like-home-assistant": {
-    "text": "Colors the icon like Home Assistant does for this entity's state.",
-    "hash": "d2d5e1aa"
-  },
   "card-editor.icon-editor.entity": {
     "text": "Entity",
     "hash": "2ed3bb60"
@@ -3170,14 +3182,6 @@
   "card-editor.icon-editor.the-icon-uses-this-gradient-as-its-fill": {
     "text": "The icon uses this gradient as its fill. Older tablets show the first color.",
     "hash": "fa589e62"
-  },
-  "card-editor.icon-editor.use-entity-colour": {
-    "text": "Use entity color",
-    "hash": "022a2a4b"
-  },
-  "card-editor.icon-editor.use-entity-colour-wins-while-the-entity": {
-    "text": "Use entity color wins while the entity has a state color; this color applies otherwise.",
-    "hash": "e48ef615"
   },
   "card-editor.icon-editor.use-entity-icon": {
     "text": "Use entity icon",
@@ -5639,10 +5643,6 @@
     "text": "Entity",
     "hash": "2ed3bb60"
   },
-  "card-editor.slider-editor.following-the-light": {
-    "text": "Following the light",
-    "hash": "ccb7e397"
-  },
   "card-editor.slider-editor.horizontal": {
     "text": "Horizontal",
     "hash": "0abba441"
@@ -5678,10 +5678,6 @@
   "card-editor.slider-editor.track-colour": {
     "text": "Track color",
     "hash": "35fa3b90"
-  },
-  "card-editor.slider-editor.use-own-colour": {
-    "text": "Use own color",
-    "hash": "b93e3261"
   },
   "card-editor.slider-editor.vertical": {
     "text": "Vertical",

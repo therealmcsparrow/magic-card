@@ -13,6 +13,7 @@ import { renderColorRangesField } from '../../components/color-ranges-field';
 import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { entityOption } from '../../entity-colour-field';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
 
 export const barEditor: ModuleEditor = {
@@ -21,6 +22,7 @@ export const barEditor: ModuleEditor = {
   general(config, hass, onChange, template, scope) {
     const c = config as BarModuleConfig;
     const eid = entityFor(c, scope);
+    const paint = entityOption({ ...c, entity: eid }, hass);
     const syncCtx = buildSyncContext(config, template);
     return html`
       <div class="mc-tab-content">
@@ -29,11 +31,11 @@ export const barEditor: ModuleEditor = {
         ${renderNumberField(t('card-editor.bar-editor.min'), c.min, (v) => onChange({ ...c, min: v }), undefined, 'min', syncCtx)}
         ${renderNumberField(t('card-editor.bar-editor.max'), c.max, (v) => onChange({ ...c, max: v }), undefined, 'max', syncCtx)}
         ${renderUnitField(t('card-editor.bar-editor.bar-height'), c.bar_height, (v) => onChange({ ...c, bar_height: v || undefined }), 'bar_height', syncCtx, '8')}
-        ${renderColorField(t('card-editor.bar-editor.bar-colour'), c.bar_color, (v) => onChange({ ...c, bar_color: v }), 'bar_color', syncCtx)}
+        ${renderColorField(t('card-editor.bar-editor.bar-colour'), c.bar_color, (v) => onChange({ ...c, bar_color: v }), 'bar_color', syncCtx, '', '', paint)}
         ${renderColorField(t('card-editor.bar-editor.bar-background'), c.bar_background, (v) =>
-          onChange({ ...c, bar_background: v }), 'bar_background', syncCtx)}
+          onChange({ ...c, bar_background: v }), 'bar_background', syncCtx, '', '', paint)}
         ${renderColorRangesField(t('card-editor.bar-editor.colour-ranges'), c.severity, (v) => onChange({ ...c, severity: v }), {
-          min: c.min ?? 0, max: c.max ?? 100, propertyName: 'severity', syncCtx,
+          min: c.min ?? 0, max: c.max ?? 100, propertyName: 'severity', syncCtx, entity: paint,
           help: t('card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest'),
         })}
         ${renderToggleField(t('card-editor.bar-editor.show-value'), c.show_value !== false, (v) => onChange({ ...c, show_value: v }), 'show_value', syncCtx)}

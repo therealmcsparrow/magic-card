@@ -172,6 +172,7 @@ rows:                              # required (a list, may be empty)
 | `backdrop_filter` | string | | `none`, or up to six of `blur()`, `brightness()`, `contrast()`, `grayscale()`, `hue-rotate()`, `invert()`, `opacity()`, `saturate()`, `sepia()`, for example `blur(8px) saturate(140%)`. Shows only through a see-through card background. No `url()`, `var()` or `calc()`. |
 | `box_shadow` | string | theme | CSS box shadow. |
 | `card_height` | string | | Written as `min-height`. |
+| `content_position` | `top` \| `center` \| `spread` | `top` | Where the rows sit when the card is taller than its content. No effect on a pop-up. |
 | `overflow` | string | | `visible`, `hidden` or `auto`. |
 | `css` | string | | CSS declarations for the card's content, written after the fields above so they win. Custom CSS in the card's Design tab. |
 | `hover` | object | | Design values applied while the pointer is over the card's content. Same keys as [Design](#design). See [Hover](#hover). |
@@ -922,7 +923,7 @@ Detail: [Card, rows and columns](../card/README.md).
 | Key | Where | Notes |
 | --- | --- | --- |
 | `template` | card | Name of a template saved with the `magic_card_utils` integration. The card fetches it and follows it. |
-| `not_synced` | card | Card keys kept local: `use_page_theme`, `theme`, `background`, `background_image`, `border_radius`, `padding`, `margin`, `border_width`, `border_style`, `border_color`, `opacity`, `backdrop_filter`, `box_shadow`, `card_height`, `overflow`, `css`, `hover`, `animations`, `ring`, `shape` (with `shape_options`), `value_background`, `seasonal`, `popup`, `flows`. `name`, `display` and `conditional_appearance` always come from the template. |
+| `not_synced` | card | Card keys kept local: `use_page_theme`, `theme`, `background`, `background_image`, `border_radius`, `padding`, `margin`, `border_width`, `border_style`, `border_color`, `opacity`, `backdrop_filter`, `box_shadow`, `card_height`, `content_position`, `overflow`, `css`, `hover`, `animations`, `ring`, `shape` (with `shape_options`), `value_background`, `seasonal`, `popup`, `flows`. `name`, `display` and `conditional_appearance` always come from the template. |
 | `not_synced` | card | `custom_animations`: the card uses only its own `custom_animations` and none of the template's. |
 | `hidden_animations` | card | Ids of template animation documents this card leaves out. Each item is an id string; any other value hides nothing. A document of the card's own with that id still plays. A template's own `hidden_animations` has no effect. |
 | `not_synced` | row | `layout`, `column_widths`, `gap`, `padding`, `design`, `actions`, `hidden`, `editor_name`. `column_widths` or `actions` listed without a local value removes the template's. So does `hidden` or `editor_name` listed without a local value. |

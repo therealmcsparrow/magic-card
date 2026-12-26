@@ -1,5 +1,7 @@
-import type { HassEntity } from '../types';
+import type { HassEntity, MagicCardConfig, PopupConfig } from '../types';
+import { startSize } from '../card/start-size';
 import { CARD_TAG } from '../utils/constants';
+import { isPopupEnabled } from '../utils/popup';
 import { ACCENTS, TEMPLATES, text } from './templates.gen';
 import { fill, matches, userTemplate, type Card, type Template } from './template';
 
@@ -78,8 +80,19 @@ export function suggestCards(hass: SuggestionHass, entityId: string): CardSugges
   };
   return templatesFor(domain)
     .filter((tpl) => matches(tpl.when, s))
-    .map((tpl) => ({
-      label: labelOf(tpl.label, TEMPLATES.includes(tpl), language),
-      config: { type: `custom:${CARD_TAG}`, entity: entityId, ...(fill(tpl.card, vars) as Card) },
-    }));
+    .map((tpl) => {
+      const card = fill(tpl.card, vars) as Card;
+      // a pop-up takes the full width by itself
+      const sized = !card.layout_options && !isPopupEnabled(card.popup as PopupConfig | undefined);
+      return {
+        label: labelOf(tpl.label, TEMPLATES.includes(tpl), language),
+        config: {
+          type: `custom:${CARD_TAG}`,
+          entity: entityId,
+          ...card,
+          // what the look's own file sets wins, key by key
+          ...(sized && { grid_options: { ...startSize(card as unknown as MagicCardConfig), ...(card.grid_options as object | undefined) } }),
+        },
+      };
+    });
 }

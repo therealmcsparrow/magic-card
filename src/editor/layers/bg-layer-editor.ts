@@ -1,7 +1,8 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import { type BackgroundLayerConfig, type BgLayerType, type BgPattern, type PanZoomConfig } from '../../contracts/bg-stack';
 import { BLUR_LIGHT_MAX, BLUR_MAX, type LayerAnchor } from '../../contracts/layer-placement';
-import type { HomeAssistant } from '../../types';
+import type { CardModule, HomeAssistant } from '../../types';
+import { entityOption } from '../entity-colour-field';
 import { editableGradient } from '../components/gradient-editor';
 import '../components/gradient-editor';
 import '../components/color-picker';
@@ -296,6 +297,12 @@ function renderGradient(h: EditorHost, layer: BackgroundLayerConfig, i: number):
   </div>`;
 }
 
+/** The colour field of a colour or pattern layer; `entity` is the layer's own entity, else the card's. */
+function layerColour(h: EditorHost, layer: BackgroundLayerConfig, i: number, label: string): TemplateResult {
+  const option = entityOption({ entity: layer.entity || h.cardEntity } as CardModule, h.hass);
+  return html`<mc-color-picker .value=${layer.color ?? ''} .label=${label} .allowEntity=${!!option} .entityColor=${option?.color ?? ''} @value-changed=${(e: CustomEvent) => h.patch(i, { color: String(e.detail.value) || undefined })}></mc-color-picker>`;
+}
+
 function renderPattern(h: EditorHost, layer: BackgroundLayerConfig, i: number): TemplateResult {
   const cur = layer.pattern ?? 'dots';
   const line = cur === 'lines' || cur === 'diagonal' || cur === 'grid';
@@ -306,7 +313,7 @@ function renderPattern(h: EditorHost, layer: BackgroundLayerConfig, i: number): 
     </div>
     <div>
       <span class="lbl">${t('layer-editor.bg-layer-editor.colour')}</span>
-      <mc-color-picker .value=${layer.color ?? ''} .label=${t('layer-editor.bg-layer-editor.pattern-colour')} @value-changed=${(e: CustomEvent) => h.patch(i, { color: String(e.detail.value) || undefined })}></mc-color-picker>
+      ${layerColour(h, layer, i, t('layer-editor.bg-layer-editor.pattern-colour'))}
     </div>
     ${lyrSlider(h.idOf(i, 'cell'), t('layer-editor.bg-layer-editor.size'), Math.max(4, Math.min(64, layer.size ? Number(layer.size) || 16 : 16)), 4, 64, 'px', (v) => h.patch(i, { size: v }))}
     ${lyrSlider(h.idOf(i, 'thick'), line ? t('layer-editor.bg-layer-editor.thickness') : t('layer-editor.bg-layer-editor.dot-size'), Math.max(1, Math.min(8, layer.thickness ?? 2)), 1, 8, 'px', (v) => h.patch(i, { thickness: v }))}
@@ -316,7 +323,7 @@ function renderPattern(h: EditorHost, layer: BackgroundLayerConfig, i: number): 
 function renderColour(h: EditorHost, layer: BackgroundLayerConfig, i: number): TemplateResult {
   return html`<div class="field">
     <span class="lbl">${t('layer-editor.bg-layer-editor.colour')}</span>
-    <mc-color-picker .value=${layer.color ?? ''} .label=${t('layer-editor.bg-layer-editor.colour')} @value-changed=${(e: CustomEvent) => h.patch(i, { color: String(e.detail.value) || undefined })}></mc-color-picker>
+    ${layerColour(h, layer, i, t('layer-editor.bg-layer-editor.colour'))}
   </div>`;
 }
 

@@ -1,6 +1,6 @@
 # Magic Card Utils
 
-Magic Card Utils is a Home Assistant integration. It adds a sidebar panel with the animation studio, the theme editor, a library and the editors for icons and shapes. Magic Card works without it, but the library, the editors and the studio need it.
+Magic Card Utils is a Home Assistant integration. It adds a sidebar panel with the animation studio, the theme editor, a library and the editors for icons, shapes and sliders. Magic Card works without it, but the library, the editors and the studio need it.
 
 Install it from the [Magic Card Utils repository](https://github.com/therealmcsparrow/magic-card-utils). It is separate from this card.
 
@@ -9,7 +9,7 @@ Install it from the [Magic Card Utils repository](https://github.com/therealmcsp
 The panel has six tabs:
 
 -   **Templates**: saved card templates. See [Templates](../editor/templates.md).
--   **Library**: your saved icons, shapes, animations and theme presets. New icon and New shape open the editors. Edit opens a saved item.
+-   **Library**: your saved icons, shapes, sliders, animations and theme presets. New icon, New shape and New slider open the editors. For sliders, see the [slider builder](../slider-builder/README.md). Edit opens a saved item.
 -   **Animations**: your own animations, in the [animation studio](../animation-studio/README.md).
 -   **Themes**: the [theme editor](../themes/README.md) and your theme presets.
 -   **Icons**: your saved icons, with New icon, Edit, Rename, Delete and Export. New icon opens the [SVG editor](../svg-editor/README.md) without a card.
@@ -21,7 +21,7 @@ The icon, shape and image editors need Magic Card 2026.10.11-beta.1 or newer. Wh
 
 ## Library
 
-The Library tab holds the icons and shapes you saved. Choose an item to open it in its editor. Search, rename, delete and export work here too. For a file format and import rules, see [Presets and the library](../presets/README.md) and [Export and import](../presets/export-and-import.md).
+The Library tab holds the icons, shapes and sliders you saved. Choose an item to open it in its editor. Search, rename, delete and export work here too. For a file format and import rules, see [Presets and the library](../presets/README.md) and [Export and import](../presets/export-and-import.md).
 
 ### Cards or rows
 

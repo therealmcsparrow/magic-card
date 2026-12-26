@@ -11377,13 +11377,6 @@
     "x-max-length": 20,
     "x-source-hash": "49ec8edb"
   },
-  "card-editor.button-editor.colours-the-icon-like-home-assistant": "Kleurt het pictogram zoals Home Assistant dat doet voor de status van deze entiteit.",
-  "@card-editor.button-editor.colours-the-icon-like-home-assistant": {
-    "description": "Help under the entity colour switch for a button's icon; the icon editor shows the same sentence for a module icon. Max 110 characters.",
-    "source_text": "Colours the icon like Home Assistant does for this entity's state.",
-    "x-max-length": 110,
-    "x-source-hash": "d2d5e1aa"
-  },
   "card-editor.button-editor.default": "Standaard",
   "@card-editor.button-editor.default": {
     "description": "Button style option: the standard filled look. Max 15 characters.",
@@ -11411,6 +11404,13 @@
     "source_text": "Icon",
     "x-max-length": 10,
     "x-source-hash": "a35abcd6"
+  },
+  "card-editor.button-editor.icon-colour": "Pictogramkleur",
+  "@card-editor.button-editor.icon-colour": {
+    "description": "Colour field in the button editor for the button's icon. Max 20 characters.",
+    "source_text": "Icon colour",
+    "x-max-length": 20,
+    "x-source-hash": "691d6a25"
   },
   "card-editor.button-editor.icon-only": "Alleen pictogram",
   "@card-editor.button-editor.icon-only": {
@@ -11446,13 +11446,6 @@
     "source_text": "Shows the entity's state (or the attribute picked below) next to the label.",
     "x-max-length": 120,
     "x-source-hash": "d4d96d74"
-  },
-  "card-editor.button-editor.use-entity-colour": "Entiteitskleur gebruiken",
-  "@card-editor.button-editor.use-entity-colour": {
-    "description": "Switch label in the button editor for the button icon; the icon editor has the same label for a module icon. Max 30 characters.",
-    "source_text": "Use entity colour",
-    "x-max-length": 30,
-    "x-source-hash": "022a2a4b"
   },
   "card-editor.button-editor.use-entity-icon": "Entiteitspictogram gebruiken",
   "@card-editor.button-editor.use-entity-icon": {
@@ -12307,6 +12300,41 @@
     "source_text": "Condition match",
     "x-max-length": 30,
     "x-source-hash": "4d74e48b"
+  },
+  "card-editor.card-settings.content-position": "Positie van de inhoud",
+  "@card-editor.card-settings.content-position": {
+    "description": "Label of the choice where the rows sit in a card that is taller than its content. Max 30 characters.",
+    "source_text": "Content position",
+    "x-max-length": 30,
+    "x-source-hash": "2a873981"
+  },
+  "card-editor.card-settings.content-position-centre": "Midden",
+  "@card-editor.card-settings.content-position-centre": {
+    "description": "Choice of Content position: the rows sit in the middle of the card, from top to bottom. Max 20 characters.",
+    "source_text": "Centre",
+    "x-max-length": 20,
+    "x-source-hash": "45c19322"
+  },
+  "card-editor.card-settings.content-position-help": "Werkt als de kaart hoger is dan de inhoud. Te hoge inhoud wordt onderaan afgesneden: geef de kaart meer rijen of zet de hoogte op automatisch. Bij een pop-up heeft dit geen effect.",
+  "@card-editor.card-settings.content-position-help": {
+    "description": "Help under Content position. Rows are the height units in the Layout tab of Home Assistant. Max 260 characters.",
+    "source_text": "Used when the card is taller than its content. Content that is too tall is cut off at the bottom: give the card more rows or set its height to automatic. It has no effect on a pop-up.",
+    "x-max-length": 260,
+    "x-source-hash": "0045d9ea"
+  },
+  "card-editor.card-settings.content-position-spread-out": "Gespreid",
+  "@card-editor.card-settings.content-position-spread-out": {
+    "description": "Choice of Content position: the free space goes between the rows of the card. Max 20 characters.",
+    "source_text": "Spread out",
+    "x-max-length": 20,
+    "x-source-hash": "735249a0"
+  },
+  "card-editor.card-settings.content-position-top": "Boven",
+  "@card-editor.card-settings.content-position-top": {
+    "description": "Choice of Content position: the rows start at the top of the card (the default). Max 20 characters.",
+    "source_text": "Top",
+    "x-max-length": 20,
+    "x-source-hash": "d5cdfcf7"
   },
   "card-editor.card-settings.corner": "Hoek",
   "@card-editor.card-settings.corner": {
@@ -15678,7 +15706,7 @@
     "x-max-length": 20,
     "x-source-hash": "ac870439"
   },
-  "card-editor.gauge-editor.track-colour": "Kleur van het spoor",
+  "card-editor.gauge-editor.track-colour": "Kleur van de baan",
   "@card-editor.gauge-editor.track-colour": {
     "description": "Label of the colour field for the empty part of the gauge arc. Max 30 characters.",
     "source_text": "Track colour",
@@ -15983,13 +16011,6 @@
     "x-max-length": 15,
     "x-source-hash": "a33fbcf8"
   },
-  "card-editor.icon-editor.colours-the-icon-like-home-assistant": "Kleurt het pictogram zoals Home Assistant dat doet voor de status van deze entiteit.",
-  "@card-editor.icon-editor.colours-the-icon-like-home-assistant": {
-    "description": "Help under the entity colour switch for a module icon; the button editor shows the same sentence for a button icon. Max 110 characters.",
-    "source_text": "Colours the icon like Home Assistant does for this entity's state.",
-    "x-max-length": 110,
-    "x-source-hash": "d2d5e1aa"
-  },
   "card-editor.icon-editor.entity": "Entiteit",
   "@card-editor.icon-editor.entity": {
     "description": "Label of the picker for the entity that drives the icon state and colour. Max 10 characters.",
@@ -16024,20 +16045,6 @@
     "source_text": "The icon uses this gradient as its fill. Older tablets show the first colour.",
     "x-max-length": 125,
     "x-source-hash": "fa589e62"
-  },
-  "card-editor.icon-editor.use-entity-colour": "Entiteitskleur gebruiken",
-  "@card-editor.icon-editor.use-entity-colour": {
-    "description": "Switch label in the icon editor for a module icon; the button editor has the same label for a button icon. Max 30 characters.",
-    "source_text": "Use entity colour",
-    "x-max-length": 30,
-    "x-source-hash": "022a2a4b"
-  },
-  "card-editor.icon-editor.use-entity-colour-wins-while-the-entity": "Entiteitskleur gebruiken wint zolang de entiteit een statuskleur heeft; anders geldt deze kleur.",
-  "@card-editor.icon-editor.use-entity-colour-wins-while-the-entity": {
-    "description": "Hint in the icon editor next to the colour field; explains how it combines with Use entity colour. Max 145 characters.",
-    "source_text": "Use entity colour wins while the entity has a state colour; this colour applies otherwise.",
-    "x-max-length": 145,
-    "x-source-hash": "e48ef615"
   },
   "card-editor.icon-editor.use-entity-icon": "Entiteitspictogram gebruiken",
   "@card-editor.icon-editor.use-entity-icon": {
@@ -19201,14 +19208,14 @@
     "x-max-length": 15,
     "x-source-hash": "d83cbef9"
   },
-  "card-editor.ring-editor.track-colour": "Kleur van het spoor",
+  "card-editor.ring-editor.track-colour": "Kleur van de baan",
   "@card-editor.ring-editor.track-colour": {
     "description": "Label for the colour of the unfilled background track behind the ring. Max 20 characters.",
     "source_text": "Track colour",
     "x-max-length": 20,
     "x-source-hash": "35fa3b90"
   },
-  "card-editor.ring-editor.track-opacity": "Dekking van het spoor (%)",
+  "card-editor.ring-editor.track-opacity": "Dekking van de baan (%)",
   "@card-editor.ring-editor.track-opacity": {
     "description": "Label of the ring editor field that sets how see-through the unfilled ring track is, as a percentage. Max 30 characters.",
     "source_text": "Track opacity (%)",
@@ -20395,13 +20402,6 @@
     "x-max-length": 10,
     "x-source-hash": "2ed3bb60"
   },
-  "card-editor.slider-editor.following-the-light": "Volgt het licht",
-  "@card-editor.slider-editor.following-the-light": {
-    "description": "Label in the slider editor colour control showing the slider takes its colour from the light it controls. Max 35 characters.",
-    "source_text": "Following the light",
-    "x-max-length": 35,
-    "x-source-hash": "ccb7e397"
-  },
   "card-editor.slider-editor.horizontal": "Horizontaal",
   "@card-editor.slider-editor.horizontal": {
     "description": "Direction option: the slider moves left to right. Max 20 characters.",
@@ -20458,19 +20458,12 @@
     "x-max-length": 145,
     "x-source-hash": "a709aad8"
   },
-  "card-editor.slider-editor.track-colour": "Kleur van het spoor",
+  "card-editor.slider-editor.track-colour": "Kleur van de baan",
   "@card-editor.slider-editor.track-colour": {
     "description": "Colour picker label for the empty groove the slider handle moves along. Max 20 characters.",
     "source_text": "Track colour",
     "x-max-length": 20,
     "x-source-hash": "35fa3b90"
-  },
-  "card-editor.slider-editor.use-own-colour": "Eigen kleur gebruiken",
-  "@card-editor.slider-editor.use-own-colour": {
-    "description": "Label of the slider editor switch that lets the slider use its own colour instead of the entity colour. Max 25 characters.",
-    "source_text": "Use own colour",
-    "x-max-length": 25,
-    "x-source-hash": "b93e3261"
   },
   "card-editor.slider-editor.vertical": "Verticaal",
   "@card-editor.slider-editor.vertical": {
@@ -39138,13 +39131,6 @@
     "x-max-length": 10,
     "x-source-hash": "7d9eb7ac"
   },
-  "look-editor.mc-slider-look-editor.close-inspector": "Instellingen sluiten",
-  "@look-editor.mc-slider-look-editor.close-inspector": {
-    "description": "Accessible name of the button that closes the look settings panel or sheet. Max 20 characters.",
-    "source_text": "Close settings",
-    "x-max-length": 20,
-    "x-source-hash": "0ccfef82"
-  },
   "look-editor.mc-slider-look-editor.colour-source-source": "Kleurbron: {source}.",
   "@look-editor.mc-slider-look-editor.colour-source-source": {
     "description": "Help text under the fill colour mode. {source} is where the slider fill colour comes from, for example the light's colour or a fixed colour. {source}: The value that replaces source in the text. Max 40 characters.",
@@ -39180,26 +39166,12 @@
     "x-max-length": 20,
     "x-source-hash": "5fc2fad0"
   },
-  "look-editor.mc-slider-look-editor.falls-back-to-slider-colour-when-the": "Valt terug op de kleur van de schuifregelaar als het licht geen kleur heeft.",
-  "@look-editor.mc-slider-look-editor.falls-back-to-slider-colour-when-the": {
-    "description": "Hint under the follow-the-light option in the slider look editor. Says the fill uses Slider colour if the light reports none. Max 95 characters.",
-    "source_text": "Falls back to Slider colour when the light has no colour.",
-    "x-max-length": 95,
-    "x-source-hash": "cecf31a6"
-  },
   "look-editor.mc-slider-look-editor.fill": "Vulling",
   "@look-editor.mc-slider-look-editor.fill": {
     "description": "Section heading for the filled part of the slider track (the coloured bar showing the current value). A noun. Max 10 characters.",
     "source_text": "Fill",
     "x-max-length": 10,
     "x-source-hash": "033955d4"
-  },
-  "look-editor.mc-slider-look-editor.following-the-light": "Volgt het licht",
-  "@look-editor.mc-slider-look-editor.following-the-light": {
-    "description": "Section heading in the slider look editor. Groups the settings that make the fill follow the light's colour. Max 35 characters.",
-    "source_text": "Following the light",
-    "x-max-length": 35,
-    "x-source-hash": "ccb7e397"
   },
   "look-editor.mc-slider-look-editor.gap-px": "Tussenruimte (px)",
   "@look-editor.mc-slider-look-editor.gap-px": {
@@ -39299,26 +39271,12 @@
     "x-max-length": 105,
     "x-source-hash": "d89cf4a3"
   },
-  "look-editor.mc-slider-look-editor.inspector": "Lookinstellingen",
-  "@look-editor.mc-slider-look-editor.inspector": {
-    "description": "Accessible name of the look settings panel; the name of the look follows it. Max 20 characters.",
-    "source_text": "Look settings",
-    "x-max-length": 20,
-    "x-source-hash": "8139cf4d"
-  },
   "look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": "Jinja-sjablonen werken in elk veld Label, bijvoorbeeld {example}",
   "@look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": {
     "description": "Help line under the list of slider stops. Label is the name of the field of each stop. {example} is template code; keep Jinja untranslated. {example}: A sample Jinja template, shown as code. Max 110 characters.",
     "source_text": "Jinja templates work in each Label field, for example {example}",
     "x-max-length": 110,
     "x-source-hash": "55372044"
-  },
-  "look-editor.mc-slider-look-editor.keep-inspector-open": "Instellingen open houden",
-  "@look-editor.mc-slider-look-editor.keep-inspector-open": {
-    "description": "Accessible name of the pin button that keeps the look settings open while you work on the preview. Max 25 characters.",
-    "source_text": "Keep settings open",
-    "x-max-length": 25,
-    "x-source-hash": "23a9037e"
   },
   "look-editor.mc-slider-look-editor.label": "Label",
   "@look-editor.mc-slider-look-editor.label": {
@@ -39365,13 +39323,6 @@
     "source_text": "Min and max labels",
     "x-max-length": 30,
     "x-source-hash": "297de253"
-  },
-  "look-editor.mc-slider-look-editor.modified-only": "Alleen gewijzigd",
-  "@look-editor.mc-slider-look-editor.modified-only": {
-    "description": "Label of the switch that shows only the setting groups that differ from their default. Max 20 characters.",
-    "source_text": "Modified only",
-    "x-max-length": 20,
-    "x-source-hash": "d5f0ab19"
   },
   "look-editor.mc-slider-look-editor.n-3": "{n, plural, one {# stop} other {# stops}}",
   "@look-editor.mc-slider-look-editor.n-3": {
@@ -39438,13 +39389,6 @@
     "x-max-length": 10,
     "x-source-hash": "dc937b59"
   },
-  "look-editor.mc-slider-look-editor.none-modified": "Hier wijkt niets af van de standaard",
-  "@look-editor.mc-slider-look-editor.none-modified": {
-    "description": "Shown in the look settings when Modified only is on and no setting differs from its default. Max 45 characters.",
-    "source_text": "Nothing here differs from the default",
-    "x-max-length": 45,
-    "x-source-hash": "75578f99"
-  },
   "look-editor.mc-slider-look-editor.on-a-mac-system-settings-accessibility": "Op een Mac: Systeeminstellingen, Toegankelijkheid, Scherm.",
   "@look-editor.mc-slider-look-editor.on-a-mac-system-settings-accessibility": {
     "description": "Help line in the slider look editor reduced-motion notice. Gives the menu path for turning reduced motion on a Mac. Max 80 characters.",
@@ -39459,20 +39403,6 @@
     "x-max-length": 70,
     "x-source-hash": "268e3d86"
   },
-  "look-editor.mc-slider-look-editor.only-lights-have-a-colour-of-their-own": "Alleen lampen hebben een eigen kleur.",
-  "@look-editor.mc-slider-look-editor.only-lights-have-a-colour-of-their-own": {
-    "description": "Hint in the slider look editor when the chosen entity is not a light. Explains why following the light's colour is unavailable. Max 65 characters.",
-    "source_text": "Only lights have a colour of their own.",
-    "x-max-length": 65,
-    "x-source-hash": "9e6189e7"
-  },
-  "look-editor.mc-slider-look-editor.pick-a-light-first": "Kies eerst een lamp.",
-  "@look-editor.mc-slider-look-editor.pick-a-light-first": {
-    "description": "Hint in the slider look editor when no entity is chosen yet. Asks the user to select a light before using the light's colour. Max 35 characters.",
-    "source_text": "Pick a light first.",
-    "x-max-length": 35,
-    "x-source-hash": "ffe624e6"
-  },
   "look-editor.mc-slider-look-editor.pill": "Pil",
   "@look-editor.mc-slider-look-editor.pill": {
     "description": "Option in the slider shape button group: a fully rounded, capsule-shaped bar. Not a medicine. Max 10 characters.",
@@ -39486,20 +39416,6 @@
     "source_text": "Presets",
     "x-max-length": 20,
     "x-source-hash": "954f93fe"
-  },
-  "look-editor.mc-slider-look-editor.preview-live": "Voorbeeld live",
-  "@look-editor.mc-slider-look-editor.preview-live": {
-    "description": "Said once by the screen reader live region after the sidebar has slid and the preview moves again. Short status, no full stop. Max 30 characters.",
-    "source_text": "Preview live",
-    "x-max-length": 30,
-    "x-source-hash": "0a50ff3d"
-  },
-  "look-editor.mc-slider-look-editor.preview-paused": "Voorbeeld gepauzeerd",
-  "@look-editor.mc-slider-look-editor.preview-paused": {
-    "description": "Said once by the screen reader live region when a sidebar slides and the preview stops moving. Short status, no full stop. Max 30 characters.",
-    "source_text": "Preview paused",
-    "x-max-length": 30,
-    "x-source-hash": "580511c3"
   },
   "look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": "Vervangt de stops door dit aantal, verdeeld van {min} tot {max}.",
   "@look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": {
@@ -39543,13 +39459,6 @@
     "x-max-length": 160,
     "x-source-hash": "629d26d6"
   },
-  "look-editor.mc-slider-look-editor.settings": "Instellingen",
-  "@look-editor.mc-slider-look-editor.settings": {
-    "description": "Label of the top bar toggle that opens or closes the look settings; icon plus this word at wide widths. Max 15 characters.",
-    "source_text": "Settings",
-    "x-max-length": 15,
-    "x-source-hash": "74a883a0"
-  },
   "look-editor.mc-slider-look-editor.shape": "Vorm",
   "@look-editor.mc-slider-look-editor.shape": {
     "description": "Label of the button group choosing the handle shape (Circle, Square, Line). Singular noun. Max 10 characters.",
@@ -39570,13 +39479,6 @@
     "source_text": "Slider colour",
     "x-max-length": 30,
     "x-source-hash": "fe395e28"
-  },
-  "look-editor.mc-slider-look-editor.slider-look": "Sliderlook",
-  "@look-editor.mc-slider-look-editor.slider-look": {
-    "description": "Name of the slider look editor, shown above its settings. Noun phrase. Max 20 characters.",
-    "source_text": "Slider look",
-    "x-max-length": 20,
-    "x-source-hash": "1cbab1ed"
   },
   "look-editor.mc-slider-look-editor.slider-shape": "Vorm van de schuifregelaar",
   "@look-editor.mc-slider-look-editor.slider-shape": {
@@ -39648,12 +39550,33 @@
     "x-max-length": 10,
     "x-source-hash": "877a8887"
   },
-  "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": "De kleur van het licht, als die aan staat, of anders de kleur van de schuifregelaar, is het begin van de vulling. Verloop en Automatisch bouwen daarop voort.",
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle": "De tekening vervangt het handvat. De instellingen van het handvat hebben geen effect.",
+  "@look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle": {
+    "description": "Help line in the Handle section of the slider look editor while the slider has the user's own SVG drawing as its handle. Max 120 characters.",
+    "source_text": "The drawing replaces the handle. The settings of the handle have no effect.",
+    "x-max-length": 120,
+    "x-source-hash": "56b8dead"
+  },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-track": "De tekening vervangt de baan. Hoeken, segmenten en vervaging hebben geen effect.",
+  "@look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-track": {
+    "description": "Help line in the Track and fill section of the slider look editor while the slider has the user's own SVG drawing as its track. Max 118 characters.",
+    "source_text": "The drawing replaces the track. Corners, segments and blur have no effect.",
+    "x-max-length": 118,
+    "x-source-hash": "0913e00f"
+  },
+  "look-editor.mc-slider-look-editor.the-fill-drawing-takes-the-place-of": "De tekening vervangt de segmenten.",
+  "@look-editor.mc-slider-look-editor.the-fill-drawing-takes-the-place-of": {
+    "description": "Help line under Segments in the slider look editor when the Segmented track style is chosen and the slider has the user's own SVG drawing as its fill. Max 54 characters.",
+    "source_text": "The drawing replaces the segments.",
+    "x-max-length": 54,
+    "x-source-hash": "9f8abf58"
+  },
+  "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": "De vulling begint met de kleur van de schuifregelaar, die ook de entiteit kan volgen. Verloop en Automatisch bouwen daarop voort.",
   "@look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": {
     "description": "Hint under the fill start colour in the slider look editor. Explains where the fill begins and that Gradient and Auto build on it. Max 175 characters.",
-    "source_text": "The light's colour, if that is on, or Slider colour is where the fill starts. Gradient and Auto build on it.",
+    "source_text": "The fill starts in the Slider colour, which can also follow the entity. Gradient and Auto build on it.",
     "x-max-length": 175,
-    "x-source-hash": "9db6a711"
+    "x-source-hash": "02fa3c4b"
   },
   "look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57": "De lange zijde. De korte zijde is 0,57 keer zo groot.",
   "@look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57": {
@@ -39739,7 +39662,7 @@
     "x-max-length": 25,
     "x-source-hash": "9bfc5544"
   },
-  "look-editor.mc-slider-look-editor.track-corners-px": "Hoeken van de baan (px)",
+  "look-editor.mc-slider-look-editor.track-corners-px": "Baanhoeken (px)",
   "@look-editor.mc-slider-look-editor.track-corners-px": {
     "description": "Field label in the slider look editor. Sets the corner radius of the track, in pixels. Max 30 characters.",
     "source_text": "Track corners (px)",
@@ -39787,20 +39710,6 @@
     "source_text": "Update while dragging",
     "x-max-length": 35,
     "x-source-hash": "f7d07777"
-  },
-  "look-editor.mc-slider-look-editor.use-own-colour": "Eigen kleur gebruiken",
-  "@look-editor.mc-slider-look-editor.use-own-colour": {
-    "description": "Option to colour the slider with a colour picked here instead of the light's colour. Max 25 characters.",
-    "source_text": "Use own colour",
-    "x-max-length": 25,
-    "x-source-hash": "b93e3261"
-  },
-  "look-editor.mc-slider-look-editor.use-the-light-s-colour": "Kleur van het licht gebruiken",
-  "@look-editor.mc-slider-look-editor.use-the-light-s-colour": {
-    "description": "Switch label in the slider look editor. Colours the fill with the colour the light is currently showing. Max 40 characters.",
-    "source_text": "Use the light's colour",
-    "x-max-length": 40,
-    "x-source-hash": "91199ad5"
   },
   "look-editor.mc-slider-look-editor.used-by-the-segmented-track-style": "Geldt voor baanstijl Gesegmenteerd.",
   "@look-editor.mc-slider-look-editor.used-by-the-segmented-track-style": {
@@ -39851,12 +39760,12 @@
     "x-max-length": 25,
     "x-source-hash": "2f9609c5"
   },
-  "look-editor.mc-slider-look-editor.your-own-look-started-from-name": "Je eigen look, begonnen met {name}",
+  "look-editor.mc-slider-look-editor.your-own-look-started-from-name": "Je eigen look, lijkt op {name}",
   "@look-editor.mc-slider-look-editor.your-own-look-started-from-name": {
-    "description": "Description of a customised slider look. {name} is the name of the preset look it started from. {name}: The value that replaces name in the text. Max 55 characters.",
-    "source_text": "Your own look, started from {name}",
+    "description": "Description of a customised slider look. {name} is the name of the preset look it resembles most; it may come from somewhere else. {name}: The value that replaces name in the text. Max 55 characters.",
+    "source_text": "Your own look, close to {name}",
     "x-max-length": 55,
-    "x-source-hash": "32176931"
+    "x-source-hash": "97f67c3b"
   },
   "look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so": "Je systeem heeft verminderde beweging aan, dus dit uiterlijk blijft stilstaan.",
   "@look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so": {
@@ -39865,12 +39774,89 @@
     "x-max-length": 100,
     "x-source-hash": "244c5d4f"
   },
-  "look-editor.mc-slider-look-editor.zoom": "Zoom",
-  "@look-editor.mc-slider-look-editor.zoom": {
-    "description": "Accessible name of the zoom controls group beside the look preview. Max 10 characters.",
-    "source_text": "Zoom",
-    "x-max-length": 10,
-    "x-source-hash": "509c517e"
+  "look-editor.my-sliders.could-not-open-name": "{name} kon niet worden geopend. Probeer het opnieuw.",
+  "@look-editor.my-sliders.could-not-open-name": {
+    "description": "Toast when a saved slider could not be fetched; nothing was changed. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 60 characters.",
+    "source_text": "Could not open {name}. Try again.",
+    "x-max-length": 60,
+    "x-source-hash": "5a3d6959"
+  },
+  "look-editor.my-sliders.my-sliders": "Mijn schuifregelaars",
+  "@look-editor.my-sliders.my-sliders": {
+    "description": "Heading above the sliders the user saved in Magic Card Utils, below the presets. Max 30 characters.",
+    "source_text": "My sliders",
+    "x-max-length": 30,
+    "x-source-hash": "20ec254c"
+  },
+  "look-editor.my-sliders.name-applied": "{name} toegepast.",
+  "@look-editor.my-sliders.name-applied": {
+    "description": "Toast after a saved slider is applied to the card, followed by an Undo button. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 30 characters.",
+    "source_text": "{name} applied.",
+    "x-max-length": 30,
+    "x-source-hash": "0b961537"
+  },
+  "look-editor.my-sliders.name-applied-own-colours-kept": "{name} toegepast. Deze schuifregelaar houdt de eigen kleuren.",
+  "@look-editor.my-sliders.name-applied-own-colours-kept": {
+    "description": "Toast after a saved slider is applied, followed by an Undo button. 'This slider' is the one on the card, whose colours were not replaced. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 80 characters.",
+    "source_text": "{name} applied. This slider keeps its own colours.",
+    "x-max-length": 80,
+    "x-source-hash": "72364a47"
+  },
+  "look-editor.my-sliders.name-is-already-applied": "{name} is al toegepast.",
+  "@look-editor.my-sliders.name-is-already-applied": {
+    "description": "Toast when the chosen saved slider changes nothing. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 45 characters.",
+    "source_text": "{name} is already applied.",
+    "x-max-length": 45,
+    "x-source-hash": "b971c5f3"
+  },
+  "look-editor.my-sliders.name-is-no-longer-in-utils": "{name} staat niet meer in Magic Card Utils.",
+  "@look-editor.my-sliders.name-is-no-longer-in-utils": {
+    "description": "Toast when the chosen saved slider was deleted in the meantime; nothing was changed. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 65 characters.",
+    "source_text": "{name} is no longer in Magic Card Utils.",
+    "x-max-length": 65,
+    "x-source-hash": "4710b880"
+  },
+  "look-editor.own-drawings.drawing-removed": "Tekening verwijderd.",
+  "@look-editor.own-drawings.drawing-removed": {
+    "description": "Toast after an own drawing is taken out of the slider, followed by an Undo button. Max 35 characters.",
+    "source_text": "Drawing removed.",
+    "x-max-length": 35,
+    "x-source-hash": "97faf7f9"
+  },
+  "look-editor.own-drawings.fill-drawing": "Tekening voor de vulling",
+  "@look-editor.own-drawings.fill-drawing": {
+    "description": "Label of a row with a picture of the user's own SVG for the fill of a slider and a Remove button. Max 35 characters.",
+    "source_text": "Fill drawing",
+    "x-max-length": 35,
+    "x-source-hash": "886f59a7"
+  },
+  "look-editor.own-drawings.handle-drawing": "Tekening voor het handvat",
+  "@look-editor.own-drawings.handle-drawing": {
+    "description": "Label of a row with a picture of the user's own SVG for the handle of a slider and a Remove button. Max 35 characters.",
+    "source_text": "Handle drawing",
+    "x-max-length": 35,
+    "x-source-hash": "23f89206"
+  },
+  "look-editor.own-drawings.remove": "Verwijderen",
+  "@look-editor.own-drawings.remove": {
+    "description": "Button that takes the user's own drawing out of the slider. Screen readers read the label of the row after it. Max 20 characters.",
+    "source_text": "Remove",
+    "x-max-length": 20,
+    "x-source-hash": "c3812fc4"
+  },
+  "look-editor.own-drawings.this-drawing-cannot-be-shown": "Deze tekening kan niet worden getoond. De schuifregelaar gebruikt het gewone onderdeel.",
+  "@look-editor.own-drawings.this-drawing-cannot-be-shown": {
+    "description": "Help text for a drawing written in YAML that the slider leaves out. 'Part' is the track, fill or handle. Max 110 characters.",
+    "source_text": "This drawing cannot be shown, so the slider uses its normal part.",
+    "x-max-length": 110,
+    "x-source-hash": "5c5578de"
+  },
+  "look-editor.own-drawings.track-drawing": "Tekening voor de baan",
+  "@look-editor.own-drawings.track-drawing": {
+    "description": "Label of a row with a picture of the user's own SVG for the track of a slider and a Remove button. Max 35 characters.",
+    "source_text": "Track drawing",
+    "x-max-length": 35,
+    "x-source-hash": "156328ab"
   },
   "look-editor.presets.big-fill": "Grote vulling",
   "@look-editor.presets.big-fill": {
@@ -40584,6 +40570,13 @@
     "x-max-length": 390,
     "x-source-hash": "0d2a7418"
   },
+  "mcu-panel.panel.choose-an-image": "Kies een afbeelding",
+  "@mcu-panel.panel.choose-an-image": {
+    "description": "Title of the dialog in the slider builder that lists the images saved in the Library. Max 30 characters.",
+    "source_text": "Choose an image",
+    "x-max-length": 30,
+    "x-source-hash": "ceed9fd5"
+  },
   "mcu-panel.panel.close": "Sluiten",
   "@mcu-panel.panel.close": {
     "description": "Tooltip and screen reader label of the close button on the template editor and on the duplicate and delete windows. Max 10 characters.",
@@ -41018,12 +41011,12 @@
     "x-max-length": 15,
     "x-source-hash": "eae96e02"
   },
-  "mcu-panel.panel.icons-shapes-images-and-presets": "Pictogrammen, vormen, afbeeldingen en presets.",
+  "mcu-panel.panel.icons-shapes-images-and-presets": "Pictogrammen, vormen, afbeeldingen, schuifregelaars en presets.",
   "@mcu-panel.panel.icons-shapes-images-and-presets": {
-    "description": "One-line description on the Library card of the Home view. Max 50 characters.",
-    "source_text": "Icons, shapes, images and presets.",
-    "x-max-length": 50,
-    "x-source-hash": "bdc19d80"
+    "description": "One-line description on the Library card of the Home view. Max 70 characters.",
+    "source_text": "Icons, shapes, images, sliders and presets.",
+    "x-max-length": 70,
+    "x-source-hash": "0c1b7f15"
   },
   "mcu-panel.panel.id": "ID",
   "@mcu-panel.panel.id": {
@@ -41091,6 +41084,13 @@
     "source_text": "Install Magic Card to draw images here.",
     "x-max-length": 65,
     "x-source-hash": "0fdc1e5b"
+  },
+  "mcu-panel.panel.install-magic-card-to-make-sliders-here": "Installeer Magic Card om hier schuifregelaars te maken.",
+  "@mcu-panel.panel.install-magic-card-to-make-sliders-here": {
+    "description": "Notice in the Sliders part of the Library when Magic Card is not installed. Max 65 characters.",
+    "source_text": "Install Magic Card to make sliders here.",
+    "x-max-length": 65,
+    "x-source-hash": "ecebf75d"
   },
   "mcu-panel.panel.kind": "Soort",
   "@mcu-panel.panel.kind": {
@@ -41182,6 +41182,13 @@
     "source_text": "Loading the forum shot",
     "x-max-length": 35,
     "x-source-hash": "a2cc7b19"
+  },
+  "mcu-panel.panel.loading-the-images": "Afbeeldingen laden…",
+  "@mcu-panel.panel.loading-the-images": {
+    "description": "Shown in the image dialog of the slider builder while the list of saved images is read. Max 35 characters.",
+    "source_text": "Loading the images…",
+    "x-max-length": 35,
+    "x-source-hash": "10134ffc"
   },
   "mcu-panel.panel.loading-themes": "Thema’s worden geladen",
   "@mcu-panel.panel.loading-themes": {
@@ -41280,6 +41287,13 @@
     "source_text": "Magic Card {version} is too old for Magic Card Utils (needs API version {min} or newer). Update Magic Card.",
     "x-max-length": 175,
     "x-source-hash": "ecaa55e6"
+  },
+  "mcu-panel.panel.making-sliders-here-needs-magic-card": "Om hier schuifregelaars te maken is Magic Card {version} of nieuwer nodig. Werk Magic Card bij.",
+  "@mcu-panel.panel.making-sliders-here-needs-magic-card": {
+    "description": "Notice in the Sliders part of the Library when the installed Magic Card is too old. {version} is the lowest Magic Card version that has saved sliders. {version}: The value that replaces version in the text. Max 135 characters.",
+    "source_text": "Making sliders here needs Magic Card {version} or newer. Update Magic Card.",
+    "x-max-length": 135,
+    "x-source-hash": "62eb43b7"
   },
   "mcu-panel.panel.making-the-picture": "De afbeelding wordt gemaakt…",
   "@mcu-panel.panel.making-the-picture": {
@@ -41393,6 +41407,13 @@
     "source_text": "New shape",
     "x-max-length": 24,
     "x-source-hash": "02601748"
+  },
+  "mcu-panel.panel.new-slider": "Nieuwe schuifregelaar",
+  "@mcu-panel.panel.new-slider": {
+    "description": "Button in the Sliders part of the Library, and quick-create button on the Home view: opens the slider builder on an empty slider. Max 24 characters.",
+    "source_text": "New slider",
+    "x-max-length": 24,
+    "x-source-hash": "b656b2c7"
   },
   "mcu-panel.panel.new-template": "Nieuw sjabloon",
   "@mcu-panel.panel.new-template": {
@@ -41547,6 +41568,13 @@
     "source_text": "Only administrators can create or change icons and shapes.",
     "x-max-length": 95,
     "x-source-hash": "a634e825"
+  },
+  "mcu-panel.panel.only-administrators-can-create-or-change-sliders": "Alleen beheerders kunnen schuifregelaars maken of wijzigen.",
+  "@mcu-panel.panel.only-administrators-can-create-or-change-sliders": {
+    "description": "Notice in the Library for users who are not Home Assistant administrators and try to open the slider builder. Max 80 characters.",
+    "source_text": "Only administrators can create or change sliders.",
+    "x-max-length": 80,
+    "x-source-hash": "946b6281"
   },
   "mcu-panel.panel.open-in-studio": "Openen in de studio",
   "@mcu-panel.panel.open-in-studio": {
@@ -41811,6 +41839,20 @@
     "x-max-length": 90,
     "x-source-hash": "a44c2916"
   },
+  "mcu-panel.panel.slider": "Schuifregelaar",
+  "@mcu-panel.panel.slider": {
+    "description": "Type line in the inspector for a saved slider. Max 15 characters.",
+    "source_text": "Slider",
+    "x-max-length": 15,
+    "x-source-hash": "14f34284"
+  },
+  "mcu-panel.panel.sliders": "Schuifregelaars",
+  "@mcu-panel.panel.sliders": {
+    "description": "Library filter chip that shows only the saved sliders. Max 24 characters.",
+    "source_text": "Sliders",
+    "x-max-length": 24,
+    "x-source-hash": "87f9787a"
+  },
   "mcu-panel.panel.smaller-rows": "Kleinere rijen",
   "@mcu-panel.panel.smaller-rows": {
     "description": "Accessible name of the button that makes the list rows smaller. Max 20 characters.",
@@ -41887,6 +41929,20 @@
     "source_text": "That shape no longer exists.",
     "x-max-length": 45,
     "x-source-hash": "10a53b14"
+  },
+  "mcu-panel.panel.that-slider-could-not-be-read-try-again": "Die schuifregelaar kon niet worden gelezen. Probeer het opnieuw.",
+  "@mcu-panel.panel.that-slider-could-not-be-read-try-again": {
+    "description": "Notice in the Library when a chosen slider fails to open in the slider builder. Max 65 characters.",
+    "source_text": "That slider could not be read. Try again.",
+    "x-max-length": 65,
+    "x-source-hash": "9279c697"
+  },
+  "mcu-panel.panel.that-slider-no-longer-exists": "Die schuifregelaar bestaat niet meer.",
+  "@mcu-panel.panel.that-slider-no-longer-exists": {
+    "description": "Notice in the Library when a chosen slider has been deleted in the meantime. Max 45 characters.",
+    "source_text": "That slider no longer exists.",
+    "x-max-length": 45,
+    "x-source-hash": "f020d007"
   },
   "mcu-panel.panel.the-animation-could-not-be-deleted": "De animatie kon niet worden verwijderd",
   "@mcu-panel.panel.the-animation-could-not-be-deleted": {
@@ -42090,6 +42146,13 @@
     "source_text": "Themes folder",
     "x-max-length": 25,
     "x-source-hash": "fbbbad6c"
+  },
+  "mcu-panel.panel.there-are-no-saved-images-yet": "Er zijn nog geen opgeslagen afbeeldingen. Je kunt ze maken onder Afbeeldingen in de bibliotheek.",
+  "@mcu-panel.panel.there-are-no-saved-images-yet": {
+    "description": "Shown in the image dialog of the slider builder when no image has been saved. Max 120 characters.",
+    "source_text": "There are no saved images yet. You can make them under Images in the Library.",
+    "x-max-length": 120,
+    "x-source-hash": "690658e9"
   },
   "mcu-panel.panel.this-magic-card-utils-version-doesn-t": "Deze versie van Magic Card Utils past niet bij de theme-editor in Magic Card. Werk beide bij naar de nieuwste versie.",
   "@mcu-panel.panel.this-magic-card-utils-version-doesn-t": {
@@ -45733,6 +45796,507 @@
     "source_text": "Wall tablet preview, {mode} mode. A 1280 by 800 pixel tablet with one sample card, drawn at one fifth size to show how text looks from 3 metres.",
     "x-max-length": 200,
     "x-source-hash": "2f6e4db9"
+  },
+  "slider-builder.drawing-field.bad-size": "De breedte en hoogte van de tekening moeten tussen 1 en 4096 eenheden liggen.",
+  "@slider-builder.drawing-field.bad-size": {
+    "description": "Refusal of an SVG file whose viewBox is too small or too large. Max 110 characters.",
+    "source_text": "The width and height of the drawing must be between 1 and 4096 units.",
+    "x-max-length": 110,
+    "x-source-hash": "39a97db8"
+  },
+  "slider-builder.drawing-field.bad-viewbox": "Deze SVG heeft geen afmetingen. Geef hem een viewBox, of een breedte en hoogte, en probeer het opnieuw.",
+  "@slider-builder.drawing-field.bad-viewbox": {
+    "description": "Refusal of an SVG file without a usable viewBox. viewBox is the name of an SVG attribute. Max 140 characters.",
+    "source_text": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
+    "x-max-length": 140,
+    "x-source-hash": "120bdbab"
+  },
+  "slider-builder.drawing-field.could-not-open-images": "De opgeslagen afbeeldingen konden niet worden geopend.",
+  "@slider-builder.drawing-field.could-not-open-images": {
+    "description": "Error after the From Images button when the list of images fails. Max 80 characters.",
+    "source_text": "The saved images could not be opened.",
+    "x-max-length": 80,
+    "x-source-hash": "e6994ca8"
+  },
+  "slider-builder.drawing-field.could-not-read": "Het bestand kon niet worden gelezen.",
+  "@slider-builder.drawing-field.could-not-read": {
+    "description": "Error when the browser cannot read the chosen file. Max 55 characters.",
+    "source_text": "The file could not be read.",
+    "x-max-length": 55,
+    "x-source-hash": "f60f4735"
+  },
+  "slider-builder.drawing-field.empty": "In deze SVG staat niets om te tekenen.",
+  "@slider-builder.drawing-field.empty": {
+    "description": "Refusal of an SVG file without any shape in it. Max 55 characters.",
+    "source_text": "There is nothing to draw in this SVG.",
+    "x-max-length": 55,
+    "x-source-hash": "b1adfa6f"
+  },
+  "slider-builder.drawing-field.fill": "Tekening voor de vulling",
+  "@slider-builder.drawing-field.fill": {
+    "description": "Heading of the group where the user adds an own drawing for the filled part of the slider. Max 40 characters.",
+    "source_text": "Fill drawing",
+    "x-max-length": 40,
+    "x-source-hash": "886f59a7"
+  },
+  "slider-builder.drawing-field.fill-help": "De vulling gebruikt dezelfde instelling voor passend maken als de baan.",
+  "@slider-builder.drawing-field.fill-help": {
+    "description": "Hint in the Fill drawing group: Stretch or Repeat is set at the track and also applies to the fill. Max 100 characters.",
+    "source_text": "The fill uses the same fit as the track.",
+    "x-max-length": 100,
+    "x-source-hash": "bf947788"
+  },
+  "slider-builder.drawing-field.fit": "Passend maken",
+  "@slider-builder.drawing-field.fit": {
+    "description": "Label of the choice between Stretch and Repeat: how the drawing fills the track. Max 25 characters.",
+    "source_text": "Fit",
+    "x-max-length": 25,
+    "x-source-hash": "9f872ed4"
+  },
+  "slider-builder.drawing-field.from-images": "Uit Afbeeldingen",
+  "@slider-builder.drawing-field.from-images": {
+    "description": "Button that opens the list of images saved in Magic Card Utils. Images is the name of that list. Max 30 characters.",
+    "source_text": "From Images",
+    "x-max-length": 30,
+    "x-source-hash": "8508cccd"
+  },
+  "slider-builder.drawing-field.handle": "Tekening voor het handvat",
+  "@slider-builder.drawing-field.handle": {
+    "description": "Heading of the group where the user adds an own drawing for the handle (the knob the user drags). Max 40 characters.",
+    "source_text": "Handle drawing",
+    "x-max-length": 40,
+    "x-source-hash": "23f89206"
+  },
+  "slider-builder.drawing-field.height-px": "Hoogte (px)",
+  "@slider-builder.drawing-field.height-px": {
+    "description": "Number field: height of the drawn handle in pixels. Max 20 characters.",
+    "source_text": "Height (px)",
+    "x-max-length": 20,
+    "x-source-hash": "a8af39af"
+  },
+  "slider-builder.drawing-field.keeps-its-own-colours": "De tekening houdt haar eigen kleuren.",
+  "@slider-builder.drawing-field.keeps-its-own-colours": {
+    "description": "Hint under the Use slider colour switch while it is off. Max 55 characters.",
+    "source_text": "The drawing keeps its own colours.",
+    "x-max-length": 55,
+    "x-source-hash": "681a75ad"
+  },
+  "slider-builder.drawing-field.remove": "Verwijderen",
+  "@slider-builder.drawing-field.remove": {
+    "description": "Button that takes the drawing away from this part of the slider. Max 20 characters.",
+    "source_text": "Remove",
+    "x-max-length": 20,
+    "x-source-hash": "c3812fc4"
+  },
+  "slider-builder.drawing-field.removed": "Verwijderd uit de tekening: {list}",
+  "@slider-builder.drawing-field.removed": {
+    "description": "Shown after a file was cleaned. {list} names SVG elements and attributes, separated by commas. {list}: The names, separated by commas. Max 50 characters.",
+    "source_text": "Removed from the drawing: {list}",
+    "x-max-length": 50,
+    "x-source-hash": "464542b6"
+  },
+  "slider-builder.drawing-field.removed-and-more": "Verwijderd uit de tekening: {list} en nog {more, plural, one {# onderdeel} other {# onderdelen}}",
+  "@slider-builder.drawing-field.removed-and-more": {
+    "description": "Shown after a file was cleaned, when the list is long. {list} names SVG elements and attributes; {more} counts the ones not named. {list}: The names, separated by commas. {more}: How many names were left out of the list. Max 130 characters.",
+    "source_text": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
+    "x-max-length": 130,
+    "x-source-hash": "80b4fd19",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "slider-builder.drawing-field.repeat": "Herhalen",
+  "@slider-builder.drawing-field.repeat": {
+    "description": "Choice under Fit: the drawing keeps its shape and is repeated along the track. Max 20 characters.",
+    "source_text": "Repeat",
+    "x-max-length": 20,
+    "x-source-hash": "b6b7a006"
+  },
+  "slider-builder.drawing-field.replace-svg": "SVG vervangen",
+  "@slider-builder.drawing-field.replace-svg": {
+    "description": "Button that opens the file window to choose another SVG file in place of the present drawing. Max 25 characters.",
+    "source_text": "Replace SVG",
+    "x-max-length": 25,
+    "x-source-hash": "375a13e0"
+  },
+  "slider-builder.drawing-field.size-of-max": "Alle tekeningen samen: {size} van {max} KiB",
+  "@slider-builder.drawing-field.size-of-max": {
+    "description": "Shows how much of the allowed size the drawings of this slider use together. {size} and {max} are numbers. {max}: The largest size allowed, a number of KiB. {size}: The size in use, a number of KiB. Max 65 characters.",
+    "source_text": "All drawings together: {size} of {max} KiB",
+    "x-max-length": 65,
+    "x-source-hash": "5c761c33"
+  },
+  "slider-builder.drawing-field.stretch": "Uitrekken",
+  "@slider-builder.drawing-field.stretch": {
+    "description": "Choice under Fit: one copy of the drawing is stretched over the whole track. Max 20 characters.",
+    "source_text": "Stretch",
+    "x-max-length": 20,
+    "x-source-hash": "a33fbcf8"
+  },
+  "slider-builder.drawing-field.text": "Deze SVG bevat tekst. Zet de tekst om in paden en probeer het opnieuw.",
+  "@slider-builder.drawing-field.text": {
+    "description": "Refusal of an SVG file with text in it. Paths are the outlines a drawing program can turn text into. Max 100 characters.",
+    "source_text": "This SVG contains text. Convert the text to paths and try again.",
+    "x-max-length": 100,
+    "x-source-hash": "ae23f290"
+  },
+  "slider-builder.drawing-field.the-drawing": "De tekening zoals die nu is",
+  "@slider-builder.drawing-field.the-drawing": {
+    "description": "Text alternative of the small picture that shows the drawing chosen for a slider part. Max 45 characters.",
+    "source_text": "The drawing as it is now",
+    "x-max-length": 45,
+    "x-source-hash": "b3888163"
+  },
+  "slider-builder.drawing-field.the-shape-in-the-slider-colour": "Alleen de vorm van de tekening wordt gebruikt.",
+  "@slider-builder.drawing-field.the-shape-in-the-slider-colour": {
+    "description": "Hint under the Use slider colour switch while it is on. Max 65 characters.",
+    "source_text": "Only the shape of the drawing is used.",
+    "x-max-length": 65,
+    "x-source-hash": "c8d3a0d0"
+  },
+  "slider-builder.drawing-field.too-large": "Deze tekening is te groot. Alle tekeningen van een schuifregelaar samen mogen {max} KiB zijn.",
+  "@slider-builder.drawing-field.too-large": {
+    "description": "Refusal of an SVG file. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 130 characters.",
+    "source_text": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
+    "x-max-length": 130,
+    "x-source-hash": "ba28af09"
+  },
+  "slider-builder.drawing-field.too-large-together": "Met deze tekening zou de schuifregelaar meer dan {max} KiB bevatten. Verwijder een andere tekening of kies een eenvoudigere.",
+  "@slider-builder.drawing-field.too-large-together": {
+    "description": "Refusal of an SVG file that is fine by itself but not together with the drawings already in the slider. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 170 characters.",
+    "source_text": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
+    "x-max-length": 170,
+    "x-source-hash": "fcc22944"
+  },
+  "slider-builder.drawing-field.track": "Tekening voor de baan",
+  "@slider-builder.drawing-field.track": {
+    "description": "Heading of the group where the user adds an own drawing for the track of the slider (the bar the handle moves along). Max 35 characters.",
+    "source_text": "Track drawing",
+    "x-max-length": 35,
+    "x-source-hash": "156328ab"
+  },
+  "slider-builder.drawing-field.unsafe": "Deze SVG bevat code die onveilig kan zijn en is daarom niet toegevoegd.",
+  "@slider-builder.drawing-field.unsafe": {
+    "description": "Refusal of an SVG file that could not be made safe. Max 100 characters.",
+    "source_text": "This SVG contains code that could be unsafe, so it was not added.",
+    "x-max-length": 100,
+    "x-source-hash": "f86b2c23"
+  },
+  "slider-builder.drawing-field.unusable": "Dit bestand is geen bruikbare SVG.",
+  "@slider-builder.drawing-field.unusable": {
+    "description": "Refusal of a file that is no SVG or cannot be read as one. Max 60 characters.",
+    "source_text": "This file is not an SVG that can be used.",
+    "x-max-length": 60,
+    "x-source-hash": "f97bf5cd"
+  },
+  "slider-builder.drawing-field.upload-svg": "SVG uploaden",
+  "@slider-builder.drawing-field.upload-svg": {
+    "description": "Button that opens the file window to choose an SVG file from this device. Max 25 characters.",
+    "source_text": "Upload SVG",
+    "x-max-length": 25,
+    "x-source-hash": "25be4dcf"
+  },
+  "slider-builder.drawing-field.use-slider-colour": "Kleur van de schuifregelaar gebruiken",
+  "@slider-builder.drawing-field.use-slider-colour": {
+    "description": "Switch. On: the drawing is painted in one colour, the colour of the slider. Off: it keeps its own colours. Max 55 characters.",
+    "source_text": "Use slider colour",
+    "x-max-length": 55,
+    "x-source-hash": "e738e1b3"
+  },
+  "slider-builder.drawing-field.width-px": "Breedte (px)",
+  "@slider-builder.drawing-field.width-px": {
+    "description": "Number field: width of the drawn handle in pixels. Max 25 characters.",
+    "source_text": "Width (px)",
+    "x-max-length": 25,
+    "x-source-hash": "bad5f0ee"
+  },
+  "slider-builder.preview.test-light": "Testlamp",
+  "@slider-builder.preview.test-light": {
+    "description": "Name of the made-up light that the slider in the preview controls. Read out by a screen reader as the name of the slider. Max 20 characters.",
+    "source_text": "Test light",
+    "x-max-length": 20,
+    "x-source-hash": "dc35b341"
+  },
+  "slider-builder.slider-builder.about-the-preview": "Dit is een testschuifregelaar: beweeg hem gerust, er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
+  "@slider-builder.slider-builder.about-the-preview": {
+    "description": "Explanation under the preview. Max 165 characters.",
+    "source_text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colours.",
+    "x-max-length": 165,
+    "x-source-hash": "e8031434"
+  },
+  "slider-builder.slider-builder.all-settings-cleared": "Alle instellingen gewist.",
+  "@slider-builder.slider-builder.all-settings-cleared": {
+    "description": "Message after Start empty, with an Undo button. Max 40 characters.",
+    "source_text": "All settings cleared.",
+    "x-max-length": 40,
+    "x-source-hash": "4409b725"
+  },
+  "slider-builder.slider-builder.close-without-saving": "Sluiten zonder op te slaan?",
+  "@slider-builder.slider-builder.close-without-saving": {
+    "description": "Title of the question that appears when the user closes the editor with unsaved changes. Max 45 characters.",
+    "source_text": "Close without saving?",
+    "x-max-length": 45,
+    "x-source-hash": "e30d18d0"
+  },
+  "slider-builder.slider-builder.colours": "Kleuren",
+  "@slider-builder.slider-builder.colours": {
+    "description": "Heading of the section with the slider colour and the track colour. Max 15 characters.",
+    "source_text": "Colours",
+    "x-max-length": 15,
+    "x-source-hash": "88f20221"
+  },
+  "slider-builder.slider-builder.conflict": "Deze schuifregelaar is ergens anders gewijzigd nadat je hem opende. Sla die van jou op als kopie om beide te houden.",
+  "@slider-builder.slider-builder.conflict": {
+    "description": "Error after Save when another person or window saved the same slider first. A button Save as a copy follows. Max 160 characters.",
+    "source_text": "This slider was changed somewhere else after you opened it. Save yours as a copy to keep both.",
+    "x-max-length": 160,
+    "x-source-hash": "fa4fcb6a"
+  },
+  "slider-builder.slider-builder.contrast-is-not-checked": "Bij een tekening in eigen kleuren wordt het contrast niet gecontroleerd. Kijk of de schuifregelaar in licht en donker goed te zien is.",
+  "@slider-builder.slider-builder.contrast-is-not-checked": {
+    "description": "Note shown while a drawing does not use the slider colour. Max 180 characters.",
+    "source_text": "Contrast is not checked for a drawing in its own colours. Check that the slider is easy to see in light and dark.",
+    "x-max-length": 180,
+    "x-source-hash": "2bdd6227"
+  },
+  "slider-builder.slider-builder.could-not-save": "De schuifregelaar kon niet worden opgeslagen. Je werk staat hier nog. Probeer het opnieuw.",
+  "@slider-builder.slider-builder.could-not-save": {
+    "description": "Error after Save for any other reason, such as a lost connection. Max 125 characters.",
+    "source_text": "The slider could not be saved. Your work is still here. Try again.",
+    "x-max-length": 125,
+    "x-source-hash": "e2b6afe5"
+  },
+  "slider-builder.slider-builder.dark": "Donker",
+  "@slider-builder.slider-builder.dark": {
+    "description": "Choice: show the preview on a dark background. Max 15 characters.",
+    "source_text": "Dark",
+    "x-max-length": 15,
+    "x-source-hash": "60acc53f"
+  },
+  "slider-builder.slider-builder.deleted": "Deze schuifregelaar is verwijderd nadat je hem opende. Sla die van jou op als kopie om hem te houden.",
+  "@slider-builder.slider-builder.deleted": {
+    "description": "Error after Save when the slider no longer exists. A button Save as a copy follows. Max 140 characters.",
+    "source_text": "This slider was deleted after you opened it. Save yours as a copy to keep it.",
+    "x-max-length": 140,
+    "x-source-hash": "6a7e32c9"
+  },
+  "slider-builder.slider-builder.direction": "Richting",
+  "@slider-builder.slider-builder.direction": {
+    "description": "Label of the choice between a horizontal and a vertical slider in the preview. Max 20 characters.",
+    "source_text": "Direction",
+    "x-max-length": 20,
+    "x-source-hash": "9c8a9579"
+  },
+  "slider-builder.slider-builder.discard-changes": "Wijzigingen weggooien",
+  "@slider-builder.slider-builder.discard-changes": {
+    "description": "Button that closes the editor and loses the changes. Max 35 characters.",
+    "source_text": "Discard changes",
+    "x-max-length": 35,
+    "x-source-hash": "f9bfa3dc"
+  },
+  "slider-builder.slider-builder.fields-did-not-load": "De velden voor kleur, pictogram en vorm zijn niet geladen.",
+  "@slider-builder.slider-builder.fields-did-not-load": {
+    "description": "Error when a part of the editor could not be loaded. A button Try again follows. Max 85 characters.",
+    "source_text": "The colour, icon and shape fields did not load.",
+    "x-max-length": 85,
+    "x-source-hash": "1ece0c36"
+  },
+  "slider-builder.slider-builder.handle-icon": "Pictogram op het handvat",
+  "@slider-builder.slider-builder.handle-icon": {
+    "description": "Name of the setting for the icon on the handle, used in a list of settings that were left out. Max 40 characters.",
+    "source_text": "Handle icon",
+    "x-max-length": 40,
+    "x-source-hash": "481b19ec"
+  },
+  "slider-builder.slider-builder.horizontal": "Horizontaal",
+  "@slider-builder.slider-builder.horizontal": {
+    "description": "Choice: show the slider in the preview lying down. Max 20 characters.",
+    "source_text": "Horizontal",
+    "x-max-length": 20,
+    "x-source-hash": "0abba441"
+  },
+  "slider-builder.slider-builder.keep-editing": "Verder bewerken",
+  "@slider-builder.slider-builder.keep-editing": {
+    "description": "Button that closes the question and goes back to the editor. Max 25 characters.",
+    "source_text": "Keep editing",
+    "x-max-length": 25,
+    "x-source-hash": "e76fd2ad"
+  },
+  "slider-builder.slider-builder.left-out": "Opgeslagen zonder: {list}. Een opgeslagen schuifregelaar kan geen sjablonen of de entiteit van één kaart bevatten.",
+  "@slider-builder.slider-builder.left-out": {
+    "description": "Shown after saving when some settings could not be stored. {list} names those settings, separated by commas. {list}: The names, separated by commas. Max 155 characters.",
+    "source_text": "Saved without: {list}. A saved slider cannot hold templates or the entity of one card.",
+    "x-max-length": 155,
+    "x-source-hash": "356e1b07"
+  },
+  "slider-builder.slider-builder.library-full": "De bibliotheek met schuifregelaars is vol. Verwijder in een ander tabblad een opgeslagen schuifregelaar in Magic Card Utils en sla opnieuw op.",
+  "@slider-builder.slider-builder.library-full": {
+    "description": "Error after Save when no more sliders can be stored. The work stays open. Max 190 characters.",
+    "source_text": "The slider library is full. Delete a saved slider in Magic Card Utils in another tab, then save again.",
+    "x-max-length": 190,
+    "x-source-hash": "c05f9193"
+  },
+  "slider-builder.slider-builder.light": "Licht",
+  "@slider-builder.slider-builder.light": {
+    "description": "Choice: show the preview on a light background. The opposite of dark, not a lamp. Max 15 characters.",
+    "source_text": "Light",
+    "x-max-length": 15,
+    "x-source-hash": "dbcd5e7b"
+  },
+  "slider-builder.slider-builder.light-or-dark": "Licht of donker",
+  "@slider-builder.slider-builder.light-or-dark": {
+    "description": "Label of the choice between a light and a dark preview. Max 25 characters.",
+    "source_text": "Light or dark",
+    "x-max-length": 25,
+    "x-source-hash": "9c259901"
+  },
+  "slider-builder.slider-builder.name": "Naam",
+  "@slider-builder.slider-builder.name": {
+    "description": "Label and placeholder of the name field in the top bar. Max 40 characters.",
+    "source_text": "Slider name",
+    "x-max-length": 40,
+    "x-source-hash": "70097b2d"
+  },
+  "slider-builder.slider-builder.name-copy": "{name} (kopie)",
+  "@slider-builder.slider-builder.name-copy": {
+    "description": "Name of a slider saved as a copy. {name} is the name of the original. {name}: The name of the slider. Max 25 characters.",
+    "source_text": "{name} (copy)",
+    "x-max-length": 25,
+    "x-source-hash": "83ad538b"
+  },
+  "slider-builder.slider-builder.needs-a-name": "Geef de schuifregelaar een naam voordat je hem opslaat.",
+  "@slider-builder.slider-builder.needs-a-name": {
+    "description": "Error when the user presses Save while the name field is empty. Max 80 characters.",
+    "source_text": "Give the slider a name before you save it.",
+    "x-max-length": 80,
+    "x-source-hash": "12545921"
+  },
+  "slider-builder.slider-builder.needs-newer-utils": "Voor het opslaan van schuifregelaars is een nieuwere versie van Magic Card Utils nodig.",
+  "@slider-builder.slider-builder.needs-newer-utils": {
+    "description": "Error after Save when the installed integration cannot store sliders. Max 120 characters.",
+    "source_text": "Saving sliders needs a newer version of Magic Card Utils.",
+    "x-max-length": 120,
+    "x-source-hash": "23b8f0f9"
+  },
+  "slider-builder.slider-builder.not-accepted": "Magic Card Utils heeft deze schuifregelaar niet geaccepteerd. Je werk staat hier nog.",
+  "@slider-builder.slider-builder.not-accepted": {
+    "description": "Error after Save when the stored form was refused as not valid. Max 120 characters.",
+    "source_text": "Magic Card Utils did not accept this slider. Your work is still here.",
+    "x-max-length": 120,
+    "x-source-hash": "09fe71b6"
+  },
+  "slider-builder.slider-builder.not-running": "Magic Card Utils is niet actief. Controleer de integratie en sla opnieuw op.",
+  "@slider-builder.slider-builder.not-running": {
+    "description": "Error after Save when the integration that stores sliders is not loaded. Max 105 characters.",
+    "source_text": "Magic Card Utils is not running. Check the integration, then save again.",
+    "x-max-length": 105,
+    "x-source-hash": "e6bbc14e"
+  },
+  "slider-builder.slider-builder.only-an-administrator": "Alleen een beheerder kan schuifregelaars opslaan. Je werk staat hier nog.",
+  "@slider-builder.slider-builder.only-an-administrator": {
+    "description": "Error after Save when the user has no administrator rights in Home Assistant. Max 100 characters.",
+    "source_text": "Only an administrator can save sliders. Your work is still here.",
+    "x-max-length": 100,
+    "x-source-hash": "4df53db0"
+  },
+  "slider-builder.slider-builder.redo": "Opnieuw",
+  "@slider-builder.slider-builder.redo": {
+    "description": "Button in the top bar that brings back the change that was undone. Max 15 characters.",
+    "source_text": "Redo",
+    "x-max-length": 15,
+    "x-source-hash": "74273989"
+  },
+  "slider-builder.slider-builder.redone": "Wijziging opnieuw uitgevoerd.",
+  "@slider-builder.slider-builder.redone": {
+    "description": "Read out by a screen reader after Redo. Max 45 characters.",
+    "source_text": "Change made again.",
+    "x-max-length": 45,
+    "x-source-hash": "8d4fee79"
+  },
+  "slider-builder.slider-builder.save": "Opslaan",
+  "@slider-builder.slider-builder.save": {
+    "description": "Button in the top bar that stores the slider in the library. Max 15 characters.",
+    "source_text": "Save",
+    "x-max-length": 15,
+    "x-source-hash": "1509f561"
+  },
+  "slider-builder.slider-builder.save-as-a-copy": "Opslaan als kopie",
+  "@slider-builder.slider-builder.save-as-a-copy": {
+    "description": "Button that stores the work as a new slider next to the existing one. Max 30 characters.",
+    "source_text": "Save as a copy",
+    "x-max-length": 30,
+    "x-source-hash": "0ed28074"
+  },
+  "slider-builder.slider-builder.saved": "{name} is opgeslagen.",
+  "@slider-builder.slider-builder.saved": {
+    "description": "Confirmation after saving. {name} is the name of the slider. {name}: The name of the slider. Max 35 characters.",
+    "source_text": "{name} is saved.",
+    "x-max-length": 35,
+    "x-source-hash": "aa161efb"
+  },
+  "slider-builder.slider-builder.saving": "Opslaan…",
+  "@slider-builder.slider-builder.saving": {
+    "description": "Text of the Save button while the slider is being stored. Max 20 characters.",
+    "source_text": "Saving…",
+    "x-max-length": 20,
+    "x-source-hash": "23e39291"
+  },
+  "slider-builder.slider-builder.slider": "Schuifregelaar",
+  "@slider-builder.slider-builder.slider": {
+    "description": "Name of the thing being edited, shown in the title of the settings panel. Max 25 characters.",
+    "source_text": "Slider",
+    "x-max-length": 25,
+    "x-source-hash": "14f34284"
+  },
+  "slider-builder.slider-builder.slider-builder": "Schuifregelaarbouwer",
+  "@slider-builder.slider-builder.slider-builder": {
+    "description": "Title of the full-screen editor in which the user designs a slider. Max 35 characters.",
+    "source_text": "Slider builder",
+    "x-max-length": 35,
+    "x-source-hash": "5414e2ab"
+  },
+  "slider-builder.slider-builder.start-empty": "Leeg beginnen",
+  "@slider-builder.slider-builder.start-empty": {
+    "description": "Button that clears every setting and drawing of the slider. Max 25 characters.",
+    "source_text": "Start empty",
+    "x-max-length": 25,
+    "x-source-hash": "c0adcac6"
+  },
+  "slider-builder.slider-builder.track-colour": "Kleur van de baan",
+  "@slider-builder.slider-builder.track-colour": {
+    "description": "Label of the colour field for the part of the slider that is not filled. Max 30 characters.",
+    "source_text": "Track colour",
+    "x-max-length": 30,
+    "x-source-hash": "35fa3b90"
+  },
+  "slider-builder.slider-builder.try-again": "Opnieuw proberen",
+  "@slider-builder.slider-builder.try-again": {
+    "description": "Button that loads the missing fields again. Max 30 characters.",
+    "source_text": "Try again",
+    "x-max-length": 30,
+    "x-source-hash": "d8b8392e"
+  },
+  "slider-builder.slider-builder.undone": "Wijziging ongedaan gemaakt.",
+  "@slider-builder.slider-builder.undone": {
+    "description": "Read out by a screen reader after Undo. Max 45 characters.",
+    "source_text": "Change undone.",
+    "x-max-length": 45,
+    "x-source-hash": "a31e4ded"
+  },
+  "slider-builder.slider-builder.vertical": "Verticaal",
+  "@slider-builder.slider-builder.vertical": {
+    "description": "Choice: show the slider in the preview standing up. Max 20 characters.",
+    "source_text": "Vertical",
+    "x-max-length": 20,
+    "x-source-hash": "727cd3a6"
+  },
+  "slider-builder.slider-builder.your-changes-are-not-saved": "Je wijzigingen aan deze schuifregelaar zijn nog niet opgeslagen.",
+  "@slider-builder.slider-builder.your-changes-are-not-saved": {
+    "description": "Text of the question about closing with unsaved changes. Max 90 characters.",
+    "source_text": "Your changes to this slider are not saved yet.",
+    "x-max-length": 90,
+    "x-source-hash": "b302faf9"
   },
   "svg-editor.combine.c": "{c, plural, one {1 open lijn is weggelaten.} other {# open lijnen zijn weggelaten.}}",
   "@svg-editor.combine.c": {
@@ -51195,7 +51759,7 @@
     "x-max-length": 25,
     "x-source-hash": "bc08355e"
   },
-  "theme-editor.ha.disabled-controls-and-empty-slider": "Uitgeschakelde bedieningselementen en lege schuifregelaarsporen.",
+  "theme-editor.ha.disabled-controls-and-empty-slider": "Uitgeschakelde bedieningselementen en lege schuifregelaarbanen.",
   "@theme-editor.ha.disabled-controls-and-empty-slider": {
     "description": "Helper text under a Home Assistant variable; says it colours disabled controls and the empty part of slider tracks. Max 70 characters.",
     "source_text": "Disabled controls and empty slider tracks.",
@@ -52161,7 +52725,7 @@
     "x-max-length": 25,
     "x-source-hash": "20ac535f"
   },
-  "theme-editor.magic-card.empty-slider-track": "Leeg schuifregelaarspoor.",
+  "theme-editor.magic-card.empty-slider-track": "Lege schuifregelaarbaan.",
   "@theme-editor.magic-card.empty-slider-track": {
     "description": "Helper text under a Magic Card variable; says it colours the unfilled part of a slider track. Max 35 characters.",
     "source_text": "Empty slider track.",
@@ -52217,7 +52781,7 @@
     "x-max-length": 40,
     "x-source-hash": "e40053b9"
   },
-  "theme-editor.magic-card.slider-track": "Spoor van schuifregelaar",
+  "theme-editor.magic-card.slider-track": "Baan van schuifregelaar",
   "@theme-editor.magic-card.slider-track": {
     "description": "Label of the Magic Card theme variable for the unfilled rail of a slider. Max 25 characters.",
     "source_text": "Slider track",
@@ -52252,7 +52816,7 @@
     "x-max-length": 50,
     "x-source-hash": "5b98b328"
   },
-  "theme-editor.magic-card.track-behind-the-fill-a-slider-with-its": "Spoor achter de vulling. Een schuifregelaar met een eigen sporkleur behoudt die.",
+  "theme-editor.magic-card.track-behind-the-fill-a-slider-with-its": "Baan achter de vulling. Een schuifregelaar met een eigen baankleur behoudt die.",
   "@theme-editor.magic-card.track-behind-the-fill-a-slider-with-its": {
     "description": "Helper text under a Magic Card variable; says it colours the track behind a slider fill, unless the slider sets its own. Max 110 characters.",
     "source_text": "Track behind the fill. A slider with its own track colour keeps it.",
@@ -56118,6 +56682,17 @@
       "other"
     ]
   },
+  "transfer.count.sliders": "{n, plural, one {# schuifregelaar} other {# schuifregelaars}}",
+  "@transfer.count.sliders": {
+    "description": "Count of saved slider looks in an import or export summary. {n} is the number of items. {n}: The count the text is about. Max 20 characters.",
+    "source_text": "{n, plural, one {# slider} other {# sliders}}",
+    "x-max-length": 20,
+    "x-source-hash": "e1ed0702",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
   "transfer.envelope.animation-files-are-imported-in-the-card": "Animatiebestanden importeer je in de kaarteditor (Mijn animaties) of in de animatiestudio.",
   "@transfer.envelope.animation-files-are-imported-in-the-card": {
     "description": "Hint in the import report when an animation file is opened in the wrong place. It tells the user where animation files are imported. Max 145 characters.",
@@ -56187,6 +56762,13 @@
     "source_text": "Shape files are imported in the card editor (My shapes) or the shape editor.",
     "x-max-length": 125,
     "x-source-hash": "c3518148"
+  },
+  "transfer.envelope.slider-files-are-imported-in-magic-card": "Bestanden met schuifregelaars importeer je in Magic Card Utils > Bibliotheek.",
+  "@transfer.envelope.slider-files-are-imported-in-magic-card": {
+    "description": "Hint in the import report when a file with saved sliders is opened in the wrong place. It tells the user where such files are imported. Max 95 characters.",
+    "source_text": "Slider files are imported in Magic Card Utils > Library.",
+    "x-max-length": 95,
+    "x-source-hash": "c00e017f"
   },
   "transfer.envelope.some-keywords-were-not-valid-at-most-10": "Sommige trefwoorden waren niet geldig (maximaal 10 woorden van 1-32 tekens), dus ze zijn weggelaten.",
   "@transfer.envelope.some-keywords-were-not-valid-at-most-10": {
@@ -56526,6 +57108,13 @@
     "x-max-length": 25,
     "x-source-hash": "3cf8146e"
   },
+  "transfer.library-view.delete-name-cards-keep-their-own-copy": "{name} verwijderen? Kaarten die de schuifregelaar gebruiken, houden hun eigen kopie.",
+  "@transfer.library-view.delete-name-cards-keep-their-own-copy": {
+    "description": "Confirmation question before deleting a saved slider. {name} is the slider's name. Starts as a question, then a reassurance. {name}: The value that replaces name in the text. Max 100 characters.",
+    "source_text": "Delete {name}? Cards that use it keep their own copy.",
+    "x-max-length": 100,
+    "x-source-hash": "5f4bd514"
+  },
   "transfer.library-view.delete-name-cards-that-use-it-keep-their": "{name} verwijderen? Kaarten die het gebruiken houden hun eigen kopie of tonen de standaard.",
   "@transfer.library-view.delete-name-cards-that-use-it-keep-their": {
     "description": "Confirmation question before deleting a library item (animation, shape, icon or image). {name} is the item's name. Starts as a question, then a reassurance. {name}: The value that replaces name in the text. Max 120 characters.",
@@ -56652,26 +57241,26 @@
     "x-max-length": 10,
     "x-source-hash": "f5387f9b"
   },
-  "transfer.library-view.kind-2": "{kind, select, animation {Animaties zoeken} shape {Vormen zoeken} icon {Pictogrammen zoeken} image {Afbeeldingen zoeken} other {Themapresets zoeken}}",
+  "transfer.library-view.kind-2": "{kind, select, animation {Animaties zoeken} shape {Vormen zoeken} icon {Pictogrammen zoeken} image {Afbeeldingen zoeken} slider {Schuifregelaars zoeken} other {Themapresets zoeken}}",
   "@transfer.library-view.kind-2": {
-    "description": "Search box placeholder that changes with the open tab. {kind} is one of animation, shape, icon, image or other (other means theme presets); these words are codes, do not translate them. {kind}: The value that replaces kind in the text. Max 35 characters.",
-    "source_text": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} other {Search theme presets}}",
+    "description": "Search box placeholder that changes with the open tab. {kind} is one of animation, shape, icon, image, slider or other (other means theme presets); these words are codes, do not translate them. {kind}: The value that replaces kind in the text. Max 35 characters.",
+    "source_text": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} slider {Search sliders} other {Search theme presets}}",
     "x-max-length": 35,
-    "x-source-hash": "382d696d"
+    "x-source-hash": "dc43c1e5"
   },
-  "transfer.library-view.kind-3": "{kind, select, animation {Geen animaties gevonden voor \"{q}\".} shape {Geen vormen gevonden voor \"{q}\".} icon {Geen pictogrammen gevonden voor \"{q}\".} image {Geen afbeeldingen gevonden voor \"{q}\".} other {Geen themapresets gevonden voor \"{q}\".}}",
+  "transfer.library-view.kind-3": "{kind, select, animation {Geen animaties gevonden voor \"{q}\".} shape {Geen vormen gevonden voor \"{q}\".} icon {Geen pictogrammen gevonden voor \"{q}\".} image {Geen afbeeldingen gevonden voor \"{q}\".} slider {Geen schuifregelaars gevonden voor \"{q}\".} other {Geen themapresets gevonden voor \"{q}\".}}",
   "@transfer.library-view.kind-3": {
-    "description": "Empty search result. {kind} is a code: animation, shape, icon, image or other (other means theme presets); do not translate the codes. {q} is the search text the user typed. {kind}: The value that replaces kind in the text. {q}: The value that replaces q in the text. Max 50 characters.",
-    "source_text": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} other {No theme presets match \"{q}\".}}",
+    "description": "Empty search result. {kind} is a code: animation, shape, icon, image, slider or other (other means theme presets); do not translate the codes. {q} is the search text the user typed. {kind}: The value that replaces kind in the text. {q}: The value that replaces q in the text. Max 50 characters.",
+    "source_text": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} slider {No sliders match \"{q}\".} other {No theme presets match \"{q}\".}}",
     "x-max-length": 50,
-    "x-source-hash": "0e08ba3a"
+    "x-source-hash": "78abd9d1"
   },
-  "transfer.library-view.kind-4": "{kind, select, animation {Nog geen animaties.} shape {Nog geen vormen.} icon {Nog geen pictogrammen.} image {Nog geen afbeeldingen.} other {Nog geen themapresets.}}",
+  "transfer.library-view.kind-4": "{kind, select, animation {Nog geen animaties.} shape {Nog geen vormen.} icon {Nog geen pictogrammen.} image {Nog geen afbeeldingen.} slider {Nog geen schuifregelaars.} other {Nog geen themapresets.}}",
   "@transfer.library-view.kind-4": {
-    "description": "Empty state of a tab with nothing saved. {kind} is a code: animation, shape, icon, image or other (other means theme presets); do not translate the codes. {kind}: The value that replaces kind in the text. Max 45 characters.",
-    "source_text": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} other {No theme presets here yet.}}",
+    "description": "Empty state of a tab with nothing saved. {kind} is a code: animation, shape, icon, image, slider or other (other means theme presets); do not translate the codes. {kind}: The value that replaces kind in the text. Max 45 characters.",
+    "source_text": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} slider {No sliders here yet.} other {No theme presets here yet.}}",
     "x-max-length": 45,
-    "x-source-hash": "abefdab9"
+    "x-source-hash": "ade0d6b7"
   },
   "transfer.library-view.loading": "Laden...",
   "@transfer.library-view.loading": {
@@ -56764,6 +57353,13 @@
     "x-max-length": 15,
     "x-source-hash": "02601748"
   },
+  "transfer.library-view.new-slider": "Nieuwe schuifregelaar",
+  "@transfer.library-view.new-slider": {
+    "description": "Button that opens the slider builder with an empty slider. Max 25 characters.",
+    "source_text": "New slider",
+    "x-max-length": 25,
+    "x-source-hash": "b656b2c7"
+  },
   "transfer.library-view.rename": "Hernoemen",
   "@transfer.library-view.rename": {
     "description": "Entry in the more-actions menu of a library card; starts renaming the item. Verb. Max 15 characters.",
@@ -56826,6 +57422,13 @@
     "source_text": "Shapes",
     "x-max-length": 10,
     "x-source-hash": "75e8028a"
+  },
+  "transfer.library-view.sliders": "Schuifregelaars",
+  "@transfer.library-view.sliders": {
+    "description": "Tab name in the library window. Lists saved sliders (plural noun): the looks of a slider module that a user kept under a name. Max 20 characters.",
+    "source_text": "Sliders",
+    "x-max-length": 20,
+    "x-source-hash": "87f9787a"
   },
   "transfer.library-view.source": "Bron",
   "@transfer.library-view.source": {
@@ -57015,6 +57618,17 @@
       "other"
     ]
   },
+  "transfer.panel.export-sliders": "{n, plural, one {# schuifregelaar exporteren} other {# schuifregelaars exporteren}}",
+  "@transfer.panel.export-sliders": {
+    "description": "Heading and button of the export step; counts the saved sliders that are exported. {n}: The count the text is about. Max 32 characters.",
+    "source_text": "{n, plural, one {Export # slider} other {Export # sliders}}",
+    "x-max-length": 32,
+    "x-source-hash": "7cb92521",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
   "transfer.panel.export-text": "Exporttekst",
   "@transfer.panel.export-text": {
     "description": "Label of the read-only box that holds the export as text, ready to copy. Max 20 characters.",
@@ -57111,6 +57725,17 @@
     "source_text": "{n, plural, one {Import # shape} other {Import # shapes}}",
     "x-max-length": 25,
     "x-source-hash": "9e85886c",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "transfer.panel.import-sliders": "{n, plural, one {# schuifregelaar importeren} other {# schuifregelaars importeren}}",
+  "@transfer.panel.import-sliders": {
+    "description": "Heading and button of the import step; counts the saved sliders that are imported. {n}: The count the text is about. Max 32 characters.",
+    "source_text": "{n, plural, one {Import # slider} other {Import # sliders}}",
+    "x-max-length": 32,
+    "x-source-hash": "7f1c49a8",
     "x-plural": [
       "one",
       "other"
@@ -57306,6 +57931,17 @@
     "source_text": "{n, plural, one {{source} holds # shape.} other {{source} holds # shapes.}}",
     "x-max-length": 40,
     "x-source-hash": "c7698106",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "transfer.panel.source-holds-sliders": "{n, plural, one {{source} bevat # schuifregelaar.} other {{source} bevat # schuifregelaars.}}",
+  "@transfer.panel.source-holds-sliders": {
+    "description": "Line under the import heading: what the chosen file or pasted text holds (saved sliders). {n}: The count the text is about. {source}: The file name, or a word for the pasted text. Max 45 characters.",
+    "source_text": "{n, plural, one {{source} holds # slider.} other {{source} holds # sliders.}}",
+    "x-max-length": 45,
+    "x-source-hash": "3070bae5",
     "x-plural": [
       "one",
       "other"
@@ -57577,6 +58213,48 @@
     "source_text": "The smoothing is not valid, so it was left out.",
     "x-max-length": 80,
     "x-source-hash": "2f933801"
+  },
+  "transfer.slider.drawing-is-not-usable": "De tekening \"{part}\" is niet bruikbaar en is weggelaten.",
+  "@transfer.slider.drawing-is-not-usable": {
+    "description": "Import note about a drawing in a slider file that is unsafe, damaged or too large. {part}: The part of the slider: track, fill or handle, as written in the file; do not translate it. Max 85 characters.",
+    "source_text": "The drawing \"{part}\" cannot be used, so it was left out.",
+    "x-max-length": 85,
+    "x-source-hash": "441e1822"
+  },
+  "transfer.slider.key-is-not-a-setting": "\"{key}\" is geen instelling van een opgeslagen schuifregelaar en is weggelaten.",
+  "@transfer.slider.key-is-not-a-setting": {
+    "description": "Import note about an unknown entry in a slider file. {key} is shown in quotes. {key}: The entry's name from the file; do not translate it. Max 100 characters.",
+    "source_text": "\"{key}\" is not a setting of a saved slider, so it was left out.",
+    "x-max-length": 100,
+    "x-source-hash": "bb4d07ab"
+  },
+  "transfer.slider.key-is-not-valid": "De waarde van \"{key}\" is niet geldig en is weggelaten.",
+  "@transfer.slider.key-is-not-valid": {
+    "description": "Import note about a setting in a slider file with a value that cannot be used. {key} is shown in quotes. {key}: The entry's name from the file; do not translate it. Max 85 characters.",
+    "source_text": "The value of \"{key}\" is not valid, so it was left out.",
+    "x-max-length": 85,
+    "x-source-hash": "29c280ef"
+  },
+  "transfer.slider.key-was-changed-to-fit": "\"{key}\" is aangepast en ligt nu tussen {min} en {max}.",
+  "@transfer.slider.key-was-changed-to-fit": {
+    "description": "Import note about a handle size in a slider file that is outside the allowed range. {key} is shown in quotes. {key}: The entry's name from the file; do not translate it. {max}: Largest size in pixels. {min}: Smallest size in pixels. Max 80 characters.",
+    "source_text": "\"{key}\" was changed to fit between {min} and {max}.",
+    "x-max-length": 80,
+    "x-source-hash": "4f6f1320"
+  },
+  "transfer.slider.no-usable-settings": "De schuifregelaar heeft geen bruikbare instellingen of tekeningen.",
+  "@transfer.slider.no-usable-settings": {
+    "description": "Import error: nothing in this slider entry can be used. Max 80 characters.",
+    "source_text": "The slider has no usable settings or drawings.",
+    "x-max-length": 80,
+    "x-source-hash": "37630e00"
+  },
+  "transfer.slider.too-large": "De schuifregelaar is groter dan {max} KB.",
+  "@transfer.slider.too-large": {
+    "description": "Import error: this slider entry is over the size limit. {max}: The size limit in kilobytes, a number. Max 55 characters.",
+    "source_text": "The slider is larger than {max} KB.",
+    "x-max-length": 55,
+    "x-source-hash": "0ab23a6d"
   },
   "transfer.theme.another-website": "een andere website",
   "@transfer.theme.another-website": {

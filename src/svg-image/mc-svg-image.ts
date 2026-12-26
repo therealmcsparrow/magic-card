@@ -4,7 +4,7 @@ import type { HassEntity, HomeAssistant } from '../types';
 import type { ImageAnimHandle } from '../contracts/image-animation';
 import type { BackgroundLayerConfig, BgLayerStatus } from '../contracts/bg-stack';
 import { IMAGE_MAX_DESCRIPTION_CHARS, IMAGE_REF_PREFIX, IMAGE_REF_RE, IMAGE_SKELETON_MS, MAX_LAYER_PREFETCH, type ImagePoint } from '../contracts/svg-image';
-import { entityStateColor, isEntityColor } from '../utils/entity-color';
+import { entityPaint, isEntityColor } from '../utils/entity-color';
 import { googleFontsChunk, whenGoogleFontsAllowed } from '../utils/google-fonts';
 import { safeColor } from '../utils/safe-css';
 import { loadImageAnim, loadPauseChunk, loadTrackCompiler, wantsTracks } from './anim-loader';
@@ -222,7 +222,7 @@ export class McSvgImage extends LitElement {
 
   private _paint(value: string | undefined, fallback: string): string {
     if (!value) return fallback;
-    if (isEntityColor(value)) return (this.entity && entityStateColor(this._hass?.states?.[this.entity] as HassEntity | undefined)) || 'currentColor';
+    if (isEntityColor(value)) return (this.entity && entityPaint(value, this._hass?.states?.[this.entity] as HassEntity | undefined)) || 'currentColor';
     return safeColor(value) ?? fallback;
   }
 

@@ -308,6 +308,22 @@ export function renderCardDesign(
   const str = (k: string) => src.get(k) as string | undefined;
   const fields: Record<string, () => TemplateResult | typeof nothing> = {
     card_height: () => html`${renderUnitField(t('card-editor.card-settings.card-height'), str('card_height'), (v) => src.set('card_height', v), 'card_height', sc, 'auto')}${unset('card_height')}`,
+    // depends on the size of this card, so a rule has no own value; on a linked card no value means the template's, so Top is stored
+    content_position: () => {
+      if (src.rule) return nothing;
+      const cur = config.content_position;
+      const options = [['', t('card-editor.card-settings.content-position-top')], ['center', t('card-editor.card-settings.content-position-centre')], ['spread', t('card-editor.card-settings.content-position-spread-out')]];
+      return html`<div class="field">
+        ${renderFieldHead(t('card-editor.card-settings.content-position'), 'content_position', syncCtx, { forId: 'content-position' })}
+        <div class="select">
+          <select class="input" id="content-position" aria-describedby="content-position-help" @change=${(e: Event) => update('content_position', (e.target as HTMLSelectElement).value || (syncCtx ? 'top' : undefined))}>
+            ${options.map(([v, label]) => html`<option value=${v} ?selected=${cur === v || (!v && cur !== 'center' && cur !== 'spread')}>${label}</option>`)}
+          </select>
+          <ha-icon icon="mdi:chevron-down"></ha-icon>
+        </div>
+        <p class="help" id="content-position-help">${t('card-editor.card-settings.content-position-help')}</p>
+      </div>`;
+    },
     padding: () => html`${renderBoxField(t('card-editor.card-settings.padding'), str('padding'), (v) => src.set('padding', v), 'padding', 'padding', sc)}${unset('padding')}`,
     margin: () => html`${renderBoxField(lt('labels.card-settings.margin'), str('margin'), (v) => src.set('margin', v), 'margin', 'margin', sc)}${unset('margin')}`,
     border_width: () => html`${renderUnitField(lt('labels.card-settings.border-width'), str('border_width'), (v) => src.set('border_width', v), 'border_width', sc, t('card-editor.card-settings.theme-default'), BORDER_UNITS)}${unset('border_width')}`,
@@ -491,7 +507,7 @@ export function renderCardDesign(
   };
   // [group id, name, open by default, [field, counted key][]]
   const groups: Array<[string, string, boolean, Array<[string, string?]>]> = [
-    ['layout', t('card-editor.card-settings.layout'), true, [['card_height', 'card_height'], ['padding', 'padding'], ['margin', 'margin']]],
+    ['layout', t('card-editor.card-settings.layout'), true, [['card_height', 'card_height'], ['content_position', 'content_position'], ['padding', 'padding'], ['margin', 'margin']]],
     ['motion', t('card-editor.card-settings.motion'), true, [['pause_button', 'pause_button'], ['pause_button_corner']]],
     [
       'style',

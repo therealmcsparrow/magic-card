@@ -13,11 +13,11 @@ export const MODULE_EDITOR_CONTRACT_REVISION = 3;
 export const STUDIO_EDITOR_TAGS: readonly string[] = ['mc-unit-field', 'mc-color-picker', 'mc-icon-picker'];
 
 /**
- * (1.4.0) Elements the theme editor (shipped with Magic Card Utils) uses by tag from the card's lazy chunks:
- * mc-color-picker and mc-font-picker once loadEditor() resolves true, mc-transfer-panel once loadTransfer()
- * resolves. Removing or renaming one is a major change and needs a paired Magic Card Utils release.
+ * (1.4.0) Elements the theme editor and the slider builder (shipped with Magic Card Utils) use by tag from the card's
+ * lazy chunks: the colour, font and icon pickers and mc-shape-editor once loadEditor() resolves true, mc-transfer-panel
+ * once loadTransfer() resolves. Removing or renaming one is a major change and needs a paired Magic Card Utils release.
  */
-export const UTILS_TOOL_EDITOR_TAGS: readonly string[] = ['mc-color-picker', 'mc-font-picker', 'mc-transfer-panel'];
+export const UTILS_TOOL_EDITOR_TAGS: readonly string[] = ['mc-color-picker', 'mc-font-picker', 'mc-icon-picker', 'mc-shape-editor', 'mc-transfer-panel'];
 
 /** Tabs of a module whose editor lists none. */
 export const DEFAULT_MODULE_TABS: readonly EditorTab[] = ['general', 'actions', 'conditions', 'design'];

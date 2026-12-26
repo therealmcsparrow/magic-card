@@ -587,10 +587,6 @@
     "text": "Sluiten",
     "hash": "7d9eb7ac"
   },
-  "look-editor.mc-slider-look-editor.close-inspector": {
-    "text": "Instellingen sluiten",
-    "hash": "0ccfef82"
-  },
   "look-editor.mc-slider-look-editor.colour-source-source": {
     "text": "Kleurbron: {source}.",
     "hash": "7267e35b"
@@ -611,17 +607,9 @@
     "text": "Entiteitspictogram",
     "hash": "5fc2fad0"
   },
-  "look-editor.mc-slider-look-editor.falls-back-to-slider-colour-when-the": {
-    "text": "Valt terug op de kleur van de schuifregelaar als het licht geen kleur heeft.",
-    "hash": "cecf31a6"
-  },
   "look-editor.mc-slider-look-editor.fill": {
     "text": "Vulling",
     "hash": "033955d4"
-  },
-  "look-editor.mc-slider-look-editor.following-the-light": {
-    "text": "Volgt het licht",
-    "hash": "ccb7e397"
   },
   "look-editor.mc-slider-look-editor.gap-px": {
     "text": "Tussenruimte (px)",
@@ -679,17 +667,9 @@
     "text": "Zet verminderde beweging aan in de systeeminstellingen (Toegankelijkheid).",
     "hash": "d89cf4a3"
   },
-  "look-editor.mc-slider-look-editor.inspector": {
-    "text": "Lookinstellingen",
-    "hash": "8139cf4d"
-  },
   "look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": {
     "text": "Jinja-sjablonen werken in elk veld Label, bijvoorbeeld {example}",
     "hash": "55372044"
-  },
-  "look-editor.mc-slider-look-editor.keep-inspector-open": {
-    "text": "Instellingen open houden",
-    "hash": "23a9037e"
   },
   "look-editor.mc-slider-look-editor.label": {
     "text": "Label",
@@ -714,10 +694,6 @@
   "look-editor.mc-slider-look-editor.min-and-max-labels": {
     "text": "Min- en maxlabels",
     "hash": "297de253"
-  },
-  "look-editor.mc-slider-look-editor.modified-only": {
-    "text": "Alleen gewijzigd",
-    "hash": "d5f0ab19"
   },
   "look-editor.mc-slider-look-editor.n-3": {
     "text": "{n, plural, one {# stop} other {# stops}}",
@@ -747,10 +723,6 @@
     "text": "Geen",
     "hash": "dc937b59"
   },
-  "look-editor.mc-slider-look-editor.none-modified": {
-    "text": "Hier wijkt niets af van de standaard",
-    "hash": "75578f99"
-  },
   "look-editor.mc-slider-look-editor.on-a-mac-system-settings-accessibility": {
     "text": "Op een Mac: Systeeminstellingen, Toegankelijkheid, Scherm.",
     "hash": "2f5cbeb8"
@@ -759,14 +731,6 @@
     "text": "Op iPad: Instellingen, Toegankelijkheid, Beweging.",
     "hash": "268e3d86"
   },
-  "look-editor.mc-slider-look-editor.only-lights-have-a-colour-of-their-own": {
-    "text": "Alleen lampen hebben een eigen kleur.",
-    "hash": "9e6189e7"
-  },
-  "look-editor.mc-slider-look-editor.pick-a-light-first": {
-    "text": "Kies eerst een lamp.",
-    "hash": "ffe624e6"
-  },
   "look-editor.mc-slider-look-editor.pill": {
     "text": "Pil",
     "hash": "9945c78b"
@@ -774,14 +738,6 @@
   "look-editor.mc-slider-look-editor.presets": {
     "text": "Voorinstellingen",
     "hash": "954f93fe"
-  },
-  "look-editor.mc-slider-look-editor.preview-live": {
-    "text": "Voorbeeld live",
-    "hash": "0a50ff3d"
-  },
-  "look-editor.mc-slider-look-editor.preview-paused": {
-    "text": "Voorbeeld gepauzeerd",
-    "hash": "580511c3"
   },
   "look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": {
     "text": "Vervangt de stops door dit aantal, verdeeld van {min} tot {max}.",
@@ -807,10 +763,6 @@
     "text": "Verstuurt hooguit 4 wijzigingen per seconde. De eindwaarde gaat altijd mee als je loslaat. Standaard uit.",
     "hash": "629d26d6"
   },
-  "look-editor.mc-slider-look-editor.settings": {
-    "text": "Instellingen",
-    "hash": "74a883a0"
-  },
   "look-editor.mc-slider-look-editor.shape": {
     "text": "Vorm",
     "hash": "e0e49270"
@@ -822,10 +774,6 @@
   "look-editor.mc-slider-look-editor.slider-colour": {
     "text": "Kleur van de schuifregelaar",
     "hash": "fe395e28"
-  },
-  "look-editor.mc-slider-look-editor.slider-look": {
-    "text": "Sliderlook",
-    "hash": "1cbab1ed"
   },
   "look-editor.mc-slider-look-editor.slider-shape": {
     "text": "Vorm van de schuifregelaar",
@@ -867,9 +815,21 @@
     "text": "Stops",
     "hash": "877a8887"
   },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle": {
+    "text": "De tekening vervangt het handvat. De instellingen van het handvat hebben geen effect.",
+    "hash": "56b8dead"
+  },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-track": {
+    "text": "De tekening vervangt de baan. Hoeken, segmenten en vervaging hebben geen effect.",
+    "hash": "0913e00f"
+  },
+  "look-editor.mc-slider-look-editor.the-fill-drawing-takes-the-place-of": {
+    "text": "De tekening vervangt de segmenten.",
+    "hash": "9f8abf58"
+  },
   "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": {
-    "text": "De kleur van het licht, als die aan staat, of anders de kleur van de schuifregelaar, is het begin van de vulling. Verloop en Automatisch bouwen daarop voort.",
-    "hash": "9db6a711"
+    "text": "De vulling begint met de kleur van de schuifregelaar, die ook de entiteit kan volgen. Verloop en Automatisch bouwen daarop voort.",
+    "hash": "02fa3c4b"
   },
   "look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57": {
     "text": "De lange zijde. De korte zijde is 0,57 keer zo groot.",
@@ -920,7 +880,7 @@
     "hash": "9bfc5544"
   },
   "look-editor.mc-slider-look-editor.track-corners-px": {
-    "text": "Hoeken van de baan (px)",
+    "text": "Baanhoeken (px)",
     "hash": "af6e77c0"
   },
   "look-editor.mc-slider-look-editor.track-style": {
@@ -946,14 +906,6 @@
   "look-editor.mc-slider-look-editor.update-while-dragging": {
     "text": "Bijwerken tijdens het slepen",
     "hash": "f7d07777"
-  },
-  "look-editor.mc-slider-look-editor.use-own-colour": {
-    "text": "Eigen kleur gebruiken",
-    "hash": "b93e3261"
-  },
-  "look-editor.mc-slider-look-editor.use-the-light-s-colour": {
-    "text": "Kleur van het licht gebruiken",
-    "hash": "91199ad5"
   },
   "look-editor.mc-slider-look-editor.used-by-the-segmented-track-style": {
     "text": "Geldt voor baanstijl Gesegmenteerd.",
@@ -984,16 +936,60 @@
     "hash": "2f9609c5"
   },
   "look-editor.mc-slider-look-editor.your-own-look-started-from-name": {
-    "text": "Je eigen look, begonnen met {name}",
-    "hash": "32176931"
+    "text": "Je eigen look, lijkt op {name}",
+    "hash": "97f67c3b"
   },
   "look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so": {
     "text": "Je systeem heeft verminderde beweging aan, dus dit uiterlijk blijft stilstaan.",
     "hash": "244c5d4f"
   },
-  "look-editor.mc-slider-look-editor.zoom": {
-    "text": "Zoom",
-    "hash": "509c517e"
+  "look-editor.my-sliders.could-not-open-name": {
+    "text": "{name} kon niet worden geopend. Probeer het opnieuw.",
+    "hash": "5a3d6959"
+  },
+  "look-editor.my-sliders.my-sliders": {
+    "text": "Mijn schuifregelaars",
+    "hash": "20ec254c"
+  },
+  "look-editor.my-sliders.name-applied": {
+    "text": "{name} toegepast.",
+    "hash": "0b961537"
+  },
+  "look-editor.my-sliders.name-applied-own-colours-kept": {
+    "text": "{name} toegepast. Deze schuifregelaar houdt de eigen kleuren.",
+    "hash": "72364a47"
+  },
+  "look-editor.my-sliders.name-is-already-applied": {
+    "text": "{name} is al toegepast.",
+    "hash": "b971c5f3"
+  },
+  "look-editor.my-sliders.name-is-no-longer-in-utils": {
+    "text": "{name} staat niet meer in Magic Card Utils.",
+    "hash": "4710b880"
+  },
+  "look-editor.own-drawings.drawing-removed": {
+    "text": "Tekening verwijderd.",
+    "hash": "97faf7f9"
+  },
+  "look-editor.own-drawings.fill-drawing": {
+    "text": "Tekening voor de vulling",
+    "hash": "886f59a7"
+  },
+  "look-editor.own-drawings.handle-drawing": {
+    "text": "Tekening voor het handvat",
+    "hash": "23f89206"
+  },
+  "look-editor.own-drawings.remove": {
+    "text": "Verwijderen",
+    "hash": "c3812fc4"
+  },
+  "look-editor.own-drawings.this-drawing-cannot-be-shown": {
+    "text": "Deze tekening kan niet worden getoond. De schuifregelaar gebruikt het gewone onderdeel.",
+    "hash": "5c5578de"
+  },
+  "look-editor.own-drawings.track-drawing": {
+    "text": "Tekening voor de baan",
+    "hash": "156328ab"
   },
   "look-editor.presets.big-fill": {
     "text": "Grote vulling",

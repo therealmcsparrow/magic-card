@@ -1088,7 +1088,7 @@
     "hash": "bc08355e"
   },
   "theme-editor.ha.disabled-controls-and-empty-slider": {
-    "text": "Uitgeschakelde bedieningselementen en lege schuifregelaarsporen.",
+    "text": "Uitgeschakelde bedieningselementen en lege schuifregelaarbanen.",
     "hash": "b933f415"
   },
   "theme-editor.ha.disabled-text": {
@@ -1640,7 +1640,7 @@
     "hash": "20ac535f"
   },
   "theme-editor.magic-card.empty-slider-track": {
-    "text": "Leeg schuifregelaarspoor.",
+    "text": "Lege schuifregelaarbaan.",
     "hash": "e874d626"
   },
   "theme-editor.magic-card.error-colour": {
@@ -1672,7 +1672,7 @@
     "hash": "e40053b9"
   },
   "theme-editor.magic-card.slider-track": {
-    "text": "Spoor van schuifregelaar",
+    "text": "Baan van schuifregelaar",
     "hash": "4a4914e0"
   },
   "theme-editor.magic-card.success-colour": {
@@ -1692,7 +1692,7 @@
     "hash": "5b98b328"
   },
   "theme-editor.magic-card.track-behind-the-fill-a-slider-with-its": {
-    "text": "Spoor achter de vulling. Een schuifregelaar met een eigen sporkleur behoudt die.",
+    "text": "Baan achter de vulling. Een schuifregelaar met een eigen baankleur behoudt die.",
     "hash": "1ed88d84"
   },
   "theme-editor.magic-card.wins-over-the-card-background": {

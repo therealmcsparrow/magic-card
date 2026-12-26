@@ -16,20 +16,20 @@ Shows one icon. It can follow an entity: use the icon Home Assistant picks for t
 | --- | --- | --- | --- | --- |
 | Entity | `entity` | entity id | none | The entity for the options below, design colours and animation triggers. |
 | Use entity icon | `use_entity_icon` | boolean | `false` | Uses the entity's icon as Home Assistant resolves it (entity registry, `icon` attribute, state defaults). Hides the Icon field. |
-| Use entity color | `use_entity_color` | boolean | `false` | Colours the icon like Home Assistant does for the entity's current state. |
 | Icon | `icon` | icon name, for example `mdi:lamp` | `mdi:help` | The icon. `svg` draws your own SVG, see [Icon effects](../../icon-effects/README.md). |
 | Icon effects | `icon_fx`, `icon_on`, `icon_off`, `svg` | mapping, icon names, SVG markup | none | Liquid fill, device animation, line draw, morph, colours, icons per state. See [Icon effects](../../icon-effects/README.md). |
-| Icon color | `icon_color` | colour or linear gradient | inherited | The icon colour. A gradient is drawn across the icon. See [Gradients](../../design/gradients.md). |
+| Icon color | `icon_color` | colour, entity colour or linear gradient | inherited | The icon colour. `entity` colours the icon like Home Assistant does for the entity's current state, see [Entity colours](../../design/entity-colours.md). A gradient is drawn across the icon, see [Gradients](../../design/gradients.md). |
 | Size | `size` | CSS size, for example `32px` | `24px` | The icon size. |
 
 ## Colour order
 
 The first that applies wins:
 
-1.  The entity's state colour, with Use entity color on and an entity that has one. Sensors have none.
-2.  `icon_color`.
-3.  The design text colour (`design.color`), which the icon inherits.
-4.  The theme's default icon colour.
+1.  `icon_color`. With `entity`, the entity's state colour. Sensors have none, and the next one applies.
+2.  The design text colour (`design.color`), which the icon inherits.
+3.  The theme's default icon colour.
+
+Older cards can have `use_entity_color: true`. It wins over `icon_color` while the entity has a state colour, and the editor shows it as the entity colour in Icon color. When the entity's type has no state colour, such as a sensor, and `icon_color` is set, the field shows that colour, as the card does. Changing that field takes the key out.
 
 ## Example
 
@@ -37,6 +37,6 @@ The first that applies wins:
 - type: icon
   entity: light.desk
   use_entity_icon: true
-  use_entity_color: true
+  icon_color: entity
   size: 40px
 ```

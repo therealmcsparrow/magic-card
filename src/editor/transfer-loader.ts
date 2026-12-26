@@ -39,7 +39,7 @@ export function __setTransferImportForTests(load?: () => Promise<unknown>): void
 
 const CARD_KEYS = [
   'type', 'name', 'template', 'entity', 'not_synced', 'rows', 'use_page_theme', 'theme', 'background', 'background_image', 'border_radius', 'padding',
-  'border_width', 'border_style', 'border_color', 'opacity', 'backdrop_filter', 'margin', 'box_shadow', 'card_height', 'overflow', 'css', 'hover', 'display',
+  'border_width', 'border_style', 'border_color', 'opacity', 'backdrop_filter', 'margin', 'box_shadow', 'card_height', 'content_position', 'overflow', 'css', 'hover', 'display',
   'conditional_appearance', 'animations', 'custom_animations', 'hidden_animations', 'background_layers', 'layers_low_power', 'pause_button',
   'pause_button_corner', 'ring', 'shape', 'shape_options', 'custom_shapes', 'custom_icons', 'value_background', 'popup', 'flows', 'seasonal',
 ] as const satisfies readonly (keyof MagicCardConfig)[];

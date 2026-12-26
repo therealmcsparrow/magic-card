@@ -1,6 +1,8 @@
 import { css, CSSResult } from 'lit';
+import { inlineSides } from '../css/rtl';
 
 // Layout, rulers, grid, zoom pill, push drawer and sheet of <mc-ui-studio-frame>; colours and sizes come from kitBlueprint.
+// The inset and padding-inline shorthands, inset-block-* and inset-inline-* and :is() came after Chromium 85, the oldest browser: physical sides or inlineSides.
 export const frameStyles: CSSResult = /* @__PURE__ */ css`
   :host {
     display: block;
@@ -165,15 +167,19 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     display: flex;
     flex-direction: column;
   }
-  .work[data-start][data-narrow]:not([data-rail]) [data-bp="start"] {
+  .work[data-start][data-narrow]:not([data-rail]) [data-bp="start"],
+  [data-bp="sheet"] {
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0; /* physical */
+    bottom: 0;
+    left: 0; /* physical */
     z-index: 20;
     border: 0;
   }
 
   :host([toggles]) .work[data-start][data-narrow]:not([data-rail]) [data-bp="start"] {
-    inset-block-start: var(--bp-bar-h);
+    top: var(--bp-bar-h);
   }
   .start-hint,
   .hint {
@@ -183,7 +189,7 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     font-size: var(--bp-t-label);
   }
   .hint {
-    padding-inline: 0;
+    padding: var(--bp-s-7) 0;
   }
   .live {
     position: absolute;
@@ -202,17 +208,18 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
   [data-bp="start"][data-slide],
   [data-bp="drawer"][data-slide] {
     position: absolute;
-    inset-block: 0;
+    top: 0;
+    bottom: 0;
     z-index: 4;
   }
   [data-bp="start"][data-slide] {
     display: flex;
     flex-direction: column;
-    inset-inline-start: 0;
+    ${inlineSides('inset', '0', 'auto')}
     inline-size: var(--bp-layers-w);
   }
   [data-bp="drawer"][data-slide] {
-    inset-inline-end: 0;
+    ${inlineSides('inset', 'auto', '0')}
     inline-size: var(--bp-drawer-w);
   }
   [data-bp="start"][data-slide="from"],
@@ -234,13 +241,20 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     grid-template-rows: var(--bp-ruler) minmax(0, 1fr);
     background: var(--bp-bg);
   }
-  :host([data-sliding]) :is([data-bp="start"], [data-bp="drawer"]) {
+  :host([data-sliding]) [data-bp="start"],
+  :host([data-sliding]) [data-bp="drawer"] {
     pointer-events: none;
+  }
+  .shield,
+  .zoomrow {
+    position: absolute;
+    top: 0;
+    right: 0; /* physical */
+    bottom: 0;
+    left: 0; /* physical */
   }
   [data-bp="stage"] .shield {
     display: none;
-    position: absolute;
-    inset: 0;
     z-index: 30;
   }
   :host([data-sliding]) [data-bp="stage"] .shield {
@@ -324,7 +338,9 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
   }
   :host([centre-stage]) .field {
     display: grid;
-    padding-inline: 8px; /* room for the selection frame and its handles beside the card */
+    /* room for the selection frame and its handles beside the card */
+    padding-left: 8px; /* physical */
+    padding-right: 8px; /* physical */
   }
   :host([edge-to-edge]) .field {
     display: grid;
@@ -356,7 +372,7 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
   }
   [data-bp="callout"] output {
     position: absolute;
-    inset-block-start: -20px;
+    top: -20px;
     padding: 0 var(--bp-s-3);
     border-radius: 4px;
     background: var(--bp-acc);
@@ -366,13 +382,15 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
   }
   :host([centre-stage]) [data-bp="callout"] output,
   :host([edge-to-edge]) [data-bp="callout"] output {
-    inset-block-start: auto;
-    inset-block-end: -20px;
-    inset-inline-start: -1px;
+    top: auto;
+    bottom: -20px;
+    ${inlineSides('inset', '-1px', 'auto')}
   }
   [data-bp="width-callout"] {
     position: absolute;
-    inset: -28px 0 auto;
+    top: -28px;
+    right: 0; /* physical */
+    left: 0; /* physical */
     display: flex;
     align-items: center;
     gap: var(--bp-s-3);
@@ -396,8 +414,6 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
   .zoomrow {
     grid-column: 1 / -1;
     grid-row: 1 / -1;
-    position: absolute;
-    inset: 0;
     z-index: 3;
     display: flex;
     align-items: flex-end;
@@ -520,8 +536,8 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
   .track::after {
     content: "";
     position: absolute;
-    inset-block-start: 2px;
-    inset-inline-start: 2px;
+    top: 2px;
+    ${inlineSides('inset', '2px', 'auto')}
     inline-size: 16px;
     block-size: 16px;
     border-radius: 50%;
@@ -561,8 +577,9 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
   }
   .stage-hint {
     position: absolute;
-    inset-inline: var(--bp-s-6);
-    inset-block-start: var(--bp-s-7);
+    top: var(--bp-s-7);
+    right: var(--bp-s-6); /* physical */
+    left: var(--bp-s-6); /* physical */
     margin: 0;
     color: var(--bp-mute);
     font-size: var(--bp-t-label);
@@ -570,9 +587,6 @@ export const frameStyles: CSSResult = /* @__PURE__ */ css`
     pointer-events: none;
   }
   [data-bp="sheet"] {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
     block-size: 100vh;
     block-size: 100dvh;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);

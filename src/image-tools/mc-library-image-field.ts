@@ -159,6 +159,9 @@ export class McLibraryImageField extends LitElement {
   @property({ type: Boolean, reflect: true }) compact = false;
   /** The module (module context): aspect_ratio, colors, description and state_summary are read from it. */
   @property({ attribute: false }) module: { aspect_ratio?: unknown; colors?: { main?: string; accent?: string }; description?: string; state_summary?: boolean } = {};
+  /** The entity the module follows and its live state colour: both colours also offer the entity colour. */
+  @property() entity?: string;
+  @property() entityColor = '';
   /** The module draws its picture from an entity: the image source is hidden, the description stays. */
   @property({ type: Boolean }) hideSource = false;
   @property() label = '';
@@ -420,9 +423,9 @@ export class McLibraryImageField extends LitElement {
     const c = this.module.colors ?? {};
     return html`<div class="block">
       <div class="colours" role="group" aria-label=${t('image-tools.mc-library-image-field.colours')}>
-        <div><span class="line">${t('image-tools.mc-library-image-field.main-colour')}</span><mc-color-picker .value=${c.main ?? ''} .label=${t('image-tools.mc-library-image-field.main-colour')} @value-changed=${(e: CustomEvent) => { e.stopPropagation(); this._colours({ main: String(e.detail.value) }); }}></mc-color-picker></div>
-        <div><span class="line">${t('image-tools.mc-library-image-field.accent-colour')}</span><mc-color-picker .value=${c.accent ?? ''} .label=${t('image-tools.mc-library-image-field.accent-colour')} @value-changed=${(e: CustomEvent) => { e.stopPropagation(); this._colours({ accent: String(e.detail.value) }); }}></mc-color-picker></div>
-        <mc-svg-image class="strip" .ref=${this.value} .hass=${this.hass} .colors=${c} .fit=${'contain'}></mc-svg-image>
+        <div><span class="line">${t('image-tools.mc-library-image-field.main-colour')}</span><mc-color-picker .value=${c.main ?? ''} .label=${t('image-tools.mc-library-image-field.main-colour')} .allowEntity=${!!this.entity} .entityColor=${this.entityColor} @value-changed=${(e: CustomEvent) => { e.stopPropagation(); this._colours({ main: String(e.detail.value) }); }}></mc-color-picker></div>
+        <div><span class="line">${t('image-tools.mc-library-image-field.accent-colour')}</span><mc-color-picker .value=${c.accent ?? ''} .label=${t('image-tools.mc-library-image-field.accent-colour')} .allowEntity=${!!this.entity} .entityColor=${this.entityColor} @value-changed=${(e: CustomEvent) => { e.stopPropagation(); this._colours({ accent: String(e.detail.value) }); }}></mc-color-picker></div>
+        <mc-svg-image class="strip" .ref=${this.value} .hass=${this.hass} .entity=${this.entity} .colors=${c} .fit=${'contain'}></mc-svg-image>
       </div>
       <p class="help">${t('image-tools.mc-library-image-field.main-and-accent-follow-the-colours-you')}</p>
     </div>`;

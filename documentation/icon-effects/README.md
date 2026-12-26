@@ -91,7 +91,7 @@ An icon that can't be loaded, or a multi-colour logo, shows as it is without eff
 
 ## Colour of the icon
 
-The effects paint in the module's icon colour unless [Colours](colours.md) sets one. Module options such as `icon_color` and Use entity color still decide that base colour.
+The effects paint in the module's icon colour unless [Colours](colours.md) sets one. The module's `icon_color`, which can be the entity colour, still decides that base colour.
 
 ## Motion
 

@@ -69,6 +69,10 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
         gap: 16px;
         min-inline-size: 0;
       }
+      /* a field without a help line keeps its own height next to one that has it */
+      .two {
+        align-items: start;
+      }
       .stage {
         display: grid;
         gap: 16px;

@@ -5,6 +5,7 @@ import { currentRenderContext } from '../services/render-context';
 import { inFlow, layerSlot } from '../layers/layer-slot';
 import type { ArrangedChild, RenderChildren, ResolvedLayer } from '../contracts/layer-placement';
 import { t } from '../card/i18n';
+import { paintModule } from '../utils/entity-color';
 
 /** Small inline error state shown in place of one module; the rest of the card keeps rendering. */
 export function renderModuleError(messages: string[]): TemplateResult {
@@ -37,7 +38,8 @@ export function renderModuleContent(config: CardModule, hass?: HomeAssistant): T
       const hints = module.hints?.(config) ?? [];
       if (hints.length) return renderModuleHint(hints);
     }
-    return module.renderPreview(config, hass);
+    // checks and hints read the config as written, the view gets entity colours as plain CSS
+    return module.renderPreview(paintModule(config, hass), hass);
   } catch (err) {
     console.warn(`Magic Card: ${config.type} module failed to render`, err);
     return renderModuleError([err instanceof Error ? err.message : String(err)]);

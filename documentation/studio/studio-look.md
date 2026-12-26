@@ -1,6 +1,6 @@
 # The studio look
 
-All eight studios share one layout: the Studio, the animation studio, the image animator, the image editor, the icon editor, the look editor, the shape editor and the theme editor. Nothing was removed. Every field, button, menu item, shortcut and drag action is still there; the studios only look and sit differently.
+All eight studios share one layout: the Studio, the animation studio, the image animator, the image editor, the icon editor, the flow look editor, the shape editor and the theme editor. Nothing was removed. Every field, button, menu item, shortcut and drag action is still there; the studios only look and sit differently.
 
 -   [What you see](#what-you-see)
 -   [The drawer](#the-drawer)
@@ -30,7 +30,7 @@ The drawer is the settings panel on the right. It pushes the stage aside, so it 
 
 No studio has a pin button or an edge button on its panels. At 1024 px wide and more, every studio opens with its side panels showing: Layers, the list or the outline on the left where the studio has one, and the settings on the right. The panels stay open while you work on the stage. Nothing closes them for you.
 
-Two buttons in the top bar show and hide the panels, as in the Studio: one for Layers (or the list) and one for the settings. Each button carries an icon and a name, and tells screen readers whether its panel is open. A studio with only a settings panel, such as the image animator and the look editors, has just the settings button. Hidden panels are not remembered: the next time you open a studio, both are showing again.
+Two buttons in the top bar show and hide the panels, as in the Studio: one for Layers (or the list) and one for the settings. Each button carries an icon and a name, and tells screen readers whether its panel is open. A studio with only a settings panel, such as the image animator and the flow look editor, has just the settings button. Hidden panels are not remembered: the next time you open a studio, both are showing again.
 
 ## Panel buttons and labels
 
@@ -44,7 +44,7 @@ In the Studio, Preview keeps both buttons in the bar but switches them off while
 
 Open a studio with nothing selected and the settings panel shows one plain line that tells you what to pick, such as "Pick a layer in the list to edit it". The line has the studio's own words: the Studio, the animation studio, the shape editor, and the icon and image editors each have one. In the Studio, picking Card in Layers replaces the line with the card settings. In the Layers or tool panel a short "start here" line sits at the top. Below 1024 px wide, where the settings are a sheet, the same plain line also shows in the corner of the stage while the sheet is closed.
 
-Both lines go away as soon as you select something. The image animator and the look editors have no such line. The theme editor keeps its own start view.
+Both lines go away as soon as you select something. The image animator and the flow look editor have no such line. The theme editor keeps its own start view.
 
 ## Panels fade and the preview holds still
 

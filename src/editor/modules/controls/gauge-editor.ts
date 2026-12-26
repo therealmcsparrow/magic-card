@@ -14,6 +14,7 @@ import { renderNumberFormatFields } from '../../components/number-format-fields'
 import { renderColorRangesField } from '../../components/color-ranges-field';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { entityOption } from '../../entity-colour-field';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
 
 /** Keys of the Look group; the group opens by itself when one is set. */
@@ -26,6 +27,7 @@ export const gaugeEditor: ModuleEditor = {
     const syncCtx = buildSyncContext(config, template);
     const c = config as GaugeModuleConfig;
     const eid = entityFor(c, scope);
+    const paint = entityOption({ ...c, entity: eid }, hass);
     const full = c.gauge_style === 'full';
     const half = !full && c.gauge_style !== 'three-quarter';
     // A cleared number field removes its key, so the gauge falls back to its default.
@@ -54,7 +56,7 @@ export const gaugeEditor: ModuleEditor = {
         ${renderToggleField(t('card-editor.gauge-editor.show-unit'), c.show_unit !== false, (v) => onChange({ ...c, show_unit: v }), 'show_unit', syncCtx)}
         ${renderNumberFormatFields(c, (patch) => onChange({ ...c, ...patch }), syncCtx, { unit: false })}
         ${renderColorRangesField(t('card-editor.gauge-editor.colour-ranges'), c.severity, (v) => onChange({ ...c, severity: v }), {
-          min: c.min ?? 0, max: c.max ?? 100, propertyName: 'severity', syncCtx,
+          min: c.min ?? 0, max: c.max ?? 100, propertyName: 'severity', syncCtx, entity: paint,
           help: t('card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest'),
         })}
         <mc-ui-disclosure level="5" .heading=${t('card-editor.gauge-editor.look')} .open=${lookSet}>
@@ -64,7 +66,7 @@ export const gaugeEditor: ModuleEditor = {
               ${renderNumberField(t('card-editor.gauge-editor.arc-thickness'), c.thickness, num('thickness'), { min: 2, max: 20, optional: true, placeholder: '8' }, 'thickness', syncCtx)}
             </div>
             ${renderFieldHint(t('card-editor.gauge-editor.size-is-the-width-in-pixels-thickness'))}
-            ${renderColorField(t('card-editor.gauge-editor.track-colour'), c.track_color, (v) => onChange({ ...c, track_color: v || undefined }), 'track_color', syncCtx)}
+            ${renderColorField(t('card-editor.gauge-editor.track-colour'), c.track_color, (v) => onChange({ ...c, track_color: v || undefined }), 'track_color', syncCtx, '', '', paint)}
             ${renderSegField(
               t('card-editor.gauge-editor.colour-ranges-show-as'),
               c.range_style,
@@ -91,7 +93,7 @@ export const gaugeEditor: ModuleEditor = {
                     'needle_style',
                     syncCtx,
                   )}
-                  ${renderColorField(t('card-editor.gauge-editor.needle-colour'), c.needle_color, (v) => onChange({ ...c, needle_color: v || undefined }), 'needle_color', syncCtx)}
+                  ${renderColorField(t('card-editor.gauge-editor.needle-colour'), c.needle_color, (v) => onChange({ ...c, needle_color: v || undefined }), 'needle_color', syncCtx, '', '', paint)}
                 `
               : nothing}
             ${full

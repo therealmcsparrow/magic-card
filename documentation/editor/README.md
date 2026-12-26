@@ -22,7 +22,7 @@ You can also start from a device. In the card picker, choose **By entity** and p
 | Person, device tracker | Person |
 | Camera | Camera |
 
-Pick one and it opens in the editor like any other card, so you can change it from there. The cards load when the card picker opens; if the list is empty the first time, close the picker and open it again.
+Pick one and Home Assistant adds it to the dashboard straight away, without opening the editor. To change it, edit the card on the dashboard like any other card. The cards load when the card picker opens; if the list is empty the first time, close the picker and open it again.
 
 ### Card picker templates
 
@@ -57,6 +57,8 @@ rows:
 ```
 
 The built-in files put the card under a `card:` key instead; both forms work. Rows, columns and modules get fresh ids, so you can leave the `id` lines out. The card's own `entity` is always the entity picked in the card picker. Modules without an `entity` of their own use it, so leave `entity` out of the modules and give a Call service action `use_module_entity: true` instead of `data: { entity_id: ${entity} }`. Changing the card entity later then moves the whole card to the new entity.
+
+The card gets a [starting size](../card/card-options.md#home-assistant-layout-keys) that fits its content. Add your own `grid_options` to the file to start at another size. With only `rows` in it, the number of columns still follows the content. A look that is a pop-up gets no starting size.
 
 | Key | What it does |
 | --- | --- |

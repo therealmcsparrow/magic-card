@@ -1,11 +1,15 @@
 import type { CustomShapeOptions } from './custom-shape';
+import type { DrawingPart, SliderDrawings } from './slider-drawings';
+import type { SliderLookConfig } from './slider-look';
 import type { ThemeDoc } from './theme-editor';
 
-/** Contract: Magic Card Utils library of saved icons, shapes and theme presets. Version 1.0.0. Mirrors magic-card-utils
+/** Contract: Magic Card Utils library of saved icons, shapes, theme presets and sliders. Version 1.5.0. Mirrors magic-card-utils
  * custom_components/magic_card_utils/library_contract.py (same version). */
 
-export const MCU_LIBRARY_CONTRACT_VERSION = '1.0.0';
+export const MCU_LIBRARY_CONTRACT_VERSION = '1.5.0';
 export const MCU_LIBRARY_CONTRACT_REVISION = 4;
+/** Lowest contractRevision of <mc-library-view> that lists saved sliders. The Magic Card Utils panel compares it before it shows its Sliders list. */
+export const SLIDERS_MIN_CONTRACT_REVISION = 9;
 export const PROVIDER_API_VERSION = 1;
 export const ICON_PREFIX = 'mcu';
 export const LIBRARY_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
@@ -19,6 +23,41 @@ export const MAX_THEME_PRESETS = 100;
 export const THEME_PRESET_MAX_BYTES = 32 * 1024;
 /** One theme variable's string value. */
 export const THEME_VALUE_MAX_CHARS = 1024;
+export const MAX_SLIDERS = 100;
+/** Compact JSON of one saved slider, UTF-8, without created_at and updated_at. */
+export const SLIDER_MAX_BYTES = 48 * 1024;
+/** The drawings of one saved slider together, UTF-8. */
+export const SLIDER_DRAWINGS_MAX_BYTES = 32 * 1024;
+/** The settings a saved slider keeps in `values`: the look and the colours. What belongs to the card where the slider is
+ * used stays out: entity, range, direction, live, stops, snap and tick_every. */
+export const SLIDER_VALUE_KEYS = [
+  'track_style',
+  'track_thickness',
+  'track_radius',
+  'segments',
+  'segment_gap',
+  'glass_blur',
+  'fill_mode',
+  'slider_color_to',
+  'use_entity_color',
+  'show_icon',
+  'icon',
+  'icon_position',
+  'thumb',
+  'thumb_size',
+  'thumb_border',
+  'thumb_border_color',
+  'thumb_glow',
+  'thumb_icon',
+  'value_position',
+  'ticks',
+  'show_limits',
+  'track_shape',
+  'track_shape_options',
+  'slider_color',
+  'track_color',
+  'show_value',
+] as const;
 /** */
 export const AUTHOR_MAX_CHARS = 80;
 /** */
@@ -48,10 +87,14 @@ export const CMD = {
   themePresetsList: 'magic_card_utils/theme_presets_list',
   themePresetsSave: 'magic_card_utils/theme_presets_save',
   themePresetsDelete: 'magic_card_utils/theme_presets_delete',
+  slidersList: 'magic_card_utils/sliders_list',
+  slidersGet: 'magic_card_utils/sliders_get',
+  slidersSave: 'magic_card_utils/sliders_save',
+  slidersDelete: 'magic_card_utils/sliders_delete',
   subscribe: 'magic_card_utils/subscribe_library',
 } as const;
 
-/** Optional credit and text, on icons, shapes and theme presets. */
+/** Optional credit and text, on icons, shapes, theme presets and sliders. */
 export interface ItemMeta {
   author?: string;
   description?: string;
@@ -106,12 +149,40 @@ export interface SavedThemePreset extends SavedThemePresetInput {
   updated_at: string;
 }
 
-export type LibraryKind = 'icons' | 'shapes' | 'theme_presets';
+export type SliderValueKey = (typeof SLIDER_VALUE_KEYS)[number];
+
+type KeptSliderKey = Exclude<keyof SliderLookConfig, 'drawings' | 'live' | 'stops' | 'snap' | 'tick_every'> | 'slider_color' | 'track_color' | 'show_value';
+type Never<T extends never> = T;
+/** Does not compile while SLIDER_VALUE_KEYS misses a setting of the look, or names one that is not part of it. */
+export type SliderValueKeysComplete = Never<Exclude<KeptSliderKey, SliderValueKey> | Exclude<SliderValueKey, KeptSliderKey>>;
+
+export interface SavedSliderInput extends ItemMeta {
+  /** Left out for a new slider: Magic Card Utils makes one. */
+  id?: string;
+  name: string;
+  /** Plain JSON: text, finite numbers, booleans, and lists or objects of those. */
+  values: Partial<Record<SliderValueKey, unknown>>;
+  drawings?: SliderDrawings;
+}
+
+export interface SavedSlider extends SavedSliderInput {
+  id: string;
+  created_at: string;
+  updated_at: string;
+}
+
+/** What the list and the library events carry: the parts that have a drawing, without the drawings. */
+export interface SliderSummary extends Omit<SavedSlider, 'drawings'> {
+  parts: DrawingPart[];
+}
+
+export type LibraryKind = 'icons' | 'shapes' | 'theme_presets' | 'sliders';
 
 export type LibraryEvent =
   | { action: 'saved'; kind: 'icons'; icon: IconSummary }
   | { action: 'saved'; kind: 'shapes'; shape: SavedShape }
   | { action: 'saved'; kind: 'theme_presets'; theme_preset: SavedThemePreset }
+  | { action: 'saved'; kind: 'sliders'; slider: SliderSummary }
   | { action: 'deleted'; kind: LibraryKind; id: string };
 
 export type LibraryErrorCode = 'invalid_format' | 'not_found' | 'conflict' | 'library_full' | 'not_loaded' | 'save_failed' | 'unauthorized';

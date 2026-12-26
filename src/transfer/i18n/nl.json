@@ -27,6 +27,10 @@
     "text": "{n, plural, one {# pictogram} other {# pictogrammen}}",
     "hash": "35adb446"
   },
+  "transfer.count.sliders": {
+    "text": "{n, plural, one {# schuifregelaar} other {# schuifregelaars}}",
+    "hash": "e1ed0702"
+  },
   "transfer.envelope.animation-files-are-imported-in-the-card": {
     "text": "Animatiebestanden importeer je in de kaarteditor (Mijn animaties) of in de animatiestudio.",
     "hash": "278bdedb"
@@ -66,6 +70,10 @@
   "transfer.envelope.shape-files-are-imported-in-the-card": {
     "text": "Vormbestanden importeer je in de kaarteditor (Mijn vormen) of in de vormeditor.",
     "hash": "c3518148"
+  },
+  "transfer.envelope.slider-files-are-imported-in-magic-card": {
+    "text": "Bestanden met schuifregelaars importeer je in Magic Card Utils > Bibliotheek.",
+    "hash": "c00e017f"
   },
   "transfer.envelope.some-keywords-were-not-valid-at-most-10": {
     "text": "Sommige trefwoorden waren niet geldig (maximaal 10 woorden van 1-32 tekens), dus ze zijn weggelaten.",
@@ -251,6 +259,10 @@
     "text": "{name} verwijderen",
     "hash": "3cf8146e"
   },
+  "transfer.library-view.delete-name-cards-keep-their-own-copy": {
+    "text": "{name} verwijderen? Kaarten die de schuifregelaar gebruiken, houden hun eigen kopie.",
+    "hash": "5f4bd514"
+  },
   "transfer.library-view.delete-name-cards-that-use-it-keep-their": {
     "text": "{name} verwijderen? Kaarten die het gebruiken houden hun eigen kopie of tonen de standaard.",
     "hash": "3d0295ed"
@@ -324,16 +336,16 @@
     "hash": "f5387f9b"
   },
   "transfer.library-view.kind-2": {
-    "text": "{kind, select, animation {Animaties zoeken} shape {Vormen zoeken} icon {Pictogrammen zoeken} image {Afbeeldingen zoeken} other {Themapresets zoeken}}",
-    "hash": "382d696d"
+    "text": "{kind, select, animation {Animaties zoeken} shape {Vormen zoeken} icon {Pictogrammen zoeken} image {Afbeeldingen zoeken} slider {Schuifregelaars zoeken} other {Themapresets zoeken}}",
+    "hash": "dc43c1e5"
   },
   "transfer.library-view.kind-3": {
-    "text": "{kind, select, animation {Geen animaties gevonden voor \"{q}\".} shape {Geen vormen gevonden voor \"{q}\".} icon {Geen pictogrammen gevonden voor \"{q}\".} image {Geen afbeeldingen gevonden voor \"{q}\".} other {Geen themapresets gevonden voor \"{q}\".}}",
-    "hash": "0e08ba3a"
+    "text": "{kind, select, animation {Geen animaties gevonden voor \"{q}\".} shape {Geen vormen gevonden voor \"{q}\".} icon {Geen pictogrammen gevonden voor \"{q}\".} image {Geen afbeeldingen gevonden voor \"{q}\".} slider {Geen schuifregelaars gevonden voor \"{q}\".} other {Geen themapresets gevonden voor \"{q}\".}}",
+    "hash": "78abd9d1"
   },
   "transfer.library-view.kind-4": {
-    "text": "{kind, select, animation {Nog geen animaties.} shape {Nog geen vormen.} icon {Nog geen pictogrammen.} image {Nog geen afbeeldingen.} other {Nog geen themapresets.}}",
-    "hash": "abefdab9"
+    "text": "{kind, select, animation {Nog geen animaties.} shape {Nog geen vormen.} icon {Nog geen pictogrammen.} image {Nog geen afbeeldingen.} slider {Nog geen schuifregelaars.} other {Nog geen themapresets.}}",
+    "hash": "ade0d6b7"
   },
   "transfer.library-view.loading": {
     "text": "Laden...",
@@ -387,6 +399,10 @@
     "text": "Nieuwe vorm",
     "hash": "02601748"
   },
+  "transfer.library-view.new-slider": {
+    "text": "Nieuwe schuifregelaar",
+    "hash": "b656b2c7"
+  },
   "transfer.library-view.rename": {
     "text": "Hernoemen",
     "hash": "3064d79a"
@@ -422,6 +438,10 @@
   "transfer.library-view.shapes": {
     "text": "Vormen",
     "hash": "75e8028a"
+  },
+  "transfer.library-view.sliders": {
+    "text": "Schuifregelaars",
+    "hash": "87f9787a"
   },
   "transfer.library-view.source": {
     "text": "Bron",
@@ -519,6 +539,10 @@
     "text": "{n, plural, one {# vorm exporteren} other {# vormen exporteren}}",
     "hash": "71c568f4"
   },
+  "transfer.panel.export-sliders": {
+    "text": "{n, plural, one {# schuifregelaar exporteren} other {# schuifregelaars exporteren}}",
+    "hash": "7cb92521"
+  },
   "transfer.panel.export-text": {
     "text": "Exporttekst",
     "hash": "e4c3120f"
@@ -562,6 +586,10 @@
   "transfer.panel.import-shapes": {
     "text": "{n, plural, one {# vorm importeren} other {# vormen importeren}}",
     "hash": "9e85886c"
+  },
+  "transfer.panel.import-sliders": {
+    "text": "{n, plural, one {# schuifregelaar importeren} other {# schuifregelaars importeren}}",
+    "hash": "7f1c49a8"
   },
   "transfer.panel.import-themes": {
     "text": "{n, plural, one {# thema importeren} other {# thema's importeren}}",
@@ -646,6 +674,10 @@
   "transfer.panel.source-holds-shapes": {
     "text": "{n, plural, one {{source} bevat # vorm.} other {{source} bevat # vormen.}}",
     "hash": "c7698106"
+  },
+  "transfer.panel.source-holds-sliders": {
+    "text": "{n, plural, one {{source} bevat # schuifregelaar.} other {{source} bevat # schuifregelaars.}}",
+    "hash": "3070bae5"
   },
   "transfer.panel.source-holds-themes": {
     "text": "{n, plural, one {{source} bevat # thema.} other {{source} bevat # thema's.}}",
@@ -794,6 +826,30 @@
   "transfer.shape.the-smoothing-is-not-valid-so-it-was": {
     "text": "De afronding is niet geldig, dus is weggelaten.",
     "hash": "2f933801"
+  },
+  "transfer.slider.drawing-is-not-usable": {
+    "text": "De tekening \"{part}\" is niet bruikbaar en is weggelaten.",
+    "hash": "441e1822"
+  },
+  "transfer.slider.key-is-not-a-setting": {
+    "text": "\"{key}\" is geen instelling van een opgeslagen schuifregelaar en is weggelaten.",
+    "hash": "bb4d07ab"
+  },
+  "transfer.slider.key-is-not-valid": {
+    "text": "De waarde van \"{key}\" is niet geldig en is weggelaten.",
+    "hash": "29c280ef"
+  },
+  "transfer.slider.key-was-changed-to-fit": {
+    "text": "\"{key}\" is aangepast en ligt nu tussen {min} en {max}.",
+    "hash": "4f6f1320"
+  },
+  "transfer.slider.no-usable-settings": {
+    "text": "De schuifregelaar heeft geen bruikbare instellingen of tekeningen.",
+    "hash": "37630e00"
+  },
+  "transfer.slider.too-large": {
+    "text": "De schuifregelaar is groter dan {max} KB.",
+    "hash": "0ab23a6d"
   },
   "transfer.theme.another-website": {
     "text": "een andere website",

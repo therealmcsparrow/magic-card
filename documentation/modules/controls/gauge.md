@@ -24,7 +24,7 @@ An arc gauge for a numeric value: a half circle, a full circle or three quarters
 | Show unit | `show_unit` | boolean | `true` | Shows the unit after the value. |
 | Decimals | `decimals` | 0 to 6 | the entity's display precision | Rounds the value. |
 | Minimum digits | `min_digits` | 1 to 10 | off | Pads the whole-number part with zeros, so 5 shows as 005. See [Number format](../../yaml/value-syntax.md#number-format). |
-| Color ranges | `severity` | list of `{ from, color }` | none | Arc colour by value. |
+| Color ranges | `severity` | list of `{ from, color }` | none | Arc colour by value. A range colour can be an entity colour. |
 
 The Look group under these fields is folded until one of its options is set.
 
@@ -32,10 +32,10 @@ The Look group under these fields is folded until one of its options is set.
 | --- | --- | --- | --- | --- |
 | Size | `size` | 40 to 600 | `140` for the half gauge, `120` for the others | Width of the gauge in pixels. The height follows. |
 | Arc thickness | `thickness` | 2 to 20 | `8` | Thickness of the arc, measured on a gauge that is 100 wide. |
-| Track colour | `track_color` | colour | the theme's divider colour | Colour of the empty part of the arc. |
+| Track colour | `track_color` | colour, or an [entity colour](../../design/entity-colours.md) | the theme's divider colour | Colour of the empty part of the arc. |
 | Colour ranges show as | `range_style` | `solid`, `segments`, `gradient` | `solid` | One colour, Segments or Gradient. See [Colour ranges on the arc](#colour-ranges-on-the-arc). |
 | Needle style | `needle_style` | `line`, `pointer`, `dot` | `line` | Line, a tapered Pointer, or a Dot on the arc at the value. Shown when Show needle is on. |
-| Needle colour | `needle_color` | colour | the colour of the value's range | Colour of the needle. Shown when Show needle is on. |
+| Needle colour | `needle_color` | colour, or an entity colour | the colour of the value's range | Colour of the needle. Shown when Show needle is on. |
 | Show min and max | `show_min_max` | boolean | `true` for the half gauge, `false` for the others | Shows min and max at the ends of the arc. Not on the full gauge. |
 | Tick marks | `ticks` | 0 to 40 | `0` (none) | The number of equal steps marked along the inside of the arc. |
 | Value size | `value_size` | 6 to 40 | `14` half, `16` full and three-quarter | Font size of the value, measured on a gauge that is 100 wide. |

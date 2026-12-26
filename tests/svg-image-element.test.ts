@@ -176,6 +176,26 @@ describe('<mc-svg-image> in a module', () => {
     expect(stage(el).getAttribute('style')).toContain('--mc-image-main: rgb(1, 2, 3)');
   });
 
+  it('draws `entity N%` at that strength', async () => {
+    const f = fake('plan');
+    f.hass.states = { 'light.x': { entity_id: 'light.x', state: 'on', attributes: { rgb_color: [10, 20, 30] } } };
+    const el = mount({ ref: 'mcu-image:plan', hass: f.hass, entity: 'light.x', colors: { main: 'entity 50%', accent: 'entity 20%' } });
+    await frames();
+    expect(stage(el).getAttribute('style')).toContain('--mc-image-main: rgba(10, 20, 30, 0.5)');
+    expect(stage(el).getAttribute('style')).toContain('--mc-image-accent: rgba(10, 20, 30, 0.2)');
+  });
+
+  it('draws the text colour for an entity without a state colour, and without an entity', async () => {
+    const f = fake('plan');
+    f.hass.states = { 'sensor.t': { entity_id: 'sensor.t', state: '4', attributes: {} } };
+    for (const entity of ['sensor.t', undefined]) {
+      const el = mount({ ref: 'mcu-image:plan', hass: f.hass, entity, colors: { main: 'entity 50%', accent: 'entity' } });
+      await frames();
+      expect(stage(el).getAttribute('style'), String(entity)).toContain('--mc-image-main: currentColor');
+      expect(stage(el).getAttribute('style'), String(entity)).toContain('--mc-image-accent: currentColor');
+    }
+  });
+
   it('reports the centre of a part in percent of the drawing', async () => {
     const el = mount({ ref: 'mcu-image:plan', hass: fake('plan').hass });
     await frames();

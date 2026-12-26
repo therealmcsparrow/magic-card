@@ -364,7 +364,7 @@ export function renderColorField(
   /** Offer Solid | Gradient: 'linear' (angle only) or 'css' (linear and radial). Default: solid only. */
   gradient: '' | 'linear' | 'css' = '',
   gradientNote = '',
-  /** Offer "entity colour" with a colour from an attribute (slider colours, contract entity-colour 1.0.0): the entity's live state colour and attributes. */
+  /** Offer "entity colour" (contract entity-colour): `color`, the entity's live state colour, and `attributes`, also a colour from one of them (slider colours). */
   entity?: { color?: string; attributes?: Record<string, unknown> },
 ): TemplateResult {
   if (skipField(label, value)) return html``;
@@ -376,8 +376,8 @@ export function renderColorField(
         .label=${label}
         .gradient=${gradient}
         .gradientNote=${gradientNote}
-        .allowEntity=${!!entity}
-        .allowAttribute=${!!entity}
+        .allowEntity=${!!entity?.color}
+        .allowAttribute=${!!entity?.attributes}
         .entityColor=${entity?.color ?? ''}
         .entityAttributes=${entity?.attributes}
         @value-changed=${(e: CustomEvent) => onChange(e.detail.value)}

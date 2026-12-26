@@ -587,10 +587,6 @@
     "text": "Close",
     "hash": "7d9eb7ac"
   },
-  "look-editor.mc-slider-look-editor.close-inspector": {
-    "text": "Close settings",
-    "hash": "0ccfef82"
-  },
   "look-editor.mc-slider-look-editor.colour-source-source": {
     "text": "Color source: {source}.",
     "hash": "7267e35b"
@@ -611,17 +607,9 @@
     "text": "Entity icon",
     "hash": "5fc2fad0"
   },
-  "look-editor.mc-slider-look-editor.falls-back-to-slider-colour-when-the": {
-    "text": "Falls back to Slider color when the light has no color.",
-    "hash": "cecf31a6"
-  },
   "look-editor.mc-slider-look-editor.fill": {
     "text": "Fill",
     "hash": "033955d4"
-  },
-  "look-editor.mc-slider-look-editor.following-the-light": {
-    "text": "Following the light",
-    "hash": "ccb7e397"
   },
   "look-editor.mc-slider-look-editor.gap-px": {
     "text": "Gap (px)",
@@ -679,17 +667,9 @@
     "text": "In your system settings, turn on reduced motion (Accessibility).",
     "hash": "d89cf4a3"
   },
-  "look-editor.mc-slider-look-editor.inspector": {
-    "text": "Look settings",
-    "hash": "8139cf4d"
-  },
   "look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": {
     "text": "Jinja templates work in each Label field, for example {example}",
     "hash": "55372044"
-  },
-  "look-editor.mc-slider-look-editor.keep-inspector-open": {
-    "text": "Keep settings open",
-    "hash": "23a9037e"
   },
   "look-editor.mc-slider-look-editor.label": {
     "text": "Label",
@@ -714,10 +694,6 @@
   "look-editor.mc-slider-look-editor.min-and-max-labels": {
     "text": "Min and max labels",
     "hash": "297de253"
-  },
-  "look-editor.mc-slider-look-editor.modified-only": {
-    "text": "Modified only",
-    "hash": "d5f0ab19"
   },
   "look-editor.mc-slider-look-editor.n-3": {
     "text": "{n, plural, one {# stop} other {# stops}}",
@@ -747,10 +723,6 @@
     "text": "None",
     "hash": "dc937b59"
   },
-  "look-editor.mc-slider-look-editor.none-modified": {
-    "text": "Nothing here differs from the default",
-    "hash": "75578f99"
-  },
   "look-editor.mc-slider-look-editor.on-a-mac-system-settings-accessibility": {
     "text": "On a Mac: System Settings, Accessibility, Display.",
     "hash": "2f5cbeb8"
@@ -759,14 +731,6 @@
     "text": "On iPad: Settings, Accessibility, Motion.",
     "hash": "268e3d86"
   },
-  "look-editor.mc-slider-look-editor.only-lights-have-a-colour-of-their-own": {
-    "text": "Only lights have a color of their own.",
-    "hash": "9e6189e7"
-  },
-  "look-editor.mc-slider-look-editor.pick-a-light-first": {
-    "text": "Pick a light first.",
-    "hash": "ffe624e6"
-  },
   "look-editor.mc-slider-look-editor.pill": {
     "text": "Pill",
     "hash": "9945c78b"
@@ -774,14 +738,6 @@
   "look-editor.mc-slider-look-editor.presets": {
     "text": "Presets",
     "hash": "954f93fe"
-  },
-  "look-editor.mc-slider-look-editor.preview-live": {
-    "text": "Preview live",
-    "hash": "0a50ff3d"
-  },
-  "look-editor.mc-slider-look-editor.preview-paused": {
-    "text": "Preview paused",
-    "hash": "580511c3"
   },
   "look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": {
     "text": "Replaces the stops with this many, spread from {min} to {max}.",
@@ -807,10 +763,6 @@
     "text": "Sends at most 4 changes a second. The final value always goes out when you let go. Off by default.",
     "hash": "629d26d6"
   },
-  "look-editor.mc-slider-look-editor.settings": {
-    "text": "Settings",
-    "hash": "74a883a0"
-  },
   "look-editor.mc-slider-look-editor.shape": {
     "text": "Shape",
     "hash": "e0e49270"
@@ -822,10 +774,6 @@
   "look-editor.mc-slider-look-editor.slider-colour": {
     "text": "Slider color",
     "hash": "fe395e28"
-  },
-  "look-editor.mc-slider-look-editor.slider-look": {
-    "text": "Slider look",
-    "hash": "1cbab1ed"
   },
   "look-editor.mc-slider-look-editor.slider-shape": {
     "text": "Slider shape",
@@ -867,9 +815,21 @@
     "text": "Stops",
     "hash": "877a8887"
   },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle": {
+    "text": "The drawing replaces the handle. The settings of the handle have no effect.",
+    "hash": "56b8dead"
+  },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-track": {
+    "text": "The drawing replaces the track. Corners, segments and blur have no effect.",
+    "hash": "0913e00f"
+  },
+  "look-editor.mc-slider-look-editor.the-fill-drawing-takes-the-place-of": {
+    "text": "The drawing replaces the segments.",
+    "hash": "9f8abf58"
+  },
   "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": {
-    "text": "The light's color, if that is on, or Slider color is where the fill starts. Gradient and Auto build on it.",
-    "hash": "9db6a711"
+    "text": "The fill starts in the Slider color, which can also follow the entity. Gradient and Auto build on it.",
+    "hash": "02fa3c4b"
   },
   "look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57": {
     "text": "The long side. The short side is 0.57 times that.",
@@ -947,14 +907,6 @@
     "text": "Update while dragging",
     "hash": "f7d07777"
   },
-  "look-editor.mc-slider-look-editor.use-own-colour": {
-    "text": "Use own color",
-    "hash": "b93e3261"
-  },
-  "look-editor.mc-slider-look-editor.use-the-light-s-colour": {
-    "text": "Use the light's color",
-    "hash": "91199ad5"
-  },
   "look-editor.mc-slider-look-editor.used-by-the-segmented-track-style": {
     "text": "Used by the Segmented track style.",
     "hash": "488e3532"
@@ -984,16 +936,60 @@
     "hash": "2f9609c5"
   },
   "look-editor.mc-slider-look-editor.your-own-look-started-from-name": {
-    "text": "Your own look, started from {name}",
-    "hash": "32176931"
+    "text": "Your own look, close to {name}",
+    "hash": "97f67c3b"
   },
   "look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so": {
     "text": "Your system has reduced motion on, so this look stays still.",
     "hash": "244c5d4f"
   },
-  "look-editor.mc-slider-look-editor.zoom": {
-    "text": "Zoom",
-    "hash": "509c517e"
+  "look-editor.my-sliders.could-not-open-name": {
+    "text": "Could not open {name}. Try again.",
+    "hash": "5a3d6959"
+  },
+  "look-editor.my-sliders.my-sliders": {
+    "text": "My sliders",
+    "hash": "20ec254c"
+  },
+  "look-editor.my-sliders.name-applied": {
+    "text": "{name} applied.",
+    "hash": "0b961537"
+  },
+  "look-editor.my-sliders.name-applied-own-colours-kept": {
+    "text": "{name} applied. This slider keeps its own colors.",
+    "hash": "72364a47"
+  },
+  "look-editor.my-sliders.name-is-already-applied": {
+    "text": "{name} is already applied.",
+    "hash": "b971c5f3"
+  },
+  "look-editor.my-sliders.name-is-no-longer-in-utils": {
+    "text": "{name} is no longer in Magic Card Utils.",
+    "hash": "4710b880"
+  },
+  "look-editor.own-drawings.drawing-removed": {
+    "text": "Drawing removed.",
+    "hash": "97faf7f9"
+  },
+  "look-editor.own-drawings.fill-drawing": {
+    "text": "Fill drawing",
+    "hash": "886f59a7"
+  },
+  "look-editor.own-drawings.handle-drawing": {
+    "text": "Handle drawing",
+    "hash": "23f89206"
+  },
+  "look-editor.own-drawings.remove": {
+    "text": "Remove",
+    "hash": "c3812fc4"
+  },
+  "look-editor.own-drawings.this-drawing-cannot-be-shown": {
+    "text": "This drawing cannot be shown, so the slider uses its normal part.",
+    "hash": "5c5578de"
+  },
+  "look-editor.own-drawings.track-drawing": {
+    "text": "Track drawing",
+    "hash": "156328ab"
   },
   "look-editor.presets.big-fill": {
     "text": "Big fill",

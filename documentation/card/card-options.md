@@ -37,6 +37,7 @@ Keys at the top level of the card. Back to [Card configuration](README.md).
 | `backdrop_filter` | A filter such as `blur(8px)` | none | Filter on what is behind the card. |
 | `box_shadow` | CSS `box-shadow` | none | Shadow of the card content. |
 | `card_height` | CSS length | auto | Minimum height of the card content. |
+| `content_position` | `top`, `center`, `spread` | `top` | Where the rows sit when the card is taller than its content. No effect on a pop-up. See [Home Assistant layout keys](#home-assistant-layout-keys). |
 | `overflow` | `visible`, `hidden`, `auto` | not set | Overflow of the card content. YAML only. |
 | `css` | CSS declarations | none | Extra CSS for the card content. See [Custom CSS](#custom-css). |
 | `hover` | Design values | none | Design values applied while the pointer is over the card. See [Hover](#hover). |
@@ -178,7 +179,17 @@ grid_options:
 
 These keys belong to one card on one dashboard, so they are never saved into a template or taken from one.
 
-In the sections view, a card without `grid_options` is 6 of the 12 columns wide and as tall as its content. The Layout tab can make it as narrow as 3 columns and as short as 1 row. When you give it a fixed number of rows, the card's background fills the whole cell and the content stays at the top. Content that doesn't fit is cut off, so make the card taller or the content smaller. A `card_height` larger than the cell still wins and lets the card overflow its cell.
+A new card from the card picker gets its starting size in `grid_options`: the full 12 columns when it has three or more columns next to each other or a graph, camera, video background, weather or forecast module, and 6 columns otherwise, with automatic height. Loading a template can change the size too: a card whose size equals the starting size for its present content gets the size that fits the template, also when you chose that size yourself. When the template is a pop-up, that size is removed instead, so the pop-up gets the full width. Every other size stays, and a card without `grid_options` never gets one this way.
+
+A pop-up card gets no starting size, because it takes the full width by itself. When you switch on Show as pop-up in the editor, a size that equals the starting size is removed. Switch it off again before you close the editor and the same size comes back.
+
+In the sections view, a card without `grid_options` is 6 of the 12 columns wide and as tall as its content. The Layout tab can make it as narrow as 3 columns and as short as 1 row. When you give it a fixed number of rows, the card's background fills the whole cell and the content sits at the top. A `card_height` larger than the cell still wins and lets the card overflow its cell.
+
+Content position in the card's Design tab (`content_position`) puts the content somewhere else in a card that is taller than it. Centre (`center`) puts the rows in the middle. Spread out (`spread`) puts the first row at the top, the last one at the bottom and divides the free space between the rows. A card that shows only one row gets it in the middle. Content that is too tall always starts at the top and is cut off at the bottom, so give the card more rows or set its height to automatic. The setting has no effect on a pop-up.
+
+On a card linked to a template, choosing Top stores `content_position: top`, so the card keeps its content at the top whatever the template says. Without a template, Top removes the key.
+
+In a masonry view, Home Assistant uses the height that each card reports to put the next card in the shortest column. It asks before the card is drawn, so Magic Card estimates the height from its config: a typical height for each kind of module, the tallest column of each row, and the space between and around them. A `card_height` in px is the minimum. Rows, columns and modules that you hid don't count, and neither do modules with `placement: background` or `placement: overlay`. A column that holds only such modules does take room on the card, so there the estimate is too low. Modules hidden by a display condition do count. While its template is loading, a linked card reports an average height, unless it stores rows of its own: then those count. Large font sizes, long texts and heights you set on a module are not part of the estimate, so the columns can still differ a little.
 
 A card in pop-up mode tells the sections view to give it a full-width, auto-height cell, which it then takes out of the layout. Your own `grid_options` win over that.
 

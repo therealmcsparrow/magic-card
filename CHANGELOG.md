@@ -4,6 +4,33 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
+## 2026.12.06-beta.1 (2026-12-26)
+
+A pre-release. The slider builder comes with Magic Card Utils 2026.12.5-beta.1. Everything else works with Magic Card Utils 2026.12.04 too.
+
+### Added
+-   **The entity colour in every module colour field.** On a module with an entity, the palette button is now also on the module's own colours: Icon colour of an icon or button, the bar, graph, gauge and separator colours, colour ranges, ring thresholds, and the main and accent colours of a drawing. Colour and pattern layers of the card backdrop have it too, for the layer's entity or the card's. In YAML, write `entity` or `entity 50%`. An entity without a state colour, such as a sensor, leaves a module colour at its normal default. Drawings are the exception: they use the text colour.
+-   Button modules have an Icon colour field in the General tab. A button that already has `icon_color` in its YAML did not use it before and now shows that colour.
+-   **Content position.** When a card is taller than its content, for example with a fixed number of rows in the sections view, the content can now sit in the centre or spread out over the height. Choose it under Layout in the Design tab of the card. It has no effect on a pop-up. Cards without the setting stay as they are.
+-   **New cards start at a size that fits.** In the sections view, a new card or ready-made look with three or more columns next to each other, or with a graph, camera, video, weather or forecast module, starts at the full width of the section. Other new cards start at half. A pop-up card gets no starting size, because it takes the full width by itself. Loading a template can change the size of a card whose size equals the starting size for its present content. Every other size stays as it is.
+-   **Your own drawings for a slider.** A slider can use your own SVG drawings for its track, fill and handle, in their own colours or in the slider colour. Pick a saved slider with drawings, or set them in YAML with `drawings`. The slider's Look shows each drawing with a Remove button. A drawing cannot have dashed lines or a clip path with more than one shape, and there is a limit on nested groups and on masks, because such drawings can freeze the browser. Magic Card does not check whether a drawing in its own colours stands out enough from the card, so look at it in light and dark mode. See [Drawings](documentation/modules/controls/slider.md#drawings).
+-   **Sliders in the Library.** Magic Card Utils has a Sliders part in its Library. You can make a slider there, change, copy, delete, import and export it. This needs a Magic Card Utils version with saved sliders. See [Slider builder](documentation/slider-builder/README.md).
+-   **My sliders.** The slider's Look has your saved sliders below the presets. Pick one and the card gets its own copy of the look and the drawings. The card keeps the colours it already has. Undo works as for a preset. See [My sliders](documentation/modules/controls/slider.md#my-sliders).
+
+### Changed
+-   **Use entity colour is no longer a separate switch.** Icon and button modules have the palette button in Icon colour instead, and a light slider has it in Slider colour. Cards with `use_entity_color` look the same and are not rewritten. The editor shows the key as the entity colour and takes it out when you pick another colour.
+-   **Slider presets and Reset look leave your colours alone.** Slider colour, Track colour and the entity colour stay as they are. The Neon preset only makes the slider pink when it has no colour of its own.
+-   **The slider's Look is a plain list again.** The preview stage and the settings drawer are gone, so every setting is directly in the General tab: Undo and Reset look, the presets, then Track and fill, Handle, Value display, Shape and Stops. The track styles, with their pictures, come first in Track and fill. The Use the light's colour switch is no longer in the list. A slider with `use_entity_color` in its YAML looks the same as before, and saved looks do not change.
+-   **Masonry views get the height of the card.** Home Assistant divides cards over the columns by their height, and Magic Card used to report only its number of rows: a card with one image counted as much as a card with one line of text. It now reports a height that fits its content, so the columns end up closer to the same height. Existing cards in masonry views can move to another column after this update. The cards themselves look the same, and sections views don't change.
+
+### Fixed
+-   A slider in a card linked to a template now shows its own colour when that card switches `use_entity_color` off and sets a Slider colour. Before, it showed the template's colour.
+-   On a card linked to a template, a slider keeps the look, colours and drawings you set or remove on that card. Before, the template's came back. Settings you did not change still follow the template. A linked card that already listed such a change as an override, but did not show it, shows it now. So a slider whose look you changed on a linked card in an earlier version can now show a mix of the card's look and the template's, or an older value of the template. Pick the look again to fix it, or use Re-sync to follow the template.
+-   **Undo of a slider look** stays available after a preset or Reset look, also in a card linked to a template, where it makes the slider follow the template again. For a slider inside a layout module, that layout module stays marked as changed. Before, Undo could disappear at once in Home Assistant.
+-   Drawings from the library follow the strength in a colour such as `entity 50%`. Before, they were solid. Now they are see-through, so a drawing that uses such a colour looks lighter.
+-   The line above the slider presets says which preset your own look is close to. Before, it said the look had started from that preset, also when it came from somewhere else.
+-   The Dutch editor and theme editor use one word, baan, for the track of a slider, gauge and ring.
+
 ## 2026.12.05 (2026-12-26)
 
 ### Added

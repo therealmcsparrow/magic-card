@@ -10,6 +10,7 @@ import type {
   DisplayConfig,
   EditorTab,
 } from '../../types';
+import { moduleEntityId } from '../../utils/entity-color';
 import { generateId } from '../../utils/id-generator';
 import type { SyncContext } from '../../utils/sync-path';
 import { renderActionGroups } from '../components/action-editor';
@@ -50,7 +51,7 @@ export function syncedOnChange(
 
 /** The module's entity for pickers: the effective one when the host passed a scope, else the config's. */
 export function entityFor(config: CardModule, scope?: EntitySourceInfo): string | undefined {
-  return scope ? scope.effective : config.entity;
+  return scope ? scope.effective : moduleEntityId(config);
 }
 
 export const renderDefaultActionsTab: ModuleTabRender = (config, hass, onChange, template, scope) => {

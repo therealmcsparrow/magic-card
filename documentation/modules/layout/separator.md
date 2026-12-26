@@ -16,7 +16,7 @@ A divider line between modules, horizontal or vertical.
 | --- | --- | --- | --- | --- |
 | Direction | `direction` | `horizontal`, `vertical` | `horizontal` | A line across the width, or a line along the height. |
 | Style | `separator_style` | `solid`, `dashed`, `dotted`, `none` | `solid` | Line style. `none` keeps the space without a line. |
-| Color | `separator_color` | colour | theme divider colour | Line colour. |
+| Color | `separator_color` | colour, or an [entity colour](../../design/entity-colours.md) | theme divider colour | Line colour. |
 | Width | `separator_width` | CSS size | `1px` | Line thickness. |
 
 A vertical separator is as tall as the space its container gives it, so it suits a [horizontal](horizontal.md) layout with `align: stretch`.

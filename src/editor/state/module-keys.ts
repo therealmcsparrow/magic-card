@@ -28,7 +28,7 @@ const KEYS = {
   bar: ['min', 'max', 'severity', ...NUMBER_FORMAT, 'bar_height', 'bar_color', 'bar_background', 'show_value', 'direction'],
   graphs: ['hours_to_show', 'points_per_hour', 'line_color', 'line_width', 'fill', 'fill_color', 'show_points', 'show_labels', 'height', ...NUMBER_FORMAT],
   camera: ['aspect_ratio', 'camera_view', 'refresh_interval', 'show_controls'],
-  button: ['label', 'icon', 'show_state', 'use_entity_icon', 'use_entity_color', 'button_style', ...NUMBER_FORMAT, ...ICON_FX],
+  button: ['label', 'icon', 'show_state', 'icon_color', 'use_entity_icon', 'use_entity_color', 'button_style', ...NUMBER_FORMAT, ...ICON_FX],
   slider: ['show_value', 'min', 'max', 'step', 'slider_color', 'track_color', 'direction', ...NUMBER_FORMAT, ...SLIDER_LOOK_KEYS],
   spinbox: ['min', 'max', 'step', ...NUMBER_FORMAT],
   dropdown: ['options'],

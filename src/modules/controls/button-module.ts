@@ -12,6 +12,7 @@ import { displayString, displayText } from '../../utils/display-text';
 import { t } from '../../card/i18n';
 import { lm } from '../../i18n/labels/mark';
 import { truncates } from '../../utils/button-parts';
+import { safeColor } from '../../utils/safe-css';
 
 class ButtonModule extends BaseMagicModule {
   readonly metadata: MagicModuleMetadata = {
@@ -48,7 +49,8 @@ class ButtonModule extends BaseMagicModule {
         icon || stateIcon(hass, c.entity, c.icon_on, c.icon_off)
         ? renderIcon({ ...iconFx, icon, entity: c.entity })
         : nothing;
-    const iconColor = c.use_entity_color && entity ? entityStateColor(entity) : undefined;
+    // use_entity_color > icon_color > the button's own colour (inherited)
+    const iconColor = (c.use_entity_color && entityStateColor(entity)) || safeColor(c.icon_color);
 
     // The wrapper is the interactive element (role button, actions, focus); the inner button is its look.
     return html`

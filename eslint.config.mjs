@@ -9,6 +9,7 @@ const REGISTERED_IMPORT_SITES = [
   'src/ui-kit/frame/ruler-gate.ts',
   'src/card/suggestions-loader.ts',
   'src/svg-image/anim-loader.ts',
+  'src/slider-look/drawings-loader.ts',
   'src/modules/lazy/controls-chunk.ts',
   'src/anim-studio/anim-chunk.ts',
   'src/card/flows-chunk.ts',

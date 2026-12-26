@@ -12,9 +12,34 @@ import { t } from '../i18n';
 interface Session {
   open: Set<string>;
   undo?: SliderModuleConfig;
-  /** The config the preset or reset produced; any other change (say a new entity) ends the Undo, so it cannot overwrite it. */
+  /** The config before and after the change that can be undone. Any other config (say a new entity) ends the Undo, so it cannot overwrite it. */
+  before?: string;
   after?: string;
+  /** `after` has come back: until then the host still draws with the old config, from then on that config is another change. */
+  arrived?: boolean;
 }
+
+/** A config as text, the same for any order of its settings: merging a template can change the order. */
+const print = (c: SliderModuleConfig): string =>
+  JSON.stringify(c, (_key, v: unknown) =>
+    v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v,
+  );
+
+/** Starts the Undo with `snap`, or ends it. */
+const setUndo = (s: Session, snap?: SliderModuleConfig): void => {
+  s.undo = snap;
+  s.before = snap && print(snap);
+  s.after = undefined;
+  s.arrived = false;
+};
+
+/** Ends the Undo when `c` is neither the config it was made for nor, while that is on its way, the one before. */
+const checkUndo = (s: Session, c: SliderModuleConfig): void => {
+  if (!s.undo || s.after === undefined) return;
+  const now = print(c);
+  if (now === s.after) s.arrived = true;
+  else if (s.arrived || now !== s.before) setUndo(s);
+};
 const sessions = new Map<string, Session>();
 const SESSION_CAP = 64;
 
@@ -93,7 +118,7 @@ export class SliderLookHost extends LitElement {
     if (!c) return html``;
     if (this._look === 'ready' && customElements.get(SLIDER_LOOK_EDITOR_TAG)) {
       const s = this._session;
-      if (s.undo && s.after !== undefined && s.after !== JSON.stringify(c)) s.undo = s.after = undefined;
+      checkUndo(s, c);
       body = html`<mc-slider-look-editor
         .config=${c}
         .hass=${this.hass}
@@ -107,13 +132,13 @@ export class SliderLookHost extends LitElement {
         }}
         .undo=${s.undo}
         .onUndoChange=${(snap: SliderModuleConfig | undefined) => {
-          s.undo = snap;
-          s.after = undefined;
+          setUndo(s, snap);
           this.requestUpdate();
         }}
         .onChange=${(next: SliderModuleConfig) => {
-          if (s.undo) s.after = JSON.stringify(next);
           this.onChange?.(next);
+          // after the call: on a linked card it adds the not_synced marks to `next`
+          if (s.undo) s.after = print(next);
         }}
       ></mc-slider-look-editor>`;
     } else if (this._look === 'failed') {
