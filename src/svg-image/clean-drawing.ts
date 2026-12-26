@@ -1,4 +1,4 @@
-import { DRAWING_MAX_MASKED, DRAWINGS_MAX_BYTES } from '../contracts/slider-drawings';
+import { DRAWING_MAX_MASKED, DRAWING_MAX_MASK_WORK, DRAWINGS_MAX_BYTES } from '../contracts/slider-drawings';
 import { MAX_IMAGE_BOX } from '../contracts/svg-image';
 import type { SvgCssResolve } from '../contracts/svg-safety';
 import { usableDrawings } from '../slider-look/drawings';
@@ -49,14 +49,10 @@ function withViewBox(text: string): { text: string } | { error: DrawingError } {
 }
 
 /**
- * Cleans an SVG file to a drawing: the image sanitiser's result without text elements, titles and text attributes, and
- * without dashes and masks and clip paths used inside another. The root has xmlns and a viewBox, and no width or height.
- * usableDrawings accepts every result. `removed` names what was taken out, as `element` or `element@attribute`; titles
- * and text attributes are not named.
- *
- * `css` turns style sheets and style attributes into plain attributes; without it a file loses the colours they set. The
- * caller gets it with `await loadSvgCss()` (src/svg-safety/css-loader.ts), which gives undefined when the chunk does not
- * load, and has to be listed in SVG_CSS_OPEN_SITES (src/contracts/svg-safety.ts).
+ * Cleans an SVG file to a drawing that usableDrawings accepts: no text, dashes, or masks and clip paths inside another.
+ * `removed` names what was taken out, as `element` or `element@attribute`, without titles and text attributes.
+ * `css` turns styles into attributes; without it a file loses their colours. It comes from loadSvgCss(), which gives
+ * undefined when its chunk does not load; a caller has to be listed in SVG_CSS_OPEN_SITES (src/contracts/svg-safety.ts).
  */
 export function cleanDrawing(markup: string, css?: SvgCssResolve): { svg: string; bytes: number; removed: string[] } | { error: DrawingError } {
   const options = { file: true, css };
@@ -90,7 +86,9 @@ export function cleanDrawing(markup: string, css?: SvgCssResolve): { svg: string
       removed.add(`${el.localName}@${a}`);
     }
   }
-  if (masked > DRAWING_MAX_MASKED) return { error: 'too_complex' };
+  const inside = root.querySelectorAll('mask *, clipPath *').length;
+  const clips = Array.from(root.querySelectorAll('clipPath'));
+  if (masked > DRAWING_MAX_MASKED || masked * inside > DRAWING_MAX_MASK_WORK || clips.some((c) => c.querySelectorAll('*').length > 1)) return { error: 'too_complex' };
   // the check for something to draw again, now without the text
   const { markup: svg, error } = sanitizeImage(serializeImage(root));
   if (error) return { error: error === 'empty' && hasText ? 'text' : error };

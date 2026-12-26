@@ -2,6 +2,7 @@ import {
   DRAWING_HANDLE_PX,
   DRAWING_MAX_DEPTH,
   DRAWING_MAX_MASKED,
+  DRAWING_MAX_MASK_WORK,
   DRAWINGS_MAX_BYTES,
   type DrawingPart,
   type SliderDrawing,
@@ -58,12 +59,14 @@ function attributesOf(text: string): Map<string, string> | undefined {
 /**
  * True for one well-formed <svg> of known tags and plain values, with nothing between the tags. A mask or clip path may
  * not use another: the browser draws the inner one again for every use, so a short text could take minutes. For the same
- * reason it has at most DRAWING_MAX_MASKED uses of them and DRAWING_MAX_DEPTH elements inside one another.
+ * reason the DRAWING_MAX_ limits hold, and a clip path has one element: two detailed ones can hang the browser.
  */
 function plainSvg(svg: string): boolean {
   const open: string[] = [];
   let at = 0;
   let masked = 0;
+  let inside = 0;
+  let clipped = false;
   do {
     const first = at === 0;
     TAG_RE.lastIndex = at;
@@ -77,12 +80,17 @@ function plainSvg(svg: string): boolean {
     }
     const a = DRAWING_ELEMENTS.has(name) ? attributesOf(attrs) : undefined;
     if (!a || (first && !(name === 'svg' && a.has('xmlns') && viewBoxOk(a.get('viewBox'))))) return false;
+    const clip = open.includes('clipPath');
+    const masking = clip || open.includes('mask');
+    if (clip && clipped) return false;
+    clipped = clip;
+    if (masking) inside++;
     for (const use of ['mask', 'clip-path']) {
-      if (a.has(use) && (++masked > DRAWING_MAX_MASKED || [name, ...open].some((n) => n === 'mask' || n === 'clipPath'))) return false;
+      if (a.has(use) && (++masked > DRAWING_MAX_MASKED || masking || name === 'mask' || name === 'clipPath')) return false;
     }
     if (!empty && open.push(name) > DRAWING_MAX_DEPTH) return false;
   } while (open.length);
-  return /^[ \t\r\n]*$/.test(svg.slice(at));
+  return masked * inside <= DRAWING_MAX_MASK_WORK && /^[ \t\r\n]*$/.test(svg.slice(at));
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -119,11 +127,9 @@ export function usableDrawings(v: unknown): SliderDrawings | undefined {
 }
 
 /**
- * A drawing as a data URL for an img source or a quoted CSS url(). Expects text that passed usableDrawings; for text that
- * does not start with the root or cannot be encoded the result is empty. The root loses its width, height, x and y, so
- * the viewBox alone decides and the drawing takes any size and stays in place; `stretch` gives the root preserveAspectRatio="none". `turn` is
- * for a track or fill: true puts the drawing in a root of its own that shows it a quarter turned, its left side at the
- * bottom, and with true or false the root loses its own preserveAspectRatio, because "none" would stretch a repeated drawing.
+ * A drawing that passed usableDrawings as a data URL; empty when it cannot be made. The root loses its width, height, x
+ * and y, so the drawing takes any size. `stretch` gives the root preserveAspectRatio="none". `turn` is for a track or
+ * fill: true shows it a quarter turned, its left side at the bottom; both values take off its own preserveAspectRatio.
  */
 export function drawingUrl(svg: string, stretch: boolean, turn?: boolean): string {
   if (!/^\s*<svg/.test(svg)) return '';

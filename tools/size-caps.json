@@ -40,7 +40,7 @@
       },
       {
         "id": "stage-4",
-        "cap": 77437,
+        "cap": 77510,
         "target": 61440,
         "landed_commit": "774abb6",
         "measured": 75499
@@ -48,7 +48,7 @@
     ],
     "br": {
       "quality": 11,
-      "cap": 66015,
+      "cap": 66101,
       "measured": 64507
     }
   },
@@ -1627,16 +1627,16 @@
       "to": 65634
     },
     {
-      "id": "entry-stage4-76800-to-77437",
+      "id": "entry-stage4-76800-to-77510",
       "field": "/entry/stages/3/cap",
       "from": 76800,
-      "to": 77437
+      "to": 77510
     },
     {
-      "id": "entry-br-cap-65634-to-66015",
+      "id": "entry-br-cap-65634-to-66101",
       "field": "/entry/br/cap",
       "from": 65634,
-      "to": 66015
+      "to": 66101
     },
     {
       "id": "slider-look-raw-27648-to-27685",
