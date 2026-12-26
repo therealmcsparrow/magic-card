@@ -7,6 +7,7 @@ import {
   renderAttributeField,
   renderSegField,
   renderIconField,
+  renderColorField,
 } from '../../../utils/form-utils';
 import { defaultButtonActions } from '../../../utils/entity-control';
 import { entityIcon } from '../../../utils/entity-icon';
@@ -14,6 +15,7 @@ import { renderIconFxEditor } from '../../components/icon-fx-editor';
 import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { colourSync, entityOption, pickColour, shownColour } from '../../entity-colour-field';
 import { jinjaHelp } from '../../components/jinja-hint';
 import { attributeCaption, renderEntitySourceField, withEntityKey } from '../../components/entity-source';
 
@@ -34,6 +36,7 @@ export const buttonEditor: ModuleEditor = {
     const syncCtx = buildSyncContext(config, template);
     const c = config as ButtonModuleConfig;
     const eid = entityFor(c, scope);
+    const at = { ...c, entity: eid };
     return html`
       <div class="mc-tab-content">
         ${renderEntitySourceField(t('card-editor.button-editor.entity'), c, onChange, hass, scope, { syncCtx, write: (m, e) => withEntity(m, e, eid) })}
@@ -51,10 +54,7 @@ export const buttonEditor: ModuleEditor = {
           allowStateIcons: !!eid,
           syncCtx,
         })}
-        ${eid
-          ? renderToggleField(t('card-editor.button-editor.use-entity-colour'), c.use_entity_color, (v) => onChange({ ...c, use_entity_color: v }), 'use_entity_color', syncCtx,
-            t("card-editor.button-editor.colours-the-icon-like-home-assistant"))
-          : nothing}
+        ${renderColorField(t('card-editor.button-editor.icon-colour'), shownColour(at, 'icon_color'), (v) => onChange(pickColour(c, 'icon_color', v, !!template, eid)), 'icon_color', colourSync(syncCtx, c.type, 'icon_color'), '', '', entityOption(at, hass))}
         ${renderSegField(
           t('card-editor.button-editor.button-style'),
           c.button_style,

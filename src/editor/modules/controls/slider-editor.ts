@@ -10,9 +10,9 @@ import {
   renderFieldHint,
 } from '../../../utils/form-utils';
 import { numericControl } from '../../../utils/entity-control';
-import { entityStateColor } from '../../../utils/entity-color';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { colourSync, entityOption, pickColour, shownColour } from '../../entity-colour-field';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
 import { renderNumberFormatFields } from '../../components/number-format-fields';
 import '../../components/slider-look-host';
@@ -27,7 +27,9 @@ export const sliderEditor: ModuleEditor = {
     const c = config as SliderModuleConfig;
     const eid = entityFor(c, scope);
     const stateObj = eid ? hass?.states[eid] : undefined;
-    const paint = { color: entityStateColor(stateObj) ?? 'currentColor', attributes: stateObj?.attributes };
+    const at = { ...c, entity: eid };
+    const option = entityOption(at, hass);
+    const paint = option && { ...option, attributes: stateObj?.attributes ?? {} };
     const own = stateObj ? numericControl(hass, stateObj, c.attribute) : undefined;
     return html`
       <div class="mc-tab-content">
@@ -54,12 +56,7 @@ export const sliderEditor: ModuleEditor = {
           'direction',
           syncCtx,
         )}
-        ${c.use_entity_color
-          ? html`<div class="mc-field">
-              <div class="field-head"><span class="lbl">${t('card-editor.slider-editor.slider-colour')}</span></div>
-              <p class="help">${t('card-editor.slider-editor.following-the-light')} <button type="button" class="btn sm ghost" @click=${() => onChange({ ...c, use_entity_color: undefined })}>${t('card-editor.slider-editor.use-own-colour')}</button></p>
-            </div>`
-          : renderColorField(t('card-editor.slider-editor.slider-colour'), c.slider_color, (v) => onChange({ ...c, slider_color: v || undefined }), 'slider_color', syncCtx, '', '', paint)}
+        ${renderColorField(t('card-editor.slider-editor.slider-colour'), shownColour(at, 'slider_color'), (v) => onChange(pickColour(c, 'slider_color', v, !!template, eid)), 'slider_color', colourSync(syncCtx, c.type, 'slider_color'), '', '', paint)}
         ${renderColorField(t('card-editor.slider-editor.track-colour'), c.track_color, (v) => onChange({ ...c, track_color: v || undefined }), 'track_color', syncCtx, '', '', paint)}
         <mc-slider-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: SliderModuleConfig) => onChange(next)}></mc-slider-look-host>
       </div>

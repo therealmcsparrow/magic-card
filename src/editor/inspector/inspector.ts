@@ -42,6 +42,7 @@ import {
   slotSelection,
   selectionToPath,
 } from '../studio/selection';
+import { syncedKeys } from '../entity-colour-field';
 import { toggleNotSynced, wrapOnChangeWithSync } from '../state/template-sync';
 import { entityStats, resolveEntitySource } from '../entity-source';
 import { childListKey } from '../../utils/module-path';
@@ -331,7 +332,7 @@ export class Inspector extends LitElement {
         const mod = this._module(sel);
         if (!mod) return;
         sm.updateModule(sel.row, sel.col, sel.module, {
-          not_synced: toggleNotSynced(mod.not_synced as string[] | undefined, propertyPath, synced),
+          not_synced: syncedKeys(mod.type, propertyPath).reduce((list, key) => toggleNotSynced(list, key, synced), (mod.not_synced ?? []) as string[]),
         }, sel.child);
         break;
       }

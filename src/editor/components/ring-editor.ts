@@ -311,6 +311,7 @@ export class RingEditor extends LitElement {
         min: timer ? 0 : bound(r.min, RING_DEFAULTS.min),
         max: timer ? 100 : bound(r.max, RING_DEFAULTS.max),
         help: timer ? t('card-editor.ring-editor.ring-colour-from-this-remaining-up') : t('card-editor.ring-editor.ring-colour-from-this-value-up-overrides'),
+        entity: this.allowEntityColor ? { color: this.entityColor || 'currentColor' } : undefined,
       })}
     `;
   }

@@ -112,6 +112,8 @@ For pictures that change with state, the editor adds this note: "Pictures change
 | `pattern` | `pattern`, `color`, `size`, `thickness` | `pattern` is `dots`, `grid`, `lines`, `diagonal` or `checks`. `size` is the cell, 4 to 64 px. `thickness` is the line width, or the dot size for `dots` and `checks`, 1 to 8 px. |
 | `color` | `color` | Any CSS colour. |
 
+The `color` of a pattern or colour layer also takes `entity` and `entity N%`: the state colour of the layer's `entity`, or of the card's when the layer has none. See [Entity colours](entity-colours.md).
+
 Patterns are drawn with CSS gradients, so they need no image.
 
 ### Pan and zoom

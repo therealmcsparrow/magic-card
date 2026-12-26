@@ -5,6 +5,7 @@ import { renderTextField, renderToggleField, renderAttributeField, renderSelectF
 import { cssAspectRatio } from '../../../utils/aspect-ratio';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { entityOption } from '../../entity-colour-field';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
 import { applyKeys, withImageTools } from '../../image-tools-loader';
 
@@ -29,7 +30,7 @@ export const imageEditor: ModuleEditor = {
         ${eid && c.attribute ? renderFieldHint(t('card-editor.image-editor.the-attribute-holds-the-image-url-it')) : nothing}
         ${withImageTools(
           () => html`<div class="mc-field">
-            <mc-library-image-field .hass=${hass} .value=${c.image ?? ''} .module=${c} .hideSource=${plain} .label=${t('card-editor.image-editor.image')} @image-change=${(e: CustomEvent<{ keys: Record<string, unknown> }>) => onChange(applyKeys(c, e.detail.keys))}></mc-library-image-field>
+            <mc-library-image-field .hass=${hass} .value=${c.image ?? ''} .module=${c} .entity=${eid} .entityColor=${entityOption({ ...c, entity: eid }, hass)?.color ?? ''} .hideSource=${plain} .label=${t('card-editor.image-editor.image')} @image-change=${(e: CustomEvent<{ keys: Record<string, unknown> }>) => onChange(applyKeys(c, e.detail.keys))}></mc-library-image-field>
             ${syncCtx ? renderSyncMark('image', syncCtx) : nothing}
           </div>`,
           () => (plain ? html`` : renderMediaField(t('card-editor.image-editor.image-url'), c.image, (v) => onChange({ ...c, image: v }), hass, 'image', 'image', syncCtx)),

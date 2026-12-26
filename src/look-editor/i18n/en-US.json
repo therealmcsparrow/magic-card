@@ -816,8 +816,8 @@
     "hash": "877a8887"
   },
   "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": {
-    "text": "The light's color, if that is on, or Slider color is where the fill starts. Gradient and Auto build on it.",
-    "hash": "9db6a711"
+    "text": "The fill starts in the Slider color, which can also follow the entity. Gradient and Auto build on it.",
+    "hash": "02fa3c4b"
   },
   "look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57": {
     "text": "The long side. The short side is 0.57 times that.",

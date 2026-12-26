@@ -6,7 +6,12 @@ Magic Card uses calendar versions: year, month and a release number within the m
 
 ## Unreleased
 
+### Added
+-   **The entity colour in every module colour field.** On a module with an entity, the palette button is now also on the module's own colours: Icon colour of an icon or button, the bar, graph, gauge and separator colours, colour ranges, ring thresholds, and the main and accent colours of a drawing. Colour and pattern layers of the card backdrop have it too, for the layer's entity or the card's. In YAML, write `entity` or `entity 50%`. An entity without a state colour, such as a sensor, leaves a module colour at its normal default.
+-   Button modules have an Icon colour field in the General tab.
+
 ### Changed
+-   **Use entity colour is no longer a separate switch.** Icon and button modules have the palette button in Icon colour instead, and a light slider has it in Slider colour. Cards with `use_entity_color` look the same and are not rewritten. The editor shows the key as the entity colour and takes it out when you pick another colour.
 -   **The slider's Look is a plain list again.** The preview stage and the settings drawer are gone, so every setting is directly in the General tab: Undo and Reset look, the presets, then Track and fill, Handle, Value display, Shape and Stops. The track styles, with their pictures, come first in Track and fill. The Use the light's colour switch is no longer in the list. A slider with `use_entity_color` in its YAML looks the same as before, and saved looks do not change.
 
 ## 2026.12.05 (2026-12-26)

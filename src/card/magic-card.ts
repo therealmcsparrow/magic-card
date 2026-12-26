@@ -569,7 +569,7 @@ export class MagicCard extends LitElement {
   private static entityCard(entity?: string): MagicCardConfig {
     const modules = entity
       ? [
-          { id: generateId('icon'), type: 'icon', use_entity_icon: true, use_entity_color: true, size: '40px' },
+          { id: generateId('icon'), type: 'icon', use_entity_icon: true, icon_color: 'entity', size: '40px' },
           { id: generateId('info'), type: 'info' },
         ]
       : [{ id: generateId('text'), type: 'text', text: 'Welcome to Magic Card' }];

@@ -531,10 +531,6 @@
     "text": "Button style",
     "hash": "49ec8edb"
   },
-  "card-editor.button-editor.colours-the-icon-like-home-assistant": {
-    "text": "Colors the icon like Home Assistant does for this entity's state.",
-    "hash": "d2d5e1aa"
-  },
   "card-editor.button-editor.default": {
     "text": "Default",
     "hash": "21b111cb"
@@ -550,6 +546,10 @@
   "card-editor.button-editor.icon": {
     "text": "Icon",
     "hash": "a35abcd6"
+  },
+  "card-editor.button-editor.icon-colour": {
+    "text": "Icon color",
+    "hash": "691d6a25"
   },
   "card-editor.button-editor.icon-only": {
     "text": "Icon only",
@@ -570,10 +570,6 @@
   "card-editor.button-editor.shows-the-entity-s-state-or-the": {
     "text": "Shows the entity's state (or the attribute picked below) next to the label.",
     "hash": "d4d96d74"
-  },
-  "card-editor.button-editor.use-entity-colour": {
-    "text": "Use entity color",
-    "hash": "022a2a4b"
   },
   "card-editor.button-editor.use-entity-icon": {
     "text": "Use entity icon",
@@ -3147,10 +3143,6 @@
     "text": "Stretch",
     "hash": "a33fbcf8"
   },
-  "card-editor.icon-editor.colours-the-icon-like-home-assistant": {
-    "text": "Colors the icon like Home Assistant does for this entity's state.",
-    "hash": "d2d5e1aa"
-  },
   "card-editor.icon-editor.entity": {
     "text": "Entity",
     "hash": "2ed3bb60"
@@ -3170,14 +3162,6 @@
   "card-editor.icon-editor.the-icon-uses-this-gradient-as-its-fill": {
     "text": "The icon uses this gradient as its fill. Older tablets show the first color.",
     "hash": "fa589e62"
-  },
-  "card-editor.icon-editor.use-entity-colour": {
-    "text": "Use entity color",
-    "hash": "022a2a4b"
-  },
-  "card-editor.icon-editor.use-entity-colour-wins-while-the-entity": {
-    "text": "Use entity color wins while the entity has a state color; this color applies otherwise.",
-    "hash": "e48ef615"
   },
   "card-editor.icon-editor.use-entity-icon": {
     "text": "Use entity icon",
@@ -5639,10 +5623,6 @@
     "text": "Entity",
     "hash": "2ed3bb60"
   },
-  "card-editor.slider-editor.following-the-light": {
-    "text": "Following the light",
-    "hash": "ccb7e397"
-  },
   "card-editor.slider-editor.horizontal": {
     "text": "Horizontal",
     "hash": "0abba441"
@@ -5678,10 +5658,6 @@
   "card-editor.slider-editor.track-colour": {
     "text": "Track color",
     "hash": "35fa3b90"
-  },
-  "card-editor.slider-editor.use-own-colour": {
-    "text": "Use own color",
-    "hash": "b93e3261"
   },
   "card-editor.slider-editor.vertical": {
     "text": "Vertical",

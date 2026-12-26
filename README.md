@@ -332,7 +332,7 @@ Every module accepts `entity` where it makes sense, plus `design`, `actions` and
 | `type` | What it does | Key options |
 | --- | --- | --- |
 | `text` | Static text, a template or an entity value | `text`, `use_template` (Jinja in `text`), `use_entity`, `entity`, `attribute`, `entity_display` (`state`, `name`, `name_state`), `decimals`, `min_digits` |
-| `icon` | An icon | `icon`, `size`, `icon_color`, `use_entity_icon`, `use_entity_color`, `entity` |
+| `icon` | An icon | `icon`, `size`, `icon_color`, `use_entity_icon`, `entity` |
 | `info` | Name, state and unit of an entity | `entity`, `attribute`, `show_name`, `show_state`, `show_unit`, `decimals`, `min_digits`, `show_icon`, `icon`, `prefix`, `suffix`, `secondary_info` (an attribute name, or `last-changed` to show when the entity last changed, as Home Assistant's relative time) |
 | `image` | An image from a URL, media or an entity | `image`, `entity`, `entity_picture`, `attribute`, `aspect_ratio` (`16:9`, `1.5`, `56.25%`), `fit` (`contain`, `cover`, `fill`, `none`) |
 | `markdown` | Markdown with templates | `content`, `entity`, `attribute` |
@@ -344,7 +344,7 @@ Every module accepts `entity` where it makes sense, plus `design`, `actions` and
 
 | `type` | What it does | Key options |
 | --- | --- | --- |
-| `button` | A button that runs its actions | `label`, `icon`, `entity`, `use_entity_icon`, `use_entity_color`, `show_state`, `attribute`, `decimals`, `min_digits`, `button_style` (`default`, `outline`, `flat`, `icon-only`). Design keys for the icon and text: `icon_position`, `content_align`, `content_vertical_align`, `icon_size`, `icon_gap`, `icon_color`, `icon_background`, `icon_background_shape`, `label_overflow`, `label_color`, `label_font_family`, `label_font_size`, `label_font_weight`, `label_text_transform`, `state_position`, `state_color`, `state_font_size` (see [Button](documentation/modules/controls/button.md#icon-and-text)) |
+| `button` | A button that runs its actions | `label`, `icon`, `icon_color`, `entity`, `use_entity_icon`, `show_state`, `attribute`, `decimals`, `min_digits`, `button_style` (`default`, `outline`, `flat`, `icon-only`). Design keys for the icon and text: `icon_position`, `content_align`, `content_vertical_align`, `icon_size`, `icon_gap`, `icon_color`, `icon_background`, `icon_background_shape`, `label_overflow`, `label_color`, `label_font_family`, `label_font_size`, `label_font_weight`, `label_text_transform`, `state_position`, `state_color`, `state_font_size` (see [Button](documentation/modules/controls/button.md#icon-and-text)) |
 | `slider` | Sets a number, a light brightness and similar | `entity`, `attribute`, `min`, `max`, `step`, `show_value`, `decimals`, `min_digits`, `slider_color`, `track_color`, `direction` |
 | `spinbox` | Plus and minus buttons for a number | `entity`, `attribute`, `min`, `max`, `step`, `decimals`, `min_digits` |
 | `dropdown` | Select from options | `entity`, `attribute`, `options` (a list of `{label, value}` or plain strings; empty uses the entity's own options) |
@@ -403,7 +403,7 @@ Border length. `border_length` (`%` or `px`; a bare number is `%`) shortens each
 
 Per-side values. Margin, padding and border radius edit all four sides (or corners), each with its own unit (`px`, `em`, `rem`, `%`, `vw`, `vh`). A link button keeps the sides equal. Different sides are stored as keys such as `padding_top`, `padding_left` and `border_top_left_radius`, which override the shorthand.
 
-Entity colour. In a colour field (`color`, `background_color`, `border_color`, `outline_color`, animation colours, ring colours) the value `entity` uses the colour Home Assistant gives the module's entity in its current state (a light's own colour when it is on). `entity 20%` is the same colour at 20% opacity. This works for the domains Home Assistant colours by state (light, switch, climate, cover and so on). Sensors have no state colour. `background` is a plain text property, so use `background_color` for an entity colour.
+Entity colour. In a colour field (`color`, `background_color`, `border_color`, `outline_color`, animation colours, ring colours, and a module's own colours such as `icon_color`, `bar_color` and `line_color`) the value `entity` uses the colour Home Assistant gives the module's entity in its current state (a light's own colour when it is on). `entity 20%` is the same colour at 20% opacity. This works for the domains Home Assistant colours by state (light, switch, climate, cover and so on). Sensors have no state colour. `background` is a plain text property, so use `background_color` for an entity colour.
 
 Reset, copy and paste. Each field has a reset button, each group a button that clears its values, and the top of the tab has Copy design and Paste design (replace or merge).
 
@@ -1010,7 +1010,7 @@ rows:
             entity: light.desk
             label: Desk lamp
             use_entity_icon: true
-            use_entity_color: true
+            icon_color: entity
             actions:
               tap_action:
                 action: toggle

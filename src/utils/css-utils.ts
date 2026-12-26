@@ -62,8 +62,8 @@ export function designUsesEntityColor(design: DesignConfig | undefined): boolean
   if (!design) return false;
   const rec = design as Record<string, unknown>;
   if (COLOR_KEYS.some((k) => entityList(rec[k]))) return true;
-  if (Array.isArray(rec.animations) && rec.animations.some((a) => isEntityColor(a?.color))) return true;
   const ring = rec.ring as Record<string, unknown> | undefined;
+  if ([rec.animations, ring?.thresholds].some((list) => Array.isArray(list) && list.some((a) => isEntityColor(a?.color)))) return true;
   if (ring && (isEntityColor(ring.color) || isEntityColor(ring.track_color))) return true;
   if (rec.hover && designUsesEntityColor(rec.hover as DesignConfig)) return true;
   return Array.isArray(rec.conditional) && rec.conditional.some((r) => designUsesEntityColor(r?.design));

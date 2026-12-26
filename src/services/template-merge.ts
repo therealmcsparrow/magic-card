@@ -252,6 +252,9 @@ export function mergeTemplateWithOverrides(
               delete (mod as Record<string, unknown>)[key];
             }
           }
+          // A slider that stopped following the light here shows this card's colour, not the template's.
+          const own = localMod as { use_entity_color?: boolean; slider_color?: string };
+          if (own.use_entity_color === false && modNotSynced.has('slider_color')) (mod as typeof own).slider_color = own.slider_color;
           // Layout children: the whole child list is one override (edits of any child mark it)
           const listKey = childListKey(mod);
           if (listKey && modNotSynced.has(listKey) && (localMod as Record<string, unknown>)[listKey] !== undefined) {

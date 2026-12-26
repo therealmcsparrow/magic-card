@@ -19,8 +19,8 @@ A progress bar that fills between a minimum and a maximum, with optional colour 
 | Min | `min` | number | `0` | Value of an empty bar. |
 | Max | `max` | number | `100` | Value of a full bar. |
 | Bar height | `bar_height` | CSS size | `8px` | Thickness of the track. For a vertical bar this is its width. |
-| Bar color | `bar_color` | colour | theme primary colour | Fill colour, below the first colour range. |
-| Bar background | `bar_background` | colour | theme divider colour | Track colour. |
+| Bar color | `bar_color` | colour, or an entity colour | theme primary colour | Fill colour, below the first colour range. |
+| Bar background | `bar_background` | colour, or an entity colour | theme divider colour | Track colour. |
 | Color ranges | `severity` | list of `{ from, color }` | none | Fill colour by value, see below. |
 | Show value | `show_value` | boolean | `true` | Shows the value as text. `false` hides it. |
 | Decimals | `decimals` | 0 to 6 | the entity's display precision | Rounds the shown value. Only in the editor while Show value is on. |
@@ -41,6 +41,8 @@ A progress bar that fills between a minimum and a maximum, with optional colour 
 `severity` is a list of ranges. The range with the highest `from` at or below the value gives the fill colour. Ranges see the clamped value, so a value past max keeps the colour of the top range. Older configs may have a `to` on a range: the range then stops applying above that value. The editor keeps such a `to` and notes it.
 
 In the editor, Color ranges is a list with From and Color per range, a delete button and Add range.
+
+With an entity, Bar color, Bar background and the range colours also take its state colour (`entity`, `entity 50%`). See [Entity colours](../../design/entity-colours.md).
 
 ## Example
 

@@ -2,13 +2,14 @@ import { html } from 'lit';
 import type { ModuleEditor } from '../../../contracts/module-editor';
 import type { SeparatorModuleConfig } from '../../../types';
 import { renderUnitField, renderSelectField, renderColorField } from '../../../utils/form-utils';
-import { buildSyncContext } from '../base-editor';
+import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { entityOption } from '../../entity-colour-field';
 
 export const separatorEditor: ModuleEditor = {
   type: 'separator',
   tabs: ['general', 'conditions', 'design'],
-  general(config, _hass, onChange, template) {
+  general(config, hass, onChange, template, scope) {
     const syncCtx = buildSyncContext(config, template);
     const c = config as SeparatorModuleConfig;
     return html`
@@ -23,7 +24,7 @@ export const separatorEditor: ModuleEditor = {
           { label: t('card-editor.separator-editor.dotted'), value: 'dotted' },
           { label: t('card-editor.separator-editor.none'), value: 'none' },
         ], (v) => onChange({ ...c, separator_style: v as SeparatorModuleConfig['separator_style'] }), 'separator_style', syncCtx)}
-        ${renderColorField(t('card-editor.separator-editor.colour'), c.separator_color, (v) => onChange({ ...c, separator_color: v }), 'separator_color', syncCtx)}
+        ${renderColorField(t('card-editor.separator-editor.colour'), c.separator_color, (v) => onChange({ ...c, separator_color: v }), 'separator_color', syncCtx, '', '', entityOption({ ...c, entity: entityFor(c, scope) }, hass))}
         ${renderUnitField(t('card-editor.separator-editor.width'), c.separator_width, (v) => onChange({ ...c, separator_width: v || undefined }), 'separator_width', syncCtx, '1')}
       </div>
     `;

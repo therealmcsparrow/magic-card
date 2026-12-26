@@ -65,7 +65,7 @@ The `type` is missing or misspelled. Types are lower case with dashes: `slider-l
 -   A theme colour needs `var()`: `var(--primary-color)`, not `primary-color`.
 -   `entity` only works in colour fields of a module with an entity in a coloured domain (light, switch, climate and others). A sensor has no state colour. On rows, columns and the card, `entity` is the text colour. See [Entity colour](value-syntax.md#entity-colour).
 -   `background` is a plain CSS property. `entity` is read in `background_color`.
--   Module keys like `icon_color` and `bar_color` do not take `entity`. Use `use_entity_color: true` on icon and button modules.
+-   `use_entity_color: true` on an icon, button or light slider wins over `icon_color` or `slider_color`. Remove it to see the colour you set.
 -   Ring, flow, animation and icon colours reject anything that is not a colour (`url()`, a typo). The default colour is used instead.
 
 ## Part of a line disappears

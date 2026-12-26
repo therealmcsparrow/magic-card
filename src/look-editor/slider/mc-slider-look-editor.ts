@@ -11,7 +11,7 @@ import { field, switchRow } from '../../ui-kit/templates/field';
 import { seg } from '../../ui-kit/templates/choice';
 import { notice } from '../../ui-kit/templates/status';
 import { numericControl } from '../../utils/entity-control';
-import { entityStateColor } from '../../utils/entity-color';
+import { entityStateColor, moduleEntityId } from '../../utils/entity-color';
 import { motionState, onMotionChange } from '../../utils/motion-gate';
 import { t } from '../i18n';
 import { SLIDER_PRESETS, TRACK_TILES } from './presets';
@@ -312,11 +312,12 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   }
 
   private _color(key: string, label: string): TemplateResult {
+    const entity = !!(this.entity ?? moduleEntityId(this._c));
     const v = ((this._c as Bag)[key] as string | undefined) ?? '';
     return this._fieldOf(
       key,
       label,
-      html`<mc-color-picker id=${`sl-${key}`} .value=${v} .label=${label} allowEntity allowAttribute .entityColor=${entityStateColor(this._stateObj) ?? 'currentColor'} .entityAttributes=${this._stateObj?.attributes} @value-changed=${(e: CustomEvent<{ value: string }>) => this._set({ [key]: e.detail.value || undefined })}></mc-color-picker>`,
+      html`<mc-color-picker id=${`sl-${key}`} .value=${v} .label=${label} .allowEntity=${entity} .allowAttribute=${entity} .entityColor=${entityStateColor(this._stateObj) ?? 'currentColor'} .entityAttributes=${this._stateObj?.attributes} @value-changed=${(e: CustomEvent<{ value: string }>) => this._set({ [key]: e.detail.value || undefined })}></mc-color-picker>`,
     );
   }
 

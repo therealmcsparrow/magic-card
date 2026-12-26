@@ -18,10 +18,10 @@ A line graph of an entity's history, with an optional label line under it.
 | Attribute | `attribute` | attribute name | none | Graphs this attribute instead of the state. |
 | Hours to show | `hours_to_show` | 1 to 168 | `24` | The period shown. |
 | Points per hour | `points_per_hour` | 0.1 to 60, or empty | every change | Values are averaged per period: 2 is one point per 30 minutes. Empty draws every recorded change. |
-| Line color | `line_color` | colour | theme primary colour | Line colour. |
+| Line color | `line_color` | colour, or an [entity colour](../../design/entity-colours.md) | theme primary colour | Line colour. |
 | Line width | `line_width` | 1 to 10 | `2` | Line width in pixels. |
 | Fill | `fill` | boolean | `true` | Fills the area under the line. `false` draws the line alone. |
-| Fill color | `fill_color` | colour | theme primary colour | Fill colour, drawn at 15% opacity. Only in the editor while Fill is on. |
+| Fill color | `fill_color` | colour, or an entity colour | theme primary colour | Fill colour, drawn at 15% opacity. Only in the editor while Fill is on. |
 | Show points | `show_points` | boolean | `false` | Draws a dot on each point. |
 | Show labels | `show_labels` | boolean | `true` | A line under the graph with the name (and attribute), the current value and the period, for example `21.5 °C · 24h`. |
 | Decimals | `decimals` | 0 to 6 | the entity's display precision | Rounds the current value in the label line. See [Number format](../../yaml/value-syntax.md#number-format). |

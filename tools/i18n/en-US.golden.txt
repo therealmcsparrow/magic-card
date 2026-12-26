@@ -26,8 +26,7 @@ card-editor	card-editor.bar-editor.bar-colour	Bar color
 card-editor	card-editor.bar-editor.colour-ranges	Color ranges
 card-editor	card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest	The bar takes the color of the highest range at or below the value; the bar color applies below the first range.
 card-editor	card-editor.bg-layers-model.colour	Color
-card-editor	card-editor.button-editor.colours-the-icon-like-home-assistant	Colors the icon like Home Assistant does for this entity's state.
-card-editor	card-editor.button-editor.use-entity-colour	Use entity color
+card-editor	card-editor.button-editor.icon-colour	Icon color
 card-editor	card-editor.card-settings.background-colour	Background color
 card-editor	card-editor.card-settings.card-backdrop-layers-sit-on-top-of-this	Card backdrop layers sit on top of this color and image.
 card-editor	card-editor.color-picker.colour	color
@@ -64,11 +63,8 @@ card-editor	card-editor.gradient-editor.use-a-hex-colour-rgb-a-or-var-name	Use a
 card-editor	card-editor.graphs-editor.fill-colour	Fill color
 card-editor	card-editor.graphs-editor.line-colour	Line color
 card-editor	card-editor.horizontal-editor.centre	Center
-card-editor	card-editor.icon-editor.colours-the-icon-like-home-assistant	Colors the icon like Home Assistant does for this entity's state.
 card-editor	card-editor.icon-editor.icon-colour	Icon color
 card-editor	card-editor.icon-editor.the-icon-uses-this-gradient-as-its-fill	The icon uses this gradient as its fill. Older tablets show the first color.
-card-editor	card-editor.icon-editor.use-entity-colour	Use entity color
-card-editor	card-editor.icon-editor.use-entity-colour-wins-while-the-entity	Use entity color wins while the entity has a state color; this color applies otherwise.
 card-editor	card-editor.icon-fx-editor.accent-colour	Accent color
 card-editor	card-editor.icon-fx-editor.add-colour	Add color
 card-editor	card-editor.icon-fx-editor.colour	Color
@@ -103,7 +99,6 @@ card-editor	card-editor.ring-editor.track-colour	Track color
 card-editor	card-editor.separator-editor.colour	Color
 card-editor	card-editor.slider-editor.slider-colour	Slider color
 card-editor	card-editor.slider-editor.track-colour	Track color
-card-editor	card-editor.slider-editor.use-own-colour	Use own color
 card-editor	card-editor.value-bg-editor.colour	Color
 card-editor	card-editor.value-bg-editor.fill-colour	Fill color
 card-editor	card-editor.value-bg-editor.line-colour	Line color
@@ -334,7 +329,7 @@ look-editor	look-editor.mc-slider-look-editor.end-colour	End color
 look-editor	look-editor.mc-slider-look-editor.gradient-light-s-colour-to-end-colour	Gradient, light's color to end color
 look-editor	look-editor.mc-slider-look-editor.light-s-colour	Light's color
 look-editor	look-editor.mc-slider-look-editor.slider-colour	Slider color
-look-editor	look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or	The light's color, if that is on, or Slider color is where the fill starts. Gradient and Auto build on it.
+look-editor	look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or	The fill starts in the Slider color, which can also follow the entity. Gradient and Auto build on it.
 forum-shot	forum-shot.element.modes-legend	Colors
 theme-presets	theme-presets.library.amber-on-blue-grey-mirage	Amber on blue-gray mirage.
 theme-presets	theme-presets.library.clean-primer-blues-and-neutral-greys	Clean Primer blues and neutral grays.

@@ -816,8 +816,8 @@
     "hash": "877a8887"
   },
   "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": {
-    "text": "De kleur van het licht, als die aan staat, of anders de kleur van de schuifregelaar, is het begin van de vulling. Verloop en Automatisch bouwen daarop voort.",
-    "hash": "9db6a711"
+    "text": "De vulling begint met de kleur van de schuifregelaar, die ook de entiteit kan volgen. Verloop en Automatisch bouwen daarop voort.",
+    "hash": "02fa3c4b"
   },
   "look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57": {
     "text": "De lange zijde. De korte zijde is 0,57 keer zo groot.",

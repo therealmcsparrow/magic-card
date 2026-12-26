@@ -41,7 +41,7 @@ When the entity or attribute cannot be set, the slider is disabled and the edito
 
 ## Entity colours
 
-Slider color, Track color, End colour and Border colour take an entity colour, as other colour fields do. Turn on **Entity colour** for the field, then pick a source in **Colour from**:
+Slider color, Track color, End colour and Border colour take an entity colour, as other colour fields do. The field needs an entity. Turn on **Entity colour** for the field, then pick a source in **Colour from**:
 
 - **State colour** (`entity`): the entity's state colour. A light shows its own colour while it is on. Other entities use the theme colour for their state.
 - **An attribute** (`entity.<attr>`), for example `rgb_color` or `hs_color`. The list offers only the attributes of the entity that hold a colour.
@@ -57,7 +57,8 @@ Add an opacity with a percentage: `entity 50%`, or `entity.rgb_color 50%`. Choos
 
 - An entity with no colour for the chosen source counts as not set. For example, a sensor has no state colour, and a missing or non-colour attribute gives none. The slider then uses its design colour, else its default.
 - Plain colours, such as `#ff9800` or a theme variable, work as before.
-- `use_entity_color: true` still wins for the fill of a light, as described under [Look](#look).
+- Picking the state colour at 100% as the Slider color of a light also stores `use_entity_color: true`. That key uses the light's own colour and keeps a dark one readable on the track. A slider with only `slider_color: entity` shows the plain state colour. An opacity or another colour takes the key out.
+- For a light, `use_entity_color: true` wins over `slider_color`, and the editor shows it as the entity colour in Slider color. Other entities ignore the key.
 - On browsers without `color-mix()`, a theme colour at less than 100% shows at full opacity.
 
 ## Look
@@ -76,7 +77,7 @@ Presets are editor only. Picking one clears the look keys, then writes its own. 
 | Glass | Glass track, pill handle, value in the track | See-through track, pill handle |
 | Big fill | Big fill track, no handle, value in the track, auto fill, updates while you drag | Large fill with icon and value. Updates while you drag. |
 
-Reset look removes the look keys, Slider colour and Track colour. After a preset or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a look setting. Undo goes back one step.
+Reset look removes the look keys. Slider colour and Track colour stay. After a preset or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a look setting. Undo goes back one step.
 
 ### Track and fill
 
@@ -90,7 +91,7 @@ Reset look removes the look keys, Slider colour and Track colour. After a preset
 | Blur behind | `glass_blur` | `true`, `false` | `false` | Glass only. Blurs what is behind the track. Off gives a flat, see-through fill. Blur can slow down older wall tablets. |
 | Fill | `fill_mode` | `solid`, `gradient`, `auto` | `solid` | The shape of the fill. See below. |
 | End colour | `slider_color_to` | Any colour, or an entity colour | None | Gradient only. The fill runs from the start colour to this one. |
-| Not in the Look list | `use_entity_color` | `true`, `false` | `false` | Starts the fill with the light's own colour. Lights only. Set it in YAML. |
+| - | `use_entity_color` | `true`, `false` | `false` | Starts the fill with the light's own colour. Lights only. Not in the Look list: the editor sets it when you pick the entity colour in Slider color. |
 | Update while dragging | `live` | `true`, `false` | `false` | Sends changes while you drag, at most 4 a second. The final value always goes out when you let go. Works on every track style. The Big fill preset turns it on. |
 
 The start colour is the light's own colour when `use_entity_color` is `true` and the light has one. Otherwise it is Slider colour. Fill then sets the shape:

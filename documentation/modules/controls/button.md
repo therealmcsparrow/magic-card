@@ -19,7 +19,7 @@ A button with an icon, a label and optionally the entity's state. What it does i
 | Use entity icon | `use_entity_icon` | boolean | `false` | Uses the entity's icon as Home Assistant picks it. Only shown with an entity. |
 | Icon | `icon` | icon name | none | The icon. Hidden while Use entity icon is on. `svg` draws your own SVG. |
 | Icon effects | `icon_fx`, `icon_on`, `icon_off`, `svg` | | none | See [Icon effects](../../icon-effects/README.md). |
-| Use entity colour | `use_entity_color` | boolean | `false` | Colours the icon like Home Assistant does for the entity's state. Only shown with an entity. |
+| Icon colour | `icon_color` | colour, or an entity colour | the Design tab's Icon colour, else the text colour | The colour of the icon. `entity` colours it like Home Assistant does for the entity's state, see [Entity colours](../../design/entity-colours.md). Older cards can have `use_entity_color: true`, which does the same and wins over this field. |
 | Button style | `button_style` | `default`, `outline`, `flat`, `icon-only` | `default` | The look. Icon only hides the label and shows it as a tooltip. |
 | Show state | `show_state` | boolean | `false` | Shows the state next to the label. |
 | Attribute | `attribute` | attribute name | none | With Show state: shows this attribute instead of the state. |
@@ -63,7 +63,7 @@ Things to know:
 -   `left` and `right` follow the writing direction, so in a right-to-left language they swap. `start` and `end` do the same.
 -   A truncated label shows its full text as a tooltip, whether `truncate` is set in the base design, the hover design or a rule.
 -   Part colours take one colour. Gradients are not accepted. `entity 30%` needs a browser that supports `color-mix` (Chromium 111 and newer). In older ones the part keeps the colour it would inherit.
--   With Use entity colour on, the icon keeps the entity colour. Otherwise `icon_color` wins over the design colour.
+-   Icon colour in the General tab wins over Icon colour in the Design tab, which wins over the design text colour.
 -   Icon-only buttons have no label, so the label settings are hidden and ignored. They still show the state when Show state is on, and the state settings apply.
 -   `label_font_family` loads a Google Font the same way the Font family setting does. The same notes apply, see [Typography](../../design/typography.md). Google fonts load only when the Google Fonts switch in Magic Card Utils is on. See [Privacy](../../../README.md#privacy).
 -   A value that is not a plain length (no negative numbers, no `calc()`), a colour or one of the listed words is ignored.
@@ -88,7 +88,7 @@ After that the actions are yours to change. A button without actions does nothin
   entity: light.desk
   label: Desk lamp
   use_entity_icon: true
-  use_entity_color: true
+  icon_color: entity
   show_state: true
   attribute: brightness
   decimals: 0

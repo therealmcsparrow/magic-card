@@ -104,16 +104,21 @@ Where it works:
 | --- | --- |
 | Design `color`, `background_color`, `border_color`, `outline_color` (also inside `conditional` rules) | The module's entity |
 | Animation `color` | The module's entity |
-| Ring `color`, `track_color` | The module's entity |
+| Ring `color`, `track_color`, threshold `color` | The module's entity |
+| Module keys: `icon_color` (icon, button), `bar_color`, `bar_background`, `line_color`, `fill_color`, `track_color`, `needle_color`, `separator_color`, `slider_color`, `slider_color_to`, `thumb_border_color`, and `color` in `severity` | The module's entity |
+| Image module `colors.main`, `colors.accent` (a drawing from the library) | The module's entity |
+| Card backdrop `color` of a colour or pattern layer | The layer's `entity`, else the card's |
 | Icon effect colours (`colors.primary`, `secondary`, `gradient` stops, `fill.color`, `fill.empty_color`) | The module's entity |
 | Flow `color`, `idle_color` | The flow's `entity`, else the entity of the From module |
 | Value background `color` | The value background's `entity`, else the module's |
 
-Only some domains have a state colour: `alarm_control_panel`, `alert`, `automation`, `binary_sensor`, `calendar`, `camera`, `climate`, `cover`, `device_tracker`, `fan`, `group`, `humidifier`, `input_boolean`, `lawn_mower`, `light`, `lock`, `media_player`, `person`, `plant`, `remote`, `schedule`, `script`, `siren`, `sun`, `switch`, `timer`, `update`, `vacuum`, `valve`, `water_heater`. A sensor has none, and the value then falls back to the element's text colour.
+Only some domains have a state colour: `alarm_control_panel`, `alert`, `automation`, `binary_sensor`, `calendar`, `camera`, `climate`, `cover`, `device_tracker`, `fan`, `group`, `humidifier`, `input_boolean`, `lawn_mower`, `light`, `lock`, `media_player`, `person`, `plant`, `remote`, `schedule`, `script`, `siren`, `sun`, `switch`, `timer`, `update`, `vacuum`, `valve`, `water_heater`. A sensor has none. A design colour then falls back to the element's text colour, and a module key to its normal default.
 
 Rows, columns and the card have no entity: `entity` in their design colours is the text colour. A value background on a row, column or card has its own `entity`, so its `color: entity` works there.
 
-Module keys such as `icon_color` and `bar_color` do not take `entity`. Use `use_entity_color: true` on `icon` and `button` modules instead.
+The slider keys also take a colour from an attribute, such as `entity.rgb_color`. See [Slider](../modules/controls/slider.md#entity-colours).
+
+`use_entity_color: true` on `icon`, `button` and `slider` modules is the older way to write this. It still works and wins over the colour key.
 
 ## Images and media
 

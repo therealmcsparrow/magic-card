@@ -116,7 +116,7 @@ These fields show in both modes.
 - The card clips its own edge, so the card's ring has no Outside option and `outside` is drawn inside. The editor says: "The card clips its edge: the ring sits inside it and its glow shows inward."
 - A shaped element is clipped to its shape, so its ring is always drawn inside, whatever Position says. Inside a cut or rounded corner, the ring keeps an even distance from the outline. Start picks the point of the shape nearest to that position.
 - An open pop-up has a rectangular surface, so the ring of a shaped pop-up card follows the border radius there.
-- `entity` colours use the module entity's state colour. The editor offers them on modules with an entity. See [Entity colours](entity-colours.md).
+- `entity` colours use the module entity's state colour, also in a threshold. The editor offers them on modules with an entity. See [Entity colours](entity-colours.md).
 - A gradient colour paints the stroke along the gradient. Rings read linear gradients only, so a radial one is drawn as a linear one. Thresholds, the track and the glow stay solid. See [Gradients](gradients.md).
 - Start sets the point where the stroke begins. The corner starts (Top right, Bottom right, Bottom left and Top left) sit in the middle of a rounded corner, or on the corner itself when the corner is sharp. The stroke runs from there in the chosen direction and closes on the same point.
 
