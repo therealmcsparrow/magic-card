@@ -935,6 +935,54 @@
     "text": "Je systeem heeft verminderde beweging aan, dus dit uiterlijk blijft stilstaan.",
     "hash": "244c5d4f"
   },
+  "look-editor.my-sliders.could-not-open-name": {
+    "text": "{name} kon niet worden geopend. Probeer het opnieuw.",
+    "hash": "5a3d6959"
+  },
+  "look-editor.my-sliders.my-sliders": {
+    "text": "Mijn schuifregelaars",
+    "hash": "20ec254c"
+  },
+  "look-editor.my-sliders.name-applied": {
+    "text": "{name} toegepast.",
+    "hash": "0b961537"
+  },
+  "look-editor.my-sliders.name-applied-own-colours-kept": {
+    "text": "{name} toegepast. Deze schuifregelaar houdt de eigen kleuren.",
+    "hash": "72364a47"
+  },
+  "look-editor.my-sliders.name-is-already-applied": {
+    "text": "{name} is al toegepast.",
+    "hash": "b971c5f3"
+  },
+  "look-editor.my-sliders.name-is-no-longer-in-utils": {
+    "text": "{name} staat niet meer in Magic Card Utils.",
+    "hash": "4710b880"
+  },
+  "look-editor.own-drawings.drawing-removed": {
+    "text": "Tekening verwijderd.",
+    "hash": "97faf7f9"
+  },
+  "look-editor.own-drawings.fill-drawing": {
+    "text": "Tekening voor de vulling",
+    "hash": "886f59a7"
+  },
+  "look-editor.own-drawings.handle-drawing": {
+    "text": "Tekening voor het handvat",
+    "hash": "23f89206"
+  },
+  "look-editor.own-drawings.remove": {
+    "text": "Verwijderen",
+    "hash": "c3812fc4"
+  },
+  "look-editor.own-drawings.this-drawing-cannot-be-shown": {
+    "text": "Deze tekening kan niet worden getoond. De schuifregelaar gebruikt het gewone onderdeel.",
+    "hash": "5c5578de"
+  },
+  "look-editor.own-drawings.track-drawing": {
+    "text": "Tekening voor de baan",
+    "hash": "156328ab"
+  },
   "look-editor.presets.big-fill": {
     "text": "Grote vulling",
     "hash": "a2d1ebd7"

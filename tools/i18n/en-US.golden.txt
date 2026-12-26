@@ -331,6 +331,7 @@ look-editor	look-editor.mc-slider-look-editor.gradient-light-s-colour-to-end-col
 look-editor	look-editor.mc-slider-look-editor.light-s-colour	Light's color
 look-editor	look-editor.mc-slider-look-editor.slider-colour	Slider color
 look-editor	look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or	The fill starts in the Slider color, which can also follow the entity. Gradient and Auto build on it.
+look-editor	look-editor.my-sliders.name-applied-own-colours-kept	{name} applied. This slider keeps its own colors.
 forum-shot	forum-shot.element.modes-legend	Colors
 slider-builder	slider-builder.drawing-field.keeps-its-own-colours	The drawing keeps its own colors.
 slider-builder	slider-builder.drawing-field.use-slider-colour	Use slider color

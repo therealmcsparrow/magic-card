@@ -34,10 +34,10 @@ const isObject = (v: unknown): boolean => typeof v === 'object' && v !== null;
 /** The list, without the drawings themselves. */
 export const listSliders = (h?: Hass): Promise<SliderSummary[]> => call<unknown>(h, { type: CMD.slidersList }).then(part<SliderSummary[]>('sliders', Array.isArray));
 
-export const getSlider = (h: Hass | undefined, id: string): Promise<SavedSlider | undefined> =>
-  call<unknown>(h, { type: CMD.slidersGet, ids: [id] })
-    .then(part<SavedSlider[]>('sliders', Array.isArray))
-    .then((list) => list[0]);
+/** The sliders with their drawings; one that is gone is not in the answer. */
+export const getSliders = (h: Hass | undefined, ids: string[]): Promise<SavedSlider[]> => call<unknown>(h, { type: CMD.slidersGet, ids }).then(part<SavedSlider[]>('sliders', Array.isArray));
+
+export const getSlider = (h: Hass | undefined, id: string): Promise<SavedSlider | undefined> => getSliders(h, [id]).then((list) => list[0]);
 
 /** Without an id the library makes one. `baseUpdatedAt`: refuse with `conflict` when the stored slider is newer. */
 export const saveSlider = (h: Hass | undefined, slider: SavedSliderInput, baseUpdatedAt?: string): Promise<SavedSlider> =>

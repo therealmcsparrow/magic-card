@@ -259,9 +259,9 @@
       "note": "10 KiB, measured 9,497 (clean archive, docker node 24.22.0) + 5 %, rounded up to 1 KiB. The template source and the template merge. The contract ceiling is 12,288 B (lazy-module LAZY_CHUNK_CEILINGS)."
     },
     "magic-card-look-editor.js": {
-      "raw": 66560,
-      "ceiling": 73728,
-      "note": "Look editors in the studio frame (editor-only chunk, contract look-editor 1.0.0). 65 KiB, measured 63,098 (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB. The contract ceiling is 73,728 B."
+      "raw": 77824,
+      "ceiling": 77824,
+      "note": "Look editors with the saved sliders and their checks (editor-only chunk, contract look-editor 1.1.0). 76 KiB, measured 76,872 (Windows build, node 26), rounded up to 1 KiB."
     },
     "magic-card-controls.js": {
       "raw": 27648,
@@ -1673,6 +1673,18 @@
       "field": "/files/magic-card-transfer.js/ceiling",
       "from": 92160,
       "to": 94208
+    },
+    {
+      "id": "look-editor-raw-66560-to-77824",
+      "field": "/files/magic-card-look-editor.js/raw",
+      "from": 66560,
+      "to": 77824
+    },
+    {
+      "id": "look-editor-ceiling-73728-to-77824",
+      "field": "/files/magic-card-look-editor.js/ceiling",
+      "from": 73728,
+      "to": 77824
     }
   ]
 }

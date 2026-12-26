@@ -34149,6 +34149,78 @@
     "x-max-length": 100,
     "x-source-hash": "244c5d4f"
   },
+  "look-editor.my-sliders.could-not-open-name": "Could not open {name}. Try again.",
+  "@look-editor.my-sliders.could-not-open-name": {
+    "description": "Toast when a saved slider could not be fetched; nothing was changed. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "5a3d6959"
+  },
+  "look-editor.my-sliders.my-sliders": "My sliders",
+  "@look-editor.my-sliders.my-sliders": {
+    "description": "Heading above the sliders the user saved in Magic Card Utils, below the presets. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "20ec254c"
+  },
+  "look-editor.my-sliders.name-applied": "{name} applied.",
+  "@look-editor.my-sliders.name-applied": {
+    "description": "Toast after a saved slider is applied to the card, followed by an Undo button. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "0b961537"
+  },
+  "look-editor.my-sliders.name-applied-own-colours-kept": "{name} applied. This slider keeps its own colours.",
+  "@look-editor.my-sliders.name-applied-own-colours-kept": {
+    "description": "Toast after a saved slider is applied, followed by an Undo button. 'This slider' is the one on the card, whose colours were not replaced. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "72364a47"
+  },
+  "look-editor.my-sliders.name-is-already-applied": "{name} is already applied.",
+  "@look-editor.my-sliders.name-is-already-applied": {
+    "description": "Toast when the chosen saved slider changes nothing. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "b971c5f3"
+  },
+  "look-editor.my-sliders.name-is-no-longer-in-utils": "{name} is no longer in Magic Card Utils.",
+  "@look-editor.my-sliders.name-is-no-longer-in-utils": {
+    "description": "Toast when the chosen saved slider was deleted in the meantime; nothing was changed. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 65 characters.",
+    "x-max-length": 65,
+    "x-source-hash": "4710b880"
+  },
+  "look-editor.own-drawings.drawing-removed": "Drawing removed.",
+  "@look-editor.own-drawings.drawing-removed": {
+    "description": "Toast after an own drawing is taken out of the slider, followed by an Undo button. Max 35 characters.",
+    "x-max-length": 35,
+    "x-source-hash": "97faf7f9"
+  },
+  "look-editor.own-drawings.fill-drawing": "Fill drawing",
+  "@look-editor.own-drawings.fill-drawing": {
+    "description": "Label of a row with a picture of the user's own SVG for the fill of a slider and a Remove button. Max 35 characters.",
+    "x-max-length": 35,
+    "x-source-hash": "886f59a7"
+  },
+  "look-editor.own-drawings.handle-drawing": "Handle drawing",
+  "@look-editor.own-drawings.handle-drawing": {
+    "description": "Label of a row with a picture of the user's own SVG for the handle of a slider and a Remove button. Max 35 characters.",
+    "x-max-length": 35,
+    "x-source-hash": "23f89206"
+  },
+  "look-editor.own-drawings.remove": "Remove",
+  "@look-editor.own-drawings.remove": {
+    "description": "Button that takes the user's own drawing out of the slider. Screen readers read the label of the row after it. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "c3812fc4"
+  },
+  "look-editor.own-drawings.this-drawing-cannot-be-shown": "This drawing cannot be shown, so the slider uses its normal part.",
+  "@look-editor.own-drawings.this-drawing-cannot-be-shown": {
+    "description": "Help text for a drawing written in YAML that the slider leaves out. 'Part' is the track, fill or handle. Max 110 characters.",
+    "x-max-length": 110,
+    "x-source-hash": "5c5578de"
+  },
+  "look-editor.own-drawings.track-drawing": "Track drawing",
+  "@look-editor.own-drawings.track-drawing": {
+    "description": "Label of a row with a picture of the user's own SVG for the track of a slider and a Remove button. Max 35 characters.",
+    "x-max-length": 35,
+    "x-source-hash": "156328ab"
+  },
   "look-editor.presets.big-fill": "Big fill",
   "@look-editor.presets.big-fill": {
     "description": "Name of a slider preset with a large filled track. Max 15 characters.",
@@ -48981,6 +49053,12 @@
     "description": "Accessible label for a row's delete button, read by screen readers. {name} is the item's name, as the user typed it. {name}: The value that replaces name in the text. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "3cf8146e"
+  },
+  "transfer.library-view.delete-name-cards-keep-their-own-copy": "Delete {name}? Cards that use it keep their own copy.",
+  "@transfer.library-view.delete-name-cards-keep-their-own-copy": {
+    "description": "Confirmation question before deleting a saved slider. {name} is the slider's name. Starts as a question, then a reassurance. {name}: The value that replaces name in the text. Max 100 characters.",
+    "x-max-length": 100,
+    "x-source-hash": "5f4bd514"
   },
   "transfer.library-view.delete-name-cards-that-use-it-keep-their": "Delete {name}? Cards that use it keep their own copy, or show the default.",
   "@transfer.library-view.delete-name-cards-that-use-it-keep-their": {

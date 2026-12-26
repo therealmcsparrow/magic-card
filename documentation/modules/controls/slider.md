@@ -65,7 +65,7 @@ Add an opacity with a percentage: `entity 50%`, or `entity.rgb_color 50%`. Choos
 
 A slider has a look when one of the look keys below is set. A slider without one looks and works as before, and the look code is not loaded. The Look block is in the General tab, under Track colour. Set the keys in YAML, or use the editor. The editor reads them back the same way, so opening and saving a slider without changes leaves its YAML as it was.
 
-The block is a plain list. At the top are the name of the current look, **Undo** and **Reset look**. Then come the presets, and the sections Track and fill, Handle, Value display, Shape and Stops. Track and fill starts with a picture of each track style. The slider in the card preview shows your changes.
+The block is a plain list. At the top are the name of the current look, **Undo** and **Reset look**. Then come the presets, **My sliders** when you have saved sliders, and the sections Track and fill, Handle, Value display, Shape and Stops. Track and fill starts with a picture of each track style. The slider in the card preview shows your changes.
 
 Presets are editor only. Picking one clears the look keys, then writes its own. Slider colour and Track colour stay as they are, also when Slider colour is the entity colour. Only Neon has colours of its own, and it uses them when the slider has none. Each setting stays editable afterwards.
 
@@ -77,7 +77,13 @@ Presets are editor only. Picking one clears the look keys, then writes its own. 
 | Glass | Glass track, pill handle, value in the track | See-through track, pill handle |
 | Big fill | Big fill track, no handle, value in the track, auto fill, updates while you drag | Large fill with icon and value. Updates while you drag. |
 
-Reset look removes the look keys. Slider colour and Track colour stay, and so does `use_entity_color`. With only its colours set, a slider still says Default look here. After a preset or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a look setting. Undo goes back one step.
+Reset look removes the look keys. Slider colour and Track colour stay, and so does `use_entity_color`. With only its colours set, a slider still says Default look here. After a preset, a saved slider or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a look setting. Undo goes back one step.
+
+### My sliders
+
+My sliders lists the sliders you saved in the [slider builder](../../slider-builder/README.md) of Magic Card Utils. The list follows the library: a slider that you save there appears here, and one that you delete there disappears. It is not there when nothing is saved, or without a Magic Card Utils version with saved sliders.
+
+Picking one replaces the look keys with a copy of the saved ones, including its drawings, so the card does not need Magic Card Utils to show them. Slider colour, Track colour and the entity colour of the card stay. Where the card has none, it takes the saved colour. The notice says when the card kept colours that differ from the saved ones.
 
 ### Track and fill
 
@@ -174,7 +180,9 @@ The track and fill are clipped to the shape. The handle stays on the track and i
 
 ### Drawings
 
-`drawings` holds your own SVG drawings for the slider, saved as text in the card. It has up to three parts: `track`, `fill` and `handle`. Draw them for a horizontal slider.
+`drawings` holds your own SVG drawings for the slider, saved as text in the card. It has up to three parts: `track`, `fill` and `handle`. Draw them for a horizontal slider. You get them by picking a slider under [My sliders](#my-sliders), or by writing them in YAML.
+
+When a card has drawings, Track and fill and Handle show each one with a small picture and a **Remove** button. Remove takes out that drawing only, and Undo brings it back.
 
 | Key | Values | Default | Effect |
 | --- | --- | --- | --- |

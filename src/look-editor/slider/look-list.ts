@@ -40,7 +40,7 @@ export interface LookListHost {
   /** The sections shown, always in the order of LookListSection. */
   sections: readonly LookListSection[];
   /** Extra content for one part: the track and the fill in Track and fill, the handle in Handle. */
-  drawing?(part: DrawingPart): TemplateResult;
+  drawing?(part: DrawingPart): TemplateResult | typeof nothing;
   hass?: HomeAssistant;
   /** The entity the slider controls; falls back to config.entity. */
   entity?: string;

@@ -11,8 +11,9 @@ Magic Card uses calendar versions: year, month and a release number within the m
 -   Button modules have an Icon colour field in the General tab.
 -   **Content position.** When a card is taller than its content, for example with a fixed number of rows in the sections view, the content can now sit in the centre or spread out over the height. Choose it under Layout in the Design tab of the card. It has no effect on a pop-up. Cards without the setting stay as they are.
 -   **New cards start at a size that fits.** In the sections view, a new card or ready-made look with three or more columns next to each other, or with a graph, camera, video, weather or forecast module, starts at the full width of the section. Other new cards start at half. A pop-up card gets no starting size, because it takes the full width by itself. Loading a template can change the size of a card whose size equals the starting size for its present content. Every other size stays as it is.
--   **Your own drawings for a slider.** A slider can use your own SVG drawings for its track, fill and handle, in their own colours or in the slider colour. Set them in YAML with `drawings`. See [Drawings](documentation/modules/controls/slider.md#drawings).
--   **Sliders in the Library.** Magic Card Utils has a Sliders part in its Library. You can make a slider there, change, copy, delete, import and export it. This needs a Magic Card Utils version with saved sliders.
+-   **Your own drawings for a slider.** A slider can use your own SVG drawings for its track, fill and handle, in their own colours or in the slider colour. Pick a saved slider with drawings, or set them in YAML with `drawings`. The slider's Look shows each drawing with a Remove button. See [Drawings](documentation/modules/controls/slider.md#drawings).
+-   **Sliders in the Library.** Magic Card Utils has a Sliders part in its Library. You can make a slider there, change, copy, delete, import and export it. This needs a Magic Card Utils version with saved sliders. See [Slider builder](documentation/slider-builder/README.md).
+-   **My sliders.** The slider's Look has your saved sliders below the presets. Pick one and the card gets its own copy of the look and the drawings. The card keeps the colours it already has. Undo works as for a preset. See [My sliders](documentation/modules/controls/slider.md#my-sliders).
 
 ### Changed
 -   **Use entity colour is no longer a separate switch.** Icon and button modules have the palette button in Icon colour instead, and a light slider has it in Slider colour. Cards with `use_entity_color` look the same and are not rewritten. The editor shows the key as the entity colour and takes it out when you pick another colour.
@@ -22,6 +23,7 @@ Magic Card uses calendar versions: year, month and a release number within the m
 
 ### Fixed
 -   A slider in a card linked to a template now shows its own colour when that card switches `use_entity_color` off and sets a Slider colour. Before, it showed the template's colour.
+-   The Dutch editor uses one word, baan, for the track of a slider, gauge and ring.
 
 ## 2026.12.05 (2026-12-26)
 

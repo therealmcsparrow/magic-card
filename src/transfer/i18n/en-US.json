@@ -259,6 +259,10 @@
     "text": "Delete {name}",
     "hash": "3cf8146e"
   },
+  "transfer.library-view.delete-name-cards-keep-their-own-copy": {
+    "text": "Delete {name}? Cards that use it keep their own copy.",
+    "hash": "5f4bd514"
+  },
   "transfer.library-view.delete-name-cards-that-use-it-keep-their": {
     "text": "Delete {name}? Cards that use it keep their own copy, or show the default.",
     "hash": "3d0295ed"

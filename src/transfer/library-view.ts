@@ -850,7 +850,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
       e === 'rename' || e === 'duplicate'
         ? html`${button({ label: e === 'rename' ? t('transfer.library-view.save') : this._word('create_copy'), size: 'sm', onClick: (ev) => void (e === 'rename' ? this._rename(r, typed(ev)) : this._duplicate(r, typed(ev))) })}${button({ label: t('transfer.library-view.cancel'), variant: 'text', size: 'sm', onClick: set(undefined) })}`
         : e === 'delete'
-          ? html`<span class="help" role="alert">${this._kind === 'theme' ? t('transfer.library-view.delete-name-themes-you-applied-stay', { name: r.name }) : this._kind === 'image' ? this._word('delete_confirm', { name: r.name }) : t('transfer.library-view.delete-name-cards-that-use-it-keep-their', { name: r.name })}</span>
+          ? html`<span class="help" role="alert">${this._kind === 'theme' ? t('transfer.library-view.delete-name-themes-you-applied-stay', { name: r.name }) : this._kind === 'image' ? this._word('delete_confirm', { name: r.name }) : slider ? t('transfer.library-view.delete-name-cards-keep-their-own-copy', { name: r.name }) : t('transfer.library-view.delete-name-cards-that-use-it-keep-their', { name: r.name })}</span>
                 ${button({ label: t('transfer.library-view.delete'), variant: 'danger', size: 'sm', onClick: () => void this._delete(r) })}${button({ label: t('transfer.library-view.cancel'), variant: 'text', size: 'sm', onClick: set(undefined) })}`
           : undefined;
     const view = image && !this._admin;

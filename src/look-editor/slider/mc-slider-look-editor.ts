@@ -1,6 +1,8 @@
 import { LitElement, css, html, nothing, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import type { HomeAssistant, SliderModuleConfig } from '../../types';
+import type { DrawingPart } from '../../contracts/slider-drawings';
+import type { SavedSlider } from '../../contracts/mcu-library';
 import { LOOK_UNDO_TOAST_MS, SLIDER_LOOK_EDITOR_TAG, type SliderLookEditorElement, type SliderPresetId } from '../../contracts/look-editor';
 import { editorSystem } from '../../css/editor-stack';
 import { kitNotice } from '../../ui-kit/css';
@@ -10,11 +12,15 @@ import { motionState, onMotionChange } from '../../utils/motion-gate';
 import { t } from '../i18n';
 import { lookListStyles, renderLookList, type LookListFold, type LookListSection, type LookListState } from './look-list';
 import { SLIDER_PRESETS } from './presets';
+import { getSlider } from './library';
 import { applyPreset, changedCount, hasLookKeys, lookStatus, resetLook, withKeys } from './logic';
+import { MySliders, mySlidersStyles } from './my-sliders';
+import { ownDrawing, ownDrawingStyles, withoutDrawing } from './own-drawings';
+import { applySaved, keptColours } from './saved';
 
 // <mc-slider-look-editor> (contract look-editor 1.0.0): the Look block of the slider editor.
 // Every change is one `onChange` with the whole next config. The settings are the shared list of look-list.ts; this
-// element adds the status bar, Undo, Reset look, the notices and the toast.
+// element adds the status bar, Undo, Reset look, My sliders, the drawings of the card, the notices and the toast.
 
 type Bag = Record<string, unknown>;
 type Section = 'track' | 'thumb' | 'value' | 'shape' | 'stops';
@@ -27,6 +33,8 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     editorSystem,
     kitNotice,
     lookListStyles,
+    mySlidersStyles,
+    ownDrawingStyles,
     css`
       :host {
         display: block;
@@ -79,6 +87,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
+    this._picking++;
     this._unwatchMotion?.();
     this._unwatchMotion = undefined;
   }
@@ -88,6 +97,18 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   @state() private _undoLabel = '';
   @state() private _rm = false;
   private _list: LookListState = { update: () => this.requestUpdate() };
+  private _mine = new MySliders(this, (id, name) => void this._applySaved(id, name));
+  /** Goes up with every change here: a saved slider that arrives after a later one is dropped. */
+  private _picking = 0;
+  /** The Remove button that had the focus is gone: Undo takes it over once the host has handed the snapshot back. */
+  private _toUndo = false;
+
+  protected updated(): void {
+    const undo = this._toUndo && this.renderRoot.querySelector<HTMLElement>('[data-role=undo]');
+    if (!undo) return;
+    this._toUndo = false;
+    undo.focus({ preventScroll: true });
+  }
 
   // ── state helpers ──
 
@@ -119,6 +140,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   private _set(patch: Bag): void {
     const next = withKeys(this._c, patch);
     if (JSON.stringify(next) === JSON.stringify(this._c)) return;
+    this._picking++;
     this._rm = false;
     if (this.undo) this.onUndoChange?.(undefined);
     this._undoLabel = '';
@@ -138,6 +160,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   private _applyPreset(id: SliderPresetId): void {
     const p = SLIDER_PRESETS.find((x) => x.id === id);
     if (!p) return;
+    this._picking++;
     const prev = this._c;
     const next = applyPreset(prev, p.id);
     const n = changedCount(prev, next);
@@ -154,11 +177,56 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     this._toast(t('look-editor.mc-slider-look-editor.name-look-applied-count', { name, count: n }), true);
   }
 
+  /** The saved slider is asked for anew, so what is applied is what is stored now. */
+  private async _applySaved(id: string, name: string): Promise<void> {
+    const turn = ++this._picking;
+    const { template } = this;
+    const module = this._c.id;
+    let s: SavedSlider | undefined;
+    let failed = false;
+    try {
+      s = await getSlider(this.hass, id);
+    } catch {
+      failed = true;
+    }
+    if (turn !== this._picking || this._c.id !== module || this.template !== template) return;
+    if (!s) {
+      this._toast(failed ? t('look-editor.my-sliders.could-not-open-name', { name }) : t('look-editor.my-sliders.name-is-no-longer-in-utils', { name }), false);
+      if (!failed) this._mine.load();
+      return;
+    }
+    const prev = this._c;
+    const next = applySaved(prev, s);
+    this._list.refused = false;
+    this._rm = motionState().reduced;
+    if (!changedCount(prev, next) && (prev.show_value ?? true) === (next.show_value ?? true) && !!prev.use_entity_color === !!next.use_entity_color) {
+      this._toast(t('look-editor.my-sliders.name-is-already-applied', { name }), false);
+      return;
+    }
+    this._undoLabel = '';
+    this.onUndoChange?.(prev);
+    this.onChange?.(next);
+    this._watchChunk();
+    this._toast(keptColours(next, s) ? t('look-editor.my-sliders.name-applied-own-colours-kept', { name }) : t('look-editor.my-sliders.name-applied', { name }), true);
+  }
+
+  private _removeDrawing(part: DrawingPart): void {
+    const prev = this._c;
+    this._picking++;
+    this._rm = false;
+    this._undoLabel = '';
+    this._toUndo = true;
+    this.onUndoChange?.(prev);
+    this.onChange?.(withKeys(prev, { drawings: withoutDrawing(prev, part) }));
+    this._toast(t('look-editor.own-drawings.drawing-removed'), true);
+  }
+
   private _reset(): void {
     const prev = this._c;
     const next = resetLook(prev);
     const n = changedCount(prev, next);
     if (!n) return;
+    this._picking++;
     this._rm = false;
     this._undoLabel = t('look-editor.mc-slider-look-editor.undo-reset');
     this.onUndoChange?.(prev);
@@ -169,6 +237,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   private _undo(): void {
     const snap = this.undo;
     if (!snap) return;
+    this._picking++;
     this._undoLabel = '';
     this._rm = false;
     this.onUndoChange?.(undefined);
@@ -227,7 +296,8 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
         hass: this.hass,
         entity: this.entity,
         sections: SECTIONS,
-        notices: this._notices(),
+        notices: html`${this._mine.render()}${this._notices()}`,
+        drawing: (part) => ownDrawing(c, part, () => this._removeDrawing(part)),
         state: this._list,
         change: (patch) => this._set(patch),
         pickPreset: (id) => this._applyPreset(id),

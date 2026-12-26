@@ -407,6 +407,14 @@
       "name": "The value that replaces name in the text."
     }
   },
+  "transfer.library-view.delete-name-cards-keep-their-own-copy": {
+    "text": "Delete {name}? Cards that use it keep their own copy.",
+    "note": "Confirmation question before deleting a saved slider. {name} is the slider's name. Starts as a question, then a reassurance.",
+    "max": 100,
+    "vars": {
+      "name": "The value that replaces name in the text."
+    }
+  },
   "transfer.library-view.delete-name-cards-that-use-it-keep-their": {
     "text": "Delete {name}? Cards that use it keep their own copy, or show the default.",
     "note": "Confirmation question before deleting a library item (animation, shape, icon or image). {name} is the item's name. Starts as a question, then a reassurance.",

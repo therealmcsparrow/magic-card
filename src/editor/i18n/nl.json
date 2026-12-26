@@ -2992,7 +2992,7 @@
     "hash": "ac870439"
   },
   "card-editor.gauge-editor.track-colour": {
-    "text": "Kleur van het spoor",
+    "text": "Kleur van de baan",
     "hash": "35fa3b90"
   },
   "card-editor.gauge-editor.value-in-range-colour": {
@@ -4964,11 +4964,11 @@
     "hash": "d83cbef9"
   },
   "card-editor.ring-editor.track-colour": {
-    "text": "Kleur van het spoor",
+    "text": "Kleur van de baan",
     "hash": "35fa3b90"
   },
   "card-editor.ring-editor.track-opacity": {
-    "text": "Dekking van het spoor (%)",
+    "text": "Dekking van de baan (%)",
     "hash": "67cd88eb"
   },
   "card-editor.ring-editor.value": {
@@ -5676,7 +5676,7 @@
     "hash": "a709aad8"
   },
   "card-editor.slider-editor.track-colour": {
-    "text": "Kleur van het spoor",
+    "text": "Kleur van de baan",
     "hash": "35fa3b90"
   },
   "card-editor.slider-editor.vertical": {

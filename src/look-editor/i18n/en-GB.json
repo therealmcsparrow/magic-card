@@ -1242,6 +1242,81 @@
     "note": "Notice in the slider look editor when the device asks for reduced motion. Explains why the preview does not animate.",
     "max": 100
   },
+  "look-editor.my-sliders.could-not-open-name": {
+    "text": "Could not open {name}. Try again.",
+    "note": "Toast when a saved slider could not be fetched; nothing was changed. {name} is the saved slider's name, as the user typed it.",
+    "max": 60,
+    "vars": {
+      "name": "The value that replaces name in the text."
+    }
+  },
+  "look-editor.my-sliders.my-sliders": {
+    "text": "My sliders",
+    "note": "Heading above the sliders the user saved in Magic Card Utils, below the presets.",
+    "max": 30
+  },
+  "look-editor.my-sliders.name-applied": {
+    "text": "{name} applied.",
+    "note": "Toast after a saved slider is applied to the card, followed by an Undo button. {name} is the saved slider's name, as the user typed it.",
+    "max": 30,
+    "vars": {
+      "name": "The value that replaces name in the text."
+    }
+  },
+  "look-editor.my-sliders.name-applied-own-colours-kept": {
+    "text": "{name} applied. This slider keeps its own colours.",
+    "note": "Toast after a saved slider is applied, followed by an Undo button. 'This slider' is the one on the card, whose colours were not replaced. {name} is the saved slider's name, as the user typed it.",
+    "max": 80,
+    "vars": {
+      "name": "The value that replaces name in the text."
+    }
+  },
+  "look-editor.my-sliders.name-is-already-applied": {
+    "text": "{name} is already applied.",
+    "note": "Toast when the chosen saved slider changes nothing. {name} is the saved slider's name, as the user typed it.",
+    "max": 45,
+    "vars": {
+      "name": "The value that replaces name in the text."
+    }
+  },
+  "look-editor.my-sliders.name-is-no-longer-in-utils": {
+    "text": "{name} is no longer in Magic Card Utils.",
+    "note": "Toast when the chosen saved slider was deleted in the meantime; nothing was changed. {name} is the saved slider's name, as the user typed it.",
+    "max": 65,
+    "vars": {
+      "name": "The value that replaces name in the text."
+    }
+  },
+  "look-editor.own-drawings.drawing-removed": {
+    "text": "Drawing removed.",
+    "note": "Toast after an own drawing is taken out of the slider, followed by an Undo button.",
+    "max": 35
+  },
+  "look-editor.own-drawings.fill-drawing": {
+    "text": "Fill drawing",
+    "note": "Label of a row with a picture of the user's own SVG for the fill of a slider and a Remove button.",
+    "max": 35
+  },
+  "look-editor.own-drawings.handle-drawing": {
+    "text": "Handle drawing",
+    "note": "Label of a row with a picture of the user's own SVG for the handle of a slider and a Remove button.",
+    "max": 35
+  },
+  "look-editor.own-drawings.remove": {
+    "text": "Remove",
+    "note": "Button that takes the user's own drawing out of the slider. Screen readers read the label of the row after it.",
+    "max": 20
+  },
+  "look-editor.own-drawings.this-drawing-cannot-be-shown": {
+    "text": "This drawing cannot be shown, so the slider uses its normal part.",
+    "note": "Help text for a drawing written in YAML that the slider leaves out. 'Part' is the track, fill or handle.",
+    "max": 110
+  },
+  "look-editor.own-drawings.track-drawing": {
+    "text": "Track drawing",
+    "note": "Label of a row with a picture of the user's own SVG for the track of a slider and a Remove button.",
+    "max": 35
+  },
   "look-editor.presets.big-fill": {
     "text": "Big fill",
     "note": "Name of a slider preset with a large filled track.",

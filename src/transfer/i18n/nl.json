@@ -259,6 +259,10 @@
     "text": "{name} verwijderen",
     "hash": "3cf8146e"
   },
+  "transfer.library-view.delete-name-cards-keep-their-own-copy": {
+    "text": "{name} verwijderen? Kaarten die de schuifregelaar gebruiken, houden hun eigen kopie.",
+    "hash": "5f4bd514"
+  },
   "transfer.library-view.delete-name-cards-that-use-it-keep-their": {
     "text": "{name} verwijderen? Kaarten die het gebruiken houden hun eigen kopie of tonen de standaard.",
     "hash": "3d0295ed"

@@ -935,6 +935,54 @@
     "text": "Your system has reduced motion on, so this look stays still.",
     "hash": "244c5d4f"
   },
+  "look-editor.my-sliders.could-not-open-name": {
+    "text": "Could not open {name}. Try again.",
+    "hash": "5a3d6959"
+  },
+  "look-editor.my-sliders.my-sliders": {
+    "text": "My sliders",
+    "hash": "20ec254c"
+  },
+  "look-editor.my-sliders.name-applied": {
+    "text": "{name} applied.",
+    "hash": "0b961537"
+  },
+  "look-editor.my-sliders.name-applied-own-colours-kept": {
+    "text": "{name} applied. This slider keeps its own colors.",
+    "hash": "72364a47"
+  },
+  "look-editor.my-sliders.name-is-already-applied": {
+    "text": "{name} is already applied.",
+    "hash": "b971c5f3"
+  },
+  "look-editor.my-sliders.name-is-no-longer-in-utils": {
+    "text": "{name} is no longer in Magic Card Utils.",
+    "hash": "4710b880"
+  },
+  "look-editor.own-drawings.drawing-removed": {
+    "text": "Drawing removed.",
+    "hash": "97faf7f9"
+  },
+  "look-editor.own-drawings.fill-drawing": {
+    "text": "Fill drawing",
+    "hash": "886f59a7"
+  },
+  "look-editor.own-drawings.handle-drawing": {
+    "text": "Handle drawing",
+    "hash": "23f89206"
+  },
+  "look-editor.own-drawings.remove": {
+    "text": "Remove",
+    "hash": "c3812fc4"
+  },
+  "look-editor.own-drawings.this-drawing-cannot-be-shown": {
+    "text": "This drawing cannot be shown, so the slider uses its normal part.",
+    "hash": "5c5578de"
+  },
+  "look-editor.own-drawings.track-drawing": {
+    "text": "Track drawing",
+    "hash": "156328ab"
+  },
   "look-editor.presets.big-fill": {
     "text": "Big fill",
     "hash": "a2d1ebd7"

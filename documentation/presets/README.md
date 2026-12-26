@@ -10,8 +10,9 @@ The library needs the Magic Card Utils integration. Without it, a card still sho
 -   **Theme presets.** A theme you saved with Save as my preset in the [theme editor](../themes/README.md). The create dialog shows them under My presets, first. A theme preset is a starting point for a new theme. It is not an installed Home Assistant theme file.
 -   **Icons.** Icons saved from the [SVG editor](../svg-editor/README.md). A card uses one as `icon: mcu:<id>`.
 -   **Shapes.** Shapes saved from the [shape editor](../shape-editor/README.md). A card uses one with `ref`.
+-   **Sliders.** Slider looks saved from the [slider builder](../slider-builder/README.md). You pick one under My sliders in the slider editor.
 
-The library shows each kind of item in the Magic Card Utils tabs. The Library tab shows icons and shapes, the Animations tab shows animations, the Themes tab shows theme presets, and the Shapes tab lists shapes. See [Magic Card Utils](../magic-card-utils/README.md).
+The library shows each kind of item in the Magic Card Utils tabs. The Library tab shows icons, shapes and sliders, the Animations tab shows animations, the Themes tab shows theme presets, and the Shapes tab lists shapes. See [Magic Card Utils](../magic-card-utils/README.md).
 
 ## Keep a copy in the card
 
@@ -19,6 +20,7 @@ A card can keep its own copy of a library item, so that it still works without M
 
 -   **Animations.** When you pick a library animation for a card, the card copies it into its `custom_animations`. The copy is removed when no animation uses it.
 -   **Icons and shapes.** Keep a copy in this card is a switch on the save screen and on the card. The copy is on by default for a small item. The size is shown next to the switch. When you pick a saved icon in a card, the copy setting is one collapsed **Advanced** line. Its default keeps a copy of an icon up to 2 KB.
+-   **Sliders.** A card always gets its own copy, with the drawings. Changing or deleting the saved slider does not change the card.
 -   **Theme presets.** A card keeps no copy of a theme preset. The theme editor uses a preset only to start a new theme.
 
 ## Without Magic Card Utils

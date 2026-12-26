@@ -63,3 +63,9 @@ export function applySaved(c: SliderModuleConfig, s: SavedSlider): SliderModuleC
   const drawings = usableDrawings(s?.drawings);
   return { ...next, ...values, ...(drawings ? { drawings } : {}) } as unknown as SliderModuleConfig;
 }
+
+/** Whether `next`, a slider with a saved look applied, has other colours than the saved slider brought. */
+export function keptColours(next: SliderModuleConfig, s: SavedSlider): boolean {
+  const values = sliderValues(s?.values) as Bag;
+  return COLOURS.some((k) => !!values[k] && values[k] !== (next as unknown as Bag)[k]);
+}
