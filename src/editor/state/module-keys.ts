@@ -13,7 +13,7 @@ export const COMMON_MODULE_KEYS: readonly string[] = [
 const ICON_FX = ['icon_fx', 'icon_on', 'icon_off', 'svg'] as const;
 
 /** Number format keys shared by every module that shows an entity number. */
-const NUMBER_FORMAT = ['decimals', 'min_digits'] as const;
+const NUMBER_FORMAT = ['decimals', 'min_digits', 'show_unit'] as const;
 
 /**
  * The keys each module type reads besides the common ones (editor only: Replace with… keeps the old
@@ -22,7 +22,7 @@ const NUMBER_FORMAT = ['decimals', 'min_digits'] as const;
 const KEYS = {
   text: ['text', 'use_template', 'use_entity', 'entity_display', ...NUMBER_FORMAT],
   icon: ['icon', 'size', 'icon_color', 'use_entity_icon', 'use_entity_color', ...ICON_FX],
-  info: ['prefix', 'suffix', 'show_name', 'show_state', 'show_unit', 'secondary_info', 'show_icon', 'icon', ...NUMBER_FORMAT, ...ICON_FX],
+  info: ['prefix', 'suffix', 'show_name', 'show_state', 'secondary_info', 'show_secondary_unit', 'show_icon', 'icon', ...NUMBER_FORMAT, ...ICON_FX],
   image: ['image', 'entity_picture', 'aspect_ratio', 'fit'],
   markdown: ['content'],
   bar: ['min', 'max', 'severity', ...NUMBER_FORMAT, 'bar_height', 'bar_color', 'bar_background', 'show_value', 'direction'],
@@ -33,7 +33,7 @@ const KEYS = {
   spinbox: ['min', 'max', 'step', ...NUMBER_FORMAT],
   dropdown: ['options'],
   light: ['icon', 'show_brightness', 'show_color_temp', 'show_color', 'show_effect', 'compact', ...ICON_FX],
-  gauge: ['min', 'max', 'severity', 'needle', 'show_name', 'show_unit', ...NUMBER_FORMAT, 'gauge_style', 'size', 'thickness', 'track_color', 'range_style', 'needle_style', 'needle_color', 'show_min_max', 'ticks', 'value_size', 'value_range_color'],
+  gauge: ['min', 'max', 'severity', 'needle', 'show_name', ...NUMBER_FORMAT, 'gauge_style', 'size', 'thickness', 'track_color', 'range_style', 'needle_style', 'needle_color', 'show_min_max', 'ticks', 'value_size', 'value_range_color'],
   horizontal: ['modules', 'gap', 'align', 'justify', 'share_entity'],
   vertical: ['modules', 'gap', 'align', 'justify', 'share_entity'],
   row: ['columns', 'layout', 'column_widths', 'gap', 'padding', 'share_entity'],

@@ -49,13 +49,16 @@ export const infoEditor: ModuleEditor = {
             })
           : nothing}
         ${shown.state
-          ? renderNumberFormatFields(c, (p) => onChange(Object.fromEntries(Object.entries({ ...c, ...p }).filter(([, v]) => v !== undefined)) as InfoModuleConfig), syncCtx)
+          ? renderNumberFormatFields(c, (p) => onChange(Object.fromEntries(Object.entries({ ...c, ...p }).filter(([, v]) => v !== undefined)) as InfoModuleConfig), syncCtx, { unit: false })
           : nothing}
         ${renderTextField(t('card-editor.info-editor.prefix'), c.prefix, (v) => onChange({ ...c, prefix: v }), 'prefix', syncCtx, { help: jinjaHelp() })}
         ${renderTextField(t('card-editor.info-editor.suffix'), c.suffix, (v) => onChange({ ...c, suffix: v }), 'suffix', syncCtx, { help: jinjaHelp() })}
         ${renderAttributeField(t('card-editor.info-editor.secondary-info'), c.secondary_info, (v) =>
           onChange({ ...c, secondary_info: v }), hass, eid, 'secondary_info', syncCtx, attributeCaption(scope),
           [{ value: 'last-changed', label: t('card-editor.info-editor.last-changed') }])}
+        ${c.secondary_info && c.secondary_info !== 'last-changed'
+          ? renderToggleField(t('card-editor.info-editor.show-secondary-unit'), c.show_secondary_unit !== false, (v) => onChange({ ...c, show_secondary_unit: v }), 'show_secondary_unit', syncCtx)
+          : nothing}
       </div>
     `;
   },

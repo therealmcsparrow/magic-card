@@ -4,6 +4,14 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
+## 2026.12.05 (2026-12-26)
+
+### Added
+-   **Show unit in every module that shows a value.** The text (with Use entity), button (with Show state), bar, graphs, slider and spinbox modules, the slider look and flow value labels get the Show unit switch that info and gauge already had. Switch it off and 21.5 °C shows as 21.5. The info module also gets Show unit of secondary info. The switches are on by default, so existing cards look the same. See [Number format](documentation/yaml/value-syntax.md#number-format). (#127)
+
+### Fixed
+-   In the card's Design tab, settings no longer show above the pinned Editing design for block while you scroll.
+
 ## 2026.12.04 (2026-12-25)
 
 Magic Card Utils 2026.12.04 comes out with it; Magic Card Utils 2026.12.03 keeps working. This release also contains everything in 2026.12.04-beta.1 below.

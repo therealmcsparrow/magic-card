@@ -27,6 +27,7 @@ Shows an entity's name and state, with an optional prefix, suffix, icon and one 
 | Prefix | `prefix` | string | none | Text before the value. A Jinja template works here. |
 | Suffix | `suffix` | string | none | Text after the value. A Jinja template works here. |
 | Secondary info | `secondary_info` | attribute name | none | A third line with this attribute, formatted by Home Assistant. Choose Last changed in the editor, or write `last-changed`, to show how long ago the entity last changed instead. |
+| Show unit of secondary info | `show_secondary_unit` | boolean | `true` | Shows the unit after the secondary info. Only in the editor with an attribute as Secondary info. |
 
 ## Name and state defaults
 
@@ -36,7 +37,7 @@ Shows an entity's name and state, with an optional prefix, suffix, icon and one 
 
 ## Display
 
--   Values are formatted by Home Assistant: translated, with the unit and display precision. Decimals and Minimum digits change this for a number. They apply to the state or the chosen attribute, not to Secondary info.
+-   Values are formatted by Home Assistant: translated, with the unit and display precision. Decimals and Minimum digits change this for a number. They apply to the state or the chosen attribute, not to Secondary info. Show unit works the same way; Secondary info has its own switch.
 -   Prefix and Suffix can hold [Jinja](../../yaml/value-syntax.md#jinja-templates). In the template, `entity` is the module's entity and `card_entity` is the card's. A template error shows a short "Template error" notice.
 -   Without an entity the name reads "No entity" and the state "—".
 -   A `timer` entity (with no attribute set) shows the time left instead of its state: `H:MM:SS`, or `M:SS` under an hour. While the timer runs it counts down every second, but only while the module is on screen. A paused timer shows the time left when it was paused. An idle timer shows its state ("Idle") as usual. There is no option for this.

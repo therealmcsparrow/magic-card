@@ -14752,6 +14752,12 @@
     "x-max-length": 15,
     "x-source-hash": "0e222b6a"
   },
+  "card-editor.info-editor.show-secondary-unit": "Show unit of secondary info",
+  "@card-editor.info-editor.show-secondary-unit": {
+    "description": "Toggle label: display the unit of measurement after the smaller second line. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "b9f4d3d7"
+  },
   "card-editor.info-editor.show-state": "Show state",
   "@card-editor.info-editor.show-state": {
     "description": "Toggle label: display the current entity state in the info element. Max 20 characters.",
@@ -15872,6 +15878,12 @@
     "description": "Placeholder of the Minimum digits field meaning no zero padding is applied. Max 10 characters.",
     "x-max-length": 10,
     "x-source-hash": "ca7981b4"
+  },
+  "card-editor.number-format.show-unit": "Show unit",
+  "@card-editor.number-format.show-unit": {
+    "description": "Toggle label: display the unit of measurement, such as °C, after the value. Max 15 characters.",
+    "x-max-length": 15,
+    "x-source-hash": "eaef0003"
   },
   "card-editor.pane-editor.card-settings": "Card settings",
   "@card-editor.pane-editor.card-settings": {

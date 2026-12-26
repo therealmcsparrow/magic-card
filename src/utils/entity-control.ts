@@ -367,7 +367,7 @@ export function numericControl(
 /** The value with the decimals its step needs and its unit ("21.5 °C", "40%"). */
 export function formatControlValue(hass: HomeAssistant | undefined, ctrl: NumericControl, value: number, opts?: NumberFormat): string {
   const d = opts?.decimals ?? Math.max(stepDecimals(ctrl.step) ?? 0, Math.min(2, stepDecimals(value) ?? 2));
-  return joinUnit(formatFixed(hass, value, d, opts?.min_digits), ctrl.unit);
+  return joinUnit(formatFixed(hass, value, d, opts?.min_digits), opts?.show_unit === false ? '' : ctrl.unit);
 }
 
 export function runServiceCall(hass: HomeAssistant, c: ServiceCall, onError?: (err: unknown) => void, onOk?: () => void): void {

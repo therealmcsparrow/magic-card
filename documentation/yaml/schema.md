@@ -846,6 +846,7 @@ flows:
     label_template: "{{ states('sensor.solar_power') }} W"
     decimals: 1                    # 0-6; rounds a `value` label
     min_digits: 2                  # 1-10; zero-pads a `value` label
+    show_unit: true                # true (default) | false; the unit of a `value` label
     label_position: auto           # auto (default) | line | side | hidden
     show_when: always              # always (default) | flowing
     layer: back                    # back (default) | front

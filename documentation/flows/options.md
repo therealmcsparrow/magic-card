@@ -43,6 +43,7 @@ Every key of a `flows` entry, with its label in the Flows tab. See [Flow lines](
 | Label template | `label_template` | Text or a Jinja template | |
 | Decimals | `decimals` | 0 to 6 | The entity's display precision |
 | Minimum digits | `min_digits` | 1 to 10 | Off |
+| Show unit | `show_unit` | `true`, `false` | `true` |
 | Label position | `label_position` | `auto`, `line`, `side`, `hidden` | `auto` |
 | Show | `show_when` | `always`, `flowing` | `always` |
 | Layer | `layer` | `back`, `front` | `back` |
@@ -149,7 +150,7 @@ A label sits at the middle of the line in a small pill with the line's colour as
 
 A Jinja label shows nothing until Home Assistant has rendered it. In the template, `entity` is the flow's entity and `card_entity` is the card's.
 
-With label Value, `decimals` rounds the shown number and `min_digits` pads its whole-number part with zeros, as in [Number format](../yaml/value-syntax.md#number-format). The editor shows Decimals and Minimum digits while Label is Value.
+With label Value, `decimals` rounds the shown number and `min_digits` pads its whole-number part with zeros, as in [Number format](../yaml/value-syntax.md#number-format). `show_unit: false` leaves the unit out. The editor shows Decimals, Minimum digits and Show unit while Label is Value.
 
 ```yaml
 flows:

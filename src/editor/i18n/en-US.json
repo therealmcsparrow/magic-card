@@ -3815,6 +3815,10 @@
     "text": "Show name",
     "hash": "0e222b6a"
   },
+  "card-editor.info-editor.show-secondary-unit": {
+    "text": "Show unit of secondary info",
+    "hash": "b9f4d3d7"
+  },
   "card-editor.info-editor.show-state": {
     "text": "Show state",
     "hash": "5a29045c"
@@ -4538,6 +4542,10 @@
   "card-editor.number-format.off": {
     "text": "Off",
     "hash": "ca7981b4"
+  },
+  "card-editor.number-format.show-unit": {
+    "text": "Show unit",
+    "hash": "eaef0003"
   },
   "card-editor.pane-editor.card-settings": {
     "text": "Card settings",

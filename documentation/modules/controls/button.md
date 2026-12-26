@@ -25,6 +25,7 @@ A button with an icon, a label and optionally the entity's state. What it does i
 | Attribute | `attribute` | attribute name | none | With Show state: shows this attribute instead of the state. |
 | Decimals | `decimals` | 0 to 6 | the entity's display precision | With Show state: rounds the shown number. See [Number format](../../yaml/value-syntax.md#number-format). |
 | Minimum digits | `min_digits` | 1 to 10 | off | With Show state: pads the whole-number part with zeros, so 5 shows as 005. |
+| Show unit | `show_unit` | boolean | `true` | With Show state: shows the unit after the state. `false` leaves it out. |
 
 Without `icon` the button shows no icon, unless `icon_on` or `icon_off` gives one for the current state.
 

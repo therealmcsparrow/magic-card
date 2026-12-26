@@ -894,11 +894,13 @@ export interface IconFxKeys {
 
 // ── Module-Specific Config Extensions ──
 
-/** How a shown number is written: decimals (default: HA's display precision) and zero-padded integer digits. */
+/** How a shown value is written: decimals (default: HA's display precision), zero-padded integer digits and its unit. */
 export interface NumberFormat {
   decimals?: number;
   /** Minimum integer digits, 1-10: 5 with 3 digits shows 005. */
   min_digits?: number;
+  /** false leaves the unit out (default: shown). */
+  show_unit?: boolean;
 }
 
 export interface TextModuleConfig extends CardModule, NumberFormat {
@@ -941,8 +943,9 @@ export interface InfoModuleConfig extends CardModule, IconFxKeys, NumberFormat {
   suffix?: string;
   show_name?: boolean;
   show_state?: boolean;
-  show_unit?: boolean;
   secondary_info?: string;
+  /** false leaves the unit of the secondary info out (default: shown). */
+  show_secondary_unit?: boolean;
   /** Icon in front of the text: `icon`, else the entity's icon. */
   show_icon?: boolean;
   icon?: string;
@@ -1062,7 +1065,6 @@ export interface GaugeModuleConfig extends CardModule, NumberFormat {
   severity?: ColorRange[];
   needle?: boolean;
   show_name?: boolean;
-  show_unit?: boolean;
   gauge_style?: 'full' | 'half' | 'three-quarter';
   /** Width of the drawing in px, 40-600 (default 140 for the half gauge, 120 for the others). */
   size?: number;
