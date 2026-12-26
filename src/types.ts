@@ -1013,7 +1013,8 @@ export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat
   attribute?: string;
   /** The entity's icon (as HA picks it) instead of `icon`. */
   use_entity_icon?: boolean;
-  /** Colour the icon like HA does for the entity's state. */
+  icon_color?: string;
+  /** Colour the icon like HA does for the entity's state (beats icon_color). */
   use_entity_color?: boolean;
   button_style?: 'default' | 'outline' | 'flat' | 'icon-only';
 }

@@ -1,5 +1,6 @@
-import type { HassEntity } from '../types';
-import { ENTITY_PAINT_RE } from '../contracts/entity-colour';
+import type { CardModule, HassEntity, HomeAssistant } from '../types';
+import { ENTITY_PAINT_RE, MODULE_PAINT_KEYS, RANGE_KEYS } from '../contracts/entity-colour';
+import { entityKey } from './entity-scope';
 
 /** States that are never "active", whatever the domain (HA's OFF_STATES plus idle / standby). */
 const ALWAYS_INACTIVE = new Set(['off', 'unavailable', 'unknown', 'idle', 'standby']);
@@ -142,4 +143,39 @@ export function entityPaint(
   if (!state || op >= 100) return state;
   mixOk ??= typeof CSS !== 'undefined' && !!CSS.supports?.('color', 'color-mix(in srgb, red 50%, red)');
   return mixOk ? `color-mix(in srgb, ${state} ${+op.toFixed(2)}%, transparent)` : state;
+}
+
+/** `c` with the entity colour values of `keys` replaced by their CSS (unset when `css` gives none); the same object without any. */
+export function paintKeys<T extends object>(c: T, keys: readonly string[], css: (value: string) => string | undefined): T {
+  let out = c as Record<string, unknown>;
+  for (const k of keys) {
+    const v = out[k];
+    if (typeof v !== 'string' || !ENTITY_PAINT_RE.test(v.trim())) continue;
+    if (out === c) out = { ...out };
+    const colour = css(v);
+    if (colour) out[k] = colour;
+    else delete out[k];
+  }
+  return out as T;
+}
+
+/** The entity a module's colours follow: its own id (the card renders a module with its effective one), none for `none`. */
+export const moduleEntityId = (c: CardModule): string | undefined => entityKey(c.entity) ?? undefined;
+
+/**
+ * The module's config with the entity colours of its own fields and colour ranges (contract entity-colour 1.1.0)
+ * as plain CSS. A value without a colour (no entity, unavailable, a domain without state colours, an attribute)
+ * is unset, so the view draws the field's default and skips the range. The same object when there is none.
+ */
+export function paintModule<T extends CardModule>(c: T, hass?: HomeAssistant): T {
+  const stateObj = hass?.states[moduleEntityId(c) ?? ''];
+  const css = (v: string) => (isEntityColor(v) && stateObj?.state !== 'unavailable' ? entityPaint(v, stateObj) : undefined);
+  let out = paintKeys(c, MODULE_PAINT_KEYS[c.type] ?? [], css);
+  for (const k of RANGE_KEYS) {
+    const list = (c as unknown as Record<string, unknown>)[k];
+    if (!Array.isArray(list)) continue;
+    const next = list.map((r) => (r ? paintKeys(r, ['color'], css) : r));
+    if (next.some((r, i) => r !== list[i])) out = { ...out, [k]: next };
+  }
+  return out;
 }
