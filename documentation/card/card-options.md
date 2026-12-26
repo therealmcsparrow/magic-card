@@ -185,6 +185,8 @@ In the sections view, a card without `grid_options` is 6 of the 12 columns wide 
 
 Content position in the card's Design tab (`content_position`) puts the content somewhere else in a card that is taller than it. Centre (`center`) puts the rows in the middle. Spread out (`spread`) puts the first row at the top, the last one at the bottom and divides the free space between the rows. A card that shows only one row gets it in the middle. Content that is too tall always starts at the top and is cut off at the bottom, so give the card more rows or set its height to automatic.
 
+In a masonry view, Home Assistant uses the height that each card reports to put the next card in the shortest column. It asks before the card is drawn, so Magic Card estimates the height from its config: a typical height for each kind of module, the tallest column of each row, and the space between and around them. `card_height` is the minimum. Rows and modules that you hid don't count, but modules hidden by a display condition do. A linked card whose template is still loading reports an average height. Large font sizes, long texts and heights you set on a module are not part of the estimate, so the columns can still differ a little.
+
 A card in pop-up mode tells the sections view to give it a full-width, auto-height cell, which it then takes out of the layout. Your own `grid_options` win over that.
 
 ## Example

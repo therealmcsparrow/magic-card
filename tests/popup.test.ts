@@ -159,7 +159,7 @@ describe('pop-up card on a dashboard', () => {
     const el = await mount(config());
     expect(el.getGridOptions()).toEqual({ columns: 6, rows: 'auto', min_columns: 3, min_rows: 1 });
     expect((el as unknown as { getLayoutOptions(): object }).getLayoutOptions()).toEqual({ grid_columns: 2, grid_rows: 'auto', grid_min_columns: 1, grid_min_rows: 1 });
-    expect(el.getCardSize()).toBe(1);
+    expect(el.getCardSize()).toBe(2);
     expect(dialog(el)).toBeNull();
   });
 
@@ -334,7 +334,7 @@ describe('pop-up card in an editor', () => {
     const el = await mount(config({ enabled: true, hash: 'kitchen' }), { preview: true });
     expect(el.shadowRoot!.querySelector('ha-card:not(.mc-popup-surface)')).not.toBeNull();
     expect(el.shadowRoot!.querySelector('.mc-popup-badge')!.textContent!.replace(/\s+/g, ' ').trim()).toBe('Pop-up · #kitchen');
-    expect(el.getCardSize()).toBe(1);
+    expect(el.getCardSize()).toBe(2);
     navigate('kitchen');
     await settle(el);
     expect(isOpen(el)).toBe(false);

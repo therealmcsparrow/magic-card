@@ -1187,6 +1187,7 @@ Looks list the author's name or GitHub username and a licence. That is public in
     -   A new icon appears in Home Assistant's icon picker after you reload the page.
     -   The Home Assistant companion apps are not verified with the editors and the new features yet.
 -   Sections view: a new card is as tall as its content and half the section wide, or the full width when it has three or more columns next to each other or a graph, camera, video, weather or forecast module. The Layout tab of the card (`grid_options`) resizes it as usual, down to 3 columns and 1 row. With a fixed height, the card fills its cell and anything that doesn't fit is cut off at the bottom. The content sits at the top, unless you choose Centre or Spread out under Content position in the Design tab of the card. A live pop-up asks for a full-width, auto-height cell with no minimum rows and takes itself out of the flow. The older `layout_options` are supported as well.
+-   Masonry view: the card tells Home Assistant how tall it is, so the columns end up at about the same height. Home Assistant asks before the card is drawn, so this is an estimate from the modules in the card, with Card height as the minimum.
 -   The `grid_options`, `layout_options`, `visibility` and `view_layout` keys that Home Assistant stores in the card config are kept when you edit the card or link it to a template.
 
 ### Older Android tablets

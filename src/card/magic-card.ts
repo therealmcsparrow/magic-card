@@ -72,6 +72,7 @@ import { collectDependencies, CardDependencies } from '../services/card-dependen
 import { TemplateController } from '../services/template-controller';
 import { displayString } from '../utils/display-text';
 import { SubscriptionController } from '../services/subscription-controller';
+import { estimateHeight } from './estimate-height';
 import { MediaResolver } from '../services/media-resolver';
 import { mediaCssImage } from '../utils/media';
 import { loadConfigFonts } from '../utils/google-fonts';
@@ -642,11 +643,12 @@ export class MagicCard extends LitElement {
     if (this._customShape) void loadCustomShapes().then((ok) => ok && this.isConnected && this.requestUpdate());
   }
 
+  /**
+   * Height in units of 50 px, for the masonry view. Home Assistant asks while the card is not on the page, so its
+   * answer is nearly always the estimate. A pop-up on a live dashboard takes no room (the next card goes right here).
+   */
   getCardSize(): number {
-    // a pop-up on a live dashboard takes no room (masonry places the next card right here)
-    if (this._popupHidden) return 0;
-    if (!this._config?.rows) return 1;
-    return Math.max(this._config.rows.length, 1);
+    return this._popupHidden ? 0 : Math.ceil((this.offsetHeight || estimateHeight(this._resolvedConfig ?? this._config)) / 50);
   }
 
   /**
