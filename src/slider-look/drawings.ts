@@ -111,8 +111,8 @@ export function usableDrawings(v: unknown): SliderDrawings | undefined {
 
 /**
  * A drawing as a data URL for an img source or a quoted CSS url(). Expects text that passed usableDrawings; for text that
- * does not start with the root or cannot be encoded the result is empty. The root loses its width and height, so the
- * viewBox alone decides and the drawing takes any size; `stretch` gives the root preserveAspectRatio="none". `turn` is
+ * does not start with the root or cannot be encoded the result is empty. The root loses its width, height, x and y, so
+ * the viewBox alone decides and the drawing takes any size and stays in place; `stretch` gives the root preserveAspectRatio="none". `turn` is
  * for a track or fill: true puts the drawing in a root of its own that shows it a quarter turned, its left side at the
  * bottom, and with true or false the root loses its own preserveAspectRatio, because "none" would stretch a repeated drawing.
  */
@@ -122,7 +122,7 @@ export function drawingUrl(svg: string, stretch: boolean, turn?: boolean): strin
   const [, , w, h] = turn ? /\sviewBox\s*=\s*["']\s*([^"']*)/.exec(svg)?.[1].split(/[\s,]+/) ?? [] : [];
   const text = svg.replace(/<svg((?:\s+[\w:-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)/, (_m, attrs: string) => {
     const kept = attrs.replace(ATTR_RE, (a, name: string) =>
-      name === 'width' || name === 'height' || ((stretch || turn !== undefined) && name === 'preserveAspectRatio') ? '' : a,
+      /^(?:width|height|x|y)$/.test(name) || ((stretch || turn !== undefined) && name === 'preserveAspectRatio') ? '' : a,
     );
     const root = `<svg${h ? ` width="${w}" height="${h}"` : ''}${fit}${kept}`;
     return h ? `<svg xmlns="${SVG_NS}" viewBox="0 0 ${h} ${w}"${fit}><g transform="translate(0 ${w}) rotate(-90)">${root}` : root;
