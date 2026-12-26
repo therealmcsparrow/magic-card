@@ -1,4 +1,4 @@
-// Copies the utils set (theme editor, forum shot and every chunk only they load) into the Magic Card Utils www folder.
+// Copies the utils set (theme editor, forum shot, slider builder and every chunk only they load) into the Magic Card Utils www folder.
 //
 //   node tools/export-utils-tools.mjs <www>            build from `git archive HEAD`, check, then write the set into <www>
 //   node tools/export-utils-tools.mjs <www> --check    build the same set, write nothing; exit 1 "stale" when <www> differs, 2 on a tool error

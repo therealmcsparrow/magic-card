@@ -30,7 +30,7 @@ const writeI18nStats = (stats, utils = false) => {
   fs.writeFileSync(path.resolve(path.dirname(file), utils ? 'entry-graph.utils.json' : 'entry-graph.json'), JSON.stringify(graph));
 };
 
-// `card`: the card and the animation studio (dist/). `utils`: the theme editor and the forum shot, with every chunk
+// `card`: the card and the animation studio (dist/). `utils`: the theme editor, the forum shot and the slider builder, with every chunk
 // only they load, for the magic-card-utils panel (dist-utils/, no manifest: the panel never consults the card's).
 const build = (kind, isProduction) => {
   const isUtils = kind === 'utils';
@@ -40,7 +40,7 @@ const build = (kind, isProduction) => {
     // The ES ceiling of the browser floor (Chromium 85): webpack writes its own runtime and chunk loader in ES2021
     // and Terser's `ecma` below follows it. tools/check-es-syntax.mjs parses every dist .js at 2021.
     target: ['web', 'es2021'],
-    // Four bundles: the card, the animation studio, and the theme editor and forum shot the magic-card-utils panel
+    // Five bundles: the card, the animation studio, and the theme editor, forum shot and slider builder the magic-card-utils panel
     // loads (each defines only its own elements; the forum shot imports the icon library and Google fonts chunks, public path: src/forum-shot/public-path.ts). The card editor is a lazy chunk (magic-card-editor.js,
     // loaded by src/utils/editor-loader.ts). The card's v2 animation runtime is a lazy chunk
     // (magic-card-anim-runtime.js, loaded next to magic-card.js via the public path set from
@@ -52,6 +52,7 @@ const build = (kind, isProduction) => {
       ? {
           'magic-card-theme-editor': './src/theme-editor/index.ts',
           'magic-card-forum-shot': './src/forum-shot/index.ts',
+          'magic-card-slider-builder': './src/slider-builder/index.ts',
         }
       : {
           'magic-card': './src/index.ts',
@@ -120,7 +121,7 @@ const build = (kind, isProduction) => {
         { test: /\.ts$/, include: path.resolve(__dirname, 'src'), enforce: 'pre', use: path.resolve(__dirname, 'tools/i18n-loader.cjs') },
         // the card (src/card, src/css, src/modules, src/utils, src/layers, src/services, src/icons; checked by tools/dom-diff.mjs), the entity source field (editor chunk, card entity), theme editor chunk (160 KB cap), path canvas chunk (44 KiB cap), SVG editor chunk (96 KiB cap) and path tools chunk (20 KiB ceiling): shrink css`` / html`` template text in production builds
         ...(isProduction
-          ? [{ test: /\.ts$/, include: [path.resolve(__dirname, 'src/card'), path.resolve(__dirname, 'src/css'), path.resolve(__dirname, 'src/modules'), path.resolve(__dirname, 'src/theme-editor'), path.resolve(__dirname, 'src/path-canvas'), path.resolve(__dirname, 'src/svg-editor'), path.resolve(__dirname, 'src/image-editor'), path.resolve(__dirname, 'src/image-tools'), path.resolve(__dirname, 'src/transfer'), path.resolve(__dirname, 'src/path-tools'), path.resolve(__dirname, 'src/ui-kit'), path.resolve(__dirname, 'src/utils'), path.resolve(__dirname, 'src/layers'), path.resolve(__dirname, 'src/services'), path.resolve(__dirname, 'src/icons'), path.resolve(__dirname, 'src/look-editor'), path.resolve(__dirname, 'src/flow-look'), path.resolve(__dirname, 'src/look-gallery'), path.resolve(__dirname, 'src/editor/look-gallery-loader.ts'), path.resolve(__dirname, 'src/slider-look'), path.resolve(__dirname, 'src/editor/components/entity-source.ts'), path.resolve(__dirname, 'src/editor/components/mc-anchor-grid.ts'), path.resolve(__dirname, 'src/editor/layers')], enforce: 'pre', use: path.resolve(__dirname, 'tools/minify-templates-loader.cjs') }]
+          ? [{ test: /\.ts$/, include: [path.resolve(__dirname, 'src/card'), path.resolve(__dirname, 'src/css'), path.resolve(__dirname, 'src/modules'), path.resolve(__dirname, 'src/theme-editor'), path.resolve(__dirname, 'src/slider-builder'), path.resolve(__dirname, 'src/path-canvas'), path.resolve(__dirname, 'src/svg-editor'), path.resolve(__dirname, 'src/image-editor'), path.resolve(__dirname, 'src/image-tools'), path.resolve(__dirname, 'src/transfer'), path.resolve(__dirname, 'src/path-tools'), path.resolve(__dirname, 'src/ui-kit'), path.resolve(__dirname, 'src/utils'), path.resolve(__dirname, 'src/layers'), path.resolve(__dirname, 'src/services'), path.resolve(__dirname, 'src/icons'), path.resolve(__dirname, 'src/look-editor'), path.resolve(__dirname, 'src/flow-look'), path.resolve(__dirname, 'src/look-gallery'), path.resolve(__dirname, 'src/editor/look-gallery-loader.ts'), path.resolve(__dirname, 'src/slider-look'), path.resolve(__dirname, 'src/editor/components/entity-source.ts'), path.resolve(__dirname, 'src/editor/components/mc-anchor-grid.ts'), path.resolve(__dirname, 'src/editor/layers')], enforce: 'pre', use: path.resolve(__dirname, 'tools/minify-templates-loader.cjs') }]
           : []),
         {
           test: /\.css$/,
@@ -131,7 +132,10 @@ const build = (kind, isProduction) => {
     plugins: [
       new webpack.DefinePlugin({ __MC_BUILD_VERSION__: JSON.stringify(buildVersion()), __MC_STUDIO_RULER__: JSON.stringify(!isProduction) }),
       // dist/magic-card-manifest.js: the release and the logical -> hashed chunk file names (read by the card after a chunk failed)
-      ...(isUtils ? [] : [new ManifestPlugin({ build: buildVersion() })]),
+      // the slider builder draws own drawings at once, from its own file, so it needs neither the chunk loader nor that manifest
+      ...(isUtils
+        ? [new webpack.NormalModuleReplacementPlugin(/[\\/]drawings-loader$/, (r) => (r.request = r.request.replace('drawings-loader', 'drawings-bundled')))]
+        : [new ManifestPlugin({ build: buildVersion() })]),
       // the OFL 1.1 text and copyright lines of the studio fonts (fonts/OFL.txt), preserved in the two chunks that carry the font data; magic-card.js gets none
       new webpack.BannerPlugin({ raw: true, include: /^magic-card-(studio-fonts|editor)\.[0-9a-f]{8}\.js$/, banner: `/*!\n${fs.readFileSync(path.resolve(__dirname, 'fonts/OFL.txt'), 'utf8').replace(/\r\n/g, '\n').trimEnd().replace(/\*\//g, '* /')}\n*/\n` }),
       // the module list per built file for the i18n placement check (tools/i18n/placement.mjs, D7); git-ignored cache

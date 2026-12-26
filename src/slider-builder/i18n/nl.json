@@ -1,0 +1,286 @@
+{
+  "slider-builder.drawing-field.bad-size": {
+    "text": "De breedte en hoogte van de tekening moeten tussen 1 en 4096 eenheden liggen.",
+    "hash": "39a97db8"
+  },
+  "slider-builder.drawing-field.bad-viewbox": {
+    "text": "Deze SVG heeft geen afmetingen. Geef hem een viewBox, of een breedte en hoogte, en probeer het opnieuw.",
+    "hash": "120bdbab"
+  },
+  "slider-builder.drawing-field.could-not-open-images": {
+    "text": "De opgeslagen afbeeldingen konden niet worden geopend.",
+    "hash": "e6994ca8"
+  },
+  "slider-builder.drawing-field.could-not-read": {
+    "text": "Het bestand kon niet worden gelezen.",
+    "hash": "f60f4735"
+  },
+  "slider-builder.drawing-field.empty": {
+    "text": "In deze SVG staat niets om te tekenen.",
+    "hash": "b1adfa6f"
+  },
+  "slider-builder.drawing-field.fill": {
+    "text": "Tekening voor de vulling",
+    "hash": "886f59a7"
+  },
+  "slider-builder.drawing-field.fill-help": {
+    "text": "De vulling gebruikt dezelfde instelling voor passend maken als de baan.",
+    "hash": "bf947788"
+  },
+  "slider-builder.drawing-field.fit": {
+    "text": "Passend maken",
+    "hash": "9f872ed4"
+  },
+  "slider-builder.drawing-field.from-images": {
+    "text": "Uit Afbeeldingen",
+    "hash": "8508cccd"
+  },
+  "slider-builder.drawing-field.handle": {
+    "text": "Tekening voor het handvat",
+    "hash": "23f89206"
+  },
+  "slider-builder.drawing-field.height-px": {
+    "text": "Hoogte (px)",
+    "hash": "a8af39af"
+  },
+  "slider-builder.drawing-field.keeps-its-own-colours": {
+    "text": "De tekening houdt haar eigen kleuren.",
+    "hash": "681a75ad"
+  },
+  "slider-builder.drawing-field.remove": {
+    "text": "Verwijderen",
+    "hash": "c3812fc4"
+  },
+  "slider-builder.drawing-field.removed": {
+    "text": "Verwijderd uit de tekening: {list}",
+    "hash": "464542b6"
+  },
+  "slider-builder.drawing-field.removed-and-more": {
+    "text": "Verwijderd uit de tekening: {list} en nog {more, plural, one {# onderdeel} other {# onderdelen}}",
+    "hash": "80b4fd19"
+  },
+  "slider-builder.drawing-field.repeat": {
+    "text": "Herhalen",
+    "hash": "b6b7a006"
+  },
+  "slider-builder.drawing-field.replace-svg": {
+    "text": "SVG vervangen",
+    "hash": "375a13e0"
+  },
+  "slider-builder.drawing-field.size-of-max": {
+    "text": "Alle tekeningen samen: {size} van {max} KiB",
+    "hash": "5c761c33"
+  },
+  "slider-builder.drawing-field.stretch": {
+    "text": "Uitrekken",
+    "hash": "a33fbcf8"
+  },
+  "slider-builder.drawing-field.text": {
+    "text": "Deze SVG bevat tekst. Zet de tekst om in paden en probeer het opnieuw.",
+    "hash": "ae23f290"
+  },
+  "slider-builder.drawing-field.the-drawing": {
+    "text": "De tekening zoals die nu is",
+    "hash": "b3888163"
+  },
+  "slider-builder.drawing-field.the-shape-in-the-slider-colour": {
+    "text": "Alleen de vorm van de tekening wordt gebruikt.",
+    "hash": "c8d3a0d0"
+  },
+  "slider-builder.drawing-field.too-large": {
+    "text": "Deze tekening is te groot. Alle tekeningen van een schuifregelaar samen mogen {max} KiB zijn.",
+    "hash": "ba28af09"
+  },
+  "slider-builder.drawing-field.too-large-together": {
+    "text": "Met deze tekening zou de schuifregelaar meer dan {max} KiB bevatten. Verwijder een andere tekening of kies een eenvoudigere.",
+    "hash": "fcc22944"
+  },
+  "slider-builder.drawing-field.track": {
+    "text": "Tekening voor de baan",
+    "hash": "156328ab"
+  },
+  "slider-builder.drawing-field.unsafe": {
+    "text": "Deze SVG bevat code die onveilig kan zijn en is daarom niet toegevoegd.",
+    "hash": "f86b2c23"
+  },
+  "slider-builder.drawing-field.unusable": {
+    "text": "Dit bestand is geen bruikbare SVG.",
+    "hash": "f97bf5cd"
+  },
+  "slider-builder.drawing-field.upload-svg": {
+    "text": "SVG uploaden",
+    "hash": "25be4dcf"
+  },
+  "slider-builder.drawing-field.use-slider-colour": {
+    "text": "Kleur van de schuifregelaar gebruiken",
+    "hash": "e738e1b3"
+  },
+  "slider-builder.drawing-field.width-px": {
+    "text": "Breedte (px)",
+    "hash": "bad5f0ee"
+  },
+  "slider-builder.preview.test-light": {
+    "text": "Testlamp",
+    "hash": "dc35b341"
+  },
+  "slider-builder.slider-builder.about-the-preview": {
+    "text": "Dit is een testschuifregelaar: beweeg hem gerust, er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
+    "hash": "e8031434"
+  },
+  "slider-builder.slider-builder.all-settings-cleared": {
+    "text": "Alle instellingen gewist.",
+    "hash": "4409b725"
+  },
+  "slider-builder.slider-builder.close-without-saving": {
+    "text": "Sluiten zonder op te slaan?",
+    "hash": "e30d18d0"
+  },
+  "slider-builder.slider-builder.colours": {
+    "text": "Kleuren",
+    "hash": "88f20221"
+  },
+  "slider-builder.slider-builder.conflict": {
+    "text": "Deze schuifregelaar is ergens anders gewijzigd nadat je hem opende. Sla die van jou op als kopie om beide te houden.",
+    "hash": "fa4fcb6a"
+  },
+  "slider-builder.slider-builder.contrast-is-not-checked": {
+    "text": "Bij een tekening in eigen kleuren wordt het contrast niet gecontroleerd. Kijk of de schuifregelaar in licht en donker goed te zien is.",
+    "hash": "2bdd6227"
+  },
+  "slider-builder.slider-builder.could-not-save": {
+    "text": "De schuifregelaar kon niet worden opgeslagen. Je werk staat hier nog. Probeer het opnieuw.",
+    "hash": "e2b6afe5"
+  },
+  "slider-builder.slider-builder.dark": {
+    "text": "Donker",
+    "hash": "60acc53f"
+  },
+  "slider-builder.slider-builder.deleted": {
+    "text": "Deze schuifregelaar is verwijderd nadat je hem opende. Sla die van jou op als kopie om hem te houden.",
+    "hash": "6a7e32c9"
+  },
+  "slider-builder.slider-builder.direction": {
+    "text": "Richting",
+    "hash": "9c8a9579"
+  },
+  "slider-builder.slider-builder.discard-changes": {
+    "text": "Wijzigingen weggooien",
+    "hash": "f9bfa3dc"
+  },
+  "slider-builder.slider-builder.fields-did-not-load": {
+    "text": "De velden voor kleur, pictogram en vorm zijn niet geladen.",
+    "hash": "1ece0c36"
+  },
+  "slider-builder.slider-builder.handle-icon": {
+    "text": "Pictogram op het handvat",
+    "hash": "481b19ec"
+  },
+  "slider-builder.slider-builder.horizontal": {
+    "text": "Horizontaal",
+    "hash": "0abba441"
+  },
+  "slider-builder.slider-builder.keep-editing": {
+    "text": "Verder bewerken",
+    "hash": "e76fd2ad"
+  },
+  "slider-builder.slider-builder.left-out": {
+    "text": "Opgeslagen zonder: {list}. Een opgeslagen schuifregelaar kan geen sjablonen of de entiteit van één kaart bevatten.",
+    "hash": "356e1b07"
+  },
+  "slider-builder.slider-builder.library-full": {
+    "text": "De bibliotheek met schuifregelaars is vol. Verwijder in een ander tabblad een opgeslagen schuifregelaar in Magic Card Utils en sla opnieuw op.",
+    "hash": "c05f9193"
+  },
+  "slider-builder.slider-builder.light": {
+    "text": "Licht",
+    "hash": "dbcd5e7b"
+  },
+  "slider-builder.slider-builder.light-or-dark": {
+    "text": "Licht of donker",
+    "hash": "9c259901"
+  },
+  "slider-builder.slider-builder.name": {
+    "text": "Naam van de schuifregelaar",
+    "hash": "70097b2d"
+  },
+  "slider-builder.slider-builder.name-copy": {
+    "text": "{name} (kopie)",
+    "hash": "83ad538b"
+  },
+  "slider-builder.slider-builder.needs-a-name": {
+    "text": "Geef de schuifregelaar een naam voordat je hem opslaat.",
+    "hash": "12545921"
+  },
+  "slider-builder.slider-builder.needs-newer-utils": {
+    "text": "Voor het opslaan van schuifregelaars is een nieuwere versie van Magic Card Utils nodig.",
+    "hash": "23b8f0f9"
+  },
+  "slider-builder.slider-builder.not-accepted": {
+    "text": "Magic Card Utils heeft deze schuifregelaar niet geaccepteerd. Je werk staat hier nog.",
+    "hash": "09fe71b6"
+  },
+  "slider-builder.slider-builder.not-running": {
+    "text": "Magic Card Utils is niet actief. Controleer de integratie en sla opnieuw op.",
+    "hash": "e6bbc14e"
+  },
+  "slider-builder.slider-builder.only-an-administrator": {
+    "text": "Alleen een beheerder kan schuifregelaars opslaan. Je werk staat hier nog.",
+    "hash": "4df53db0"
+  },
+  "slider-builder.slider-builder.redo": {
+    "text": "Opnieuw",
+    "hash": "74273989"
+  },
+  "slider-builder.slider-builder.redone": {
+    "text": "Wijziging opnieuw uitgevoerd.",
+    "hash": "8d4fee79"
+  },
+  "slider-builder.slider-builder.save": {
+    "text": "Opslaan",
+    "hash": "1509f561"
+  },
+  "slider-builder.slider-builder.save-as-a-copy": {
+    "text": "Opslaan als kopie",
+    "hash": "0ed28074"
+  },
+  "slider-builder.slider-builder.saved": {
+    "text": "{name} is opgeslagen.",
+    "hash": "aa161efb"
+  },
+  "slider-builder.slider-builder.saving": {
+    "text": "Opslaan…",
+    "hash": "23e39291"
+  },
+  "slider-builder.slider-builder.slider": {
+    "text": "Schuifregelaar",
+    "hash": "14f34284"
+  },
+  "slider-builder.slider-builder.slider-builder": {
+    "text": "Schuifregelaarbouwer",
+    "hash": "5414e2ab"
+  },
+  "slider-builder.slider-builder.start-empty": {
+    "text": "Leeg beginnen",
+    "hash": "c0adcac6"
+  },
+  "slider-builder.slider-builder.track-colour": {
+    "text": "Kleur van het spoor",
+    "hash": "35fa3b90"
+  },
+  "slider-builder.slider-builder.try-again": {
+    "text": "Opnieuw proberen",
+    "hash": "d8b8392e"
+  },
+  "slider-builder.slider-builder.undone": {
+    "text": "Wijziging ongedaan gemaakt.",
+    "hash": "a31e4ded"
+  },
+  "slider-builder.slider-builder.vertical": {
+    "text": "Verticaal",
+    "hash": "727cd3a6"
+  },
+  "slider-builder.slider-builder.your-changes-are-not-saved": {
+    "text": "Je wijzigingen aan deze schuifregelaar zijn nog niet opgeslagen.",
+    "hash": "b302faf9"
+  }
+}

@@ -12,7 +12,7 @@ export const UTILS_STATS_FILE = path.join(lib.ROOT, 'node_modules/.cache/magic-c
 /** Files that carry their own copy of src/i18n/runtime.ts, per build (chunks below reuse a copy). */
 const RUNTIME_FILES = {
   card: ['magic-card.js', 'magic-card-animation-studio.js'],
-  utils: ['magic-card-theme-editor.js', 'magic-card-forum-shot.js'],
+  utils: ['magic-card-theme-editor.js', 'magic-card-forum-shot.js', 'magic-card-slider-builder.js'],
 };
 
 const fileOf = (name) => name.replace(/\?.*$/, '').replace(/\.[0-9a-f]{8}\.js$/, '.js');

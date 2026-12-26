@@ -15,7 +15,8 @@
 //      with no parents and no paired sanitiser fails;
 //   2. no chunk holds the sanitiser only in a sibling: that is the same test, it fails by 1;
 //   3. the svg-icon chunk exists, holds mc-svg-icon.ts and icon-source.ts, and the entry (magic-card.js) holds neither;
-//   4. the entry holds no module of src/svg-image/, and only the svg-image chunk holds the image sanitiser;
+//   4. the entry holds no module of src/svg-image/, and only the svg-image chunk holds the image sanitiser
+//      (in the utils graph, which has no svg-image chunk, the slider builder holds it: it cleans the drawings an admin opens);
 //   5. every chunk that holds a src/svg-safety module also holds a sanitiser, except the svg-css chunk and a chunk whose
 //      only src/svg-safety module is css-loader.ts;
 //   6. the svg-css chunk (the CSS paint resolver) holds no sink, no sanitiser, no parse.ts, no async child and only
@@ -44,6 +45,8 @@ const STATS_UTILS_DEFAULT = path.join(root, 'node_modules/.cache/magic-card/entr
 const RULES_REL = 'tools/svg-sinks.json';
 export const SANITIZER = './src/icons/svg-sanitize.ts';
 export const IMAGE_SANITIZER = './src/svg-image/sanitize.ts';
+/** The one file of the utils build that holds the image sanitiser. */
+export const UTILS_IMAGE_SANITIZER_ENTRY = 'magic-card-slider-builder';
 export const SANITIZERS = [SANITIZER, IMAGE_SANITIZER];
 const IMAGE_DIR = './src/svg-image/';
 const ENTRY = 'magic-card.js';
@@ -400,7 +403,7 @@ export const evaluate = ({ chunks, sinks, strict = false, utils = false, shared 
   }
   problems.push(...cssChunkProblems(chunks, pairs));
   for (const c of chunks) {
-    if ((c.modules ?? []).includes(IMAGE_SANITIZER) && !(c.names ?? []).includes('svg-image')) problems.push(`${label(c)} holds ${IMAGE_SANITIZER}; only the svg-image chunk may (editors reach it through its api)`);
+    if ((c.modules ?? []).includes(IMAGE_SANITIZER) && !(c.names ?? []).includes(utils ? UTILS_IMAGE_SANITIZER_ENTRY : 'svg-image')) problems.push(`${label(c)} holds ${IMAGE_SANITIZER}; only ${utils ? UTILS_IMAGE_SANITIZER_ENTRY : 'the svg-image chunk'} may${utils ? '' : ' (editors reach it through its api)'}`);
   }
   return { problems, notes };
 };
@@ -453,6 +456,9 @@ const selfTest = () => {
     ['the entry holding a svg-image module fails', { chunks: [{ ...entry, modules: ['./src/index.ts', './src/svg-image/client.ts'] }, icon, particles], sinks }, 1],
     ['the image sanitiser in a chunk that is not svg-image fails', { chunks: [entry, icon, particles, { id: 9, parents: [0], files: ['magic-card-image-editor.js'], names: ['image-editor'], modules: [IS] }], sinks }, 1],
     ['utils mode: no svg-icon chunk and no entry passes', { chunks: [particles], sinks: ['./src/particles/svg.ts'], utils: true }, 0],
+    ['utils mode: the slider builder holds the image sanitiser', { chunks: [{ ...imageChunk, parents: [], names: ['magic-card-slider-builder'] }], sinks: [], utils: true }, 0],
+    ['utils mode: another file with the image sanitiser fails', { chunks: [{ ...imageChunk, parents: [], names: ['magic-card-theme-editor'] }], sinks: [], utils: true }, 1],
+    ['the slider builder name does not count in the card graph', { chunks: [entry, icon, { ...imageChunk, names: ['magic-card-slider-builder'] }], sinks }, 1],
     ['utils mode: a sink chunk without the sanitiser still fails', { chunks: [{ ...particles, parents: [], modules: ['./src/particles/svg.ts'] }], sinks: ['./src/particles/svg.ts'], utils: true }, 1],
     ['a missing svg-image chunk is not an error', { chunks: [entry, icon, particles], sinks }, 0],
   ];
@@ -547,7 +553,7 @@ const selfTest = () => {
   }
   // the svg-safety boundary in the sources
   const SAN = 'src/icons/svg-sanitize.ts';
-  const SITES = ['./src/svg-editor/mc-svg-editor.ts', './src/image-editor/chunk.ts', './src/anim-studio/editors/draw-svg-dialog.ts', './src/transfer/panel.ts'];
+  const SITES = ['./src/svg-editor/mc-svg-editor.ts', './src/image-editor/chunk.ts', './src/anim-studio/editors/draw-svg-dialog.ts', './src/transfer/panel.ts', './src/slider-builder/drawing-field.ts'];
   const mod = (module, text) => ({ module: `./${module}`, text });
   const boundary = [
     ['a sanitiser may value-import svg-safety', [mod(SAN, "import { cleanValue } from '../svg-safety/clean';")], 0],
@@ -603,7 +609,7 @@ const selfTest = () => {
   ];
   const read = [
     ['the open sites are read from the contract text', JSON.stringify(parseOpenSites("export const SVG_CSS_OPEN_SITES: readonly string[] = [\n  'src/a/b.ts',\n  'src/c/d.ts',\n];\nexport const X = ['src/e.ts'];")) === JSON.stringify(['./src/a/b.ts', './src/c/d.ts'])],
-    ['the real contract lists the four open sites', JSON.stringify(openSites()) === JSON.stringify(SITES)],
+    ['the real contract lists the five open sites', JSON.stringify(openSites()) === JSON.stringify(SITES)],
   ];
   for (const [name, ok] of read) {
     if (!ok) {

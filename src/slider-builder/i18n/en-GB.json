@@ -1,0 +1,383 @@
+{
+  "slider-builder.drawing-field.bad-size": {
+    "text": "The width and height of the drawing must be between 1 and 4096 units.",
+    "note": "Refusal of an SVG file whose viewBox is too small or too large.",
+    "max": 110
+  },
+  "slider-builder.drawing-field.bad-viewbox": {
+    "text": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
+    "note": "Refusal of an SVG file without a usable viewBox. viewBox is the name of an SVG attribute.",
+    "max": 140
+  },
+  "slider-builder.drawing-field.could-not-open-images": {
+    "text": "The saved images could not be opened.",
+    "note": "Error after the From Images button when the list of images fails.",
+    "max": 80
+  },
+  "slider-builder.drawing-field.could-not-read": {
+    "text": "The file could not be read.",
+    "note": "Error when the browser cannot read the chosen file.",
+    "max": 55
+  },
+  "slider-builder.drawing-field.empty": {
+    "text": "There is nothing to draw in this SVG.",
+    "note": "Refusal of an SVG file without any shape in it.",
+    "max": 55
+  },
+  "slider-builder.drawing-field.fill": {
+    "text": "Fill drawing",
+    "note": "Heading of the group where the user adds an own drawing for the filled part of the slider.",
+    "max": 40
+  },
+  "slider-builder.drawing-field.fill-help": {
+    "text": "The fill uses the same fit as the track.",
+    "note": "Hint in the Fill drawing group: Stretch or Repeat is set at the track and also applies to the fill.",
+    "max": 100
+  },
+  "slider-builder.drawing-field.fit": {
+    "text": "Fit",
+    "note": "Label of the choice between Stretch and Repeat: how the drawing fills the track.",
+    "max": 25
+  },
+  "slider-builder.drawing-field.from-images": {
+    "text": "From Images",
+    "note": "Button that opens the list of images saved in Magic Card Utils. Images is the name of that list.",
+    "max": 30
+  },
+  "slider-builder.drawing-field.handle": {
+    "text": "Handle drawing",
+    "note": "Heading of the group where the user adds an own drawing for the handle (the knob the user drags).",
+    "max": 40
+  },
+  "slider-builder.drawing-field.height-px": {
+    "text": "Height (px)",
+    "note": "Number field: height of the drawn handle in pixels.",
+    "max": 20
+  },
+  "slider-builder.drawing-field.keeps-its-own-colours": {
+    "text": "The drawing keeps its own colours.",
+    "note": "Hint under the Use slider colour switch while it is off.",
+    "max": 55
+  },
+  "slider-builder.drawing-field.remove": {
+    "text": "Remove",
+    "note": "Button that takes the drawing away from this part of the slider.",
+    "max": 20
+  },
+  "slider-builder.drawing-field.removed": {
+    "text": "Removed from the drawing: {list}",
+    "note": "Shown after a file was cleaned. {list} names SVG elements and attributes, separated by commas.",
+    "max": 50,
+    "vars": {
+      "list": "The names, separated by commas."
+    }
+  },
+  "slider-builder.drawing-field.removed-and-more": {
+    "text": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
+    "note": "Shown after a file was cleaned, when the list is long. {list} names SVG elements and attributes; {more} counts the ones not named.",
+    "max": 130,
+    "vars": {
+      "list": "The names, separated by commas.",
+      "more": "How many names were left out of the list."
+    }
+  },
+  "slider-builder.drawing-field.repeat": {
+    "text": "Repeat",
+    "note": "Choice under Fit: the drawing keeps its shape and is repeated along the track.",
+    "max": 20
+  },
+  "slider-builder.drawing-field.replace-svg": {
+    "text": "Replace SVG",
+    "note": "Button that opens the file window to choose another SVG file in place of the present drawing.",
+    "max": 25
+  },
+  "slider-builder.drawing-field.size-of-max": {
+    "text": "All drawings together: {size} of {max} KiB",
+    "note": "Shows how much of the allowed size the drawings of this slider use together. {size} and {max} are numbers.",
+    "max": 65,
+    "vars": {
+      "max": "The largest size allowed, a number of KiB.",
+      "size": "The size in use, a number of KiB."
+    }
+  },
+  "slider-builder.drawing-field.stretch": {
+    "text": "Stretch",
+    "note": "Choice under Fit: one copy of the drawing is stretched over the whole track.",
+    "max": 20
+  },
+  "slider-builder.drawing-field.text": {
+    "text": "This SVG contains text. Convert the text to paths and try again.",
+    "note": "Refusal of an SVG file with text in it. Paths are the outlines a drawing program can turn text into.",
+    "max": 100
+  },
+  "slider-builder.drawing-field.the-drawing": {
+    "text": "The drawing as it is now",
+    "note": "Text alternative of the small picture that shows the drawing chosen for a slider part.",
+    "max": 45
+  },
+  "slider-builder.drawing-field.the-shape-in-the-slider-colour": {
+    "text": "Only the shape of the drawing is used.",
+    "note": "Hint under the Use slider colour switch while it is on.",
+    "max": 65
+  },
+  "slider-builder.drawing-field.too-large": {
+    "text": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
+    "note": "Refusal of an SVG file. {max} is a number.",
+    "max": 130,
+    "vars": {
+      "max": "The largest size allowed, a number of KiB."
+    }
+  },
+  "slider-builder.drawing-field.too-large-together": {
+    "text": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
+    "note": "Refusal of an SVG file that is fine by itself but not together with the drawings already in the slider. {max} is a number.",
+    "max": 170,
+    "vars": {
+      "max": "The largest size allowed, a number of KiB."
+    }
+  },
+  "slider-builder.drawing-field.track": {
+    "text": "Track drawing",
+    "note": "Heading of the group where the user adds an own drawing for the track of the slider (the bar the handle moves along).",
+    "max": 35
+  },
+  "slider-builder.drawing-field.unsafe": {
+    "text": "This SVG contains code that could be unsafe, so it was not added.",
+    "note": "Refusal of an SVG file that could not be made safe.",
+    "max": 100
+  },
+  "slider-builder.drawing-field.unusable": {
+    "text": "This file is not an SVG that can be used.",
+    "note": "Refusal of a file that is no SVG or cannot be read as one.",
+    "max": 60
+  },
+  "slider-builder.drawing-field.upload-svg": {
+    "text": "Upload SVG",
+    "note": "Button that opens the file window to choose an SVG file from this device.",
+    "max": 25
+  },
+  "slider-builder.drawing-field.use-slider-colour": {
+    "text": "Use slider colour",
+    "note": "Switch. On: the drawing is painted in one colour, the colour of the slider. Off: it keeps its own colours.",
+    "max": 55
+  },
+  "slider-builder.drawing-field.width-px": {
+    "text": "Width (px)",
+    "note": "Number field: width of the drawn handle in pixels.",
+    "max": 25
+  },
+  "slider-builder.preview.test-light": {
+    "text": "Test light",
+    "note": "Name of the made-up light that the slider in the preview controls. Read out by a screen reader as the name of the slider.",
+    "max": 20
+  },
+  "slider-builder.slider-builder.about-the-preview": {
+    "text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colours.",
+    "note": "Explanation under the preview.",
+    "max": 165
+  },
+  "slider-builder.slider-builder.all-settings-cleared": {
+    "text": "All settings cleared.",
+    "note": "Message after Start empty, with an Undo button.",
+    "max": 40
+  },
+  "slider-builder.slider-builder.close-without-saving": {
+    "text": "Close without saving?",
+    "note": "Title of the question that appears when the user closes the editor with unsaved changes.",
+    "max": 45
+  },
+  "slider-builder.slider-builder.colours": {
+    "text": "Colours",
+    "note": "Heading of the section with the slider colour and the track colour.",
+    "max": 15
+  },
+  "slider-builder.slider-builder.conflict": {
+    "text": "This slider was changed somewhere else after you opened it. Save yours as a copy to keep both.",
+    "note": "Error after Save when another person or window saved the same slider first. A button Save as a copy follows.",
+    "max": 160
+  },
+  "slider-builder.slider-builder.contrast-is-not-checked": {
+    "text": "Contrast is not checked for a drawing in its own colours. Check that the slider is easy to see in light and dark.",
+    "note": "Note shown while a drawing does not use the slider colour.",
+    "max": 180
+  },
+  "slider-builder.slider-builder.could-not-save": {
+    "text": "The slider could not be saved. Your work is still here. Try again.",
+    "note": "Error after Save for any other reason, such as a lost connection.",
+    "max": 125
+  },
+  "slider-builder.slider-builder.dark": {
+    "text": "Dark",
+    "note": "Choice: show the preview on a dark background.",
+    "max": 15
+  },
+  "slider-builder.slider-builder.deleted": {
+    "text": "This slider was deleted after you opened it. Save yours as a copy to keep it.",
+    "note": "Error after Save when the slider no longer exists. A button Save as a copy follows.",
+    "max": 140
+  },
+  "slider-builder.slider-builder.direction": {
+    "text": "Direction",
+    "note": "Label of the choice between a horizontal and a vertical slider in the preview.",
+    "max": 20
+  },
+  "slider-builder.slider-builder.discard-changes": {
+    "text": "Discard changes",
+    "note": "Button that closes the editor and loses the changes.",
+    "max": 35
+  },
+  "slider-builder.slider-builder.fields-did-not-load": {
+    "text": "The colour, icon and shape fields did not load.",
+    "note": "Error when a part of the editor could not be loaded. A button Try again follows.",
+    "max": 85
+  },
+  "slider-builder.slider-builder.handle-icon": {
+    "text": "Handle icon",
+    "note": "Name of the setting for the icon on the handle, used in a list of settings that were left out.",
+    "max": 40
+  },
+  "slider-builder.slider-builder.horizontal": {
+    "text": "Horizontal",
+    "note": "Choice: show the slider in the preview lying down.",
+    "max": 20
+  },
+  "slider-builder.slider-builder.keep-editing": {
+    "text": "Keep editing",
+    "note": "Button that closes the question and goes back to the editor.",
+    "max": 25
+  },
+  "slider-builder.slider-builder.left-out": {
+    "text": "Saved without: {list}. A saved slider cannot hold templates or the entity of one card.",
+    "note": "Shown after saving when some settings could not be stored. {list} names those settings, separated by commas.",
+    "max": 155,
+    "vars": {
+      "list": "The names, separated by commas."
+    }
+  },
+  "slider-builder.slider-builder.library-full": {
+    "text": "The slider library is full. Delete a saved slider in Magic Card Utils in another tab, then save again.",
+    "note": "Error after Save when no more sliders can be stored. The work stays open.",
+    "max": 190
+  },
+  "slider-builder.slider-builder.light": {
+    "text": "Light",
+    "note": "Choice: show the preview on a light background. The opposite of dark, not a lamp.",
+    "max": 15
+  },
+  "slider-builder.slider-builder.light-or-dark": {
+    "text": "Light or dark",
+    "note": "Label of the choice between a light and a dark preview.",
+    "max": 25
+  },
+  "slider-builder.slider-builder.name": {
+    "text": "Slider name",
+    "note": "Label and placeholder of the name field in the top bar.",
+    "max": 40
+  },
+  "slider-builder.slider-builder.name-copy": {
+    "text": "{name} (copy)",
+    "note": "Name of a slider saved as a copy. {name} is the name of the original.",
+    "max": 25,
+    "vars": {
+      "name": "The name of the slider."
+    }
+  },
+  "slider-builder.slider-builder.needs-a-name": {
+    "text": "Give the slider a name before you save it.",
+    "note": "Error when the user presses Save while the name field is empty.",
+    "max": 80
+  },
+  "slider-builder.slider-builder.needs-newer-utils": {
+    "text": "Saving sliders needs a newer version of Magic Card Utils.",
+    "note": "Error after Save when the installed integration cannot store sliders.",
+    "max": 120
+  },
+  "slider-builder.slider-builder.not-accepted": {
+    "text": "Magic Card Utils did not accept this slider. Your work is still here.",
+    "note": "Error after Save when the stored form was refused as not valid.",
+    "max": 120
+  },
+  "slider-builder.slider-builder.not-running": {
+    "text": "Magic Card Utils is not running. Check the integration, then save again.",
+    "note": "Error after Save when the integration that stores sliders is not loaded.",
+    "max": 105
+  },
+  "slider-builder.slider-builder.only-an-administrator": {
+    "text": "Only an administrator can save sliders. Your work is still here.",
+    "note": "Error after Save when the user has no administrator rights in Home Assistant.",
+    "max": 100
+  },
+  "slider-builder.slider-builder.redo": {
+    "text": "Redo",
+    "note": "Button in the top bar that brings back the change that was undone.",
+    "max": 15
+  },
+  "slider-builder.slider-builder.redone": {
+    "text": "Change made again.",
+    "note": "Read out by a screen reader after Redo.",
+    "max": 45
+  },
+  "slider-builder.slider-builder.save": {
+    "text": "Save",
+    "note": "Button in the top bar that stores the slider in the library.",
+    "max": 15
+  },
+  "slider-builder.slider-builder.save-as-a-copy": {
+    "text": "Save as a copy",
+    "note": "Button that stores the work as a new slider next to the existing one.",
+    "max": 30
+  },
+  "slider-builder.slider-builder.saved": {
+    "text": "{name} is saved.",
+    "note": "Confirmation after saving. {name} is the name of the slider.",
+    "max": 35,
+    "vars": {
+      "name": "The name of the slider."
+    }
+  },
+  "slider-builder.slider-builder.saving": {
+    "text": "Saving…",
+    "note": "Text of the Save button while the slider is being stored.",
+    "max": 20
+  },
+  "slider-builder.slider-builder.slider": {
+    "text": "Slider",
+    "note": "Name of the thing being edited, shown in the title of the settings panel.",
+    "max": 25
+  },
+  "slider-builder.slider-builder.slider-builder": {
+    "text": "Slider builder",
+    "note": "Title of the full-screen editor in which the user designs a slider.",
+    "max": 35
+  },
+  "slider-builder.slider-builder.start-empty": {
+    "text": "Start empty",
+    "note": "Button that clears every setting and drawing of the slider.",
+    "max": 25
+  },
+  "slider-builder.slider-builder.track-colour": {
+    "text": "Track colour",
+    "note": "Label of the colour field for the part of the slider that is not filled.",
+    "max": 30
+  },
+  "slider-builder.slider-builder.try-again": {
+    "text": "Try again",
+    "note": "Button that loads the missing fields again.",
+    "max": 30
+  },
+  "slider-builder.slider-builder.undone": {
+    "text": "Change undone.",
+    "note": "Read out by a screen reader after Undo.",
+    "max": 45
+  },
+  "slider-builder.slider-builder.vertical": {
+    "text": "Vertical",
+    "note": "Choice: show the slider in the preview standing up.",
+    "max": 20
+  },
+  "slider-builder.slider-builder.your-changes-are-not-saved": {
+    "text": "Your changes to this slider are not saved yet.",
+    "note": "Text of the question about closing with unsaved changes.",
+    "max": 90
+  }
+}

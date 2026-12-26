@@ -1,5 +1,6 @@
 import type { CustomShapeOptions } from './custom-shape';
 import type { DrawingPart, SliderDrawings } from './slider-drawings';
+import type { SliderLookConfig } from './slider-look';
 import type { ThemeDoc } from './theme-editor';
 
 /** Contract: Magic Card Utils library of saved icons, shapes, theme presets and sliders. Version 1.5.0. Mirrors magic-card-utils
@@ -147,6 +148,11 @@ export interface SavedThemePreset extends SavedThemePresetInput {
 }
 
 export type SliderValueKey = (typeof SLIDER_VALUE_KEYS)[number];
+
+type KeptSliderKey = Exclude<keyof SliderLookConfig, 'drawings' | 'live' | 'stops' | 'snap' | 'tick_every'> | 'slider_color' | 'track_color' | 'show_value';
+type Never<T extends never> = T;
+/** Does not compile while SLIDER_VALUE_KEYS misses a setting of the look, or names one that is not part of it. */
+export type SliderValueKeysComplete = Never<Exclude<KeptSliderKey, SliderValueKey> | Exclude<SliderValueKey, KeptSliderKey>>;
 
 export interface SavedSliderInput extends ItemMeta {
   /** Left out for a new slider: Magic Card Utils makes one. */

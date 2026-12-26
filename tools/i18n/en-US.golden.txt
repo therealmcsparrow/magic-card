@@ -332,6 +332,13 @@ look-editor	look-editor.mc-slider-look-editor.light-s-colour	Light's color
 look-editor	look-editor.mc-slider-look-editor.slider-colour	Slider color
 look-editor	look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or	The fill starts in the Slider color, which can also follow the entity. Gradient and Auto build on it.
 forum-shot	forum-shot.element.modes-legend	Colors
+slider-builder	slider-builder.drawing-field.keeps-its-own-colours	The drawing keeps its own colors.
+slider-builder	slider-builder.drawing-field.use-slider-colour	Use slider color
+slider-builder	slider-builder.slider-builder.about-the-preview	This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colors.
+slider-builder	slider-builder.slider-builder.colours	Colors
+slider-builder	slider-builder.slider-builder.contrast-is-not-checked	Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.
+slider-builder	slider-builder.slider-builder.fields-did-not-load	The color, icon and shape fields did not load.
+slider-builder	slider-builder.slider-builder.track-colour	Track color
 theme-presets	theme-presets.library.amber-on-blue-grey-mirage	Amber on blue-gray mirage.
 theme-presets	theme-presets.library.clean-primer-blues-and-neutral-greys	Clean Primer blues and neutral grays.
 theme-presets	theme-presets.library.deep-petrol-and-steel-grey-with-a	Deep petrol and steel-gray with a coolant-cyan accent; copper at night.

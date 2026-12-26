@@ -45622,6 +45622,507 @@
     "x-max-length": 200,
     "x-source-hash": "2f6e4db9"
   },
+  "slider-builder.drawing-field.bad-size": "The width and height of the drawing must be between 1 and 4096 units.",
+  "@slider-builder.drawing-field.bad-size": {
+    "description": "Refusal of an SVG file whose viewBox is too small or too large. Max 110 characters.",
+    "source_text": "The width and height of the drawing must be between 1 and 4096 units.",
+    "x-max-length": 110,
+    "x-source-hash": "39a97db8"
+  },
+  "slider-builder.drawing-field.bad-viewbox": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
+  "@slider-builder.drawing-field.bad-viewbox": {
+    "description": "Refusal of an SVG file without a usable viewBox. viewBox is the name of an SVG attribute. Max 140 characters.",
+    "source_text": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
+    "x-max-length": 140,
+    "x-source-hash": "120bdbab"
+  },
+  "slider-builder.drawing-field.could-not-open-images": "The saved images could not be opened.",
+  "@slider-builder.drawing-field.could-not-open-images": {
+    "description": "Error after the From Images button when the list of images fails. Max 80 characters.",
+    "source_text": "The saved images could not be opened.",
+    "x-max-length": 80,
+    "x-source-hash": "e6994ca8"
+  },
+  "slider-builder.drawing-field.could-not-read": "The file could not be read.",
+  "@slider-builder.drawing-field.could-not-read": {
+    "description": "Error when the browser cannot read the chosen file. Max 55 characters.",
+    "source_text": "The file could not be read.",
+    "x-max-length": 55,
+    "x-source-hash": "f60f4735"
+  },
+  "slider-builder.drawing-field.empty": "There is nothing to draw in this SVG.",
+  "@slider-builder.drawing-field.empty": {
+    "description": "Refusal of an SVG file without any shape in it. Max 55 characters.",
+    "source_text": "There is nothing to draw in this SVG.",
+    "x-max-length": 55,
+    "x-source-hash": "b1adfa6f"
+  },
+  "slider-builder.drawing-field.fill": "Fill drawing",
+  "@slider-builder.drawing-field.fill": {
+    "description": "Heading of the group where the user adds an own drawing for the filled part of the slider. Max 40 characters.",
+    "source_text": "Fill drawing",
+    "x-max-length": 40,
+    "x-source-hash": "886f59a7"
+  },
+  "slider-builder.drawing-field.fill-help": "The fill uses the same fit as the track.",
+  "@slider-builder.drawing-field.fill-help": {
+    "description": "Hint in the Fill drawing group: Stretch or Repeat is set at the track and also applies to the fill. Max 100 characters.",
+    "source_text": "The fill uses the same fit as the track.",
+    "x-max-length": 100,
+    "x-source-hash": "bf947788"
+  },
+  "slider-builder.drawing-field.fit": "Fit",
+  "@slider-builder.drawing-field.fit": {
+    "description": "Label of the choice between Stretch and Repeat: how the drawing fills the track. Max 25 characters.",
+    "source_text": "Fit",
+    "x-max-length": 25,
+    "x-source-hash": "9f872ed4"
+  },
+  "slider-builder.drawing-field.from-images": "From Images",
+  "@slider-builder.drawing-field.from-images": {
+    "description": "Button that opens the list of images saved in Magic Card Utils. Images is the name of that list. Max 30 characters.",
+    "source_text": "From Images",
+    "x-max-length": 30,
+    "x-source-hash": "8508cccd"
+  },
+  "slider-builder.drawing-field.handle": "Handle drawing",
+  "@slider-builder.drawing-field.handle": {
+    "description": "Heading of the group where the user adds an own drawing for the handle (the knob the user drags). Max 40 characters.",
+    "source_text": "Handle drawing",
+    "x-max-length": 40,
+    "x-source-hash": "23f89206"
+  },
+  "slider-builder.drawing-field.height-px": "Height (px)",
+  "@slider-builder.drawing-field.height-px": {
+    "description": "Number field: height of the drawn handle in pixels. Max 20 characters.",
+    "source_text": "Height (px)",
+    "x-max-length": 20,
+    "x-source-hash": "a8af39af"
+  },
+  "slider-builder.drawing-field.keeps-its-own-colours": "The drawing keeps its own colors.",
+  "@slider-builder.drawing-field.keeps-its-own-colours": {
+    "description": "Hint under the Use slider colour switch while it is off. Max 55 characters.",
+    "source_text": "The drawing keeps its own colours.",
+    "x-max-length": 55,
+    "x-source-hash": "681a75ad"
+  },
+  "slider-builder.drawing-field.remove": "Remove",
+  "@slider-builder.drawing-field.remove": {
+    "description": "Button that takes the drawing away from this part of the slider. Max 20 characters.",
+    "source_text": "Remove",
+    "x-max-length": 20,
+    "x-source-hash": "c3812fc4"
+  },
+  "slider-builder.drawing-field.removed": "Removed from the drawing: {list}",
+  "@slider-builder.drawing-field.removed": {
+    "description": "Shown after a file was cleaned. {list} names SVG elements and attributes, separated by commas. {list}: The names, separated by commas. Max 50 characters.",
+    "source_text": "Removed from the drawing: {list}",
+    "x-max-length": 50,
+    "x-source-hash": "464542b6"
+  },
+  "slider-builder.drawing-field.removed-and-more": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
+  "@slider-builder.drawing-field.removed-and-more": {
+    "description": "Shown after a file was cleaned, when the list is long. {list} names SVG elements and attributes; {more} counts the ones not named. {list}: The names, separated by commas. {more}: How many names were left out of the list. Max 130 characters.",
+    "source_text": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
+    "x-max-length": 130,
+    "x-source-hash": "80b4fd19",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "slider-builder.drawing-field.repeat": "Repeat",
+  "@slider-builder.drawing-field.repeat": {
+    "description": "Choice under Fit: the drawing keeps its shape and is repeated along the track. Max 20 characters.",
+    "source_text": "Repeat",
+    "x-max-length": 20,
+    "x-source-hash": "b6b7a006"
+  },
+  "slider-builder.drawing-field.replace-svg": "Replace SVG",
+  "@slider-builder.drawing-field.replace-svg": {
+    "description": "Button that opens the file window to choose another SVG file in place of the present drawing. Max 25 characters.",
+    "source_text": "Replace SVG",
+    "x-max-length": 25,
+    "x-source-hash": "375a13e0"
+  },
+  "slider-builder.drawing-field.size-of-max": "All drawings together: {size} of {max} KiB",
+  "@slider-builder.drawing-field.size-of-max": {
+    "description": "Shows how much of the allowed size the drawings of this slider use together. {size} and {max} are numbers. {max}: The largest size allowed, a number of KiB. {size}: The size in use, a number of KiB. Max 65 characters.",
+    "source_text": "All drawings together: {size} of {max} KiB",
+    "x-max-length": 65,
+    "x-source-hash": "5c761c33"
+  },
+  "slider-builder.drawing-field.stretch": "Stretch",
+  "@slider-builder.drawing-field.stretch": {
+    "description": "Choice under Fit: one copy of the drawing is stretched over the whole track. Max 20 characters.",
+    "source_text": "Stretch",
+    "x-max-length": 20,
+    "x-source-hash": "a33fbcf8"
+  },
+  "slider-builder.drawing-field.text": "This SVG contains text. Convert the text to paths and try again.",
+  "@slider-builder.drawing-field.text": {
+    "description": "Refusal of an SVG file with text in it. Paths are the outlines a drawing program can turn text into. Max 100 characters.",
+    "source_text": "This SVG contains text. Convert the text to paths and try again.",
+    "x-max-length": 100,
+    "x-source-hash": "ae23f290"
+  },
+  "slider-builder.drawing-field.the-drawing": "The drawing as it is now",
+  "@slider-builder.drawing-field.the-drawing": {
+    "description": "Text alternative of the small picture that shows the drawing chosen for a slider part. Max 45 characters.",
+    "source_text": "The drawing as it is now",
+    "x-max-length": 45,
+    "x-source-hash": "b3888163"
+  },
+  "slider-builder.drawing-field.the-shape-in-the-slider-colour": "Only the shape of the drawing is used.",
+  "@slider-builder.drawing-field.the-shape-in-the-slider-colour": {
+    "description": "Hint under the Use slider colour switch while it is on. Max 65 characters.",
+    "source_text": "Only the shape of the drawing is used.",
+    "x-max-length": 65,
+    "x-source-hash": "c8d3a0d0"
+  },
+  "slider-builder.drawing-field.too-large": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
+  "@slider-builder.drawing-field.too-large": {
+    "description": "Refusal of an SVG file. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 130 characters.",
+    "source_text": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
+    "x-max-length": 130,
+    "x-source-hash": "ba28af09"
+  },
+  "slider-builder.drawing-field.too-large-together": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
+  "@slider-builder.drawing-field.too-large-together": {
+    "description": "Refusal of an SVG file that is fine by itself but not together with the drawings already in the slider. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 170 characters.",
+    "source_text": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
+    "x-max-length": 170,
+    "x-source-hash": "fcc22944"
+  },
+  "slider-builder.drawing-field.track": "Track drawing",
+  "@slider-builder.drawing-field.track": {
+    "description": "Heading of the group where the user adds an own drawing for the track of the slider (the bar the handle moves along). Max 35 characters.",
+    "source_text": "Track drawing",
+    "x-max-length": 35,
+    "x-source-hash": "156328ab"
+  },
+  "slider-builder.drawing-field.unsafe": "This SVG contains code that could be unsafe, so it was not added.",
+  "@slider-builder.drawing-field.unsafe": {
+    "description": "Refusal of an SVG file that could not be made safe. Max 100 characters.",
+    "source_text": "This SVG contains code that could be unsafe, so it was not added.",
+    "x-max-length": 100,
+    "x-source-hash": "f86b2c23"
+  },
+  "slider-builder.drawing-field.unusable": "This file is not an SVG that can be used.",
+  "@slider-builder.drawing-field.unusable": {
+    "description": "Refusal of a file that is no SVG or cannot be read as one. Max 60 characters.",
+    "source_text": "This file is not an SVG that can be used.",
+    "x-max-length": 60,
+    "x-source-hash": "f97bf5cd"
+  },
+  "slider-builder.drawing-field.upload-svg": "Upload SVG",
+  "@slider-builder.drawing-field.upload-svg": {
+    "description": "Button that opens the file window to choose an SVG file from this device. Max 25 characters.",
+    "source_text": "Upload SVG",
+    "x-max-length": 25,
+    "x-source-hash": "25be4dcf"
+  },
+  "slider-builder.drawing-field.use-slider-colour": "Use slider color",
+  "@slider-builder.drawing-field.use-slider-colour": {
+    "description": "Switch. On: the drawing is painted in one colour, the colour of the slider. Off: it keeps its own colours. Max 55 characters.",
+    "source_text": "Use slider colour",
+    "x-max-length": 55,
+    "x-source-hash": "e738e1b3"
+  },
+  "slider-builder.drawing-field.width-px": "Width (px)",
+  "@slider-builder.drawing-field.width-px": {
+    "description": "Number field: width of the drawn handle in pixels. Max 25 characters.",
+    "source_text": "Width (px)",
+    "x-max-length": 25,
+    "x-source-hash": "bad5f0ee"
+  },
+  "slider-builder.preview.test-light": "Test light",
+  "@slider-builder.preview.test-light": {
+    "description": "Name of the made-up light that the slider in the preview controls. Read out by a screen reader as the name of the slider. Max 20 characters.",
+    "source_text": "Test light",
+    "x-max-length": 20,
+    "x-source-hash": "dc35b341"
+  },
+  "slider-builder.slider-builder.about-the-preview": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colors.",
+  "@slider-builder.slider-builder.about-the-preview": {
+    "description": "Explanation under the preview. Max 165 characters.",
+    "source_text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colours.",
+    "x-max-length": 165,
+    "x-source-hash": "e8031434"
+  },
+  "slider-builder.slider-builder.all-settings-cleared": "All settings cleared.",
+  "@slider-builder.slider-builder.all-settings-cleared": {
+    "description": "Message after Start empty, with an Undo button. Max 40 characters.",
+    "source_text": "All settings cleared.",
+    "x-max-length": 40,
+    "x-source-hash": "4409b725"
+  },
+  "slider-builder.slider-builder.close-without-saving": "Close without saving?",
+  "@slider-builder.slider-builder.close-without-saving": {
+    "description": "Title of the question that appears when the user closes the editor with unsaved changes. Max 45 characters.",
+    "source_text": "Close without saving?",
+    "x-max-length": 45,
+    "x-source-hash": "e30d18d0"
+  },
+  "slider-builder.slider-builder.colours": "Colors",
+  "@slider-builder.slider-builder.colours": {
+    "description": "Heading of the section with the slider colour and the track colour. Max 15 characters.",
+    "source_text": "Colours",
+    "x-max-length": 15,
+    "x-source-hash": "88f20221"
+  },
+  "slider-builder.slider-builder.conflict": "This slider was changed somewhere else after you opened it. Save yours as a copy to keep both.",
+  "@slider-builder.slider-builder.conflict": {
+    "description": "Error after Save when another person or window saved the same slider first. A button Save as a copy follows. Max 160 characters.",
+    "source_text": "This slider was changed somewhere else after you opened it. Save yours as a copy to keep both.",
+    "x-max-length": 160,
+    "x-source-hash": "fa4fcb6a"
+  },
+  "slider-builder.slider-builder.contrast-is-not-checked": "Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.",
+  "@slider-builder.slider-builder.contrast-is-not-checked": {
+    "description": "Note shown while a drawing does not use the slider colour. Max 180 characters.",
+    "source_text": "Contrast is not checked for a drawing in its own colours. Check that the slider is easy to see in light and dark.",
+    "x-max-length": 180,
+    "x-source-hash": "2bdd6227"
+  },
+  "slider-builder.slider-builder.could-not-save": "The slider could not be saved. Your work is still here. Try again.",
+  "@slider-builder.slider-builder.could-not-save": {
+    "description": "Error after Save for any other reason, such as a lost connection. Max 125 characters.",
+    "source_text": "The slider could not be saved. Your work is still here. Try again.",
+    "x-max-length": 125,
+    "x-source-hash": "e2b6afe5"
+  },
+  "slider-builder.slider-builder.dark": "Dark",
+  "@slider-builder.slider-builder.dark": {
+    "description": "Choice: show the preview on a dark background. Max 15 characters.",
+    "source_text": "Dark",
+    "x-max-length": 15,
+    "x-source-hash": "60acc53f"
+  },
+  "slider-builder.slider-builder.deleted": "This slider was deleted after you opened it. Save yours as a copy to keep it.",
+  "@slider-builder.slider-builder.deleted": {
+    "description": "Error after Save when the slider no longer exists. A button Save as a copy follows. Max 140 characters.",
+    "source_text": "This slider was deleted after you opened it. Save yours as a copy to keep it.",
+    "x-max-length": 140,
+    "x-source-hash": "6a7e32c9"
+  },
+  "slider-builder.slider-builder.direction": "Direction",
+  "@slider-builder.slider-builder.direction": {
+    "description": "Label of the choice between a horizontal and a vertical slider in the preview. Max 20 characters.",
+    "source_text": "Direction",
+    "x-max-length": 20,
+    "x-source-hash": "9c8a9579"
+  },
+  "slider-builder.slider-builder.discard-changes": "Discard changes",
+  "@slider-builder.slider-builder.discard-changes": {
+    "description": "Button that closes the editor and loses the changes. Max 35 characters.",
+    "source_text": "Discard changes",
+    "x-max-length": 35,
+    "x-source-hash": "f9bfa3dc"
+  },
+  "slider-builder.slider-builder.fields-did-not-load": "The color, icon and shape fields did not load.",
+  "@slider-builder.slider-builder.fields-did-not-load": {
+    "description": "Error when a part of the editor could not be loaded. A button Try again follows. Max 85 characters.",
+    "source_text": "The colour, icon and shape fields did not load.",
+    "x-max-length": 85,
+    "x-source-hash": "1ece0c36"
+  },
+  "slider-builder.slider-builder.handle-icon": "Handle icon",
+  "@slider-builder.slider-builder.handle-icon": {
+    "description": "Name of the setting for the icon on the handle, used in a list of settings that were left out. Max 40 characters.",
+    "source_text": "Handle icon",
+    "x-max-length": 40,
+    "x-source-hash": "481b19ec"
+  },
+  "slider-builder.slider-builder.horizontal": "Horizontal",
+  "@slider-builder.slider-builder.horizontal": {
+    "description": "Choice: show the slider in the preview lying down. Max 20 characters.",
+    "source_text": "Horizontal",
+    "x-max-length": 20,
+    "x-source-hash": "0abba441"
+  },
+  "slider-builder.slider-builder.keep-editing": "Keep editing",
+  "@slider-builder.slider-builder.keep-editing": {
+    "description": "Button that closes the question and goes back to the editor. Max 25 characters.",
+    "source_text": "Keep editing",
+    "x-max-length": 25,
+    "x-source-hash": "e76fd2ad"
+  },
+  "slider-builder.slider-builder.left-out": "Saved without: {list}. A saved slider cannot hold templates or the entity of one card.",
+  "@slider-builder.slider-builder.left-out": {
+    "description": "Shown after saving when some settings could not be stored. {list} names those settings, separated by commas. {list}: The names, separated by commas. Max 155 characters.",
+    "source_text": "Saved without: {list}. A saved slider cannot hold templates or the entity of one card.",
+    "x-max-length": 155,
+    "x-source-hash": "356e1b07"
+  },
+  "slider-builder.slider-builder.library-full": "The slider library is full. Delete a saved slider in Magic Card Utils in another tab, then save again.",
+  "@slider-builder.slider-builder.library-full": {
+    "description": "Error after Save when no more sliders can be stored. The work stays open. Max 190 characters.",
+    "source_text": "The slider library is full. Delete a saved slider in Magic Card Utils in another tab, then save again.",
+    "x-max-length": 190,
+    "x-source-hash": "c05f9193"
+  },
+  "slider-builder.slider-builder.light": "Light",
+  "@slider-builder.slider-builder.light": {
+    "description": "Choice: show the preview on a light background. The opposite of dark, not a lamp. Max 15 characters.",
+    "source_text": "Light",
+    "x-max-length": 15,
+    "x-source-hash": "dbcd5e7b"
+  },
+  "slider-builder.slider-builder.light-or-dark": "Light or dark",
+  "@slider-builder.slider-builder.light-or-dark": {
+    "description": "Label of the choice between a light and a dark preview. Max 25 characters.",
+    "source_text": "Light or dark",
+    "x-max-length": 25,
+    "x-source-hash": "9c259901"
+  },
+  "slider-builder.slider-builder.name": "Slider name",
+  "@slider-builder.slider-builder.name": {
+    "description": "Label and placeholder of the name field in the top bar. Max 40 characters.",
+    "source_text": "Slider name",
+    "x-max-length": 40,
+    "x-source-hash": "70097b2d"
+  },
+  "slider-builder.slider-builder.name-copy": "{name} (copy)",
+  "@slider-builder.slider-builder.name-copy": {
+    "description": "Name of a slider saved as a copy. {name} is the name of the original. {name}: The name of the slider. Max 25 characters.",
+    "source_text": "{name} (copy)",
+    "x-max-length": 25,
+    "x-source-hash": "83ad538b"
+  },
+  "slider-builder.slider-builder.needs-a-name": "Give the slider a name before you save it.",
+  "@slider-builder.slider-builder.needs-a-name": {
+    "description": "Error when the user presses Save while the name field is empty. Max 80 characters.",
+    "source_text": "Give the slider a name before you save it.",
+    "x-max-length": 80,
+    "x-source-hash": "12545921"
+  },
+  "slider-builder.slider-builder.needs-newer-utils": "Saving sliders needs a newer version of Magic Card Utils.",
+  "@slider-builder.slider-builder.needs-newer-utils": {
+    "description": "Error after Save when the installed integration cannot store sliders. Max 120 characters.",
+    "source_text": "Saving sliders needs a newer version of Magic Card Utils.",
+    "x-max-length": 120,
+    "x-source-hash": "23b8f0f9"
+  },
+  "slider-builder.slider-builder.not-accepted": "Magic Card Utils did not accept this slider. Your work is still here.",
+  "@slider-builder.slider-builder.not-accepted": {
+    "description": "Error after Save when the stored form was refused as not valid. Max 120 characters.",
+    "source_text": "Magic Card Utils did not accept this slider. Your work is still here.",
+    "x-max-length": 120,
+    "x-source-hash": "09fe71b6"
+  },
+  "slider-builder.slider-builder.not-running": "Magic Card Utils is not running. Check the integration, then save again.",
+  "@slider-builder.slider-builder.not-running": {
+    "description": "Error after Save when the integration that stores sliders is not loaded. Max 105 characters.",
+    "source_text": "Magic Card Utils is not running. Check the integration, then save again.",
+    "x-max-length": 105,
+    "x-source-hash": "e6bbc14e"
+  },
+  "slider-builder.slider-builder.only-an-administrator": "Only an administrator can save sliders. Your work is still here.",
+  "@slider-builder.slider-builder.only-an-administrator": {
+    "description": "Error after Save when the user has no administrator rights in Home Assistant. Max 100 characters.",
+    "source_text": "Only an administrator can save sliders. Your work is still here.",
+    "x-max-length": 100,
+    "x-source-hash": "4df53db0"
+  },
+  "slider-builder.slider-builder.redo": "Redo",
+  "@slider-builder.slider-builder.redo": {
+    "description": "Button in the top bar that brings back the change that was undone. Max 15 characters.",
+    "source_text": "Redo",
+    "x-max-length": 15,
+    "x-source-hash": "74273989"
+  },
+  "slider-builder.slider-builder.redone": "Change made again.",
+  "@slider-builder.slider-builder.redone": {
+    "description": "Read out by a screen reader after Redo. Max 45 characters.",
+    "source_text": "Change made again.",
+    "x-max-length": 45,
+    "x-source-hash": "8d4fee79"
+  },
+  "slider-builder.slider-builder.save": "Save",
+  "@slider-builder.slider-builder.save": {
+    "description": "Button in the top bar that stores the slider in the library. Max 15 characters.",
+    "source_text": "Save",
+    "x-max-length": 15,
+    "x-source-hash": "1509f561"
+  },
+  "slider-builder.slider-builder.save-as-a-copy": "Save as a copy",
+  "@slider-builder.slider-builder.save-as-a-copy": {
+    "description": "Button that stores the work as a new slider next to the existing one. Max 30 characters.",
+    "source_text": "Save as a copy",
+    "x-max-length": 30,
+    "x-source-hash": "0ed28074"
+  },
+  "slider-builder.slider-builder.saved": "{name} is saved.",
+  "@slider-builder.slider-builder.saved": {
+    "description": "Confirmation after saving. {name} is the name of the slider. {name}: The name of the slider. Max 35 characters.",
+    "source_text": "{name} is saved.",
+    "x-max-length": 35,
+    "x-source-hash": "aa161efb"
+  },
+  "slider-builder.slider-builder.saving": "Saving…",
+  "@slider-builder.slider-builder.saving": {
+    "description": "Text of the Save button while the slider is being stored. Max 20 characters.",
+    "source_text": "Saving…",
+    "x-max-length": 20,
+    "x-source-hash": "23e39291"
+  },
+  "slider-builder.slider-builder.slider": "Slider",
+  "@slider-builder.slider-builder.slider": {
+    "description": "Name of the thing being edited, shown in the title of the settings panel. Max 25 characters.",
+    "source_text": "Slider",
+    "x-max-length": 25,
+    "x-source-hash": "14f34284"
+  },
+  "slider-builder.slider-builder.slider-builder": "Slider builder",
+  "@slider-builder.slider-builder.slider-builder": {
+    "description": "Title of the full-screen editor in which the user designs a slider. Max 35 characters.",
+    "source_text": "Slider builder",
+    "x-max-length": 35,
+    "x-source-hash": "5414e2ab"
+  },
+  "slider-builder.slider-builder.start-empty": "Start empty",
+  "@slider-builder.slider-builder.start-empty": {
+    "description": "Button that clears every setting and drawing of the slider. Max 25 characters.",
+    "source_text": "Start empty",
+    "x-max-length": 25,
+    "x-source-hash": "c0adcac6"
+  },
+  "slider-builder.slider-builder.track-colour": "Track color",
+  "@slider-builder.slider-builder.track-colour": {
+    "description": "Label of the colour field for the part of the slider that is not filled. Max 30 characters.",
+    "source_text": "Track colour",
+    "x-max-length": 30,
+    "x-source-hash": "35fa3b90"
+  },
+  "slider-builder.slider-builder.try-again": "Try again",
+  "@slider-builder.slider-builder.try-again": {
+    "description": "Button that loads the missing fields again. Max 30 characters.",
+    "source_text": "Try again",
+    "x-max-length": 30,
+    "x-source-hash": "d8b8392e"
+  },
+  "slider-builder.slider-builder.undone": "Change undone.",
+  "@slider-builder.slider-builder.undone": {
+    "description": "Read out by a screen reader after Undo. Max 45 characters.",
+    "source_text": "Change undone.",
+    "x-max-length": 45,
+    "x-source-hash": "a31e4ded"
+  },
+  "slider-builder.slider-builder.vertical": "Vertical",
+  "@slider-builder.slider-builder.vertical": {
+    "description": "Choice: show the slider in the preview standing up. Max 20 characters.",
+    "source_text": "Vertical",
+    "x-max-length": 20,
+    "x-source-hash": "727cd3a6"
+  },
+  "slider-builder.slider-builder.your-changes-are-not-saved": "Your changes to this slider are not saved yet.",
+  "@slider-builder.slider-builder.your-changes-are-not-saved": {
+    "description": "Text of the question about closing with unsaved changes. Max 90 characters.",
+    "source_text": "Your changes to this slider are not saved yet.",
+    "x-max-length": 90,
+    "x-source-hash": "b302faf9"
+  },
   "svg-editor.combine.c": "{c, plural, one {1 open line was left out.} other {# open lines were left out.}}",
   "@svg-editor.combine.c": {
     "description": "Status message after combining shapes. {c} is the number of open lines (no area) that were skipped; the plural picks the singular or plural sentence. {c}: The count the text is about. Max 45 characters.",

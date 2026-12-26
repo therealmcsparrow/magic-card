@@ -90,6 +90,12 @@
       "ceiling": 110592,
       "note": "108 KiB; it holds the font fetch, the card table with its search field and the static members a host can call, and bundles its own copy of the icon style derivation. Measured 108,443 (Linux build, docker node 24.22.0); + 5 % would pass the ceiling, so the cap is the ceiling 110,592."
     },
+    "magic-card-slider-builder.js": {
+      "set": "utils",
+      "raw": 294912,
+      "ceiling": 294912,
+      "note": "288 KiB, measured 293,026 plus a small margin, rounded up to 1 KiB. It holds the studio frame, the slider renderer with the drawings part, and the settings list of the slider look."
+    },
     "magic-card-theme-editor.js": {
       "set": "utils",
       "raw": 317440,
@@ -311,6 +317,7 @@
       "note": "Pseudo right-to-left transform, loaded only by the Pseudo RTL switch. Measured 275 + 5 % (Linux build, docker node 24.22.0)."
     },
     "magic-card-svg-css.js": {
+      "set": "both",
       "raw": 11264,
       "ceiling": 12288,
       "note": "CSS paint resolver, loaded only when an SVG is imported or opened. 10 KiB, measured 10,114 (Linux build, docker node 24.22.0)."

@@ -558,6 +558,10 @@ const FOLDS: [LookListFold, (h: LookListHost) => TemplateResult][] = [
   ['fill', trackSection], ['handle', thumbSection], ['value', valueSection], ['shape', shapeSection], ['stops', stopsSection],
 ];
 
+/**
+ * The settings of a slider look. The caller renders again with the new config after change(). Show one list per shadow
+ * root: the ids of its fields are fixed.
+ */
 export function renderLookList(h: LookListHost): TemplateResult {
   return html`${h.sections.includes('presets') ? presets(h) : nothing} ${h.notices ?? nothing}
     ${FOLDS.map(([name, draw]) => (h.sections.includes(name) ? draw(h) : nothing))}`;
