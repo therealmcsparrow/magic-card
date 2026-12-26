@@ -77,7 +77,7 @@ Presets are editor only. Picking one clears the look keys, then writes its own. 
 | Glass | Glass track, pill handle, value in the track | See-through track, pill handle |
 | Big fill | Big fill track, no handle, value in the track, auto fill, updates while you drag | Large fill with icon and value. Updates while you drag. |
 
-Reset look removes the look keys. Slider colour and Track colour stay, and so does `use_entity_color`. These colours don't count as a look: a slider with only its colours set still says Default look. After a preset or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a look setting. Undo goes back one step.
+Reset look removes the look keys. Slider colour and Track colour stay, and so does `use_entity_color`. With only its colours set, a slider still says Default look here. After a preset or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a look setting. Undo goes back one step.
 
 ### Track and fill
 

@@ -9,7 +9,7 @@ import { childSlots } from '../utils/module-path';
  */
 const moduleHeight = (m: CardModule): number => {
   const slots = childSlots(m);
-  return m?.hidden || /^(background|overlay)$/.test(m?.placement as string)
+  return m?.hidden || m?.placement === 'background' || m?.placement === 'overlay'
     ? 0
     : slots
       ? Math.max(
