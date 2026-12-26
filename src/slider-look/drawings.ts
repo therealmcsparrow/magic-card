@@ -29,10 +29,13 @@ const ATTR_RE = /\s+([\w:-]+)\s*=\s*("[^"]*"|'[^']*')/g;
 const VALUE_RE = /^[\w .,%/#()+\t\r\n-]*$/;
 const LOCAL_URL_RE = /url\(#[A-Za-z][\w.-]*\)/gi;
 
-const valueOk = (v: string): boolean => VALUE_RE.test(v) && !/url/i.test(v.replace(LOCAL_URL_RE, ''));
+const valueOk = (v: string): boolean => VALUE_RE.test(v) && !/url\(/i.test(v.replace(LOCAL_URL_RE, ''));
 
-const viewBoxOk = (v: string | undefined): boolean => {
-  const p = (v ?? '').trim().split(/[\s,]+/).map(Number);
+const NUMBER_RE = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
+
+/** Four numbers as a browser reads them (single precision), with white space, one comma or both between two of them. */
+const viewBoxOk = (v = ''): boolean => {
+  const p = v.trim().split(/\s+(?:,\s*)?|,\s*/).map((n) => (NUMBER_RE.test(n) ? Math.fround(+n) : NaN));
   return p.length === 4 && p.every(Number.isFinite) && p[2] > 0 && p[3] > 0;
 };
 
@@ -47,7 +50,10 @@ function attributesOf(text: string): Map<string, string> | undefined {
   return out;
 }
 
-/** True for one well-formed <svg> of known tags and plain values, with nothing between the tags. */
+/**
+ * True for one well-formed <svg> of known tags and plain values, with nothing between the tags. A mask or clip path may
+ * not use another: the browser draws the inner one again for every use, so a short text could take minutes.
+ */
 function plainSvg(svg: string): boolean {
   const open: string[] = [];
   let at = 0;
@@ -64,6 +70,7 @@ function plainSvg(svg: string): boolean {
     }
     const a = DRAWING_ELEMENTS.has(name) ? attributesOf(attrs) : undefined;
     if (!a || (first && !(name === 'svg' && a.has('xmlns') && viewBoxOk(a.get('viewBox'))))) return false;
+    if ((a.has('mask') || a.has('clip-path')) && [name, ...open].some((n) => n === 'mask' || n === 'clipPath')) return false;
     if (!empty) open.push(name);
   } while (open.length);
   return /^[ \t\r\n]*$/.test(svg.slice(at));
@@ -103,15 +110,21 @@ export function usableDrawings(v: unknown): SliderDrawings | undefined {
 }
 
 /**
- * A usable drawing as a data URL for an img source or a quoted CSS url(). The root loses its width and height, so the
+ * A drawing as a data URL for an img source or a quoted CSS url(). Expects text that passed usableDrawings; for text that
+ * does not start with the root or cannot be encoded the result is empty. The root loses its width and height, so the
  * viewBox alone decides and the drawing takes any size; `stretch` gives the root preserveAspectRatio="none".
  */
 export function drawingUrl(svg: string, stretch: boolean): string {
+  if (!/^\s*<svg/.test(svg)) return '';
   const text = svg.replace(/<svg((?:\s+[\w:-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)/, (_m, attrs: string) => {
     const kept = attrs.replace(ATTR_RE, (a, name: string) =>
       name === 'width' || name === 'height' || (stretch && name === 'preserveAspectRatio') ? '' : a,
     );
     return `<svg${stretch ? ' preserveAspectRatio="none"' : ''}${kept}`;
   });
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text).replace(/['()]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}`;
+  try {
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text).replace(/['()]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}`;
+  } catch {
+    return '';
+  }
 }

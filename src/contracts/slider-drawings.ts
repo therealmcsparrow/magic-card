@@ -8,7 +8,7 @@ export type DrawingPart = 'track' | 'fill' | 'handle';
 export interface SliderDrawing {
   /**
    * SVG text with xmlns and a viewBox on the root, shapes only: no text, comments, prolog, character references, styles,
-   * animation or links. References are `url(#id)`. A text that breaks this is left out and the slider's own part is drawn.
+   * animation or links. References are `url(#id)`, and a mask or clip path uses no other. A text that breaks this is left out and the slider's own part is drawn.
    */
   svg: string;
   /** slider: the drawing is a mask filled with the slider's fill colour or gradient; unset = its own colours. */
