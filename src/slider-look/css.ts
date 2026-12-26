@@ -87,7 +87,7 @@ export const SLIDER_LOOK_CSS = `
 
 // The animation layers, only on the page of a slider that has them. The clip of the fill layer is the one of .mc-sl-f. With
 // segments a mask (--sl-cut) leaves the gaps free, and --sl-o moves the clip to where the fill of the segments ends (segmentCut
-// and segmentShift in animations.ts). Colour cycle turns the hue, which the black or white of the fill layer does not have, so
+// and segmentShift in animations.ts). Colour cycle turns the hue, which the white or black of the fill layer does not have, so
 // it gets a red there.
 export const SLIDER_FX_CSS = `
 .mc-sl-box .mc-sl-fx,.mc-sl-fx>.mc-anim-fx{position:absolute;top:0;right:0;bottom:0;left:0}

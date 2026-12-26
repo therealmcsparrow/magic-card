@@ -10,7 +10,7 @@ import { entityDisplayName, formatEntityValue } from '../utils/entity-value';
 import { safeColor } from '../utils/safe-css';
 import { currentRenderContext, currentRenderPass } from '../services/render-context';
 import { t } from '../card/i18n';
-import { alphaOf, css, lift, LIGHT_CARD, mix, parseColour, PRIMARY_SHADE, SURFACE_DARK, SURFACE_LIGHT, thumbColours, type RGB } from './colour';
+import { alphaOf, css, lift, LIGHT_CARD, mix, parseColour, PRIMARY_SHADE, ratio, SURFACE_DARK, SURFACE_LIGHT, thumbColours, type RGB } from './colour';
 import { bigFillColours, bigFillIcon, fillSamples } from './big-fill';
 import { segmentCut, segmentShift, sliderAnimationEntries, sliderFx } from './animations';
 import { ownParts } from './drawings-loader';
@@ -195,12 +195,13 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const segs = style === 'segmented' ? segmentCount(look, min, max, step) : 0;
 
   const animated = sliderAnimationEntries(c.slider_animations).length > 0;
-  // black or white on the fill, as the icon of a big fill gets it; a see-through fill counts with the card behind it
+  // white on the fill, black only where white would be lost (contrast under 2); a see-through fill counts with the card behind it
   const seen = (s = ''): RGB | undefined => {
     const c = readColour(s);
     return c && mix(surface, c, alphaOf(s) * (style === 'glass' ? 0.7 : 1));
   };
-  const onFill = (read = seen) => bigFillColours(fillSamples(read(fill), sampleMode, read(look.fillTo))).text;
+  const onFill = (read = seen) =>
+    css(fillSamples(read(fill), sampleMode, read(look.fillTo)).some((c) => ratio(SURFACE_LIGHT, c) < 2) ? [0, 0, 0] : SURFACE_LIGHT);
   // a variable or a named colour: only the page knows it, so the layer asks there once the render is done
   const tune = [fill, look.fillTo].every((s) => !s || parseColour(s)) ? undefined : (el?: Element) => el && queueMicrotask(() => {
     const css = (el as HTMLElement).style;
