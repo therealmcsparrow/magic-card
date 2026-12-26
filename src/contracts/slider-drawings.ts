@@ -8,7 +8,8 @@ export type DrawingPart = 'track' | 'fill' | 'handle';
 export interface SliderDrawing {
   /**
    * SVG text with xmlns and a viewBox on the root, shapes only: no text, comments, prolog, character references, styles,
-   * animation or links. References are `url(#id)`, and a mask or clip path uses no other. A text that breaks this is left out and the slider's own part is drawn.
+   * animation, dashes or links. References are `url(#id)`, and a mask or clip path uses no other. A text that breaks this
+   * or the limits below is left out and the slider's own part is drawn.
    */
   svg: string;
   /** slider: the drawing is a mask filled with the slider's fill colour or gradient; unset = its own colours. */
@@ -26,5 +27,11 @@ export interface SliderDrawings {
 
 /** UTF-8 size of all drawings of one slider together; above it none is used. */
 export const DRAWINGS_MAX_BYTES = 32 * 1024;
+
+/** Elements open inside one another in one drawing, the root included. */
+export const DRAWING_MAX_DEPTH = 65;
+
+/** Uses of a mask or clip path in one drawing. */
+export const DRAWING_MAX_MASKED = 32;
 
 export const DRAWING_HANDLE_PX = { min: 8, max: 96, default: 32 } as const;

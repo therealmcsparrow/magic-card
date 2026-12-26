@@ -397,8 +397,9 @@ function thumbSection(h: LookListHost): TemplateResult {
         },
       })}
       ${noHandle(c) ? html`<p class="help">${t('look-editor.mc-slider-look-editor.the-track-still-moves-and-can-be-used')}</p>` : nothing}
-      ${levelUnreadable(c) ? notice({ tone: 'warn', text: t('look-editor.mc-slider-look-editor.with-no-handle-and-no-value-shown-the') }) : nothing}${h.drawing?.('handle')}
+      ${levelUnreadable(c) ? notice({ tone: 'warn', text: t('look-editor.mc-slider-look-editor.with-no-handle-and-no-value-shown-the') }) : nothing}
       ${drawnHandle(c) ? noEffect('handle', t('look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle')) : nothing}
+      ${h.drawing?.('handle')}
       ${shaped
         ? html`
             ${num(h, 'thumb_size', t('look-editor.mc-slider-look-editor.size-px'), { placeholder: size, min: 4, max: 64, help: (c.thumb_size ?? size) < 24 ? t('look-editor.mc-slider-look-editor.the-touch-area-stays-at-least-40-px') : thumb === 'pill' ? t('look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57') : undefined })}
@@ -416,6 +417,7 @@ function thumbSection(h: LookListHost): TemplateResult {
 function valueSection(h: LookListHost): TemplateResult {
   const c = h.config;
   const pos = valuePosition(c);
+  if (h.state && !noHandle(c)) h.state.refused = false;
   const options = (['beside', 'bubble', 'track', 'hidden'] as ValuePosition[]).map((v) => ({ value: v, label: positionLabel(v) }));
   return section(
     h,

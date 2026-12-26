@@ -1,5 +1,7 @@
 import {
   DRAWING_HANDLE_PX,
+  DRAWING_MAX_DEPTH,
+  DRAWING_MAX_MASKED,
   DRAWINGS_MAX_BYTES,
   type DrawingPart,
   type SliderDrawing,
@@ -11,13 +13,16 @@ import {
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-/** The elements and attributes of the image policy (src/contracts/svg-image.ts) without those for text; case matters. */
+/**
+ * The elements and attributes of the image policy (src/contracts/svg-image.ts) without those for text and dashes; case
+ * matters. A browser draws every dash on its own, so a short text with dashes could take minutes.
+ */
 export const DRAWING_ELEMENTS: ReadonlySet<string> = /* @__PURE__ */ new Set(
   'svg g path circle ellipse rect line polyline polygon defs linearGradient radialGradient stop clipPath mask'.split(' '),
 );
 export const DRAWING_ATTRIBUTES: ReadonlySet<string> = /* @__PURE__ */ new Set(
   ('d cx cy r rx ry x y x1 y1 x2 y2 fx fy fr width height points fill stroke stroke-width stroke-linecap stroke-linejoin ' +
-    'stroke-miterlimit stroke-dasharray stroke-dashoffset opacity fill-opacity stroke-opacity transform viewBox id offset ' +
+    'stroke-miterlimit opacity fill-opacity stroke-opacity transform viewBox id offset ' +
     'stop-color stop-opacity gradientUnits gradientTransform spreadMethod clip-path clipPathUnits mask maskUnits ' +
     'maskContentUnits fill-rule clip-rule paint-order vector-effect visibility preserveAspectRatio').split(' '),
 );
@@ -52,11 +57,13 @@ function attributesOf(text: string): Map<string, string> | undefined {
 
 /**
  * True for one well-formed <svg> of known tags and plain values, with nothing between the tags. A mask or clip path may
- * not use another: the browser draws the inner one again for every use, so a short text could take minutes.
+ * not use another: the browser draws the inner one again for every use, so a short text could take minutes. For the same
+ * reason it has at most DRAWING_MAX_MASKED uses of them and DRAWING_MAX_DEPTH elements inside one another.
  */
 function plainSvg(svg: string): boolean {
   const open: string[] = [];
   let at = 0;
+  let masked = 0;
   do {
     const first = at === 0;
     TAG_RE.lastIndex = at;
@@ -70,8 +77,10 @@ function plainSvg(svg: string): boolean {
     }
     const a = DRAWING_ELEMENTS.has(name) ? attributesOf(attrs) : undefined;
     if (!a || (first && !(name === 'svg' && a.has('xmlns') && viewBoxOk(a.get('viewBox'))))) return false;
-    if ((a.has('mask') || a.has('clip-path')) && [name, ...open].some((n) => n === 'mask' || n === 'clipPath')) return false;
-    if (!empty) open.push(name);
+    for (const use of ['mask', 'clip-path']) {
+      if (a.has(use) && (++masked > DRAWING_MAX_MASKED || [name, ...open].some((n) => n === 'mask' || n === 'clipPath'))) return false;
+    }
+    if (!empty && open.push(name) > DRAWING_MAX_DEPTH) return false;
   } while (open.length);
   return /^[ \t\r\n]*$/.test(svg.slice(at));
 }

@@ -1,4 +1,4 @@
-import { DRAWINGS_MAX_BYTES } from '../contracts/slider-drawings';
+import { DRAWING_MAX_MASKED, DRAWINGS_MAX_BYTES } from '../contracts/slider-drawings';
 import { MAX_IMAGE_BOX } from '../contracts/svg-image';
 import type { SvgCssResolve } from '../contracts/svg-safety';
 import { usableDrawings } from '../slider-look/drawings';
@@ -50,7 +50,7 @@ function withViewBox(text: string): { text: string } | { error: DrawingError } {
 
 /**
  * Cleans an SVG file to a drawing: the image sanitiser's result without text elements, titles and text attributes, and
- * without masks and clip paths used inside another. The root has xmlns and a viewBox, and no width or height.
+ * without dashes and masks and clip paths used inside another. The root has xmlns and a viewBox, and no width or height.
  * usableDrawings accepts every result. `removed` names what was taken out, as `element` or `element@attribute`; titles
  * and text attributes are not named.
  *
@@ -73,18 +73,24 @@ export function cleanDrawing(markup: string, css?: SvgCssResolve): { svg: string
   const hasText = removed.has('text');
   for (const el of Array.from(root.querySelectorAll('text, tspan, title'))) el.remove();
   const masking = new Set<Element | null>();
+  let masked = 0;
   for (const el of [root, ...Array.from(root.querySelectorAll('*'))]) {
     for (const a of TEXT_ATTRIBUTES) el.removeAttribute(a);
     // the card takes no white space but these four
     for (const a of Array.from(el.attributes)) if (/[^\S \t\r\n]/.test(a.value)) a.value = a.value.replace(/[^\S \t\r\n]/g, ' ');
-    if (el.localName !== 'mask' && el.localName !== 'clipPath' && !masking.has(el.parentElement)) continue;
-    masking.add(el);
-    for (const a of ['mask', 'clip-path']) {
+    const inside = el.localName === 'mask' || el.localName === 'clipPath' || masking.has(el.parentElement);
+    if (inside) masking.add(el);
+    for (const a of ['stroke-dasharray', 'stroke-dashoffset', 'mask', 'clip-path']) {
       if (!el.hasAttribute(a)) continue;
+      if (!inside && !a.startsWith('stroke')) {
+        masked++;
+        continue;
+      }
       el.removeAttribute(a);
       removed.add(`${el.localName}@${a}`);
     }
   }
+  if (masked > DRAWING_MAX_MASKED) return { error: 'too_complex' };
   // the check for something to draw again, now without the text
   const { markup: svg, error } = sanitizeImage(serializeImage(root));
   if (error) return { error: error === 'empty' && hasText ? 'text' : error };
