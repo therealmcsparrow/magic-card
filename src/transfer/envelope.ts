@@ -72,7 +72,7 @@ function formatOf(v: unknown): { major: number; minor: number } | undefined {
   return m ? { major: +m[1], minor: +(m[2] ?? 0) } : undefined;
 }
 
-function readKind(kind: TransferKind, index: number, id: string, name: string, data: unknown, o: ParseOptions, file = false, css?: SvgCssResolve): KindResult {
+function readKind(kind: TransferKind, index: number, id: string, name: string, data: unknown, o: ParseOptions, file = false, css?: SvgCssResolve, head?: object): KindResult {
   const { images, kit } = o;
   switch (kind) {
     case 'animation':
@@ -82,7 +82,7 @@ function readKind(kind: TransferKind, index: number, id: string, name: string, d
     case 'shape':
       return readShape(index, data);
     case 'slider':
-      return readSlider(index, data);
+      return readSlider(index, data, head);
     case 'card': {
       if (!o.card) return { ok: false, notes: [note('invalid_item', index, 'data', t('transfer.envelope.card-files-are-imported-in-the-card-editor'))] };
       const r = kit.readCard(index, data, o.card);
@@ -147,7 +147,7 @@ function buildItems(found: Detected, o: ParseOptions, css?: SvgCssResolve): { it
         if (keep.length) item.keywords = keep;
       }
     }
-    const r = readKind(kind, i, id, name, raw.data, o, found.source === 'svg', found.source === 'svg' ? css : undefined);
+    const r = readKind(kind, i, id, name, raw.data, o, found.source === 'svg', found.source === 'svg' ? css : undefined, item);
     refused = r.ok ? (kind === 'animation' || kind === 'shape' ? o.kit.scanMarkers(i, 'data', r.data) : undefined) : r.refusal;
     if (!r.ok || refused) {
       notes.push(...itemNotes, ...r.notes);

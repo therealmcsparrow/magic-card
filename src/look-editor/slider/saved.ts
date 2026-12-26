@@ -13,6 +13,8 @@ const NAME_MAX_CHARS = 80;
 const COLOURS: readonly string[] = ['slider_color', 'track_color', 'use_entity_color'];
 /** The options that give a custom shape its outline. */
 const OUTLINE = ['points', 'corners', 'corner', 'corner_type'];
+/** False for no points and no corners, which draw nothing. */
+const filled = (v: unknown): boolean => (typeof v === 'object' && v !== null ? Object.keys(v).length > 0 : v !== undefined);
 
 /** The options with the library shape they point at filled in, so the slider keeps its shape without the pointer. */
 function ownShape(o: ShapeOptions | undefined): ShapeOptions | undefined {
@@ -37,7 +39,7 @@ export function toSaved(c: SliderModuleConfig, name: string, dropped?: string[])
   const left: LeftOut[] = [];
   const values = sliderValues(look, left);
   const options = values.track_shape_options as Bag | undefined;
-  if (values.track_shape === 'custom' && !OUTLINE.some((k) => options?.[k] !== undefined)) {
+  if (values.track_shape === 'custom' && !OUTLINE.some((k) => filled(options?.[k]))) {
     delete values.track_shape;
     delete values.track_shape_options;
     left.push({ path: 'track_shape', key: 'track_shape', unknown: false });

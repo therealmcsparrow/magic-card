@@ -101,8 +101,10 @@ export class DrawingFields {
     this._host.requestUpdate();
     let note: Note | undefined = this._notes[part];
     let drawing: Drawing | undefined;
+    let problem = failed;
     try {
       const markup = await read();
+      problem = () => t('slider-builder.drawing-field.could-not-read');
       if (markup !== undefined) {
         const r = cleanDrawing(markup, await loadSvgCss());
         if ('error' in r) note = { error: why(r.error) };
@@ -113,7 +115,7 @@ export class DrawingFields {
         }
       }
     } catch {
-      note = { error: failed() };
+      note = { error: problem() };
     }
     if (this._turn[part] !== turn) return;
     this._busy.delete(part);

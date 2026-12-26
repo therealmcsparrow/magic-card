@@ -515,10 +515,6 @@
     "text": "Zoom",
     "hash": "509c517e"
   },
-  "look-editor.library.saved-sliders-need-a-newer-magic-card-utils": {
-    "text": "Saved sliders need a newer Magic Card Utils. Update it and try again.",
-    "hash": "73015a4f"
-  },
   "look-editor.mc-slider-look-editor.add-evenly": {
     "text": "Add evenly",
     "hash": "44e90e5e"
@@ -818,6 +814,18 @@
   "look-editor.mc-slider-look-editor.stops": {
     "text": "Stops",
     "hash": "877a8887"
+  },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle": {
+    "text": "The drawing replaces the handle. The settings of the handle have no effect.",
+    "hash": "56b8dead"
+  },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-track": {
+    "text": "The drawing replaces the track. Corners, segments and blur have no effect.",
+    "hash": "0913e00f"
+  },
+  "look-editor.mc-slider-look-editor.the-fill-drawing-takes-the-place-of": {
+    "text": "The drawing replaces the segments.",
+    "hash": "9f8abf58"
   },
   "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": {
     "text": "The fill starts in the Slider color, which can also follow the entity. Gradient and Auto build on it.",

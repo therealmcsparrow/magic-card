@@ -34,7 +34,7 @@ export function ownDrawing(c: SliderModuleConfig, part: DrawingPart, remove: () 
   return html`<div class="own-drawing" data-drawing=${part}>
     <span class="lbl" id="sl-dw-${part}">${LABELS[part]()}</span>
     ${d ? html`<img src=${drawingUrl(d.svg, false)} alt="" />` : nothing}
-    <button type="button" class="btn secondary sm" id="sl-dw-${part}-x" aria-labelledby="sl-dw-${part}-x sl-dw-${part}" @click=${remove}>${t('look-editor.own-drawings.remove')}</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="sl-dw-${part}-x" aria-labelledby="sl-dw-${part}-x sl-dw-${part}" @click=${remove}>${t('look-editor.own-drawings.remove')}</button>
     ${d ? nothing : html`<p class="help">${t('look-editor.own-drawings.this-drawing-cannot-be-shown')}</p>`}
   </div>`;
 }

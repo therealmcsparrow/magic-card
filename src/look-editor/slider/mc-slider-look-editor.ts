@@ -293,8 +293,8 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
       <div class="bar" data-section="status">
         <p class="help status" id="sl-status">${this._status()}</p>
         <div class="btns">
-          ${this.undo ? html`<button type="button" class="btn secondary sm" data-role="undo" @click=${() => this._undo()}>${this._undoLabel || t('look-editor.mc-slider-look-editor.undo-look-change')}</button>` : nothing}
-          <button type="button" class="btn secondary sm" data-role="reset" ?disabled=${!hasLookKeys(c)} @click=${() => this._reset()}>${t('look-editor.mc-slider-look-editor.reset-look')}</button>
+          ${this.undo ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="undo" @click=${() => this._undo()}>${this._undoLabel || t('look-editor.mc-slider-look-editor.undo-look-change')}</button>` : nothing}
+          <button type="button" class="btn btn-secondary btn-sm" data-role="reset" ?disabled=${!hasLookKeys(c)} @click=${() => this._reset()}>${t('look-editor.mc-slider-look-editor.reset-look')}</button>
         </div>
       </div>
       ${renderLookList({

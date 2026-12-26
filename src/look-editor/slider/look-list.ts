@@ -10,9 +10,10 @@ import { notice } from '../../ui-kit/templates/status';
 import { numericControl } from '../../utils/entity-control';
 import { entityStateColor, isEntityColor, moduleEntityId } from '../../utils/entity-color';
 import { t } from '../i18n';
+import { usableDrawings } from '../../slider-look/drawings';
 import { SLIDER_PRESETS, TRACK_TILES } from './presets';
 import {
-  MAX_STOPS, STOP_LABEL_CHARS, applyPreset, evenStops, hiddenRefused, levelUnreadable, lookStatus, nextStopValue, patchTo,
+  MAX_STOPS, STOP_LABEL_CHARS, applyPreset, drawnHandle, evenStops, hiddenRefused, levelUnreadable, lookStatus, nextStopValue, noHandle, patchTo,
   positionPatch, readStops, sortStops, stopInRange, thumbPatch, valuePosition, withKeys, type ValuePosition,
 } from './logic';
 
@@ -202,7 +203,7 @@ function toggle(h: LookListHost, key: string, label: string, on: boolean, o: { h
     // a value equal to the default removes the key (rule 2)
     onChange: (v) => set(h, o.write ? o.write(v) : { [key]: v === (SLIDER_LOOK_DEFAULTS as Bag)[key] ? undefined : v }),
   })}${isSet && !o.disabled
-    ? html`<button type="button" class="btn sm ghost" @click=${() => set(h, { [key]: undefined })}>${t('look-editor.mc-slider-look-editor.reset-label', { label: label.toLowerCase() })}</button>`
+    ? html`<button type="button" class="btn btn-text btn-sm" @click=${() => set(h, { [key]: undefined })}>${t('look-editor.mc-slider-look-editor.reset-label', { label: label.toLowerCase() })}</button>`
     : nothing}`;
 }
 
@@ -287,6 +288,9 @@ function fillSource(h: LookListHost): string {
 
 // ── sections ──
 
+/** The settings a drawing leaves without effect, said next to them. */
+const noEffect = (of: string, text: string): TemplateResult => html`<p class="help" data-no-effect=${of}>${text}</p>`;
+
 function trackTiles(h: LookListHost, style: SliderTrackStyle): TemplateResult {
   return html`<div class="field">
     <div class="field-head"><span class="lbl">${t('look-editor.mc-slider-look-editor.track-style')}</span></div>
@@ -306,6 +310,7 @@ function trackSection(h: LookListHost): TemplateResult {
   const mode = c.fill_mode ?? 'solid';
   const th = (SLIDER_LOOK_DEFAULTS.track_thickness as Record<string, number>)[style];
   const vertical = c.direction === 'vertical';
+  const own = usableDrawings(c.drawings);
   const fillItems = [
     { value: 'solid', label: t('look-editor.mc-slider-look-editor.solid') },
     { value: 'gradient', label: t('look-editor.mc-slider-look-editor.gradient') },
@@ -330,6 +335,11 @@ function trackSection(h: LookListHost): TemplateResult {
         ${num(h, 'track_thickness', t('look-editor.mc-slider-look-editor.thickness-px'), { placeholder: th, min: 2, max: 96, help: (c.track_thickness ?? th) < 6 ? t('look-editor.mc-slider-look-editor.the-touch-area-stays-at-least-40-px') : undefined })}
         ${num(h, 'track_radius', t('look-editor.mc-slider-look-editor.track-corners-px'), { placeholder: style === 'pill' ? 999 : style === 'big-fill' ? 20 : t('look-editor.mc-slider-look-editor.auto-2'), min: 0, max: 48 })}
       </div>
+      ${own?.track
+        ? noEffect('track', t('look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-track'))
+        : own?.fill && style === 'segmented'
+          ? noEffect('segments', t('look-editor.mc-slider-look-editor.the-fill-drawing-takes-the-place-of'))
+          : nothing}
       <p class="help">${t("look-editor.mc-slider-look-editor.the-module-s-own-corners-are-in-the")}</p>
       <div class="two">
         ${num(h, 'segments', t('look-editor.mc-slider-look-editor.segments'), { placeholder: t('look-editor.mc-slider-look-editor.auto-2'), min: 2, max: 20, disabled: style !== 'segmented', help: style !== 'segmented' ? t('look-editor.mc-slider-look-editor.used-by-the-segmented-track-style') : undefined })}
@@ -386,8 +396,9 @@ function thumbSection(h: LookListHost): TemplateResult {
           if (movedValue) h.say?.(t('look-editor.mc-slider-look-editor.value-shown-beside-the-slider-because'));
         },
       })}
-      ${thumb === 'none' ? html`<p class="help">${t('look-editor.mc-slider-look-editor.the-track-still-moves-and-can-be-used')}</p>` : nothing}
+      ${noHandle(c) ? html`<p class="help">${t('look-editor.mc-slider-look-editor.the-track-still-moves-and-can-be-used')}</p>` : nothing}
       ${levelUnreadable(c) ? notice({ tone: 'warn', text: t('look-editor.mc-slider-look-editor.with-no-handle-and-no-value-shown-the') }) : nothing}${h.drawing?.('handle')}
+      ${drawnHandle(c) ? noEffect('handle', t('look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle')) : nothing}
       ${shaped
         ? html`
             ${num(h, 'thumb_size', t('look-editor.mc-slider-look-editor.size-px'), { placeholder: size, min: 4, max: 64, help: (c.thumb_size ?? size) < 24 ? t('look-editor.mc-slider-look-editor.the-touch-area-stays-at-least-40-px') : thumb === 'pill' ? t('look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57') : undefined })}
@@ -437,7 +448,7 @@ function valueSection(h: LookListHost): TemplateResult {
         </div>`,
       })}
       <p class="help" id="sl-where-help">${t('look-editor.mc-slider-look-editor.hidden-is-the-same-as-turning-show-value')} ${t('look-editor.mc-slider-look-editor.touch-screens-have-no-hover-so-the-value')}</p>
-      ${(h.state ? h.state.refused : c.thumb === 'none') ? html`<p class="help error" role="status">${t('look-editor.mc-slider-look-editor.hidden-needs-a-handle')}</p>` : nothing}
+      ${(h.state ? h.state.refused : noHandle(c)) ? html`<p class="help error" role="status">${t('look-editor.mc-slider-look-editor.hidden-needs-a-handle')}</p>` : nothing}
       ${toggle(h, 'ticks', t('look-editor.mc-slider-look-editor.ticks'), !!c.ticks)}
       ${c.ticks && !h.leaveOut?.includes('tick_every') ? num(h, 'tick_every', t('look-editor.mc-slider-look-editor.tick-every'), { placeholder: t('look-editor.mc-slider-look-editor.auto-2'), min: 0, max: 100000, step: 0.1 }) : nothing}
       ${toggle(h, 'show_limits', t('look-editor.mc-slider-look-editor.min-and-max-labels'), !!c.show_limits)}
@@ -522,8 +533,8 @@ function stopsSection(h: LookListHost): TemplateResult {
       })}
       ${stops.length ? html`<p class="help">${t('look-editor.mc-slider-look-editor.n-characters-of-each-label-show-on-the', { n: STOP_LABEL_CHARS })}</p><p class="help">${t('look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field', { example: '{{ states(entity) }}' })}</p>` : nothing}
       <div class="inline">
-        <button type="button" class="btn secondary sm" ?disabled=${stops.length >= MAX_STOPS} @click=${() => setStops(h, [...stops, { value: nextStopValue(stops, min, max, step) }])}>${t('look-editor.mc-slider-look-editor.add-stop')}</button>
-        <button type="button" class="btn secondary sm" ?disabled=${sorted} @click=${() => setStops(h, sortStops(stops))}>${t('look-editor.mc-slider-look-editor.sort-by-value')}</button>
+        <button type="button" class="btn btn-secondary btn-sm" ?disabled=${stops.length >= MAX_STOPS} @click=${() => setStops(h, [...stops, { value: nextStopValue(stops, min, max, step) }])}>${t('look-editor.mc-slider-look-editor.add-stop')}</button>
+        <button type="button" class="btn btn-secondary btn-sm" ?disabled=${sorted} @click=${() => setStops(h, sortStops(stops))}>${t('look-editor.mc-slider-look-editor.sort-by-value')}</button>
       </div>
       <div class="field">
         <div class="field-head"><label for="sl-evenly">${t('look-editor.mc-slider-look-editor.add-evenly')}</label></div>
@@ -533,7 +544,7 @@ function stopsSection(h: LookListHost): TemplateResult {
             h.state.evenly = evenlyOf(e.target as HTMLInputElement);
             h.state.update();
           }} />
-          <button type="button" class="btn secondary sm" @click=${(e: Event) => setStops(h, evenStops(min, max, evenlyOf((e.currentTarget as HTMLElement).previousElementSibling as HTMLInputElement)))}>${t('look-editor.mc-slider-look-editor.apply')}</button>
+          <button type="button" class="btn btn-secondary btn-sm" @click=${(e: Event) => setStops(h, evenStops(min, max, evenlyOf((e.currentTarget as HTMLElement).previousElementSibling as HTMLInputElement)))}>${t('look-editor.mc-slider-look-editor.apply')}</button>
         </div>
         <p class="help" id="sl-evenly-help">${t('look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread', { min, max })}</p>
       </div>

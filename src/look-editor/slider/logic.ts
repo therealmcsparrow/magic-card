@@ -2,6 +2,7 @@ import { SLIDER_LOOK_DEFAULTS } from '../../contracts/slider-look.defaults';
 import { SLIDER_LOOK_KEYS } from '../../contracts/slider-look.needs';
 import type { SliderStop } from '../../contracts/slider-look';
 import type { SliderPresetId } from '../../contracts/look-editor';
+import { usableDrawings } from '../../slider-look/drawings';
 import type { SliderModuleConfig } from '../../types';
 import { SLIDER_PRESETS } from './presets';
 
@@ -87,21 +88,28 @@ export const valuePosition = (c: Cfg): ValuePosition => (valueHidden(c) ? 'hidde
 export const positionPatch = (pos: ValuePosition): Bag =>
   pos === 'hidden' ? { value_position: 'hidden', show_value: false } : { value_position: pos === 'beside' ? undefined : pos, show_value: undefined };
 
+/** Whether the slider shows a drawing of its own as the handle, whatever Handle says. */
+export const drawnHandle = (c: Cfg): boolean => !!usableDrawings(c.drawings)?.handle;
+
+/** Whether the slider has no handle at all. */
+export const noHandle = (c: Cfg): boolean => c.thumb === 'none' && !drawnHandle(c);
+
 /**
  * Handle choice. None with the value hidden switches Where to Beside (the caller says so); the line handle is the
  * default and removes its key. `movedValue` tells the caller the toast text is needed.
  */
 export function thumbPatch(c: Cfg, thumb: NonNullable<Cfg['thumb']>): { patch: Bag; movedValue: boolean } {
-  const movedValue = thumb === 'none' && valueHidden(c);
+  const movedValue = thumb === 'none' && valueHidden(c) && !drawnHandle(c);
   return { patch: { thumb: thumb === 'line' ? undefined : thumb, ...(movedValue ? positionPatch('beside') : {}) }, movedValue };
 }
 
-/** Hidden is refused while the handle is None (nothing would show the level). */
-export const hiddenRefused = (c: Cfg, pos: ValuePosition): boolean => pos === 'hidden' && c.thumb === 'none';
+/** Hidden is refused while there is no handle (nothing would show the level). */
+export const hiddenRefused = (c: Cfg, pos: ValuePosition): boolean => pos === 'hidden' && noHandle(c);
 
 /** A hidden value with no handle (or a track under 10 px): the level can only be read from the fill (YAML may say so). */
 export const levelUnreadable = (c: Cfg): boolean => {
   if (!valueHidden(c)) return false;
+  if (drawnHandle(c)) return false;
   if (c.thumb === 'none') return true;
   const style = c.track_style ?? 'standard';
   const thickness = c.track_thickness ?? (SLIDER_LOOK_DEFAULTS.track_thickness as Record<string, number>)[style];

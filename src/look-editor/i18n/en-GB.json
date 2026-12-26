@@ -670,11 +670,6 @@
     "note": "Accessible name of the zoom controls group beside the look preview.",
     "max": 10
   },
-  "look-editor.library.saved-sliders-need-a-newer-magic-card-utils": {
-    "text": "Saved sliders need a newer Magic Card Utils. Update it and try again.",
-    "note": "Shown instead of the list of saved sliders when the installed Magic Card Utils is too old to store them.",
-    "max": 115
-  },
   "look-editor.mc-slider-look-editor.add-evenly": {
     "text": "Add evenly",
     "note": "Button that replaces the gradient stops with a chosen number of stops spread evenly across the slider's range.",
@@ -1090,6 +1085,21 @@
     "text": "Stops",
     "note": "Section heading for the list of gradient colour stops (colour points). A plural noun, not the verb.",
     "max": 10
+  },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle": {
+    "text": "The drawing replaces the handle. The settings of the handle have no effect.",
+    "note": "Help line in the Handle section of the slider look editor while the slider has the user's own SVG drawing as its handle.",
+    "max": 120
+  },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-track": {
+    "text": "The drawing replaces the track. Corners, segments and blur have no effect.",
+    "note": "Help line in the Track and fill section of the slider look editor while the slider has the user's own SVG drawing as its track.",
+    "max": 118
+  },
+  "look-editor.mc-slider-look-editor.the-fill-drawing-takes-the-place-of": {
+    "text": "The drawing replaces the segments.",
+    "note": "Help line under Segments in the slider look editor when the Segmented track style is chosen and the slider has the user's own SVG drawing as its fill.",
+    "max": 54
   },
   "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": {
     "text": "The fill starts in the Slider colour, which can also follow the entity. Gradient and Auto build on it.",

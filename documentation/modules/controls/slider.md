@@ -125,7 +125,7 @@ Handle is the grip of the slider. The key is `thumb`.
 | Glow (px) | `thumb_glow` | 0 to 30 | `0` | Glows in the fill colour. |
 | Icon | `thumb_icon` | `mdi:name` | None | Circle, pill and square only. |
 
-Handle options apply to circle, pill and square. The Border and Icon keys are ignored for other handles.
+Handle options apply to circle, pill and square. The Border and Icon keys are ignored for other handles. With a [handle drawing](#drawings), no setting in this table has an effect.
 
 ### Value display
 
@@ -139,8 +139,8 @@ Handle options apply to circle, pill and square. The Border and Icon keys are ig
 
 - Show value and Where stay in step. Hidden writes `show_value: false`. Picking another position removes `show_value`.
 - Bubble: it shows while you drag, while the slider has keyboard focus, and for 2 seconds after you let go or tap. Touch screens have no hover, so this is how a value shows on them.
-- Hidden needs a handle. The editor refuses Hidden while Handle is None. If the YAML sets both, the card still draws it as written and the editor shows a warning.
-- Handle None while the value is hidden moves Where to Beside the slider, and the editor says so.
+- Hidden needs a handle, and a [handle drawing](#drawings) that can be shown counts as one. The editor refuses Hidden while Handle is None and there is no such drawing. If the YAML does it anyway, the card still draws it as written and the editor shows a warning.
+- Handle None while the value is hidden moves Where to Beside the slider, and the editor says so. With a handle drawing, the value stays hidden.
 - In the track: the value sits in a small chip, so it stays readable on any fill.
 - Min and max labels, tick labels and stop labels use rem, so they grow with the text size.
 
@@ -204,9 +204,9 @@ When a card has drawings, Track and fill and Handle show each one with a small p
 
 How the drawings are shown:
 
-- The track drawing takes the place of the track style's background, fill, segments, outline and rounded corners. It is as long as the slider and as thick as Thickness. Without a fill drawing, the track drawing is faded for the empty part and shows at full strength up to the value.
-- The fill drawing lies over the track and shows up to the value. Without a track drawing it lies on the normal track.
-- The handle drawing takes the place of the handle, also when Handle is None. Its centre is on the value. Its size does not change the area you can touch, which is the length of the slider and at least 40 px across.
+- The track drawing takes the place of the track style's background, fill, segments, outline and rounded corners. Track colour, Track corners, Segments, Gap and Blur behind have no effect then. It is as long as the slider and as thick as Thickness. Without a fill drawing, the track drawing is faded for the empty part and shows at full strength up to the value.
+- The fill drawing lies over the track and shows up to the value. Without a track drawing it lies on the normal track. It takes the place of the segments, so Segments and Gap have no effect.
+- The handle drawing takes the place of the handle, also when Handle is None. Size, Border, Border colour, Glow and Icon have no effect then. Its centre is on the value. Its size does not change the area you can touch, which is the length of the slider and at least 40 px across.
 - `colour: slider` uses the shape of the drawing and fills it with the fill colour, gradient or entity colour of the slider.
 - On a vertical slider, the track and fill drawings are turned a quarter, so their left side is at the bottom. In a right-to-left language they are mirrored on a horizontal slider. The handle drawing always stays upright.
 - The value, ticks, stops, slider shape, focus ring and error mark work as on any slider.

@@ -39005,13 +39005,6 @@
     "x-max-length": 10,
     "x-source-hash": "509c517e"
   },
-  "look-editor.library.saved-sliders-need-a-newer-magic-card-utils": "Opgeslagen schuifregelaars vragen een nieuwere Magic Card Utils. Werk die bij en probeer het opnieuw.",
-  "@look-editor.library.saved-sliders-need-a-newer-magic-card-utils": {
-    "description": "Shown instead of the list of saved sliders when the installed Magic Card Utils is too old to store them. Max 115 characters.",
-    "source_text": "Saved sliders need a newer Magic Card Utils. Update it and try again.",
-    "x-max-length": 115,
-    "x-source-hash": "73015a4f"
-  },
   "look-editor.mc-slider-look-editor.add-evenly": "Gelijkmatig toevoegen",
   "@look-editor.mc-slider-look-editor.add-evenly": {
     "description": "Button that replaces the gradient stops with a chosen number of stops spread evenly across the slider's range. Max 25 characters.",
@@ -39556,6 +39549,27 @@
     "source_text": "Stops",
     "x-max-length": 10,
     "x-source-hash": "877a8887"
+  },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle": "De tekening vervangt het handvat. De instellingen van het handvat hebben geen effect.",
+  "@look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle": {
+    "description": "Help line in the Handle section of the slider look editor while the slider has the user's own SVG drawing as its handle. Max 120 characters.",
+    "source_text": "The drawing replaces the handle. The settings of the handle have no effect.",
+    "x-max-length": 120,
+    "x-source-hash": "56b8dead"
+  },
+  "look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-track": "De tekening vervangt de baan. Hoeken, segmenten en vervaging hebben geen effect.",
+  "@look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-track": {
+    "description": "Help line in the Track and fill section of the slider look editor while the slider has the user's own SVG drawing as its track. Max 118 characters.",
+    "source_text": "The drawing replaces the track. Corners, segments and blur have no effect.",
+    "x-max-length": 118,
+    "x-source-hash": "0913e00f"
+  },
+  "look-editor.mc-slider-look-editor.the-fill-drawing-takes-the-place-of": "De tekening vervangt de segmenten.",
+  "@look-editor.mc-slider-look-editor.the-fill-drawing-takes-the-place-of": {
+    "description": "Help line under Segments in the slider look editor when the Segmented track style is chosen and the slider has the user's own SVG drawing as its fill. Max 54 characters.",
+    "source_text": "The drawing replaces the segments.",
+    "x-max-length": 54,
+    "x-source-hash": "9f8abf58"
   },
   "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": "De vulling begint met de kleur van de schuifregelaar, die ook de entiteit kan volgen. Verloop en Automatisch bouwen daarop voort.",
   "@look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": {
