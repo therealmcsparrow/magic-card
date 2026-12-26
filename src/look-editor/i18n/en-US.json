@@ -515,6 +515,10 @@
     "text": "Zoom",
     "hash": "509c517e"
   },
+  "look-editor.library.saved-sliders-need-a-newer-magic-card-utils": {
+    "text": "Saved sliders need a newer Magic Card Utils. Update it and try again.",
+    "hash": "73015a4f"
+  },
   "look-editor.mc-slider-look-editor.add-evenly": {
     "text": "Add evenly",
     "hash": "44e90e5e"

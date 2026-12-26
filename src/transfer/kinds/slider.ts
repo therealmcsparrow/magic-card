@@ -1,0 +1,41 @@
+import { SLIDER_MAX_BYTES } from '../../contracts/mcu-library';
+import type { TransferDataByKind, TransferNote } from '../../contracts/preset-transfer';
+import { sliderValues, type LeftOut } from '../../look-editor/slider/saved-values';
+import { usableDrawings } from '../../slider-look/drawings';
+import { t } from '../i18n';
+import { compactBytes, isObj, note } from '../types';
+import type { KindResult } from '../types';
+
+const PARTS: readonly string[] = ['track', 'fill', 'handle'];
+const DRAWING_KEYS: readonly string[] = ['colour', 'fit', 'width', 'height'];
+
+/** A slider item: the settings and drawings a saved slider may hold; the rest is left out and listed. */
+export function readSlider(index: number, data: unknown): KindResult<TransferDataByKind['slider']> {
+  const invalid = (message: string, notes: TransferNote[] = []): KindResult<never> => ({ ok: false, notes: [...notes, note('invalid_item', index, 'data', message)] });
+  if (!isObj(data)) return invalid(t('transfer.slider.no-usable-settings'));
+  if (compactBytes(data) > SLIDER_MAX_BYTES) return invalid(t('transfer.slider.too-large', { max: SLIDER_MAX_BYTES / 1024 }));
+
+  const notes: TransferNote[] = [];
+  const unknown = (path: string, key: string) => notes.push(note('dropped_key', index, `data.${path}`, t('transfer.slider.key-is-not-a-setting', { key })));
+  const bad = (path: string, key: string) => notes.push(note('dropped_value', index, `data.${path}`, t('transfer.slider.key-is-not-valid', { key })));
+
+  for (const k of Object.keys(data)) if (k !== 'values' && k !== 'drawings') unknown(k, k);
+
+  const left: LeftOut[] = [];
+  const values = sliderValues(data.values, left);
+  if (data.values !== undefined && !isObj(data.values)) bad('values', 'values');
+  for (const l of left) (l.unknown ? unknown : bad)(`values.${l.path}`, l.key);
+
+  const drawings = usableDrawings(data.drawings);
+  if (data.drawings !== undefined && !isObj(data.drawings)) bad('drawings', 'drawings');
+  for (const [part, raw] of isObj(data.drawings) ? Object.entries(data.drawings) : []) {
+    const path = `drawings.${part}`;
+    const kept = drawings?.[part as keyof typeof drawings] as Record<string, unknown> | undefined;
+    if (!PARTS.includes(part)) unknown(path, part);
+    else if (!kept) notes.push(note('dropped_value', index, `data.${path}`, t('transfer.slider.drawing-is-not-usable', { part })));
+    else for (const k of Object.keys(raw as object)) if (!(k in kept)) (DRAWING_KEYS.includes(k) ? bad : unknown)(`${path}.${k}`, k);
+  }
+
+  if (!drawings && !Object.keys(values).length) return invalid(t('transfer.slider.no-usable-settings'), notes);
+  return { ok: true, data: { values, ...(drawings ? { drawings } : {}) }, notes };
+}

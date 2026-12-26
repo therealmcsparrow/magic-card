@@ -670,6 +670,11 @@
     "note": "Accessible name of the zoom controls group beside the look preview.",
     "max": 10
   },
+  "look-editor.library.saved-sliders-need-a-newer-magic-card-utils": {
+    "text": "Saved sliders need a newer Magic Card Utils. Update it and try again.",
+    "note": "Shown instead of the list of saved sliders when the installed Magic Card Utils is too old to store them.",
+    "max": 115
+  },
   "look-editor.mc-slider-look-editor.add-evenly": {
     "text": "Add evenly",
     "note": "Button that replaces the gradient stops with a chosen number of stops spread evenly across the slider's range.",

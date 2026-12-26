@@ -515,6 +515,10 @@
     "text": "Zoom",
     "hash": "509c517e"
   },
+  "look-editor.library.saved-sliders-need-a-newer-magic-card-utils": {
+    "text": "Opgeslagen schuifregelaars vragen een nieuwere Magic Card Utils. Werk die bij en probeer het opnieuw.",
+    "hash": "73015a4f"
+  },
   "look-editor.mc-slider-look-editor.add-evenly": {
     "text": "Gelijkmatig toevoegen",
     "hash": "44e90e5e"

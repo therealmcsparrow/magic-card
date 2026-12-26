@@ -8,6 +8,10 @@
     {
       "module": "./src/anim-studio/model-v2.ts",
       "reason": "No module-level state of its own; its only top-level statement registers validateV2 in the single copy of src/anim-studio/model.ts, so a second evaluation registers an equivalent validator."
+    },
+    {
+      "module": "./src/slider-look/drawings.ts",
+      "reason": "Holds no state between calls: the lastIndex of its sticky TAG_RE is set before every exec, and matchAll and replace work without the lastIndex of ATTR_RE. The other top-level values are constants. A second copy gives the same answer for the same text."
     }
   ]
 }

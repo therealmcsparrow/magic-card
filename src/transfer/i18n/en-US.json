@@ -27,6 +27,10 @@
     "text": "{n, plural, one {# icon} other {# icons}}",
     "hash": "35adb446"
   },
+  "transfer.count.sliders": {
+    "text": "{n, plural, one {# slider} other {# sliders}}",
+    "hash": "e1ed0702"
+  },
   "transfer.envelope.animation-files-are-imported-in-the-card": {
     "text": "Animation files are imported in the card editor (My animations) or the animation studio.",
     "hash": "278bdedb"
@@ -66,6 +70,10 @@
   "transfer.envelope.shape-files-are-imported-in-the-card": {
     "text": "Shape files are imported in the card editor (My shapes) or the shape editor.",
     "hash": "c3518148"
+  },
+  "transfer.envelope.slider-files-are-imported-in-magic-card": {
+    "text": "Slider files are imported in Magic Card Utils > Library.",
+    "hash": "c00e017f"
   },
   "transfer.envelope.some-keywords-were-not-valid-at-most-10": {
     "text": "Some keywords were not valid (at most 10 words of 1-32 characters), so they were left out.",
@@ -519,6 +527,10 @@
     "text": "{n, plural, one {Export # shape} other {Export # shapes}}",
     "hash": "71c568f4"
   },
+  "transfer.panel.export-sliders": {
+    "text": "{n, plural, one {Export # slider} other {Export # sliders}}",
+    "hash": "7cb92521"
+  },
   "transfer.panel.export-text": {
     "text": "Export text",
     "hash": "e4c3120f"
@@ -562,6 +574,10 @@
   "transfer.panel.import-shapes": {
     "text": "{n, plural, one {Import # shape} other {Import # shapes}}",
     "hash": "9e85886c"
+  },
+  "transfer.panel.import-sliders": {
+    "text": "{n, plural, one {Import # slider} other {Import # sliders}}",
+    "hash": "7f1c49a8"
   },
   "transfer.panel.import-themes": {
     "text": "{n, plural, one {Import # theme} other {Import # themes}}",
@@ -646,6 +662,10 @@
   "transfer.panel.source-holds-shapes": {
     "text": "{n, plural, one {{source} holds # shape.} other {{source} holds # shapes.}}",
     "hash": "c7698106"
+  },
+  "transfer.panel.source-holds-sliders": {
+    "text": "{n, plural, one {{source} holds # slider.} other {{source} holds # sliders.}}",
+    "hash": "3070bae5"
   },
   "transfer.panel.source-holds-themes": {
     "text": "{n, plural, one {{source} holds # theme.} other {{source} holds # themes.}}",
@@ -794,6 +814,26 @@
   "transfer.shape.the-smoothing-is-not-valid-so-it-was": {
     "text": "The smoothing is not valid, so it was left out.",
     "hash": "2f933801"
+  },
+  "transfer.slider.drawing-is-not-usable": {
+    "text": "The drawing \"{part}\" cannot be used, so it was left out.",
+    "hash": "441e1822"
+  },
+  "transfer.slider.key-is-not-a-setting": {
+    "text": "\"{key}\" is not a setting of a saved slider, so it was left out.",
+    "hash": "bb4d07ab"
+  },
+  "transfer.slider.key-is-not-valid": {
+    "text": "The value of \"{key}\" is not valid, so it was left out.",
+    "hash": "29c280ef"
+  },
+  "transfer.slider.no-usable-settings": {
+    "text": "The slider has no usable settings or drawings.",
+    "hash": "37630e00"
+  },
+  "transfer.slider.too-large": {
+    "text": "The slider is larger than {max} KB.",
+    "hash": "0ab23a6d"
   },
   "transfer.theme.another-website": {
     "text": "another website",

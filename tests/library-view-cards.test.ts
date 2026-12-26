@@ -37,15 +37,15 @@ async function mount(props: Partial<LibraryView> = {}) {
   return el;
 }
 
-describe('<mc-library-view> layout and toolbar (preset-transfer 2.1.0)', () => {
+describe('<mc-library-view> layout and toolbar (preset-transfer 2.2.0)', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
     animationLibrary.reset();
     resetLibrary();
   });
 
-  it('is contract 2.1.0', () => {
-    expect(TRANSFER_CONTRACT_VERSION).toBe('2.1.0');
+  it('is contract 2.2.0', () => {
+    expect(TRANSFER_CONTRACT_VERSION).toBe('2.2.0');
   });
 
   it('defaults to rows with the toolbar: no cards, the search, the tabs and the buttons', async () => {

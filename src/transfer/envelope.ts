@@ -37,6 +37,7 @@ import { t } from './i18n';
 import { readAnimation } from './kinds/animation';
 import { readIcon } from './kinds/icon';
 import { readShape } from './kinds/shape';
+import { readSlider } from './kinds/slider';
 import { readTheme } from './kinds/theme';
 import { safeParse } from './safe-parse';
 import { isObj, note } from './types';
@@ -44,7 +45,7 @@ import type { KindResult, Raw } from './types';
 
 export { checkFileSize } from './safe-parse';
 
-const KINDS: readonly TransferKind[] = ['animation', 'theme', 'shape', 'icon', 'image', 'card'];
+const KINDS: readonly TransferKind[] = ['animation', 'theme', 'shape', 'icon', 'image', 'card', 'slider'];
 const ITEM_KEYS = ['id', 'name', 'author', 'description', 'keywords', 'data'];
 const HEADER_KEYS = [TRANSFER_MARKER_KEY, 'kind', 'generator', 'placeholders', 'items', 'item'];
 
@@ -59,7 +60,9 @@ const WHERE = (kind: TransferKind): string =>
           ? t('transfer.envelope.image-files-are-imported-in-magic-card')
           : kind === 'card'
             ? t('transfer.envelope.card-files-are-imported-in-the-card-editor')
-            : t('transfer.envelope.icon-files-are-imported-in-the-card');
+            : kind === 'slider'
+              ? t('transfer.envelope.slider-files-are-imported-in-magic-card')
+              : t('transfer.envelope.icon-files-are-imported-in-the-card');
 
 const refuse = (refusal: TransferRefusal, message: string): ParseResult => ({ ok: false, refusal, message });
 
@@ -78,6 +81,8 @@ function readKind(kind: TransferKind, index: number, id: string, name: string, d
       return readTheme(index, data, kit);
     case 'shape':
       return readShape(index, data);
+    case 'slider':
+      return readSlider(index, data);
     case 'card': {
       if (!o.card) return { ok: false, notes: [note('invalid_item', index, 'data', t('transfer.envelope.card-files-are-imported-in-the-card-editor'))] };
       const r = kit.readCard(index, data, o.card);

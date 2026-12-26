@@ -59,7 +59,7 @@ interface Act {
   danger?: boolean;
   run: () => void;
 }
-const PLACEHOLDER: Record<TransferKind, string> = { animation: 'mdi:motion-play-outline', shape: 'mdi:shape-outline', icon: 'mdi:star-four-points-outline', image: 'mdi:image-outline', theme: 'mdi:palette-outline', card: 'mdi:card-outline' };
+const PLACEHOLDER: Record<TransferKind, string> = { animation: 'mdi:motion-play-outline', shape: 'mdi:shape-outline', icon: 'mdi:star-four-points-outline', image: 'mdi:image-outline', theme: 'mdi:palette-outline', card: 'mdi:card-outline', slider: 'mdi:tune-variant' };
 const ICON_PREVIEWS = 60;
 const ICON_PARALLEL = 4;
 const deepActive = (): HTMLElement | undefined => {
