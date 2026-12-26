@@ -1,7 +1,7 @@
 import { SLIDER_LOOK_DEFAULTS } from '../../contracts/slider-look.defaults';
 import { SLIDER_LOOK_KEYS } from '../../contracts/slider-look.needs';
 import type { SliderStop } from '../../contracts/slider-look';
-import { SLIDER_LOOK_EXISTING_KEYS, type SliderPresetId } from '../../contracts/look-editor';
+import type { SliderPresetId } from '../../contracts/look-editor';
 import type { SliderModuleConfig } from '../../types';
 import { SLIDER_PRESETS } from './presets';
 
@@ -11,8 +11,8 @@ type Cfg = SliderModuleConfig;
 type Bag = Record<string, unknown>;
 
 export const MAX_STOPS = SLIDER_LOOK_DEFAULTS.max_stops;
-const LOOK_KEYS = SLIDER_LOOK_KEYS as readonly string[];
-const UNIVERSE = [...LOOK_KEYS, ...(SLIDER_LOOK_EXISTING_KEYS as readonly string[])];
+/** use_entity_color belongs to the Slider colour field: like slider_color and track_color it is not part of the look. */
+const LOOK_KEYS: readonly string[] = SLIDER_LOOK_KEYS.filter((k) => k !== 'use_entity_color');
 
 const defaultOf = (k: string): string | number | boolean | undefined => {
   const d = (SLIDER_LOOK_DEFAULTS as Bag)[k];
@@ -32,22 +32,21 @@ export function withKeys(c: Cfg, patch: Bag): Cfg {
   return next as Cfg;
 }
 
-/** Number of keys that differ between two configs (look keys and the colours presets may write). */
-export const changedCount = (a: Cfg, b: Cfg): number => UNIVERSE.filter((k) => !same((a as Bag)[k], (b as Bag)[k])).length;
+/** Number of look keys that differ between two configs. */
+export const changedCount = (a: Cfg, b: Cfg): number => LOOK_KEYS.filter((k) => !same((a as Bag)[k], (b as Bag)[k])).length;
 
 export const hasLookKeys = (c: Cfg): boolean => LOOK_KEYS.some((k) => (c as Bag)[k] !== undefined);
 
-/** Preset: removes every look key and the preset's own colour keys, then writes the preset's values (rule 3). */
+/** Preset: removes every look key, then writes the preset's values; the colours stay (rule 3). */
 export function applyPreset(c: Cfg, id: SliderPresetId): Cfg {
   const p = SLIDER_PRESETS.find((x) => x.id === id);
   if (!p) return c;
   const next: Bag = { ...c };
   for (const k of LOOK_KEYS) delete next[k];
-  for (const k of Object.keys(p.values)) delete next[k];
   return { ...next, ...p.values } as Cfg;
 }
 
-/** Reset look: every look key goes; entity, range, direction, show_value and the two colours stay (rule 3). */
+/** Reset look: every look key goes; entity, range, direction, show_value and the colours stay (rule 3). */
 export function resetLook(c: Cfg): Cfg {
   const next: Bag = { ...c };
   for (const k of LOOK_KEYS) delete next[k];

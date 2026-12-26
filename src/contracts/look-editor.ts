@@ -19,8 +19,6 @@ export const LOOK_UNDO_TOAST_MS = 20_000;
 export const FLOW_LOOK_EXISTING_KEYS: readonly (keyof FlowConfig)[] = [
   'color', 'idle_color', 'width', 'scale_width', 'glow', 'dots', 'dot_size',
 ];
-/** Existing slider keys the Look block may write (presets) and Reset look removes, besides SLIDER_LOOK_KEYS. */
-export const SLIDER_LOOK_EXISTING_KEYS: readonly (keyof SliderModuleConfig)[] = ['slider_color', 'track_color'];
 
 export type FlowPresetId = 'energy' | 'water' | 'data' | 'heat' | 'neon';
 export type SliderPresetId = 'minimal' | 'material' | 'neon' | 'glass' | 'big-fill';
@@ -36,8 +34,8 @@ export interface LookPreset<Id extends string, Keys> {
   values: Keys;
 }
 export type FlowPreset = LookPreset<FlowPresetId, FlowLookConfig & Partial<Pick<FlowConfig, 'color' | 'width' | 'glow' | 'dots' | 'dot_size'>>>;
-/** big-fill sets live: true; minimal writes value_position: beside. */
-export type SliderPreset = LookPreset<SliderPresetId, SliderLookConfig & Partial<Pick<SliderModuleConfig, 'slider_color' | 'track_color'>>>;
+/** big-fill sets live: true; minimal writes value_position: beside. No preset sets a colour of the slider or track. */
+export type SliderPreset = LookPreset<SliderPresetId, Omit<SliderLookConfig, 'use_entity_color'>>;
 
 /** <mc-flow-look-editor> properties. */
 export interface FlowLookEditorElement extends HTMLElement {
