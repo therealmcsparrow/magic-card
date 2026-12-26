@@ -92,9 +92,9 @@
     },
     "magic-card-slider-builder.js": {
       "set": "utils",
-      "raw": 294912,
-      "ceiling": 294912,
-      "note": "288 KiB, measured 293,026 plus a small margin, rounded up to 1 KiB. It holds the studio frame, the slider renderer with the drawings part, and the settings list of the slider look."
+      "raw": 296960,
+      "ceiling": 296960,
+      "note": "290 KiB, measured 295,374 (Linux build, docker node 24.22.0) plus a small margin, rounded up to 1 KiB. It holds the studio frame, the slider renderer with the drawings part, and the settings list of the slider look."
     },
     "magic-card-theme-editor.js": {
       "set": "utils",
