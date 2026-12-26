@@ -112,7 +112,7 @@ Where it works:
 | Flow `color`, `idle_color` | The flow's `entity`, else the entity of the From module |
 | Value background `color` | The value background's `entity`, else the module's |
 
-Only some domains have a state colour: `alarm_control_panel`, `alert`, `automation`, `binary_sensor`, `calendar`, `camera`, `climate`, `cover`, `device_tracker`, `fan`, `group`, `humidifier`, `input_boolean`, `lawn_mower`, `light`, `lock`, `media_player`, `person`, `plant`, `remote`, `schedule`, `script`, `siren`, `sun`, `switch`, `timer`, `update`, `vacuum`, `valve`, `water_heater`. A sensor has none. A design colour then falls back to the element's text colour, and a module key to its normal default.
+Only some domains have a state colour: `alarm_control_panel`, `alert`, `automation`, `binary_sensor`, `calendar`, `camera`, `climate`, `cover`, `device_tracker`, `fan`, `group`, `humidifier`, `input_boolean`, `lawn_mower`, `light`, `lock`, `media_player`, `person`, `plant`, `remote`, `schedule`, `script`, `siren`, `sun`, `switch`, `timer`, `update`, `vacuum`, `valve`, `water_heater`. A sensor has none. A design colour then falls back to the element's text colour, and a module key to its normal default. Drawings are the exception: their main and accent colours use the text colour.
 
 Rows, columns and the card have no entity: `entity` in their design colours is the text colour. A value background on a row, column or card has its own `entity`, so its `color: entity` works there.
 

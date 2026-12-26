@@ -6,7 +6,7 @@ import { entityKey } from './entity-scope';
 const ALWAYS_INACTIVE = new Set(['off', 'unavailable', 'unknown', 'idle', 'standby']);
 
 /** Domains Home Assistant colours by state (its STATE_COLORED_DOMAIN). Others (sensor, ...) get none. */
-const STATE_COLORED = new Set([
+export const STATE_COLORED = new Set([
   'alarm_control_panel', 'alert', 'automation', 'binary_sensor', 'calendar', 'camera', 'climate', 'cover',
   'device_tracker', 'fan', 'group', 'humidifier', 'input_boolean', 'lawn_mower', 'light', 'lock',
   'media_player', 'person', 'plant', 'remote', 'schedule', 'script', 'siren', 'sun', 'switch', 'timer',

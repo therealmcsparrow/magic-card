@@ -26,7 +26,7 @@ design:
 | [Gauge](../modules/controls/gauge.md) module | `track_color`, `needle_color`, and the `color` of a colour range |
 | [Separator](../modules/layout/separator.md) module | `separator_color` |
 | [Slider](../modules/controls/slider.md#entity-colours) module | `slider_color`, `track_color`, `slider_color_to`, `thumb_border_color`. These also take a colour from an attribute, such as `entity.rgb_color`. |
-| Image module with a drawing from the library | Main colour and Accent colour (`colors.main`, `colors.accent`). An opacity is ignored here. |
+| Image module with a drawing from the library | Main colour and Accent colour (`colors.main`, `colors.accent`). |
 | [Card backdrop](backgrounds.md#gradients-patterns-and-colours) | `color` of a colour or pattern layer. Here `entity` is the layer's own entity, or the card's when the layer has none. |
 | [Value backgrounds](value-backgrounds.md) | `color`. Here `entity` is the state colour of the value background's own entity. |
 
@@ -41,7 +41,7 @@ The colour follows Home Assistant's own state colours:
 - A light that is on uses its own colour (`rgb_color`, else `hs_color`). Without a colour attribute, and for other active entities, the theme's state colour applies: `--state-<domain>-<state>-color`, then `--state-<domain>-active-color`, `--state-active-color`, then `--primary-color`.
 - An inactive entity uses `--state-<domain>-inactive-color`, then `--state-inactive-color`, then `--disabled-text-color`.
 - Only domains that Home Assistant colours by state have a colour: alarm_control_panel, alert, automation, binary_sensor, calendar, camera, climate, cover, device_tracker, fan, group, humidifier, input_boolean, lawn_mower, light, lock, media_player, person, plant, remote, schedule, script, siren, sun, switch, timer, update, vacuum, valve and water_heater.
-- Sensors and other domains have no state colour. There, and on an element without an entity, `entity` in a design field falls back to the current text colour. A module's own colour field, such as `bar_color`, uses its normal default instead, as if it were empty.
+- Sensors and other domains have no state colour. There, and on an element without an entity, `entity` in a design field falls back to the current text colour. A module's own colour field, such as `bar_color`, uses its normal default instead, as if it were empty. Drawings are the exception: their main and accent colours use the text colour.
 
 "Active" uses Home Assistant's rules per domain. For example a cover that is not closed, a lock that is not locked and a person who is not `not_home` count as active. `off`, `unavailable`, `unknown`, `idle` and `standby` never do.
 

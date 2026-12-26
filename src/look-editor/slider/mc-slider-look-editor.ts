@@ -11,7 +11,7 @@ import { field, switchRow } from '../../ui-kit/templates/field';
 import { seg } from '../../ui-kit/templates/choice';
 import { notice } from '../../ui-kit/templates/status';
 import { numericControl } from '../../utils/entity-control';
-import { entityStateColor, moduleEntityId } from '../../utils/entity-color';
+import { entityStateColor, isEntityColor, moduleEntityId } from '../../utils/entity-color';
 import { motionState, onMotionChange } from '../../utils/motion-gate';
 import { t } from '../i18n';
 import { SLIDER_PRESETS, TRACK_TILES } from './presets';
@@ -390,9 +390,10 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   /** The colour source in force: the light, a gradient or Auto built on it, or Slider colour (contract precedence). */
   private _fillSource(): string {
     const c = this._c;
-    const base = c.use_entity_color ? t("look-editor.mc-slider-look-editor.light-s-colour") : t('look-editor.mc-slider-look-editor.slider-colour');
-    if (c.fill_mode === 'gradient') return c.use_entity_color ? t("look-editor.mc-slider-look-editor.gradient-light-s-colour-to-end-colour") : t('look-editor.mc-slider-look-editor.gradient');
-    if (c.fill_mode === 'auto') return c.use_entity_color ? t("look-editor.mc-slider-look-editor.auto-from-the-light-s-colour") : t('look-editor.mc-slider-look-editor.auto');
+    const light = this._isLight && (!!c.use_entity_color || isEntityColor(c.slider_color));
+    const base = light ? t("look-editor.mc-slider-look-editor.light-s-colour") : t('look-editor.mc-slider-look-editor.slider-colour');
+    if (c.fill_mode === 'gradient') return light ? t("look-editor.mc-slider-look-editor.gradient-light-s-colour-to-end-colour") : t('look-editor.mc-slider-look-editor.gradient');
+    if (c.fill_mode === 'auto') return light ? t("look-editor.mc-slider-look-editor.auto-from-the-light-s-colour") : t('look-editor.mc-slider-look-editor.auto');
     return base;
   }
 

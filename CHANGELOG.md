@@ -7,7 +7,7 @@ Magic Card uses calendar versions: year, month and a release number within the m
 ## Unreleased
 
 ### Added
--   **The entity colour in every module colour field.** On a module with an entity, the palette button is now also on the module's own colours: Icon colour of an icon or button, the bar, graph, gauge and separator colours, colour ranges, ring thresholds, and the main and accent colours of a drawing. Colour and pattern layers of the card backdrop have it too, for the layer's entity or the card's. In YAML, write `entity` or `entity 50%`. An entity without a state colour, such as a sensor, leaves a module colour at its normal default.
+-   **The entity colour in every module colour field.** On a module with an entity, the palette button is now also on the module's own colours: Icon colour of an icon or button, the bar, graph, gauge and separator colours, colour ranges, ring thresholds, and the main and accent colours of a drawing. Colour and pattern layers of the card backdrop have it too, for the layer's entity or the card's. In YAML, write `entity` or `entity 50%`. An entity without a state colour, such as a sensor, leaves a module colour at its normal default. Drawings are the exception: they use the text colour.
 -   Button modules have an Icon colour field in the General tab.
 
 ### Changed

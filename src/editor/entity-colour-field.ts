@@ -1,9 +1,10 @@
 import type { CardModule, HomeAssistant } from '../types';
-import { entityStateColor, moduleEntityId } from '../utils/entity-color';
+import { STATE_COLORED, entityStateColor, moduleEntityId } from '../utils/entity-color';
 import type { SyncContext } from '../utils/sync-path';
 
 // The entity colour in a module's own colour fields. The old `use_entity_color` switch has no control of its own:
-// a field shows it as the value `entity`, and changing that field takes it out.
+// a field shows it as the value `entity`, or the stored colour where that is what the card draws, and changing
+// that field takes it out.
 
 /** The colour key the old switch beats, per module type. */
 const SWITCH_KEY: Readonly<Record<string, string>> = { icon: 'icon_color', button: 'icon_color', slider: 'slider_color' };
@@ -19,10 +20,17 @@ export function entityOption(c: CardModule, hass?: HomeAssistant): { color: stri
   return entity ? { color: entityStateColor(hass?.states[entity]) ?? 'currentColor' } : undefined;
 }
 
-/** Value to show: 'entity' for the old switch, else the stored value. Slider: only for light.* */
+/**
+ * Value to show: 'entity' for the old switch, else the stored value. Slider: only for light.*. A domain without
+ * state colours (sensor, ...) draws a stored colour despite the switch, so that colour shows. `c` carries the
+ * effective entity.
+ */
 export function shownColour(c: CardModule, key: string): string | undefined {
   const bag = c as unknown as Bag;
-  return bag.use_entity_color && key === SWITCH_KEY[c.type] && follows(c, moduleEntityId(c)) ? 'entity' : (bag[key] as string | undefined);
+  const stored = bag[key] as string | undefined;
+  const entity = moduleEntityId(c);
+  if (!bag.use_entity_color || key !== SWITCH_KEY[c.type] || !follows(c, entity)) return stored;
+  return stored && !STATE_COLORED.has(entity!.split('.')[0]) ? stored : 'entity';
 }
 
 /**
