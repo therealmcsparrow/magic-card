@@ -16,7 +16,7 @@ import type {
 import type { EditorStateManager } from '../state/editor-state';
 import type { SyncContext } from '../../utils/sync-path';
 import { isPopupEnabled } from '../../utils/popup';
-import { startSize, untouchedSize } from '../../card/start-size';
+import { untouchedSize } from '../../card/start-size';
 import { ModuleRegistry } from '../../modules/module-registry';
 import { moduleEditors } from '../modules';
 import { hasColumnWidths } from '../../utils/column-widths';
@@ -110,8 +110,8 @@ const KIND_TABS: Record<Exclude<Kind, 'module'>, EditorTab[]> = {
   slot: ['general', 'conditions', 'design'],
 };
 
-/** Cards whose starting size went when they became a pop-up; per state manager, so the pane and the Studio share it. */
-const sizeDropped = new WeakSet<EditorStateManager>();
+/** The starting size a card lost when it became a pop-up; per state manager, so the pane and the Studio share it. */
+const droppedSizes = new WeakMap<EditorStateManager, unknown>();
 
 /**
  * A pop-up asks Home Assistant for the full width, which a stored size would override: a starting size
@@ -121,9 +121,13 @@ function sizeForPopup(sm: EditorStateManager, current: MagicCardConfig, next: Ma
   const on = isPopupEnabled(next.popup);
   if (on === isPopupEnabled(current.popup)) return;
   if (on && untouchedSize(current)) {
+    droppedSizes.set(sm, next.grid_options);
     delete next.grid_options;
-    sizeDropped.add(sm);
-  } else if (sizeDropped.delete(sm) && !on) next.grid_options ??= startSize(next);
+    return;
+  }
+  const size = droppedSizes.get(sm);
+  droppedSizes.delete(sm);
+  if (!on && size) next.grid_options ??= size;
 }
 
 /**

@@ -179,9 +179,9 @@ grid_options:
 
 These keys belong to one card on one dashboard, so they are never saved into a template or taken from one.
 
-A new card from the card picker gets its starting size in `grid_options`: the full 12 columns when it has three or more columns next to each other or a graph, camera, video background, weather or forecast module, and 6 columns otherwise, with automatic height. Loading a template can change the size too: a card whose size equals the starting size for its present content gets the size that fits the template, also when you chose that size yourself. Every other size stays, and a card without `grid_options` never gets one this way.
+A new card from the card picker gets its starting size in `grid_options`: the full 12 columns when it has three or more columns next to each other or a graph, camera, video background, weather or forecast module, and 6 columns otherwise, with automatic height. Loading a template can change the size too: a card whose size equals the starting size for its present content gets the size that fits the template, also when you chose that size yourself. When the template is a pop-up, that size is removed instead, so the pop-up gets the full width. Every other size stays, and a card without `grid_options` never gets one this way.
 
-A pop-up card gets no starting size, because it takes the full width by itself. When you switch on Show as pop-up in the editor, a size that equals the starting size is removed. Switch it off again before you close the editor and the starting size comes back.
+A pop-up card gets no starting size, because it takes the full width by itself. When you switch on Show as pop-up in the editor, a size that equals the starting size is removed. Switch it off again before you close the editor and the same size comes back.
 
 In the sections view, a card without `grid_options` is 6 of the 12 columns wide and as tall as its content. The Layout tab can make it as narrow as 3 columns and as short as 1 row. When you give it a fixed number of rows, the card's background fills the whole cell and the content sits at the top. A `card_height` larger than the cell still wins and lets the card overflow its cell.
 

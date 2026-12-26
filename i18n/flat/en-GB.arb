@@ -9790,12 +9790,6 @@
     "x-max-length": 20,
     "x-source-hash": "49ec8edb"
   },
-  "card-editor.button-editor.colours-the-icon-like-home-assistant": "Colours the icon like Home Assistant does for this entity's state.",
-  "@card-editor.button-editor.colours-the-icon-like-home-assistant": {
-    "description": "Help under the entity colour switch for a button's icon; the icon editor shows the same sentence for a module icon. Max 110 characters.",
-    "x-max-length": 110,
-    "x-source-hash": "d2d5e1aa"
-  },
   "card-editor.button-editor.default": "Default",
   "@card-editor.button-editor.default": {
     "description": "Button style option: the standard filled look. Max 15 characters.",
@@ -9819,6 +9813,12 @@
     "description": "Label of the icon picker for the icon shown on the button. Max 10 characters.",
     "x-max-length": 10,
     "x-source-hash": "a35abcd6"
+  },
+  "card-editor.button-editor.icon-colour": "Icon colour",
+  "@card-editor.button-editor.icon-colour": {
+    "description": "Colour field in the button editor for the button's icon. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "691d6a25"
   },
   "card-editor.button-editor.icon-only": "Icon only",
   "@card-editor.button-editor.icon-only": {
@@ -9849,12 +9849,6 @@
     "description": "Hint under the button's show-state switch; says the state or chosen attribute appears beside the label. Max 120 characters.",
     "x-max-length": 120,
     "x-source-hash": "d4d96d74"
-  },
-  "card-editor.button-editor.use-entity-colour": "Use entity colour",
-  "@card-editor.button-editor.use-entity-colour": {
-    "description": "Switch label in the button editor for the button icon; the icon editor has the same label for a module icon. Max 30 characters.",
-    "x-max-length": 30,
-    "x-source-hash": "022a2a4b"
   },
   "card-editor.button-editor.use-entity-icon": "Use entity icon",
   "@card-editor.button-editor.use-entity-icon": {
@@ -10587,6 +10581,36 @@
     "description": "Label of the choice between all conditions having to match or any one of them. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "4d74e48b"
+  },
+  "card-editor.card-settings.content-position": "Content position",
+  "@card-editor.card-settings.content-position": {
+    "description": "Label of the choice where the rows sit in a card that is taller than its content. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "2a873981"
+  },
+  "card-editor.card-settings.content-position-centre": "Centre",
+  "@card-editor.card-settings.content-position-centre": {
+    "description": "Choice of Content position: the rows sit in the middle of the card, from top to bottom. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "45c19322"
+  },
+  "card-editor.card-settings.content-position-help": "Used when the card is taller than its content. Content that is too tall is cut off at the bottom: give the card more rows or set its height to automatic. It has no effect on a pop-up.",
+  "@card-editor.card-settings.content-position-help": {
+    "description": "Help under Content position. Rows are the height units in the Layout tab of Home Assistant. Max 260 characters.",
+    "x-max-length": 260,
+    "x-source-hash": "0045d9ea"
+  },
+  "card-editor.card-settings.content-position-spread-out": "Spread out",
+  "@card-editor.card-settings.content-position-spread-out": {
+    "description": "Choice of Content position: the free space goes between the rows of the card. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "735249a0"
+  },
+  "card-editor.card-settings.content-position-top": "Top",
+  "@card-editor.card-settings.content-position-top": {
+    "description": "Choice of Content position: the rows start at the top of the card (the default). Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "d5cdfcf7"
   },
   "card-editor.card-settings.corner": "Corner",
   "@card-editor.card-settings.corner": {
@@ -13742,12 +13766,6 @@
     "x-max-length": 15,
     "x-source-hash": "a33fbcf8"
   },
-  "card-editor.icon-editor.colours-the-icon-like-home-assistant": "Colours the icon like Home Assistant does for this entity's state.",
-  "@card-editor.icon-editor.colours-the-icon-like-home-assistant": {
-    "description": "Help under the entity colour switch for a module icon; the button editor shows the same sentence for a button icon. Max 110 characters.",
-    "x-max-length": 110,
-    "x-source-hash": "d2d5e1aa"
-  },
   "card-editor.icon-editor.entity": "Entity",
   "@card-editor.icon-editor.entity": {
     "description": "Label of the picker for the entity that drives the icon state and colour. Max 10 characters.",
@@ -13777,18 +13795,6 @@
     "description": "Hint under the icon gradient option in the icon editor; explains the gradient fills the icon and the old-browser fallback. Max 125 characters.",
     "x-max-length": 125,
     "x-source-hash": "fa589e62"
-  },
-  "card-editor.icon-editor.use-entity-colour": "Use entity colour",
-  "@card-editor.icon-editor.use-entity-colour": {
-    "description": "Switch label in the icon editor for a module icon; the button editor has the same label for a button icon. Max 30 characters.",
-    "x-max-length": 30,
-    "x-source-hash": "022a2a4b"
-  },
-  "card-editor.icon-editor.use-entity-colour-wins-while-the-entity": "Use entity colour wins while the entity has a state colour; this colour applies otherwise.",
-  "@card-editor.icon-editor.use-entity-colour-wins-while-the-entity": {
-    "description": "Hint in the icon editor next to the colour field; explains how it combines with Use entity colour. Max 145 characters.",
-    "x-max-length": 145,
-    "x-source-hash": "e48ef615"
   },
   "card-editor.icon-editor.use-entity-icon": "Use entity icon",
   "@card-editor.icon-editor.use-entity-icon": {
@@ -17531,12 +17537,6 @@
     "x-max-length": 10,
     "x-source-hash": "2ed3bb60"
   },
-  "card-editor.slider-editor.following-the-light": "Following the light",
-  "@card-editor.slider-editor.following-the-light": {
-    "description": "Label in the slider editor colour control showing the slider takes its colour from the light it controls. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "ccb7e397"
-  },
   "card-editor.slider-editor.horizontal": "Horizontal",
   "@card-editor.slider-editor.horizontal": {
     "description": "Direction option: the slider moves left to right. Max 20 characters.",
@@ -17590,12 +17590,6 @@
     "description": "Colour picker label for the empty groove the slider handle moves along. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "35fa3b90"
-  },
-  "card-editor.slider-editor.use-own-colour": "Use own colour",
-  "@card-editor.slider-editor.use-own-colour": {
-    "description": "Label of the slider editor switch that lets the slider use its own colour instead of the entity colour. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "b93e3261"
   },
   "card-editor.slider-editor.vertical": "Vertical",
   "@card-editor.slider-editor.vertical": {
@@ -33613,12 +33607,6 @@
     "x-max-length": 10,
     "x-source-hash": "7d9eb7ac"
   },
-  "look-editor.mc-slider-look-editor.close-inspector": "Close settings",
-  "@look-editor.mc-slider-look-editor.close-inspector": {
-    "description": "Accessible name of the button that closes the look settings panel or sheet. Max 20 characters.",
-    "x-max-length": 20,
-    "x-source-hash": "0ccfef82"
-  },
   "look-editor.mc-slider-look-editor.colour-source-source": "Colour source: {source}.",
   "@look-editor.mc-slider-look-editor.colour-source-source": {
     "description": "Help text under the fill colour mode. {source} is where the slider fill colour comes from, for example the light's colour or a fixed colour. {source}: The value that replaces source in the text. Max 40 characters.",
@@ -33649,23 +33637,11 @@
     "x-max-length": 20,
     "x-source-hash": "5fc2fad0"
   },
-  "look-editor.mc-slider-look-editor.falls-back-to-slider-colour-when-the": "Falls back to Slider colour when the light has no colour.",
-  "@look-editor.mc-slider-look-editor.falls-back-to-slider-colour-when-the": {
-    "description": "Hint under the follow-the-light option in the slider look editor. Says the fill uses Slider colour if the light reports none. Max 95 characters.",
-    "x-max-length": 95,
-    "x-source-hash": "cecf31a6"
-  },
   "look-editor.mc-slider-look-editor.fill": "Fill",
   "@look-editor.mc-slider-look-editor.fill": {
     "description": "Section heading for the filled part of the slider track (the coloured bar showing the current value). A noun. Max 10 characters.",
     "x-max-length": 10,
     "x-source-hash": "033955d4"
-  },
-  "look-editor.mc-slider-look-editor.following-the-light": "Following the light",
-  "@look-editor.mc-slider-look-editor.following-the-light": {
-    "description": "Section heading in the slider look editor. Groups the settings that make the fill follow the light's colour. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "ccb7e397"
   },
   "look-editor.mc-slider-look-editor.gap-px": "Gap (px)",
   "@look-editor.mc-slider-look-editor.gap-px": {
@@ -33751,23 +33727,11 @@
     "x-max-length": 105,
     "x-source-hash": "d89cf4a3"
   },
-  "look-editor.mc-slider-look-editor.inspector": "Look settings",
-  "@look-editor.mc-slider-look-editor.inspector": {
-    "description": "Accessible name of the look settings panel; the name of the look follows it. Max 20 characters.",
-    "x-max-length": 20,
-    "x-source-hash": "8139cf4d"
-  },
   "look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": "Jinja templates work in each Label field, for example {example}",
   "@look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field": {
     "description": "Help line under the list of slider stops. Label is the name of the field of each stop. {example} is template code; keep Jinja untranslated. {example}: A sample Jinja template, shown as code. Max 110 characters.",
     "x-max-length": 110,
     "x-source-hash": "55372044"
-  },
-  "look-editor.mc-slider-look-editor.keep-inspector-open": "Keep settings open",
-  "@look-editor.mc-slider-look-editor.keep-inspector-open": {
-    "description": "Accessible name of the pin button that keeps the look settings open while you work on the preview. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "23a9037e"
   },
   "look-editor.mc-slider-look-editor.label": "Label",
   "@look-editor.mc-slider-look-editor.label": {
@@ -33808,12 +33772,6 @@
     "description": "Switch label in the slider look editor. Shows the lowest and highest values at the ends of the track. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "297de253"
-  },
-  "look-editor.mc-slider-look-editor.modified-only": "Modified only",
-  "@look-editor.mc-slider-look-editor.modified-only": {
-    "description": "Label of the switch that shows only the setting groups that differ from their default. Max 20 characters.",
-    "x-max-length": 20,
-    "x-source-hash": "d5f0ab19"
   },
   "look-editor.mc-slider-look-editor.n-3": "{n, plural, one {# stop} other {# stops}}",
   "@look-editor.mc-slider-look-editor.n-3": {
@@ -33873,12 +33831,6 @@
     "x-max-length": 10,
     "x-source-hash": "dc937b59"
   },
-  "look-editor.mc-slider-look-editor.none-modified": "Nothing here differs from the default",
-  "@look-editor.mc-slider-look-editor.none-modified": {
-    "description": "Shown in the look settings when Modified only is on and no setting differs from its default. Max 45 characters.",
-    "x-max-length": 45,
-    "x-source-hash": "75578f99"
-  },
   "look-editor.mc-slider-look-editor.on-a-mac-system-settings-accessibility": "On a Mac: System Settings, Accessibility, Display.",
   "@look-editor.mc-slider-look-editor.on-a-mac-system-settings-accessibility": {
     "description": "Help line in the slider look editor reduced-motion notice. Gives the menu path for turning reduced motion on a Mac. Max 80 characters.",
@@ -33891,18 +33843,6 @@
     "x-max-length": 70,
     "x-source-hash": "268e3d86"
   },
-  "look-editor.mc-slider-look-editor.only-lights-have-a-colour-of-their-own": "Only lights have a colour of their own.",
-  "@look-editor.mc-slider-look-editor.only-lights-have-a-colour-of-their-own": {
-    "description": "Hint in the slider look editor when the chosen entity is not a light. Explains why following the light's colour is unavailable. Max 65 characters.",
-    "x-max-length": 65,
-    "x-source-hash": "9e6189e7"
-  },
-  "look-editor.mc-slider-look-editor.pick-a-light-first": "Pick a light first.",
-  "@look-editor.mc-slider-look-editor.pick-a-light-first": {
-    "description": "Hint in the slider look editor when no entity is chosen yet. Asks the user to select a light before using the light's colour. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "ffe624e6"
-  },
   "look-editor.mc-slider-look-editor.pill": "Pill",
   "@look-editor.mc-slider-look-editor.pill": {
     "description": "Option in the slider shape button group: a fully rounded, capsule-shaped bar. Not a medicine. Max 10 characters.",
@@ -33914,18 +33854,6 @@
     "description": "Section heading above the ready-made look tiles for the slider. A plural noun. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "954f93fe"
-  },
-  "look-editor.mc-slider-look-editor.preview-live": "Preview live",
-  "@look-editor.mc-slider-look-editor.preview-live": {
-    "description": "Said once by the screen reader live region after the sidebar has slid and the preview moves again. Short status, no full stop. Max 30 characters.",
-    "x-max-length": 30,
-    "x-source-hash": "0a50ff3d"
-  },
-  "look-editor.mc-slider-look-editor.preview-paused": "Preview paused",
-  "@look-editor.mc-slider-look-editor.preview-paused": {
-    "description": "Said once by the screen reader live region when a sidebar slides and the preview stops moving. Short status, no full stop. Max 30 characters.",
-    "x-max-length": 30,
-    "x-source-hash": "580511c3"
   },
   "look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": "Replaces the stops with this many, spread from {min} to {max}.",
   "@look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread": {
@@ -33963,12 +33891,6 @@
     "x-max-length": 160,
     "x-source-hash": "629d26d6"
   },
-  "look-editor.mc-slider-look-editor.settings": "Settings",
-  "@look-editor.mc-slider-look-editor.settings": {
-    "description": "Label of the top bar toggle that opens or closes the look settings; icon plus this word at wide widths. Max 15 characters.",
-    "x-max-length": 15,
-    "x-source-hash": "74a883a0"
-  },
   "look-editor.mc-slider-look-editor.shape": "Shape",
   "@look-editor.mc-slider-look-editor.shape": {
     "description": "Label of the button group choosing the handle shape (Circle, Square, Line). Singular noun. Max 10 characters.",
@@ -33986,12 +33908,6 @@
     "description": "Label of the main colour of the slider fill, used when it does not follow the light. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "fe395e28"
-  },
-  "look-editor.mc-slider-look-editor.slider-look": "Slider look",
-  "@look-editor.mc-slider-look-editor.slider-look": {
-    "description": "Name of the slider look editor, shown above its settings. Noun phrase. Max 20 characters.",
-    "x-max-length": 20,
-    "x-source-hash": "1cbab1ed"
   },
   "look-editor.mc-slider-look-editor.slider-shape": "Slider shape",
   "@look-editor.mc-slider-look-editor.slider-shape": {
@@ -34053,11 +33969,11 @@
     "x-max-length": 10,
     "x-source-hash": "877a8887"
   },
-  "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": "The light's colour, if that is on, or Slider colour is where the fill starts. Gradient and Auto build on it.",
+  "look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": "The fill starts in the Slider colour, which can also follow the entity. Gradient and Auto build on it.",
   "@look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or": {
     "description": "Hint under the fill start colour in the slider look editor. Explains where the fill begins and that Gradient and Auto build on it. Max 175 characters.",
     "x-max-length": 175,
-    "x-source-hash": "9db6a711"
+    "x-source-hash": "02fa3c4b"
   },
   "look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57": "The long side. The short side is 0.57 times that.",
   "@look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57": {
@@ -34173,18 +34089,6 @@
     "x-max-length": 35,
     "x-source-hash": "f7d07777"
   },
-  "look-editor.mc-slider-look-editor.use-own-colour": "Use own colour",
-  "@look-editor.mc-slider-look-editor.use-own-colour": {
-    "description": "Option to colour the slider with a colour picked here instead of the light's colour. Max 25 characters.",
-    "x-max-length": 25,
-    "x-source-hash": "b93e3261"
-  },
-  "look-editor.mc-slider-look-editor.use-the-light-s-colour": "Use the light's colour",
-  "@look-editor.mc-slider-look-editor.use-the-light-s-colour": {
-    "description": "Switch label in the slider look editor. Colours the fill with the colour the light is currently showing. Max 40 characters.",
-    "x-max-length": 40,
-    "x-source-hash": "91199ad5"
-  },
   "look-editor.mc-slider-look-editor.used-by-the-segmented-track-style": "Used by the Segmented track style.",
   "@look-editor.mc-slider-look-editor.used-by-the-segmented-track-style": {
     "description": "Hint under the Segments field of the slider look editor while another track style is chosen. The field has no effect until Segmented is picked. Max 45 characters.",
@@ -34238,12 +34142,6 @@
     "description": "Notice in the slider look editor when the device asks for reduced motion. Explains why the preview does not animate. Max 100 characters.",
     "x-max-length": 100,
     "x-source-hash": "244c5d4f"
-  },
-  "look-editor.mc-slider-look-editor.zoom": "Zoom",
-  "@look-editor.mc-slider-look-editor.zoom": {
-    "description": "Accessible name of the zoom controls group beside the look preview. Max 10 characters.",
-    "x-max-length": 10,
-    "x-source-hash": "509c517e"
   },
   "look-editor.presets.big-fill": "Big fill",
   "@look-editor.presets.big-fill": {
