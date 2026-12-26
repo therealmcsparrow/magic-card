@@ -34,8 +34,10 @@ export interface LookPreset<Id extends string, Keys> {
   values: Keys;
 }
 export type FlowPreset = LookPreset<FlowPresetId, FlowLookConfig & Partial<Pick<FlowConfig, 'color' | 'width' | 'glow' | 'dots' | 'dot_size'>>>;
-/** big-fill sets live: true; minimal writes value_position: beside. No preset sets a colour of the slider or track. */
-export type SliderPreset = LookPreset<SliderPresetId, Omit<SliderLookConfig, 'use_entity_color'>>;
+/** big-fill sets live: true; minimal writes value_position: beside. `colours` are for a slider that has no colour of its own. */
+export type SliderPreset = LookPreset<SliderPresetId, Omit<SliderLookConfig, 'use_entity_color'>> & {
+  colours?: Pick<SliderModuleConfig, 'slider_color' | 'track_color'>;
+};
 
 /** <mc-flow-look-editor> properties. */
 export interface FlowLookEditorElement extends HTMLElement {

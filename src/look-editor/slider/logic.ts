@@ -37,13 +37,14 @@ export const changedCount = (a: Cfg, b: Cfg): number => LOOK_KEYS.filter((k) => 
 
 export const hasLookKeys = (c: Cfg): boolean => LOOK_KEYS.some((k) => (c as Bag)[k] !== undefined);
 
-/** Preset: removes every look key, then writes the preset's values; the colours stay (rule 3). */
+/** Preset: removes every look key, then writes the preset's values. Colours stay; a preset's own only fill in when there are none. */
 export function applyPreset(c: Cfg, id: SliderPresetId): Cfg {
   const p = SLIDER_PRESETS.find((x) => x.id === id);
   if (!p) return c;
   const next: Bag = { ...c };
   for (const k of LOOK_KEYS) delete next[k];
-  return { ...next, ...p.values } as Cfg;
+  const coloured = c.slider_color !== undefined || c.track_color !== undefined || !!c.use_entity_color;
+  return { ...next, ...p.values, ...(coloured ? {} : p.colours) } as Cfg;
 }
 
 /** Reset look: every look key goes; entity, range, direction, show_value and the colours stay (rule 3). */

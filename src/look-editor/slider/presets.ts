@@ -44,6 +44,7 @@ export const SLIDER_PRESETS: readonly SliderPreset[] = [
     description: m('look-editor.presets.glowing-line-round-glowing-handle'),
     preview: preview('neon'),
     values: { track_style: 'thin', track_thickness: 6, thumb: 'circle', thumb_size: 18, thumb_border: 2, thumb_glow: 10 },
+    colours: { slider_color: '#ff4fd8', track_color: '#ff4fd840' },
   },
   {
     id: 'glass',

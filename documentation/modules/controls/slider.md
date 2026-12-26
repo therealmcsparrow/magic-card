@@ -67,13 +67,13 @@ A slider has a look when one of the look keys below is set. A slider without one
 
 The block is a plain list. At the top are the name of the current look, **Undo** and **Reset look**. Then come the presets, and the sections Track and fill, Handle, Value display, Shape and Stops. Track and fill starts with a picture of each track style. The slider in the card preview shows your changes.
 
-Presets are editor only. Picking one clears the look keys, then writes its own. Slider colour and Track colour stay as they are, also when Slider colour is the entity colour. Each setting stays editable afterwards.
+Presets are editor only. Picking one clears the look keys, then writes its own. Slider colour and Track colour stay as they are, also when Slider colour is the entity colour. Only Neon has colours of its own, and it uses them when the slider has none. Each setting stays editable afterwards.
 
 | Preset | Sets | Looks like |
 | --- | --- | --- |
 | Minimal | Thin track, round handle, value beside it | Thin line, round handle, value beside it |
 | Material | Standard bar, round handle with a border | Standard bar with a round handle |
-| Neon | Thin track, round glowing handle | Glowing line, round glowing handle |
+| Neon | Thin track, round glowing handle, pink if the slider has no colour yet | Glowing line, round glowing handle |
 | Glass | Glass track, pill handle, value in the track | See-through track, pill handle |
 | Big fill | Big fill track, no handle, value in the track, auto fill, updates while you drag | Large fill with icon and value. Updates while you drag. |
 
