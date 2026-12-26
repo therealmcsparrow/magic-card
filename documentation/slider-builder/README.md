@@ -11,7 +11,7 @@ Only administrators can make, change and delete sliders. The library holds up to
 
 ## Make a slider
 
-Start from a preset or start empty, then change the settings. They are the same ones as in the [Look](../modules/controls/slider.md#look) of a slider module, plus Slider colour and Track colour.
+Start from a preset or start empty, then change the settings. Most of them are the ones in the [Look](../modules/controls/slider.md#look) of a slider module, and Slider colour and Track colour are there too. Stops, Update while dragging and Tick every are not in the builder: they depend on what the slider controls, so you set them on the card.
 
 The preview shows a test slider in light or dark, horizontal or vertical. You can move it: nothing in your home changes.
 

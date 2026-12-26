@@ -56,8 +56,8 @@ const print = (w: Work): string =>
   JSON.stringify([w.name.trim(), w.config], (_key, v: unknown) =>
     v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v,
   );
-/** A number, a colour of one's own and the opacity of the entity's colour are typed or dragged; every other value is one choice from a few. */
-const isContinuous = (key: string, v: unknown): boolean => typeof v === 'number' || (typeof v === 'string' && /color/.test(key) && !/^entity(?:\.\w+)?$/.test(v));
+/** A number, an icon, a colour of one's own and the opacity of the entity's colour are typed or dragged; every other value is one choice from a few. */
+const isContinuous = (key: string, v: unknown): boolean => typeof v === 'number' || (typeof v === 'string' && /color|icon$/.test(key) && !/^entity(?:\.\w+)?$/.test(v));
 
 const TOGGLE_ICONS = { drawer: kitGlyph('tuneVariant', 18) };
 

@@ -928,8 +928,8 @@
     "hash": "2f9609c5"
   },
   "look-editor.mc-slider-look-editor.your-own-look-started-from-name": {
-    "text": "Your own look, started from {name}",
-    "hash": "32176931"
+    "text": "Your own look, close to {name}",
+    "hash": "97f67c3b"
   },
   "look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so": {
     "text": "Your system has reduced motion on, so this look stays still.",

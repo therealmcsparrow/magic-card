@@ -116,7 +116,8 @@ export class MySliders implements ReactiveController {
       for (const s of got) if (this._asked.has(s?.id)) this._pics.set(s.id, usableDrawings(s.drawings));
       this._host.requestUpdate();
     } catch {
-      // the button does without its picture
+      // the button does without its picture until the list is loaded again
+      ids.forEach((id) => this._asked.delete(id));
     }
   }
 

@@ -1,4 +1,4 @@
-import { LitElement, css, html, nothing, type TemplateResult } from 'lit';
+import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import type { HomeAssistant, SliderModuleConfig } from '../../types';
 import type { DrawingPart } from '../../contracts/slider-drawings';
@@ -87,7 +87,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this._picking++;
+    this._step();
     this._unwatchMotion?.();
     this._unwatchMotion = undefined;
   }
@@ -103,11 +103,17 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   /** The Remove button that had the focus is gone: Undo takes it over once the host has handed the snapshot back. */
   private _toUndo = false;
 
-  protected updated(): void {
-    const undo = this._toUndo && this.renderRoot.querySelector<HTMLElement>('[data-role=undo]');
-    if (!undo) return;
+  private _step(): number {
     this._toUndo = false;
-    undo.focus({ preventScroll: true });
+    return ++this._picking;
+  }
+
+  protected updated(changed: PropertyValues): void {
+    if (!this._toUndo) return;
+    const undo = this.renderRoot.querySelector<HTMLElement>('[data-role=undo]');
+    undo?.focus({ preventScroll: true });
+    // the new config is there and Undo is not: it does not come any more
+    if (undo || changed.has('config')) this._toUndo = false;
   }
 
   // ── state helpers ──
@@ -140,7 +146,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   private _set(patch: Bag): void {
     const next = withKeys(this._c, patch);
     if (JSON.stringify(next) === JSON.stringify(this._c)) return;
-    this._picking++;
+    this._step();
     this._rm = false;
     if (this.undo) this.onUndoChange?.(undefined);
     this._undoLabel = '';
@@ -160,7 +166,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   private _applyPreset(id: SliderPresetId): void {
     const p = SLIDER_PRESETS.find((x) => x.id === id);
     if (!p) return;
-    this._picking++;
+    this._step();
     const prev = this._c;
     const next = applyPreset(prev, p.id);
     const n = changedCount(prev, next);
@@ -179,7 +185,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
 
   /** The saved slider is asked for anew, so what is applied is what is stored now. */
   private async _applySaved(id: string, name: string): Promise<void> {
-    const turn = ++this._picking;
+    const turn = this._step();
     const { template } = this;
     const module = this._c.id;
     let s: SavedSlider | undefined;
@@ -212,7 +218,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
 
   private _removeDrawing(part: DrawingPart): void {
     const prev = this._c;
-    this._picking++;
+    this._step();
     this._rm = false;
     this._undoLabel = '';
     this._toUndo = true;
@@ -226,7 +232,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     const next = resetLook(prev);
     const n = changedCount(prev, next);
     if (!n) return;
-    this._picking++;
+    this._step();
     this._rm = false;
     this._undoLabel = t('look-editor.mc-slider-look-editor.undo-reset');
     this.onUndoChange?.(prev);
@@ -237,7 +243,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   private _undo(): void {
     const snap = this.undo;
     if (!snap) return;
-    this._picking++;
+    this._step();
     this._undoLabel = '';
     this._rm = false;
     this.onUndoChange?.(undefined);

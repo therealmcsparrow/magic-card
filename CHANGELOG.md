@@ -23,7 +23,10 @@ Magic Card uses calendar versions: year, month and a release number within the m
 
 ### Fixed
 -   A slider in a card linked to a template now shows its own colour when that card switches `use_entity_color` off and sets a Slider colour. Before, it showed the template's colour.
--   The Dutch editor uses one word, baan, for the track of a slider, gauge and ring.
+-   On a card linked to a template, a slider keeps the look, colours and drawings you set or remove on that card. Before, the template's came back. Settings you did not change still follow the template. A linked card that already listed such a change as an override, but did not show it, shows it now.
+-   **Undo of a slider look** stays available after a preset or Reset look, also in a card linked to a template, where it makes the slider follow the template again. Before, it could disappear at once in Home Assistant.
+-   The line above the slider presets says which preset your own look is close to. Before, it said the look had started from that preset, also when it came from somewhere else.
+-   The Dutch editor and theme editor use one word, baan, for the track of a slider, gauge and ring.
 
 ## 2026.12.05 (2026-12-26)
 

@@ -39746,12 +39746,12 @@
     "x-max-length": 25,
     "x-source-hash": "2f9609c5"
   },
-  "look-editor.mc-slider-look-editor.your-own-look-started-from-name": "Your own look, started from {name}",
+  "look-editor.mc-slider-look-editor.your-own-look-started-from-name": "Your own look, close to {name}",
   "@look-editor.mc-slider-look-editor.your-own-look-started-from-name": {
-    "description": "Description of a customised slider look. {name} is the name of the preset look it started from. {name}: The value that replaces name in the text. Max 55 characters.",
-    "source_text": "Your own look, started from {name}",
+    "description": "Description of a customised slider look. {name} is the name of the preset look it resembles most; it may come from somewhere else. {name}: The value that replaces name in the text. Max 55 characters.",
+    "source_text": "Your own look, close to {name}",
     "x-max-length": 55,
-    "x-source-hash": "32176931"
+    "x-source-hash": "97f67c3b"
   },
   "look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so": "Your system has reduced motion on, so this look stays still.",
   "@look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so": {

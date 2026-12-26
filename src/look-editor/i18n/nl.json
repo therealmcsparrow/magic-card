@@ -928,8 +928,8 @@
     "hash": "2f9609c5"
   },
   "look-editor.mc-slider-look-editor.your-own-look-started-from-name": {
-    "text": "Je eigen look, begonnen met {name}",
-    "hash": "32176931"
+    "text": "Je eigen look, lijkt op {name}",
+    "hash": "97f67c3b"
   },
   "look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so": {
     "text": "Je systeem heeft verminderde beweging aan, dus dit uiterlijk blijft stilstaan.",

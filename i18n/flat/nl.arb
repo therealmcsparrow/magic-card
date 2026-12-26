@@ -39746,12 +39746,12 @@
     "x-max-length": 25,
     "x-source-hash": "2f9609c5"
   },
-  "look-editor.mc-slider-look-editor.your-own-look-started-from-name": "Je eigen look, begonnen met {name}",
+  "look-editor.mc-slider-look-editor.your-own-look-started-from-name": "Je eigen look, lijkt op {name}",
   "@look-editor.mc-slider-look-editor.your-own-look-started-from-name": {
-    "description": "Description of a customised slider look. {name} is the name of the preset look it started from. {name}: The value that replaces name in the text. Max 55 characters.",
-    "source_text": "Your own look, started from {name}",
+    "description": "Description of a customised slider look. {name} is the name of the preset look it resembles most; it may come from somewhere else. {name}: The value that replaces name in the text. Max 55 characters.",
+    "source_text": "Your own look, close to {name}",
     "x-max-length": 55,
-    "x-source-hash": "32176931"
+    "x-source-hash": "97f67c3b"
   },
   "look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so": "Je systeem heeft verminderde beweging aan, dus dit uiterlijk blijft stilstaan.",
   "@look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so": {
@@ -51745,7 +51745,7 @@
     "x-max-length": 25,
     "x-source-hash": "bc08355e"
   },
-  "theme-editor.ha.disabled-controls-and-empty-slider": "Uitgeschakelde bedieningselementen en lege schuifregelaarsporen.",
+  "theme-editor.ha.disabled-controls-and-empty-slider": "Uitgeschakelde bedieningselementen en lege schuifregelaarbanen.",
   "@theme-editor.ha.disabled-controls-and-empty-slider": {
     "description": "Helper text under a Home Assistant variable; says it colours disabled controls and the empty part of slider tracks. Max 70 characters.",
     "source_text": "Disabled controls and empty slider tracks.",
@@ -52711,7 +52711,7 @@
     "x-max-length": 25,
     "x-source-hash": "20ac535f"
   },
-  "theme-editor.magic-card.empty-slider-track": "Leeg schuifregelaarspoor.",
+  "theme-editor.magic-card.empty-slider-track": "Lege schuifregelaarbaan.",
   "@theme-editor.magic-card.empty-slider-track": {
     "description": "Helper text under a Magic Card variable; says it colours the unfilled part of a slider track. Max 35 characters.",
     "source_text": "Empty slider track.",
@@ -52767,7 +52767,7 @@
     "x-max-length": 40,
     "x-source-hash": "e40053b9"
   },
-  "theme-editor.magic-card.slider-track": "Spoor van schuifregelaar",
+  "theme-editor.magic-card.slider-track": "Baan van schuifregelaar",
   "@theme-editor.magic-card.slider-track": {
     "description": "Label of the Magic Card theme variable for the unfilled rail of a slider. Max 25 characters.",
     "source_text": "Slider track",
@@ -52802,7 +52802,7 @@
     "x-max-length": 50,
     "x-source-hash": "5b98b328"
   },
-  "theme-editor.magic-card.track-behind-the-fill-a-slider-with-its": "Spoor achter de vulling. Een schuifregelaar met een eigen sporkleur behoudt die.",
+  "theme-editor.magic-card.track-behind-the-fill-a-slider-with-its": "Baan achter de vulling. Een schuifregelaar met een eigen baankleur behoudt die.",
   "@theme-editor.magic-card.track-behind-the-fill-a-slider-with-its": {
     "description": "Helper text under a Magic Card variable; says it colours the track behind a slider fill, unless the slider sets its own. Max 110 characters.",
     "source_text": "Track behind the fill. A slider with its own track colour keeps it.",

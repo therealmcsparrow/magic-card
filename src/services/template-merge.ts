@@ -4,20 +4,24 @@ import { propertyKeys } from '../utils/css-design-map';
 import { childListKey } from '../utils/module-path';
 import { animationDocList } from '../utils/custom-animations';
 import { mergeShapeOptions } from '../utils/shape-ref';
+import { SLIDER_LOOK_KEYS } from '../contracts/slider-look.needs';
 
 /** Module keys whose absence is a local value: overridden without a value, the template's is dropped. */
 const REMOVABLE_KEYS = new Set(['icon_fx', 'icon_on', 'icon_off', 'svg', 'entity']);
+
+/** What a slider look sets, picked or by hand: a linked card keeps its own value of each, or its absence, when not_synced marks it. */
+export const SLIDER_OWN_KEYS: readonly string[] = [...SLIDER_LOOK_KEYS, 'slider_color', 'track_color', 'show_value'];
 
 /**
  * A linked card's own Hide and layer name of a row, column or module (not_synced marks them): kept,
  * or (marked without a value) dropped (mutates `item`, a clone).
  */
-function keepLocal(item: object, local: object, marks: Set<string>): void {
-  for (const k of ['hidden', 'editor_name', 'entity', 'share_entity']) {
+function keepLocal(item: object, local: object, marks: Set<string>, keys: readonly string[] = ['hidden', 'editor_name', 'entity', 'share_entity']): void {
+  for (const k of keys) {
     if (!marks.has(k)) continue;
     const v = (local as Record<string, unknown>)[k];
     if (v === undefined) delete (item as Record<string, unknown>)[k];
-    else (item as Record<string, unknown>)[k] = v;
+    else (item as Record<string, unknown>)[k] = deepClone(v);
   }
 }
 
@@ -253,9 +257,7 @@ export function mergeTemplateWithOverrides(
               delete (mod as Record<string, unknown>)[key];
             }
           }
-          // A slider that stopped following the light here shows this card's colour, not the template's.
-          const own = localMod as { use_entity_color?: boolean; slider_color?: string };
-          if (own.use_entity_color === false && modNotSynced.has('slider_color')) (mod as typeof own).slider_color = own.slider_color;
+          if (mod.type === 'slider') keepLocal(mod, localMod, modNotSynced, SLIDER_OWN_KEYS);
           // Layout children: the whole child list is one override (edits of any child mark it)
           const listKey = childListKey(mod);
           if (listKey && modNotSynced.has(listKey) && (localMod as Record<string, unknown>)[listKey] !== undefined) {

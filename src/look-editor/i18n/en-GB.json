@@ -1230,8 +1230,8 @@
     "max": 25
   },
   "look-editor.mc-slider-look-editor.your-own-look-started-from-name": {
-    "text": "Your own look, started from {name}",
-    "note": "Description of a customised slider look. {name} is the name of the preset look it started from.",
+    "text": "Your own look, close to {name}",
+    "note": "Description of a customised slider look. {name} is the name of the preset look it resembles most; it may come from somewhere else.",
     "max": 55,
     "vars": {
       "name": "The value that replaces name in the text."
