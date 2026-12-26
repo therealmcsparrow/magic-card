@@ -86,25 +86,24 @@ export const SLIDER_LOOK_CSS = `
 `.replace(/\n/g, '');
 
 // The animation layers, only on the page of a slider that has them. The clip of the fill layer is the one of .mc-sl-f. With
-// segments a mask (--sl-cut, segmentCut in animations.ts) leaves the gaps free, and the clip ends where a full segment ends: it never passes
-// the segments' own fill. Off screen and in a paused card the particles freeze: their animation is set again over the pause
-// rule of SLIDER_LOOK_CSS, with the timing the particle rules (src/css/animations.ts, animation-extra.ts) give them, so it
-// does not start over.
+// segments a mask (--sl-cut) leaves the gaps free, and --sl-o moves the clip to where the fill of the segments ends (segmentCut
+// and segmentShift in animations.ts). Colour cycle turns the hue, which the black or white of the fill layer does not have, so
+// it gets a red there.
 export const SLIDER_FX_CSS = `
-.mc-sl-box .mc-sl-fx{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:var(--sl-r);pointer-events:none}
-.mc-sl-fx--f{clip-path:inset(0 calc((1 - var(--v)) * 100%) 0 0 round var(--sl-r));transition:clip-path 180ms ease-in-out}
-.mc-tile-slider--vertical .mc-sl-fx--f{clip-path:inset(calc((1 - var(--v)) * 100%) 0 0 0 round var(--sl-r))}
-.mc-tile-slider.mc-dragging .mc-sl-fx--f{transition:none}
-.mc-sl--segmented .mc-sl-fx{border-radius:0;-webkit-mask:var(--sl-cut);mask:var(--sl-cut)}
-.mc-sl--segmented .mc-sl-fx--f{clip-path:inset(0 calc((1 - var(--v)) * (100% + var(--sl-gap))) 0 0);transition:none}
-.mc-tile-slider--vertical.mc-sl--segmented .mc-sl-fx--f{clip-path:inset(calc((1 - var(--v)) * (100% + var(--sl-gap))) 0 0 0)}
+.mc-sl-box .mc-sl-fx,.mc-sl-fx>.mc-anim-fx{position:absolute;top:0;right:0;bottom:0;left:0}
+.mc-sl-fx{border-radius:var(--sl-r);pointer-events:none}
+.mc-sl-fx--f{--mca-color-cycle-bg-c:#f44;clip-path:inset(0 calc((1 - var(--v)) * 100% + var(--sl-o,0px)) 0 0 round var(--sl-r));transition:clip-path 180ms ease-in-out}
+.mc-tile-slider--vertical .mc-sl-fx--f{clip-path:inset(calc((1 - var(--v)) * 100% + var(--sl-o,0px)) 0 0 0 round var(--sl-r))}
+.mc-tile-slider.mc-dragging .mc-sl-fx--f,.mc-sl--segmented .mc-sl-fx--f{transition:none}
+.mc-sl--segmented .mc-sl-fx{--sl-r:0px;-webkit-mask:var(--sl-cut);mask:var(--sl-cut)}
 .mc-tile-slider[data-mc-rtl] .mc-sl-fx{transform:scaleX(-1)}
-.mc-tile-slider[offscreen] .mc-sl-p .mc-sl-fi{animation:var(--mc-fx-anim);animation-delay:calc(var(--mc-fx-delay, 0s) - var(--mc-anim-phase, 0) * var(--mc-fx-dur, 1s));animation-play-state:paused}
-.mc-tile-slider[offscreen] .mc-sl-p [data-fx=aurora] .mc-sl-fi:nth-child(2){animation-duration:calc(var(--mc-fx-dur) * 1.4);animation-direction:reverse}
-.mc-tile-slider[offscreen] .mc-sl-p [data-fx=aurora] .mc-sl-fi:nth-child(3){animation-duration:calc(var(--mc-fx-dur) * 0.8)}
-.mc-tile-slider[offscreen] .mc-sl-p [data-fx=fireworks] .mc-sl-fi{animation-delay:var(--mc-fx-delay, 0s)}
+.mc-tile-slider[offscreen] .mc-sl-p .mc-sl-fi{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.mc-sl-fx--f{transition:none}}
 `.replace(/\n/g, '');
+
+// The sheet of a slider with animations. Its pause rule leaves the layers and their particles out: without their animation the
+// fade-in and the particles would start over when the slider is back on screen or its card plays again.
+export const SLIDER_ANIMATED_CSS = SLIDER_LOOK_CSS.replace('.mc-sl-p *{', '.mc-sl-p :not(.mc-anim-fx):not(.mc-sl-fi){') + SLIDER_FX_CSS;
 
 // The mirrored rules of a right-to-left horizontal track, adopted by the page only (the track's markup stays the same in both directions).
 export const SLIDER_LOOK_RTL_CSS = `

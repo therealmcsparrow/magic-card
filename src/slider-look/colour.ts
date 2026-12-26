@@ -48,7 +48,8 @@ export function ratio(a: RGB, b: RGB): number {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-const mix = (a: RGB, b: RGB, t: number): RGB => [byte(a[0] + (b[0] - a[0]) * t), byte(a[1] + (b[1] - a[1]) * t), byte(a[2] + (b[2] - a[2]) * t)];
+/** `a` moved toward `b` by `t` (0 to 1). */
+export const mix = (a: RGB, b: RGB, t: number): RGB => [byte(a[0] + (b[0] - a[0]) * t), byte(a[1] + (b[1] - a[1]) * t), byte(a[2] + (b[2] - a[2]) * t)];
 
 /** `c` moved toward black (light surface) or white (dark surface) until it has `min`:1 against `bg`. */
 export function lift(c: RGB, bg: RGB, min = 3): RGB {

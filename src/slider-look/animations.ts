@@ -1,4 +1,5 @@
-import { html, type TemplateResult } from 'lit';
+import { html, nothing, type TemplateResult } from 'lit';
+import { ref } from 'lit/directives/ref.js';
 import type * as AnimChunk from '../anim-studio/anim-chunk';
 import type { LazyChunkControl } from '../utils/lazy-chunk';
 import { SLIDER_ANIMATION_PRESETS, SLIDER_ANIMATIONS_MAX, type SliderAnimation, type SliderAnimationTarget } from '../contracts/slider-look';
@@ -41,14 +42,17 @@ function resolver(): typeof AnimChunk.resolveAnimations | undefined {
 }
 
 /**
- * The layers that play now, per target. `colour` is the slider's fill colour, for entries without one of their own. On tap
- * entries never play: the slider keeps its taps to itself. Entity colours arrive as plain CSS (slider-view.ts).
+ * The layers that play now, per target. Entries without a colour of their own take `colour` (the slider's fill colour) in the
+ * track and `onFill` in the fill; `tune` gets the element of the fill layer on each render. On tap entries never play: the
+ * slider keeps its taps to itself. Entity colours arrive as plain CSS (slider-view.ts).
  */
 export function sliderFx(
   raw: unknown,
   hass: HomeAssistant | undefined,
   entity: string | undefined,
   colour: string,
+  onFill = colour,
+  tune?: (el?: Element) => void,
 ): { track?: TemplateResult; fill?: TemplateResult } {
   const entries = sliderAnimationEntries(raw).filter((e) => e.trigger !== 'tap');
   const resolve = entries.length ? resolver() : undefined;
@@ -58,10 +62,10 @@ export function sliderFx(
     const animations = entries
       .filter((e) => e.target === target)
       .map(({ target: _, ...e }) => e);
-    const r = resolve({ animations, color: colour }, stateObj, { states: hass?.states });
+    const r = resolve({ animations, color: target === 'fill' ? onFill : colour }, stateObj, { states: hass?.states });
     if (!r?.fx.length) return undefined;
     // the layer markup of the card (renderAnimFx in src/card/card-decorations.ts): the same rules style it
-    return html`<div class=${target === 'fill' ? 'mc-sl-fx mc-sl-fx--f' : 'mc-sl-fx'} data-mc-anim-fx style=${r.style} ${pauseOffscreen({ counted: !reducedMotion() })}>${r.fx.map(
+    return html`<div class=${target === 'fill' ? 'mc-sl-fx mc-sl-fx--f' : 'mc-sl-fx'} data-mc-anim-fx style=${r.style} ${pauseOffscreen({ counted: !reducedMotion() })} ${tune && target === 'fill' ? ref(tune) : nothing}>${r.fx.map(
       (l) => html`<span class="mc-anim-fx" data-fx=${l.preset} style=${l.style} aria-hidden="true">${l.particles.map(
         (p) => html`<i class="mc-sl-fi" style="--mc-anim-x: ${p.x}%; --mc-anim-phase: ${p.phase}; --mc-anim-k: ${p.k}"></i>`,
       )}</span>`,
@@ -69,6 +73,12 @@ export function sliderFx(
   };
   return { track: draw('track'), fill: draw('fill') };
 }
+
+/**
+ * How far the clip of the fill layer moves from fraction `f` of the bar to the end of the segments' fill: a segment fills over
+ * its own length, so the gaps count only once the value is past them.
+ */
+export const segmentShift = (f: number, n: number, gap: number): string => `${+(gap * (f * (n - 1) - Math.min(n - 1, Math.floor(f * n)))).toFixed(2)}px`;
 
 /** The mask that cuts a layer into `n` segments: a tile holds one segment, rounded like the real one, and the gap after it. */
 export function segmentCut(n: number, gap: number, radius: string, vertical: boolean): string {
