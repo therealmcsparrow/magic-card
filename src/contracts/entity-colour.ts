@@ -1,7 +1,6 @@
-// Contract: entity colour values for module colours. Version 1.1.0. Slider colour fields get the same "use entity
-// colour" option as other colour fields, including `entity N%` and a colour from an entity attribute. The colour
-// fields of other modules (1.1.0) take `entity` and `entity N%`. Provider: src/utils/entity-color.ts
-// (magic-card.js), the pure functions entityPaint() below and paintModule().
+// Contract: entity colour values for module colours. Version 1.1.0. Slider colour keys take `entity`, `entity N%` and a colour
+// from an entity attribute; the colour keys of other modules (1.1.0) take `entity` and `entity N%`. Provider:
+// src/utils/entity-color.ts (magic-card.js), the pure functions entityPaint() below and paintModule().
 
 export const ENTITY_COLOUR_CONTRACT = '1.1.0';
 
