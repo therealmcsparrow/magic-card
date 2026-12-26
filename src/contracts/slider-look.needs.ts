@@ -1,7 +1,7 @@
 import type { SliderModuleConfig } from '../types';
 import type { SliderLookConfig } from './slider-look';
 
-/** slider-look 1.2.0, the predicate and key list magic-card.js needs at run time (slider-module, lazy-features). They sit
+/** slider-look 1.3.0, the predicate and key list magic-card.js needs at run time (slider-module, lazy-features). They sit
  * in this file, not in slider-look.ts, because the entry may import only *.needs.ts of a contract (see
  * tools/check-entry-graph.mjs); slider-look.ts re-exports them. */
 
@@ -11,6 +11,7 @@ export const SLIDER_LOOK_KEYS: readonly (keyof SliderLookConfig)[] = [
   'slider_color_to', 'use_entity_color', 'show_icon', 'icon', 'icon_position', 'live', 'thumb', 'thumb_size',
   'thumb_border', 'thumb_border_color', 'thumb_glow', 'thumb_icon', 'value_position', 'ticks', 'tick_every',
   'show_limits', 'track_shape', 'track_shape_options', 'stops', 'snap', 'drawings',
+  'slider_animations',
 ];
 
 export const hasSliderLook = (c: Partial<SliderModuleConfig> | undefined): boolean =>

@@ -12,11 +12,12 @@ import { currentRenderContext, currentRenderPass } from '../services/render-cont
 import { t } from '../card/i18n';
 import { alphaOf, css, lift, LIGHT_CARD, parseColour, PRIMARY_SHADE, SURFACE_DARK, SURFACE_LIGHT, thumbColours, type RGB } from './colour';
 import { bigFillColours, bigFillIcon, fillSamples } from './big-fill';
+import { segmentCut, sliderAnimationEntries, sliderFx } from './animations';
 import { ownParts } from './drawings-loader';
 import { createLive, type Live } from './live';
 import { ShapeBox, trackShape } from './shape';
 import { ERROR_MS, HIT_PX, LINGER_MS, nearestStop, resolveLook, segmentCount, stopKey, stopsIn, tickValues } from './resolve';
-import { SLIDER_LOOK_CSS } from './css';
+import { SLIDER_FX_CSS, SLIDER_LOOK_CSS } from './css';
 import { lookRtlSheet } from './rtl-sheet';
 
 // The slider-look view: the whole slider for a module with look keys. Interaction, ARIA and keys stay in renderTrack; this
@@ -193,6 +194,9 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     : look.radius;
   const segs = style === 'segmented' ? segmentCount(look, min, max, step) : 0;
 
+  const animated = sliderAnimationEntries(c.slider_animations).length > 0;
+  const fx = animated ? sliderFx(c.slider_animations, hass, c.entity, fill) : {};
+
   const trackColour = safeColor(c.track_color) ?? safeColor(design.background);
   const vars = [
     `--mc-slider-color: ${fill}`,
@@ -206,6 +210,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     `--sl-ring: ${ring}`,
     `--sl-icon: ${iconColour}`,
     `--sl-bo: ${px(Math.max(across, look.thickness) / 2 + 10)}`,
+    animated && segs ? `--sl-cut: ${segmentCut(segs, look.gap, radius, vertical)}` : '',
     bfc ? `--bf-text: ${bfc.text}; --bf-out: ${bfc.outline}` : '',
     hasThumb ? `--tw: ${px(tw)}; --th: ${px(thh)}; --tr: ${look.thumb === 'square' ? '4px' : look.thumb === 'circle' ? '50%' : '999px'}` : '',
     hasThumb ? `--sl-tb: ${px(look.thumbBorder)}; --sl-tbc: ${look.thumbBorderColour}; --sl-glow: ${px(look.thumbGlow)}` : '',
@@ -302,6 +307,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
         return html`<i class="mc-sl-s" style="--i: ${i}; --n: ${segs}; --p: ${p}%"><b></b></i>`;
       })}</div>`
     : html`<div class="mc-sl-f"></div>`);
+  const trackPart = own?.track ?? html`<div class="mc-sl-t"></div>`;
   const thumb = own?.handle ?? (hasThumb
     ? html`<div class="mc-sl-th">${look.thumbIcon ? html`<ha-icon icon=${look.thumbIcon}></ha-icon>` : nothing}</div>`
     : nothing);
@@ -314,7 +320,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const icon = bf && look.showIcon ? bigFillIcon(hass, c.entity, look.icon, vertical && look.iconPos === 'center') : nothing;
   const parts = html`<div class="mc-sl-p" ${ref(st.wrap)} ${ref(st.gone)} style="--v: ${st.drag?.f ?? frac}" ?data-error=${st.err} ?data-vl=${(st.drag?.f ?? frac) > HIGH}>
     <div class="mc-sl-box" ${shape ? ref(st.shape.ref) : nothing}>
-      ${own?.track ?? html`<div class="mc-sl-t"></div>`}${fillBox}${shape && !own?.track ? html`<svg class="mc-sl-sh" aria-hidden="true"><path></path></svg>` : nothing}${outline ? html`<div class="mc-sl-o"></div>` : nothing}${look.thumb === 'line' && !segs && !own?.handle ? html`<div class="mc-sl-g"></div>` : nothing}
+      ${animated ? html`${trackPart}${fx.track ?? nothing}${fillBox}${fx.fill ?? nothing}` : html`${trackPart}${fillBox}`}${shape && !own?.track ? html`<svg class="mc-sl-sh" aria-hidden="true"><path></path></svg>` : nothing}${outline ? html`<div class="mc-sl-o"></div>` : nothing}${look.thumb === 'line' && !segs && !own?.handle ? html`<div class="mc-sl-g"></div>` : nothing}
     </div>${tickParts}${labelParts}${icon}${thumb}${bubble ? valueBox('mc-sl-b') : nothing}${onTrack ? valueBox('mc-sl-v') : nothing}${mark}<span class="mc-sl-m" aria-hidden="true" .textContent=${message}></span>
   </div>`;
 
@@ -355,7 +361,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
       : html`<span class="mc-slider-value" data-val .textContent=${st.drag?.text ?? valueText}></span>`
     : nothing;
 
-  return html`<style>${SLIDER_LOOK_CSS + (own?.css ?? '')}</style>
+  return html`<style>${SLIDER_LOOK_CSS + (own?.css ?? '') + (animated ? SLIDER_FX_CSS : '')}</style>
     <div class="mc-module mc-slider mc-slider-container ${vertical ? 'mc-slider-container--vertical' : 'mc-slider-container--horizontal'} ${vertical && bf ? 'mc-slider-container--bigfill' : ''}" ${lookRtlSheet()}>
       ${track}${beside}
       <span class="mc-sl-sr" role="status" ${ref(st.status)} .textContent=${message}></span>

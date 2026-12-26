@@ -151,7 +151,7 @@ export interface SavedThemePreset extends SavedThemePresetInput {
 
 export type SliderValueKey = (typeof SLIDER_VALUE_KEYS)[number];
 
-type KeptSliderKey = Exclude<keyof SliderLookConfig, 'drawings' | 'live' | 'stops' | 'snap' | 'tick_every'> | 'slider_color' | 'track_color' | 'show_value';
+type KeptSliderKey = Exclude<keyof SliderLookConfig, 'drawings' | 'slider_animations' | 'live' | 'stops' | 'snap' | 'tick_every'> | 'slider_color' | 'track_color' | 'show_value';
 type Never<T extends never> = T;
 /** Does not compile while SLIDER_VALUE_KEYS misses a setting of the look, or names one that is not part of it. */
 export type SliderValueKeysComplete = Never<Exclude<KeptSliderKey, SliderValueKey> | Exclude<SliderValueKey, KeptSliderKey>>;

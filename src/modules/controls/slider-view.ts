@@ -24,12 +24,19 @@ export class SliderView implements ModuleView {
   renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult {
     // colours of the entity (contract entity-colour) are resolved here, so both renderings get plain CSS
     const own = config.entity ? hass?.states[config.entity] : undefined;
-    const c = paintKeys(config as SliderModuleConfig, ENTITY_PAINT_KEYS, (v) => entityPaint(v, own));
+    const css = (v: string) => entityPaint(v, own);
+    const c = paintKeys(config as SliderModuleConfig, ENTITY_PAINT_KEYS, css);
     // the look decision reads the config as written: a look key whose entity colour resolves to nothing (light off) stays a look key
     if (hasSliderLook(config as SliderModuleConfig)) {
       // a slider with a look: the slider-look chunk draws it; until it is there (or when it failed) today's markup
       const view = sliderLookSlot.get();
-      if (view) return view.renderPreview(c, hass);
+      if (view) {
+        const list: unknown = c.slider_animations;
+        return view.renderPreview(
+          Array.isArray(list) ? { ...c, slider_animations: list.map((e) => (e && typeof e === 'object' ? paintKeys(e, ['color'], css) : e)) } : c,
+          hass,
+        );
+      }
       const chunk = lazyChunks['slider-look'];
       if (!chunk.ready() && !chunk.failed()) {
         void chunk.load();

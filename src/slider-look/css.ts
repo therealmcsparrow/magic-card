@@ -85,6 +85,27 @@ export const SLIDER_LOOK_CSS = `
 @media (prefers-reduced-motion:reduce){.mc-sl-f,.mc-sl-th,.mc-sl-b{transition:none}.mc-tile-slider.mc-dragging .mc-sl-th{--sc:1}}
 `.replace(/\n/g, '');
 
+// The animation layers, only on the page of a slider that has them. The clip of the fill layer is the one of .mc-sl-f. With
+// segments a mask (--sl-cut, segmentCut in animations.ts) leaves the gaps free, and the clip ends where a full segment ends: it never passes
+// the segments' own fill. Off screen and in a paused card the particles freeze: their animation is set again over the pause
+// rule of SLIDER_LOOK_CSS, with the timing the particle rules (src/css/animations.ts, animation-extra.ts) give them, so it
+// does not start over.
+export const SLIDER_FX_CSS = `
+.mc-sl-box .mc-sl-fx{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:var(--sl-r);pointer-events:none}
+.mc-sl-fx--f{clip-path:inset(0 calc((1 - var(--v)) * 100%) 0 0 round var(--sl-r));transition:clip-path 180ms ease-in-out}
+.mc-tile-slider--vertical .mc-sl-fx--f{clip-path:inset(calc((1 - var(--v)) * 100%) 0 0 0 round var(--sl-r))}
+.mc-tile-slider.mc-dragging .mc-sl-fx--f{transition:none}
+.mc-sl--segmented .mc-sl-fx{border-radius:0;-webkit-mask:var(--sl-cut);mask:var(--sl-cut)}
+.mc-sl--segmented .mc-sl-fx--f{clip-path:inset(0 calc((1 - var(--v)) * (100% + var(--sl-gap))) 0 0);transition:none}
+.mc-tile-slider--vertical.mc-sl--segmented .mc-sl-fx--f{clip-path:inset(calc((1 - var(--v)) * (100% + var(--sl-gap))) 0 0 0)}
+.mc-tile-slider[data-mc-rtl] .mc-sl-fx{transform:scaleX(-1)}
+.mc-tile-slider[offscreen] .mc-sl-p .mc-sl-fi{animation:var(--mc-fx-anim);animation-delay:calc(var(--mc-fx-delay, 0s) - var(--mc-anim-phase, 0) * var(--mc-fx-dur, 1s));animation-play-state:paused}
+.mc-tile-slider[offscreen] .mc-sl-p [data-fx=aurora] .mc-sl-fi:nth-child(2){animation-duration:calc(var(--mc-fx-dur) * 1.4);animation-direction:reverse}
+.mc-tile-slider[offscreen] .mc-sl-p [data-fx=aurora] .mc-sl-fi:nth-child(3){animation-duration:calc(var(--mc-fx-dur) * 0.8)}
+.mc-tile-slider[offscreen] .mc-sl-p [data-fx=fireworks] .mc-sl-fi{animation-delay:var(--mc-fx-delay, 0s)}
+@media (prefers-reduced-motion:reduce){.mc-sl-fx--f{transition:none}}
+`.replace(/\n/g, '');
+
 // The mirrored rules of a right-to-left horizontal track, adopted by the page only (the track's markup stays the same in both directions).
 export const SLIDER_LOOK_RTL_CSS = `
 .mc-tile-slider[data-mc-rtl] .mc-sl-f{transform:scaleX(-1)}
