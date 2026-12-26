@@ -15,6 +15,8 @@ import type {
 } from '../../types';
 import type { EditorStateManager } from '../state/editor-state';
 import type { SyncContext } from '../../utils/sync-path';
+import { isPopupEnabled } from '../../utils/popup';
+import { startSize, untouchedSize } from '../../card/start-size';
 import { ModuleRegistry } from '../../modules/module-registry';
 import { moduleEditors } from '../modules';
 import { hasColumnWidths } from '../../utils/column-widths';
@@ -107,6 +109,22 @@ const KIND_TABS: Record<Exclude<Kind, 'module'>, EditorTab[]> = {
   column: ['general', 'conditions', 'design'],
   slot: ['general', 'conditions', 'design'],
 };
+
+/** Cards whose starting size went when they became a pop-up; per state manager, so the pane and the Studio share it. */
+const sizeDropped = new WeakSet<EditorStateManager>();
+
+/**
+ * A pop-up asks Home Assistant for the full width, which a stored size would override: a starting size
+ * nobody changed goes when the pop-up is switched on, and comes back when it is switched off (mutates `next`).
+ */
+function sizeForPopup(sm: EditorStateManager, current: MagicCardConfig, next: MagicCardConfig & { grid_options?: unknown }): void {
+  const on = isPopupEnabled(next.popup);
+  if (on === isPopupEnabled(current.popup)) return;
+  if (on && untouchedSize(current)) {
+    delete next.grid_options;
+    sizeDropped.add(sm);
+  } else if (sizeDropped.delete(sm) && !on) next.grid_options ??= startSize(next);
+}
 
 /**
  * Inspector for the current selection (card / row / column / module).
@@ -595,6 +613,7 @@ export class Inspector extends LitElement {
     const update: CardUpdate = (prop, value) => {
       const current = sm.getConfig();
       const next = { ...current, [prop]: value } as MagicCardConfig;
+      if (prop === 'popup') sizeForPopup(sm, current, next);
       if (current.template) next.not_synced = toggleNotSynced(current.not_synced, prop as string, true);
       sm.updateConfig(next);
     };

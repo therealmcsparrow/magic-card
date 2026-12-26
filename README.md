@@ -311,7 +311,7 @@ Card-level options:
 | `backdrop_filter` | Filter on what is behind the card, for example `blur(8px)`. It only shows through a see-through background |
 | `margin` | Space around the card, one to four lengths (a bare number is px) |
 | `card_height` | Minimum height of the card |
-| `content_position` | Where the rows sit when the card is taller than its content: `center` or `spread`. Leave it out for the top |
+| `content_position` | Where the rows sit when the card is taller than its content: `top` (the default), `center` or `spread`. No effect on a pop-up |
 | `overflow` | `visible`, `hidden` or `auto` |
 | `css` | Free CSS for the card's content, applied after the fields above (Custom CSS in the card's Design tab) |
 | `hover` | Design values applied while the pointer is over the card's content (see [Design](#design)) |

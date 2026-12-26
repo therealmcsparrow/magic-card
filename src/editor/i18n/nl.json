@@ -1068,8 +1068,8 @@
     "hash": "45c19322"
   },
   "card-editor.card-settings.content-position-help": {
-    "text": "Werkt als de kaart hoger is dan de inhoud. Te hoge inhoud wordt onderaan afgesneden: geef de kaart meer rijen of zet de hoogte op automatisch.",
-    "hash": "5cbf331f"
+    "text": "Werkt als de kaart hoger is dan de inhoud. Te hoge inhoud wordt onderaan afgesneden: geef de kaart meer rijen of zet de hoogte op automatisch. Bij een pop-up heeft dit geen effect.",
+    "hash": "0045d9ea"
   },
   "card-editor.card-settings.content-position-spread-out": {
     "text": "Gespreid",

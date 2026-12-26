@@ -1068,8 +1068,8 @@
     "hash": "45c19322"
   },
   "card-editor.card-settings.content-position-help": {
-    "text": "Used when the card is taller than its content. Content that is too tall is cut off at the bottom: give the card more rows or set its height to automatic.",
-    "hash": "5cbf331f"
+    "text": "Used when the card is taller than its content. Content that is too tall is cut off at the bottom: give the card more rows or set its height to automatic. It has no effect on a pop-up.",
+    "hash": "0045d9ea"
   },
   "card-editor.card-settings.content-position-spread-out": {
     "text": "Spread out",

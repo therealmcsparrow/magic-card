@@ -120,8 +120,8 @@ export interface MagicCardConfig {
   margin?: string | number;
   box_shadow?: string;
   card_height?: string;
-  /** Where the rows sit when the card is taller than its content; unset: at the top. */
-  content_position?: 'center' | 'spread';
+  /** Where the rows sit when the card is taller than its content; unset: at the top. `top` is stored on a linked card, over the template's value. */
+  content_position?: 'top' | 'center' | 'spread';
   overflow?: 'visible' | 'hidden' | 'auto';
   css?: string;
   /** Design values applied while the pointer is over the card's content (a scoped :hover rule). */

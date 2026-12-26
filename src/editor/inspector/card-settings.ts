@@ -308,16 +308,16 @@ export function renderCardDesign(
   const str = (k: string) => src.get(k) as string | undefined;
   const fields: Record<string, () => TemplateResult | typeof nothing> = {
     card_height: () => html`${renderUnitField(t('card-editor.card-settings.card-height'), str('card_height'), (v) => src.set('card_height', v), 'card_height', sc, 'auto')}${unset('card_height')}`,
-    // depends on the size of this card, so a rule has no own value
+    // depends on the size of this card, so a rule has no own value; on a linked card no value means the template's, so Top is stored
     content_position: () => {
       if (src.rule) return nothing;
-      const cur = config.content_position ?? '';
+      const cur = config.content_position;
       const options = [['', t('card-editor.card-settings.content-position-top')], ['center', t('card-editor.card-settings.content-position-centre')], ['spread', t('card-editor.card-settings.content-position-spread-out')]];
       return html`<div class="field">
         ${renderFieldHead(t('card-editor.card-settings.content-position'), 'content_position', syncCtx, { forId: 'content-position' })}
         <div class="select">
-          <select class="input" id="content-position" aria-describedby="content-position-help" @change=${(e: Event) => update('content_position', (e.target as HTMLSelectElement).value || undefined)}>
-            ${options.map(([v, label]) => html`<option value=${v} ?selected=${cur === v}>${label}</option>`)}
+          <select class="input" id="content-position" aria-describedby="content-position-help" @change=${(e: Event) => update('content_position', (e.target as HTMLSelectElement).value || (syncCtx ? 'top' : undefined))}>
+            ${options.map(([v, label]) => html`<option value=${v} ?selected=${cur === v || (!v && cur !== 'center' && cur !== 'spread')}>${label}</option>`)}
           </select>
           <ha-icon icon="mdi:chevron-down"></ha-icon>
         </div>

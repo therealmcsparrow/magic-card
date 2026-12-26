@@ -3,6 +3,7 @@ import { customElement, property, state } from 'lit/decorators.js';
 import { MagicCardConfig, HomeAssistant } from '../../types';
 import { deepClone } from '../../utils/deep-merge';
 import { startSize, untouchedSize } from '../../card/start-size';
+import { isPopupEnabled } from '../../utils/popup';
 import { cardInstanceKeys, HA_INSTANCE_KEYS } from '../../services/template-merge';
 import { stripForTemplate } from '../state/template-sync';
 import { pickerStyles, templatePickerStyles } from '../../css/editor-css';
@@ -197,7 +198,10 @@ export class TemplatePicker extends LitElement {
     for (const key of HA_INSTANCE_KEYS) delete fromTemplate[key]; // nor its place on a dashboard
     const config: Record<string, unknown> = { ...fromTemplate, ...(this.config ? cardInstanceKeys(this.config) : {}) };
     // a new card that still has its starting size gets the one that fits the template
-    if (this.config && untouchedSize(this.config)) config['grid_options'] = startSize(entry.config);
+    if (this.config && untouchedSize(this.config)) {
+      if (isPopupEnabled(entry.config.popup)) delete config['grid_options']; // a pop-up takes the full width by itself
+      else config['grid_options'] = startSize(entry.config);
+    }
     config['type'] = 'custom:magic-card';
     config['template'] = name;
     if (this._device) config['entity'] = this._device;

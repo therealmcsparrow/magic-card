@@ -172,7 +172,7 @@ rows:                              # required (a list, may be empty)
 | `backdrop_filter` | string | | `none`, or up to six of `blur()`, `brightness()`, `contrast()`, `grayscale()`, `hue-rotate()`, `invert()`, `opacity()`, `saturate()`, `sepia()`, for example `blur(8px) saturate(140%)`. Shows only through a see-through card background. No `url()`, `var()` or `calc()`. |
 | `box_shadow` | string | theme | CSS box shadow. |
 | `card_height` | string | | Written as `min-height`. |
-| `content_position` | `center` \| `spread` | top | Where the rows sit when the card is taller than its content. |
+| `content_position` | `top` \| `center` \| `spread` | `top` | Where the rows sit when the card is taller than its content. No effect on a pop-up. |
 | `overflow` | string | | `visible`, `hidden` or `auto`. |
 | `css` | string | | CSS declarations for the card's content, written after the fields above so they win. Custom CSS in the card's Design tab. |
 | `hover` | object | | Design values applied while the pointer is over the card's content. Same keys as [Design](#design). See [Hover](#hover). |

@@ -74,6 +74,8 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
         gap: 12px;
+        /* a field without a help line keeps its own height next to one that has it */
+        align-items: start;
       }
       .stop {
         display: grid;

@@ -37,7 +37,7 @@ Keys at the top level of the card. Back to [Card configuration](README.md).
 | `backdrop_filter` | A filter such as `blur(8px)` | none | Filter on what is behind the card. |
 | `box_shadow` | CSS `box-shadow` | none | Shadow of the card content. |
 | `card_height` | CSS length | auto | Minimum height of the card content. |
-| `content_position` | `center`, `spread` | top | Where the rows sit when the card is taller than its content. See [Home Assistant layout keys](#home-assistant-layout-keys). |
+| `content_position` | `top`, `center`, `spread` | `top` | Where the rows sit when the card is taller than its content. No effect on a pop-up. See [Home Assistant layout keys](#home-assistant-layout-keys). |
 | `overflow` | `visible`, `hidden`, `auto` | not set | Overflow of the card content. YAML only. |
 | `css` | CSS declarations | none | Extra CSS for the card content. See [Custom CSS](#custom-css). |
 | `hover` | Design values | none | Design values applied while the pointer is over the card. See [Hover](#hover). |
@@ -179,11 +179,15 @@ grid_options:
 
 These keys belong to one card on one dashboard, so they are never saved into a template or taken from one.
 
-A new card from the card picker gets its starting size in `grid_options`: the full 12 columns when it has three or more columns next to each other or a graph, camera, video background, weather or forecast module, and 6 columns otherwise, with automatic height. Loading a template on a card that still has that starting size changes it to the size that fits the template. A size you chose yourself stays, and a card without `grid_options` never gets one this way.
+A new card from the card picker gets its starting size in `grid_options`: the full 12 columns when it has three or more columns next to each other or a graph, camera, video background, weather or forecast module, and 6 columns otherwise, with automatic height. Loading a template can change the size too: a card whose size equals the starting size for its present content gets the size that fits the template, also when you chose that size yourself. Every other size stays, and a card without `grid_options` never gets one this way.
+
+A pop-up card gets no starting size, because it takes the full width by itself. When you switch on Show as pop-up in the editor, a size that equals the starting size is removed. Switch it off again before you close the editor and the starting size comes back.
 
 In the sections view, a card without `grid_options` is 6 of the 12 columns wide and as tall as its content. The Layout tab can make it as narrow as 3 columns and as short as 1 row. When you give it a fixed number of rows, the card's background fills the whole cell and the content sits at the top. A `card_height` larger than the cell still wins and lets the card overflow its cell.
 
-Content position in the card's Design tab (`content_position`) puts the content somewhere else in a card that is taller than it. Centre (`center`) puts the rows in the middle. Spread out (`spread`) puts the first row at the top, the last one at the bottom and divides the free space between the rows. A card that shows only one row gets it in the middle. Content that is too tall always starts at the top and is cut off at the bottom, so give the card more rows or set its height to automatic.
+Content position in the card's Design tab (`content_position`) puts the content somewhere else in a card that is taller than it. Centre (`center`) puts the rows in the middle. Spread out (`spread`) puts the first row at the top, the last one at the bottom and divides the free space between the rows. A card that shows only one row gets it in the middle. Content that is too tall always starts at the top and is cut off at the bottom, so give the card more rows or set its height to automatic. The setting has no effect on a pop-up.
+
+On a card linked to a template, choosing Top stores `content_position: top`, so the card keeps its content at the top whatever the template says. Without a template, Top removes the key.
 
 In a masonry view, Home Assistant uses the height that each card reports to put the next card in the shortest column. It asks before the card is drawn, so Magic Card estimates the height from its config: a typical height for each kind of module, the tallest column of each row, and the space between and around them. `card_height` is the minimum. Rows and modules that you hid don't count, but modules hidden by a display condition do. A linked card whose template is still loading reports an average height. Large font sizes, long texts and heights you set on a module are not part of the estimate, so the columns can still differ a little.
 

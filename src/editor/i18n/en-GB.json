@@ -1385,7 +1385,7 @@
     "max": 20
   },
   "card-editor.card-settings.content-position-help": {
-    "text": "Used when the card is taller than its content. Content that is too tall is cut off at the bottom: give the card more rows or set its height to automatic.",
+    "text": "Used when the card is taller than its content. Content that is too tall is cut off at the bottom: give the card more rows or set its height to automatic. It has no effect on a pop-up.",
     "note": "Help under Content position. Rows are the height units in the Layout tab of Home Assistant.",
     "max": 260
   },

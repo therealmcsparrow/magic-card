@@ -58,7 +58,7 @@ rows:
 
 The built-in files put the card under a `card:` key instead; both forms work. Rows, columns and modules get fresh ids, so you can leave the `id` lines out. The card's own `entity` is always the entity picked in the card picker. Modules without an `entity` of their own use it, so leave `entity` out of the modules and give a Call service action `use_module_entity: true` instead of `data: { entity_id: ${entity} }`. Changing the card entity later then moves the whole card to the new entity.
 
-The card gets a [starting size](../card/card-options.md#home-assistant-layout-keys) that fits its content. Add your own `grid_options` to the file to start at another size.
+The card gets a [starting size](../card/card-options.md#home-assistant-layout-keys) that fits its content. Add your own `grid_options` to the file to start at another size. With only `rows` in it, the number of columns still follows the content. A look that is a pop-up gets no starting size.
 
 | Key | What it does |
 | --- | --- |
