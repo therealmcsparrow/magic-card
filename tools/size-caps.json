@@ -238,9 +238,14 @@
       "note": "32 KiB: measured 30,728 plus a margin. Equals the contract ceiling 32,768."
     },
     "magic-card-slider-look.js": {
-      "raw": 27648,
-      "ceiling": 27648,
-      "note": "27 KiB (right-to-left slider sheet). The contract ceiling is 28,672 B; the ceiling here is the current cap."
+      "raw": 27685,
+      "ceiling": 27685,
+      "note": "Measured 27,685 with the places for a slider's own drawings. The contract ceiling is 28,672 B; the ceiling here is the current cap."
+    },
+    "magic-card-slider-drawings.js": {
+      "raw": 6144,
+      "ceiling": 8192,
+      "note": "A slider's own SVG drawings for track, fill and handle: the check of the drawings and the parts drawn from them, loaded quietly by a slider that has drawings. 6 KiB, measured 5,694 (Windows build) + 5 %, rounded up to 1 KiB. The contract ceiling is 8,192 B (SLIDER_DRAWINGS_CHUNK_CEILING)."
     },
     "magic-card-templates.js": {
       "raw": 10240,
@@ -1625,6 +1630,18 @@
       "field": "/entry/br/cap",
       "from": 65634,
       "to": 66015
+    },
+    {
+      "id": "slider-look-raw-27648-to-27685",
+      "field": "/files/magic-card-slider-look.js/raw",
+      "from": 27648,
+      "to": 27685
+    },
+    {
+      "id": "slider-look-ceiling-27648-to-27685",
+      "field": "/files/magic-card-slider-look.js/ceiling",
+      "from": 27648,
+      "to": 27685
     }
   ]
 }

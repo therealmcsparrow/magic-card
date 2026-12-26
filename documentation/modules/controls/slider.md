@@ -194,6 +194,19 @@ The track and fill are clipped to the shape. The handle stays on the track and i
       height: 28
 ```
 
+How the drawings are shown:
+
+- The track drawing takes the place of the track style's background, fill, segments, outline and rounded corners. It is as long as the slider and as thick as Thickness. Without a fill drawing, the track drawing is faded for the empty part and shows at full strength up to the value.
+- The fill drawing lies over the track and shows up to the value. Without a track drawing it lies on the normal track.
+- The handle drawing takes the place of the handle, also when Handle is None. Its centre is on the value. Its size does not change the area you can touch, which is the length of the slider and at least 40 px across.
+- `colour: slider` uses the shape of the drawing and fills it with the fill colour, gradient or entity colour of the slider.
+- On a vertical slider, the track and fill drawings are turned a quarter, so their left side is at the bottom. In a right-to-left language they are mirrored on a horizontal slider. The handle drawing always stays upright.
+- The value, ticks, stops, slider shape, focus ring and error mark work as on any slider.
+- When the browser or operating system forces its own colours (a contrast theme), each drawing shows as a plain silhouette in the system colours: the fill in the highlight colour, the handle in the text colour and the track in a faded text colour. Leave the background of a drawing transparent, or the silhouette is a rectangle.
+- The slider shows its normal parts until the drawings have loaded, and for a drawing that cannot be used.
+
+Limits:
+
 - All drawings of one slider together can be at most 32 KiB. Above that, the slider uses none of them.
 - The root needs `xmlns` and a `viewBox` of four numbers, with a width and height above 0. Its `width` and `height` are ignored.
 - Only shapes, groups, gradients, clip paths and masks are allowed. Text, titles, comments, styles, animation, scripts and links are not, and a reference has the form `url(#id)`. A mask or clip path cannot use another mask or clip path. A drawing with anything else is left out, and the slider shows its normal part.

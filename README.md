@@ -135,6 +135,7 @@ Only `magic-card.js` is a resource. The other files load from the same folder wh
 | `magic-card-decor.js` | Cards with a ring, an outline shape or a value background (also a ring animation). A card with a shape waits for this file before it shows, so its content never moves. |
 | `magic-card-flow-look.js` | Cards with a flow look (animated lines that run across the card). Loaded when the card config uses one. |
 | `magic-card-slider-look.js` | Cards with a slider look (the styled slider track, fill and handle). Loaded when the card config uses one. |
+| `magic-card-slider-drawings.js` | Cards with a slider that has its own SVG drawings (`drawings`). The slider shows its normal track, fill and handle until this file has loaded. |
 | `magic-card-layers.js` | Cards with a moving card backdrop (pan and zoom, or camera snapshots). Colour, gradient, pattern and picture backdrops draw without it. |
 | `magic-card-templates.js` | Cards linked to a template. Other cards never load it. A linked card shows its own settings until it arrives. |
 | `magic-card-path-core.js` | The path parser shared by animations, icons, decorations and slider looks. Plain cards never load it; cards that use those features load it alongside their own file. |

@@ -12,6 +12,7 @@ import { currentRenderContext, currentRenderPass } from '../services/render-cont
 import { t } from '../card/i18n';
 import { alphaOf, css, lift, LIGHT_CARD, parseColour, PRIMARY_SHADE, SURFACE_DARK, SURFACE_LIGHT, thumbColours, type RGB } from './colour';
 import { bigFillColours, bigFillIcon, fillSamples } from './big-fill';
+import { ownParts } from './drawings-loader';
 import { createLive, type Live } from './live';
 import { ShapeBox, trackShape } from './shape';
 import { ERROR_MS, HIT_PX, LINGER_MS, nearestStop, resolveLook, segmentCount, stopKey, stopsIn, tickValues } from './resolve';
@@ -46,6 +47,8 @@ interface State {
   /** Live throttle (created on the first live drag) and the send of the latest render. */
   live?: Live;
   send?: (v: number) => void;
+  /** Waits for the drawings chunk. */
+  waits?: boolean;
   /** Track shape clip. */
   shape: ShapeBox;
   /** Stops the throttle when the slider is removed (Lit calls a ref callback with undefined then). */
@@ -175,18 +178,20 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   st.shape.set(shape);
 
   // ── geometry
-  const hasThumb = look.thumb === 'circle' || look.thumb === 'pill' || look.thumb === 'square';
+  const own = ownParts(look.drawings, vertical, st);
+  const hasThumb = !own?.handle && (look.thumb === 'circle' || look.thumb === 'pill' || look.thumb === 'square');
   const long = look.thumbSize;
   const short = look.thumb === 'pill' ? Math.round(long * 0.57) : long;
   const tw = vertical && look.thumb === 'pill' ? short : long;
   const thh = vertical && look.thumb === 'pill' ? long : short;
-  const across = hasThumb ? (vertical ? tw : thh) : 0;
-  const radius = shape && look.style !== 'segmented'
+  const across = hasThumb ? (vertical ? tw : thh) : own?.across ?? 0;
+  const style = own?.fill && look.style === 'segmented' ? 'standard' : look.style;
+  const radius = own?.track || (shape && style !== 'segmented')
     ? '0px'
     : look.radius === 'var(--mc-slider-radius)'
     ? ['tl', 'tr', 'br', 'bl'].map((k) => `var(--mc-design-radius-${k}, var(--mc-slider-radius))`).join(' ')
     : look.radius;
-  const segs = look.style === 'segmented' ? segmentCount(look, min, max, step) : 0;
+  const segs = style === 'segmented' ? segmentCount(look, min, max, step) : 0;
 
   const trackColour = safeColor(c.track_color) ?? safeColor(design.background);
   const vars = [
@@ -290,16 +295,16 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   };
 
   // ── the parts inside the track
-  const outline = (look.style === 'standard' || look.style === 'thin' || look.style === 'pill' || look.style === 'glass') && !shape;
-  const fillBox = segs
+  const outline = (look.style === 'standard' || look.style === 'thin' || look.style === 'pill' || look.style === 'glass') && !shape && !own?.track;
+  const fillBox = own?.fill ?? (segs
     ? html`<div class="mc-sl-segs">${Array.from({ length: segs }, (_, i) => {
         const p = segs > 1 ? (vertical ? (segs - 1 - i) / (segs - 1) : i / (segs - 1)) * 100 : 0;
         return html`<i class="mc-sl-s" style="--i: ${i}; --n: ${segs}; --p: ${p}%"><b></b></i>`;
       })}</div>`
-    : html`<div class="mc-sl-f"></div>`;
-  const thumb = hasThumb
+    : html`<div class="mc-sl-f"></div>`);
+  const thumb = own?.handle ?? (hasThumb
     ? html`<div class="mc-sl-th">${look.thumbIcon ? html`<ha-icon icon=${look.thumbIcon}></ha-icon>` : nothing}</div>`
-    : nothing;
+    : nothing);
   const valueBox = (cls: string) => html`<div class=${cls} data-val aria-hidden="true" .textContent=${st.drag?.text ?? valueText}></div>`;
   const showValue = !!stateObj && valueText !== '';
   const onTrack = look.position === 'track' && showValue;
@@ -309,7 +314,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const icon = bf && look.showIcon ? bigFillIcon(hass, c.entity, look.icon, vertical && look.iconPos === 'center') : nothing;
   const parts = html`<div class="mc-sl-p" ${ref(st.wrap)} ${ref(st.gone)} style="--v: ${st.drag?.f ?? frac}" ?data-error=${st.err} ?data-vl=${(st.drag?.f ?? frac) > HIGH}>
     <div class="mc-sl-box" ${shape ? ref(st.shape.ref) : nothing}>
-      <div class="mc-sl-t"></div>${fillBox}${shape ? html`<svg class="mc-sl-sh" aria-hidden="true"><path></path></svg>` : nothing}${outline ? html`<div class="mc-sl-o"></div>` : nothing}${look.thumb === 'line' && !segs ? html`<div class="mc-sl-g"></div>` : nothing}
+      ${own?.track ?? html`<div class="mc-sl-t"></div>`}${fillBox}${shape && !own?.track ? html`<svg class="mc-sl-sh" aria-hidden="true"><path></path></svg>` : nothing}${outline ? html`<div class="mc-sl-o"></div>` : nothing}${look.thumb === 'line' && !segs && !own?.handle ? html`<div class="mc-sl-g"></div>` : nothing}
     </div>${tickParts}${labelParts}${icon}${thumb}${bubble ? valueBox('mc-sl-b') : nothing}${onTrack ? valueBox('mc-sl-v') : nothing}${mark}<span class="mc-sl-m" aria-hidden="true" .textContent=${message}></span>
   </div>`;
 
@@ -325,8 +330,8 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     style: `${vars.join('; ')};`,
     className: [
       'mc-sl',
-      `mc-sl--${look.style}`,
-      look.blur && look.style === 'glass' ? 'mc-sl--blur' : '',
+      `mc-sl--${style}`,
+      look.blur && look.style === 'glass' && !own?.track ? 'mc-sl--blur' : '',
       labels.length ? 'mc-sl--labels' : ticks.size ? 'mc-sl--ticks' : '',
       bubble ? 'mc-sl--bubble' : '',
     ].filter(Boolean).join(' '),
@@ -350,7 +355,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
       : html`<span class="mc-slider-value" data-val .textContent=${st.drag?.text ?? valueText}></span>`
     : nothing;
 
-  return html`<style>${SLIDER_LOOK_CSS}</style>
+  return html`<style>${SLIDER_LOOK_CSS + (own?.css ?? '')}</style>
     <div class="mc-module mc-slider mc-slider-container ${vertical ? 'mc-slider-container--vertical' : 'mc-slider-container--horizontal'} ${vertical && bf ? 'mc-slider-container--bigfill' : ''}" ${lookRtlSheet()}>
       ${track}${beside}
       <span class="mc-sl-sr" role="status" ${ref(st.status)} .textContent=${message}></span>
