@@ -8,6 +8,8 @@ import type { ThemeDoc } from './theme-editor';
 
 export const MCU_LIBRARY_CONTRACT_VERSION = '1.5.0';
 export const MCU_LIBRARY_CONTRACT_REVISION = 4;
+/** Lowest contractRevision of <mc-library-view> that lists saved sliders. The Magic Card Utils panel compares it before it shows its Sliders list. */
+export const SLIDERS_MIN_CONTRACT_REVISION = 9;
 export const PROVIDER_API_VERSION = 1;
 export const ICON_PREFIX = 'mcu';
 export const LIBRARY_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;

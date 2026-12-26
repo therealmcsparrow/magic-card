@@ -332,16 +332,16 @@
     "hash": "f5387f9b"
   },
   "transfer.library-view.kind-2": {
-    "text": "{kind, select, animation {Animaties zoeken} shape {Vormen zoeken} icon {Pictogrammen zoeken} image {Afbeeldingen zoeken} other {Themapresets zoeken}}",
-    "hash": "382d696d"
+    "text": "{kind, select, animation {Animaties zoeken} shape {Vormen zoeken} icon {Pictogrammen zoeken} image {Afbeeldingen zoeken} slider {Schuifregelaars zoeken} other {Themapresets zoeken}}",
+    "hash": "dc43c1e5"
   },
   "transfer.library-view.kind-3": {
-    "text": "{kind, select, animation {Geen animaties gevonden voor \"{q}\".} shape {Geen vormen gevonden voor \"{q}\".} icon {Geen pictogrammen gevonden voor \"{q}\".} image {Geen afbeeldingen gevonden voor \"{q}\".} other {Geen themapresets gevonden voor \"{q}\".}}",
-    "hash": "0e08ba3a"
+    "text": "{kind, select, animation {Geen animaties gevonden voor \"{q}\".} shape {Geen vormen gevonden voor \"{q}\".} icon {Geen pictogrammen gevonden voor \"{q}\".} image {Geen afbeeldingen gevonden voor \"{q}\".} slider {Geen schuifregelaars gevonden voor \"{q}\".} other {Geen themapresets gevonden voor \"{q}\".}}",
+    "hash": "78abd9d1"
   },
   "transfer.library-view.kind-4": {
-    "text": "{kind, select, animation {Nog geen animaties.} shape {Nog geen vormen.} icon {Nog geen pictogrammen.} image {Nog geen afbeeldingen.} other {Nog geen themapresets.}}",
-    "hash": "abefdab9"
+    "text": "{kind, select, animation {Nog geen animaties.} shape {Nog geen vormen.} icon {Nog geen pictogrammen.} image {Nog geen afbeeldingen.} slider {Nog geen schuifregelaars.} other {Nog geen themapresets.}}",
+    "hash": "ade0d6b7"
   },
   "transfer.library-view.loading": {
     "text": "Laden...",
@@ -395,6 +395,10 @@
     "text": "Nieuwe vorm",
     "hash": "02601748"
   },
+  "transfer.library-view.new-slider": {
+    "text": "Nieuwe schuifregelaar",
+    "hash": "b656b2c7"
+  },
   "transfer.library-view.rename": {
     "text": "Hernoemen",
     "hash": "3064d79a"
@@ -430,6 +434,10 @@
   "transfer.library-view.shapes": {
     "text": "Vormen",
     "hash": "75e8028a"
+  },
+  "transfer.library-view.sliders": {
+    "text": "Schuifregelaars",
+    "hash": "87f9787a"
   },
   "transfer.library-view.source": {
     "text": "Bron",

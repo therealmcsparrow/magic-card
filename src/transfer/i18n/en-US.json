@@ -332,16 +332,16 @@
     "hash": "f5387f9b"
   },
   "transfer.library-view.kind-2": {
-    "text": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} other {Search theme presets}}",
-    "hash": "382d696d"
+    "text": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} slider {Search sliders} other {Search theme presets}}",
+    "hash": "dc43c1e5"
   },
   "transfer.library-view.kind-3": {
-    "text": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} other {No theme presets match \"{q}\".}}",
-    "hash": "0e08ba3a"
+    "text": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} slider {No sliders match \"{q}\".} other {No theme presets match \"{q}\".}}",
+    "hash": "78abd9d1"
   },
   "transfer.library-view.kind-4": {
-    "text": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} other {No theme presets here yet.}}",
-    "hash": "abefdab9"
+    "text": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} slider {No sliders here yet.} other {No theme presets here yet.}}",
+    "hash": "ade0d6b7"
   },
   "transfer.library-view.loading": {
     "text": "Loading...",
@@ -395,6 +395,10 @@
     "text": "New shape",
     "hash": "02601748"
   },
+  "transfer.library-view.new-slider": {
+    "text": "New slider",
+    "hash": "b656b2c7"
+  },
   "transfer.library-view.rename": {
     "text": "Rename",
     "hash": "3064d79a"
@@ -430,6 +434,10 @@
   "transfer.library-view.shapes": {
     "text": "Shapes",
     "hash": "75e8028a"
+  },
+  "transfer.library-view.sliders": {
+    "text": "Sliders",
+    "hash": "87f9787a"
   },
   "transfer.library-view.source": {
     "text": "Source",

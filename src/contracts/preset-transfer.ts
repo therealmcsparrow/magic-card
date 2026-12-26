@@ -21,7 +21,7 @@ export const TRANSFER_MARKER_KEY = 'magic_card_export';
 export const TRANSFER_CHUNK = 'transfer';
 export const TRANSFER_CHUNK_FILE = 'magic-card-transfer.js';
 /** Hard ceiling of the transfer chunk (codec, safe parse, validators, transfer panel, library view, svg-css loader). */
-export const TRANSFER_CHUNK_CEILING = 92_160; // 90 KiB
+export const TRANSFER_CHUNK_CEILING = 94_208; // 92 KiB
 export const LOAD_TIMEOUT_MS = 8000;
 
 export const LIBRARY_CARDS_CHUNK = 'library-cards';
@@ -169,7 +169,7 @@ export const HOST_KINDS: Readonly<Record<TransferHost, readonly TransferKind[]>>
   'svg-editor': ['icon'],
   'animation-studio': ['animation'],
   'theme-editor': ['theme'],
-  'mcu-panel': ['icon', 'shape', 'image', 'animation', 'theme'],
+  'mcu-panel': ['icon', 'shape', 'image', 'animation', 'theme', 'slider'],
 };
 /** The only hosts that open a panel with accept ['card'] (share this card, import a shared card). */
 export const CARD_KIND_HOSTS: readonly TransferHost[] = ['card-editor'];
@@ -294,7 +294,7 @@ export interface LibraryViewApi {
 /** Fired by the library view in 'mcu-panel': New (no id) or Edit of an icon or shape. */
 export const LIBRARY_OPEN_EVENT = 'mc-library-open';
 export interface LibraryOpenDetail {
-  kind: 'icon' | 'shape' | 'image';
+  kind: 'icon' | 'shape' | 'image' | 'slider';
   /** Absent = New. */
   id?: string;
 }

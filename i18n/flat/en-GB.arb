@@ -34761,6 +34761,12 @@
     "x-max-length": 390,
     "x-source-hash": "0d2a7418"
   },
+  "mcu-panel.panel.choose-an-image": "Choose an image",
+  "@mcu-panel.panel.choose-an-image": {
+    "description": "Title of the dialog in the slider builder that lists the images saved in the Library. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "ceed9fd5"
+  },
   "mcu-panel.panel.close": "Close",
   "@mcu-panel.panel.close": {
     "description": "Tooltip and screen reader label of the close button on the template editor and on the duplicate and delete windows. Max 10 characters.",
@@ -35137,11 +35143,11 @@
     "x-max-length": 15,
     "x-source-hash": "eae96e02"
   },
-  "mcu-panel.panel.icons-shapes-images-and-presets": "Icons, shapes, images and presets.",
+  "mcu-panel.panel.icons-shapes-images-and-presets": "Icons, shapes, images, sliders and presets.",
   "@mcu-panel.panel.icons-shapes-images-and-presets": {
-    "description": "One-line description on the Library card of the Home view. Max 50 characters.",
-    "x-max-length": 50,
-    "x-source-hash": "bdc19d80"
+    "description": "One-line description on the Library card of the Home view. Max 70 characters.",
+    "x-max-length": 70,
+    "x-source-hash": "0c1b7f15"
   },
   "mcu-panel.panel.id": "ID",
   "@mcu-panel.panel.id": {
@@ -35200,6 +35206,12 @@
     "description": "Notice in the Images tab when Magic Card is not installed. Max 65 characters.",
     "x-max-length": 65,
     "x-source-hash": "0fdc1e5b"
+  },
+  "mcu-panel.panel.install-magic-card-to-make-sliders-here": "Install Magic Card to make sliders here.",
+  "@mcu-panel.panel.install-magic-card-to-make-sliders-here": {
+    "description": "Notice in the Sliders part of the Library when Magic Card is not installed. Max 65 characters.",
+    "x-max-length": 65,
+    "x-source-hash": "ecebf75d"
   },
   "mcu-panel.panel.kind": "Kind",
   "@mcu-panel.panel.kind": {
@@ -35278,6 +35290,12 @@
     "description": "Spoken label of the progress indicator while the Forum shot tab loads. Max 35 characters.",
     "x-max-length": 35,
     "x-source-hash": "a2cc7b19"
+  },
+  "mcu-panel.panel.loading-the-images": "Loading the images…",
+  "@mcu-panel.panel.loading-the-images": {
+    "description": "Shown in the image dialog of the slider builder while the list of saved images is read. Max 35 characters.",
+    "x-max-length": 35,
+    "x-source-hash": "10134ffc"
   },
   "mcu-panel.panel.loading-themes": "Loading themes",
   "@mcu-panel.panel.loading-themes": {
@@ -35362,6 +35380,12 @@
     "description": "Notice in the template editor and preview when Magic Card is too old. {version} is the installed Magic Card API version, {min} the lowest one the panel accepts. {min}: The value that replaces min in the text. {version}: The value that replaces version in the text. Max 175 characters.",
     "x-max-length": 175,
     "x-source-hash": "ecaa55e6"
+  },
+  "mcu-panel.panel.making-sliders-here-needs-magic-card": "Making sliders here needs Magic Card {version} or newer. Update Magic Card.",
+  "@mcu-panel.panel.making-sliders-here-needs-magic-card": {
+    "description": "Notice in the Sliders part of the Library when the installed Magic Card is too old. {version} is the lowest Magic Card version that has saved sliders. {version}: The value that replaces version in the text. Max 135 characters.",
+    "x-max-length": 135,
+    "x-source-hash": "62eb43b7"
   },
   "mcu-panel.panel.making-the-picture": "Making the picture…",
   "@mcu-panel.panel.making-the-picture": {
@@ -35460,6 +35484,12 @@
     "description": "Quick-create button on the Home view: opens the shape editor on an empty shape. Max 24 characters.",
     "x-max-length": 24,
     "x-source-hash": "02601748"
+  },
+  "mcu-panel.panel.new-slider": "New slider",
+  "@mcu-panel.panel.new-slider": {
+    "description": "Button in the Sliders part of the Library, and quick-create button on the Home view: opens the slider builder on an empty slider. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "b656b2c7"
   },
   "mcu-panel.panel.new-template": "New template",
   "@mcu-panel.panel.new-template": {
@@ -35592,6 +35622,12 @@
     "description": "Notice in the Icons and Shapes tabs for users who are not Home Assistant administrators. Max 95 characters.",
     "x-max-length": 95,
     "x-source-hash": "a634e825"
+  },
+  "mcu-panel.panel.only-administrators-can-create-or-change-sliders": "Only administrators can create or change sliders.",
+  "@mcu-panel.panel.only-administrators-can-create-or-change-sliders": {
+    "description": "Notice in the Library for users who are not Home Assistant administrators and try to open the slider builder. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "946b6281"
   },
   "mcu-panel.panel.open-in-studio": "Open in studio",
   "@mcu-panel.panel.open-in-studio": {
@@ -35819,6 +35855,18 @@
     "x-max-length": 90,
     "x-source-hash": "a44c2916"
   },
+  "mcu-panel.panel.slider": "Slider",
+  "@mcu-panel.panel.slider": {
+    "description": "Type line in the inspector for a saved slider. Max 15 characters.",
+    "x-max-length": 15,
+    "x-source-hash": "14f34284"
+  },
+  "mcu-panel.panel.sliders": "Sliders",
+  "@mcu-panel.panel.sliders": {
+    "description": "Library filter chip that shows only the saved sliders. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "87f9787a"
+  },
   "mcu-panel.panel.smaller-rows": "Smaller rows",
   "@mcu-panel.panel.smaller-rows": {
     "description": "Accessible name of the button that makes the list rows smaller. Max 20 characters.",
@@ -35884,6 +35932,18 @@
     "description": "Notice in the Shapes tab when a chosen shape has been deleted in the meantime. Max 45 characters.",
     "x-max-length": 45,
     "x-source-hash": "10a53b14"
+  },
+  "mcu-panel.panel.that-slider-could-not-be-read-try-again": "That slider could not be read. Try again.",
+  "@mcu-panel.panel.that-slider-could-not-be-read-try-again": {
+    "description": "Notice in the Library when a chosen slider fails to open in the slider builder. Max 65 characters.",
+    "x-max-length": 65,
+    "x-source-hash": "9279c697"
+  },
+  "mcu-panel.panel.that-slider-no-longer-exists": "That slider no longer exists.",
+  "@mcu-panel.panel.that-slider-no-longer-exists": {
+    "description": "Notice in the Library when a chosen slider has been deleted in the meantime. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "f020d007"
   },
   "mcu-panel.panel.the-animation-could-not-be-deleted": "The animation could not be deleted",
   "@mcu-panel.panel.the-animation-could-not-be-deleted": {
@@ -36058,6 +36118,12 @@
     "description": "Label of the row in the theme details that says whether the theme is in /config/themes. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "fbbbad6c"
+  },
+  "mcu-panel.panel.there-are-no-saved-images-yet": "There are no saved images yet. You can make them under Images in the Library.",
+  "@mcu-panel.panel.there-are-no-saved-images-yet": {
+    "description": "Shown in the image dialog of the slider builder when no image has been saved. Max 120 characters.",
+    "x-max-length": 120,
+    "x-source-hash": "690658e9"
   },
   "mcu-panel.panel.this-magic-card-utils-version-doesn-t": "This Magic Card Utils version doesn't match the theme editor in Magic Card. Update both to their latest versions.",
   "@mcu-panel.panel.this-magic-card-utils-version-doesn-t": {
@@ -49024,23 +49090,23 @@
     "x-max-length": 10,
     "x-source-hash": "f5387f9b"
   },
-  "transfer.library-view.kind-2": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} other {Search theme presets}}",
+  "transfer.library-view.kind-2": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} slider {Search sliders} other {Search theme presets}}",
   "@transfer.library-view.kind-2": {
-    "description": "Search box placeholder that changes with the open tab. {kind} is one of animation, shape, icon, image or other (other means theme presets); these words are codes, do not translate them. {kind}: The value that replaces kind in the text. Max 35 characters.",
+    "description": "Search box placeholder that changes with the open tab. {kind} is one of animation, shape, icon, image, slider or other (other means theme presets); these words are codes, do not translate them. {kind}: The value that replaces kind in the text. Max 35 characters.",
     "x-max-length": 35,
-    "x-source-hash": "382d696d"
+    "x-source-hash": "dc43c1e5"
   },
-  "transfer.library-view.kind-3": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} other {No theme presets match \"{q}\".}}",
+  "transfer.library-view.kind-3": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} slider {No sliders match \"{q}\".} other {No theme presets match \"{q}\".}}",
   "@transfer.library-view.kind-3": {
-    "description": "Empty search result. {kind} is a code: animation, shape, icon, image or other (other means theme presets); do not translate the codes. {q} is the search text the user typed. {kind}: The value that replaces kind in the text. {q}: The value that replaces q in the text. Max 50 characters.",
+    "description": "Empty search result. {kind} is a code: animation, shape, icon, image, slider or other (other means theme presets); do not translate the codes. {q} is the search text the user typed. {kind}: The value that replaces kind in the text. {q}: The value that replaces q in the text. Max 50 characters.",
     "x-max-length": 50,
-    "x-source-hash": "0e08ba3a"
+    "x-source-hash": "78abd9d1"
   },
-  "transfer.library-view.kind-4": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} other {No theme presets here yet.}}",
+  "transfer.library-view.kind-4": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} slider {No sliders here yet.} other {No theme presets here yet.}}",
   "@transfer.library-view.kind-4": {
-    "description": "Empty state of a tab with nothing saved. {kind} is a code: animation, shape, icon, image or other (other means theme presets); do not translate the codes. {kind}: The value that replaces kind in the text. Max 45 characters.",
+    "description": "Empty state of a tab with nothing saved. {kind} is a code: animation, shape, icon, image, slider or other (other means theme presets); do not translate the codes. {kind}: The value that replaces kind in the text. Max 45 characters.",
     "x-max-length": 45,
-    "x-source-hash": "abefdab9"
+    "x-source-hash": "ade0d6b7"
   },
   "transfer.library-view.loading": "Loading...",
   "@transfer.library-view.loading": {
@@ -49120,6 +49186,12 @@
     "x-max-length": 15,
     "x-source-hash": "02601748"
   },
+  "transfer.library-view.new-slider": "New slider",
+  "@transfer.library-view.new-slider": {
+    "description": "Button that opens the slider builder with an empty slider. Max 25 characters.",
+    "x-max-length": 25,
+    "x-source-hash": "b656b2c7"
+  },
   "transfer.library-view.rename": "Rename",
   "@transfer.library-view.rename": {
     "description": "Entry in the more-actions menu of a library card; starts renaming the item. Verb. Max 15 characters.",
@@ -49173,6 +49245,12 @@
     "description": "Tab name in the library window. Lists saved card shapes (plural noun). Max 10 characters.",
     "x-max-length": 10,
     "x-source-hash": "75e8028a"
+  },
+  "transfer.library-view.sliders": "Sliders",
+  "@transfer.library-view.sliders": {
+    "description": "Tab name in the library window. Lists saved sliders (plural noun): the looks of a slider module that a user kept under a name. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "87f9787a"
   },
   "transfer.library-view.source": "Source",
   "@transfer.library-view.source": {

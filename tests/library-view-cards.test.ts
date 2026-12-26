@@ -203,7 +203,7 @@ describe('<mc-library-view> layout and toolbar (preset-transfer 2.2.0)', () => {
     expect(last.composed && last.bubbles).toBe(true);
     expect(last.detail).toEqual({
       kind: 'icon',
-      kinds: ['icon', 'shape', 'image', 'animation', 'theme'],
+      kinds: ['icon', 'shape', 'image', 'animation', 'theme', 'slider'],
       source: 'mcu',
       status: 'ok',
       count: 2,

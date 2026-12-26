@@ -6,8 +6,8 @@ import { button, defineUiKit, editorPrimitives, empty, field, kitCss, notice, ro
 import type { LibraryHass } from '../anim-studio/animation-library';
 import { animLibrary } from '../utils/anim-hooks';
 import { animationDocList } from '../utils/custom-animations';
-import { CMD, LIBRARY_CHANGED_EVENT } from '../contracts/mcu-library';
-import type { ItemMeta, SavedIcon, SavedShape, SavedThemePreset } from '../contracts/mcu-library';
+import { CMD, LIBRARY_CHANGED_EVENT, SLIDERS_MIN_CONTRACT_REVISION } from '../contracts/mcu-library';
+import type { ItemMeta, SavedIcon, SavedShape, SavedSlider, SavedSliderInput, SavedThemePreset, SliderSummary } from '../contracts/mcu-library';
 import { IMAGES_MIN_CONTRACT_REVISION } from '../contracts/mcu-library-images';
 import type { ImageSummary } from '../contracts/mcu-library-images';
 import type { ThemePresetStore } from '../contracts/theme-editor';
@@ -32,7 +32,7 @@ const LIBRARY_SELECT_EVENT = 'mc-library-select';
 interface LibrarySelectDetail {
   id: string;
   name: string;
-  kind: 'preset' | 'icon' | 'shape' | 'image';
+  kind: 'preset' | LibraryOpenDetail['kind'];
   svg?: string;
   thumb?: string;
   path?: string;
@@ -70,7 +70,8 @@ const deepActive = (): HTMLElement | undefined => {
 
 const SAVE_ANIM = 'magic_card_utils/save_animation';
 const DEL_ANIM = 'magic_card_utils/delete_animation';
-const LABEL = (kind: TransferKind): string => (kind === 'animation' ? t('transfer.library-view.animations') : kind === 'shape' ? t('transfer.library-view.shapes') : kind === 'icon' ? t('transfer.library-view.icons') : kind === 'image' ? t('transfer.library-view.images') : t('transfer.library-view.theme-presets'));
+const LABEL = (kind: TransferKind): string => (kind === 'animation' ? t('transfer.library-view.animations') : kind === 'shape' ? t('transfer.library-view.shapes') : kind === 'icon' ? t('transfer.library-view.icons') : kind === 'image' ? t('transfer.library-view.images') : kind === 'slider' ? t('transfer.library-view.sliders') : t('transfer.library-view.theme-presets'));
+const OPENS: readonly TransferKind[] = ['icon', 'shape', 'image', 'slider'];
 const rest = (o: object): Record<string, unknown> => {
   const { id: _i, name: _n, created_at: _c, updated_at: _u, ...r } = o as Record<string, unknown>;
   void [_i, _n, _c, _u];
@@ -82,18 +83,24 @@ const DEFAULT_KINDS: TransferKind[] = ['animation', 'shape', 'icon'];
 
 const codeOf = (e: unknown): string => String((e as { code?: string })?.code ?? '');
 
+const ws = (h: unknown, msg: Record<string, unknown>): Promise<Record<string, never[]>> => (h as LibraryHass).callWS(msg);
+
+/** The answer of a list command; `missing` = no Magic Card Utils, or one that does not know the command. */
+async function listing(h: unknown, type: string, key: string): Promise<LibraryListing<never>> {
+  try {
+    return { state: 'ok', items: (await ws(h, { type }))?.[key] ?? [] };
+  } catch (e) {
+    return { state: codeOf(e) === 'unknown_command' || !(h as LibraryHass)?.callWS ? 'missing' : 'error', items: [] };
+  }
+}
+
 /** The source used when the host passes none: the mcu-library commands, with the ids of the last lists remembered. */
 function commandSource(): LibrarySource {
   const known: Record<string, Set<string> | undefined> = {};
-  const ws = (h: unknown, msg: Record<string, unknown>): Promise<Record<string, never[]>> => (h as LibraryHass).callWS(msg);
   const list = async (h: unknown, type: string, key: string): Promise<LibraryListing<never>> => {
-    try {
-      const items = (await ws(h, { type }))?.[key] ?? [];
-      known[key] = new Set(items.map((i: { id: string }) => i.id));
-      return { state: 'ok', items };
-    } catch (e) {
-      return { state: codeOf(e) === 'unknown_command' || !(h as LibraryHass)?.callWS ? 'missing' : 'error', items: [] };
-    }
+    const l = await listing(h, type, key);
+    if (l.state === 'ok') known[key] = new Set(l.items.map((i: { id: string }) => i.id));
+    return l;
   };
   return {
     listIcons: (h) => list(h, CMD.iconsList, 'icons'),
@@ -107,7 +114,7 @@ function commandSource(): LibrarySource {
 @customElement('mc-library-view')
 export class LibraryView extends LitElement implements LibraryViewApi {
   /** The Magic Card Utils panel gates on this (svg-editor contract), so the Library tab needs no SVG editor fetch. */
-  static contractRevision = Math.max(SVG_EDITOR_CONTRACT_REVISION, IMAGES_MIN_CONTRACT_REVISION);
+  static contractRevision = Math.max(SVG_EDITOR_CONTRACT_REVISION, IMAGES_MIN_CONTRACT_REVISION, SLIDERS_MIN_CONTRACT_REVISION);
   /** The card editor opens the mapping step of a card through this (loads <mc-map-entities>). */
   static mapStep = loadMapStep;
   // kit parts plus layout only (contract ui-kit 1.0.0: a screen styles its own layout, never a kit class)
@@ -165,7 +172,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     return this._ix?.text(key, args) ?? '';
   }
 
-  /** 'mcu-panel': the Magic Card Utils Library tab (all four kinds, no "This card", New / Edit fire mc-library-open). */
+  /** 'mcu-panel': the Magic Card Utils Library tab (every kind, no "This card", New / Edit fire mc-library-open). */
   @property({ type: String }) context: LibraryViewContext = 'card-editor';
   /** In 'mcu-panel': the id of the item the host shows in its inspector; that row is marked. */
   @property({ type: String }) selectedId = '';
@@ -294,7 +301,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
       total: this._rows.length,
       selectedCount: this._sel.size,
       can: {
-        create: this._panelCtx && (k === 'icon' || k === 'shape' || (k === 'image' && can)),
+        create: this._panelCtx && (k === 'icon' || k === 'shape' || ((k === 'image' || k === 'slider') && can)),
         importFile: can || (this.inline && k !== 'image'),
         exportAll: shown > 0,
         exportSelected: this._sel.size > 0,
@@ -323,7 +330,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
 
   create(): boolean {
     if (!this._stateDetail().can.create) return false;
-    this._open(this._kind as 'icon' | 'shape' | 'image');
+    this._open(this._kind);
     return true;
   }
 
@@ -354,7 +361,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
   }
 
   private get _kinds(): readonly TransferKind[] {
-    // in the panel context a `kinds` set by the host narrows the four kinds (the Shapes tab); left alone it shows them all
+    // in the panel context a `kinds` set by the host narrows the kinds (the Shapes tab); left alone it shows them all
     if (this.context !== 'mcu-panel') return this.kinds;
     const some = this.kinds !== DEFAULT_KINDS ? HOST_KINDS['mcu-panel'].filter((k) => this.kinds.includes(k)) : [];
     return some.length ? some : HOST_KINDS['mcu-panel'];
@@ -367,7 +374,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
   /** Tells the host which item was picked (its inspector shows it). An icon's markup is read first; the other kinds carry what the row already has. */
   private async _select(r: Row): Promise<void> {
     const kind = this._kind;
-    const detail: LibrarySelectDetail = { id: r.id, name: r.name, kind: kind === 'icon' || kind === 'shape' || kind === 'image' ? kind : 'preset' };
+    const detail: LibrarySelectDetail = { id: r.id, name: r.name, kind: OPENS.includes(kind) ? (kind as LibraryOpenDetail['kind']) : 'preset' };
     if (kind === 'icon') detail.svg = (await this._src.getIcon(this.hass, r.id).catch(() => undefined))?.svg;
     if (kind === 'image') {
       const src = r.src as ImageSummary;
@@ -378,7 +385,9 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     this.dispatchEvent(new CustomEvent<LibrarySelectDetail>(LIBRARY_SELECT_EVENT, { detail, bubbles: true, composed: true }));
   }
 
-  private _open(kind: 'icon' | 'shape' | 'image', id?: string): void {
+  /** `k` is one of OPENS. */
+  private _open(k: TransferKind, id?: string): void {
+    const kind = k as LibraryOpenDetail['kind'];
     this.dispatchEvent(new CustomEvent<LibraryOpenDetail>(LIBRARY_OPEN_EVENT, { detail: id ? { kind, id } : { kind }, bubbles: true, composed: true }));
   }
 
@@ -416,6 +425,12 @@ export class LibraryView extends LitElement implements LibraryViewApi {
       const l: LibraryListing<ImageSummary> = this._ix ? await this._ix.list(this.hass as never) : { state: 'error', items: [] };
       status = l.state;
       rows = l.items.map((i) => row(i.id, i.name, i, i.keywords));
+    } else if (kind === 'slider') {
+      // the words of Duplicate are the ones images use
+      this._ix = await loadImageTransfer();
+      const l: LibraryListing<SliderSummary> = await listing(this.hass, CMD.slidersList, 'sliders');
+      status = l.state;
+      rows = l.items.map((i) => row(i.id, i.name, i));
     } else {
       const l = await (kind === 'icon' ? this._src.listIcons(this.hass) : this._src.listShapes(this.hass));
       status = l.state;
@@ -485,6 +500,24 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     await this.hass!.callWS(msg);
   }
 
+  /** Saved sliders with their drawings, in the order of `ids`; one that is gone is left out. */
+  private async _sliders(ids: string[]): Promise<SavedSlider[]> {
+    const got: SavedSlider[] = ids.length ? (await ws(this.hass, { type: CMD.slidersGet, ids })).sliders : [];
+    return ids.flatMap((id) => got.find((s) => s.id === id) ?? []);
+  }
+
+  private async _slider(id: string): Promise<SavedSlider> {
+    const [s] = await this._sliders([id]);
+    if (!s) throw new Error('gone');
+    return s;
+  }
+
+  /** `base` names the version that is replaced. */
+  private async _saveSlider(slider: SavedSliderInput, base?: string): Promise<string> {
+    const r = (await ws(this.hass, { type: CMD.slidersSave, slider, ...(base ? { base_updated_at: base } : {}) })) as unknown as { slider: SavedSlider };
+    return r.slider.id;
+  }
+
   private _fail(e: unknown): void {
     const c = String((e as { code?: string })?.code ?? '');
     this._bad = true;
@@ -528,6 +561,9 @@ export class LibraryView extends LitElement implements LibraryViewApi {
       else if (k === 'theme') await this.presets!.save({ ...rest(r.src as SavedThemePreset), id: r.id, name } as never, (r.src as SavedThemePreset).updated_at);
       else if (k === 'image') {
         await this._ix!.rename(this.hass as never, r.id, name);
+      } else if (k === 'slider') {
+        const s = await this._slider(r.id);
+        await this._saveSlider({ ...rest(s), id: r.id, name } as SavedSliderInput, s.updated_at);
       } else {
         const full = k === 'icon' ? await this._src.getIcon(this.hass, r.id) : (r.src as SavedShape);
         if (!full) throw new Error('gone');
@@ -541,7 +577,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     }
   }
 
-  /** Duplicate: the saved image again under a new name and a new id; the editor opens on it. */
+  /** Duplicate: the saved image or slider again under a new name and a new id; the editor opens on it. */
   private async _duplicate(r: Row, raw: string): Promise<void> {
     const name = raw.trim();
     if (!name || name.length > 80) {
@@ -550,9 +586,10 @@ export class LibraryView extends LitElement implements LibraryViewApi {
       return;
     }
     try {
-      const id = await this._ix!.duplicate(this.hass as never, r.id, name, (x) => this._rows.some((o) => o.id === x));
+      const k = this._kind;
+      const id = k === 'slider' ? await this._saveSlider({ ...rest(await this._slider(r.id)), name } as SavedSliderInput) : await this._ix!.duplicate(this.hass as never, r.id, name, (x) => this._rows.some((o) => o.id === x));
       await this._after(this._word('duplicated', { name }));
-      if (this._panelCtx) this._open('image', id);
+      if (this._panelCtx) this._open(k, id);
     } catch (e) {
       this._fail(e);
     }
@@ -587,7 +624,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
       if (k === 'animation') await this._call({ type: DEL_ANIM, animation_id: r.id });
       else if (k === 'theme') await this.presets!.remove(r.id);
       else if (k === 'image') await this._ix!.remove(this.hass as never, r.id);
-      else await this._call(k === 'icon' ? { type: CMD.iconsDelete, icon_id: r.id } : { type: CMD.shapesDelete, shape_id: r.id });
+      else await this._call(k === 'slider' ? { type: CMD.slidersDelete, slider_id: r.id } : k === 'icon' ? { type: CMD.iconsDelete, icon_id: r.id } : { type: CMD.shapesDelete, shape_id: r.id });
       await this._after(t('transfer.library-view.deleted-name', { name: r.name }));
       // the item is gone: focus goes to the search field; cards, or no toolbar, put it on the first item left
       void this.updateComplete.then(() => {
@@ -605,9 +642,10 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     const kind = this._kind;
     const pick = this._rows.filter((r) => (ids ? ids.includes(r.id) : this._sel.size ? this._sel.has(r.id) : true));
     const items: TransferItem[] = [];
-    if (kind === 'image') {
+    if (kind === 'image' || kind === 'slider') {
+      const some = pick.map((r) => r.id);
       try {
-        items.push(...((await this._ix!.exportItems(this.hass as never, pick.map((r) => r.id))) as TransferItem[]));
+        items.push(...((kind === 'slider' ? (await this._sliders(some)).map((s) => ({ id: s.id, name: s.name, ...meta(s), data: { values: s.values, ...(s.drawings ? { drawings: s.drawings } : {}) } })) : await this._ix!.exportItems(this.hass as never, some)) as TransferItem[]));
       } catch (e) {
         return this._fail(e);
       }
@@ -651,10 +689,11 @@ export class LibraryView extends LitElement implements LibraryViewApi {
         if (kind === 'animation') await this._call({ type: SAVE_ANIM, animation: { ...d, id: it.id, name: it.name } });
         else if (kind === 'theme') await this.presets!.save({ ...m, doc: d } as never);
         else if (kind === 'shape') await this._call({ type: CMD.shapesSave, shape: { ...m, shape: d } });
-        else if (kind === 'image') {
+        else if (kind === 'image' || kind === 'slider') {
           // an id the library already holds is replaced, which the command wants named by the version it is replacing
-          const old = this._rows.find((r) => r.id === it.id)?.src as ImageSummary | undefined;
-          await this._ix!.save(this.hass as never, it as TransferItem<'image'>, old?.updated_at);
+          const old = (this._rows.find((r) => r.id === it.id)?.src as { updated_at?: string } | undefined)?.updated_at;
+          if (kind === 'slider') await this._saveSlider({ ...m, ...d } as unknown as SavedSliderInput, old);
+          else await this._ix!.save(this.hass as never, it as TransferItem<'image'>, old);
         } else await this._call({ type: CMD.iconsSave, icon: { ...m, ...(it.keywords ? { keywords: it.keywords } : {}), svg: d.svg, path: d.path ?? '', ...(d.secondary_path ? { secondary_path: d.secondary_path } : {}), view_box: d.view_box ?? '0 0 24 24' } });
         ok++;
       } catch (err) {
@@ -698,8 +737,8 @@ export class LibraryView extends LitElement implements LibraryViewApi {
       })}
       <div class="bar">
         ${button({ label: this._sel.size ? t('transfer.library-view.export-n-selected', { n: this._sel.size }) : this._kind === 'image' && this._ix ? this._word('export_all') : t('transfer.library-view.export-all'), icon: 'mdi:export-variant', disabled: !shown.length, onClick: (e) => ask('export', () => void this._export())(e) })}
-        ${this._panelCtx && (this._kind === 'icon' || this._kind === 'shape') ? button({ label: this._kind === 'icon' ? t('transfer.library-view.new-icon') : t('transfer.library-view.new-shape'), variant: 'primary', icon: 'mdi:plus', onClick: () => this._open(this._kind as 'icon' | 'shape') }) : nothing}
-        ${this._panelCtx && this._kind === 'image' && can ? button({ label: this._word('new'), variant: 'primary', icon: 'mdi:plus', onClick: () => this._open('image') }) : nothing}
+        ${this._panelCtx && (this._kind === 'icon' || this._kind === 'shape') ? button({ label: this._kind === 'icon' ? t('transfer.library-view.new-icon') : t('transfer.library-view.new-shape'), variant: 'primary', icon: 'mdi:plus', onClick: () => this._open(this._kind) }) : nothing}
+        ${this._panelCtx && (this._kind === 'image' || this._kind === 'slider') && can ? button({ label: this._kind === 'image' ? this._word('new') : t('transfer.library-view.new-slider'), variant: 'primary', icon: 'mdi:plus', onClick: () => this._open(this._kind) }) : nothing}
         ${can || (this.inline && this._kind !== 'image') ? button({ label: t('transfer.library-view.import'), icon: 'mdi:import', onClick: ask('import') }) : nothing}
       </div>
     `;
@@ -740,7 +779,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
           >
             <mc-transfer-panel
               host=${this._panelCtx ? 'mcu-panel' : 'card-editor'}
-              .accept=${this._kind === 'image' ? ['image'] : HOST_KINDS[this._panelCtx ? 'mcu-panel' : 'card-editor'].filter((k) => k !== 'image')}
+              .accept=${this._kind === 'image' || this._kind === 'slider' ? [this._kind] : HOST_KINDS[this._panelCtx ? 'mcu-panel' : 'card-editor'].filter((k) => k !== 'image' && k !== 'slider')}
               .mode=${p.mode}
               .exportItems=${p.exportItems}
               .taken=${this._taken}
@@ -784,7 +823,8 @@ export class LibraryView extends LitElement implements LibraryViewApi {
       this._edit = kind ? { id: r.id, kind } : undefined;
       this._fr(r.id, kind ? (kind === 'delete' ? ':scope > button:last-child' : '.input') : back, kind ? (kind === 'delete' ? '.edit button:last-of-type' : '.input') : '.more');
     };
-    const edit = this._panelCtx && !e && (this._kind === 'icon' || this._kind === 'shape' || this._kind === 'image');
+    const slider = this._kind === 'slider';
+    const edit = this._panelCtx && !e && OPENS.includes(this._kind) && (!slider || can);
     const image = this._kind === 'image' ? (r.src as ImageSummary) : undefined;
     const keyed = (run: (v: string) => void) => (ev: KeyboardEvent): void => {
       if (ev.key === 'Enter') run((ev.target as HTMLInputElement).value);
@@ -816,9 +856,9 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     const view = image && !this._admin;
     const act = (id: Act['id'], rowLabel: string, label: string, icon: string, run: () => void, danger = false): Act => ({ id, rowLabel, label, icon, run, danger });
     const acts: Act[] = [
-      ...(edit ? [act('edit', view ? this._word('view', { name: r.name }) : t('transfer.library-view.edit-name', { name: r.name }), view ? t('transfer.library-view.view') : t('transfer.library-view.edit'), view ? 'mdi:eye-outline' : 'mdi:pencil-outline', () => this._open(this._kind as 'icon' | 'shape' | 'image', r.id))] : []),
+      ...(edit ? [act('edit', view ? this._word('view', { name: r.name }) : t('transfer.library-view.edit-name', { name: r.name }), view ? t('transfer.library-view.view') : t('transfer.library-view.edit'), view ? 'mdi:eye-outline' : 'mdi:pencil-outline', () => this._open(this._kind, r.id))] : []),
       ...(can && !e && image?.bindings ? [act('map', t('transfer.library-view.map-entities-for-name', { name: r.name }), t('transfer.library-view.map-entities'), 'mdi:link-variant', () => void this._mapOpen(r))] : []),
-      ...(can && !e && image ? [act('duplicate', this._word('duplicate', { name: r.name }), t('transfer.library-view.duplicate'), 'mdi:content-copy', set('duplicate'))] : []),
+      ...(can && !e && (image || (slider && this._ix)) ? [act('duplicate', this._word('duplicate', { name: r.name }), t('transfer.library-view.duplicate'), 'mdi:content-copy', set('duplicate'))] : []),
       ...(can && !e ? [act('rename', t('transfer.library-view.rename-name', { name: r.name }), t('transfer.library-view.rename'), 'mdi:rename-box', set('rename'))] : []),
       // only a card's menu has room for Export; a row has the buttons above the list
       ...(card && !e ? [act('export', t('transfer.library-view.export'), t('transfer.library-view.export'), 'mdi:export-variant', () => void this._export([r.id]))] : []),

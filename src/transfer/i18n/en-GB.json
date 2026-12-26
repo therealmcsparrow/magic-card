@@ -517,16 +517,16 @@
     "max": 10
   },
   "transfer.library-view.kind-2": {
-    "text": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} other {Search theme presets}}",
-    "note": "Search box placeholder that changes with the open tab. {kind} is one of animation, shape, icon, image or other (other means theme presets); these words are codes, do not translate them.",
+    "text": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} slider {Search sliders} other {Search theme presets}}",
+    "note": "Search box placeholder that changes with the open tab. {kind} is one of animation, shape, icon, image, slider or other (other means theme presets); these words are codes, do not translate them.",
     "max": 35,
     "vars": {
       "kind": "The value that replaces kind in the text."
     }
   },
   "transfer.library-view.kind-3": {
-    "text": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} other {No theme presets match \"{q}\".}}",
-    "note": "Empty search result. {kind} is a code: animation, shape, icon, image or other (other means theme presets); do not translate the codes. {q} is the search text the user typed.",
+    "text": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} slider {No sliders match \"{q}\".} other {No theme presets match \"{q}\".}}",
+    "note": "Empty search result. {kind} is a code: animation, shape, icon, image, slider or other (other means theme presets); do not translate the codes. {q} is the search text the user typed.",
     "max": 50,
     "vars": {
       "kind": "The value that replaces kind in the text.",
@@ -534,8 +534,8 @@
     }
   },
   "transfer.library-view.kind-4": {
-    "text": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} other {No theme presets here yet.}}",
-    "note": "Empty state of a tab with nothing saved. {kind} is a code: animation, shape, icon, image or other (other means theme presets); do not translate the codes.",
+    "text": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} slider {No sliders here yet.} other {No theme presets here yet.}}",
+    "note": "Empty state of a tab with nothing saved. {kind} is a code: animation, shape, icon, image, slider or other (other means theme presets); do not translate the codes.",
     "max": 45,
     "vars": {
       "kind": "The value that replaces kind in the text."
@@ -624,6 +624,11 @@
     "note": "Button that opens the shape editor with an empty shape.",
     "max": 15
   },
+  "transfer.library-view.new-slider": {
+    "text": "New slider",
+    "note": "Button that opens the slider builder with an empty slider.",
+    "max": 25
+  },
   "transfer.library-view.rename": {
     "text": "Rename",
     "note": "Entry in the more-actions menu of a library card; starts renaming the item. Verb.",
@@ -677,6 +682,11 @@
     "text": "Shapes",
     "note": "Tab name in the library window. Lists saved card shapes (plural noun).",
     "max": 10
+  },
+  "transfer.library-view.sliders": {
+    "text": "Sliders",
+    "note": "Tab name in the library window. Lists saved sliders (plural noun): the looks of a slider module that a user kept under a name.",
+    "max": 20
   },
   "transfer.library-view.source": {
     "text": "Source",

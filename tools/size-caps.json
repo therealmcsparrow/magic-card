@@ -164,9 +164,9 @@
       "note": "Manifest of the hashed chunk file names, imported only after a chunk failed to load; 3,106 B measured with 34 chunks (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB, cap 4 KiB."
     },
     "magic-card-transfer.js": {
-      "raw": 92160,
-      "ceiling": 92160,
-      "note": "Preset transfer with the import allow-list and legal text, and the library view with its host toolbar API (contract preset-transfer 2.2.0). 90 KiB, measured 91,487 (Windows build, node 26), rounded up to 1 KiB."
+      "raw": 94208,
+      "ceiling": 94208,
+      "note": "Preset transfer with the import allow-list and legal text, and the library view with its host toolbar API (contract preset-transfer 2.2.0). 92 KiB, measured 92,976 (Windows build, node 26), rounded up to 1 KiB."
     },
     "magic-card-share-kit.js": {
       "raw": 45056,
@@ -1661,6 +1661,18 @@
       "field": "/files/magic-card-transfer.js/ceiling",
       "from": 88064,
       "to": 92160
+    },
+    {
+      "id": "transfer-raw-92160-to-94208",
+      "field": "/files/magic-card-transfer.js/raw",
+      "from": 92160,
+      "to": 94208
+    },
+    {
+      "id": "transfer-ceiling-92160-to-94208",
+      "field": "/files/magic-card-transfer.js/ceiling",
+      "from": 92160,
+      "to": 94208
     }
   ]
 }

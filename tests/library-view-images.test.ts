@@ -108,7 +108,7 @@ describe('<mc-library-view kinds=["image"]>', () => {
   it('shows images in the Library tab between shapes and animations', async () => {
     const el = await mount(backend([make('house', 'House')]), {}, true, false);
     const kinds = [...el.shadowRoot!.querySelectorAll('[aria-label=Kind] button')].map((b) => b.textContent);
-    expect(kinds).toEqual(['Icons', 'Shapes', 'Images', 'Animations', 'Theme presets']);
+    expect(kinds).toEqual(['Icons', 'Shapes', 'Images', 'Animations', 'Theme presets', 'Sliders']);
   });
 
   it('is read-only for a non-admin: the list, View and Export, nothing that changes the library', async () => {

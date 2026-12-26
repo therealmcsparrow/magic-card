@@ -43,10 +43,10 @@ describe('<mc-library-view context="mcu-panel">', () => {
     resetLibrary();
   });
 
-  it('offers icons, shapes, images, animations and theme presets, icons first, and no "This card" source', async () => {
+  it('offers icons, shapes, images, animations, theme presets and sliders, icons first, and no "This card" source', async () => {
     const el = await mount({ context: 'mcu-panel', presets: { list: async () => [], save: async () => ({}), remove: async () => undefined } as never });
     const kinds = [...el.shadowRoot!.querySelectorAll('[aria-label=Kind] button')].map((b) => b.textContent);
-    expect(kinds).toEqual(['Icons', 'Shapes', 'Images', 'Animations', 'Theme presets']);
+    expect(kinds).toEqual(['Icons', 'Shapes', 'Images', 'Animations', 'Theme presets', 'Sliders']);
     expect(q(el, '[aria-label=Kind] [aria-selected=true]')!.textContent).toBe('Icons');
     expect(q(el, '[aria-label=Source]')).toBeNull();
     expect(btn(el, 'This card')).toBeUndefined();
