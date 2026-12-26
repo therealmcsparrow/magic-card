@@ -1374,6 +1374,31 @@
     "note": "Label of the choice between all conditions having to match or any one of them.",
     "max": 30
   },
+  "card-editor.card-settings.content-position": {
+    "text": "Content position",
+    "note": "Label of the choice where the rows sit in a card that is taller than its content.",
+    "max": 30
+  },
+  "card-editor.card-settings.content-position-centre": {
+    "text": "Centre",
+    "note": "Choice of Content position: the rows sit in the middle of the card, from top to bottom.",
+    "max": 20
+  },
+  "card-editor.card-settings.content-position-help": {
+    "text": "Used when the card is taller than its content. Content that is too tall is cut off at the bottom: give the card more rows or set its height to automatic.",
+    "note": "Help under Content position. Rows are the height units in the Layout tab of Home Assistant.",
+    "max": 260
+  },
+  "card-editor.card-settings.content-position-spread-out": {
+    "text": "Spread out",
+    "note": "Choice of Content position: the free space goes between the rows of the card.",
+    "max": 20
+  },
+  "card-editor.card-settings.content-position-top": {
+    "text": "Top",
+    "note": "Choice of Content position: the rows start at the top of the card (the default).",
+    "max": 20
+  },
   "card-editor.card-settings.corner": {
     "text": "Corner",
     "note": "Label of a single corner value, used where one number sets all card corners alike.",

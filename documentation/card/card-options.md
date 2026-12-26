@@ -37,6 +37,7 @@ Keys at the top level of the card. Back to [Card configuration](README.md).
 | `backdrop_filter` | A filter such as `blur(8px)` | none | Filter on what is behind the card. |
 | `box_shadow` | CSS `box-shadow` | none | Shadow of the card content. |
 | `card_height` | CSS length | auto | Minimum height of the card content. |
+| `content_position` | `center`, `spread` | top | Where the rows sit when the card is taller than its content. See [Home Assistant layout keys](#home-assistant-layout-keys). |
 | `overflow` | `visible`, `hidden`, `auto` | not set | Overflow of the card content. YAML only. |
 | `css` | CSS declarations | none | Extra CSS for the card content. See [Custom CSS](#custom-css). |
 | `hover` | Design values | none | Design values applied while the pointer is over the card. See [Hover](#hover). |
@@ -178,7 +179,9 @@ grid_options:
 
 These keys belong to one card on one dashboard, so they are never saved into a template or taken from one.
 
-In the sections view, a card without `grid_options` is 6 of the 12 columns wide and as tall as its content. The Layout tab can make it as narrow as 3 columns and as short as 1 row. When you give it a fixed number of rows, the card's background fills the whole cell and the content stays at the top. Content that doesn't fit is cut off, so make the card taller or the content smaller. A `card_height` larger than the cell still wins and lets the card overflow its cell.
+In the sections view, a card without `grid_options` is 6 of the 12 columns wide and as tall as its content. The Layout tab can make it as narrow as 3 columns and as short as 1 row. When you give it a fixed number of rows, the card's background fills the whole cell and the content sits at the top. A `card_height` larger than the cell still wins and lets the card overflow its cell.
+
+Content position in the card's Design tab (`content_position`) puts the content somewhere else in a card that is taller than it. Centre (`center`) puts the rows in the middle. Spread out (`spread`) puts the first row at the top, the last one at the bottom and divides the free space between the rows. A card that shows only one row gets it in the middle. Content that is too tall always starts at the top and is cut off at the bottom, so give the card more rows or set its height to automatic.
 
 A card in pop-up mode tells the sections view to give it a full-width, auto-height cell, which it then takes out of the layout. Your own `grid_options` win over that.
 

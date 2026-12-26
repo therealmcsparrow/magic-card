@@ -1038,6 +1038,9 @@ export class MagicCard extends LitElement {
     // the card's box_shadow, else the theme's card shadow (--ha-card-box-shadow, read in updated())
     const shadow = shape ? (resolved.box_shadow ? boxShadowToDropShadow(resolved.box_shadow) : this._themeShadow) : undefined;
     this._readThemeShadow = !!shape && !resolved.box_shadow;
+    // where the rows sit in a card taller than them; spread needs two shown rows
+    const cp = config.content_position;
+    const pos = cp === 'center' || cp === 'spread' ? ' mc-pos-' + (config.rows.filter((r) => !this._hid(r as never))[1] ? cp : 'center') : '';
     // ha-card takes the card's corner radius too, so its outline (borders, glows, rings) matches the content
     const frame = cardFrame(resolved);
     if (!popupHere) this._margin = cssLengths(resolved.margin) ?? '';
@@ -1047,7 +1050,7 @@ export class MagicCard extends LitElement {
       !shape || frameStyle === 'none' || frameStyle === 'hidden'
         ? undefined
         : { ...CARD_STROKE, style: frameStyle === 'dashed' || frameStyle === 'dotted' ? frameStyle : 'solid', color: frame.color || CARD_STROKE.color };
-    const haCardStyle = [themeStyle, ...frame.css, resolved.border_radius && `border-radius: ${resolved.border_radius}`, anim?.style, shape && 'border-color: transparent; box-shadow: none', paused && '--mc-paused: 1']
+    const haCardStyle = [themeStyle, ...frame.css, resolved.border_radius && `border-radius: ${resolved.border_radius}`, anim?.style, shape && 'border-color: transparent; box-shadow: none', paused && '--mc-paused: 1', pos && 'display: flex; flex-direction: column']
       .filter(Boolean)
       .join('; ');
     // the seasonal scene: a layer behind (or over) the rows and border decorations, which the
@@ -1095,7 +1098,7 @@ export class MagicCard extends LitElement {
       : withShapeShadow(html`
           <ha-card style=${cssProps(haCardStyle)} data-mc-paused=${paused ? '' : nothing} data-mc-layers=${layered ? '' : nothing} data-mc-anim=${anim?.targets ?? nothing}
             data-mc-tap=${anim?.tap ? '' : nothing} data-mc-seq=${anim?.seq ?? nothing} data-mc-ring=${ring ? '' : nothing} data-mc-shape=${shape?.kind ?? nothing} data-mc-run=${anim?.run ?? nothing} data-mc-v2=${v2Index ?? nothing}>
-            ${layerCss}<div class="mc-card-content" style=${cssProps(inlineContentStyle)} data-mc-anim-fx=${anim?.fx.length ? '' : nothing}
+            ${layerCss}<div class="mc-card-content${pos}" style=${cssProps(inlineContentStyle)} data-mc-anim-fx=${anim?.fx.length ? '' : nothing}
               data-mc-hover=${this._hover('card', resolved.hover, shape ? { shape: { padding: resolved.padding || 'var(--mc-padding)', card: true } } : undefined)}
               data-mc-pause-gap=${pauseGap(config) ?? nothing}
               data-mc-flows=${hasFlowList ? '' : nothing} data-mc-value-bg=${valueBg ? '' : nothing} data-mc-seasonal=${seasonal ? '' : nothing} data-mc-flash=${flash ? '' : nothing}

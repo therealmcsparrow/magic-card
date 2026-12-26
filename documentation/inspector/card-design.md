@@ -10,6 +10,7 @@ At the top, "Editing design for" picks Default, Hover or a rule. Hover is the de
 | Background image | `background_image` | Browsed media, a path or URL, or a CSS image value such as a gradient | none | Image behind the content, set to cover the card and centred. Browse picks a file from Home Assistant media; the card resolves it when it renders. A typed path or URL (`/local/bg.jpg`, `https://…`, `data:…`) is wrapped in `url(...)` for you. Any other value is used as CSS. |
 | Border radius | `border_radius` | CSS length | Theme default | Corner radius of the card. A pop-up uses it for its surface too (a single value only). A shape replaces it. |
 | Card height | `card_height` | CSS length | auto | Minimum height of the card content. |
+| Content position | `content_position` | Top, Centre (`center`), Spread out (`spread`) | Top | Where the rows sit when the card is taller than its content. A conditional rule can't change it. |
 | Padding | `padding` | One to four CSS lengths | `16px` | Space inside the card around the rows. Edit per side, or link the sides with Same on all sides. Stored as one CSS shorthand string. |
 | Margin | `margin` | One to four CSS lengths | none | Space around the card, inside its cell on a Sections dashboard. A pop-up has none. |
 | Border width | `border_width` | CSS length | Theme default | Width of the card border. One to four lengths in YAML. A bare number is px. |

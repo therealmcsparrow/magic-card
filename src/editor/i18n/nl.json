@@ -1059,6 +1059,26 @@
     "text": "Overeenkomst van voorwaarden",
     "hash": "4d74e48b"
   },
+  "card-editor.card-settings.content-position": {
+    "text": "Positie van de inhoud",
+    "hash": "2a873981"
+  },
+  "card-editor.card-settings.content-position-centre": {
+    "text": "Midden",
+    "hash": "45c19322"
+  },
+  "card-editor.card-settings.content-position-help": {
+    "text": "Werkt als de kaart hoger is dan de inhoud. Te hoge inhoud wordt onderaan afgesneden: geef de kaart meer rijen of zet de hoogte op automatisch.",
+    "hash": "5cbf331f"
+  },
+  "card-editor.card-settings.content-position-spread-out": {
+    "text": "Gespreid",
+    "hash": "735249a0"
+  },
+  "card-editor.card-settings.content-position-top": {
+    "text": "Boven",
+    "hash": "d5cdfcf7"
+  },
   "card-editor.card-settings.corner": {
     "text": "Hoek",
     "hash": "adfde70b"

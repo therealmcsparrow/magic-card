@@ -40,6 +40,31 @@ const magicCardLocalStyles = css`
     gap: var(--mc-gap);
   }
 
+  /* Content position: the content fills the card (then a flex column). Centre is two equal spacers around the rows (their
+     negative margins cancel the gaps they add), spread is free space between the rows. Both are nothing when the rows
+     do not fit, so those start at the top. The pause button's strip is one of the spacers (!important shows both) and
+     keeps its 24 px; with spread it stays against its own edge row. */
+  .mc-pos-center,
+  .mc-pos-spread {
+    flex: 1 0 auto;
+    justify-content: space-between;
+  }
+  .mc-pos-center::before,
+  .mc-pos-center::after {
+    content: '';
+    flex: 1 0 0 !important;
+    display: block !important;
+    margin: calc(var(--mc-gap) / -2) 0;
+  }
+  [data-mc-pause-gap='top']::before,
+  [data-mc-pause-gap='bottom']::after {
+    min-height: 24px;
+    margin: 0;
+  }
+  .mc-pos-spread[data-mc-pause-gap] > .mc-row + .mc-row {
+    margin-top: auto;
+  }
+
   /* Failure notice (mc-fail): ha-card scrolls, the card keeps its grid cell. */
   :host([mc-fail]) ha-card {
     display: flex;

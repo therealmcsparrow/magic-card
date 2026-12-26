@@ -29,6 +29,7 @@ card-editor	card-editor.bg-layers-model.colour	Color
 card-editor	card-editor.button-editor.icon-colour	Icon color
 card-editor	card-editor.card-settings.background-colour	Background color
 card-editor	card-editor.card-settings.card-backdrop-layers-sit-on-top-of-this	Card backdrop layers sit on top of this color and image.
+card-editor	card-editor.card-settings.content-position-centre	Center
 card-editor	card-editor.color-picker.colour	color
 card-editor	card-editor.color-picker.colour-format	Color format
 card-editor	card-editor.color-picker.colour-from	Color from
