@@ -39005,6 +39005,13 @@
     "x-max-length": 10,
     "x-source-hash": "509c517e"
   },
+  "look-editor.library.saved-sliders-need-a-newer-magic-card-utils": "Saved sliders need a newer Magic Card Utils. Update it and try again.",
+  "@look-editor.library.saved-sliders-need-a-newer-magic-card-utils": {
+    "description": "Shown instead of the list of saved sliders when the installed Magic Card Utils is too old to store them. Max 115 characters.",
+    "source_text": "Saved sliders need a newer Magic Card Utils. Update it and try again.",
+    "x-max-length": 115,
+    "x-source-hash": "73015a4f"
+  },
   "look-editor.mc-slider-look-editor.add-evenly": "Add evenly",
   "@look-editor.mc-slider-look-editor.add-evenly": {
     "description": "Button that replaces the gradient stops with a chosen number of stops spread evenly across the slider's range. Max 25 characters.",
@@ -55999,6 +56006,17 @@
       "other"
     ]
   },
+  "transfer.count.sliders": "{n, plural, one {# slider} other {# sliders}}",
+  "@transfer.count.sliders": {
+    "description": "Count of saved slider looks in an import or export summary. {n} is the number of items. {n}: The count the text is about. Max 20 characters.",
+    "source_text": "{n, plural, one {# slider} other {# sliders}}",
+    "x-max-length": 20,
+    "x-source-hash": "e1ed0702",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
   "transfer.envelope.animation-files-are-imported-in-the-card": "Animation files are imported in the card editor (My animations) or the animation studio.",
   "@transfer.envelope.animation-files-are-imported-in-the-card": {
     "description": "Hint in the import report when an animation file is opened in the wrong place. It tells the user where animation files are imported. Max 145 characters.",
@@ -56068,6 +56086,13 @@
     "source_text": "Shape files are imported in the card editor (My shapes) or the shape editor.",
     "x-max-length": 125,
     "x-source-hash": "c3518148"
+  },
+  "transfer.envelope.slider-files-are-imported-in-magic-card": "Slider files are imported in Magic Card Utils > Library.",
+  "@transfer.envelope.slider-files-are-imported-in-magic-card": {
+    "description": "Hint in the import report when a file with saved sliders is opened in the wrong place. It tells the user where such files are imported. Max 95 characters.",
+    "source_text": "Slider files are imported in Magic Card Utils > Library.",
+    "x-max-length": 95,
+    "x-source-hash": "c00e017f"
   },
   "transfer.envelope.some-keywords-were-not-valid-at-most-10": "Some keywords were not valid (at most 10 words of 1-32 characters), so they were left out.",
   "@transfer.envelope.some-keywords-were-not-valid-at-most-10": {
@@ -56896,6 +56921,17 @@
       "other"
     ]
   },
+  "transfer.panel.export-sliders": "{n, plural, one {Export # slider} other {Export # sliders}}",
+  "@transfer.panel.export-sliders": {
+    "description": "Heading and button of the export step; counts the saved sliders that are exported. {n}: The count the text is about. Max 32 characters.",
+    "source_text": "{n, plural, one {Export # slider} other {Export # sliders}}",
+    "x-max-length": 32,
+    "x-source-hash": "7cb92521",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
   "transfer.panel.export-text": "Export text",
   "@transfer.panel.export-text": {
     "description": "Label of the read-only box that holds the export as text, ready to copy. Max 20 characters.",
@@ -56992,6 +57028,17 @@
     "source_text": "{n, plural, one {Import # shape} other {Import # shapes}}",
     "x-max-length": 25,
     "x-source-hash": "9e85886c",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "transfer.panel.import-sliders": "{n, plural, one {Import # slider} other {Import # sliders}}",
+  "@transfer.panel.import-sliders": {
+    "description": "Heading and button of the import step; counts the saved sliders that are imported. {n}: The count the text is about. Max 32 characters.",
+    "source_text": "{n, plural, one {Import # slider} other {Import # sliders}}",
+    "x-max-length": 32,
+    "x-source-hash": "7f1c49a8",
     "x-plural": [
       "one",
       "other"
@@ -57187,6 +57234,17 @@
     "source_text": "{n, plural, one {{source} holds # shape.} other {{source} holds # shapes.}}",
     "x-max-length": 40,
     "x-source-hash": "c7698106",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "transfer.panel.source-holds-sliders": "{n, plural, one {{source} holds # slider.} other {{source} holds # sliders.}}",
+  "@transfer.panel.source-holds-sliders": {
+    "description": "Line under the import heading: what the chosen file or pasted text holds (saved sliders). {n}: The count the text is about. {source}: The file name, or a word for the pasted text. Max 45 characters.",
+    "source_text": "{n, plural, one {{source} holds # slider.} other {{source} holds # sliders.}}",
+    "x-max-length": 45,
+    "x-source-hash": "3070bae5",
     "x-plural": [
       "one",
       "other"
@@ -57458,6 +57516,48 @@
     "source_text": "The smoothing is not valid, so it was left out.",
     "x-max-length": 80,
     "x-source-hash": "2f933801"
+  },
+  "transfer.slider.drawing-is-not-usable": "The drawing \"{part}\" cannot be used, so it was left out.",
+  "@transfer.slider.drawing-is-not-usable": {
+    "description": "Import note about a drawing in a slider file that is unsafe, damaged or too large. {part}: The part of the slider: track, fill or handle, as written in the file; do not translate it. Max 85 characters.",
+    "source_text": "The drawing \"{part}\" cannot be used, so it was left out.",
+    "x-max-length": 85,
+    "x-source-hash": "441e1822"
+  },
+  "transfer.slider.key-is-not-a-setting": "\"{key}\" is not a setting of a saved slider, so it was left out.",
+  "@transfer.slider.key-is-not-a-setting": {
+    "description": "Import note about an unknown entry in a slider file. {key} is shown in quotes. {key}: The entry's name from the file; do not translate it. Max 100 characters.",
+    "source_text": "\"{key}\" is not a setting of a saved slider, so it was left out.",
+    "x-max-length": 100,
+    "x-source-hash": "bb4d07ab"
+  },
+  "transfer.slider.key-is-not-valid": "The value of \"{key}\" is not valid, so it was left out.",
+  "@transfer.slider.key-is-not-valid": {
+    "description": "Import note about a setting in a slider file with a value that cannot be used. {key} is shown in quotes. {key}: The entry's name from the file; do not translate it. Max 85 characters.",
+    "source_text": "The value of \"{key}\" is not valid, so it was left out.",
+    "x-max-length": 85,
+    "x-source-hash": "29c280ef"
+  },
+  "transfer.slider.key-was-changed-to-fit": "\"{key}\" was changed to fit between {min} and {max}.",
+  "@transfer.slider.key-was-changed-to-fit": {
+    "description": "Import note about a handle size in a slider file that is outside the allowed range. {key} is shown in quotes. {key}: The entry's name from the file; do not translate it. {max}: Largest size in pixels. {min}: Smallest size in pixels. Max 80 characters.",
+    "source_text": "\"{key}\" was changed to fit between {min} and {max}.",
+    "x-max-length": 80,
+    "x-source-hash": "4f6f1320"
+  },
+  "transfer.slider.no-usable-settings": "The slider has no usable settings or drawings.",
+  "@transfer.slider.no-usable-settings": {
+    "description": "Import error: nothing in this slider entry can be used. Max 80 characters.",
+    "source_text": "The slider has no usable settings or drawings.",
+    "x-max-length": 80,
+    "x-source-hash": "37630e00"
+  },
+  "transfer.slider.too-large": "The slider is larger than {max} KB.",
+  "@transfer.slider.too-large": {
+    "description": "Import error: this slider entry is over the size limit. {max}: The size limit in kilobytes, a number. Max 55 characters.",
+    "source_text": "The slider is larger than {max} KB.",
+    "x-max-length": 55,
+    "x-source-hash": "0ab23a6d"
   },
   "transfer.theme.another-website": "another website",
   "@transfer.theme.another-website": {

@@ -1306,6 +1306,16 @@
       "key": "The entry's name from the file; do not translate it."
     }
   },
+  "transfer.slider.key-was-changed-to-fit": {
+    "text": "\"{key}\" was changed to fit between {min} and {max}.",
+    "note": "Import note about a handle size in a slider file that is outside the allowed range. {key} is shown in quotes.",
+    "max": 80,
+    "vars": {
+      "key": "The entry's name from the file; do not translate it.",
+      "max": "Largest size in pixels.",
+      "min": "Smallest size in pixels."
+    }
+  },
   "transfer.slider.no-usable-settings": {
     "text": "The slider has no usable settings or drawings.",
     "note": "Import error: nothing in this slider entry can be used.",

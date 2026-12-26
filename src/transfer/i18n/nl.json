@@ -827,6 +827,10 @@
     "text": "De waarde van \"{key}\" is niet geldig en is weggelaten.",
     "hash": "29c280ef"
   },
+  "transfer.slider.key-was-changed-to-fit": {
+    "text": "\"{key}\" is aangepast en ligt nu tussen {min} en {max}.",
+    "hash": "4f6f1320"
+  },
   "transfer.slider.no-usable-settings": {
     "text": "De schuifregelaar heeft geen bruikbare instellingen of tekeningen.",
     "hash": "37630e00"

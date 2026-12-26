@@ -16,9 +16,11 @@ const bool: Check = (v) => typeof v === 'boolean';
 const oneOf = (all: string): Check => (v) => typeof v === 'string' && all.split(' ').includes(v);
 const icon: Check = (v) => typeof v === 'string' && /^[a-z0-9_-]+:[a-z0-9_.-]+$/i.test(v.trim());
 
+/** Longest colour looked at (safeColor's limit), checked before any pattern runs on the text. */
+const MAX_COLOUR_CHARS = 256;
 /** `entity`, `entity 40%` and `entity.rgb_color` follow the entity of the card that uses the slider; an entity id names one. */
 const colour: Check = (v) =>
-  typeof v === 'string' && (ENTITY_PAINT_RE.test(v.trim()) || (!/[a-z_]\w*\.[a-z0-9_]/i.test(v) && safeColor(v) !== undefined));
+  typeof v === 'string' && v.length <= MAX_COLOUR_CHARS && (ENTITY_PAINT_RE.test(v.trim()) || (!/[a-z_]\w*\.[a-z0-9_]/i.test(v) && safeColor(v) !== undefined));
 
 /** A number, or a length or position as text: '16', '16px', '25%', '50%+8'. */
 const size: Check = (v) => num(v) || (typeof v === 'string' && v.length <= 32 && /^\s*[+-]?[\d.]+\s*(?:%|px)?\s*(?:[+-]\s*[\d.]+\s*(?:px)?\s*)?$/.test(v));
@@ -26,8 +28,10 @@ const cornerType: Check = (v) => (CORNER_TYPES as readonly unknown[]).includes(v
 /** An object with nothing but these keys, each with a value that passes. */
 const each = (checks: Record<string, Check>): Check => (v) => isObj(v) && Object.entries(v).every(([k, x]) => hasOwn(checks, k) && checks[k](x));
 const orSize = (check: Check): Check => (v) => size(v) || check(v);
+/** Blob: a number, or a short word the shape turns into one. */
+const seed: Check = (v) => size(v) || (typeof v === 'string' && /^[\w -]{0,32}$/.test(v));
 const pair: Check = (v) => Array.isArray(v) && v.length === 2 && v.every(num);
-const point = each({ x: size, y: size, in: pair, out: pair });
+const point = each({ x: size, y: size, in: pair, out: pair, kind: oneOf('corner smooth symmetric') });
 const corner: Check = (v) => cornerType(v) || size(v) || each({ type: cornerType, size })(v);
 
 const SHAPE_OPTIONS: Record<string, Check> = {
@@ -40,7 +44,7 @@ const SHAPE_OPTIONS: Record<string, Check> = {
   edge: oneOf('top right bottom left all'),
   amplitude: size,
   waves: size,
-  seed: size,
+  seed,
   wobble: size,
   animate: bool,
 };

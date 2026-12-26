@@ -2,7 +2,7 @@ import type { CustomShapeOptions } from '../../contracts/custom-shape';
 import { SLIDER_VALUE_KEYS, type MagicCardUtilsWindow, type SavedSlider, type SavedSliderInput } from '../../contracts/mcu-library';
 import { usableDrawings } from '../../slider-look/drawings';
 import type { ShapeOptions, SliderModuleConfig } from '../../types';
-import { sliderValues } from './saved-values';
+import { sliderValues, type LeftOut } from './saved-values';
 
 // A slider's look as a saved slider, and back on a card. Both return new objects that share nothing with their input.
 
@@ -11,21 +11,39 @@ type Bag = Record<string, unknown>;
 const NAME_MAX_CHARS = 80;
 /** The colours belong to the card, not to the look. */
 const COLOURS: readonly string[] = ['slider_color', 'track_color', 'use_entity_color'];
+/** The options that give a custom shape its outline. */
+const OUTLINE = ['points', 'corners', 'corner', 'corner_type'];
 
 /** The options with the library shape they point at filled in, so the slider keeps its shape without the pointer. */
 function ownShape(o: ShapeOptions | undefined): ShapeOptions | undefined {
   if (typeof o?.ref !== 'string') return o;
-  const base: CustomShapeOptions = (window as unknown as { magicCardUtils?: Partial<MagicCardUtilsWindow> }).magicCardUtils?.shapes?.get(o.ref) ?? {};
-  return { ...base, ...o, ...(base.corners || o.corners ? { corners: { ...base.corners, ...o.corners } } : {}) };
+  const base: CustomShapeOptions | undefined = (window as unknown as { magicCardUtils?: Partial<MagicCardUtilsWindow> }).magicCardUtils?.shapes?.get(o.ref);
+  // a pointer that cannot be filled in stays, so it is listed as left out
+  if (!base) return o;
+  const own = { ...o };
+  delete own.ref;
+  return { ...base, ...own, ...(base.corners || own.corners ? { corners: { ...base.corners, ...own.corners } } : {}) };
 }
 
-/** The look of a slider under a name. Left out: everything else of the module, templates and values that name an entity. */
-export function toSaved(c: SliderModuleConfig, name: string): SavedSliderInput {
+/**
+ * The look of a slider under a name. Left out: everything else of the module, and of the look the templates, the values
+ * that name an entity and a custom shape without an outline; `dropped` gets the paths of those.
+ */
+export function toSaved(c: SliderModuleConfig, name: string, dropped?: string[]): SavedSliderInput {
   const look: Bag = {};
   for (const k of SLIDER_VALUE_KEYS) look[k] = (c as unknown as Bag)[k];
   look.track_shape_options = ownShape(c.track_shape_options);
   const drawings = usableDrawings(c.drawings);
-  return { name: name.trim().slice(0, NAME_MAX_CHARS), values: sliderValues(look), ...(drawings ? { drawings } : {}) };
+  const left: LeftOut[] = [];
+  const values = sliderValues(look, left);
+  const options = values.track_shape_options as Bag | undefined;
+  if (values.track_shape === 'custom' && !OUTLINE.some((k) => options?.[k] !== undefined)) {
+    delete values.track_shape;
+    delete values.track_shape_options;
+    left.push({ path: 'track_shape', key: 'track_shape', unknown: false });
+  }
+  dropped?.push(...left.map((l) => l.path));
+  return { name: name.trim().slice(0, NAME_MAX_CHARS), values, ...(drawings ? { drawings } : {}) };
 }
 
 /**

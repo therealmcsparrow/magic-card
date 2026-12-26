@@ -160,7 +160,7 @@
     "magic-card-transfer.js": {
       "raw": 92160,
       "ceiling": 92160,
-      "note": "Preset transfer with the import allow-list and legal text, and the library view with its host toolbar API (contract preset-transfer 2.1.0). 86 KiB, measured 83,368 (Windows build, node 26) + 5 %, rounded up to 1 KiB."
+      "note": "Preset transfer with the import allow-list and legal text, and the library view with its host toolbar API (contract preset-transfer 2.2.0). 90 KiB, measured 91,487 (Windows build, node 26), rounded up to 1 KiB."
     },
     "magic-card-share-kit.js": {
       "raw": 45056,

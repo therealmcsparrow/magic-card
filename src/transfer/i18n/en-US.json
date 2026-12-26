@@ -827,6 +827,10 @@
     "text": "The value of \"{key}\" is not valid, so it was left out.",
     "hash": "29c280ef"
   },
+  "transfer.slider.key-was-changed-to-fit": {
+    "text": "\"{key}\" was changed to fit between {min} and {max}.",
+    "hash": "4f6f1320"
+  },
   "transfer.slider.no-usable-settings": {
     "text": "The slider has no usable settings or drawings.",
     "hash": "37630e00"

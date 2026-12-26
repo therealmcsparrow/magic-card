@@ -1,4 +1,5 @@
 import { SLIDER_MAX_BYTES } from '../../contracts/mcu-library';
+import { DRAWING_HANDLE_PX } from '../../contracts/slider-drawings';
 import type { TransferDataByKind, TransferNote } from '../../contracts/preset-transfer';
 import { sliderValues, type LeftOut } from '../../look-editor/slider/saved-values';
 import { usableDrawings } from '../../slider-look/drawings';
@@ -33,7 +34,12 @@ export function readSlider(index: number, data: unknown): KindResult<TransferDat
     const kept = drawings?.[part as keyof typeof drawings] as Record<string, unknown> | undefined;
     if (!PARTS.includes(part)) unknown(path, part);
     else if (!kept) notes.push(note('dropped_value', index, `data.${path}`, t('transfer.slider.drawing-is-not-usable', { part })));
-    else for (const k of Object.keys(raw as object)) if (!(k in kept)) (DRAWING_KEYS.includes(k) ? bad : unknown)(`${path}.${k}`, k);
+    else
+      for (const [k, v] of Object.entries(raw as object)) {
+        if (!(k in kept)) (DRAWING_KEYS.includes(k) ? bad : unknown)(`${path}.${k}`, k);
+        // only a handle size is changed rather than left out
+        else if (kept[k] !== v && typeof v === 'number') notes.push(note('dropped_value', index, `data.${path}.${k}`, t('transfer.slider.key-was-changed-to-fit', { key: k, ...DRAWING_HANDLE_PX })));
+      }
   }
 
   if (!drawings && !Object.keys(values).length) return invalid(t('transfer.slider.no-usable-settings'), notes);

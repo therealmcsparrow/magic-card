@@ -21,14 +21,26 @@ const call = <T>(h: Hass | undefined, msg: Record<string, unknown>): Promise<T> 
 /** What to tell the user about `unsupported`. */
 export const unsupportedText = (): string => t('look-editor.library.saved-sliders-need-a-newer-magic-card-utils');
 
+/** The named part of a reply; an empty or malformed reply is a failure like any other. */
+const part =
+  <T>(key: string, ok: (v: unknown) => boolean) =>
+  (reply: unknown): T => {
+    const v = (reply as Record<string, unknown> | null | undefined)?.[key];
+    if (!ok(v)) throw new SliderLibraryError('unreachable');
+    return v as T;
+  };
+const isObject = (v: unknown): boolean => typeof v === 'object' && v !== null;
+
 /** The list, without the drawings themselves. */
-export const listSliders = (h?: Hass): Promise<SliderSummary[]> => call<{ sliders?: SliderSummary[] }>(h, { type: CMD.slidersList }).then((r) => r.sliders ?? []);
+export const listSliders = (h?: Hass): Promise<SliderSummary[]> => call<unknown>(h, { type: CMD.slidersList }).then(part<SliderSummary[]>('sliders', Array.isArray));
 
 export const getSlider = (h: Hass | undefined, id: string): Promise<SavedSlider | undefined> =>
-  call<{ sliders?: SavedSlider[] }>(h, { type: CMD.slidersGet, ids: [id] }).then((r) => r.sliders?.[0]);
+  call<unknown>(h, { type: CMD.slidersGet, ids: [id] })
+    .then(part<SavedSlider[]>('sliders', Array.isArray))
+    .then((list) => list[0]);
 
 /** Without an id the library makes one. `baseUpdatedAt`: refuse with `conflict` when the stored slider is newer. */
 export const saveSlider = (h: Hass | undefined, slider: SavedSliderInput, baseUpdatedAt?: string): Promise<SavedSlider> =>
-  call<{ slider: SavedSlider }>(h, { type: CMD.slidersSave, slider, ...(baseUpdatedAt ? { base_updated_at: baseUpdatedAt } : {}) }).then((r) => r.slider);
+  call<unknown>(h, { type: CMD.slidersSave, slider, ...(baseUpdatedAt ? { base_updated_at: baseUpdatedAt } : {}) }).then(part<SavedSlider>('slider', isObject));
 
 export const deleteSlider = (h: Hass | undefined, id: string): Promise<void> => call<unknown>(h, { type: CMD.slidersDelete, slider_id: id }).then(() => undefined);
