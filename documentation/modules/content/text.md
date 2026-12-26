@@ -21,6 +21,7 @@ Shows a line of text. The text can be static, a Jinja template rendered by Home 
 | Attribute | `attribute` | string | none | Shows this attribute instead of the state. |
 | Decimals | `decimals` | 0 to 6 | the entity's display precision | With Use entity: rounds the state or attribute. See [Number format](../../yaml/value-syntax.md#number-format). |
 | Minimum digits | `min_digits` | 1 to 10 | off | With Use entity: pads the whole-number part with zeros, so 5 shows as 005. |
+| Show unit | `show_unit` | boolean | `true` | With Use entity: shows the unit after the state or attribute. `false` leaves it out, so 21.5 °C shows as 21.5. |
 | Display | `entity_display` | `state`, `name`, `name_state`, `remaining` | `state` | With Use entity: the state, the name, `Name: state`, or a timer's time left. Remaining is offered for `timer` entities. |
 
 Entity, Attribute and Display only appear while Use entity is on. Use template only appears while it is off.

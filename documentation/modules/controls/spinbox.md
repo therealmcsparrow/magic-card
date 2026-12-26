@@ -21,6 +21,7 @@ A minus button, the value and a plus button. It sets the same values as the [sli
 | Step | `step` | number above 0 | the entity's step | Change per press. A step that is not a multiple of the entity's step is replaced by the entity's. |
 | Decimals | `decimals` | 0 to 6 | from the step | Rounds the shown value, and both ends of a thermostat range. See [Number format](../../yaml/value-syntax.md#number-format). |
 | Minimum digits | `min_digits` | 1 to 10 | off | Pads the whole-number part with zeros, so 5 shows as 005. |
+| Show unit | `show_unit` | boolean | `true` | Shows the unit after the value. `false` leaves it out. |
 
 Min and max follow the same rules as the slider: they only narrow the entity's range. Min greater than or equal to max, or a step of 0 or less, shows an error in place of the module.
 

@@ -5143,6 +5143,11 @@
     "note": "Toggle label: display the entity name in the info element.",
     "max": 15
   },
+  "card-editor.info-editor.show-secondary-unit": {
+    "text": "Show unit of secondary info",
+    "note": "Toggle label: display the unit of measurement after the smaller second line.",
+    "max": 40
+  },
   "card-editor.info-editor.show-state": {
     "text": "Show state",
     "note": "Toggle label: display the current entity state in the info element.",
@@ -6179,6 +6184,11 @@
     "text": "Off",
     "note": "Placeholder of the Minimum digits field meaning no zero padding is applied.",
     "max": 10
+  },
+  "card-editor.number-format.show-unit": {
+    "text": "Show unit",
+    "note": "Toggle label: display the unit of measurement, such as °C, after the value.",
+    "max": 15
   },
   "card-editor.pane-editor.card-settings": {
     "text": "Card settings",

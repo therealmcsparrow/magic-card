@@ -26,6 +26,7 @@ A line graph of an entity's history, with an optional label line under it.
 | Show labels | `show_labels` | boolean | `true` | A line under the graph with the name (and attribute), the current value and the period, for example `21.5 °C · 24h`. |
 | Decimals | `decimals` | 0 to 6 | the entity's display precision | Rounds the current value in the label line. See [Number format](../../yaml/value-syntax.md#number-format). |
 | Minimum digits | `min_digits` | 1 to 10 | off | Pads the whole-number part of that value with zeros, so 5 shows as 005. |
+| Show unit | `show_unit` | boolean | `true` | Shows the unit after the current value in the label line. `false` leaves it out. |
 
 ## Behaviour
 

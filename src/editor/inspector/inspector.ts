@@ -895,6 +895,15 @@ export class Inspector extends LitElement {
           background: var(--mc-surface);
           border-bottom: 1px solid var(--mc-divider);
         }
+        /* the block pins below the padding of .insp-body: cover that strip, or the groups show in it while scrolling */
+        .rule-pick::before {
+          content: "";
+          position: absolute;
+          inset-inline: 0;
+          bottom: 100%;
+          height: 16px;
+          background: inherit;
+        }
       }
       .rule-head {
         display: flex;

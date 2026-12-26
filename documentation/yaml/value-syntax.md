@@ -41,17 +41,19 @@ Keys such as `min`, `max`, `step`, `decimals`, `dots`, `intensity` take numbers.
 
 ### Number format
 
-Modules that show a number from an entity's state or attribute take two keys: `decimals` and `min_digits`. These are the info, text (with Use entity), button (with Show state), bar, gauge, slider, spinbox and graphs modules, the slider look, and flows with `label: value`.
+Modules that show a number from an entity's state or attribute take three keys: `decimals`, `min_digits` and `show_unit`. These are the info, text (with Use entity), button (with Show state), bar, gauge, slider, spinbox and graphs modules, the slider look, and flows with `label: value`.
 
 | Key | Values | Effect |
 | --- | --- | --- |
 | `decimals` | 0 to 6 in the editor | Rounds to this many decimals, in your number format. Empty keeps Home Assistant's own precision. |
 | `min_digits` | 1 to 10 | Pads the whole-number part with zeros: 5 shows as 005 and -5 as -005. Empty or 1 adds no zeros. |
+| `show_unit` | `true` (default), `false` | `false` leaves the unit out: 21.5 °C shows as 21.5. |
 
 -   `min_digits` on its own keeps the number of decimals Home Assistant shows.
 -   Setting `min_digits` turns thousands separators off.
 -   A state that is not a number (`on`, `unavailable`, text) is shown unchanged.
--   The slider look's value and its min and max labels follow the slider's `decimals` and `min_digits`.
+-   The slider look's value and its min and max labels follow the slider's `decimals`, `min_digits` and `show_unit`.
+-   The secondary info of the info module has its own key, `show_secondary_unit`.
 
 ```yaml
 - type: info

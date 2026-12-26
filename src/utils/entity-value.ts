@@ -74,7 +74,7 @@ function fromParts(parts: ValuePart[]): FormattedValue {
  * The entity's state (or one attribute) formatted by Home Assistant: localised, with its unit and
  * display precision. Uses HA's ...ToParts formatters when present to split off the unit; older HA
  * (and the harness) get the unit stripped from the end of the formatted text. `decimals` rounds a
- * numeric value to that many decimals (unit kept).
+ * numeric value to that many decimals (unit kept). `show_unit: false` leaves the unit out of `text`.
  */
 export function formatEntityValue(
   hass: HomeAssistant | undefined,
@@ -116,6 +116,7 @@ export function formatEntityValue(
     const value = formatFixed(hass, n, given ? Number(opts.decimals) : shownDecimals(hass, stateObj, attribute, out.value), opts.min_digits);
     out = { value, unit: out.unit, text: joinUnit(value, out.unit) };
   }
+  if (opts.show_unit === false) out.text = out.value;
   return out;
 }
 

@@ -1,5 +1,5 @@
-import { html, type TemplateResult } from 'lit';
-import { renderNumberField } from '../../utils/form-utils';
+import { html, nothing, type TemplateResult } from 'lit';
+import { renderNumberField, renderToggleField } from '../../utils/form-utils';
 import type { SyncContext } from '../../utils/sync-path';
 import { t } from '../i18n';
 
@@ -7,20 +7,25 @@ import { t } from '../i18n';
 export interface NumberFormatFields {
   decimals?: number;
   min_digits?: number;
+  show_unit?: boolean;
 }
 
 /**
  * Decimals and Minimum digits fields, side by side. A cleared field removes its key, so the
- * number falls back to automatic decimals and no zero padding.
+ * number falls back to automatic decimals and no zero padding. Show unit comes first, unless
+ * `unit: false` says the editor has its own.
  */
 export function renderNumberFormatFields(
   c: NumberFormatFields,
   onChange: (patch: NumberFormatFields) => void,
   syncCtx?: SyncContext,
-  opts?: { decimalsPlaceholder?: string },
+  opts?: { decimalsPlaceholder?: string; unit?: boolean },
 ): TemplateResult {
   const keep = (v: number): number | undefined => (Number.isFinite(v) ? v : undefined);
   return html`
+    ${opts?.unit === false
+      ? nothing
+      : renderToggleField(t('card-editor.number-format.show-unit'), c.show_unit !== false, (v) => onChange({ show_unit: v ? undefined : false }), 'show_unit', syncCtx)}
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end;">
     ${renderNumberField(
       t('card-editor.number-format.decimals'),

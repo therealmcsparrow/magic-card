@@ -22,6 +22,7 @@ A slider for an entity's numeric value. What it sets depends on the entity's dom
 | Show value | `show_value` | boolean | `true` | Shows the value next to the slider. `false` hides it. |
 | Decimals | `decimals` | 0 to 6 | from the step | Rounds the shown value. Also used for the value and the min and max labels of a slider look. See [Number format](../../yaml/value-syntax.md#number-format). |
 | Minimum digits | `min_digits` | 1 to 10 | off | Pads the whole-number part with zeros, so 5 shows as 005. |
+| Show unit | `show_unit` | boolean | `true` | Shows the unit after the value, and after the min and max labels of a slider look. `false` leaves it out. |
 | Direction | `direction` | `horizontal`, `vertical` | `horizontal` | Orientation. |
 | Slider color | `slider_color` | colour, or an entity colour | design text colour, else theme primary | Colour of the slider. See [Entity colours](#entity-colours). |
 | Track color | `track_color` | colour, or an entity colour | design `background`, else the default track | Colour of the track. See [Entity colours](#entity-colours). |

@@ -52,7 +52,7 @@ export const gaugeEditor: ModuleEditor = {
         ${renderToggleField(t('card-editor.gauge-editor.show-needle'), c.needle !== false, (v) => onChange({ ...c, needle: v }), 'needle', syncCtx)}
         ${renderToggleField(t('card-editor.gauge-editor.show-name'), c.show_name !== false, (v) => onChange({ ...c, show_name: v }), 'show_name', syncCtx)}
         ${renderToggleField(t('card-editor.gauge-editor.show-unit'), c.show_unit !== false, (v) => onChange({ ...c, show_unit: v }), 'show_unit', syncCtx)}
-        ${renderNumberFormatFields(c, (patch) => onChange({ ...c, ...patch }), syncCtx)}
+        ${renderNumberFormatFields(c, (patch) => onChange({ ...c, ...patch }), syncCtx, { unit: false })}
         ${renderColorRangesField(t('card-editor.gauge-editor.colour-ranges'), c.severity, (v) => onChange({ ...c, severity: v }), {
           min: c.min ?? 0, max: c.max ?? 100, propertyName: 'severity', syncCtx,
           help: t('card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest'),

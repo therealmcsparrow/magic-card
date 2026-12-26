@@ -64,14 +64,13 @@ class InfoModule extends BaseMagicModule {
       // an active / paused timer: its remaining time, counting down live
       state = countdown(entity);
     } else if (entity) {
-      const v = formatEntityValue(hass, entity, c.attribute || undefined, c);
-      state = c.show_unit === false ? v.value : v.text;
+      state = formatEntityValue(hass, entity, c.attribute || undefined, c).text;
     }
     const secondary =
       c.secondary_info === 'last-changed'
         ? lastChanged(entity, hass)
         : entity && c.secondary_info
-          ? formatEntityValue(hass, entity, c.secondary_info).text
+          ? formatEntityValue(hass, entity, c.secondary_info, { show_unit: c.show_secondary_unit }).text
           : '';
 
     const lines = html`
