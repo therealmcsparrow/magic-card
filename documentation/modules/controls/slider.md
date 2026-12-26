@@ -172,6 +172,32 @@ The track and fill are clipped to the shape. The handle stays on the track and i
 - A stop label can be a [Jinja template](../../yaml/value-syntax.md#jinja-templates). The card renders it first, then cuts the result to 8 characters.
 - Home and End go to the first and last stop.
 
+### Drawings
+
+`drawings` holds your own SVG drawings for the slider, saved as text in the card. It has up to three parts: `track`, `fill` and `handle`. Draw them for a horizontal slider.
+
+| Key | Values | Default | Effect |
+| --- | --- | --- | --- |
+| `svg` | SVG text | None | The drawing. Every part needs one. |
+| `colour` | `slider` | The drawing's own colours | Fills the drawing with the slider's fill colour. |
+| `fit` | `repeat` | Stretched | `track` only, and the fill follows it. Repeats the drawing along the track. |
+| `width`, `height` | 8 to 96 | `32` | `handle` only. Its size in pixels. |
+
+```yaml
+- type: slider
+  entity: light.desk
+  drawings:
+    handle:
+      svg: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z"/></svg>
+      colour: slider
+      width: 28
+      height: 28
+```
+
+- All drawings of one slider together can be at most 32 KiB. Above that, the slider uses none of them.
+- The root needs `xmlns` and a `viewBox`. Its `width` and `height` are ignored.
+- Only shapes, groups, gradients, clip paths and masks are allowed. Text, titles, comments, styles, animation, scripts and links are not, and a reference has the form `url(#id)`. A drawing with anything else is left out, and the slider shows its normal part.
+
 ### Big fill
 
 Big fill is a large track with the entity's icon and its value. It is for wall tablets and phones.

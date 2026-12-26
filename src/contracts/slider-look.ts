@@ -1,11 +1,12 @@
 import type { TemplateResult } from 'lit';
 import type { ShapeKind, ShapeOptions } from '../types';
 import type { ModuleView } from './lazy-module';
+import type { SliderDrawings } from './slider-drawings';
 
-/** Contract: slider looks. Version 1.1.0. */
+/** Contract: slider looks. Version 1.2.0. */
 
-export const SLIDER_LOOK_CONTRACT = '1.1.0';
-export const SLIDER_LOOK_CONTRACT_REVISION = 5;
+export const SLIDER_LOOK_CONTRACT = '1.2.0';
+export const SLIDER_LOOK_CONTRACT_REVISION = 6;
 
 export type SliderTrackStyle = 'standard' | 'thin' | 'pill' | 'segmented' | 'glass' | 'big-fill';
 export type SliderThumb = 'line' | 'circle' | 'pill' | 'square' | 'none';
@@ -66,6 +67,8 @@ export interface SliderLookConfig {
   /** P4 Named stops (at most 12) and snapping to them. */
   stops?: SliderStop[];
   snap?: boolean;
+  /** Drawings of the user's own for track, fill and handle (contract slider-drawings). */
+  drawings?: SliderDrawings;
 }
 
 // SLIDER_LOOK_KEYS and hasSliderLook live in slider-look.needs.ts, which magic-card.js imports; re-exported unchanged.
