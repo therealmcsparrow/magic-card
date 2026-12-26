@@ -29,7 +29,7 @@ The first that applies wins:
 2.  The design text colour (`design.color`), which the icon inherits.
 3.  The theme's default icon colour.
 
-Older cards can have `use_entity_color: true`. It wins over `icon_color` while the entity has a state colour, and the editor shows it as the entity colour in Icon color. Changing that field takes the key out.
+Older cards can have `use_entity_color: true`. It wins over `icon_color` while the entity has a state colour, and the editor shows it as the entity colour in Icon color. When the entity's type has no state colour, such as a sensor, and `icon_color` is set, the field shows that colour, as the card does. Changing that field takes the key out.
 
 ## Example
 

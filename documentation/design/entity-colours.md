@@ -55,4 +55,4 @@ Rows, columns and the card have no entity of their own, so their colour fields d
 
 ## The older `use_entity_color` key
 
-Icon, button and slider modules used to have a separate switch for this, stored as `use_entity_color: true`. Cards with that key look the same as before. The editor shows it as the entity colour in the Icon colour or Slider colour field, and takes the key out when you pick another colour there. In a card linked to a template it writes `use_entity_color: false`, because the template would otherwise turn it on again.
+Icon, button and slider modules used to have a separate switch for this, stored as `use_entity_color: true`. Cards with that key look the same as before. The editor shows it as the entity colour in the Icon colour or Slider colour field, and takes the key out when you pick another colour there. There is one exception: when the entity's type has no state colour, such as a sensor, and the module has a stored colour, the field shows that colour, as the card does. In a card linked to a template it writes `use_entity_color: false`, because the template would otherwise turn it on again.

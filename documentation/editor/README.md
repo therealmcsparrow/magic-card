@@ -22,7 +22,7 @@ You can also start from a device. In the card picker, choose **By entity** and p
 | Person, device tracker | Person |
 | Camera | Camera |
 
-Pick one and it opens in the editor like any other card, so you can change it from there. The cards load when the card picker opens; if the list is empty the first time, close the picker and open it again.
+Pick one and Home Assistant adds it to the dashboard straight away, without opening the editor. To change it, edit the card on the dashboard like any other card. The cards load when the card picker opens; if the list is empty the first time, close the picker and open it again.
 
 ### Card picker templates
 
