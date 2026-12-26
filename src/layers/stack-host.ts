@@ -5,7 +5,7 @@ import { withRenderContext } from '../services/render-context';
 import { t } from '../card/i18n';
 import { unwatchOffscreen, watchOffscreen } from '../icons/offscreen';
 import { safeColor } from '../utils/safe-css';
-import { entityStateColor, isEntityColor } from '../utils/entity-color';
+import { entityPaint, isEntityColor } from '../utils/entity-color';
 import { mediaSrc } from '../utils/media';
 import { needSvgImage } from '../utils/svg-image-loader';
 
@@ -18,7 +18,7 @@ export function createStackHost(card: { hass?: HomeAssistant; renderRoot: Parent
     resolveImage: (hass, source) => withRenderContext(ctx(), () => mediaSrc(hass, source)) || undefined,
     cardEntity: () => ctx().cardEntity,
     cssColor: (value, entity) =>
-      isEntityColor(value) ? (entity && entityStateColor(card.hass?.states[entity])) || 'currentColor' : safeColor(value) ?? 'transparent',
+      isEntityColor(value) ? (entity && entityPaint(value, card.hass?.states[entity])) || 'currentColor' : safeColor(value) ?? 'transparent',
     observeOffscreen: (el) => {
       // a paused card reports it off screen; whether it moves is the card's call (pan_zoom, camera)
       watchOffscreen(el, () => undefined, { counted: false });

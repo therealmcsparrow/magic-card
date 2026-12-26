@@ -126,8 +126,8 @@ export function entityColorCss(value: unknown): string | undefined {
 let mixOk: boolean | undefined;
 
 /**
- * CSS for a slider colour value (`entity`, `entity N%`, `entity.<attr>`, `entity.<attr> N%`; contract
- * entity-colour 1.0.0) of `stateObj`; undefined when it is not one or gives no colour. A known rgb
+ * CSS for an entity colour value (`entity`, `entity N%`, `entity.<attr>`, `entity.<attr> N%`) of
+ * `stateObj`, for slider and module colour fields and background layers; undefined when it is not one or gives no colour. A known rgb
  * comes out as rgb() / rgba() computed here, a theme chain only gets color-mix() where supported.
  */
 export function entityPaint(
@@ -164,12 +164,12 @@ export const moduleEntityId = (c: CardModule): string | undefined => entityKey(c
 
 /**
  * The module's config with the entity colours of its own fields and colour ranges (contract entity-colour 1.1.0)
- * as plain CSS. A value without a colour (no entity, unavailable, a domain without state colours, an attribute)
+ * as plain CSS. A value without a colour (no entity, a domain without state colours, an attribute)
  * is unset, so the view draws the field's default and skips the range. The same object when there is none.
  */
 export function paintModule<T extends CardModule>(c: T, hass?: HomeAssistant): T {
   const stateObj = hass?.states[moduleEntityId(c) ?? ''];
-  const css = (v: string) => (isEntityColor(v) && stateObj?.state !== 'unavailable' ? entityPaint(v, stateObj) : undefined);
+  const css = (v: string) => (isEntityColor(v) ? entityPaint(v, stateObj) : undefined);
   let out = paintKeys(c, MODULE_PAINT_KEYS[c.type] ?? [], css);
   for (const k of RANGE_KEYS) {
     const list = (c as unknown as Record<string, unknown>)[k];
