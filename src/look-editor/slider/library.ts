@@ -1,5 +1,5 @@
 import { CMD, type SavedSlider, type SavedSliderInput, type SliderSummary } from '../../contracts/mcu-library';
-import { libraryCall, type Hass, type LibraryProblem } from '../../svg-editor/library';
+import { libraryCall, type Hass, type LibraryProblem } from '../../services/library-call';
 import { t } from '../i18n';
 
 // The saved sliders of Magic Card Utils: the one client for the slider commands, failures as short codes.

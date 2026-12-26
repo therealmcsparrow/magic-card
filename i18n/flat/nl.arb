@@ -46053,7 +46053,7 @@
     "x-max-length": 25,
     "x-source-hash": "9c259901"
   },
-  "slider-builder.slider-builder.name": "Naam van de schuifregelaar",
+  "slider-builder.slider-builder.name": "Naam",
   "@slider-builder.slider-builder.name": {
     "description": "Label and placeholder of the name field in the top bar. Max 40 characters.",
     "source_text": "Slider name",
@@ -46165,7 +46165,7 @@
     "x-max-length": 25,
     "x-source-hash": "c0adcac6"
   },
-  "slider-builder.slider-builder.track-colour": "Kleur van het spoor",
+  "slider-builder.slider-builder.track-colour": "Kleur van de baan",
   "@slider-builder.slider-builder.track-colour": {
     "description": "Label of the colour field for the part of the slider that is not filled. Max 30 characters.",
     "source_text": "Track colour",

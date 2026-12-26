@@ -128,6 +128,9 @@ export class DrawingFields {
     if (!file) return;
     const read = async (): Promise<string | undefined> => file.text();
     if (file.size > FILE_MAX_BYTES) {
+      // the latest choice counts, so a file still being read is dropped
+      this._turn[part] = undefined;
+      this._busy.delete(part);
       this._notes[part] = { error: why('too_large') };
       this._host.requestUpdate();
     } else void this._take(part, read, () => t('slider-builder.drawing-field.could-not-read'));

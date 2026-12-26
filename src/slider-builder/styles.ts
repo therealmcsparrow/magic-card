@@ -4,10 +4,10 @@ import { css } from 'lit';
 export const sliderBuilderStyles = css`
   :host {
     position: fixed;
-    /* the inset and margin-inline shorthands came after Chromium 85 */
+    /* physical sides: inset, inset-inline-start and inset-inline-end came after Chromium 85 */
     top: 0;
-    inset-inline-start: 0;
-    inline-size: 100%;
+    left: 0; /* physical */
+    right: 0; /* physical */
     block-size: 100%;
     z-index: 1000;
     display: flex;
@@ -30,6 +30,22 @@ export const sliderBuilderStyles = css`
     --mc-radius: var(--bp-r-s);
     --mc-font: var(--bp-font-ui);
     --mc-mono: var(--bp-font-mono);
+  }
+
+  /* without color-mix() the fills of the kit are no colour, and Save and Discard would be white on white */
+  @supports not (color: color-mix(in srgb, red 50%, blue)) {
+    :host {
+      --mc-error-fill: #b3261e;
+    }
+    mc-ui-studio-frame {
+      --mc-accent-fill: var(--bp-acc);
+      --mc-on-accent: var(--bp-acc-ink);
+    }
+  }
+
+  /* without popover the message is not on the top layer: keep it above the settings sheet of the frame */
+  mc-ui-toast::part(toast) {
+    z-index: 21;
   }
 
   .fr-bar {

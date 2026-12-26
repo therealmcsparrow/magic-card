@@ -31,8 +31,8 @@
 // src/contracts/** and is never an SVG sink; a cast to a Sanitised…Markup brand is made in the two sanitisers only.
 //
 // Usage: node tools/check-svg-sinks.mjs [--strict] [--utils] [stats.json]    check the last production build
-//        --utils checks the utils graph (node_modules/.cache/magic-card/entry-graph.utils.json by default) and skips rules 3 and 4,
-//        which name the card entry and the svg-icon chunk
+//        --utils checks the utils graph (node_modules/.cache/magic-card/entry-graph.utils.json by default) and skips rule 3 and
+//        the entry half of rule 4, which name the card entry and the svg-icon chunk; the image sanitiser half still applies
 //        node tools/check-svg-sinks.mjs --self-test                the rule against synthetic graphs
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -383,7 +383,7 @@ export const evaluate = ({ chunks, sinks, strict = false, utils = false, shared 
       else problems.push(`${label(c)} holds ${mine[0].module}${mine.length > 1 ? ` and ${mine.length - 1} more` : ''} without ${san}${from ? (strict ? ' in the same chunk (only in ' + label(from) + ')' : ' on every path (only in ' + label(from) + ', not in each parent)') : ' in the chunk or an ancestor'}`);
     }
   }
-  // The utils graph has no magic-card.js entry and no svg-icon chunk (the card ships them), so rules 3 and 4 are card-only.
+  // The utils graph has no magic-card.js entry and no svg-icon chunk (the card ships them), so rule 3 and the entry half of rule 4 are card-only.
   if (!utils) {
     const icon = chunks.find((c) => (c.names ?? []).includes('svg-icon'));
     if (!icon) problems.push('no svg-icon chunk in the build');

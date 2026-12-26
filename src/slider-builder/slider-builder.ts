@@ -51,8 +51,13 @@ const HISTORY_MAX = 100;
 const SAME_EDIT_MS = 1000;
 
 const EMPTY: Work = { name: '', config: { type: 'slider' } as SliderModuleConfig };
-/** What counts as a difference: the settings, not the order they were made in. */
-const print = (w: Work): string => JSON.stringify([w.name.trim(), Object.entries(w.config).sort(([a], [b]) => (a < b ? -1 : 1))]);
+/** What counts as a difference: the settings, not the order they were made in. The order of a list does count. */
+const print = (w: Work): string =>
+  JSON.stringify([w.name.trim(), w.config], (_key, v: unknown) =>
+    v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v,
+  );
+/** A number, a colour of one's own and the opacity of the entity's colour are typed or dragged; every other value is one choice from a few. */
+const isContinuous = (key: string, v: unknown): boolean => typeof v === 'number' || (typeof v === 'string' && /color/.test(key) && !/^entity(?:\.\w+)?$/.test(v));
 
 const TOGGLE_ICONS = { drawer: kitGlyph('tuneVariant', 18) };
 
@@ -157,6 +162,8 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
   private _past: Work[] = [];
   private _future: Work[] = [];
   private _last = { key: '', at: 0 };
+  /** The message on screen offers Undo for the last step. */
+  private _undoOffered = false;
   /** The stored slider this work goes on from. */
   private _base?: SavedSlider;
   private _stored = print(EMPTY);
@@ -202,6 +209,8 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
   }
 
   private async _loadFields(): Promise<void> {
+    const title = '.studio-title';
+    const again = this._moveFocus('[data-role=fields-failed]', title);
     this._fields = 'loading';
     let ok = false;
     try {
@@ -210,6 +219,18 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
       // said in the page, with Try again
     }
     this._fields = ok ? 'ready' : 'failed';
+    if (ok || !again) return;
+    await this.updateComplete;
+    this._moveFocus(title, '[data-role=fields-failed] button');
+  }
+
+  /** Before `from` leaves the page: the focus in it goes to `to`, so the keyboard stays in the builder. True when it did. */
+  private _moveFocus(from: string, to: string): boolean {
+    const root = this.renderRoot as ShadowRoot;
+    const active = root?.activeElement;
+    if (!active || !root.querySelector(from)?.contains(active)) return false;
+    root.querySelector<HTMLElement>(to)?.focus();
+    return true;
   }
 
   // ── the work ──
@@ -225,10 +246,12 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
   };
 
   private _openSlider(s: SavedSlider | undefined): void {
-    if (!s || typeof s !== 'object' || this._saving || this._dirty) return;
-    if (this._base && s.id === this._base.id && s.updated_at === this._base.updated_at) return;
+    if (this._saving || this._dirty) return;
+    if (!s || typeof s !== 'object') s = undefined;
+    if (s?.id === this._base?.id && s?.updated_at === this._base?.updated_at) return;
+    this._closeUndoMessage();
     this._base = s;
-    this._work = { name: typeof s.name === 'string' ? s.name.slice(0, NAME_MAX_CHARS) : '', config: applySaved(EMPTY.config, s) };
+    this._work = s ? { name: typeof s.name === 'string' ? s.name.slice(0, NAME_MAX_CHARS) : '', config: applySaved(EMPTY.config, s) } : EMPTY;
     this._stored = print(this._work);
     this._past = [];
     this._future = [];
@@ -242,6 +265,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
   /** One step in the history. `field`: quick edits of the same field count as one. */
   private _step(next: Work, field = ''): void {
     if (print(next) === print(this._work)) return;
+    this._closeUndoMessage();
     const now = Date.now();
     if (!field || field !== this._last.key || now - this._last.at > SAME_EDIT_MS) this._past = [...this._past, this._work].slice(-HISTORY_MAX);
     this._last = { key: field, at: now };
@@ -252,7 +276,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
 
   private _change(patch: Bag): void {
     const keys = Object.keys(patch);
-    const field = keys.length === 1 && /colou?r|^(?:track|thumb|segment)/.test(keys[0]) && typeof patch[keys[0]] !== 'object' ? keys[0] : '';
+    const field = keys.length === 1 && isContinuous(keys[0], patch[keys[0]]) ? keys[0] : '';
     this._step({ ...this._work, config: withKeys(this._work.config, patch) }, field);
   }
 
@@ -265,6 +289,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
     const from = back ? this._past : this._future;
     const to = from[from.length - 1];
     if (!to) return;
+    this._closeUndoMessage();
     if (back) {
       this._past = from.slice(0, -1);
       this._future = [...this._future, this._work];
@@ -300,8 +325,19 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
   }
 
   private _toast(o: Parameters<UiToastElement['show']>[0]): void {
+    this._undoOffered = !!o.action;
     this.renderRoot.querySelector<UiToastElement>('mc-ui-toast')?.show(o);
   }
+
+  /** Its Undo is for the step it names, so it goes when another one follows. */
+  private _closeUndoMessage(): void {
+    if (!this._undoOffered) return;
+    this._undoOffered = false;
+    this._leaveMessage();
+    this.renderRoot.querySelector<UiToastElement>('mc-ui-toast')?.close();
+  }
+
+  private readonly _leaveMessage = (): void => void this._moveFocus('mc-ui-toast', '[data-role=undo]');
 
   // ── Save and Close ──
 
@@ -317,6 +353,8 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
     const base = this._base;
     const name = copy ? t('slider-builder.slider-builder.name-copy', { name: sent.name.trim().slice(0, NAME_MAX_CHARS - 10) }) : sent.name;
     const dropped: string[] = [];
+    const oldNames = new Set([...this._past, sent].map((w) => w.name));
+    this._moveFocus('[data-role=problem]', '[data-role=save]');
     this._saving = true;
     this._problem = undefined;
     this._leftOut = [];
@@ -341,10 +379,22 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
     this._saving = false;
     this._base = slider;
     this._stored = print({ ...sent, name });
-    if (copy && this._work.name === sent.name) this._work = { ...this._work, name };
+    if (copy) this._nameCopy(name, oldNames);
+    // the question was about these changes
+    if (!this._dirty && this._window()?.open) this._window()?.close('action');
     this._leftOut = [...new Set(dropped.map(settingName))];
     this._toast({ text: t('slider-builder.slider-builder.saved', { name: name.trim() }) });
     this.dispatchEvent(new CustomEvent<SliderSavedDetail>(SLIDER_SAVED_EVENT, { detail: { slider }, bubbles: true, composed: true }));
+  }
+
+  /** The copy keeps its name through Undo and Redo: the names from before belong to the other slider. */
+  private _nameCopy(name: string, old: ReadonlySet<string>): void {
+    const rename = (w: Work): Work => (old.has(w.name) ? { ...w, name } : w);
+    this._work = rename(this._work);
+    // a step that only changed the name is no step any more
+    const steps = (all: Work[]): Work[] => all.map(rename).filter((w, i, list) => print(w) !== print(list[i + 1] ?? this._work));
+    this._past = steps(this._past);
+    this._future = steps(this._future);
   }
 
   private _window(): UiWindowElement | null {
@@ -601,7 +651,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
         ${this._bar()} ${this._drawer()} ${this._stage()}
       </mc-ui-studio-frame>
       <div class="sr-only" role="status" aria-live="polite">${this._announce}</div>
-      <mc-ui-toast .offset=${88} .dismissLabel=${look('look-editor.element.dismiss')} @mc-toast-action=${() => this._go(true)}></mc-ui-toast>
+      <mc-ui-toast .offset=${88} .dismissLabel=${look('look-editor.element.dismiss')} @click=${this._leaveMessage} @mc-toast-action=${() => this._go(true)}></mc-ui-toast>
       ${this._askClose()}`;
   }
 }

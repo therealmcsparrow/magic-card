@@ -200,7 +200,7 @@
     "hash": "9c259901"
   },
   "slider-builder.slider-builder.name": {
-    "text": "Naam van de schuifregelaar",
+    "text": "Naam",
     "hash": "70097b2d"
   },
   "slider-builder.slider-builder.name-copy": {
@@ -264,7 +264,7 @@
     "hash": "c0adcac6"
   },
   "slider-builder.slider-builder.track-colour": {
-    "text": "Kleur van het spoor",
+    "text": "Kleur van de baan",
     "hash": "35fa3b90"
   },
   "slider-builder.slider-builder.try-again": {

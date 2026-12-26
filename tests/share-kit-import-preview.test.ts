@@ -173,6 +173,41 @@ describe('previews of card, shape, theme and path-only icon', () => {
   });
 });
 
+describe('preview of a slider', () => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const drawing = `<svg xmlns="${NS}" viewBox="0 0 24 24"><defs><linearGradient id="g"><stop offset="0" stop-color="#f00"/></linearGradient></defs><path d="M0 0h24v24z" fill="url(#g)"/></svg>`;
+  const draw = async (data: unknown): Promise<HTMLElement> => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    render(importPreview('slider', [{ id: 's', name: 'Glow', data }] as never, [], false, () => undefined), host);
+    const c = host.querySelector<HTMLElement>('magic-card')!;
+    expect(c).toBeTruthy();
+    // the look and the drawings are chunks of their own
+    await vi.waitFor(() => expect(c.shadowRoot!.querySelector('[role=slider]')).toBeTruthy());
+    await flush();
+    return c;
+  };
+
+  it('draws the slider on a real card, moved by a made-up light', async () => {
+    const c = await draw({ values: { track_style: 'pill', slider_color: '#ff8800' }, drawings: { track: { svg: drawing } } });
+    expect(c.hasAttribute('inert')).toBe(true);
+    expect(c.shadowRoot!.querySelector('[role=slider]')!.getAttribute('aria-valuenow')).toBe('60');
+    // a drawing keeps the gradient it points to, as a picture
+    await vi.waitFor(() => expect(c.shadowRoot!.innerHTML).toContain('data:image/svg+xml'));
+    expect(c.shadowRoot!.innerHTML).toContain('url%28%23g%29');
+    expect(c.shadowRoot!.querySelector('linearGradient')).toBeNull();
+  });
+
+  it('takes neither an entity, another module nor an unusable drawing from the file', async () => {
+    const c = await draw({
+      values: { type: 'markdown', id: 'z', entity: 'light.kitchen', slider_color: 'url(https://example.com/x)' },
+      drawings: { track: { svg: `<svg xmlns="${NS}" viewBox="0 0 9 9" onload="x()"><image href="https://example.com/a.png"/></svg>` } },
+    });
+    expect(c.shadowRoot!.querySelector('[role=slider]')!.getAttribute('aria-valuenow')).toBe('60');
+    expect(c.shadowRoot!.innerHTML).not.toMatch(/example\.com|onload|data:image\/svg/);
+  });
+});
+
 describe('card render of hostile css', () => {
   it("adds no rule and keeps the other declarations (a user's own url() stays, plan: strangers' URLs go at import)", async () => {
     const seen: string[] = [];
