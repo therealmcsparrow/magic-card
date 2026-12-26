@@ -32,9 +32,9 @@ export const DRAWINGS_MAX_BYTES = 32 * 1024;
 export const DRAWING_MAX_DEPTH = 65;
 
 /** Uses of a mask or clip path in one drawing. */
-export const DRAWING_MAX_MASKED = 32;
+export const DRAWING_MAX_MASKED = 8;
 
 /** Uses of a mask or clip path, times the elements inside all masks and clip paths of the drawing. */
-export const DRAWING_MAX_MASK_WORK = 2048;
+export const DRAWING_MAX_MASK_WORK = 256;
 
 export const DRAWING_HANDLE_PX = { min: 8, max: 96, default: 32 } as const;

@@ -217,7 +217,7 @@ Limits:
 
 - All drawings of one slider together can be at most 32 KiB. Above that, the slider uses none of them.
 - The root needs `xmlns` and a `viewBox` of four numbers, with a width and height above 0. Its `width`, `height`, `x` and `y` are ignored.
-- Only shapes, groups, gradients, clip paths and masks are allowed. Text, titles, comments, styles, animation, scripts and links are not, and a reference has the form `url(#id)`. A mask or clip path cannot use another mask or clip path. Dashed lines (`stroke-dasharray`) are not allowed, because a small drawing with many dashes can freeze the browser. For the same reason a clip path can hold only one shape, a drawing can use masks and clip paths 32 times (fewer when they hold many shapes), and at most 64 elements can sit inside one another. A drawing with anything else is left out, and the slider shows its normal part.
+- Only shapes, groups, gradients, clip paths and masks are allowed. Text, titles, comments, styles, animation, scripts and links are not, and a reference has the form `url(#id)`. A mask or clip path cannot use another mask or clip path. Dashed lines (`stroke-dasharray`) are not allowed, because a small drawing with many dashes can freeze the browser. For the same reason a clip path can hold only one shape, a drawing can use masks and clip paths 8 times (fewer when they hold many shapes), and at most 64 elements can sit inside one another. A drawing with anything else is left out, and the slider shows its normal part.
 
 ### Big fill
 
