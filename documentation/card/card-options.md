@@ -179,6 +179,8 @@ grid_options:
 
 These keys belong to one card on one dashboard, so they are never saved into a template or taken from one.
 
+A new card from the card picker gets its starting size in `grid_options`: the full 12 columns when it has three or more columns next to each other or a graph, camera, video background, weather or forecast module, and 6 columns otherwise, with automatic height. Loading a template on a card that still has that starting size changes it to the size that fits the template. A size you chose yourself stays, and a card without `grid_options` never gets one this way.
+
 In the sections view, a card without `grid_options` is 6 of the 12 columns wide and as tall as its content. The Layout tab can make it as narrow as 3 columns and as short as 1 row. When you give it a fixed number of rows, the card's background fills the whole cell and the content sits at the top. A `card_height` larger than the cell still wins and lets the card overflow its cell.
 
 Content position in the card's Design tab (`content_position`) puts the content somewhere else in a card that is taller than it. Centre (`center`) puts the rows in the middle. Spread out (`spread`) puts the first row at the top, the last one at the bottom and divides the free space between the rows. A card that shows only one row gets it in the middle. Content that is too tall always starts at the top and is cut off at the bottom, so give the card more rows or set its height to automatic.

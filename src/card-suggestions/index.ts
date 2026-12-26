@@ -1,4 +1,5 @@
-import type { HassEntity } from '../types';
+import type { HassEntity, MagicCardConfig } from '../types';
+import { startSize } from '../card/start-size';
 import { CARD_TAG } from '../utils/constants';
 import { ACCENTS, TEMPLATES, text } from './templates.gen';
 import { fill, matches, userTemplate, type Card, type Template } from './template';
@@ -78,8 +79,17 @@ export function suggestCards(hass: SuggestionHass, entityId: string): CardSugges
   };
   return templatesFor(domain)
     .filter((tpl) => matches(tpl.when, s))
-    .map((tpl) => ({
-      label: labelOf(tpl.label, TEMPLATES.includes(tpl), language),
-      config: { type: `custom:${CARD_TAG}`, entity: entityId, ...(fill(tpl.card, vars) as Card) },
-    }));
+    .map((tpl) => {
+      const card = fill(tpl.card, vars) as Card;
+      return {
+        label: labelOf(tpl.label, TEMPLATES.includes(tpl), language),
+        config: {
+          type: `custom:${CARD_TAG}`,
+          entity: entityId,
+          // a size written in the look's own file wins
+          ...(!card.layout_options && { grid_options: startSize(card as unknown as MagicCardConfig) }),
+          ...card,
+        },
+      };
+    });
 }

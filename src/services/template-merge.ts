@@ -118,6 +118,7 @@ export function mergeTemplateWithOverrides(
 ): MagicCardConfig {
   const result = deepClone(template);
   delete result.entity; // the card entity is per card, never the template's
+  for (const key of HA_INSTANCE_KEYS) delete (result as unknown as Record<string, unknown>)[key];
   result.type = local.type;
   result.template = local.template;
 

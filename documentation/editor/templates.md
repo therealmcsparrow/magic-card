@@ -61,7 +61,7 @@ Load template… opens the "Load template" window with a search field ("Search t
 
 -   Click a template (or press Enter or Space on it). The window asks "Load "…"? This will replace your current config." Press Load to confirm.
 -   When the card has no entity yet and the template has a module that would follow one, the confirmation also asks "Which device is this card for?" Pick a device to set the card entity of the loaded card, or leave it empty. See [Card entity](../card-entity/README.md#templates).
--   Loading replaces the card's whole config with the template's content and links the card to it. Only the per-card Home Assistant keys (`grid_options`, `visibility` and similar) and other keys the template does not manage, such as `card_mod`, are kept from the old config. The card's own `custom_animations` and `hidden_animations` go: the template supplies its animations. Undo brings the old config back.
+-   Loading replaces the card's whole config with the template's content and links the card to it. Only the per-card Home Assistant keys (`grid_options`, `visibility` and similar) and other keys the template does not manage, such as `card_mod`, are kept from the old config. The card's own `custom_animations` and `hidden_animations` go: the template supplies its animations. A new card that still has its [starting size](../card/card-options.md#home-assistant-layout-keys) gets the size that fits the template. Undo brings the old config back.
 
 Each template in the list also has two buttons:
 

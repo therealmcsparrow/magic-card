@@ -576,6 +576,7 @@ export class MagicCard extends LitElement {
     return {
       type: `custom:${CARD_TAG}`,
       ...(entity && { entity }),
+      grid_options: { columns: 6, rows: 'auto' }, // startSize() of these rows, which the entry chunk does not carry
       rows: [{ id: generateId('row'), share_entity: true, layout: '1', columns: [{ id: generateId('col'), share_entity: true, modules }] }],
     } as MagicCardConfig;
   }
