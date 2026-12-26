@@ -32,6 +32,10 @@ export function withKeys(c: Cfg, patch: Bag): Cfg {
   return next as Cfg;
 }
 
+/** The patch that makes `next` of a config: the keys that differ, with undefined for the ones that go. */
+export const patchTo = (c: Cfg, next: Cfg): Bag =>
+  Object.fromEntries(Object.keys({ ...c, ...next }).filter((k) => !same((c as Bag)[k], (next as Bag)[k])).map((k) => [k, (next as Bag)[k]]));
+
 /** Number of settings that differ between two configs: the look keys and the colours a preset may fill in. */
 export const changedCount = (a: Cfg, b: Cfg): number =>
   [...LOOK_KEYS, 'slider_color', 'track_color'].filter((k) => !same((a as Bag)[k], (b as Bag)[k])).length;

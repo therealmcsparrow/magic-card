@@ -1,50 +1,36 @@
 import { LitElement, css, html, nothing, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import type { HomeAssistant, SliderModuleConfig } from '../../types';
-import { LOOK_UNDO_TOAST_MS, SLIDER_LOOK_EDITOR_TAG, type SliderLookEditorElement } from '../../contracts/look-editor';
-import { SLIDER_LOOK_DEFAULTS } from '../../contracts/slider-look.defaults';
-import type { SliderStop, SliderThumb, SliderTrackStyle } from '../../contracts/slider-look';
+import { LOOK_UNDO_TOAST_MS, SLIDER_LOOK_EDITOR_TAG, type SliderLookEditorElement, type SliderPresetId } from '../../contracts/look-editor';
 import { editorSystem } from '../../css/editor-stack';
 import { kitNotice } from '../../ui-kit/css';
 import { lazyChunks } from '../../utils/lazy-chunks';
-import { field, switchRow } from '../../ui-kit/templates/field';
-import { seg } from '../../ui-kit/templates/choice';
 import { notice } from '../../ui-kit/templates/status';
-import { numericControl } from '../../utils/entity-control';
-import { entityStateColor, isEntityColor, moduleEntityId } from '../../utils/entity-color';
 import { motionState, onMotionChange } from '../../utils/motion-gate';
 import { t } from '../i18n';
-import { SLIDER_PRESETS, TRACK_TILES } from './presets';
-import {
-  MAX_STOPS, STOP_LABEL_CHARS, applyPreset, changedCount, evenStops, hasLookKeys, hiddenRefused, levelUnreadable, lookStatus, nextStopValue,
-  positionPatch, readStops, resetLook, sortStops, stopInRange, thumbPatch, valuePosition, withKeys, type ValuePosition,
-} from './logic';
+import { lookListStyles, renderLookList, type LookListFold, type LookListSection, type LookListState } from './look-list';
+import { SLIDER_PRESETS } from './presets';
+import { applyPreset, changedCount, hasLookKeys, lookStatus, resetLook, withKeys } from './logic';
 
 // <mc-slider-look-editor> (contract look-editor 1.0.0): the Look block of the slider editor.
-// Every change is one `onChange` with the whole next config.
+// Every change is one `onChange` with the whole next config. The settings are the shared list of look-list.ts; this
+// element adds the status bar, Undo, Reset look, the notices and the toast.
 
 type Bag = Record<string, unknown>;
 type Section = 'track' | 'thumb' | 'value' | 'shape' | 'stops';
-const AUTO_ATTRS = new Set(['brightness', 'color_temp', 'color_temp_kelvin']);
-/** The `data-section` name of each folding section. */
-const SECTION_NAMES: Record<Section, string> = { track: 'fill', thumb: 'handle', value: 'value', shape: 'shape', stops: 'stops' };
+const SECTIONS: readonly LookListSection[] = ['presets', 'fill', 'handle', 'value', 'shape', 'stops'];
+/** The name the host keeps for each folding section. */
+const SECTION_KEYS: Record<LookListFold, Section> = { fill: 'track', handle: 'thumb', value: 'value', shape: 'shape', stops: 'stops' };
 
 export class SliderLookEditor extends LitElement implements SliderLookEditorElement {
   static styles = [
     editorSystem,
     kitNotice,
+    lookListStyles,
     css`
       :host {
         display: block;
         min-inline-size: 0;
-      }
-      .look {
-        display: grid;
-        gap: 12px;
-        min-inline-size: 0;
-      }
-      .look p {
-        margin: 0;
       }
       .bar {
         display: flex;
@@ -64,37 +50,6 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
       .notices {
         display: grid;
         gap: 12px;
-      }
-      .body {
-        display: grid;
-        gap: 12px;
-        padding-block-start: 8px;
-      }
-      .two {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-        gap: 12px;
-        /* a field without a help line keeps its own height next to one that has it */
-        align-items: start;
-      }
-      .stop {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
-        gap: 8px;
-        align-items: end;
-      }
-      .stop-err {
-        grid-column: 1 / -1;
-        margin: 0;
-      }
-      .inline {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: end;
-      }
-      .inline .input {
-        inline-size: 6rem;
       }
     `,
   ];
@@ -131,35 +86,13 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   /** The user closed Track and fill, which is open by itself while a look key is set. */
   @state() private _trackClosed = false;
   @state() private _undoLabel = '';
-  @state() private _refused = false;
   @state() private _rm = false;
-  @state() private _evenly = 3;
+  private _list: LookListState = { update: () => this.requestUpdate() };
 
   // ── state helpers ──
 
   private get _c(): SliderModuleConfig {
     return this.config;
-  }
-  private get _eid(): string | undefined {
-    return this.entity ?? this._c.entity;
-  }
-  private get _stateObj() {
-    const e = this._eid;
-    return e ? this.hass?.states?.[e] : undefined;
-  }
-  private get _isLight(): boolean {
-    return !!this._eid?.startsWith('light.');
-  }
-  private get _autoOk(): boolean {
-    const a = this._c.attribute;
-    return a ? AUTO_ATTRS.has(a) : this._isLight;
-  }
-  private get _range(): { min: number; max: number; step: number } {
-    const c = this._c;
-    const so = this._stateObj;
-    if (!so) return { min: c.min ?? 0, max: c.max ?? 100, step: c.step ?? 1 };
-    const own = numericControl(this.hass, so, c.attribute, { min: c.min, max: c.max, step: c.step });
-    return { min: own.min, max: own.max, step: own.step };
   }
 
   private _isOpen(name: Section): boolean {
@@ -187,7 +120,6 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     const next = withKeys(this._c, patch);
     if (JSON.stringify(next) === JSON.stringify(this._c)) return;
     this._rm = false;
-    this._refused = false;
     if (this.undo) this.onUndoChange?.(undefined);
     this._undoLabel = '';
     this.onChange?.(next);
@@ -203,14 +135,13 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     void lazyChunks['slider-look'].load().then(() => this.requestUpdate());
   }
 
-  private _applyPreset(id: string): void {
+  private _applyPreset(id: SliderPresetId): void {
     const p = SLIDER_PRESETS.find((x) => x.id === id);
     if (!p) return;
     const prev = this._c;
     const next = applyPreset(prev, p.id);
     const n = changedCount(prev, next);
     const name = t(p.label);
-    this._refused = false;
     this._rm = motionState().reduced;
     if (!n) {
       this._toast(t('look-editor.mc-slider-look-editor.name-look-is-already-applied', { name }), false);
@@ -252,153 +183,6 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     });
   }
 
-  // ── field helpers ──
-
-  private _fieldOf(key: string, label: string, control: TemplateResult, help?: string, id = `sl-${key}`): TemplateResult {
-    const set = (this._c as Bag)[key] !== undefined;
-    return field({
-      id,
-      label,
-      help,
-      control,
-      onReset: set ? () => this._set({ [key]: undefined }) : undefined,
-      resetLabel: t('look-editor.mc-slider-look-editor.reset-label', { label: label.toLowerCase() }),
-    });
-  }
-
-  private _num(key: string, label: string, o: { placeholder: number | string; min: number; max: number; step?: number; help?: string; disabled?: boolean }): TemplateResult {
-    const id = `sl-${key}`;
-    const v = (this._c as Bag)[key];
-    return this._fieldOf(
-      key,
-      label,
-      html`<input
-        class="input"
-        id=${id}
-        type="number"
-        min=${o.min}
-        max=${o.max}
-        step=${o.step ?? 1}
-        placeholder=${String(o.placeholder)}
-        ?disabled=${o.disabled}
-        aria-describedby=${o.help ? `${id}-help` : nothing}
-        .value=${v === undefined ? '' : String(v)}
-        @change=${(e: Event) => {
-          const el = e.target as HTMLInputElement;
-          const s = el.value.trim();
-          if (s === '') return this._set({ [key]: undefined });
-          const n = Number(s);
-          if (!Number.isFinite(n)) return;
-          const clamped = Math.min(o.max, Math.max(o.min, n));
-          el.value = String(clamped);
-          this._set({ [key]: clamped });
-        }}
-      />`,
-      o.help,
-    );
-  }
-
-  private _switch(key: string, label: string, on: boolean, o: { help?: string; disabled?: boolean; write?: (v: boolean) => Bag } = {}): TemplateResult {
-    const set = (this._c as Bag)[key] !== undefined;
-    return html`${switchRow({
-      id: `sl-${key}`,
-      label,
-      help: o.help,
-      checked: on,
-      disabled: o.disabled,
-      // a value equal to the default removes the key (rule 2)
-      onChange: (v) => this._set(o.write ? o.write(v) : { [key]: v === (SLIDER_LOOK_DEFAULTS as Bag)[key] ? undefined : v }),
-    })}${set && !o.disabled
-      ? html`<button type="button" class="btn sm ghost" @click=${() => this._set({ [key]: undefined })}>${t('look-editor.mc-slider-look-editor.reset-label', { label: label.toLowerCase() })}</button>`
-      : nothing}`;
-  }
-
-  private _color(key: string, label: string): TemplateResult {
-    const entity = !!(this.entity ?? moduleEntityId(this._c));
-    const v = ((this._c as Bag)[key] as string | undefined) ?? '';
-    return this._fieldOf(
-      key,
-      label,
-      html`<mc-color-picker id=${`sl-${key}`} .value=${v} .label=${label} .allowEntity=${entity} .allowAttribute=${entity} .entityColor=${entityStateColor(this._stateObj) ?? 'currentColor'} .entityAttributes=${this._stateObj?.attributes} @value-changed=${(e: CustomEvent<{ value: string }>) => this._set({ [key]: e.detail.value || undefined })}></mc-color-picker>`,
-    );
-  }
-
-  private _icon(key: string, label: string): TemplateResult {
-    const v = ((this._c as Bag)[key] as string | undefined) ?? '';
-    return this._fieldOf(
-      key,
-      label,
-      html`<mc-icon-picker id=${`sl-${key}`} .hass=${this.hass} .value=${v} @value-changed=${(e: CustomEvent<{ value: string }>) => this._set({ [key]: e.detail.value || undefined })}></mc-icon-picker>`,
-    );
-  }
-
-  private _select(id: string, value: string, options: Array<{ value: string; label: string }>, onPick: (v: string, el: HTMLSelectElement) => void, describedBy?: string): TemplateResult {
-    return html`<div class="select">
-      <select class="input" id=${id} aria-describedby=${describedBy || nothing} @change=${(e: Event) => onPick((e.target as HTMLSelectElement).value, e.target as HTMLSelectElement)}>
-        ${options.map((o) => html`<option value=${o.value} ?selected=${o.value === value}>${o.label}</option>`)}
-      </select>
-      <ha-icon icon="mdi:chevron-down"></ha-icon>
-    </div>`;
-  }
-
-  private _section(name: Section, heading: string, summary: string, body: TemplateResult): TemplateResult {
-    return html`<mc-ui-disclosure
-      data-section=${SECTION_NAMES[name]}
-      level="5"
-      .heading=${heading}
-      .summary=${summary}
-      .open=${this._isOpen(name)}
-      @mc-toggle=${(e: CustomEvent<{ open: boolean }>) => {
-        e.stopPropagation();
-        this._toggleSection(name, e.detail.open);
-      }}
-    >
-      <div class="body">${body}</div>
-    </mc-ui-disclosure>`;
-  }
-
-  // ── labels ──
-
-  private _styleLabel(s: SliderTrackStyle): string {
-    switch (s) {
-      case 'thin': return t('look-editor.mc-slider-look-editor.thin');
-      case 'pill': return t('look-editor.mc-slider-look-editor.pill');
-      case 'segmented': return t('look-editor.mc-slider-look-editor.segmented');
-      case 'glass': return t('look-editor.mc-slider-look-editor.glass');
-      case 'big-fill': return t('look-editor.mc-slider-look-editor.big-fill');
-      default: return t('look-editor.mc-slider-look-editor.standard');
-    }
-  }
-
-  private _thumbLabel(s: SliderThumb): string {
-    switch (s) {
-      case 'circle': return t('look-editor.mc-slider-look-editor.circle');
-      case 'pill': return t('look-editor.mc-slider-look-editor.pill');
-      case 'square': return t('look-editor.mc-slider-look-editor.square');
-      case 'none': return t('look-editor.mc-slider-look-editor.none');
-      default: return t('look-editor.mc-slider-look-editor.line');
-    }
-  }
-
-  private _positionLabel(p: ValuePosition): string {
-    switch (p) {
-      case 'bubble': return t('look-editor.mc-slider-look-editor.in-a-bubble-while-dragging');
-      case 'track': return t('look-editor.mc-slider-look-editor.in-the-track');
-      case 'hidden': return t('look-editor.mc-slider-look-editor.hidden');
-      default: return t('look-editor.mc-slider-look-editor.beside-the-slider');
-    }
-  }
-
-  /** The colour source in force: the light, a gradient or Auto built on it, or Slider colour (contract precedence). */
-  private _fillSource(): string {
-    const c = this._c;
-    const light = this._isLight && (!!c.use_entity_color || isEntityColor(c.slider_color));
-    const base = light ? t("look-editor.mc-slider-look-editor.light-s-colour") : t('look-editor.mc-slider-look-editor.slider-colour');
-    if (c.fill_mode === 'gradient') return light ? t("look-editor.mc-slider-look-editor.gradient-light-s-colour-to-end-colour") : t('look-editor.mc-slider-look-editor.gradient');
-    if (c.fill_mode === 'auto') return light ? t("look-editor.mc-slider-look-editor.auto-from-the-light-s-colour") : t('look-editor.mc-slider-look-editor.auto');
-    return base;
-  }
-
   // ── render ──
 
   private _status(): string {
@@ -419,18 +203,6 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     return `${t('look-editor.mc-slider-look-editor.your-system-has-reduced-motion-on-so')} ${where}`;
   }
 
-  private _tiles(style: SliderTrackStyle): TemplateResult {
-    return html`<div class="field">
-      <div class="field-head"><span class="lbl">${t('look-editor.mc-slider-look-editor.track-style')}</span></div>
-      <mc-ui-tile-group
-        .label=${t('look-editor.mc-slider-look-editor.track-style')}
-        .items=${TRACK_TILES.map((x) => ({ value: x.value, label: this._styleLabel(x.value), preview: x.preview }))}
-        .value=${style}
-        @mc-pick=${(e: CustomEvent<{ value: string }>) => this._set({ track_style: e.detail.value === 'standard' ? undefined : e.detail.value })}
-      ></mc-ui-tile-group>
-    </div>`;
-  }
-
   private _notices(): TemplateResult | typeof nothing {
     const failed = lazyChunks['slider-look'].failed();
     if (!failed && !this._rm) return nothing;
@@ -442,7 +214,6 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
 
   protected render(): TemplateResult {
     const c = this._c;
-    const status = lookStatus(c);
     return html`<div class="look">
       <div class="bar" data-section="status">
         <p class="help status" id="sl-status">${this._status()}</p>
@@ -451,245 +222,21 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
           <button type="button" class="btn secondary sm" data-role="reset" ?disabled=${!hasLookKeys(c)} @click=${() => this._reset()}>${t('look-editor.mc-slider-look-editor.reset-look')}</button>
         </div>
       </div>
-      <div data-section="presets">
-        <mc-ui-chip-group
-          .label=${t('look-editor.mc-slider-look-editor.presets')}
-          .items=${SLIDER_PRESETS.map((p) => ({ value: p.id, label: t(p.label), description: t(p.description), preview: p.preview }))}
-          .value=${status.kind === 'preset' ? status.id : undefined}
-          @mc-pick=${(e: CustomEvent<{ value: string }>) => this._applyPreset(e.detail.value)}
-        ></mc-ui-chip-group>
-      </div>
-      ${this._notices()} ${this._trackSection()} ${this._thumbSection()} ${this._valueSection()} ${this._shapeSection()} ${this._stopsSection()}
+      ${renderLookList({
+        config: c,
+        hass: this.hass,
+        entity: this.entity,
+        sections: SECTIONS,
+        notices: this._notices(),
+        state: this._list,
+        change: (patch) => this._set(patch),
+        pickPreset: (id) => this._applyPreset(id),
+        isOpen: (name) => this._isOpen(SECTION_KEYS[name]),
+        onToggle: (name, open) => this._toggleSection(SECTION_KEYS[name], open),
+        say: (text) => this._toast(text, false),
+      })}
       <mc-ui-toast .offset=${88} .dismissLabel=${t('look-editor.mc-slider-look-editor.close')} @mc-toast-action=${(e: CustomEvent<{ id: string }>) => e.detail.id === 'undo' && this._undo()}></mc-ui-toast>
     </div>`;
-  }
-
-  private _trackSection(): TemplateResult {
-    const c = this._c;
-    const style = c.track_style ?? 'standard';
-    const mode = c.fill_mode ?? 'solid';
-    const th = (SLIDER_LOOK_DEFAULTS.track_thickness as Record<string, number>)[style];
-    const vertical = c.direction === 'vertical';
-    const fillItems = [
-      { value: 'solid', label: t('look-editor.mc-slider-look-editor.solid') },
-      { value: 'gradient', label: t('look-editor.mc-slider-look-editor.gradient') },
-      { value: 'auto', label: t('look-editor.mc-slider-look-editor.auto'), disabledReason: this._autoOk ? undefined : t('look-editor.mc-slider-look-editor.auto-works-with-brightness-and-colour') },
-    ];
-    return this._section(
-      'track',
-      t('look-editor.mc-slider-look-editor.track-and-fill'),
-      `${this._styleLabel(style)} · ${this._fillSource()}`,
-      html`
-        ${this._tiles(style)}
-        <div class="field">
-          <div class="field-head"><span class="lbl">${t('look-editor.mc-slider-look-editor.fill')}</span></div>
-          ${seg({ role: 'radiogroup', label: t('look-editor.mc-slider-look-editor.fill'), full: true, items: fillItems, value: mode, onChange: (v) => this._set({ fill_mode: v === 'solid' ? undefined : v }) })}
-          ${mode === 'auto' && !this._autoOk ? html`<p class="help" role="status">${t('look-editor.mc-slider-look-editor.auto-works-with-brightness-and-colour')}</p>` : nothing}
-          ${mode === 'auto' ? html`<p class="help">${t('look-editor.mc-slider-look-editor.brightness-dark-to-bright-in-the-slider')}</p>` : nothing}
-          <p class="help" id="sl-source">${t('look-editor.mc-slider-look-editor.colour-source-source', { source: this._fillSource() })} ${t("look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or")}</p>
-        </div>
-        ${mode === 'gradient' ? this._color('slider_color_to', t('look-editor.mc-slider-look-editor.end-colour')) : nothing}
-        <div class="two">
-          ${this._num('track_thickness', t('look-editor.mc-slider-look-editor.thickness-px'), { placeholder: th, min: 2, max: 96, help: (c.track_thickness ?? th) < 6 ? t('look-editor.mc-slider-look-editor.the-touch-area-stays-at-least-40-px') : undefined })}
-          ${this._num('track_radius', t('look-editor.mc-slider-look-editor.track-corners-px'), { placeholder: style === 'pill' ? 999 : style === 'big-fill' ? 20 : t('look-editor.mc-slider-look-editor.auto-2'), min: 0, max: 48 })}
-        </div>
-        <p class="help">${t("look-editor.mc-slider-look-editor.the-module-s-own-corners-are-in-the")}</p>
-        <div class="two">
-          ${this._num('segments', t('look-editor.mc-slider-look-editor.segments'), { placeholder: t('look-editor.mc-slider-look-editor.auto-2'), min: 2, max: 20, disabled: style !== 'segmented', help: style !== 'segmented' ? t('look-editor.mc-slider-look-editor.used-by-the-segmented-track-style') : undefined })}
-          ${this._num('segment_gap', t('look-editor.mc-slider-look-editor.gap-px'), { placeholder: SLIDER_LOOK_DEFAULTS.segment_gap, min: 1, max: 8, disabled: style !== 'segmented' })}
-        </div>
-        ${style === 'glass' ? this._switch('glass_blur', t('look-editor.mc-slider-look-editor.blur-behind'), !!c.glass_blur, { help: t('look-editor.mc-slider-look-editor.blurs-what-is-behind-the-track-off-gives') }) : nothing}
-        ${style === 'big-fill'
-          ? html`
-              ${this._switch('show_icon', t('look-editor.mc-slider-look-editor.entity-icon'), c.show_icon !== false, { write: (v) => ({ show_icon: v ? undefined : false }) })}
-              ${c.show_icon !== false ? this._icon('icon', t('look-editor.mc-slider-look-editor.icon')) : nothing}
-              <div class="field">
-                <div class="field-head"><span class="lbl">${t('look-editor.mc-slider-look-editor.icon-position')}</span></div>
-                ${seg({
-                  role: 'radiogroup',
-                  label: t('look-editor.mc-slider-look-editor.icon-position'),
-                  full: true,
-                  items: [
-                    { value: 'start', label: t('look-editor.mc-slider-look-editor.start') },
-                    { value: 'center', label: t('look-editor.mc-slider-look-editor.centre'), disabledReason: vertical ? undefined : t('look-editor.mc-slider-look-editor.centre-needs-a-vertical-slider') },
-                  ],
-                  value: c.icon_position ?? 'start',
-                  onChange: (v) => this._set({ icon_position: v === 'start' ? undefined : v }),
-                })}
-                ${vertical ? nothing : html`<p class="help">${t('look-editor.mc-slider-look-editor.centre-needs-a-vertical-slider')}</p>`}
-              </div>
-            `
-          : nothing}
-        ${this._switch('live', t('look-editor.mc-slider-look-editor.update-while-dragging'), !!c.live, { help: t('look-editor.mc-slider-look-editor.sends-at-most-4-changes-a-second-the') })}
-      `,
-    );
-  }
-
-  private _thumbSection(): TemplateResult {
-    const c = this._c;
-    const thumb = c.thumb ?? 'line';
-    const shaped = thumb === 'circle' || thumb === 'pill' || thumb === 'square';
-    const size = (SLIDER_LOOK_DEFAULTS.thumb_size as Record<string, number>)[thumb];
-    const items = (['line', 'circle', 'pill', 'square', 'none'] as SliderThumb[]).map((v) => ({ value: v, label: this._thumbLabel(v) }));
-    return this._section(
-      'thumb',
-      t('look-editor.mc-slider-look-editor.handle'),
-      this._thumbLabel(thumb),
-      html`
-        ${seg({
-          role: 'radiogroup',
-          label: t('look-editor.mc-slider-look-editor.handle'),
-          full: true,
-          items,
-          value: thumb,
-          onChange: (v) => {
-            const { patch, movedValue } = thumbPatch(this._c, v);
-            this._set(patch);
-            if (movedValue) this._toast(t('look-editor.mc-slider-look-editor.value-shown-beside-the-slider-because'), false);
-          },
-        })}
-        ${thumb === 'none' ? html`<p class="help">${t('look-editor.mc-slider-look-editor.the-track-still-moves-and-can-be-used')}</p>` : nothing}
-        ${levelUnreadable(c) ? notice({ tone: 'warn', text: t('look-editor.mc-slider-look-editor.with-no-handle-and-no-value-shown-the') }) : nothing}
-        ${shaped
-          ? html`
-              ${this._num('thumb_size', t('look-editor.mc-slider-look-editor.size-px'), { placeholder: size, min: 4, max: 64, help: (c.thumb_size ?? size) < 24 ? t('look-editor.mc-slider-look-editor.the-touch-area-stays-at-least-40-px') : thumb === 'pill' ? t('look-editor.mc-slider-look-editor.the-long-side-the-short-side-is-0-57') : undefined })}
-              <div class="two">
-                ${this._num('thumb_border', t('look-editor.mc-slider-look-editor.border-px'), { placeholder: 0, min: 0, max: 6 })}
-                ${this._num('thumb_glow', t('look-editor.mc-slider-look-editor.glow-px'), { placeholder: 0, min: 0, max: 30 })}
-              </div>
-              ${this._color('thumb_border_color', t('look-editor.mc-slider-look-editor.border-colour'))} ${this._icon('thumb_icon', t('look-editor.mc-slider-look-editor.icon'))}
-            `
-          : nothing}
-      `,
-    );
-  }
-
-  private _valueSection(): TemplateResult {
-    const c = this._c;
-    const pos = valuePosition(c);
-    const options = (['beside', 'bubble', 'track', 'hidden'] as ValuePosition[]).map((v) => ({ value: v, label: this._positionLabel(v) }));
-    return this._section(
-      'value',
-      t('look-editor.mc-slider-look-editor.value-display'),
-      this._positionLabel(pos),
-      html`
-        ${field({
-          id: 'sl-where',
-          label: t('look-editor.mc-slider-look-editor.where'),
-          control: this._select(
-            'sl-where',
-            pos,
-            options,
-            (v, el) => {
-              const next = v as ValuePosition;
-              if (hiddenRefused(this._c, next)) {
-                this._refused = true;
-                el.value = pos; // the select shows the real state again
-                return;
-              }
-              this._set(positionPatch(next));
-            },
-            'sl-where-help',
-          ),
-        })}
-        <p class="help" id="sl-where-help">${t('look-editor.mc-slider-look-editor.hidden-is-the-same-as-turning-show-value')} ${t('look-editor.mc-slider-look-editor.touch-screens-have-no-hover-so-the-value')}</p>
-        ${this._refused ? html`<p class="help error" role="status">${t('look-editor.mc-slider-look-editor.hidden-needs-a-handle')}</p>` : nothing}
-        ${this._switch('ticks', t('look-editor.mc-slider-look-editor.ticks'), !!c.ticks)}
-        ${c.ticks ? this._num('tick_every', t('look-editor.mc-slider-look-editor.tick-every'), { placeholder: t('look-editor.mc-slider-look-editor.auto-2'), min: 0, max: 100000, step: 0.1 }) : nothing}
-        ${this._switch('show_limits', t('look-editor.mc-slider-look-editor.min-and-max-labels'), !!c.show_limits)}
-      `,
-    );
-  }
-
-  private _shapeSection(): TemplateResult {
-    const c = this._c;
-    return this._section(
-      'shape',
-      t('look-editor.mc-slider-look-editor.shape'),
-      c.track_shape ?? t('look-editor.mc-slider-look-editor.none'),
-      html`
-        <mc-shape-editor
-          .shape=${c.track_shape}
-          .options=${c.track_shape_options}
-          .label=${t('look-editor.mc-slider-look-editor.slider-shape')}
-          .hass=${this.hass}
-          .onChange=${(p: { shape?: string; shape_options?: unknown }) => this._set({ track_shape: p.shape === 'none' ? undefined : p.shape, track_shape_options: p.shape_options })}
-        ></mc-shape-editor>
-        <p class="help">${t('look-editor.mc-slider-look-editor.the-track-and-fill-follow-this-shape-the')}</p>
-      `,
-    );
-  }
-
-  private _setStops(stops: SliderStop[]): void {
-    this._set({ stops: stops.length ? stops : undefined });
-  }
-
-  private _stopsSection(): TemplateResult {
-    const c = this._c;
-    const stops = readStops(c);
-    const { min, max, step } = this._range;
-    const sorted = stops.every((s, i) => i === 0 || stops[i - 1].value <= s.value);
-    return this._section(
-      'stops',
-      t('look-editor.mc-slider-look-editor.stops'),
-      stops.length ? t('look-editor.mc-slider-look-editor.n-3', { n: stops.length }) : t('look-editor.mc-slider-look-editor.none'),
-      html`
-        ${this._switch('snap', t('look-editor.mc-slider-look-editor.snap-to-stops'), !!c.snap)}
-        ${stops.map((s, i) => {
-          const bad = !stopInRange(s, min, max);
-          const errId = `sl-stop-${i}-err`;
-          return html`<div class="stop" role="group" aria-label=${t('look-editor.mc-slider-look-editor.stop-n', { n: i + 1 })}>
-            <div class="field">
-              <div class="field-head"><label for="sl-stop-${i}-v">${t('look-editor.mc-slider-look-editor.value')}</label></div>
-              <input
-                class="input"
-                id="sl-stop-${i}-v"
-                type="number"
-                step="any"
-                aria-invalid=${bad ? 'true' : 'false'}
-                aria-describedby=${bad ? errId : nothing}
-                .value=${Number.isFinite(s.value) ? String(s.value) : ''}
-                @change=${(e: Event) => {
-                  const n = Number((e.target as HTMLInputElement).value);
-                  if (Number.isFinite(n)) this._setStops(stops.map((x, j) => (j === i ? { ...x, value: n } : x)));
-                }}
-              />
-            </div>
-            <div class="field">
-              <div class="field-head"><label for="sl-stop-${i}-l">${t('look-editor.mc-slider-look-editor.label')}</label></div>
-              <input
-                class="input"
-                id="sl-stop-${i}-l"
-                type="text"
-                .value=${s.label ?? ''}
-                @change=${(e: Event) => {
-                  const label = (e.target as HTMLInputElement).value;
-                  this._setStops(stops.map((x, j) => (j === i ? { value: x.value, ...(label ? { label } : {}) } : x)));
-                }}
-              />
-            </div>
-            <button type="button" class="icon-btn" aria-label=${t('look-editor.mc-slider-look-editor.delete-stop-n', { n: i + 1 })} @click=${() => this._setStops(stops.filter((_x, j) => j !== i))}>
-              <ha-icon icon="mdi:delete-outline"></ha-icon>
-            </button>
-            ${bad ? html`<p class="help error stop-err" id=${errId} role="alert">${t('look-editor.mc-slider-look-editor.stop-outside-the-range')}</p>` : nothing}
-          </div>`;
-        })}
-        ${stops.length ? html`<p class="help">${t('look-editor.mc-slider-look-editor.n-characters-of-each-label-show-on-the', { n: STOP_LABEL_CHARS })}</p><p class="help">${t('look-editor.mc-slider-look-editor.jinja-templates-work-in-each-label-field', { example: '{{ states(entity) }}' })}</p>` : nothing}
-        <div class="inline">
-          <button type="button" class="btn secondary sm" ?disabled=${stops.length >= MAX_STOPS} @click=${() => this._setStops([...stops, { value: nextStopValue(stops, min, max, step) }])}>${t('look-editor.mc-slider-look-editor.add-stop')}</button>
-          <button type="button" class="btn secondary sm" ?disabled=${sorted} @click=${() => this._setStops(sortStops(stops))}>${t('look-editor.mc-slider-look-editor.sort-by-value')}</button>
-        </div>
-        <div class="field">
-          <div class="field-head"><label for="sl-evenly">${t('look-editor.mc-slider-look-editor.add-evenly')}</label></div>
-          <div class="inline">
-            <input class="input" id="sl-evenly" type="number" min="2" max=${MAX_STOPS} step="1" aria-describedby="sl-evenly-help" .value=${String(this._evenly)} @input=${(e: Event) => (this._evenly = Number((e.target as HTMLInputElement).value) || 3)} />
-            <button type="button" class="btn secondary sm" @click=${() => this._setStops(evenStops(min, max, this._evenly))}>${t('look-editor.mc-slider-look-editor.apply')}</button>
-          </div>
-          <p class="help" id="sl-evenly-help">${t('look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread', { min, max })}</p>
-        </div>
-        ${stops.length >= MAX_STOPS ? html`<p class="help">${t('look-editor.mc-slider-look-editor.n-stops-is-the-most', { n: MAX_STOPS })}</p>` : nothing}
-      `,
-    );
   }
 }
 
