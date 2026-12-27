@@ -1,14 +1,19 @@
+import type { ImageMorph, ImageTrack } from '../contracts/image-animation';
 import type { ImageDrawLimit } from '../contracts/image-draw-limit';
 
 /**
  * The work a browser does to draw an image, estimated from the cleaned tree. Only what can freeze a page counts: dashes,
- * masks and clip paths. A value the browser ignores is ignored here too. Magic Card Utils image_limits.py does the same
- * sums in the same order and must refuse the same images, so a change here is a change there. What is not known costs
- * the most it can: NaN stands for a scale that is lost, and an image whose work is NaN is refused.
+ * masks and clip paths, and shapes drawn far larger than the image. A value the browser ignores is ignored here too.
+ * Magic Card Utils image_limits.py does the same sums in the same order and must refuse the same images, so a change
+ * here is a change there. What is not known costs the most it can: NaN stands for a scale that is lost, and an image
+ * whose work is NaN is refused.
  */
 
 /** The most work of an image that may be saved. One unit is about a millisecond of drawing on a desktop computer. */
 const MAX_WORK = 1500;
+/** How many times larger than the image a shape may be, and all shapes together for what each is larger. */
+const MAX_LARGER = 300;
+const MAX_LARGER_SUM = 5000;
 /** A dash, and the most a dash costs more when its line is wide. */
 const DASH = 0.005;
 const DASH_WIDE = 0.3;
@@ -84,6 +89,10 @@ interface Scope {
   shapes: number;
   sure: number;
   straight: boolean;
+  /** The shapes that an animation moves apart from the others, their segments, and the pairs with a segment of another shape. */
+  moving: Set<number>;
+  moved: number;
+  apart: number;
   total?: Work;
   busy?: boolean;
 }
@@ -105,6 +114,8 @@ interface State {
   still: boolean;
   /** Inside something with a mask or clip path. */
   used: boolean;
+  /** An animation moves or changes it. */
+  moving: boolean;
 }
 
 const NUMBER = '[+-]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+-]?[0-9]+)?';
@@ -423,50 +434,81 @@ const plainRect = (el: Element, shape: Shape): boolean =>
   el.localName !== 'ellipse' &&
   shape.boxes.every((b) => b[0] === b[2] || b[1] === b[3]);
 
-/** What joining the shapes of a clip path costs: the pairs of segments whose boxes meet, or can meet when shapes move. */
-function joining(boxes: Box[], checks: { left: number }, moving: boolean): number {
+/**
+ * What joining the shapes of a clip path costs: the pairs of segments whose boxes meet. A shape that moves can meet every
+ * other one.
+ */
+function joining({ boxes, moving, apart }: Scope, checks: { left: number }): number {
   boxes.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]);
   let found = 0;
   let knots = 0;
   for (let i = 0; i < boxes.length; i++) {
     const a = boxes[i];
-    for (let j = i + 1; j < boxes.length && (moving || boxes[j][0] <= a[2]); j++) {
+    for (let j = i + 1; j < boxes.length && boxes[j][0] <= a[2]; j++) {
       if (--checks.left < 0) return NaN;
       const b = boxes[j];
-      if ((b[0] > a[2] || b[1] > a[3] || a[1] > b[3]) && !(moving && Math.abs(a[4]) !== Math.abs(b[4]))) continue;
+      if (b[1] > a[3] || a[1] > b[3]) continue;
+      const [one, other] = [Math.abs(a[4]), Math.abs(b[4])];
+      if (one !== other && (moving.has(one) || moving.has(other))) continue;
       if (a[4] > 0 && a[4] === b[4]) knots++;
       else found++;
     }
   }
-  return PAIR * found + KNOT * knots;
+  return PAIR * (found + apart) + KNOT * knots;
 }
 
 const NO_CONTENT = new Set(['defs', 'linearGradient', 'radialGradient', 'title']);
 const FIRST_REF_RE = /#([A-Za-z][\w.-]*)/;
 
-/** The work of the dashes and of the masks and clip paths in a cleaned tree. `animated` when parts may move, grow and get a stroke. */
-export function drawWork(root: Element, animated = false): { dashes: number; masks: number } {
+/** The ids of the parts an animation moves or changes. It is not checked yet, so anything can be in it. */
+function targetsOf(animation: unknown): Set<string> {
+  const list = (of: unknown, key: string): unknown[] => {
+    const value = (of as Record<string, unknown> | null | undefined)?.[key];
+    return Array.isArray(value) ? value : [];
+  };
+  const found = new Set<string>();
+  for (const clip of list(animation, 'clips')) {
+    for (const track of list(clip, 'tracks')) {
+      const target = String((track as ImageTrack | null)?.target);
+      if (target.startsWith('part:')) found.add(target.slice(5));
+    }
+    for (const morph of list(clip, 'morphs')) found.add(String((morph as ImageMorph | null)?.target));
+  }
+  return found;
+}
+
+/**
+ * The work of the dashes and of the masks and clip paths in a cleaned tree, and whether shapes are too large. With an
+ * animation parts may move, grow and get a stroke.
+ */
+export function drawWork(root: Element, animation?: unknown): { dashes: number; masks: number; large: boolean } {
+  const animated = !!animation;
+  const targets = targetsOf(animation);
   const box = plain(root.getAttribute('viewBox'));
   // an image can be shown stretched, cropped or at its own size, so the shortest side may fill the screen
   const whole = Math.min(box[2] ?? 1, box[3] ?? 1, PIXELS);
   const scopes = new Map<string, Scope>();
   const scopeOf = (kind: string): Scope => ({
     kind, own: [0, 0, 0, 0, 0, 0], uses: [], fitted: false, region: [false, 1], boxes: [], shapes: 0, sure: 0, straight: false,
+    moving: new Set(), moved: 0, apart: 0,
   });
   const page = scopeOf('page');
+  let largest = 0;
+  let larger = 0;
   const viewOf = (w: number, h: number): State['view'] => [w, h, hypot(w, h) / hypot(1, 1)];
 
   /** Counts an element and adds what it covers to `outer`. */
   const visit = (el: Element, parent: State, outer: Bounds): void => {
     const name = el.localName;
     const get = (attribute: string): string | null => el.getAttribute(attribute);
-    let { scope, matrix, uneven, view, font, width, miter, dash, painted, visible, used } = parent;
+    let { scope, matrix, uneven, view, font, width, miter, dash, painted, visible, used, moving } = parent;
     const id = get('id');
     if (NO_CONTENT.has(name)) scope = undefined;
     else if (name === 'mask' || name === 'clipPath') {
       scope = scopeOf(name);
       matrix = SAME;
       used = false;
+      moving = false;
       scope.fitted = get(name === 'mask' ? 'maskContentUnits' : 'clipPathUnits') === 'objectBoundingBox';
       if (name === 'mask') {
         const user = get('maskUnits') === 'userSpaceOnUse';
@@ -478,6 +520,8 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
       }
       if (id && !scopes.has(id)) scopes.set(id, scope);
     }
+    // what moves with the whole clip path does not meet more of it
+    if (name !== 'clipPath') moving ||= animated && ((!!id && targets.has(id)) || Array.from(el.children).some((c) => c.localName === 'animate'));
     // a transform of these two is ignored
     const own = name === 'mask' || name === 'tspan' ? SAME : transformOf(get('transform'));
     matrix = joined(matrix, own);
@@ -536,13 +580,21 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
         // no letter has an outline longer than about six times its size
         shape = { length: 6 * font * letters, segments: 20 * letters, boxes: [] };
         bounds[4] = 1;
-      } else if (lines > 0 || used || scope !== page) shape = shapeOf(el, view, font);
+      } else shape = shapeOf(el, view, font);
       if (shape) {
         const work = scope.own;
-        // the corners of a stroke reach this far; a stroke that does not scale has no size in these units
-        const room = painted ? (width * miter) / 2 : 0;
+        const line = painted ? width : 0;
+        for (const b of shape.boxes) widen(bounds, b[0], b[1], b[2], b[3]);
+        if (scope === page && shape.boxes.length) {
+          const side = Math.max(bounds[2] - bounds[0], bounds[3] - bounds[1]);
+          const size = (side * scale) / whole + (still ? line / PIXELS : (line * scale) / whole);
+          if (!(size <= largest)) largest = size;
+          if (!(size <= 1)) larger += size - 1;
+        }
         if (used) {
-          for (const b of shape.boxes) widen(bounds, b[0] - room, b[1] - room, b[2] + room, b[3] + room);
+          // the corners of a stroke reach this far; a stroke that does not scale has no size in these units
+          const room = (line * miter) / 2;
+          if (shape.boxes.length) widen(bounds, bounds[0] - room, bounds[1] - room, bounds[2] + room, bounds[3] + room);
           if (still && painted) bounds[4] = 1;
         }
         if (scope !== page) {
@@ -553,6 +605,9 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
             scope.shapes++;
             // a browser skips what is hidden or not directly in the clip path, and a binding can hide what has an id
             if (visible && !id && !bounds[4] && el.parentElement?.localName === 'clipPath') scope.sure++;
+            if (moving) scope.moving.add(scope.shapes);
+            scope.apart += shape.boxes.length * (moving ? scope.boxes.length : scope.moved);
+            if (moving) scope.moved += shape.boxes.length;
             for (const b of shape.boxes) scope.boxes.push([...moved(matrix, b), b[4] < 0 ? -scope.shapes : scope.shapes]);
           }
         }
@@ -570,7 +625,7 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
         }
       }
     }
-    for (let c = el.firstElementChild; c; c = c.nextElementSibling) visit(c, { scope, matrix, uneven, view, font, width, miter, dash, painted, visible, still, used }, bounds);
+    for (let c = el.firstElementChild; c; c = c.nextElementSibling) visit(c, { scope, matrix, uneven, view, font, width, miter, dash, painted, visible, still, used, moving }, bounds);
     if (!used) return;
     const wide = Math.max(0, bounds[2] - bounds[0]);
     const high = Math.max(0, bounds[3] - bounds[1]);
@@ -589,7 +644,7 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
   };
   const none: Bounds = [FAR, FAR, -FAR, -FAR, 0];
   const [w, h] = [box[2] ?? 1, box[3] ?? 1];
-  visit(root, { scope: page, matrix: SAME, uneven: ratio(w * w + h * h, w * h), view: viewOf(w, h), font: 16, width: 1, miter: 4, dash: 0, painted: animated, visible: true, still: false, used: false }, none);
+  visit(root, { scope: page, matrix: SAME, uneven: ratio(w * w + h * h, w * h), view: viewOf(w, h), font: 16, width: 1, miter: 4, dash: 0, painted: animated, visible: true, still: false, used: false, moving: false }, none);
 
   const checks = { left: MAX_CHECKS };
   let joins = 0;
@@ -598,7 +653,7 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
     const sum: Work = [...scope.own];
     if (scope.busy || deep > MAX_REFERENCES_DEEP) return [NaN, 0, 0, 0, 0, 0];
     scope.busy = true;
-    if (scope.kind === 'clipPath' && scope.shapes > 1 && scope.sure <= JOINED_SHAPES) joins += joining(scope.boxes, checks, animated);
+    if (scope.kind === 'clipPath' && scope.shapes > 1 && scope.sure <= JOINED_SHAPES) joins += joining(scope, checks);
     for (const use of scope.uses) {
       const found = scopes.get(use.id);
       // a browser makes a layer for a mask that does not exist too
@@ -627,11 +682,12 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
   const grown = animated ? GROWN : 1;
   const count = all[2] + all[4] * grown;
   const wider = (all[3] * grown) / 1000 + (animated ? DASH_WIDE * all[2] : 0);
-  return { dashes: DASH * count + atMost(wider, DASH_WIDE * count), masks: all[0] + all[5] + LENGTH * all[1] + joins };
+  return { dashes: DASH * count + atMost(wider, DASH_WIDE * count), masks: all[0] + all[5] + LENGTH * all[1] + joins, large: !(largest <= MAX_LARGER && larger <= MAX_LARGER_SUM) };
 }
 
 /** What makes an image too heavy to save, or undefined when it draws in time. */
-export function drawLimit(root: Element, animated = false): ImageDrawLimit | undefined {
-  const { dashes, masks } = drawWork(root, animated);
-  return dashes + masks <= MAX_WORK ? undefined : dashes > masks ? 'too_many_dashes' : 'masks_too_heavy';
+export function drawLimit(root: Element, animation?: unknown): ImageDrawLimit | undefined {
+  const { dashes, masks, large } = drawWork(root, animation);
+  if (dashes + masks <= MAX_WORK) return large ? 'drawn_too_large' : undefined;
+  return dashes > masks ? 'too_many_dashes' : 'masks_too_heavy';
 }

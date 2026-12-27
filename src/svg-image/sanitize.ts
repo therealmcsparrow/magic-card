@@ -320,7 +320,7 @@ export function sanitizeImage(markup: string, options: SanitizeOptions = {}): Sa
   if ('error' in r) return { markup: serializeImage(null), viewBox: '', ids: [], stripped: r.stripped, error: r.error, bytes: r.bytes };
   const out = serializeImage(r.root);
   if (sizeOf(out) > IMAGE_MAX_BYTES) return { markup: serializeImage(null), viewBox: '', ids: [], stripped: r.stripped, error: 'too_large', bytes: sizeOf(out) };
-  const limit = options.save ? drawLimit(r.root, !!options.animation) : undefined;
+  const limit = options.save ? drawLimit(r.root, options.animation) : undefined;
   if (limit) return { markup: serializeImage(null), viewBox: '', ids: [], stripped: r.stripped, error: limit, bytes: r.bytes };
   return { markup: out, viewBox: r.viewBox, ids: r.ids, stripped: r.stripped, bytes: r.bytes };
 }

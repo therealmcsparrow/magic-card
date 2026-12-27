@@ -30,7 +30,7 @@ const obj = (v: unknown): Record<string, unknown> => (typeof v === 'object' && v
 
 /** The reason a drawing that would freeze the page is refused; undefined for any other error. */
 export const drawLimitText = (error: string | undefined): string | undefined =>
-  error === 'too_many_dashes' ? t('image-editor.library.too-many-dashes') : error === 'masks_too_heavy' ? t('image-editor.library.masks-too-heavy') : undefined;
+  error === 'too_many_dashes' ? t('image-editor.library.too-many-dashes') : error === 'masks_too_heavy' ? t('image-editor.library.masks-too-heavy') : error === 'drawn_too_large' ? t('image-editor.library.drawn-too-large') : undefined;
 
 /** The image library's reading of a failure: the size when too large, its reason or the denied word when it refused the markup, `failed` for any other server error. */
 function fault(problem: LibraryProblem, raw?: unknown): ImageError {

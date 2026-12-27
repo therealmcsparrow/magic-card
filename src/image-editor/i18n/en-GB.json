@@ -468,6 +468,11 @@
     "note": "Error when the browser fails to read the chosen file. It tells the user to try the file again or another one.",
     "max": 45
   },
+  "image-editor.library.drawn-too-large": {
+    "text": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+    "note": "Error when an SVG image is saved, opened or imported. Some shapes are hundreds of times larger than the visible image, so drawing them would make the browser hang. Nothing is saved.",
+    "max": 150
+  },
   "image-editor.library.masks-too-heavy": {
     "text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
     "note": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved.",

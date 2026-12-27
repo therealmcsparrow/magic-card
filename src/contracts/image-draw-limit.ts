@@ -1,8 +1,9 @@
 /**
  * Why a drawing is refused although all of it is allowed: drawing it would freeze the page. The same words as the
- * `reason` of an images_save refusal (library_images_contract.py REASON_TOO_MANY_DASHES, REASON_MASKS_TOO_HEAVY).
+ * `reason` of an images_save refusal (library_images_contract.py REASON_TOO_MANY_DASHES, REASON_MASKS_TOO_HEAVY,
+ * REASON_DRAWN_TOO_LARGE).
  */
-export const IMAGE_DRAW_LIMITS = ['too_many_dashes', 'masks_too_heavy'] as const;
+export const IMAGE_DRAW_LIMITS = ['too_many_dashes', 'masks_too_heavy', 'drawn_too_large'] as const;
 export type ImageDrawLimit = (typeof IMAGE_DRAW_LIMITS)[number];
 
 /** The draw limit among the errors of a refused images_save. */

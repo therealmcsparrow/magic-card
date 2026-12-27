@@ -62,7 +62,7 @@ function bindingsOf(kit: ImageTransferKit, index: number, raw: unknown, ids: Rea
 
 /** The reason an image that would freeze the page is refused; undefined for any other error. */
 export const drawLimitText = (error: string | undefined): string | undefined =>
-  error === 'too_many_dashes' ? t('image-transfer.reader.too-many-dashes') : error === 'masks_too_heavy' ? t('image-transfer.reader.masks-too-heavy') : undefined;
+  error === 'too_many_dashes' ? t('image-transfer.reader.too-many-dashes') : error === 'masks_too_heavy' ? t('image-transfer.reader.masks-too-heavy') : error === 'drawn_too_large' ? t('image-transfer.reader.drawn-too-large') : undefined;
 
 /** An image item: the drawing is sanitised by the svg-image api (what it removes is listed), connections are checked. */
 export function readImage(api: Pick<SvgImageApi, 'sanitizeImage'>, kit: ImageTransferKit, index: number, data: unknown, options?: SanitizeOptions): ImageKindResult {

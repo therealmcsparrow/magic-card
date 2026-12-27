@@ -30,6 +30,7 @@ const text: ImageTransfer['text'] = (key, args) => {
       return t('image-transfer.chunk.delete-name-cards-that-use-it-show-that', args as NameArgs);
     case 'too_many_dashes':
     case 'masks_too_heavy':
+    case 'drawn_too_large':
       return drawLimitText(key) ?? '';
     default:
       return t('image-transfer.chunk.duplicated-as-name', args as NameArgs);

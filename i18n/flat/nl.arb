@@ -28977,6 +28977,13 @@
     "x-max-length": 96,
     "x-source-hash": "493a2952"
   },
+  "image-animator.mc-image-animator.drawn-too-large": "Delen van deze afbeelding zijn veel groter getekend dan de afbeelding zelf en kunnen je dashboard laten vastlopen. Maak ze kleiner.",
+  "@image-animator.mc-image-animator.drawn-too-large": {
+    "description": "Error when an SVG image is saved, opened or imported. Some shapes are hundreds of times larger than the visible image, so drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "source_text": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+    "x-max-length": 150,
+    "x-source-hash": "b26e9dc4"
+  },
   "image-animator.mc-image-animator.enter-path-data-for-example-m0-0": "Voer padgegevens in, bijvoorbeeld M0 0 L50 20.",
   "@image-animator.mc-image-animator.enter-path-data-for-example-m0-0": {
     "description": "Error when the path field is empty or holds characters path data cannot have. Max 123 characters.",
@@ -29845,6 +29852,13 @@
     "source_text": "The file could not be read.",
     "x-max-length": 45,
     "x-source-hash": "f60f4735"
+  },
+  "image-editor.library.drawn-too-large": "Delen van deze afbeelding zijn veel groter getekend dan de afbeelding zelf en kunnen je dashboard laten vastlopen. Maak ze kleiner.",
+  "@image-editor.library.drawn-too-large": {
+    "description": "Error when an SVG image is saved, opened or imported. Some shapes are hundreds of times larger than the visible image, so drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "source_text": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+    "x-max-length": 150,
+    "x-source-hash": "b26e9dc4"
   },
   "image-editor.library.masks-too-heavy": "Het tekenen van de maskers en clippaden duurt te lang en kan je dashboard laten vastlopen. Gebruik er minder of maak ze eenvoudiger.",
   "@image-editor.library.masks-too-heavy": {
@@ -31798,6 +31812,13 @@
     "source_text": "Connection {n} is not valid, so it was left out.",
     "x-max-length": 80,
     "x-source-hash": "9c9b580c"
+  },
+  "image-transfer.reader.drawn-too-large": "Delen van deze afbeelding zijn veel groter getekend dan de afbeelding zelf en kunnen je dashboard laten vastlopen. Maak ze kleiner.",
+  "@image-transfer.reader.drawn-too-large": {
+    "description": "Error when an SVG image is saved, opened or imported. Some shapes are hundreds of times larger than the visible image, so drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "source_text": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+    "x-max-length": 150,
+    "x-source-hash": "b26e9dc4"
   },
   "image-transfer.reader.masks-too-heavy": "Het tekenen van de maskers en clippaden duurt te lang en kan je dashboard laten vastlopen. Gebruik er minder of maak ze eenvoudiger.",
   "@image-transfer.reader.masks-too-heavy": {

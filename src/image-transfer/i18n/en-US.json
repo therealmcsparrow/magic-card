@@ -47,6 +47,10 @@
     "text": "Connection {n} is not valid, so it was left out.",
     "hash": "9c9b580c"
   },
+  "image-transfer.reader.drawn-too-large": {
+    "text": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+    "hash": "b26e9dc4"
+  },
   "image-transfer.reader.masks-too-heavy": {
     "text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
     "hash": "4f4ef2d5"

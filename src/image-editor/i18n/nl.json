@@ -323,6 +323,10 @@
     "text": "Het bestand kon niet worden gelezen.",
     "hash": "f60f4735"
   },
+  "image-editor.library.drawn-too-large": {
+    "text": "Delen van deze afbeelding zijn veel groter getekend dan de afbeelding zelf en kunnen je dashboard laten vastlopen. Maak ze kleiner.",
+    "hash": "b26e9dc4"
+  },
   "image-editor.library.masks-too-heavy": {
     "text": "Het tekenen van de maskers en clippaden duurt te lang en kan je dashboard laten vastlopen. Gebruik er minder of maak ze eenvoudiger.",
     "hash": "4f4ef2d5"

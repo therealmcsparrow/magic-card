@@ -465,7 +465,7 @@ export interface ImageTransferHass {
  * image", view "View {name}", duplicate "Duplicate {name}", copy_label "Name for the copy of {name}", copy_name
  * "{name} copy", create_copy "Create copy", delete_confirm "Delete {name}?", and why an image that would freeze the page is refused.
  */
-export const IMAGE_TRANSFER_TEXT = ['export_all', 'new', 'view', 'duplicate', 'copy_label', 'copy_name', 'create_copy', 'delete_confirm', 'duplicated', 'too_many_dashes', 'masks_too_heavy'] as const;
+export const IMAGE_TRANSFER_TEXT = ['export_all', 'new', 'view', 'duplicate', 'copy_label', 'copy_name', 'create_copy', 'delete_confirm', 'duplicated', 'too_many_dashes', 'masks_too_heavy', 'drawn_too_large'] as const;
 export type ImageTransferText = (typeof IMAGE_TRANSFER_TEXT)[number];
 
 /** What createImageTransfer returns: the image side of <mc-transfer-panel> and <mc-library-view>. */

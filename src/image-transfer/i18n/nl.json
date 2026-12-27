@@ -47,6 +47,10 @@
     "text": "Koppeling {n} is niet geldig, dus is weggelaten.",
     "hash": "9c9b580c"
   },
+  "image-transfer.reader.drawn-too-large": {
+    "text": "Delen van deze afbeelding zijn veel groter getekend dan de afbeelding zelf en kunnen je dashboard laten vastlopen. Maak ze kleiner.",
+    "hash": "b26e9dc4"
+  },
   "image-transfer.reader.masks-too-heavy": {
     "text": "Het tekenen van de maskers en clippaden duurt te lang en kan je dashboard laten vastlopen. Gebruik er minder of maak ze eenvoudiger.",
     "hash": "4f4ef2d5"

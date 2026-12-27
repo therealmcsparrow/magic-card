@@ -141,7 +141,8 @@ If a save fails, the Save window shows the reason in words and stays open, so yo
 - **Too big to save: 270 KiB of 256 KiB.** The drawing is over the limit. Simplify it, then save again.
 - **The library does not accept the text "javascript:", in the layer "Title". Change it, then save again.** The library refuses some words in text layers. The Save window names the word and, where it can find it, the layer.
 - **The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.** The drawing has too many dashes. Change the dashes of its lines, then save again.
-- **The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.** Simplify the masks and clip paths, or remove some. Both messages are explained in [Images that are too heavy to draw](README.md#images-that-are-too-heavy-to-draw).
+- **The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.** Simplify the masks and clip paths, or remove some.
+- **Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.** Look for a shape or group with a very large scale. All three messages are explained in [Images that are too heavy to draw](README.md#images-that-are-too-heavy-to-draw).
 - **This image was changed somewhere else.** Choose Save as a copy to keep your work, or Reload to see the other version.
 - **You can look at this image but not change it. Ask an administrator.** Your account is view-only.
 - **The library refused this image: {reason}.** The library gave a reason. If it gave none, the editor says "The library refused this image. Use Export file to keep a copy."

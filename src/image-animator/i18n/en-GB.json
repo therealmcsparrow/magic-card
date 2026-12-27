@@ -433,6 +433,11 @@
     "note": "Question shown when the user closes the animator with edits to an uploaded drawing that was never saved.",
     "max": 96
   },
+  "image-animator.mc-image-animator.drawn-too-large": {
+    "text": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+    "note": "Error when an SVG image is saved, opened or imported. Some shapes are hundreds of times larger than the visible image, so drawing them would make the browser hang. Nothing is saved.",
+    "max": 150
+  },
   "image-animator.mc-image-animator.enter-path-data-for-example-m0-0": {
     "text": "Enter path data, for example M0 0 L50 20.",
     "note": "Error when the path field is empty or holds characters path data cannot have.",

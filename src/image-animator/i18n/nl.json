@@ -311,6 +311,10 @@
     "text": "Deze afbeelding en je wijzigingen weggooien? Ze staat nog niet in de bibliotheek.",
     "hash": "493a2952"
   },
+  "image-animator.mc-image-animator.drawn-too-large": {
+    "text": "Delen van deze afbeelding zijn veel groter getekend dan de afbeelding zelf en kunnen je dashboard laten vastlopen. Maak ze kleiner.",
+    "hash": "b26e9dc4"
+  },
   "image-animator.mc-image-animator.enter-path-data-for-example-m0-0": {
     "text": "Voer padgegevens in, bijvoorbeeld M0 0 L50 20.",
     "hash": "3f998515"

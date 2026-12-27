@@ -69,7 +69,7 @@ export async function readCaps(hass: LibraryHass): Promise<Caps | undefined> {
 
 /** The reason a sanitiser error is shown as. */
 export function reasonOf(error: NonNullable<SanitizedImage['error']>): FailReason {
-  return error === 'too_large' || error === 'too_many_dashes' || error === 'masks_too_heavy' ? error : error === 'unsafe_markup' || error === 'too_complex' ? 'unsafe_markup' : 'not_svg';
+  return error === 'too_large' || error === 'too_many_dashes' || error === 'masks_too_heavy' || error === 'drawn_too_large' ? error : error === 'unsafe_markup' || error === 'too_complex' ? 'unsafe_markup' : 'not_svg';
 }
 
 /** Bytes a record counts against the cap: the svg plus the compact JSON of its bindings and animation (each left out when empty). */

@@ -651,6 +651,8 @@ export class McImageAnimator extends LitElement {
         return t('image-animator.mc-image-animator.too-many-dashes');
       case 'masks_too_heavy':
         return t('image-animator.mc-image-animator.masks-too-heavy');
+      case 'drawn_too_large':
+        return t('image-animator.mc-image-animator.drawn-too-large');
       case 'needs_utils':
         return t('image-animator.mc-image-animator.animating-needs-a-newer-magic-card-utils');
       case 'invalid_animation':
