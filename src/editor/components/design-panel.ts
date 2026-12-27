@@ -30,6 +30,7 @@ import { rovingTarget } from '../../ui-kit/controllers/roving-focus';
 import { DirectionController, readDirection } from '../../ui-kit/controllers/direction';
 import { inlineSides } from '../../ui-kit/css/rtl';
 import { entityStateColor } from '../../utils/entity-color';
+import { designToCopy } from '../state/template-sync';
 import { PasteMode, copyDesign, designUpdates, pastedDesign, readDesignClipboard } from '../../utils/design-clipboard';
 
 import './color-picker';
@@ -312,6 +313,8 @@ export class DesignPanel extends LitElement {
   @property({ attribute: false }) hass?: HomeAssistant;
   @property({ attribute: false }) onChange!: (updates: Record<string, unknown>) => void;
   @property({ type: Boolean }) hasTemplate = false;
+  /** The item is on a card linked to a template: also set where there are no sync marks per field (hasTemplate). */
+  @property({ type: Boolean }) linked = false;
   @property({ attribute: false }) notSynced: string[] = [];
   @property({ type: String }) moduleEntity = '';
   /** What this design applies to, for the Custom CSS hint ("Applied to this module only"). */
@@ -753,7 +756,7 @@ export class DesignPanel extends LitElement {
   }
 
   private _copyDesign(): void {
-    copyDesign(this.design);
+    copyDesign(designToCopy(this.design, this.linked));
     this._announce(t('card-editor.design-panel.design-copied'));
   }
 

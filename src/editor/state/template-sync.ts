@@ -1,4 +1,4 @@
-import type { MagicCardConfig, CardModule } from '../../types';
+import type { MagicCardConfig, CardModule, DesignConfig } from '../../types';
 import { deepClone } from '../../utils/deep-merge';
 import { HA_INSTANCE_KEYS, SLIDER_OWN_KEYS } from '../../services/template-merge';
 import { animationDocList } from '../../utils/custom-animations';
@@ -48,6 +48,10 @@ export function dropNotSynced<T>(item: T): T {
   for (const key of ['rows', 'columns', 'tabs', 'modules']) if (Array.isArray(rec[key])) rec[key].forEach(dropNotSynced);
   return item;
 }
+
+/** The design to copy from an item: from a linked card without the empty colours, which would clear those of another item. */
+export const designToCopy = (design: DesignConfig | undefined, linked: boolean): DesignConfig | undefined =>
+  linked ? dropNotSynced(deepClone({ design })).design : design;
 
 export interface NotSyncedEntry { location: string; paths: string[] }
 

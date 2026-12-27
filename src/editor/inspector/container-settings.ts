@@ -369,7 +369,7 @@ export function renderNestedColumnGeneral(at: SlotOwner, slot: number, mod: RowM
 
 export function renderNestedColumnDesign(at: SlotOwner, slot: number, mod: RowModuleConfig, sm: EditorStateManager, hass?: HomeAssistant): TemplateResult {
   const col = (mod.columns?.[slot] ?? { modules: [] }) as ColumnConfig;
-  return renderDesign('column', col.design || {}, hass, (updates) => {
+  return renderDesign('column', col.design || {}, sm, hass, (updates) => {
     // the row module's column list is the template override, not the column's own not_synced
     const { design } = designEdit({ ...col, not_synced: ['design'] }, updates, sm);
     sm.updateNestedColumn(at.row, at.col, at.module, at.child, slot, { design });
@@ -406,10 +406,11 @@ export function renderTabGeneral(at: SlotOwner, slot: number, mod: TabsModuleCon
 function renderDesign(
   target: 'row' | 'column',
   design: DesignConfig,
+  sm: EditorStateManager,
   hass: HomeAssistant | undefined,
   onChange: (u: Record<string, unknown>) => void,
 ): TemplateResult {
-  return html`<mc-design-panel .design=${design} .hass=${hass} .target=${target} .onChange=${onChange}></mc-design-panel>`;
+  return html`<mc-design-panel .design=${design} .hass=${hass} .target=${target} .linked=${!!sm.getConfig().template} .onChange=${onChange}></mc-design-panel>`;
 }
 
 /**
@@ -435,11 +436,11 @@ function designEdit<T extends RowConfig | ColumnConfig>(item: T, updates: Record
 }
 
 export function renderRowDesign(ri: number, row: RowConfig, sm: EditorStateManager, hass?: HomeAssistant): TemplateResult {
-  return renderDesign('row', row.design || {}, hass, (updates) => sm.updateRow(ri, designEdit(row, updates, sm)));
+  return renderDesign('row', row.design || {}, sm, hass, (updates) => sm.updateRow(ri, designEdit(row, updates, sm)));
 }
 
 export function renderColumnDesign(ri: number, ci: number, col: ColumnConfig, sm: EditorStateManager, hass?: HomeAssistant): TemplateResult {
-  return renderDesign('column', col.design || {}, hass, (updates) => sm.updateColumn(ri, ci, designEdit(col, updates, sm)));
+  return renderDesign('column', col.design || {}, sm, hass, (updates) => sm.updateColumn(ri, ci, designEdit(col, updates, sm)));
 }
 
 function renderDisplayConditions(
