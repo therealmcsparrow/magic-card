@@ -146,11 +146,16 @@ export class SliderLookHost extends LitElement {
     if (focus) void this.updateComplete.then(() => this.renderRoot.querySelector<HTMLElement>('.skeleton')?.focus());
   }
 
-  /** This slider in the linked template; only a module that the template is merged into by itself has a `template` here. */
+  /**
+   * This slider in the linked template, when the card merges the two: not inside a layout (it has no `template` here),
+   * nor in a column whose whole module list is the card's own.
+   */
   private _templateModule(): SliderModuleConfig | undefined {
     const id = this.config?.id;
-    const rows = this.template && id ? cardStateOf(this)?.getState().templateConfig?.rows : undefined;
-    for (const row of rows ?? [])
+    const card = this.template && id ? cardStateOf(this) : undefined;
+    const own = card?.getConfig().rows?.some((r) => r.columns?.some((c) => c.not_synced?.includes('modules') && c.modules?.some((m) => m.id === id)));
+    if (own) return undefined;
+    for (const row of card?.getState().templateConfig?.rows ?? [])
       for (const col of row.columns ?? [])
         for (const m of col.modules ?? []) if (m.id === id && m.type === 'slider') return m as SliderModuleConfig;
     return undefined;
