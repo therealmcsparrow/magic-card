@@ -231,7 +231,7 @@ export class ValueBgEditor extends LitElement {
         html`<mc-color-picker
           .value=${v.color || ''}
           .label=${fill ? t('card-editor.value-bg-editor.fill-colour') : t('card-editor.value-bg-editor.line-colour')}
-          .allowEntity=${!!entity}
+          .allowEntity=${!!entity || 'none'}
           .entityColor=${entityStateColor(stateObj) ?? 'currentColor'}
           .gradient=${fill ? 'css' : ''}
           @value-changed=${(e: CustomEvent) => this._set({ color: e.detail.value })}

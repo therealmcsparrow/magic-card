@@ -217,7 +217,7 @@ function color(h: LookListHost, key: string, label: string): TemplateResult {
     h,
     key,
     label,
-    html`<mc-color-picker id=${`sl-${key}`} .value=${v} .label=${label} .allowEntity=${entity} .allowAttribute=${entity} .entityColor=${entityStateColor(stateOf(h)) ?? 'currentColor'} .entityAttributes=${stateOf(h)?.attributes} @value-changed=${(e: CustomEvent<{ value: string }>) => set(h, { [key]: e.detail.value || undefined })}></mc-color-picker>`,
+    html`<mc-color-picker id=${`sl-${key}`} .value=${v} .label=${label} .allowEntity=${entity || 'none'} .allowAttribute=${entity} .entityColor=${entityStateColor(stateOf(h)) ?? 'currentColor'} .entityAttributes=${stateOf(h)?.attributes} @value-changed=${(e: CustomEvent<{ value: string }>) => set(h, { [key]: e.detail.value || undefined })}></mc-color-picker>`,
   );
 }
 

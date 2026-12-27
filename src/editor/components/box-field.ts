@@ -3,6 +3,7 @@ import { customElement, property, state } from 'lit/decorators.js';
 import { DesignConfig } from '../../types';
 import { editorSystem } from '../../css/editor-stack';
 import './unit-field';
+import type { EntityOffer } from './color-picker';
 import './color-picker';
 import { t, m, type MessageIndex } from '../i18n';
 
@@ -134,8 +135,8 @@ export class BoxField extends LitElement {
   @property({ attribute: false }) options: Array<{ value: string; label: string }> = [];
   /** Shorthand mode: what the empty sides take from the design below this one. */
   @property({ type: String }) inherited = '';
-  /** A colour cell offers the entity's colour (`entity`, `entity N%`). */
-  @property({ type: Boolean }) entity = false;
+  /** A colour cell offers the entity's colour (`entity`, `entity N%`); see `allowEntity` of the colour picker. */
+  @property({ type: Boolean }) entity: EntityOffer = false;
   @property({ type: String }) entityColor = '';
 
   @state() private _linked = false;

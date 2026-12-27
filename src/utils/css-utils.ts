@@ -76,8 +76,8 @@ const TAB_BORDER_KEYS = ['border_width', 'border_style', 'border_color'];
  * chunk with the tabs view, which provides this function when it installs; a hover rule built before that has no button
  * border, and the card renders again once the chunk is ready.
  */
-let tabHoverBorder: ((hover: unknown) => string) | undefined;
-export const provideTabHoverBorder = (fn: ((hover: unknown) => string) | undefined): void => {
+let tabHoverBorder: ((hover: unknown, entityColor?: string) => string) | undefined;
+export const provideTabHoverBorder = (fn: typeof tabHoverBorder): void => {
   tabHoverBorder = fn;
 };
 
@@ -285,6 +285,8 @@ export interface HoverTarget {
   parts?: Partial<DesignConfig>;
   /** A tabs module: its Typography keys go to the tab bar, so the tab buttons take them. */
   tabs?: boolean;
+  /** The colour of the module's entity, when its design uses one. */
+  color?: string;
 }
 
 const important = (d: string) => (/!important\s*$/i.test(d) ? d : `${d} !important`);
@@ -306,7 +308,7 @@ export function hoverParts(id: string, hover: Partial<DesignConfig> | undefined,
   const bar = target.tabs ? list(tabTypeStyle(hover)) : [];
   const h = (resolveEntityColors(designNumbersToCss(hover as DesignConfig)) || {}) as Record<string, unknown>;
   // the Border width, style and colour of a tabs module draw on its tab buttons, rebuilt by the tab look's own parsers
-  const buttons = target.tabs && tabHoverBorder ? list(tabHoverBorder(hover)) : [];
+  const buttons = target.tabs && tabHoverBorder ? list(tabHoverBorder(hover, target.color)) : [];
   if (!decls.length && !bar.length && !buttons.length) return [];
   const sel = `[data-mc-hover="${id.replace(/["\\]/g, '\\$&')}"]:hover`;
   const color = nonEmpty(h.border_color) && hoverSafe(nonEmpty(h.border_color)!.replace(/;/g, ''));

@@ -33,6 +33,7 @@ import { entityStateColor } from '../../utils/entity-color';
 import { designToCopy } from '../state/template-sync';
 import { PasteMode, copyDesign, designUpdates, pastedDesign, readDesignClipboard } from '../../utils/design-clipboard';
 
+import type { EntityOffer } from './color-picker';
 import './color-picker';
 import './unit-field';
 import './box-field';
@@ -353,14 +354,14 @@ export class DesignPanel extends LitElement {
   @state() private _clipStatus = '';
   private _clipTimer?: number;
 
-  /** Colour fields offer the entity's state colour only for a module with an entity. */
-  private get _allowEntityColor(): boolean {
-    return this.target === 'module' && !!this.moduleEntity;
+  /** Colour fields offer the entity's state colour for a module, when it has an entity. */
+  private get _allowEntityColor(): EntityOffer {
+    return this.target === 'module' && (!!this.moduleEntity || 'none');
   }
 
   /** The module entity's live state colour, for the swatch of an `entity` colour value. */
   private get _entityColor(): string {
-    if (!this._allowEntityColor) return '';
+    if (this._allowEntityColor !== true) return '';
     return entityStateColor(this.hass?.states?.[this.moduleEntity]) ?? 'currentColor';
   }
 
@@ -1117,7 +1118,7 @@ export class DesignPanel extends LitElement {
               data-key=${p.key}
               .value=${value}
               .label=${lt(p.label)}
-              .allowEntity=${this._allowEntityColor && !p.baseOnly}
+              .allowEntity=${!p.baseOnly && this._allowEntityColor}
               .entityColor=${this._entityColor}
               .gradient=${(p.key === 'background_color' && !bgBlock) || (p.key === 'color' && this.target === 'module' && TEXT_GRADIENT_MODULES.includes(this.moduleType)) ? 'css' : ''}
               .gradientNote=${p.key === 'color' ? t('card-editor.design-panel.text-uses-this-gradient-as-its-fill') : ''}

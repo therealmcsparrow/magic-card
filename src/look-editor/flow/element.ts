@@ -363,8 +363,8 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
         data-key=${key}
         .value=${(this._f[key] as string | undefined) ?? ''}
         .label=${label}
-        .allowEntity=${entity}
-        .entityColor=${entity ? this.entityColor ?? '' : ''}
+        .allowEntity=${entity && (this.entityColor !== undefined || 'none')}
+        .entityColor=${this.entityColor ?? ''}
         @value-changed=${(e: CustomEvent<{ value: string }>) => this._edit({ [key]: e.detail.value })}
       ></mc-color-picker>`,
     );
@@ -451,6 +451,7 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
                 min: 0,
                 max: 100,
                 help: t('look-editor.element.the-line-takes-the-colour-of-the-range'),
+                entity: { color: this.entityColor === undefined ? undefined : this.entityColor || 'currentColor' },
               })}
             </div>
             ${this.flow.entity ? nothing : html`<p class="help">${t('look-editor.element.pick-a-sensor-or-device-first-the-colour')}</p>`}`
@@ -566,7 +567,7 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
       'line',
       t('look-editor.element.line'),
       t('look-editor.element.n-px', { n: f.width ?? dw }),
-      html`${this._colour('idle_color', t('look-editor.element.idle-colour'))}
+      html`${this._colour('idle_color', t('look-editor.element.idle-colour'), true)}
         <div class="two">${this._num('width', t('look-editor.element.width-px'), dw, 0.5, 40, { step: 0.5 })}${this._num('glow', t('look-editor.element.glow-px'), dg, 0, 30)}</div>
         ${this._switch('scale_width', t('look-editor.element.scale-width'), true, t('look-editor.element.up-to-twice-the-width-at-max'))}`,
     );

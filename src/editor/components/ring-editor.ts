@@ -7,6 +7,7 @@ import { renderColorRangesField } from './color-ranges-field';
 import { fieldReset } from './field-reset';
 import { isTimer } from '../../utils/timer';
 
+import type { EntityOffer } from './color-picker';
 import './color-picker';
 import './unit-field';
 import './entity-picker';
@@ -95,7 +96,7 @@ export class RingEditor extends LitElement {
   @property({ type: Boolean }) requireEntity = false;
   /** The card: ha-card clips its edge, so there is no Outside position (drawn Inside). */
   @property({ type: Boolean }) clipped = false;
-  @property({ type: Boolean }) allowEntityColor = false;
+  @property({ type: Boolean }) allowEntityColor: EntityOffer = false;
   @property({ type: String }) entityColor = '';
   @property({ attribute: false }) onChange?: (ring: RingConfig | undefined) => void;
   /** Min / Max switched to Entity before an entity is picked (nothing to store yet). */
@@ -311,7 +312,7 @@ export class RingEditor extends LitElement {
         min: timer ? 0 : bound(r.min, RING_DEFAULTS.min),
         max: timer ? 100 : bound(r.max, RING_DEFAULTS.max),
         help: timer ? t('card-editor.ring-editor.ring-colour-from-this-remaining-up') : t('card-editor.ring-editor.ring-colour-from-this-value-up-overrides'),
-        entity: this.allowEntityColor ? { color: this.entityColor || 'currentColor' } : undefined,
+        entity: this.allowEntityColor ? { color: this.allowEntityColor === true ? this.entityColor || 'currentColor' : undefined } : undefined,
       })}
     `;
   }

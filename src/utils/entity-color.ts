@@ -124,6 +124,8 @@ export function entityColorCss(value: unknown): string | undefined {
 }
 
 let mixOk: boolean | undefined;
+/** Whether the browser knows color-mix(). Asked with plain colours: a value that holds var() counts as supported whatever is in it. */
+export const canMix = (): boolean => (mixOk ??= typeof CSS !== 'undefined' && !!CSS.supports?.('color', 'color-mix(in srgb, red 50%, red)'));
 
 /**
  * CSS for an entity colour value (`entity`, `entity N%`, `entity.<attr>`, `entity.<attr> N%`) of
@@ -141,8 +143,7 @@ export function entityPaint(
   const rgb = m[1] ? attrRgb(stateObj.attributes, m[1]) : state?.match(/^rgb\((\d+), (\d+), (\d+)\)$/)?.slice(1);
   if (rgb) return op >= 100 ? `rgb(${rgb.join(', ')})` : `rgba(${rgb.join(', ')}, ${+(op / 100).toFixed(2)})`;
   if (!state || op >= 100) return state;
-  mixOk ??= typeof CSS !== 'undefined' && !!CSS.supports?.('color', 'color-mix(in srgb, red 50%, red)');
-  return mixOk ? `color-mix(in srgb, ${state} ${+op.toFixed(2)}%, transparent)` : state;
+  return canMix() ? `color-mix(in srgb, ${state} ${+op.toFixed(2)}%, transparent)` : state;
 }
 
 /** `c` with the entity colour values of `keys` replaced by their CSS (unset when `css` gives none); the same object without any. */

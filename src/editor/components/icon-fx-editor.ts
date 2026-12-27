@@ -184,8 +184,8 @@ export class IconFxEditor extends LitElement {
 
   @property({ attribute: false }) hass?: HomeAssistant;
   @property({ attribute: false }) fx?: IconFxConfig;
-  /** The module's entity: default value source, Auto device animation, state icons, entity colours. */
-  @property({ type: String }) entity = '';
+  /** The module's entity: default value source, Auto device animation, state icons, entity colours. Undefined: its icons are drawn without one. */
+  @property({ type: String }) entity?: string = '';
   /** The icon the module draws (for the "no shape" hint); `svg` = the custom SVG. */
   @property({ type: String }) icon = '';
   /** The module's own `icon` value (what Custom SVG off restores). */
@@ -481,13 +481,12 @@ export class IconFxEditor extends LitElement {
   }
 
   private _color(key: string, label: string, value: string | undefined, onSet: (v: string | undefined) => void): TemplateResult {
-    const allow = !!this.entity;
     return html`<mc-color-picker
       data-key=${key}
       .value=${value || ''}
       .label=${label}
-      .allowEntity=${allow}
-      .entityColor=${allow ? entityStateColor(this._stateObj) ?? 'currentColor' : ''}
+      .allowEntity=${this.entity !== undefined && (!!this.entity || 'none')}
+      .entityColor=${this.entity ? entityStateColor(this._stateObj) ?? 'currentColor' : ''}
       @value-changed=${(e: CustomEvent) => onSet(e.detail.value || undefined)}
     ></mc-color-picker>`;
   }
@@ -624,7 +623,7 @@ export class IconFxEditor extends LitElement {
             ${!entity
               ? html`<p class="help">${t('card-editor.icon-fx-editor.pick-an-entity-a-fill-without-a-value')}</p>`
               : !f!.entity
-                ? html`<p class="help">${t("card-editor.icon-fx-editor.empty-the-module-s-entity-entity", { entity: this.entity })}</p>`
+                ? html`<p class="help">${t("card-editor.icon-fx-editor.empty-the-module-s-entity-entity", { entity })}</p>`
                 : nothing}
             ${attrs.length
               ? this._field(
@@ -866,7 +865,7 @@ export function renderIconFxEditor<T extends IconFxKeys & { icon?: string }>(
   return html`<mc-icon-fx-editor
     .hass=${hass}
     .fx=${c.icon_fx}
-    .entity=${opts.entity ?? ''}
+    .entity=${'entity' in opts ? opts.entity ?? '' : undefined}
     .icon=${opts.icon ?? c.icon ?? ''}
     .moduleIcon=${c.icon ?? ''}
     .iconOn=${c.icon_on ?? ''}

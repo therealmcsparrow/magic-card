@@ -1,4 +1,4 @@
-import { entityColorCss, isEntityColor } from './entity-color';
+import { canMix, entityColorCss, isEntityColor } from './entity-color';
 import { cssLengths, safeColor, str } from './safe-css';
 
 /** Border sides or corners, and the longest list of colours or style words. */
@@ -72,17 +72,15 @@ export function styles(v: unknown): string | undefined {
   return parts.length <= SIDES && parts.every((w) => BORDER_STYLE.test(w)) ? parts.join(' ') : undefined;
 }
 
-/** An entity colour as the property the card sets on the module; the opacity only where the browser can mix colours. */
-const hoverEntity: EntityCss = (v) => {
-  const c = entityColorCss(v);
-  return c && !c.startsWith('var(') && !(typeof CSS !== 'undefined' && CSS.supports?.('color', c)) ? entityColorCss('entity') : c;
-};
-
-/** The hover Border width, style and colour of a tabs module as declarations for its tab buttons; each value passes the checks of tab_border_*. */
-export function tabBorderStyle(d: unknown): string {
+/**
+ * The hover Border width, style and colour of a tabs module as declarations for its tab buttons; each value passes the checks
+ * of tab_border_*. An entity colour reads the property the card sets on the module, with its opacity only where the browser
+ * can mix colours; without `entityColor`, the colour the entity has now, it counts as not set.
+ */
+export function tabBorderStyle(d: unknown, entityColor?: string): string {
   const r = d && typeof d === 'object' && !Array.isArray(d) ? (d as Record<string, unknown>) : {};
   const width = length(r.border_width, 4, 32, false);
   const style = styles(r.border_style) ?? (width ? 'solid' : undefined);
-  const color = colours(r.border_color, hoverEntity);
+  const color = colours(r.border_color, (v) => (entityColor ? entityColorCss(canMix() ? v : 'entity') : undefined));
   return [width && `border-width: ${width}`, style && `border-style: ${style}`, color && `border-color: ${color}`].filter(Boolean).join('; ');
 }

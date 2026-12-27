@@ -299,8 +299,8 @@ function renderGradient(h: EditorHost, layer: BackgroundLayerConfig, i: number):
 
 /** The colour field of a colour or pattern layer; `entity` is the layer's own entity, else the card's. */
 function layerColour(h: EditorHost, layer: BackgroundLayerConfig, i: number, label: string): TemplateResult {
-  const option = entityOption({ entity: layer.entity || h.cardEntity } as CardModule, h.hass);
-  return html`<mc-color-picker .value=${layer.color ?? ''} .label=${label} .allowEntity=${!!option} .entityColor=${option?.color ?? ''} @value-changed=${(e: CustomEvent) => h.patch(i, { color: String(e.detail.value) || undefined })}></mc-color-picker>`;
+  const { color } = entityOption({ entity: layer.entity || h.cardEntity } as CardModule, h.hass);
+  return html`<mc-color-picker .value=${layer.color ?? ''} .label=${label} .allowEntity=${!!color || 'none'} .entityColor=${color ?? ''} @value-changed=${(e: CustomEvent) => h.patch(i, { color: String(e.detail.value) || undefined })}></mc-color-picker>`;
 }
 
 function renderPattern(h: EditorHost, layer: BackgroundLayerConfig, i: number): TemplateResult {

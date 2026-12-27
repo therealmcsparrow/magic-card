@@ -95,6 +95,6 @@ describe('design panel Border colour', () => {
     expect((await field('module', 'light.x'))?.entity).toBe(true);
   });
   it('not without an entity', async () => {
-    expect((await field('module', ''))?.entity).toBe(false);
+    expect((await field('module', ''))?.entity).toBe('none');
   });
 });

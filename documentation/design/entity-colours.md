@@ -52,10 +52,12 @@ On a module with an entity, colour fields have a palette button, "Use the entity
 
 The button is on the colour fields in the Design tab and on the module's own colour fields in the General tab. An entity that the module takes from the card or from the layout around it counts too.
 
-When the entity is removed later, the field shows "Entity colour (no entity)" and the value stays in the card. Choose an entity again and the colour comes back. To drop the value instead, press the palette button.
+When the entity is removed later, the field shows "Entity colour (no entity)" and the value stays in the card. The colour comes back as soon as the element has an entity with a state colour again, so not with a sensor. To drop the value instead, press the palette button.
 
-Rows, columns and the card have no entity of their own, so their colour fields don't show the button. Typed in YAML, `entity` there falls back to the text colour. A colour or pattern layer of the card backdrop is the exception: it shows the button when the layer or the card has an entity.
+Rows, columns and the card have no entity of their own, so their colour fields don't show the button. Typed in YAML, `entity` there falls back to the text colour, and the field shows the word as text you can change. A colour or pattern layer of the card backdrop is the exception: it shows the button when the layer or the card has an entity.
+
+On a flow the button is on Colour, Line end colour, Idle colour, Shape colour and the colours by value. It takes the entity of the flow, or else the entity of the module the flow starts from.
 
 ## The older `use_entity_color` key
 
-Icon, button and slider modules used to have a separate switch for this, stored as `use_entity_color: true`. Cards with that key look the same as before. The editor shows it as the entity colour in the Icon colour or Slider colour field, and takes the key out when you pick another colour there. There is one exception: when the entity's type has no state colour, such as a sensor, and the module has a stored colour, the field shows that colour, as the card does. In a card linked to a template, picking another colour writes `use_entity_color: false`, because the template would otherwise turn it on again.
+Icon, button and slider modules used to have a separate switch for this, stored as `use_entity_color: true`. Cards with that key look the same as before. The editor shows it as the entity colour in the Icon colour or Slider colour field, and takes the key out when you pick another colour there. There is one exception: when the entity's type has no state colour, such as a sensor, and the module has a stored colour, the field shows that colour, as the card does. In a card linked to a template, picking another colour writes `use_entity_color: false`, because the template would otherwise turn it on again. Applying a look that has an icon or slider colour takes the key out in the same way, so the module shows the colour of the look.

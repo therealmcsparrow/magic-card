@@ -38,6 +38,9 @@ interface HSVA {
   a: number;
 }
 
+/** What a colour field does with an entity colour; see `allowEntity`. */
+export type EntityOffer = boolean | 'none';
+
 @customElement('mc-color-picker')
 export class ColorPicker extends LitElement {
   static styles = [
@@ -74,8 +77,12 @@ export class ColorPicker extends LitElement {
   @property({ type: String }) label = '';
   /** What an empty field shows: the colour it takes from the design below (a dimmed swatch and the text). */
   @property({ type: String }) placeholder = '';
-  /** Offer the "Entity color" toggle (a module design with an entity): the value becomes `entity` / `entity N%`. */
-  @property({ type: Boolean }) allowEntity = false;
+  /**
+   * The "Entity colour" toggle, which makes the value `entity` / `entity N%`. `true`: there is an entity to take the colour
+   * from. `none`: the field takes an entity colour, but there is no entity now; a stored one is named and kept. `false`: the
+   * field never takes one, so its value is plain text.
+   */
+  @property({ type: Boolean }) allowEntity: EntityOffer = false;
   /** The entity's live state colour (CSS), shown in the swatch while the entity colour is used. */
   @property({ type: String }) entityColor = '';
   /** With allowEntity: also offer a colour read from an attribute of the entity (`entity.<attr>`, contract entity-colour 1.0.0). */
@@ -395,7 +402,7 @@ export class ColorPicker extends LitElement {
   }
 
   private _renderEntityToggle(on: boolean): TemplateResult | typeof nothing {
-    if (!this.allowEntity && !on) return nothing;
+    if (this.allowEntity !== true && !on) return nothing;
     return html`<button
       type="button"
       class="icon-btn entity-toggle"
@@ -447,7 +454,7 @@ export class ColorPicker extends LitElement {
 
   /** The name of an entity colour value; it says so when there is no entity to take the colour from. */
   private get _entityText(): string {
-    return this.allowEntity ? t('card-editor.color-picker.entity-colour') : t('card-editor.color-picker.entity-colour-no-entity');
+    return this.allowEntity === 'none' ? t('card-editor.color-picker.entity-colour-no-entity') : t('card-editor.color-picker.entity-colour');
   }
 
   /** A stored entity colour while the field has no entity: named, kept as it is, and cleared with the palette button. */
@@ -525,10 +532,10 @@ export class ColorPicker extends LitElement {
   }
 
   protected render(): TemplateResult {
-    const entity = this.allowEntity ? this._entityValue() : undefined;
+    const entity = this.allowEntity === true ? this._entityValue() : undefined;
     const g = this.gradient ? editableGradient(this.value, this.gradient === 'css') : undefined;
     const custom = !!this.gradient && !g && /gradient\(/i.test(this.value);
-    const orphan = !this.allowEntity && ENTITY_PAINT_RE.test(this.value.trim());
+    const orphan = this.allowEntity === 'none' && ENTITY_PAINT_RE.test(this.value.trim());
     const body = entity ? this._renderEntity(entity.opacity, entity.attr) : orphan ? this._renderNoEntity() : g ? this._renderGradient(g) : this._renderSolid();
     return html`
       ${this.gradient ? this._renderMode(g) : nothing}
@@ -550,8 +557,10 @@ export class ColorPicker extends LitElement {
 
   private _renderSolid(): TemplateResult {
     const hinted = !this.value && !!this.placeholder;
-    const entityHint = hinted && ENTITY_PAINT_RE.test(this.placeholder.trim());
-    const displayColor = entityHint ? this.entityColor || 'transparent' : this.value || this.placeholder || 'transparent';
+    const below = hinted && this.allowEntity ? this.placeholder.trim().match(ENTITY_PAINT_RE) : null;
+    const displayColor = below ? this.entityColor || 'transparent' : this.value || this.placeholder || 'transparent';
+    // the swatch of a hint is drawn at half strength
+    const strength = below?.[2] ? `; opacity: ${Math.min(100, Number(below[2])) / 200}` : '';
     const name = this.label || t('card-editor.color-picker.colour');
 
     return html`
@@ -563,14 +572,14 @@ export class ColorPicker extends LitElement {
           title=${t('card-editor.color-picker.open-colour-picker')}
           @click=${this._openModal}
         >
-          <span class="swatch-fill" data-hint=${hinted ? '' : nothing}><span style="background: ${displayColor}"></span></span>
+          <span class="swatch-fill" data-hint=${hinted ? '' : nothing}><span style="background: ${displayColor}${strength}"></span></span>
         </button>
         <input
           class="input mono"
           type="text"
           spellcheck="false"
           .value=${this.value || ''}
-          placeholder=${entityHint ? this._entityText : this.placeholder || '#rrggbb or var(--name)'}
+          placeholder=${below ? this._entityText : this.placeholder || '#rrggbb or var(--name)'}
           aria-label=${name}
           @input=${this._handleTextInput}
           @focus=${(e: FocusEvent) => (e.target as HTMLInputElement).select()}

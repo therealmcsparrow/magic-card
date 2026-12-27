@@ -1,4 +1,4 @@
-// Contract: look grammar. Version 2.1.0 (LOOK_GRAMMAR_CONTRACT), grammar 1 (LOOK_GRAMMAR). The one parser for gallery looks: keys,
+// Contract: look grammar. Version 2.2.0 (LOOK_GRAMMAR_CONTRACT), grammar 1 (LOOK_GRAMMAR). The one parser for gallery looks: keys,
 // value grammar, verdict and codes. Card, gallery CI and smoke test run the same parseLook and lookTraits (src/look-kit/, built
 // to dist/look-kit.mjs) and must give the same verdict for every entry of src/look-kit/fixtures/corpus.json.
 
@@ -12,7 +12,7 @@ import type {
   SliderModuleConfig,
 } from '../types';
 
-export const LOOK_GRAMMAR_CONTRACT = '2.1.0';
+export const LOOK_GRAMMAR_CONTRACT = '2.2.0';
 /** Grammar number a look declares in its `grammar` field. A look with a higher number is refused with `grammar_unsupported`. */
 export const LOOK_GRAMMAR = 1;
 
@@ -229,7 +229,8 @@ export type ParseLook = (text: string) => LookParseResult;
  * applyLook(config, look): a new card config plus a summary. Card target: every LOOK_CARD_KEYS key is removed from the card, then
  * the look's card keys are written. Module targets: every module (rows, columns, tabs and nested children included) whose type the
  * look names, or every module when it has `"*"`, gets its target keys replaced: `"*"` first, then the type's own keys over them.
- * Entities, content, actions, templates and every key outside the targets stay. The result holds no gallery id, URL or other trace.
+ * A look that writes the colour the old `use_entity_color` switch beats takes that switch out of the module, unless it writes `entity`.
+ * Entities, content, actions, templates and every other key outside the targets stay. The result holds no gallery id, URL or other trace.
  */
 export type ApplyLook = <C extends object>(config: C, look: LookDoc) => { config: C; summary: LookApplySummary };
 

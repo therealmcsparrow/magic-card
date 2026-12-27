@@ -45,7 +45,7 @@ export interface FlowLookEditorElement extends HTMLElement {
   hass?: HomeAssistant;
   /** The flow's key on the card (flowKeys); used for the budget lookup and section state. */
   flowKey: string;
-  /** Optional CSS colour the swatch of an 'entity' colour shows (the host resolves the flow's entity, else the From module's). */
+  /** Optional CSS colour the swatch of an 'entity' colour shows (the host resolves the flow's entity, else the From module's). Undefined: the flow has no entity. */
   entityColor?: string;
   /** Requested / drawn / quality per flow key (quality = the card's tier). */
   budget?: FlowBudget;

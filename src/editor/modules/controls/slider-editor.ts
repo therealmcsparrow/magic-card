@@ -28,8 +28,7 @@ export const sliderEditor: ModuleEditor = {
     const eid = entityFor(c, scope);
     const stateObj = eid ? hass?.states[eid] : undefined;
     const at = { ...c, entity: eid };
-    const option = entityOption(at, hass);
-    const paint = option && { ...option, attributes: stateObj?.attributes ?? {} };
+    const paint = { ...entityOption(at, hass), attributes: stateObj?.attributes ?? {} };
     const own = stateObj ? numericControl(hass, stateObj, c.attribute) : undefined;
     return html`
       <div class="mc-tab-content">

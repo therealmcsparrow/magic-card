@@ -30,6 +30,7 @@ import { openLibrary } from '../custom/library-sheet';
 import { cardStateOf } from '../custom/bridge';
 import { docBytes, hasCopy, keepPicked, setAnimationCopy } from '../custom/animation-copies';
 
+import type { EntityOffer } from './color-picker';
 import './color-picker';
 import './unit-field';
 import './entity-picker';
@@ -135,7 +136,7 @@ export class AnimationList extends LitElement {
   /** Card / row / column: no default entity, so entity Play options need "Entity for play condition". */
   @property({ type: Boolean }) requireTriggerEntity = false;
   /** The Color field offers the module entity's state colour (`entity` / `entity N%`). */
-  @property({ type: Boolean }) allowEntityColor = false;
+  @property({ type: Boolean }) allowEntityColor: EntityOffer = false;
   @property({ type: String }) entityColor = '';
   @property({ attribute: false }) onChange?: (list: AnimationConfig[]) => void;
 

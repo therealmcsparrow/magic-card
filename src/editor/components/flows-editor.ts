@@ -376,10 +376,10 @@ export class FlowsEditor extends LitElement {
     `;
   }
 
-  /** The colour an 'entity' colour shows: same source as the resolver, the flow's entity, else the From module's. */
-  private _entityColor(f: FlowConfig): string {
-    const entity = f.entity || (this.config && typeof f.from === 'string' ? flowModuleEntities(this.config).get(f.from) : undefined) || '';
-    return entity ? entityStateColor(this.hass?.states?.[entity]) ?? '' : '';
+  /** The colour an 'entity' colour shows: same source as the resolver, the flow's entity, else the From module's. Undefined without an entity. */
+  private _entityColor(f: FlowConfig): string | undefined {
+    const entity = f.entity || (this.config && typeof f.from === 'string' ? flowModuleEntities(this.config).get(f.from) : undefined);
+    return entity ? entityStateColor(this.hass?.states?.[entity]) ?? '' : undefined;
   }
 
   private _color(index: number, f: FlowConfig, key: 'color' | 'idle_color', label: string): TemplateResult {
@@ -392,8 +392,8 @@ export class FlowsEditor extends LitElement {
       html`<mc-color-picker
         .value=${(f[key] as string) || ''}
         .label=${label}
-        .allowEntity=${key === 'color'}
-        .entityColor=${entityColor}
+        .allowEntity=${entityColor !== undefined || 'none'}
+        .entityColor=${entityColor ?? ''}
         @value-changed=${(e: CustomEvent) => this._patch(index, { [key]: e.detail.value })}
       ></mc-color-picker>`,
     );

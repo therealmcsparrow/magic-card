@@ -1,4 +1,4 @@
-// parseLook: look text to a parsed look or a fixed refusal code (contract look-grammar 2.1.0). Pure TS, no DOM.
+// parseLook: look text to a parsed look or a fixed refusal code (contract look-grammar 2.2.0). Pure TS, no DOM.
 // Every key is judged by LOOK_KEY_TABLES and every string by the value grammar; the result is built only from accepted keys.
 
 import {
