@@ -889,6 +889,14 @@
     "note": "Section heading for the text labels at the slider ends (for example min and max). A noun.",
     "max": 10
   },
+  "look-editor.mc-slider-look-editor.label-reset-to-the-template": {
+    "text": "{label}: reset to the template.",
+    "note": "Toast after Reset to template on one setting of a slider look, followed by an Undo button. The name can be a plural, so the text has no verb that depends on it.",
+    "max": 80,
+    "vars": {
+      "label": "The name of the setting, as it stands above it, for example 'Track style'."
+    }
+  },
   "look-editor.mc-slider-look-editor.light-s-colour": {
     "text": "Light's colour",
     "note": "Value shown after 'Colour source:' when the fill takes the actual colour of the light entity. 'Light' is a Home Assistant light.",
@@ -997,6 +1005,11 @@
     "note": "Help line in the slider look editor reduced-motion notice. Gives the menu path for turning reduced motion on an iPad.",
     "max": 70
   },
+  "look-editor.mc-slider-look-editor.own-drawings": {
+    "text": "Own drawings",
+    "note": "Name of a setting: the user's own SVG drawings for the track, the fill and the handle of a slider. Used in 'Reset to template: Own drawings'. A noun.",
+    "max": 35
+  },
   "look-editor.mc-slider-look-editor.pill": {
     "text": "Pill",
     "note": "Option in the slider shape button group: a fully rounded, capsule-shaped bar. Not a medicine.",
@@ -1028,6 +1041,19 @@
     "text": "Reset look",
     "note": "Button in the slider Look header that removes every look setting. An Undo toast follows.",
     "max": 20
+  },
+  "look-editor.mc-slider-look-editor.reset-to-template": {
+    "text": "Reset to template",
+    "note": "Small button under a setting of a slider look on a card linked to a template. It drops the value of the card, so the setting follows the template again.",
+    "max": 30
+  },
+  "look-editor.mc-slider-look-editor.reset-to-template-label": {
+    "text": "Reset to template: {label}",
+    "note": "What a screen reader says for the button Reset to template under a setting.",
+    "max": 70,
+    "vars": {
+      "label": "The name of the setting, as it stands above it, for example 'Track style'."
+    }
   },
   "look-editor.mc-slider-look-editor.segmented": {
     "text": "Segmented",

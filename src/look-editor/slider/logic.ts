@@ -49,7 +49,7 @@ export function applyPreset(c: Cfg, id: SliderPresetId): Cfg {
   if (!p) return c;
   const next: Bag = { ...c };
   for (const k of LOOK_KEYS) delete next[k];
-  const coloured = c.slider_color !== undefined || c.track_color !== undefined || !!c.use_entity_color;
+  const coloured = !!(c.slider_color || c.track_color || c.use_entity_color);
   return { ...next, ...p.values, ...(coloured ? {} : p.colours) } as Cfg;
 }
 
@@ -75,6 +75,32 @@ export function lookStatus(c: Cfg): LookStatus {
     if (!best || hits > best.hits) best = { id: p.id, hits, total: keys.length };
   }
   return best && best.hits * 2 >= best.total && best.hits > 0 ? { kind: 'custom', from: best.id } : { kind: 'custom' };
+}
+
+// ── back to the template (a linked card) ──
+
+/** A value as text, the same for any order of its keys. */
+const print = (x: unknown): string =>
+  JSON.stringify(x, (_k, v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v)) ?? '';
+
+/**
+ * One setting back to the template's: its own values and their marks in `not_synced` go, nothing else does. Undefined
+ * when the card has no value of its own for it, or one that draws the same.
+ */
+export function resetToTemplate(c: Cfg, template: Cfg | undefined, keys: readonly string[]): Cfg | undefined {
+  const own = template ? keys.filter((k) => c.not_synced?.includes(k)) : [];
+  const shown = (x: Cfg, k: string): unknown => (k === 'show_value' ? !valueHidden(x) : k === 'value_position' ? valuePosition(x) : effective(x as Bag, k));
+  if (!template || !own.some((k) => print(shown(c, k)) !== print(shown(template, k)))) return undefined;
+  const next: Bag = { ...c };
+  for (const k of own) {
+    const v = (template as Bag)[k];
+    if (v === undefined) delete next[k];
+    else next[k] = v;
+  }
+  const marks = c.not_synced!.filter((k) => !own.includes(k));
+  if (marks.length) next.not_synced = marks;
+  else delete next.not_synced;
+  return next as Cfg;
 }
 
 // ── value display (rule: show_value / value_position stay in sync) ──

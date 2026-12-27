@@ -683,6 +683,10 @@
     "text": "Label",
     "hash": "0e66373f"
   },
+  "look-editor.mc-slider-look-editor.label-reset-to-the-template": {
+    "text": "{label}: teruggezet naar het sjabloon.",
+    "hash": "2f8720f0"
+  },
   "look-editor.mc-slider-look-editor.light-s-colour": {
     "text": "Kleur van het licht",
     "hash": "2fea08a3"
@@ -747,6 +751,10 @@
     "text": "Op iPad: Instellingen, Toegankelijkheid, Beweging.",
     "hash": "268e3d86"
   },
+  "look-editor.mc-slider-look-editor.own-drawings": {
+    "text": "Eigen tekeningen",
+    "hash": "cf943820"
+  },
   "look-editor.mc-slider-look-editor.pill": {
     "text": "Pil",
     "hash": "9945c78b"
@@ -766,6 +774,14 @@
   "look-editor.mc-slider-look-editor.reset-look": {
     "text": "Look herstellen",
     "hash": "f03606d8"
+  },
+  "look-editor.mc-slider-look-editor.reset-to-template": {
+    "text": "Terugzetten naar sjabloon",
+    "hash": "7b544dfb"
+  },
+  "look-editor.mc-slider-look-editor.reset-to-template-label": {
+    "text": "Terugzetten naar sjabloon: {label}",
+    "hash": "773f5771"
   },
   "look-editor.mc-slider-look-editor.segmented": {
     "text": "Gesegmenteerd",

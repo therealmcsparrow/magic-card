@@ -33757,6 +33757,12 @@
     "x-max-length": 10,
     "x-source-hash": "0e66373f"
   },
+  "look-editor.mc-slider-look-editor.label-reset-to-the-template": "{label}: reset to the template.",
+  "@look-editor.mc-slider-look-editor.label-reset-to-the-template": {
+    "description": "Toast after Reset to template on one setting of a slider look, followed by an Undo button. The name can be a plural, so the text has no verb that depends on it. {label}: The name of the setting, as it stands above it, for example 'Track style'. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "2f8720f0"
+  },
   "look-editor.mc-slider-look-editor.light-s-colour": "Light's colour",
   "@look-editor.mc-slider-look-editor.light-s-colour": {
     "description": "Value shown after 'Colour source:' when the fill takes the actual colour of the light entity. 'Light' is a Home Assistant light. Max 25 characters.",
@@ -33881,6 +33887,12 @@
     "x-max-length": 70,
     "x-source-hash": "268e3d86"
   },
+  "look-editor.mc-slider-look-editor.own-drawings": "Own drawings",
+  "@look-editor.mc-slider-look-editor.own-drawings": {
+    "description": "Name of a setting: the user's own SVG drawings for the track, the fill and the handle of a slider. Used in 'Reset to template: Own drawings'. A noun. Max 35 characters.",
+    "x-max-length": 35,
+    "x-source-hash": "cf943820"
+  },
   "look-editor.mc-slider-look-editor.pill": "Pill",
   "@look-editor.mc-slider-look-editor.pill": {
     "description": "Option in the slider shape button group: a fully rounded, capsule-shaped bar. Not a medicine. Max 10 characters.",
@@ -33910,6 +33922,18 @@
     "description": "Button in the slider Look header that removes every look setting. An Undo toast follows. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "f03606d8"
+  },
+  "look-editor.mc-slider-look-editor.reset-to-template": "Reset to template",
+  "@look-editor.mc-slider-look-editor.reset-to-template": {
+    "description": "Small button under a setting of a slider look on a card linked to a template. It drops the value of the card, so the setting follows the template again. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "7b544dfb"
+  },
+  "look-editor.mc-slider-look-editor.reset-to-template-label": "Reset to template: {label}",
+  "@look-editor.mc-slider-look-editor.reset-to-template-label": {
+    "description": "What a screen reader says for the button Reset to template under a setting. {label}: The name of the setting, as it stands above it, for example 'Track style'. Max 70 characters.",
+    "x-max-length": 70,
+    "x-source-hash": "773f5771"
   },
   "look-editor.mc-slider-look-editor.segmented": "Segmented",
   "@look-editor.mc-slider-look-editor.segmented": {

@@ -7,7 +7,7 @@ import type { MessageIndex } from './i18n';
  * settings count, tier notices. */
 
 export const LOOK_EDITOR_CONTRACT = '1.1.0';
-export const LOOK_EDITOR_CONTRACT_REVISION = 5;
+export const LOOK_EDITOR_CONTRACT_REVISION = 6;
 
 export const FLOW_LOOK_EDITOR_TAG = 'mc-flow-look-editor';
 export const SLIDER_LOOK_EDITOR_TAG = 'mc-slider-look-editor';
@@ -64,6 +64,8 @@ export interface SliderLookEditorElement extends HTMLElement {
   hass?: HomeAssistant;
   /** Template id for not_synced marking (same as the other module fields). */
   template?: string;
+  /** Optional: the same slider in the linked template. With it, a setting that differs shows Reset to template. */
+  templateModule?: SliderModuleConfig;
   /** Optional: the entity the slider controls (host-resolved: template or source entity); falls back to config.entity. */
   entity?: string;
   /** Open sections (rule 10; inspector-owned) and their toggle. */

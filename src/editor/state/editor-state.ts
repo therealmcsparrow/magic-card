@@ -283,9 +283,9 @@ export class EditorStateManager {
     this.notify();
   }
 
-  /** The linked template's custom animations (fetched with the template; undefined when none). */
-  setTemplateAnimations(docs: Array<Record<string, unknown>> | undefined): void {
-    this.state = { ...this.state, templateAnimations: docs };
+  /** The linked template's custom animations (undefined when none) and its config, fetched together. */
+  setTemplateAnimations(docs: Array<Record<string, unknown>> | undefined, config?: EditorState['templateConfig']): void {
+    this.state = { ...this.state, templateAnimations: docs, templateConfig: config };
     this.notify();
   }
 

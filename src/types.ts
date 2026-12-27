@@ -844,6 +844,8 @@ export interface EditorState {
   selectedFlow?: string | null;
   /** The linked template's `custom_animations` (a list); the card config holds only its own. */
   templateAnimations?: Array<Record<string, unknown>>;
+  /** The linked template as it is stored; undefined while it is not fetched. */
+  templateConfig?: Omit<MagicCardConfig, 'type'>;
 }
 
 // ── Icon effects (SVG icon engine) ──

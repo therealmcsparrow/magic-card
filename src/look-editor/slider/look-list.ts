@@ -43,6 +43,8 @@ export interface LookListHost {
   sections: readonly LookListSection[];
   /** Extra content for one part: the track and the fill in Track and fill, the handle in Handle. */
   drawing?(part: DrawingPart): TemplateResult | typeof nothing;
+  /** The way back to the template of a linked card, under the setting with these keys. */
+  reset?(keys: readonly string[], label: string): TemplateResult | typeof nothing;
   hass?: HomeAssistant;
   /** The entity the slider controls; falls back to config.entity. */
   entity?: string;
@@ -154,7 +156,7 @@ function fieldOf(h: LookListHost, key: string, label: string, control: TemplateR
     id,
     label,
     help,
-    control,
+    control: html`${control}${h.reset?.([key], label)}`,
     onReset: isSet ? () => set(h, { [key]: undefined }) : undefined,
     resetLabel: t('look-editor.mc-slider-look-editor.reset-label', { label: label.toLowerCase() }),
   });
@@ -205,7 +207,7 @@ function toggle(h: LookListHost, key: string, label: string, on: boolean, o: { h
     onChange: (v) => set(h, o.write ? o.write(v) : { [key]: v === (SLIDER_LOOK_DEFAULTS as Bag)[key] ? undefined : v }),
   })}${isSet && !o.disabled
     ? html`<button type="button" class="btn btn-text btn-sm" @click=${() => set(h, { [key]: undefined })}>${t('look-editor.mc-slider-look-editor.reset-label', { label: label.toLowerCase() })}</button>`
-    : nothing}`;
+    : nothing}${h.reset?.([key], label)}`;
 }
 
 function color(h: LookListHost, key: string, label: string): TemplateResult {
@@ -301,6 +303,7 @@ function trackTiles(h: LookListHost, style: SliderTrackStyle): TemplateResult {
       .value=${style}
       @mc-pick=${(e: CustomEvent<{ value: string }>) => set(h, { track_style: e.detail.value === 'standard' ? undefined : e.detail.value })}
     ></mc-ui-tile-group>
+    ${h.reset?.(['track_style'], t('look-editor.mc-slider-look-editor.track-style'))}
   </div>`;
 }
 
@@ -327,11 +330,12 @@ function trackSection(h: LookListHost): TemplateResult {
       <div class="field">
         <div class="field-head"><span class="lbl">${t('look-editor.mc-slider-look-editor.fill')}</span></div>
         ${seg({ role: 'radiogroup', label: t('look-editor.mc-slider-look-editor.fill'), full: true, items: fillItems, value: mode, onChange: (v) => set(h, { fill_mode: v === 'solid' ? undefined : v }) })}
+        ${h.reset?.(['fill_mode'], t('look-editor.mc-slider-look-editor.fill'))}
         ${mode === 'auto' && !autoOk ? html`<p class="help" role="status">${t('look-editor.mc-slider-look-editor.auto-works-with-brightness-and-colour')}</p>` : nothing}
         ${mode === 'auto' ? html`<p class="help">${t('look-editor.mc-slider-look-editor.brightness-dark-to-bright-in-the-slider')}</p>` : nothing}
         <p class="help" id="sl-source">${t('look-editor.mc-slider-look-editor.colour-source-source', { source: fillSource(h) })} ${t("look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or")}</p>
       </div>
-      ${mode === 'gradient' ? color(h, 'slider_color_to', t('look-editor.mc-slider-look-editor.end-colour')) : nothing}${h.drawing?.('fill')}
+      ${mode === 'gradient' ? color(h, 'slider_color_to', t('look-editor.mc-slider-look-editor.end-colour')) : nothing}${h.drawing?.('fill')}${h.reset?.(['drawings'], t('look-editor.mc-slider-look-editor.own-drawings'))}
       <div class="two">
         ${num(h, 'track_thickness', t('look-editor.mc-slider-look-editor.thickness-px'), { placeholder: th, min: 2, max: 96, help: (c.track_thickness ?? th) < 6 ? t('look-editor.mc-slider-look-editor.the-touch-area-stays-at-least-40-px') : undefined })}
         ${num(h, 'track_radius', t('look-editor.mc-slider-look-editor.track-corners-px'), { placeholder: style === 'pill' ? 999 : style === 'big-fill' ? 20 : t('look-editor.mc-slider-look-editor.auto-2'), min: 0, max: 48 })}
@@ -364,6 +368,7 @@ function trackSection(h: LookListHost): TemplateResult {
                 value: c.icon_position ?? 'start',
                 onChange: (v) => set(h, { icon_position: v === 'start' ? undefined : v }),
               })}
+              ${h.reset?.(['icon_position'], t('look-editor.mc-slider-look-editor.icon-position'))}
               ${vertical ? nothing : html`<p class="help">${t('look-editor.mc-slider-look-editor.centre-needs-a-vertical-slider')}</p>`}
             </div>
           `
@@ -397,6 +402,7 @@ function thumbSection(h: LookListHost): TemplateResult {
           if (movedValue) h.say?.(t('look-editor.mc-slider-look-editor.value-shown-beside-the-slider-because'));
         },
       })}
+      ${h.reset?.(['thumb'], t('look-editor.mc-slider-look-editor.handle'))}
       ${noHandle(c) ? html`<p class="help">${t('look-editor.mc-slider-look-editor.the-track-still-moves-and-can-be-used')}</p>` : nothing}
       ${levelUnreadable(c) ? notice({ tone: 'warn', text: t('look-editor.mc-slider-look-editor.with-no-handle-and-no-value-shown-the') }) : nothing}
       ${drawnHandle(c) ? noEffect('handle', t('look-editor.mc-slider-look-editor.the-drawing-takes-the-place-of-the-handle')) : nothing}
@@ -448,7 +454,7 @@ function valueSection(h: LookListHost): TemplateResult {
             ${options.map((o) => html`<option value=${o.value} ?selected=${o.value === pos}>${o.label}</option>`)}
           </select>
           <ha-icon icon="mdi:chevron-down"></ha-icon>
-        </div>`,
+        </div>${h.reset?.(['value_position', 'show_value'], t('look-editor.mc-slider-look-editor.where'))}`,
       })}
       <p class="help" id="sl-where-help">${t('look-editor.mc-slider-look-editor.hidden-is-the-same-as-turning-show-value')} ${t('look-editor.mc-slider-look-editor.touch-screens-have-no-hover-so-the-value')}</p>
       ${(h.state ? h.state.refused : noHandle(c)) ? html`<p class="help error" role="status">${t('look-editor.mc-slider-look-editor.hidden-needs-a-handle')}</p>` : nothing}
@@ -474,6 +480,7 @@ function shapeSection(h: LookListHost): TemplateResult {
         .hass=${h.hass}
         .onChange=${(p: { shape?: string; shape_options?: unknown }) => set(h, { track_shape: p.shape === 'none' ? undefined : p.shape, track_shape_options: p.shape_options })}
       ></mc-shape-editor>
+      ${h.reset?.(['track_shape', 'track_shape_options'], t('look-editor.mc-slider-look-editor.shape'))}
       <p class="help">${t('look-editor.mc-slider-look-editor.the-track-and-fill-follow-this-shape-the')}</p>
     `,
   );
@@ -551,6 +558,7 @@ function stopsSection(h: LookListHost): TemplateResult {
         </div>
         <p class="help" id="sl-evenly-help">${t('look-editor.mc-slider-look-editor.replaces-the-stops-with-this-many-spread', { min, max })}</p>
       </div>
+      ${h.reset?.(['stops'], t('look-editor.mc-slider-look-editor.stops'))}
       ${stops.length >= MAX_STOPS ? html`<p class="help">${t('look-editor.mc-slider-look-editor.n-stops-is-the-most', { n: MAX_STOPS })}</p>` : nothing}
     `,
   );
@@ -587,6 +595,7 @@ function animationsSection(h: LookListHost): TemplateResult {
         .entityColor=${entityStateColor(stateOf(h)) ?? 'currentColor'}
         .onChange=${(next: AnimationConfig[]) => set(h, { slider_animations: next.length ? next : undefined })}
       ></mc-animation-list>
+      ${h.reset?.(['slider_animations'], t('look-editor.mc-slider-look-editor.background-animations'))}
       ${count ? html`<p class="help">${t('look-editor.mc-slider-look-editor.animation-colours')}</p>` : nothing}
       ${count >= SLIDER_ANIMATIONS_MAX ? html`<p class="help">${t('look-editor.mc-slider-look-editor.n-animations-is-the-most', { n: SLIDER_ANIMATIONS_MAX })}</p>` : nothing}
     `,

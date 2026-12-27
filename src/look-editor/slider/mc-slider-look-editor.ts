@@ -13,7 +13,7 @@ import { t } from '../i18n';
 import { lookListStyles, renderLookList, type LookListFold, type LookListSection, type LookListState } from './look-list';
 import { SLIDER_PRESETS } from './presets';
 import { getSlider } from './library';
-import { applyPreset, changedCount, hasLookKeys, lookStatus, resetLook, withKeys } from './logic';
+import { applyPreset, changedCount, hasLookKeys, lookStatus, resetLook, resetToTemplate, withKeys } from './logic';
 import { MySliders, mySlidersStyles } from './my-sliders';
 import { ownDrawing, ownDrawingStyles, withoutDrawing } from './own-drawings';
 import { applySaved, keptColours } from './saved';
@@ -65,6 +65,8 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   @property({ attribute: false }) config: SliderModuleConfig = { type: 'slider' } as SliderModuleConfig;
   @property({ attribute: false }) hass?: HomeAssistant;
   @property({ attribute: false }) template?: string;
+  /** The same slider in the linked template: a setting that differs from it can go back. */
+  @property({ attribute: false }) templateModule?: SliderModuleConfig;
   /** The entity the slider controls (the host resolves a template or source entity); falls back to config.entity. */
   @property({ attribute: false }) entity?: string;
   @property({ attribute: false }) open: ReadonlySet<string> = new Set();
@@ -238,6 +240,26 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     this._toast(t('look-editor.own-drawings.drawing-removed'), true);
   }
 
+  /** Reset to template for one setting; nothing while the setting follows the template. */
+  private _toTemplate(keys: readonly string[], label: string): TemplateResult | typeof nothing {
+    const next = resetToTemplate(this._c, this.templateModule, keys);
+    if (!next) return nothing;
+    return html`<button
+      type="button"
+      class="btn btn-text btn-sm to-template"
+      aria-label=${t('look-editor.mc-slider-look-editor.reset-to-template-label', { label })}
+      @click=${() => {
+        const prev = this._c;
+        this._step();
+        this._list.refused = false;
+        this._rm = false;
+        this._toUndo = true;
+        this._change(prev, next, t('look-editor.mc-slider-look-editor.undo-reset'));
+        this._toast(t('look-editor.mc-slider-look-editor.label-reset-to-the-template', { label }), true);
+      }}
+    ><ha-icon icon="mdi:backup-restore"></ha-icon>${t('look-editor.mc-slider-look-editor.reset-to-template')}</button>`;
+  }
+
   private _reset(): void {
     const prev = this._c;
     const next = resetLook(prev);
@@ -306,6 +328,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
         sections: SECTIONS,
         notices: html`${this._mine.render()}${this._notices()}`,
         drawing: (part) => ownDrawing(c, part, () => this._removeDrawing(part)),
+        reset: (keys, label) => this._toTemplate(keys, label),
         state: this._list,
         change: (patch) => this._set(patch),
         pickPreset: (id) => this._applyPreset(id),

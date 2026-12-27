@@ -9,7 +9,7 @@ export interface CardState {
   getConfig(): MagicCardConfig;
   updateConfig(config: MagicCardConfig, recordUndo?: boolean): void;
   getSelectedModule(): CardModule | null;
-  getState(): { selectedPath?: unknown; templateAnimations?: Array<Record<string, unknown>> };
+  getState(): { selectedPath?: unknown; templateAnimations?: Array<Record<string, unknown>>; templateConfig?: Omit<MagicCardConfig, 'type'> };
   /** False while the card editor is detached (HA's dialog closed or on another tab). */
   attached?: boolean;
 }

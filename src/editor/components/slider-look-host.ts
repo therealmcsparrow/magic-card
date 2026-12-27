@@ -6,6 +6,7 @@ import { notice } from '../../ui-kit';
 import { editorSystem } from '../../css/editor-stack';
 import { loadLookEditor, lookEditorLoaded } from '../look-editor-loader';
 import { t } from '../i18n';
+import { cardStateOf } from '../custom/bridge';
 
 // The Look block of the slider editor: the look editor once its chunk is in, a skeleton while loading, Try again on failure.
 
@@ -145,6 +146,16 @@ export class SliderLookHost extends LitElement {
     if (focus) void this.updateComplete.then(() => this.renderRoot.querySelector<HTMLElement>('.skeleton')?.focus());
   }
 
+  /** This slider in the linked template; only a module that the template is merged into by itself has a `template` here. */
+  private _templateModule(): SliderModuleConfig | undefined {
+    const id = this.config?.id;
+    const rows = this.template && id ? cardStateOf(this)?.getState().templateConfig?.rows : undefined;
+    for (const row of rows ?? [])
+      for (const col of row.columns ?? [])
+        for (const m of col.modules ?? []) if (m.id === id && m.type === 'slider') return m as SliderModuleConfig;
+    return undefined;
+  }
+
   protected render(): TemplateResult {
     const c = this.config;
     let body: TemplateResult | typeof nothing = nothing;
@@ -158,6 +169,7 @@ export class SliderLookHost extends LitElement {
         .config=${s.sent ?? c}
         .hass=${this.hass}
         .template=${this.template}
+        .templateModule=${this._templateModule()}
         .entity=${this.entity}
         .open=${new Set(s.open)}
         .onToggle=${(name: string) => {
