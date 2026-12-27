@@ -3,6 +3,9 @@ import {
   DRAWING_MAX_DEPTH,
   DRAWING_MAX_MASKED,
   DRAWING_MAX_MASK_WORK,
+  DRAWING_MAX_REACH,
+  DRAWING_MAX_REACH_WORK,
+  DRAWING_MAX_STEPS,
   DRAWINGS_MAX_BYTES,
   type DrawingPart,
   type SliderDrawing,
@@ -39,11 +42,51 @@ const valueOk = (v: string): boolean => VALUE_RE.test(v) && !/url\(/i.test(v.rep
 
 const NUMBER_RE = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
 
-/** Four numbers as a browser reads them (single precision), with white space, one comma or both between two of them. */
-const viewBoxOk = (v = ''): boolean => {
+/**
+ * The smaller and the larger side of a viewBox: four numbers as a browser reads them (single precision), with white
+ * space, one comma or both between two of them.
+ */
+const sidesOf = (v = ''): [number, number] | undefined => {
   const p = v.trim().split(/\s+(?:,\s*)?|,\s*/).map((n) => (NUMBER_RE.test(n) ? Math.fround(+n) : NaN));
-  return p.length === 4 && p.every(Number.isFinite) && p[2] > 0 && p[3] > 0;
+  const [, , w, h] = p;
+  return p.length === 4 && p.every(Number.isFinite) && w > 0 && h > 0 ? [Math.min(w, h), Math.max(w, h)] : undefined;
 };
+
+const numbersIn = (v: string): number[] => (v.match(/[+-]?\d*\.?\d+(?:e[+-]?\d+)?/gi) ?? []).map(Number);
+
+// Math.hypot may give another last bit than the check in Magic Card Utils
+const long = (x: number, y: number): number => Math.sqrt(x * x + y * y);
+
+/** The most a transform lengthens a line; Infinity for one that is not understood. */
+function stretchOf(transform = ''): number {
+  let most = 1;
+  const rest = transform.replace(/([a-z]{1,9})\s*\(([\d\s.,e+-]*)\)/gi, (_m, name: string, args: string) => {
+    const n = numbersIn(args);
+    const [a, b, c, d] = n;
+    const angle = Math.abs(a);
+    most *=
+      name === 'matrix' && n.length === 6 ? (long(a + d, b - c) + long(a - d, b + c)) / 2
+      : name === 'scale' && (n.length === 1 || n.length === 2) ? Math.max(angle, Math.abs(b ?? a))
+      : name === 'translate' || name === 'rotate' ? 1
+      // never below the true value, which needs a tangent
+      : /^skew[XY]$/.test(name) && angle < 90 ? 90 / (90 - angle)
+      : Infinity;
+    return '';
+  });
+  return /[^\s,]/.test(rest) ? Infinity : most;
+}
+
+const SIZE_RE = /^(?:d|points|[cr]?[xy]|[xy][12]|r|width|height|stroke-width)$/;
+
+/** An upper bound of the largest number of an attribute in units of the drawing, `side` being the larger side of its box. */
+function reachOf(name: string, value: string, side: number): number {
+  const n = numbersIn(value).map(Math.abs);
+  const most = Math.max(0, ...n);
+  if (name === 'points') return most;
+  if (name === 'd') return /[a-yT]/.test(value) ? Math.max(most, (n.reduce((x, y) => x + y, 0) * DRAWING_MAX_REACH) / DRAWING_MAX_STEPS) : most;
+  // no unit is longer than an inch
+  return most * (/\(/.test(value) ? Infinity : /%/.test(value) ? side / 100 : /[a-df-z]/i.test(value) ? 96 : 1);
+}
 
 /** The attributes of a start tag, or undefined when one is unknown, repeated or has a value that is not plain. */
 function attributesOf(text: string): Map<string, string> | undefined {
@@ -59,7 +102,9 @@ function attributesOf(text: string): Map<string, string> | undefined {
 /**
  * True for one well-formed <svg> of known tags and plain values, with nothing between the tags. A mask or clip path may
  * not use another: the browser draws the inner one again for every use, so a short text could take minutes. For the same
- * reason the DRAWING_MAX_ limits hold, and a clip path has one element: two detailed ones can hang the browser.
+ * reason the DRAWING_MAX_ limits hold, and a clip path has one element: two detailed ones can hang the browser. A mask
+ * takes the scale of the element that uses it, and a line width that of the element that inherits it, so both are
+ * compared with the limit at the end.
  */
 function plainSvg(svg: string): boolean {
   const open: string[] = [];
@@ -67,6 +112,15 @@ function plainSvg(svg: string): boolean {
   let masked = 0;
   let inside = 0;
   let clipped = false;
+  const scales: number[] = [];
+  let [side, larger] = [0, 0];
+  let inMask = 0;
+  let elements = 0;
+  let work = 0;
+  let maskWork = 0;
+  let line = 1;
+  let topScale = 1;
+  let useScale = 1;
   do {
     const first = at === 0;
     TAG_RE.lastIndex = at;
@@ -76,20 +130,54 @@ function plainSvg(svg: string): boolean {
     const [, close, name, attrs, empty] = m;
     if (close) {
       if (attrs || empty || open.pop() !== name) return false;
+      scales.pop();
       continue;
     }
     const a = DRAWING_ELEMENTS.has(name) ? attributesOf(attrs) : undefined;
-    if (!a || (first && !(name === 'svg' && a.has('xmlns') && viewBoxOk(a.get('viewBox'))))) return false;
+    if (!a || first !== (name === 'svg')) return false;
+    if (first) {
+      const sides = a.has('xmlns') && sidesOf(a.get('viewBox'));
+      if (!sides) return false;
+      [side, larger] = sides;
+    }
+    const masks = name === 'mask' || name === 'clipPath';
+    const own = stretchOf(a.get('transform'));
+    const scale = masks ? Math.max(1, own) : own * (scales[scales.length - 1] ?? 1);
+    let reach = 0;
+    for (const [k, v] of a) {
+      if (/^(?:maskC|clipPathU)/.test(k) && v[0] === 'o') return false;
+      // the card leaves out the size of the root, and a gradient has no line
+      if (!SIZE_RE.test(k) || (first && /^[whxy]/.test(k)) || /G/.test(name)) continue;
+      const n = reachOf(k, v, larger);
+      if (!(n * scale <= DRAWING_MAX_REACH * side)) return false;
+      if (k === 'stroke-width') line = Math.max(line, n);
+      else reach = Math.max(reach, n * scale);
+    }
+    if (!(scale < Infinity)) return false;
+    topScale = Math.max(topScale, scale);
     const clip = open.includes('clipPath');
     const masking = clip || open.includes('mask');
     if (clip && clipped) return false;
     clipped = clip;
-    if (masking) inside++;
-    for (const use of ['mask', 'clip-path']) {
-      if (a.has(use) && (++masked > DRAWING_MAX_MASKED || masking || name === 'mask' || name === 'clipPath')) return false;
+    if (masking) {
+      inside++;
+      inMask = Math.max(inMask, reach);
+      maskWork += reach;
     }
-    if (!empty && open.push(name) > DRAWING_MAX_DEPTH) return false;
+    elements++;
+    work += reach;
+    for (const use of ['mask', 'clip-path']) {
+      if (a.has(use) && (++masked > DRAWING_MAX_MASKED || masking || masks)) return false;
+      if (a.has(use)) useScale = Math.max(useScale, scale);
+    }
+    if (!empty) {
+      if (open.push(name) > DRAWING_MAX_DEPTH) return false;
+      scales.push(scale);
+    }
   } while (open.length);
+  const thick = line * topScale;
+  if (Math.max(inMask, thick) * useScale > DRAWING_MAX_REACH * side) return false;
+  if (work + (maskWork * masked + (elements + inside * masked) * thick) * useScale > DRAWING_MAX_REACH_WORK * side) return false;
   return masked * inside <= DRAWING_MAX_MASK_WORK && /^[ \t\r\n]*$/.test(svg.slice(at));
 }
 

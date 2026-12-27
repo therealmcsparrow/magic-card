@@ -19,7 +19,7 @@ export function animationTriggerActive(
     case 'entity_on':
       return isEntityActive(stateObj);
     case 'state': {
-      const want = (entry.state || '').trim();
+      const want = `${entry.state ?? ''}`.trim();
       return !!want && !!stateObj && stateObj.state === want;
     }
     default:
