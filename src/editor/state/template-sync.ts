@@ -1,6 +1,5 @@
 import type { MagicCardConfig, CardModule } from '../../types';
 import { deepClone } from '../../utils/deep-merge';
-import { childSlots } from '../../utils/module-path';
 import { HA_INSTANCE_KEYS, SLIDER_OWN_KEYS } from '../../services/template-merge';
 import { animationDocList } from '../../utils/custom-animations';
 import { t } from '../i18n';
@@ -39,13 +38,15 @@ function dropCleared(item: object | undefined): void {
   }
 }
 
-/** Remove not_synced and the empty colours from a module and every nested layout child (mutates: callers pass a clone). */
-function deleteModuleNotSynced(mod: CardModule): void {
-  if (!mod || typeof mod !== 'object') return;
-  delete (mod as Rec).not_synced;
-  dropCleared(mod);
-  dropCleared(mod.design);
-  for (const slot of childSlots(mod) ?? []) for (const child of slot) deleteModuleNotSynced(child);
+/** Remove not_synced and the empty colours from a card, row, column, module or tab and all that is inside it (mutates: callers pass a clone). */
+export function dropNotSynced<T>(item: T): T {
+  if (!item || typeof item !== 'object') return item;
+  const rec = item as Rec;
+  delete rec.not_synced;
+  dropCleared(rec);
+  dropCleared(rec.design as object | undefined);
+  for (const key of ['rows', 'columns', 'tabs', 'modules']) if (Array.isArray(rec[key])) rec[key].forEach(dropNotSynced);
+  return item;
 }
 
 export interface NotSyncedEntry { location: string; paths: string[] }
@@ -87,19 +88,8 @@ export function countNotSynced(config: MagicCardConfig): number {
 
 /** Deep copy of the config with every not_synced array, the empty colours and the hidden template animations removed. */
 export function clearNotSynced(config: MagicCardConfig): MagicCardConfig {
-  const copy = deepClone(config);
-  delete copy.not_synced;
+  const copy = dropNotSynced(deepClone(config));
   delete copy.hidden_animations;
-  dropCleared(copy);
-  for (const row of copy.rows || []) {
-    delete row.not_synced;
-    dropCleared(row.design);
-    for (const col of row.columns || []) {
-      delete col.not_synced;
-      dropCleared(col.design);
-      for (const mod of col.modules || []) deleteModuleNotSynced(mod);
-    }
-  }
   return copy;
 }
 

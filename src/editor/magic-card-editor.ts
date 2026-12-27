@@ -428,17 +428,16 @@ ${this._showSyncDialog ? this._renderSyncDialog() : nothing}`;
     }
   };
 
-  /** The card keeps the animations it played (the template's included) as its own. */
+  /** The card keeps the animations it played (the template's included) as its own; a colour it had cleared is no longer stored. */
   private _unlinkTemplate = async (): Promise<void> => {
     const m = this._stateManager;
     const name = m.getConfig().template;
     try {
       // the template's documents first: an Unlink before the fetch finished (or after it failed) copies them too
       const docs = name && (await this._docs(name));
-      const config = { ...withTemplateAnimations(m.getConfig(), docs) };
+      const config = clearNotSynced(withTemplateAnimations(m.getConfig(), docs));
       if (!name || config.template !== name) return;
       delete config.template;
-      delete config.hidden_animations;
       m.updateConfig(config);
     } catch (err) {
       console.warn('Magic Card Editor: Failed to fetch template', name, err);
