@@ -62,10 +62,11 @@ const track = (s: Session, here: SliderModuleConfig, next: SliderModuleConfig, s
   const back = !made && top?.snap === next;
   const way = s.way.length ? s.way : [print(here)];
   send();
-  if (!made && !back) return endUndo(s);
   // after sending: on a linked card that adds the not_synced marks to `next`
   const text = print(next);
   if (back) s.steps.pop();
+  // any other edit is followed too, so the next one builds on it and not on the config from before a pick that is on its way
+  else if (!made) s.steps = [];
   const last = s.steps[s.steps.length - 1];
   if (last) last.after = text;
   s.way = [...way, text];
