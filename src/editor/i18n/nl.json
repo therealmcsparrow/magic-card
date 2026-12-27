@@ -1415,6 +1415,10 @@
     "text": "Entiteitskleur voor {name}",
     "hash": "906535c5"
   },
+  "card-editor.color-picker.entity-colour-no-entity": {
+    "text": "Entiteitskleur (geen entiteit)",
+    "hash": "a8ec2163"
+  },
   "card-editor.color-picker.gradient": {
     "text": "Kleurverloop",
     "hash": "2523561c"

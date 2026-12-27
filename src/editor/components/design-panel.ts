@@ -996,7 +996,7 @@ export class DesignPanel extends LitElement {
               .label=${lt(p.label)}
               .cell=${p.sides?.cell ?? 'length'}
               .corners=${!!p.sides?.corners}
-              .entity=${p.key === 'border_color' && this._allowEntityColor && this.moduleType !== 'tabs'}
+              .entity=${p.sides?.cell === 'color' && this._allowEntityColor}
               .entityColor=${this._entityColor}
               .units=${p.units ?? ['px', 'em', 'rem', '%']}
               .options=${(p.options ?? []).map((o) => ({ value: o.value, label: lt(o.label) }))}
@@ -1117,7 +1117,7 @@ export class DesignPanel extends LitElement {
               data-key=${p.key}
               .value=${value}
               .label=${lt(p.label)}
-              .allowEntity=${this._allowEntityColor && !p.baseOnly && !p.key.startsWith('tab_')}
+              .allowEntity=${this._allowEntityColor && !p.baseOnly}
               .entityColor=${this._entityColor}
               .gradient=${(p.key === 'background_color' && !bgBlock) || (p.key === 'color' && this.target === 'module' && TEXT_GRADIENT_MODULES.includes(this.moduleType)) ? 'css' : ''}
               .gradientNote=${p.key === 'color' ? t('card-editor.design-panel.text-uses-this-gradient-as-its-fill') : ''}

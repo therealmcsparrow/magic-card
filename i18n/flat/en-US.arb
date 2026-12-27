@@ -12936,6 +12936,13 @@
     "x-max-length": 40,
     "x-source-hash": "906535c5"
   },
+  "card-editor.color-picker.entity-colour-no-entity": "Entity color (no entity)",
+  "@card-editor.color-picker.entity-colour-no-entity": {
+    "description": "Shown in a colour field that uses the entity colour while no entity is chosen. Max 40 characters.",
+    "source_text": "Entity colour (no entity)",
+    "x-max-length": 40,
+    "x-source-hash": "a8ec2163"
+  },
   "card-editor.color-picker.gradient": "Gradient",
   "@card-editor.color-picker.gradient": {
     "description": "Tab or mode in the colour picker that blends two or more colours instead of one. Max 15 characters.",

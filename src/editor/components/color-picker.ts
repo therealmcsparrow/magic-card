@@ -112,7 +112,7 @@ export class ColorPicker extends LitElement {
   updated(changedProps: Map<string, unknown>): void {
     if (this._refocusToggle) {
       this._refocusToggle = false;
-      this.renderRoot.querySelector<HTMLElement>('.entity-toggle')?.focus();
+      (this.renderRoot.querySelector<HTMLElement>('.entity-toggle') ?? this.renderRoot.querySelector<HTMLElement>('input'))?.focus();
     }
     if (changedProps.has('value') && !this._isOpen) {
       this._parseValue(this.value);
@@ -395,7 +395,7 @@ export class ColorPicker extends LitElement {
   }
 
   private _renderEntityToggle(on: boolean): TemplateResult | typeof nothing {
-    if (!this.allowEntity) return nothing;
+    if (!this.allowEntity && !on) return nothing;
     return html`<button
       type="button"
       class="icon-btn entity-toggle"
@@ -424,7 +424,7 @@ export class ColorPicker extends LitElement {
         <button type="button" class="swatch" disabled aria-hidden="true" tabindex="-1" title=${t("card-editor.color-picker.the-entity-s-state-colour")}>
           <span class="swatch-fill"><span style="background: ${preview}"></span></span>
         </button>
-        <input class="input" type="text" readonly .value=${t('card-editor.color-picker.entity-colour')} aria-label=${name} />
+        <input class="input" type="text" readonly .value=${this._entityText} aria-label=${name} />
         ${this._renderEntityToggle(true)}
       </div>
       ${this.allowAttribute ? this._renderSource(attr, (a) => emit(a, opacity)) : nothing}
@@ -441,6 +441,24 @@ export class ColorPicker extends LitElement {
             emit(attr, Number.isFinite(n) && n >= 0 && n < 100 ? n : 100);
           }}
         ></mc-unit-field>
+      </div>
+    `;
+  }
+
+  /** The name of an entity colour value; it says so when there is no entity to take the colour from. */
+  private get _entityText(): string {
+    return this.allowEntity ? t('card-editor.color-picker.entity-colour') : t('card-editor.color-picker.entity-colour-no-entity');
+  }
+
+  /** A stored entity colour while the field has no entity: named, kept as it is, and cleared with the palette button. */
+  private _renderNoEntity(): TemplateResult {
+    return html`
+      <div class="color">
+        <button type="button" class="swatch" disabled aria-hidden="true" tabindex="-1">
+          <span class="swatch-fill" data-hint></span>
+        </button>
+        <input class="input" type="text" readonly .value=${this._entityText} title=${this._entityText} aria-label=${this.label || t('card-editor.color-picker.colour')} />
+        ${this._renderEntityToggle(true)}
       </div>
     `;
   }
@@ -510,7 +528,8 @@ export class ColorPicker extends LitElement {
     const entity = this.allowEntity ? this._entityValue() : undefined;
     const g = this.gradient ? editableGradient(this.value, this.gradient === 'css') : undefined;
     const custom = !!this.gradient && !g && /gradient\(/i.test(this.value);
-    const body = entity ? this._renderEntity(entity.opacity, entity.attr) : g ? this._renderGradient(g) : this._renderSolid();
+    const orphan = !this.allowEntity && ENTITY_PAINT_RE.test(this.value.trim());
+    const body = entity ? this._renderEntity(entity.opacity, entity.attr) : orphan ? this._renderNoEntity() : g ? this._renderGradient(g) : this._renderSolid();
     return html`
       ${this.gradient ? this._renderMode(g) : nothing}
       ${body}
@@ -531,7 +550,8 @@ export class ColorPicker extends LitElement {
 
   private _renderSolid(): TemplateResult {
     const hinted = !this.value && !!this.placeholder;
-    const displayColor = this.value || this.placeholder || 'transparent';
+    const entityHint = hinted && ENTITY_PAINT_RE.test(this.placeholder.trim());
+    const displayColor = entityHint ? this.entityColor || 'transparent' : this.value || this.placeholder || 'transparent';
     const name = this.label || t('card-editor.color-picker.colour');
 
     return html`
@@ -550,7 +570,7 @@ export class ColorPicker extends LitElement {
           type="text"
           spellcheck="false"
           .value=${this.value || ''}
-          placeholder=${this.placeholder || '#rrggbb or var(--name)'}
+          placeholder=${entityHint ? this._entityText : this.placeholder || '#rrggbb or var(--name)'}
           aria-label=${name}
           @input=${this._handleTextInput}
           @focus=${(e: FocusEvent) => (e.target as HTMLInputElement).select()}

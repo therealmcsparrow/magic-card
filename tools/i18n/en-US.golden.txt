@@ -36,6 +36,7 @@ card-editor	card-editor.color-picker.colour-from	Color from
 card-editor	card-editor.color-picker.colour-picker	Color picker
 card-editor	card-editor.color-picker.entity-colour	Entity color
 card-editor	card-editor.color-picker.entity-colour-for-name	Entity color for {name}
+card-editor	card-editor.color-picker.entity-colour-no-entity	Entity color (no entity)
 card-editor	card-editor.color-picker.gradient-created-from-your-colour	Gradient created from your color.
 card-editor	card-editor.color-picker.name-colour-from	{name}: color from
 card-editor	card-editor.color-picker.open-colour-picker	Open color picker

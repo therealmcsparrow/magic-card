@@ -48,8 +48,8 @@ export type LookModuleType = (typeof LOOK_MODULE_TYPES)[number];
  */
 export const LOOK_CARD_KEYS = [
   'background', 'border_radius', 'padding', 'border_width', 'border_style', 'border_color', 'opacity', 'backdrop_filter', 'margin',
-  'box_shadow', 'card_height', 'overflow', 'shape', 'shape_options', 'ring', 'value_background', 'pause_button', 'pause_button_corner',
-  'layers_low_power', 'hover', 'seasonal', 'css',
+  'box_shadow', 'card_height', 'content_position', 'overflow', 'shape', 'shape_options', 'ring', 'value_background', 'pause_button',
+  'pause_button_corner', 'layers_low_power', 'hover', 'seasonal', 'css',
 ] as const;
 
 /** Keys every module target may set. `design` is the module's DesignConfig, walked with the DesignConfig table. */
@@ -83,7 +83,7 @@ export const LOOK_MODULE_KEYS = {
     'segment_gap', 'glass_blur', 'icon_position', 'thumb', 'thumb_size', 'thumb_border', 'thumb_border_color', 'thumb_glow',
     'value_position', 'ticks', 'tick_every', 'show_limits', 'track_shape', 'track_shape_options',
   ],
-  button: ['button_style'],
+  button: ['button_style', 'icon_color'],
   image: ['fit', 'aspect_ratio', 'colors'],
   gauge: ['severity'],
 } as const satisfies { readonly [T in keyof LookModuleConfigs]: readonly LookKnownKeys<LookModuleConfigs[T]>[] };
@@ -135,6 +135,7 @@ export type LookTableName =
 export type LookKeyRule =
   | 'drop' // the key is dropped
   | 'value' // a scalar (string, finite number, boolean) judged by the value, font or css rule
+  | { words: readonly string[] } // one of these words; any other value drops the key
   | { object: LookTableName } // a plain object, walked with the named table
   | { array: LookTableName | 'value' } // an array of scalars ('value') or of objects (a table name)
   | { value: true; object: LookTableName }; // either form: `seasonal` (scene name, `true`, SeasonalConfig), ring `min` and `max`

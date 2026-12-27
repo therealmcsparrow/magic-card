@@ -1861,6 +1861,11 @@
       "name": "The value that replaces name in the text."
     }
   },
+  "card-editor.color-picker.entity-colour-no-entity": {
+    "text": "Entity colour (no entity)",
+    "note": "Shown in a colour field that uses the entity colour while no entity is chosen.",
+    "max": 40
+  },
   "card-editor.color-picker.gradient": {
     "text": "Gradient",
     "note": "Tab or mode in the colour picker that blends two or more colours instead of one.",

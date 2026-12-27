@@ -3901,5 +3901,105 @@
    "animated": false,
    "fonts": []
   }
+ },
+ {
+  "name": "button-icon-color",
+  "text": "{\"grammar\":1,\"modules\":{\"button\":{\"icon_color\":\"#ff8800\",\"button_style\":\"pill\"}}}",
+  "expect": {
+   "ok": true,
+   "dropped": [],
+   "animated": false,
+   "fonts": []
+  }
+ },
+ {
+  "name": "button-icon-color-entity",
+  "text": "{\"grammar\":1,\"modules\":{\"button\":{\"icon_color\":\"entity 40%\"}}}",
+  "expect": {
+   "ok": true,
+   "dropped": [],
+   "animated": false,
+   "fonts": []
+  }
+ },
+ {
+  "name": "content-position-center",
+  "text": "{\"grammar\":1,\"card\":{\"card_height\":\"200px\",\"content_position\":\"center\"}}",
+  "expect": {
+   "ok": true,
+   "dropped": [],
+   "animated": false,
+   "fonts": []
+  }
+ },
+ {
+  "name": "content-position-spread",
+  "text": "{\"grammar\":1,\"card\":{\"content_position\":\"spread\"}}",
+  "expect": {
+   "ok": true,
+   "dropped": [],
+   "animated": false,
+   "fonts": []
+  }
+ },
+ {
+  "name": "content-position-top",
+  "text": "{\"grammar\":1,\"card\":{\"padding\":\"8px\",\"content_position\":\"top\"}}",
+  "expect": {
+   "ok": true,
+   "dropped": [
+    "/card/content_position"
+   ],
+   "animated": false,
+   "fonts": []
+  }
+ },
+ {
+  "name": "content-position-other-case",
+  "text": "{\"grammar\":1,\"card\":{\"padding\":\"8px\",\"content_position\":\"Center\"}}",
+  "expect": {
+   "ok": true,
+   "dropped": [
+    "/card/content_position"
+   ],
+   "animated": false,
+   "fonts": []
+  }
+ },
+ {
+  "name": "content-position-number",
+  "text": "{\"grammar\":1,\"card\":{\"padding\":\"8px\",\"content_position\":1}}",
+  "expect": {
+   "ok": true,
+   "dropped": [
+    "/card/content_position"
+   ],
+   "animated": false,
+   "fonts": []
+  }
+ },
+ {
+  "name": "content-position-object",
+  "text": "{\"grammar\":1,\"card\":{\"padding\":\"8px\",\"content_position\":{\"a\":\"center\"}}}",
+  "expect": {
+   "ok": true,
+   "dropped": [
+    "/card/content_position"
+   ],
+   "animated": false,
+   "fonts": []
+  }
+ },
+ {
+  "name": "content-position-unsafe-text",
+  "text": "{\"grammar\":1,\"card\":{\"padding\":\"8px\",\"content_position\":\"url(x)\"}}",
+  "expect": {
+   "ok": true,
+   "dropped": [
+    "/card/content_position"
+   ],
+   "animated": false,
+   "fonts": []
+  }
  }
 ]

@@ -1415,6 +1415,10 @@
     "text": "Entity color for {name}",
     "hash": "906535c5"
   },
+  "card-editor.color-picker.entity-colour-no-entity": {
+    "text": "Entity color (no entity)",
+    "hash": "a8ec2163"
+  },
   "card-editor.color-picker.gradient": {
     "text": "Gradient",
     "hash": "2523561c"

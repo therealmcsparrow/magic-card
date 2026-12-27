@@ -195,6 +195,8 @@ const walkObject = (name: LookTableName, src: Plain, path: string, only: readonl
     let accepted: unknown;
     if (rule === 'value') {
       accepted = scalar(key, v, p, name);
+    } else if ('words' in rule) {
+      accepted = typeof v === 'string' && rule.words.indexOf(v) >= 0 ? v : undefined;
     } else if ('array' in rule) {
       if (!Array.isArray(v)) return refuse('bad_type', p);
       accepted = walkArray(rule.array, key, v, p, w, name);
@@ -206,8 +208,8 @@ const walkObject = (name: LookTableName, src: Plain, path: string, only: readonl
       return refuse('bad_type', p);
     }
     if (accepted === undefined) {
-      // an entity id drops its key; an object or array emptied by drops leaves no pointer of its own
-      if (typeof v === 'string') dropAt(w, p);
+      // an entity id, or a value outside a word list, drops its key; an object or array emptied by drops leaves no pointer of its own
+      if (typeof v === 'string' || (typeof rule === 'object' && 'words' in rule)) dropAt(w, p);
       continue;
     }
     out[key] = accepted;
