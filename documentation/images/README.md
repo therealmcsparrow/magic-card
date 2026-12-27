@@ -30,7 +30,7 @@ The editor shows a size meter while you draw. See [The size meter](editor.md#the
 Some small SVG files take a browser many seconds to draw, and the whole dashboard hangs while it does. Two things cause this: a very large number of dashes in dashed lines, and a very large number of masks and clip paths, or very complicated ones. Magic Card estimates the drawing work and refuses an image that is over the limit. The message is one of these:
 
 - **The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.** Ordinary dashed and dotted lines are fine. A wide line reaches the limit at about 5,000 dashes, a thin one at about 250,000.
-- **The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.** An image can have about 350 uses of a simple mask, or about 900 of a simple clip path. A clip path with two or more shapes that cross themselves and each other many times reaches the limit sooner.
+- **The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.** On shapes that fill the image you can use a simple mask about 350 times, or a simple clip path about 900 times. On small shapes, such as icons and dots, both can be used thousands of times. A clip path with two or more shapes that cross themselves and each other many times reaches the limit sooner.
 
 An image that is already in your library stays there and your cards keep showing it, even when it is over the limit. When you save it again, also under a new name, the editor says why it is refused. You can still export it.
 
