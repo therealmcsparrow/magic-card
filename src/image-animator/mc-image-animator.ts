@@ -647,6 +647,10 @@ export class McImageAnimator extends LitElement {
         return t('image-animator.mc-image-animator.this-file-is-not-an-svg-drawing');
       case 'unsafe_markup':
         return t('image-animator.mc-image-animator.this-drawing-contains-markup-that-cannot-be');
+      case 'too_many_dashes':
+        return t('image-animator.mc-image-animator.too-many-dashes');
+      case 'masks_too_heavy':
+        return t('image-animator.mc-image-animator.masks-too-heavy');
       case 'needs_utils':
         return t('image-animator.mc-image-animator.animating-needs-a-newer-magic-card-utils');
       case 'invalid_animation':

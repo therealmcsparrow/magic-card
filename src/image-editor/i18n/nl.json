@@ -323,6 +323,14 @@
     "text": "Het bestand kon niet worden gelezen.",
     "hash": "f60f4735"
   },
+  "image-editor.library.masks-too-heavy": {
+    "text": "Het tekenen van de maskers en clippaden duurt te lang en kan je dashboard laten vastlopen. Gebruik er minder of maak ze eenvoudiger.",
+    "hash": "4f4ef2d5"
+  },
+  "image-editor.library.too-many-dashes": {
+    "text": "De stippellijnen hebben te veel streepjes en kunnen je dashboard laten vastlopen. Maak de streepjes langer of de lijnen korter.",
+    "hash": "6c81cfa7"
+  },
   "image-editor.paint-ui.a-gradient-needs-at-least-2-stops": {
     "text": "Een kleurverloop heeft minstens 2 kleurpunten nodig.",
     "hash": "fe1dd01e"

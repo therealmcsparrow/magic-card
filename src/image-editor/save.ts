@@ -28,7 +28,7 @@ export async function buildSave(
   cap: number = IMAGE_LEGACY_MAX_BYTES,
   animation?: ImageAnimation,
 ): Promise<Built> {
-  const s = animation ? api.sanitizeImage(raw, { animation }) : api.sanitizeImage(raw);
+  const s = api.sanitizeImage(raw, animation ? { animation, save: true } : { save: true });
   if (s.error) return { ok: false, reason: s.error === 'too_large' ? 'too_large' : s.error === 'empty' ? 'empty' : 'invalid', bytes: s.bytes };
   const bytes = savedBytes(s.markup, bindings, animation);
   if (bytes > cap) return { ok: false, reason: 'too_large', bytes };

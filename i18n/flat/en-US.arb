@@ -28998,6 +28998,13 @@
     "x-max-length": 24,
     "x-source-hash": "23a9037e"
   },
+  "image-animator.mc-image-animator.masks-too-heavy": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+  "@image-animator.mc-image-animator.masks-too-heavy": {
+    "description": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved. Max 150 characters.",
+    "source_text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+    "x-max-length": 150,
+    "x-source-hash": "4f4ef2d5"
+  },
   "image-animator.mc-image-animator.modified-only": "Modified only",
   "@image-animator.mc-image-animator.modified-only": {
     "description": "Label of the switch that shows only the clip settings that differ from their default. Max 20 characters.",
@@ -29144,6 +29151,13 @@
     "source_text": "This image was changed somewhere else. Close this window and open it again.",
     "x-max-length": 98,
     "x-source-hash": "c8a63749"
+  },
+  "image-animator.mc-image-animator.too-many-dashes": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+  "@image-animator.mc-image-animator.too-many-dashes": {
+    "description": "Error when an SVG image is saved, opened or imported. Its dashed lines hold so many dashes that drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "source_text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+    "x-max-length": 150,
+    "x-source-hash": "6c81cfa7"
   },
   "image-animator.mc-image-animator.used-on-at-least-count-cards-some-dashboards-could": "Used on at least {count, plural, one {# card} other {# cards}}. Magic Card could not check every dashboard. Saving changes how the image looks there.",
   "@image-animator.mc-image-animator.used-on-at-least-count-cards-some-dashboards-could": {
@@ -29831,6 +29845,20 @@
     "source_text": "The file could not be read.",
     "x-max-length": 45,
     "x-source-hash": "f60f4735"
+  },
+  "image-editor.library.masks-too-heavy": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+  "@image-editor.library.masks-too-heavy": {
+    "description": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved. Max 150 characters.",
+    "source_text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+    "x-max-length": 150,
+    "x-source-hash": "4f4ef2d5"
+  },
+  "image-editor.library.too-many-dashes": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+  "@image-editor.library.too-many-dashes": {
+    "description": "Error when an SVG image is saved, opened or imported. Its dashed lines hold so many dashes that drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "source_text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+    "x-max-length": 150,
+    "x-source-hash": "6c81cfa7"
   },
   "image-editor.paint-ui.a-gradient-needs-at-least-2-stops": "A gradient needs at least 2 stops.",
   "@image-editor.paint-ui.a-gradient-needs-at-least-2-stops": {
@@ -31771,6 +31799,13 @@
     "x-max-length": 80,
     "x-source-hash": "9c9b580c"
   },
+  "image-transfer.reader.masks-too-heavy": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+  "@image-transfer.reader.masks-too-heavy": {
+    "description": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved. Max 150 characters.",
+    "source_text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+    "x-max-length": 150,
+    "x-source-hash": "4f4ef2d5"
+  },
   "image-transfer.reader.n": "{n, plural, one {# more connection is not valid, so it was left out.} other {# more connections are not valid, so they were left out.}}",
   "@image-transfer.reader.n": {
     "description": "Import warning. {n} is how many further connections were skipped because they have no name. {n}: The count the text is about. Max 90 characters.",
@@ -31813,6 +31848,13 @@
     "source_text": "The image is larger than {kb} KB.",
     "x-max-length": 55,
     "x-source-hash": "bd2f98a0"
+  },
+  "image-transfer.reader.too-many-dashes": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+  "@image-transfer.reader.too-many-dashes": {
+    "description": "Error when an SVG image is saved, opened or imported. Its dashed lines hold so many dashes that drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "source_text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+    "x-max-length": 150,
+    "x-source-hash": "6c81cfa7"
   },
   "labels.animation-conflicts.filter": "filter",
   "@labels.animation-conflicts.filter": {

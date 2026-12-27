@@ -323,6 +323,10 @@
     "text": "Keep settings open",
     "hash": "23a9037e"
   },
+  "image-animator.mc-image-animator.masks-too-heavy": {
+    "text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+    "hash": "4f4ef2d5"
+  },
   "image-animator.mc-image-animator.modified-only": {
     "text": "Modified only",
     "hash": "d5f0ab19"
@@ -406,6 +410,10 @@
   "image-animator.mc-image-animator.this-image-was-changed-somewhere-else-close-this": {
     "text": "This image was changed somewhere else. Close this window and open it again.",
     "hash": "c8a63749"
+  },
+  "image-animator.mc-image-animator.too-many-dashes": {
+    "text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+    "hash": "6c81cfa7"
   },
   "image-animator.mc-image-animator.used-on-at-least-count-cards-some-dashboards-could": {
     "text": "Used on at least {count, plural, one {# card} other {# cards}}. Magic Card could not check every dashboard. Saving changes how the image looks there.",

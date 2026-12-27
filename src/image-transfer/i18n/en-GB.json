@@ -86,6 +86,11 @@
       "n": "The value that replaces n in the text."
     }
   },
+  "image-transfer.reader.masks-too-heavy": {
+    "text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+    "note": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved.",
+    "max": 150
+  },
   "image-transfer.reader.n": {
     "text": "{n, plural, one {# more connection is not valid, so it was left out.} other {# more connections are not valid, so they were left out.}}",
     "note": "Import warning. {n} is how many further connections were skipped because they have no name.",
@@ -119,5 +124,10 @@
     "vars": {
       "kb": "The value that replaces kb in the text."
     }
+  },
+  "image-transfer.reader.too-many-dashes": {
+    "text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+    "note": "Error when an SVG image is saved, opened or imported. Its dashed lines hold so many dashes that drawing them would make the browser hang. Nothing is saved.",
+    "max": 150
   }
 }

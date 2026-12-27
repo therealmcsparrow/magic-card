@@ -47,6 +47,10 @@
     "text": "Koppeling {n} is niet geldig, dus is weggelaten.",
     "hash": "9c9b580c"
   },
+  "image-transfer.reader.masks-too-heavy": {
+    "text": "Het tekenen van de maskers en clippaden duurt te lang en kan je dashboard laten vastlopen. Gebruik er minder of maak ze eenvoudiger.",
+    "hash": "4f4ef2d5"
+  },
   "image-transfer.reader.n": {
     "text": "{n, plural, one {# andere koppeling is niet geldig, dus is weggelaten.} other {# andere koppelingen zijn niet geldig, dus zijn weggelaten.}}",
     "hash": "3e1302d5"
@@ -66,5 +70,9 @@
   "image-transfer.reader.the-image-is-larger-than-kb-kb": {
     "text": "De afbeelding is groter dan {kb} KB.",
     "hash": "bd2f98a0"
+  },
+  "image-transfer.reader.too-many-dashes": {
+    "text": "De stippellijnen hebben te veel streepjes en kunnen je dashboard laten vastlopen. Maak de streepjes langer of de lijnen korter.",
+    "hash": "6c81cfa7"
   }
 }

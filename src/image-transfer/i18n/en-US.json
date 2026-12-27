@@ -47,6 +47,10 @@
     "text": "Connection {n} is not valid, so it was left out.",
     "hash": "9c9b580c"
   },
+  "image-transfer.reader.masks-too-heavy": {
+    "text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+    "hash": "4f4ef2d5"
+  },
   "image-transfer.reader.n": {
     "text": "{n, plural, one {# more connection is not valid, so it was left out.} other {# more connections are not valid, so they were left out.}}",
     "hash": "3e1302d5"
@@ -66,5 +70,9 @@
   "image-transfer.reader.the-image-is-larger-than-kb-kb": {
     "text": "The image is larger than {kb} KB.",
     "hash": "bd2f98a0"
+  },
+  "image-transfer.reader.too-many-dashes": {
+    "text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+    "hash": "6c81cfa7"
   }
 }

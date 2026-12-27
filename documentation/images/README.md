@@ -21,8 +21,20 @@ Library images need two parts:
 
 - An image can be up to 1 MiB with Magic Card Utils 2026.11.02 or newer, and 256 KiB with an older version.
 - The library has no limit on the number of images. The editor warns when the library passes 50 MiB.
+- An image that could freeze your dashboard is refused when you save, open or import it. See [Images that are too heavy to draw](#images-that-are-too-heavy-to-draw).
 
 The editor shows a size meter while you draw. See [The size meter](editor.md#the-size-meter).
+
+## Images that are too heavy to draw
+
+Some small SVG files take a browser many seconds to draw, and the whole dashboard hangs while it does. Two things cause this: a very large number of dashes in dashed lines, and a very large number of masks and clip paths, or very complicated ones. Magic Card estimates the drawing work and refuses an image that is over the limit. The message is one of these:
+
+- **The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.** Ordinary dashed and dotted lines are fine. A wide line reaches the limit at about 5,000 dashes, a thin one at about 250,000.
+- **The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.** An image can have about 350 uses of a simple mask, or about 900 of a simple clip path. A clip path with two or more shapes that cross themselves and each other many times reaches the limit sooner.
+
+An image that is already in your library stays there and your cards keep showing it, even when it is over the limit. When you save it again, also under a new name, the editor says why it is refused. You can still export it.
+
+The limit does not cover everything that is slow to draw. A solid line or filled shape that crosses itself thousands of times can also take seconds.
 
 ## Who can do what
 

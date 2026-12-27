@@ -448,6 +448,11 @@
     "note": "Accessible name of the pin button that keeps the settings drawer open while you work on the picture.",
     "max": 24
   },
+  "image-animator.mc-image-animator.masks-too-heavy": {
+    "text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+    "note": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved.",
+    "max": 150
+  },
   "image-animator.mc-image-animator.modified-only": {
     "text": "Modified only",
     "note": "Label of the switch that shows only the clip settings that differ from their default.",
@@ -555,6 +560,11 @@
     "text": "This image was changed somewhere else. Close this window and open it again.",
     "note": "Error in the image animator when a save finds the image changed since it was opened.",
     "max": 98
+  },
+  "image-animator.mc-image-animator.too-many-dashes": {
+    "text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+    "note": "Error when an SVG image is saved, opened or imported. Its dashed lines hold so many dashes that drawing them would make the browser hang. Nothing is saved.",
+    "max": 150
   },
   "image-animator.mc-image-animator.used-on-at-least-count-cards-some-dashboards-could": {
     "text": "Used on at least {count, plural, one {# card} other {# cards}}. Magic Card could not check every dashboard. Saving changes how the image looks there.",

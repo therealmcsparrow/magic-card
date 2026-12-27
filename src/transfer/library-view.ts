@@ -10,6 +10,7 @@ import { CMD, LIBRARY_CHANGED_EVENT, SLIDERS_MIN_CONTRACT_REVISION } from '../co
 import type { ItemMeta, SavedIcon, SavedShape, SavedSlider, SavedSliderInput, SavedThemePreset, SliderSummary } from '../contracts/mcu-library';
 import { IMAGES_MIN_CONTRACT_REVISION } from '../contracts/mcu-library-images';
 import type { ImageSummary } from '../contracts/mcu-library-images';
+import { refusedDrawLimit } from '../contracts/image-draw-limit';
 import type { ThemePresetStore } from '../contracts/theme-editor';
 import { HOST_KINDS, LIBRARY_OPEN_EVENT, LIBRARY_STATE_EVENT } from '../contracts/preset-transfer';
 import type { ImageTransfer, ImageTransferText, LibraryCard, LibraryCardMenuItem, LibraryCards, LibraryLayout, LibraryListing, LibraryOpenDetail, LibrarySource, LibraryStateDetail, LibraryViewApi, LibraryViewContext, TransferItem, TransferKind } from '../contracts/preset-transfer';
@@ -521,9 +522,11 @@ export class LibraryView extends LitElement implements LibraryViewApi {
 
   private _fail(e: unknown): void {
     const c = String((e as { code?: string })?.code ?? '');
+    const limit = refusedDrawLimit(e);
     this._bad = true;
-    this._msg =
-      c === 'unauthorized'
+    this._msg = limit
+      ? this._word(limit)
+      : c === 'unauthorized'
         ? t('transfer.library-view.your-account-can-use-the-library-but-not')
         : c === 'conflict'
           ? t('transfer.library-view.it-changed-while-you-were-looking-the')
@@ -603,7 +606,12 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     try {
       const [item] = await this._ix!.exportItems(this.hass as never, [r.id]);
       const read = this._ix!.readImage(0, item?.data);
-      if (!read.ok || !(await loadMapStep())) throw new Error('map');
+      if (!read.ok) {
+        this._bad = true;
+        this._msg = read.notes[0]?.message ?? '';
+        return;
+      }
+      if (!(await loadMapStep())) throw new Error('map');
       this._mapping = { id: r.id, item, data: read.data };
     } catch (e) {
       this._fail(e);

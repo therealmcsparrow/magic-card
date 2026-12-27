@@ -323,6 +323,10 @@
     "text": "Instellingen openhouden",
     "hash": "23a9037e"
   },
+  "image-animator.mc-image-animator.masks-too-heavy": {
+    "text": "Het tekenen van de maskers en clippaden duurt te lang en kan je dashboard laten vastlopen. Gebruik er minder of maak ze eenvoudiger.",
+    "hash": "4f4ef2d5"
+  },
   "image-animator.mc-image-animator.modified-only": {
     "text": "Alleen gewijzigd",
     "hash": "d5f0ab19"
@@ -406,6 +410,10 @@
   "image-animator.mc-image-animator.this-image-was-changed-somewhere-else-close-this": {
     "text": "Deze afbeelding is elders gewijzigd. Sluit dit venster en open het opnieuw.",
     "hash": "c8a63749"
+  },
+  "image-animator.mc-image-animator.too-many-dashes": {
+    "text": "De stippellijnen hebben te veel streepjes en kunnen je dashboard laten vastlopen. Maak de streepjes langer of de lijnen korter.",
+    "hash": "6c81cfa7"
   },
   "image-animator.mc-image-animator.used-on-at-least-count-cards-some-dashboards-could": {
     "text": "Gebruikt op minstens {count, plural, one {# kaart} other {# kaarten}}. Magic Card kon niet controleren of alle dashboards gelezen zijn. Opslaan verandert hoe de afbeelding daar eruitziet.",

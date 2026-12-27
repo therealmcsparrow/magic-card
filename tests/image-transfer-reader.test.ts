@@ -227,3 +227,17 @@ describe('image kind: JSON only, large files', () => {
     expect(!r.ok && r.refusal).toBe('limits');
   });
 });
+
+describe('image kind: images that would freeze the page', () => {
+  const HEAVY = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><path id="a" d="M0 0L1000 1000" fill="none" stroke="#ff0000" stroke-width="900" stroke-dasharray="0.01"/></svg>`;
+  it('refuses the item with the reason and keeps the others', () => {
+    const out = ok(read(env([item({ svg: HEAVY }), { ...item({}), id: 'ok', name: 'Fine' }])));
+    expect(out.items.map((i) => i.id)).toEqual(['ok']);
+    expect(out.notes.find((n) => n.code === 'invalid_item')?.message).toMatch(/too many dashes/);
+  });
+  it('names masks and clip paths when they are the cause', () => {
+    const uses = '<rect width="1000" height="1000" mask="url(#m)"/>'.repeat(1000);
+    const out = read(env([item({ svg: `<svg viewBox="0 0 1000 1000"><mask id="m"><circle r="400"/></mask>${uses}</svg>` }), { ...item({}), id: 'ok' }]));
+    expect(ok(out).notes.map((n) => n.message).join(' ')).toMatch(/masks and clip paths/);
+  });
+});
