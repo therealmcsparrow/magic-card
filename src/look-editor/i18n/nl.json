@@ -523,6 +523,10 @@
     "text": "Stop toevoegen",
     "hash": "5dec20de"
   },
+  "look-editor.mc-slider-look-editor.animation-colours": {
+    "text": "Zonder eigen kleur krijgt een animatie in de baan de kleur van de vulling. Een animatie in de vulling is wit, of zwart op een heel lichte vulling. Kleurwisselende achtergrond begint daar met rood.",
+    "hash": "f468bedd"
+  },
   "look-editor.mc-slider-look-editor.apply": {
     "text": "Toepassen",
     "hash": "31e392d1"
@@ -542,6 +546,10 @@
   "look-editor.mc-slider-look-editor.auto-works-with-brightness-and-colour": {
     "text": "Automatisch werkt met schuifregelaars voor helderheid en kleurtemperatuur.",
     "hash": "7187134c"
+  },
+  "look-editor.mc-slider-look-editor.background-animations": {
+    "text": "Achtergrondanimaties",
+    "hash": "f72f1811"
   },
   "look-editor.mc-slider-look-editor.beside-the-slider": {
     "text": "Naast de schuifregelaar",
@@ -698,6 +706,14 @@
   "look-editor.mc-slider-look-editor.n-3": {
     "text": "{n, plural, one {# stop} other {# stops}}",
     "hash": "75d490e5"
+  },
+  "look-editor.mc-slider-look-editor.n-animations": {
+    "text": "{n, plural, one {# animatie} other {# animaties}}",
+    "hash": "626cefeb"
+  },
+  "look-editor.mc-slider-look-editor.n-animations-is-the-most": {
+    "text": "{n, plural, one {Het maximum is # animatie.} other {Het maximum is # animaties.}}",
+    "hash": "e572ddd6"
   },
   "look-editor.mc-slider-look-editor.n-characters-of-each-label-show-on-the": {
     "text": "{n, plural, one {# teken van elk label staat op de kaart. Schermlezers krijgen het volledige label.} other {# tekens van elk label staan op de kaart. Schermlezers krijgen het volledige label.}}",
@@ -874,6 +890,10 @@
   "look-editor.mc-slider-look-editor.touch-screens-have-no-hover-so-the-value": {
     "text": "Aanraakschermen hebben geen hover, dus de waarde blijft 2 seconden zichtbaar nadat je loslaat.",
     "hash": "f3ba3cdd"
+  },
+  "look-editor.mc-slider-look-editor.track": {
+    "text": "Baan",
+    "hash": "051f01f0"
   },
   "look-editor.mc-slider-look-editor.track-and-fill": {
     "text": "Baan en vulling",

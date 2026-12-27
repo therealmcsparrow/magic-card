@@ -9418,6 +9418,12 @@
     "x-max-length": 25,
     "x-source-hash": "a37fb6c8"
   },
+  "card-editor.animation-list.name-not-played-here": "{name} (not played here)",
+  "@card-editor.animation-list.name-not-played-here": {
+    "description": "Animation dropdown option. {name} is the name of the animation. The bracket warns that this list of animations, for example of a slider, cannot play it. {name}: The value that replaces name in the text. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "2bc0cfca"
+  },
   "card-editor.animation-list.name-not-played-on-tabs": "{name} (not played on tabs)",
   "@card-editor.animation-list.name-not-played-on-tabs": {
     "description": "Animation dropdown option. {name} is the animation's display name. The bracket warns that tab buttons cannot play this animation. {name}: The value that replaces name in the text. Max 45 characters.",
@@ -33511,6 +33517,12 @@
     "x-max-length": 15,
     "x-source-hash": "5dec20de"
   },
+  "look-editor.mc-slider-look-editor.animation-colours": "Without a colour of its own, an animation in the track takes the colour of the fill. One in the fill is white, or black on a very light fill. Colour cycle background starts from red there.",
+  "@look-editor.mc-slider-look-editor.animation-colours": {
+    "description": "Help text in the Background animations section. Track and fill are the two parts of a slider where an animation can play. Colour cycle background is the name of an animation. Max 230 characters.",
+    "x-max-length": 230,
+    "x-source-hash": "f468bedd"
+  },
   "look-editor.mc-slider-look-editor.apply": "Apply",
   "@look-editor.mc-slider-look-editor.apply": {
     "description": "Button next to the stop-count field that applies the Add evenly settings. Max 10 characters.",
@@ -33540,6 +33552,12 @@
     "description": "Hint under the Auto fill option in the slider look editor. Tells the user which slider types can use it. Max 95 characters.",
     "x-max-length": 95,
     "x-source-hash": "7187134c"
+  },
+  "look-editor.mc-slider-look-editor.background-animations": "Background animations",
+  "@look-editor.mc-slider-look-editor.background-animations": {
+    "description": "Section heading for the animations that play inside the slider, in the track or in the filled part. A noun. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "f72f1811"
   },
   "look-editor.mc-slider-look-editor.beside-the-slider": "Beside the slider",
   "@look-editor.mc-slider-look-editor.beside-the-slider": {
@@ -33778,6 +33796,26 @@
     "description": "Summary beside the Stops heading. {n} is the number of colour stops in the slider gradient. A stop is one colour point along the gradient. {n}: The count the text is about. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "75d490e5",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "look-editor.mc-slider-look-editor.n-animations": "{n, plural, one {# animation} other {# animations}}",
+  "@look-editor.mc-slider-look-editor.n-animations": {
+    "description": "Summary beside the Background animations heading. {n} is the number of animations of this slider. {n}: The count the text is about. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "626cefeb",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "look-editor.mc-slider-look-editor.n-animations-is-the-most": "{n, plural, one {# animation is the most.} other {# animations are the most.}}",
+  "@look-editor.mc-slider-look-editor.n-animations-is-the-most": {
+    "description": "Hint shown when no more animations can be added. {n} is the largest number of animations a slider can have. {n}: The most animations a slider can have. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "e572ddd6",
     "x-plural": [
       "one",
       "other"
@@ -34058,6 +34096,12 @@
     "description": "Hint on the show-on-hover value option in the slider look editor. Explains the 2 second fallback on touch screens. Max 135 characters.",
     "x-max-length": 135,
     "x-source-hash": "f3ba3cdd"
+  },
+  "look-editor.mc-slider-look-editor.track": "Track",
+  "@look-editor.mc-slider-look-editor.track": {
+    "description": "Choice for where a background animation plays: along the whole slider bar, behind the filled part. A noun. Max 12 characters.",
+    "x-max-length": 12,
+    "x-source-hash": "051f01f0"
   },
   "look-editor.mc-slider-look-editor.track-and-fill": "Track and fill",
   "@look-editor.mc-slider-look-editor.track-and-fill": {
@@ -34845,12 +34889,6 @@
     "x-max-length": 390,
     "x-source-hash": "0d2a7418"
   },
-  "mcu-panel.panel.choose-an-image": "Choose an image",
-  "@mcu-panel.panel.choose-an-image": {
-    "description": "Title of the dialog in the slider builder that lists the images saved in the Library. Max 30 characters.",
-    "x-max-length": 30,
-    "x-source-hash": "ceed9fd5"
-  },
   "mcu-panel.panel.close": "Close",
   "@mcu-panel.panel.close": {
     "description": "Tooltip and screen reader label of the close button on the template editor and on the duplicate and delete windows. Max 10 characters.",
@@ -35227,11 +35265,11 @@
     "x-max-length": 15,
     "x-source-hash": "eae96e02"
   },
-  "mcu-panel.panel.icons-shapes-images-and-presets": "Icons, shapes, images, sliders and presets.",
+  "mcu-panel.panel.icons-shapes-images-and-presets": "Icons, shapes, images and presets.",
   "@mcu-panel.panel.icons-shapes-images-and-presets": {
-    "description": "One-line description on the Library card of the Home view. Max 70 characters.",
-    "x-max-length": 70,
-    "x-source-hash": "0c1b7f15"
+    "description": "One-line description on the Library card of the Home view. Max 50 characters.",
+    "x-max-length": 50,
+    "x-source-hash": "bdc19d80"
   },
   "mcu-panel.panel.id": "ID",
   "@mcu-panel.panel.id": {
@@ -35290,12 +35328,6 @@
     "description": "Notice in the Images tab when Magic Card is not installed. Max 65 characters.",
     "x-max-length": 65,
     "x-source-hash": "0fdc1e5b"
-  },
-  "mcu-panel.panel.install-magic-card-to-make-sliders-here": "Install Magic Card to make sliders here.",
-  "@mcu-panel.panel.install-magic-card-to-make-sliders-here": {
-    "description": "Notice in the Sliders part of the Library when Magic Card is not installed. Max 65 characters.",
-    "x-max-length": 65,
-    "x-source-hash": "ecebf75d"
   },
   "mcu-panel.panel.kind": "Kind",
   "@mcu-panel.panel.kind": {
@@ -35374,12 +35406,6 @@
     "description": "Spoken label of the progress indicator while the Forum shot tab loads. Max 35 characters.",
     "x-max-length": 35,
     "x-source-hash": "a2cc7b19"
-  },
-  "mcu-panel.panel.loading-the-images": "Loading the images…",
-  "@mcu-panel.panel.loading-the-images": {
-    "description": "Shown in the image dialog of the slider builder while the list of saved images is read. Max 35 characters.",
-    "x-max-length": 35,
-    "x-source-hash": "10134ffc"
   },
   "mcu-panel.panel.loading-themes": "Loading themes",
   "@mcu-panel.panel.loading-themes": {
@@ -35464,12 +35490,6 @@
     "description": "Notice in the template editor and preview when Magic Card is too old. {version} is the installed Magic Card API version, {min} the lowest one the panel accepts. {min}: The value that replaces min in the text. {version}: The value that replaces version in the text. Max 175 characters.",
     "x-max-length": 175,
     "x-source-hash": "ecaa55e6"
-  },
-  "mcu-panel.panel.making-sliders-here-needs-magic-card": "Making sliders here needs Magic Card {version} or newer. Update Magic Card.",
-  "@mcu-panel.panel.making-sliders-here-needs-magic-card": {
-    "description": "Notice in the Sliders part of the Library when the installed Magic Card is too old. {version} is the lowest Magic Card version that has saved sliders. {version}: The value that replaces version in the text. Max 135 characters.",
-    "x-max-length": 135,
-    "x-source-hash": "62eb43b7"
   },
   "mcu-panel.panel.making-the-picture": "Making the picture…",
   "@mcu-panel.panel.making-the-picture": {
@@ -35568,12 +35588,6 @@
     "description": "Quick-create button on the Home view: opens the shape editor on an empty shape. Max 24 characters.",
     "x-max-length": 24,
     "x-source-hash": "02601748"
-  },
-  "mcu-panel.panel.new-slider": "New slider",
-  "@mcu-panel.panel.new-slider": {
-    "description": "Button in the Sliders part of the Library, and quick-create button on the Home view: opens the slider builder on an empty slider. Max 24 characters.",
-    "x-max-length": 24,
-    "x-source-hash": "b656b2c7"
   },
   "mcu-panel.panel.new-template": "New template",
   "@mcu-panel.panel.new-template": {
@@ -35706,12 +35720,6 @@
     "description": "Notice in the Icons and Shapes tabs for users who are not Home Assistant administrators. Max 95 characters.",
     "x-max-length": 95,
     "x-source-hash": "a634e825"
-  },
-  "mcu-panel.panel.only-administrators-can-create-or-change-sliders": "Only administrators can create or change sliders.",
-  "@mcu-panel.panel.only-administrators-can-create-or-change-sliders": {
-    "description": "Notice in the Library for users who are not Home Assistant administrators and try to open the slider builder. Max 80 characters.",
-    "x-max-length": 80,
-    "x-source-hash": "946b6281"
   },
   "mcu-panel.panel.open-in-studio": "Open in studio",
   "@mcu-panel.panel.open-in-studio": {
@@ -35939,18 +35947,6 @@
     "x-max-length": 90,
     "x-source-hash": "a44c2916"
   },
-  "mcu-panel.panel.slider": "Slider",
-  "@mcu-panel.panel.slider": {
-    "description": "Type line in the inspector for a saved slider. Max 15 characters.",
-    "x-max-length": 15,
-    "x-source-hash": "14f34284"
-  },
-  "mcu-panel.panel.sliders": "Sliders",
-  "@mcu-panel.panel.sliders": {
-    "description": "Library filter chip that shows only the saved sliders. Max 24 characters.",
-    "x-max-length": 24,
-    "x-source-hash": "87f9787a"
-  },
   "mcu-panel.panel.smaller-rows": "Smaller rows",
   "@mcu-panel.panel.smaller-rows": {
     "description": "Accessible name of the button that makes the list rows smaller. Max 20 characters.",
@@ -36016,18 +36012,6 @@
     "description": "Notice in the Shapes tab when a chosen shape has been deleted in the meantime. Max 45 characters.",
     "x-max-length": 45,
     "x-source-hash": "10a53b14"
-  },
-  "mcu-panel.panel.that-slider-could-not-be-read-try-again": "That slider could not be read. Try again.",
-  "@mcu-panel.panel.that-slider-could-not-be-read-try-again": {
-    "description": "Notice in the Library when a chosen slider fails to open in the slider builder. Max 65 characters.",
-    "x-max-length": 65,
-    "x-source-hash": "9279c697"
-  },
-  "mcu-panel.panel.that-slider-no-longer-exists": "That slider no longer exists.",
-  "@mcu-panel.panel.that-slider-no-longer-exists": {
-    "description": "Notice in the Library when a chosen slider has been deleted in the meantime. Max 45 characters.",
-    "x-max-length": 45,
-    "x-source-hash": "f020d007"
   },
   "mcu-panel.panel.the-animation-could-not-be-deleted": "The animation could not be deleted",
   "@mcu-panel.panel.the-animation-could-not-be-deleted": {
@@ -36202,12 +36186,6 @@
     "description": "Label of the row in the theme details that says whether the theme is in /config/themes. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "fbbbad6c"
-  },
-  "mcu-panel.panel.there-are-no-saved-images-yet": "There are no saved images yet. You can make them under Images in the Library.",
-  "@mcu-panel.panel.there-are-no-saved-images-yet": {
-    "description": "Shown in the image dialog of the slider builder when no image has been saved. Max 120 characters.",
-    "x-max-length": 120,
-    "x-source-hash": "690658e9"
   },
   "mcu-panel.panel.this-magic-card-utils-version-doesn-t": "This Magic Card Utils version doesn't match the theme editor in Magic Card. Update both to their latest versions.",
   "@mcu-panel.panel.this-magic-card-utils-version-doesn-t": {

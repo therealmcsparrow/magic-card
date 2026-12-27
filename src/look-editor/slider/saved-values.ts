@@ -1,7 +1,8 @@
 import { CORNER_TYPES, MAX_SHAPE_POINTS } from '../../contracts/custom-shape';
 import { ENTITY_PAINT_RE } from '../../contracts/entity-colour';
 import type { SliderValueKey } from '../../contracts/mcu-library';
-import { safeColor } from '../../utils/safe-css';
+import { SLIDER_ANIMATIONS_MAX, SLIDER_ANIMATION_PRESETS, type SliderAnimation } from '../../contracts/slider-look';
+import { cssTime, safeColor } from '../../utils/safe-css';
 
 // Which values a saved slider may hold, for each of SLIDER_VALUE_KEYS. Used for a slider that is saved, applied or read
 // from a file, so a value that is no plain setting (a template, an entity id) stops here. Plain code, no DOM.
@@ -49,7 +50,55 @@ const SHAPE_OPTIONS: Record<string, Check> = {
   animate: bool,
 };
 
-const VALUES: Record<Exclude<SliderValueKey, 'track_shape_options'>, Check> = {
+/** Text of an animation, no template. */
+const text: Check = (v) => typeof v === 'string' && !/\{[{%#]/.test(v);
+/** The entities of an animation belong to one card: they are left out without a word, and the slider's own entity decides. */
+const ENTITY_KEYS = ['trigger_entity', 'entity'] as const;
+/** The settings of one background animation. On tap is missing, because a slider never plays it. */
+const ANIMATION: Partial<Record<Exclude<keyof SliderAnimation, (typeof ENTITY_KEYS)[number]>, Check>> = {
+  id: text,
+  preset: (v) => SLIDER_ANIMATION_PRESETS.includes(v as string),
+  target: oneOf('track fill'),
+  trigger: oneOf('always entity_on state'),
+  state: text,
+  color: colour,
+  duration: (v) => cssTime(v) !== undefined,
+  delay: (v) => cssTime(v) !== undefined,
+  // the names of EASINGS (src/utils/animation-presets.ts) and the functions that cssEasing (src/anim-studio/entries.ts) reads
+  easing: (v) =>
+    typeof v === 'string' &&
+    /^(?:linear|ease|ease-in|ease-out|ease-in-out|spring|smooth|snap|cubic-bezier\(\s*-?[\d.]+\s*(?:,\s*-?[\d.]+\s*){3}\)|steps\(\s*\d+\s*(?:,\s*(?:start|end|jump-(?:start|end|none|both))\s*)?\))$/.test(v),
+  iterations: (v) => v === 'infinite' || (num(v) && (v as number) > 0),
+  direction: oneOf('normal reverse alternate alternate-reverse'),
+  intensity: num,
+  strength: num,
+};
+const MAX_TEXT_CHARS = 64;
+
+/** A copy of one background animation, or undefined when anything in it is not usable. */
+function animation(raw: unknown): Raw | undefined {
+  if (!isObj(raw)) return undefined;
+  const out: Raw = {};
+  for (const [key, v] of Object.entries(raw)) {
+    if (v === undefined || (ENTITY_KEYS as readonly string[]).includes(key)) continue;
+    if (!hasOwn(ANIMATION, key) || (typeof v === 'string' && v.length > MAX_TEXT_CHARS) || !(ANIMATION as Record<string, Check>)[key](v)) return undefined;
+    out[key] = v;
+  }
+  return out.preset ? out : undefined;
+}
+
+/** The first background animations that are usable; `left` gets the others and those past the most a slider plays. */
+function animations(list: unknown[], key: string, left: LeftOut[]): Raw[] {
+  const out: Raw[] = [];
+  list.forEach((raw, i) => {
+    const e = out.length < SLIDER_ANIMATIONS_MAX ? animation(raw) : undefined;
+    if (e) out.push(e);
+    else left.push({ path: `${key}.${i}`, key, unknown: false });
+  });
+  return out;
+}
+
+const VALUES: Record<Exclude<SliderValueKey, 'track_shape_options' | 'slider_animations'>, Check> = {
   track_style: oneOf('standard thin pill segmented glass big-fill'),
   track_thickness: num,
   track_radius: num,
@@ -94,8 +143,11 @@ export function sliderValues(raw: unknown, left: LeftOut[] = []): Partial<Record
       if (!path && key === 'track_shape_options' && isObj(v)) {
         const options = pick(v, SHAPE_OPTIONS, `${key}.`);
         if (Object.keys(options).length) out[key] = options;
+      } else if (!path && key === 'slider_animations' && Array.isArray(v)) {
+        const list = animations(v, key, left);
+        if (list.length) out[key] = list;
       } else if (!unknown && checks[key](v)) out[key] = typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v;
-      else left.push({ path: path + key, key, unknown: unknown && key !== 'track_shape_options' });
+      else left.push({ path: path + key, key, unknown: unknown && key !== 'track_shape_options' && key !== 'slider_animations' });
     }
     return out;
   };

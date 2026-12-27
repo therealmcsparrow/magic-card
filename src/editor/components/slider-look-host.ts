@@ -9,15 +9,25 @@ import { t } from '../i18n';
 
 // The Look block of the slider editor: the look editor once its chunk is in, a skeleton while loading, Try again on failure.
 
+/** One change of the look editor that can be undone on its own. */
+interface Step {
+  /** The config before it. */
+  snap: SliderModuleConfig;
+  /** The config it made, as text; missing until the look editor has sent it. */
+  after?: string;
+}
+
 interface Session {
   open: Set<string>;
-  undo?: SliderModuleConfig;
-  /** The config before and after the change that can be undone. Any other config (say a new entity) ends the Undo, so it cannot overwrite it. */
-  before?: string;
-  after?: string;
-  /** `after` has come back: until then the host still draws with the old config, from then on that config is another change. */
-  arrived?: boolean;
+  /** What Undo brings back, the latest change last. Any other config (say a new entity) ends them all, so no Undo can overwrite it. */
+  steps: Step[];
+  /** The config here and those sent after it, as text, in order. The host still draws with the first while the others are on their way. */
+  way: string[];
+  /** The last config sent, while it is on its way: a next change builds on it. */
+  sent?: SliderModuleConfig;
 }
+
+const MAX_STEPS = 20;
 
 /** A config as text, the same for any order of its settings: merging a template can change the order. */
 const print = (c: SliderModuleConfig): string =>
@@ -25,21 +35,43 @@ const print = (c: SliderModuleConfig): string =>
     v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v,
   );
 
-/** Starts the Undo with `snap`, or ends it. */
-const setUndo = (s: Session, snap?: SliderModuleConfig): void => {
-  s.undo = snap;
-  s.before = snap && print(snap);
-  s.after = undefined;
-  s.arrived = false;
+const endUndo = (s: Session): void => {
+  s.steps = [];
+  s.way = [];
+  s.sent = undefined;
 };
 
-/** Ends the Undo when `c` is neither the config it was made for nor, while that is on its way, the one before. */
-const checkUndo = (s: Session, c: SliderModuleConfig): void => {
-  if (!s.undo || s.after === undefined) return;
+/** Follows the configs that were sent, and ends the Undo on any other `c`. `opened`: what has not come back by now never will. */
+const follow = (s: Session, c: SliderModuleConfig, opened: boolean): void => {
+  if (!s.way.length) return;
   const now = print(c);
-  if (now === s.after) s.arrived = true;
-  else if (s.arrived || now !== s.before) setUndo(s);
+  if (opened) {
+    while (s.steps.length && s.steps[s.steps.length - 1].after !== now) s.steps.pop();
+    s.way = [now];
+  }
+  const at = s.way.indexOf(now);
+  if (at < 0) return endUndo(s);
+  s.way = s.way.slice(at);
+  if (s.way.length === 1) s.sent = undefined;
 };
+
+/** The look editor sent `next`: a change of its own that `snap` can undo, the Undo of the last one, or an edit that ends the Undo. */
+const track = (s: Session, here: SliderModuleConfig, next: SliderModuleConfig, send: () => void): void => {
+  const top = s.steps[s.steps.length - 1];
+  const made = !!top && top.after === undefined;
+  const back = !made && top?.snap === next;
+  const way = s.way.length ? s.way : [print(here)];
+  send();
+  if (!made && !back) return endUndo(s);
+  // after sending: on a linked card that adds the not_synced marks to `next`
+  const text = print(next);
+  if (back) s.steps.pop();
+  const last = s.steps[s.steps.length - 1];
+  if (last) last.after = text;
+  s.way = [...way, text];
+  s.sent = next;
+};
+
 const sessions = new Map<string, Session>();
 const SESSION_CAP = 64;
 
@@ -47,7 +79,7 @@ const sessionOf = (key: string): Session => {
   let s = sessions.get(key);
   if (!s) {
     if (sessions.size >= SESSION_CAP) sessions.delete(sessions.keys().next().value as string);
-    s = { open: new Set() };
+    s = { open: new Set(), steps: [], way: [] };
     sessions.set(key, s);
   }
   return s;
@@ -95,8 +127,12 @@ export class SliderLookHost extends LitElement {
 
   @state() private _look: 'loading' | 'ready' | 'failed' = lookEditorLoaded() ? 'ready' : 'loading';
 
+  /** The session drawn last; none after the editor opened. */
+  private _shown?: string;
+
   connectedCallback(): void {
     super.connectedCallback();
+    this._shown = undefined;
     if (this._look === 'loading') this._load();
   }
 
@@ -108,19 +144,17 @@ export class SliderLookHost extends LitElement {
     if (focus) void this.updateComplete.then(() => this.renderRoot.querySelector<HTMLElement>('.skeleton')?.focus());
   }
 
-  private get _session(): Session {
-    return sessionOf(`${this.template ?? ''}|${this.config?.id ?? ''}`);
-  }
-
   protected render(): TemplateResult {
     const c = this.config;
     let body: TemplateResult | typeof nothing = nothing;
     if (!c) return html``;
     if (this._look === 'ready' && customElements.get(SLIDER_LOOK_EDITOR_TAG)) {
-      const s = this._session;
-      checkUndo(s, c);
+      const key = `${this.template ?? ''}|${c.id ?? ''}`;
+      const s = sessionOf(key);
+      follow(s, c, key !== this._shown);
+      this._shown = key;
       body = html`<mc-slider-look-editor
-        .config=${c}
+        .config=${s.sent ?? c}
         .hass=${this.hass}
         .template=${this.template}
         .entity=${this.entity}
@@ -130,15 +164,14 @@ export class SliderLookHost extends LitElement {
           else s.open.add(name);
           this.requestUpdate();
         }}
-        .undo=${s.undo}
+        .undo=${s.steps[s.steps.length - 1]?.snap}
         .onUndoChange=${(snap: SliderModuleConfig | undefined) => {
-          setUndo(s, snap);
-          this.requestUpdate();
+          // the look editor can be a change behind when two follow each other at once; the end of an Undo shows in onChange
+          if (snap) s.steps = [...s.steps, { snap: s.sent ?? snap }].slice(-MAX_STEPS);
         }}
         .onChange=${(next: SliderModuleConfig) => {
-          this.onChange?.(next);
-          // after the call: on a linked card it adds the not_synced marks to `next`
-          if (s.undo) s.after = print(next);
+          track(s, c, next, () => this.onChange?.(next));
+          this.requestUpdate();
         }}
       ></mc-slider-look-editor>`;
     } else if (this._look === 'failed') {

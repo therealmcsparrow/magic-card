@@ -391,6 +391,14 @@
       "name": "The value that replaces name in the text."
     }
   },
+  "card-editor.animation-list.name-not-played-here": {
+    "text": "{name} (not played here)",
+    "note": "Animation dropdown option. {name} is the name of the animation. The bracket warns that this list of animations, for example of a slider, cannot play it.",
+    "max": 45,
+    "vars": {
+      "name": "The value that replaces name in the text."
+    }
+  },
   "card-editor.animation-list.name-not-played-on-tabs": {
     "text": "{name} (not played on tabs)",
     "note": "Animation dropdown option. {name} is the animation's display name. The bracket warns that tab buttons cannot play this animation.",

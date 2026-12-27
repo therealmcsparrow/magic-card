@@ -680,6 +680,11 @@
     "note": "Button that adds one colour stop (a colour point) to the slider gradient. 'Stop' is a noun, not 'stop an action'.",
     "max": 15
   },
+  "look-editor.mc-slider-look-editor.animation-colours": {
+    "text": "Without a colour of its own, an animation in the track takes the colour of the fill. One in the fill is white, or black on a very light fill. Colour cycle background starts from red there.",
+    "note": "Help text in the Background animations section. Track and fill are the two parts of a slider where an animation can play. Colour cycle background is the name of an animation.",
+    "max": 230
+  },
   "look-editor.mc-slider-look-editor.apply": {
     "text": "Apply",
     "note": "Button next to the stop-count field that applies the Add evenly settings.",
@@ -704,6 +709,11 @@
     "text": "Auto works with brightness and colour temperature sliders.",
     "note": "Hint under the Auto fill option in the slider look editor. Tells the user which slider types can use it.",
     "max": 95
+  },
+  "look-editor.mc-slider-look-editor.background-animations": {
+    "text": "Background animations",
+    "note": "Section heading for the animations that play inside the slider, in the track or in the filled part. A noun.",
+    "max": 30
   },
   "look-editor.mc-slider-look-editor.beside-the-slider": {
     "text": "Beside the slider",
@@ -913,6 +923,22 @@
     "max": 15,
     "vars": {
       "n": "The count the text is about."
+    }
+  },
+  "look-editor.mc-slider-look-editor.n-animations": {
+    "text": "{n, plural, one {# animation} other {# animations}}",
+    "note": "Summary beside the Background animations heading. {n} is the number of animations of this slider.",
+    "max": 20,
+    "vars": {
+      "n": "The count the text is about."
+    }
+  },
+  "look-editor.mc-slider-look-editor.n-animations-is-the-most": {
+    "text": "{n, plural, one {# animation is the most.} other {# animations are the most.}}",
+    "note": "Hint shown when no more animations can be added. {n} is the largest number of animations a slider can have.",
+    "max": 45,
+    "vars": {
+      "n": "The most animations a slider can have."
     }
   },
   "look-editor.mc-slider-look-editor.n-characters-of-each-label-show-on-the": {
@@ -1160,6 +1186,11 @@
     "text": "Touch screens have no hover, so the value is shown for 2 seconds after you let go.",
     "note": "Hint on the show-on-hover value option in the slider look editor. Explains the 2 second fallback on touch screens.",
     "max": 135
+  },
+  "look-editor.mc-slider-look-editor.track": {
+    "text": "Track",
+    "note": "Choice for where a background animation plays: along the whole slider bar, behind the filled part. A noun.",
+    "max": 12
   },
   "look-editor.mc-slider-look-editor.track-and-fill": {
     "text": "Track and fill",

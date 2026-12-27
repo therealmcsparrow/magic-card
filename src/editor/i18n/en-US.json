@@ -283,6 +283,10 @@
     "text": "{name} ({id})",
     "hash": "a37fb6c8"
   },
+  "card-editor.animation-list.name-not-played-here": {
+    "text": "{name} (not played here)",
+    "hash": "2bc0cfca"
+  },
   "card-editor.animation-list.name-not-played-on-tabs": {
     "text": "{name} (not played on tabs)",
     "hash": "5b167f32"

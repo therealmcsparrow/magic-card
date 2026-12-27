@@ -319,6 +319,7 @@ look-editor	look-editor.element.pick-a-sensor-or-device-first-the-colour	Pick a 
 look-editor	look-editor.element.shape-colour	Shape color
 look-editor	look-editor.element.sheath-colour	Sheath color
 look-editor	look-editor.element.the-line-takes-the-colour-of-the-range	The line takes the color of the range the value falls in.
+look-editor	look-editor.mc-slider-look-editor.animation-colours	Without a color of its own, an animation in the track takes the color of the fill. One in the fill is white, or black on a very light fill. Color cycle background starts from red there.
 look-editor	look-editor.mc-slider-look-editor.auto-from-the-light-s-colour	Auto, from the light's color
 look-editor	look-editor.mc-slider-look-editor.auto-works-with-brightness-and-colour	Auto works with brightness and color temperature sliders.
 look-editor	look-editor.mc-slider-look-editor.border-colour	Border color

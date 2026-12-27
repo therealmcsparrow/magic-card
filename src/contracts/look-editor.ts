@@ -69,7 +69,8 @@ export interface SliderLookEditorElement extends HTMLElement {
   /** Open sections (rule 10; inspector-owned) and their toggle. */
   open: ReadonlySet<string>;
   onToggle?: (section: string) => void;
-  /** The object before the last preset / reset (inspector-owned); shows the inline Undo. */
+  /** The object before the last change that can be undone (inspector-owned); shows the inline Undo. After an Undo the
+   * inspector may hand in the one before it, so each preset, saved slider or reset is undone on its own. */
   undo?: SliderModuleConfig;
   onUndoChange?: (snapshot: SliderModuleConfig | undefined) => void;
   onChange?: (next: SliderModuleConfig) => void;

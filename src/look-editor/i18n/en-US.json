@@ -523,6 +523,10 @@
     "text": "Add stop",
     "hash": "5dec20de"
   },
+  "look-editor.mc-slider-look-editor.animation-colours": {
+    "text": "Without a color of its own, an animation in the track takes the color of the fill. One in the fill is white, or black on a very light fill. Color cycle background starts from red there.",
+    "hash": "f468bedd"
+  },
   "look-editor.mc-slider-look-editor.apply": {
     "text": "Apply",
     "hash": "31e392d1"
@@ -542,6 +546,10 @@
   "look-editor.mc-slider-look-editor.auto-works-with-brightness-and-colour": {
     "text": "Auto works with brightness and color temperature sliders.",
     "hash": "7187134c"
+  },
+  "look-editor.mc-slider-look-editor.background-animations": {
+    "text": "Background animations",
+    "hash": "f72f1811"
   },
   "look-editor.mc-slider-look-editor.beside-the-slider": {
     "text": "Beside the slider",
@@ -698,6 +706,14 @@
   "look-editor.mc-slider-look-editor.n-3": {
     "text": "{n, plural, one {# stop} other {# stops}}",
     "hash": "75d490e5"
+  },
+  "look-editor.mc-slider-look-editor.n-animations": {
+    "text": "{n, plural, one {# animation} other {# animations}}",
+    "hash": "626cefeb"
+  },
+  "look-editor.mc-slider-look-editor.n-animations-is-the-most": {
+    "text": "{n, plural, one {# animation is the most.} other {# animations are the most.}}",
+    "hash": "e572ddd6"
   },
   "look-editor.mc-slider-look-editor.n-characters-of-each-label-show-on-the": {
     "text": "{n, plural, one {# character of each label shows on the card. Screen readers get the full label.} other {# characters of each label show on the card. Screen readers get the full label.}}",
@@ -874,6 +890,10 @@
   "look-editor.mc-slider-look-editor.touch-screens-have-no-hover-so-the-value": {
     "text": "Touch screens have no hover, so the value is shown for 2 seconds after you let go.",
     "hash": "f3ba3cdd"
+  },
+  "look-editor.mc-slider-look-editor.track": {
+    "text": "Track",
+    "hash": "051f01f0"
   },
   "look-editor.mc-slider-look-editor.track-and-fill": {
     "text": "Track and fill",

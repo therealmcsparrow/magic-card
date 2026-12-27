@@ -62,7 +62,7 @@ const isContinuous = (key: string, v: unknown): boolean => typeof v === 'number'
 const TOGGLE_ICONS = { drawer: kitGlyph('tuneVariant', 18) };
 
 /** The settings and drawings in each section, for Modified only. */
-const KEYS: Record<Exclude<LookListSection, 'stops' | 'presets'> | 'colours', readonly string[]> = {
+const KEYS: Record<Exclude<LookListSection, 'stops' | 'presets' | 'animations'> | 'colours', readonly string[]> = {
   colours: ['slider_color', 'track_color', 'use_entity_color'],
   fill: ['track_style', 'track_thickness', 'track_radius', 'segments', 'segment_gap', 'glass_blur', 'fill_mode', 'slider_color_to', 'show_icon', 'icon', 'icon_position'],
   handle: ['thumb', 'thumb_size', 'thumb_border', 'thumb_border_color', 'thumb_glow', 'thumb_icon'],

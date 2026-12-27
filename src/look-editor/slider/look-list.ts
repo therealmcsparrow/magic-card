@@ -1,9 +1,9 @@
 import { css, html, nothing, type TemplateResult } from 'lit';
-import type { HassEntity, HomeAssistant, SliderModuleConfig } from '../../types';
+import type { AnimationConfig, HassEntity, HomeAssistant, SliderModuleConfig } from '../../types';
 import type { SliderPresetId } from '../../contracts/look-editor';
 import type { DrawingPart } from '../../contracts/slider-drawings';
 import { SLIDER_LOOK_DEFAULTS } from '../../contracts/slider-look.defaults';
-import type { SliderStop, SliderThumb, SliderTrackStyle } from '../../contracts/slider-look';
+import { SLIDER_ANIMATIONS_MAX, type SliderAnimation, type SliderStop, type SliderThumb, type SliderTrackStyle } from '../../contracts/slider-look';
 import { field, switchRow } from '../../ui-kit/templates/field';
 import { seg } from '../../ui-kit/templates/choice';
 import { notice } from '../../ui-kit/templates/status';
@@ -22,7 +22,7 @@ import {
 
 type Bag = Record<string, unknown>;
 
-export type LookListSection = 'presets' | 'fill' | 'handle' | 'value' | 'shape' | 'stops';
+export type LookListSection = 'presets' | 'fill' | 'handle' | 'value' | 'shape' | 'stops' | 'animations';
 export type LookListFold = Exclude<LookListSection, 'presets'>;
 
 /** What a list remembers between two renders. The caller keeps one object per list and renders again on `update`. */
@@ -555,6 +555,41 @@ function stopsSection(h: LookListHost): TemplateResult {
   );
 }
 
+/** The entries the list can show, each with an id. An entry the slider cannot play stays, so it can be changed or deleted. */
+const animationsOf = (c: SliderModuleConfig): SliderAnimation[] =>
+  (Array.isArray(c.slider_animations) ? c.slider_animations : [])
+    .filter((x) => typeof (x as SliderAnimation | null)?.preset === 'string')
+    .map((x, i) => (x.id ? x : { ...x, id: `anim-${i}` }));
+
+function animationsSection(h: LookListHost): TemplateResult {
+  const list = animationsOf(h.config);
+  const count = list.length;
+  return section(
+    h,
+    'animations',
+    t('look-editor.mc-slider-look-editor.background-animations'),
+    count ? t('look-editor.mc-slider-look-editor.n-animations', { n: count }) : t('look-editor.mc-slider-look-editor.none'),
+    html`
+      <mc-animation-list
+        .animations=${list}
+        .groups=${['Backgrounds']}
+        .targets=${[
+          { value: 'track', label: t('look-editor.mc-slider-look-editor.track') },
+          { value: 'fill', label: t('look-editor.mc-slider-look-editor.fill') },
+        ]}
+        .max=${SLIDER_ANIMATIONS_MAX}
+        .hass=${h.hass}
+        .defaultEntity=${entityOf(h) ?? ''}
+        .allowEntityColor=${true}
+        .entityColor=${entityStateColor(stateOf(h)) ?? 'currentColor'}
+        .onChange=${(next: AnimationConfig[]) => set(h, { slider_animations: next.length ? next : undefined })}
+      ></mc-animation-list>
+      ${count ? html`<p class="help">${t('look-editor.mc-slider-look-editor.animation-colours')}</p>` : nothing}
+      ${count >= SLIDER_ANIMATIONS_MAX ? html`<p class="help">${t('look-editor.mc-slider-look-editor.n-animations-is-the-most', { n: SLIDER_ANIMATIONS_MAX })}</p>` : nothing}
+    `,
+  );
+}
+
 function presets(h: LookListHost): TemplateResult {
   const status = lookStatus(h.config);
   return html`<div data-section="presets">
@@ -568,7 +603,7 @@ function presets(h: LookListHost): TemplateResult {
 }
 
 const FOLDS: [LookListFold, (h: LookListHost) => TemplateResult][] = [
-  ['fill', trackSection], ['handle', thumbSection], ['value', valueSection], ['shape', shapeSection], ['stops', stopsSection],
+  ['fill', trackSection], ['handle', thumbSection], ['value', valueSection], ['shape', shapeSection], ['stops', stopsSection], ['animations', animationsSection],
 ];
 
 /**
