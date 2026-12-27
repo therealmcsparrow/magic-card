@@ -22,7 +22,7 @@ You can also start from a device. In the card picker, choose **By entity** and p
 | Person, device tracker | Person |
 | Camera | Camera |
 
-Pick one and Home Assistant adds it to the dashboard straight away, without opening the editor. To change it, edit the card on the dashboard like any other card. The cards load when the card picker opens; if the list is empty the first time, close the picker and open it again.
+Pick one and Home Assistant adds it to the dashboard straight away, without opening the editor. To change it, edit the card on the dashboard like any other card. The cards load in the background, in edit mode or at the latest when the card picker opens, and not on a dashboard you only view. On a very slow connection you can be faster than that: if Magic Card is missing from the list, pick another entity and then the first one again.
 
 ### Card picker templates
 

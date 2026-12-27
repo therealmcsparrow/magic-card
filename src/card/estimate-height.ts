@@ -1,24 +1,44 @@
 import type { CardModule, MagicCardConfig, RowConfig } from '../types';
+import { controlReserve } from '../modules/controls/controls.needs';
 import { childSlots } from '../utils/module-path';
 
 /**
  * Height in px of a module with its default settings on a card of 400 px wide, plus the 8 px gap to the next one: 48,
- * or its own number for the types that differ a lot (few, because magic-card.js carries them). A layout module is as
- * high as its tallest visible column; the children of `horizontal` and `slider-layout` are next to each other. Modules
- * behind the others or on top take no height. Modules that a display condition hides count: the config does not tell.
+ * or its own number for the types that differ a lot (few, because magic-card.js carries them; the numbers repeat where
+ * that is close enough). A layout module is as high as its tallest visible column; the children of `horizontal` and
+ * `slider-layout` are next to each other. Hidden modules and those behind the others or on top (`background` and
+ * `overlay`) take no height, and neither does a video or poster that is not alone (`shared`) in its container: it lies
+ * behind the other modules. Modules that a display condition hides count: the config does not tell.
  */
-const moduleHeight = (m: CardModule): number => {
-  const slots = childSlots(m);
-  return m?.hidden || m?.placement === 'background' || m?.placement === 'overlay'
+const moduleHeight = (m: CardModule, shared?: unknown): number => {
+  const slots = childSlots(m)?.map((modules) => modules.filter((child) => !child?.hidden));
+  return /^[bo]/.test(m?.placement as string)
     ? 0
     : slots
       ? Math.max(
           0,
-          ...(/^[hs]/.test(m.type) ? slots[0].map((child) => [child]) : slots).map((modules, i) =>
-            (m as Partial<RowConfig>).columns?.[i]?.hidden ? 0 : modules.reduce((sum, child) => sum + moduleHeight(child), 0),
+          ...slots.map((modules, i) =>
+            (m as Partial<RowConfig>).columns?.[i]?.hidden
+              ? 0
+              : /^[hs]/.test(m.type)
+                ? Math.max(0, ...modules.map((child) => moduleHeight(child, /^h/.test(m.type) && modules[1])))
+                : modules.reduce((sum, child) => sum + moduleHeight(child, modules[1]), 0),
           ),
         )
-      : ({ text: 30, graphs: 96, gauge: 138, forecast: 138, camera: 214, image: 214 } as Record<string, number>)[m?.type] || 48;
+      : ((m &&
+          ({
+            text: 30,
+            graphs: 96,
+            camera: 214,
+            image: 214,
+            gauge: 138,
+            forecast: 138,
+            slider: m.direction === 'vertical' ? 138 : 48,
+            weather: m.show_forecast ? 214 : 48,
+            'video-bg': m.url || m.poster ? (m.placement || !shared ? 214 : 0) : 138,
+            light: controlReserve('light', m)! + 8 || 48, // no reserve when the design sets the height
+          } as Record<string, number>)[m.type]) ??
+        48);
 };
 
 /**
