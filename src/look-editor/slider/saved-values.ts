@@ -50,8 +50,13 @@ const SHAPE_OPTIONS: Record<string, Check> = {
   animate: bool,
 };
 
-/** Text of an animation, no template. */
-const text: Check = (v) => typeof v === 'string' && !/\{[{%#]/.test(v);
+// The checks of a background animation match _slider_animations_error of Magic Card Utils: what one takes, the other takes too.
+/** Free text: no template, and no half of a character pair, which is no valid UTF-8. */
+const text: Check = (v) => typeof v === 'string' && !/\{[{%#]|\p{Cs}/u.test(v);
+/** `check` for a text of printable ASCII, so that a space is the only white space; other types go to `check` as they are. */
+const ascii = (check: Check): Check => (v) => (typeof v !== 'string' || /^[ -~]*$/.test(v)) && check(v);
+const time = ascii((v) => cssTime(v) !== undefined);
+const amount: Check = (v) => num(v) && Math.abs(v as number) <= MAX_AMOUNT;
 /** The entities of an animation belong to one card: they are left out without a word, and the slider's own entity decides. */
 const ENTITY_KEYS = ['trigger_entity', 'entity'] as const;
 /** The settings of one background animation. On tap is missing, because a slider never plays it. */
@@ -61,19 +66,20 @@ const ANIMATION: Partial<Record<Exclude<keyof SliderAnimation, (typeof ENTITY_KE
   target: oneOf('track fill'),
   trigger: oneOf('always entity_on state'),
   state: text,
-  color: colour,
-  duration: (v) => cssTime(v) !== undefined,
-  delay: (v) => cssTime(v) !== undefined,
+  color: ascii(colour),
+  duration: time,
+  delay: time,
   // the names of EASINGS (src/utils/animation-presets.ts) and the functions that cssEasing (src/anim-studio/entries.ts) reads
   easing: (v) =>
     typeof v === 'string' &&
-    /^(?:linear|ease|ease-in|ease-out|ease-in-out|spring|smooth|snap|cubic-bezier\(\s*-?[\d.]+\s*(?:,\s*-?[\d.]+\s*){3}\)|steps\(\s*\d+\s*(?:,\s*(?:start|end|jump-(?:start|end|none|both))\s*)?\))$/.test(v),
+    /^(?:linear|ease|ease-in|ease-out|ease-in-out|spring|smooth|snap|cubic-bezier\( *-?(?:\d+(?:\.\d+)?|\.\d+) *(?:, *-?(?:\d+(?:\.\d+)?|\.\d+) *){3}\)|steps\( *\d+ *(?:, *(?:start|end|jump-(?:start|end|none|both)) *)?\))$/.test(v),
   iterations: (v) => v === 'infinite' || (num(v) && (v as number) > 0),
   direction: oneOf('normal reverse alternate alternate-reverse'),
-  intensity: num,
-  strength: num,
+  intensity: amount,
+  strength: amount,
 };
 const MAX_TEXT_CHARS = 64;
+const MAX_AMOUNT = 100000;
 
 /** A copy of one background animation, or undefined when anything in it is not usable. */
 function animation(raw: unknown): Raw | undefined {

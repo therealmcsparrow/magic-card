@@ -16,6 +16,7 @@ import type { ImageTransfer, ImageTransferText, LibraryCard, LibraryCardMenuItem
 import type { UiMenuElement } from '../contracts/ui-kit';
 import { SVG_EDITOR_CONTRACT_REVISION } from '../contracts/svg-editor';
 import { setI18nLocale } from '../i18n/runtime';
+import { isOlderUtils } from '../utils/older-utils';
 import { count } from './count';
 import { loadImageTransfer } from './image-transfer-loader';
 import { loadLibraryCards } from './library-cards-loader';
@@ -528,7 +529,9 @@ export class LibraryView extends LitElement implements LibraryViewApi {
           ? t('transfer.library-view.it-changed-while-you-were-looking-the')
           : c === 'library_full'
             ? t('transfer.library-view.the-library-is-full')
-            : t('transfer.library-view.could-not-reach-magic-card-utils-nothing');
+            : isOlderUtils(e)
+              ? t('transfer.library-view.saving-these-sliders-needs-newer-utils')
+              : t('transfer.library-view.could-not-reach-magic-card-utils-nothing');
   }
 
   private async _after(done: string): Promise<void> {
@@ -682,6 +685,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     let ok = 0;
     let full = 0;
     let bad = 0;
+    let older = false;
     for (const it of items) {
       try {
         const m = { id: it.id, name: it.name, ...meta(it) };
@@ -699,11 +703,12 @@ export class LibraryView extends LitElement implements LibraryViewApi {
       } catch (err) {
         if ((err as { code?: string })?.code === 'library_full') full++;
         else bad++;
+        older ||= isOlderUtils(err);
       }
     }
     this._panel = undefined;
     if (kind === 'image') this._ix?.invalidate(items.map((i) => i.id));
-    await this._after([t('transfer.library-view.imported-ok-of-total', { ok, total: items.length }), full ? t('transfer.library-view.n-did-not-fit-the-library-is-full', { n: full }) : '', bad ? t('transfer.library-view.n-could-not-be-saved', { n: bad }) : ''].filter(Boolean).join(' '));
+    await this._after([t('transfer.library-view.imported-ok-of-total', { ok, total: items.length }), full ? t('transfer.library-view.n-did-not-fit-the-library-is-full', { n: full }) : '', bad ? t('transfer.library-view.n-could-not-be-saved', { n: bad }) : '', older ? t('transfer.library-view.saving-these-sliders-needs-newer-utils') : ''].filter(Boolean).join(' '));
   }
 
   /** The entity ids of hass, offered by the mapping step. */

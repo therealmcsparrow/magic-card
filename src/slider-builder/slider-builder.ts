@@ -29,6 +29,7 @@ import { glyph as kitGlyph } from '../ui-kit/glyphs';
 import { seg } from '../ui-kit/templates/choice';
 import { field } from '../ui-kit/templates/field';
 import { notice } from '../ui-kit/templates/status';
+import { isOlderUtils } from '../utils/older-utils';
 import { DrawingFields, drawingFieldStyles } from './drawing-field';
 import { locale, t } from './i18n';
 import { TEST_ENTITY, testHass } from './preview';
@@ -59,15 +60,27 @@ const print = (w: Work): string =>
 /** A number, an icon, a colour of one's own and the opacity of the entity's colour are typed or dragged; every other value is one choice from a few. */
 const isContinuous = (key: string, v: unknown): boolean => typeof v === 'number' || (typeof v === 'string' && /color|icon$/.test(key) && !/^entity(?:\.\w+)?$/.test(v));
 
+/** The one field that differs between two lists of animations when it is typed or dragged, as a name for the history. */
+function typedField(before: unknown, after: unknown): string {
+  if (!Array.isArray(before) || !Array.isArray(after) || before.length !== after.length) return '';
+  const changed = after.flatMap((a: Bag, i) => {
+    const b = before[i] as Bag;
+    return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).map((k) => ({ name: `slider_animations.${i}.${k}`, key: k, value: a[k] }));
+  });
+  const [one] = changed;
+  return changed.length === 1 && (isContinuous(one.key, one.value) || /^(?:duration|delay|state)$/.test(one.key)) ? one.name : '';
+}
+
 const TOGGLE_ICONS = { drawer: kitGlyph('tuneVariant', 18) };
 
 /** The settings and drawings in each section, for Modified only. */
-const KEYS: Record<Exclude<LookListSection, 'stops' | 'presets' | 'animations'> | 'colours', readonly string[]> = {
+const KEYS: Record<Exclude<LookListSection, 'stops' | 'presets'> | 'colours', readonly string[]> = {
   colours: ['slider_color', 'track_color', 'use_entity_color'],
   fill: ['track_style', 'track_thickness', 'track_radius', 'segments', 'segment_gap', 'glass_blur', 'fill_mode', 'slider_color_to', 'show_icon', 'icon', 'icon_position'],
   handle: ['thumb', 'thumb_size', 'thumb_border', 'thumb_border_color', 'thumb_glow', 'thumb_icon'],
   value: ['value_position', 'show_value', 'ticks', 'show_limits'],
   shape: ['track_shape', 'track_shape_options'],
+  animations: ['slider_animations'],
 };
 const PARTS: Partial<Record<string, readonly DrawingPart[]>> = { fill: ['track', 'fill'], handle: ['handle'] };
 
@@ -89,6 +102,8 @@ function settingName(path: string): string {
     case 'track_shape':
     case 'track_shape_options':
       return look('look-editor.mc-slider-look-editor.shape');
+    case 'slider_animations':
+      return look('look-editor.mc-slider-look-editor.background-animations');
     default:
       return path;
   }
@@ -103,7 +118,7 @@ interface Problem {
 /** Why a save failed, from the code of the library or the problem the card's own library calls report. */
 function problemOf(e: unknown): Problem {
   const { code, problem } = (e ?? {}) as { code?: unknown; problem?: unknown };
-  switch (code ?? problem) {
+  switch (isOlderUtils(e) ? 'unsupported' : (code ?? problem)) {
     case 'conflict':
       return { text: t('slider-builder.slider-builder.conflict'), copy: true };
     case 'not_found':
@@ -276,7 +291,9 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
 
   private _change(patch: Bag): void {
     const keys = Object.keys(patch);
-    const field = keys.length === 1 && isContinuous(keys[0], patch[keys[0]]) ? keys[0] : '';
+    const [key] = keys;
+    const field =
+      keys.length !== 1 ? '' : key === 'slider_animations' ? typedField(this._work.config.slider_animations, patch[key]) : isContinuous(key, patch[key]) ? key : '';
     this._step({ ...this._work, config: withKeys(this._work.config, patch) }, field);
   }
 
@@ -561,7 +578,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
 
   private _drawer(): TemplateResult {
     const all = !this._shell.modifiedOnly;
-    const sections = (['fill', 'handle', 'value', 'shape'] as const).filter((s) => this._shows(s));
+    const sections = (['fill', 'handle', 'value', 'shape', 'animations'] as const).filter((s) => this._shows(s));
     const colours = this._shows('colours');
     return html`<div slot="drawer" class="drawer">
       ${colours

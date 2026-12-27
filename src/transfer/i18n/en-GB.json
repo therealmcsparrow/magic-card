@@ -673,6 +673,11 @@
     "note": "Button that confirms a rename in the library window. Verb.",
     "max": 10
   },
+  "transfer.library-view.saving-these-sliders-needs-newer-utils": {
+    "text": "Saving these sliders needs a newer version of Magic Card Utils.",
+    "note": "Message after an import or Duplicate when the installed integration does not know a setting of the slider. Magic Card Utils is a product name.",
+    "max": 120
+  },
   "transfer.library-view.select-name": {
     "text": "Select {name}",
     "note": "Accessible label for a row's tick box, read by screen readers. {name} is the item's name.",

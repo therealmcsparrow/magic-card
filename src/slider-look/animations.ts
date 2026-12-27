@@ -11,9 +11,9 @@ import { reducedMotion } from '../utils/reduced-motion';
 // Background animations in a slider's track and fill. The animation chunk resolves the entries and brings the keyframes and
 // particle rules; this file draws its layers in a box over the whole bar, which css.ts clips to the value for the fill.
 
-type AnimChunkControl = Pick<LazyChunkControl, 'module' | 'load' | 'whenReady'>;
+type AnimChunkControl = Pick<LazyChunkControl, 'load' | 'whenReady'> & { module: () => unknown };
 let animChunk: AnimChunkControl | undefined;
-/** The card's animation chunk, handed over when the slider-look chunk installs. The slider builder of Utils has none and draws no animations. */
+/** The card's animation chunk, handed over when the slider-look chunk installs. The slider builder of Utils has the resolver in its own file. */
 export const provideAnimChunk = (chunk: AnimChunkControl): void => void (animChunk = chunk);
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);

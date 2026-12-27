@@ -57452,6 +57452,13 @@
     "x-max-length": 10,
     "x-source-hash": "1509f561"
   },
+  "transfer.library-view.saving-these-sliders-needs-newer-utils": "Saving these sliders needs a newer version of Magic Card Utils.",
+  "@transfer.library-view.saving-these-sliders-needs-newer-utils": {
+    "description": "Message after an import or Duplicate when the installed integration does not know a setting of the slider. Magic Card Utils is a product name. Max 120 characters.",
+    "source_text": "Saving these sliders needs a newer version of Magic Card Utils.",
+    "x-max-length": 120,
+    "x-source-hash": "249b8a8c"
+  },
   "transfer.library-view.select-name": "Select {name}",
   "@transfer.library-view.select-name": {
     "description": "Accessible label for a row's tick box, read by screen readers. {name} is the item's name. {name}: The value that replaces name in the text. Max 25 characters.",

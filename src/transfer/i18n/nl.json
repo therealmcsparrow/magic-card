@@ -427,6 +427,10 @@
     "text": "Opslaan",
     "hash": "1509f561"
   },
+  "transfer.library-view.saving-these-sliders-needs-newer-utils": {
+    "text": "Voor het opslaan van deze schuifregelaars is een nieuwere versie van Magic Card Utils nodig.",
+    "hash": "249b8a8c"
+  },
   "transfer.library-view.select-name": {
     "text": "{name} selecteren",
     "hash": "cbe2f067"

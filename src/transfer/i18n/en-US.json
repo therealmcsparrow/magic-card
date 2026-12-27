@@ -427,6 +427,10 @@
     "text": "Save",
     "hash": "1509f561"
   },
+  "transfer.library-view.saving-these-sliders-needs-newer-utils": {
+    "text": "Saving these sliders needs a newer version of Magic Card Utils.",
+    "hash": "249b8a8c"
+  },
   "transfer.library-view.select-name": {
     "text": "Select {name}",
     "hash": "cbe2f067"
