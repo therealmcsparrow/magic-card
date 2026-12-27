@@ -247,6 +247,7 @@ export function mergeTemplateWithOverrides(
             'use_entity', 'entity_display',
             'use_entity_icon', 'use_entity_color', 'icon_color', 'size',
             'icon_fx', 'icon_on', 'icon_off', 'svg', 'animated_icons',
+            'bar_color', 'bar_background', 'line_color', 'fill_color', 'track_color', 'needle_color', 'separator_color', 'severity', 'colors',
           ];
           for (const key of contentKeys) {
             if (modNotSynced.has(key) && (localMod as Record<string, unknown>)[key] !== undefined) {

@@ -30,7 +30,7 @@ import { fieldReset } from '../components/field-reset';
 import { jinjaHelp } from '../components/jinja-hint';
 import { GridRowLike, hasColumnWidths, normalizeWidth } from '../../utils/column-widths';
 import { applyRowLayout, effectiveWidths, widthWeights } from '../../utils/column-widths-edit';
-import { toggleNotSynced } from '../state/template-sync';
+import { keepCleared, toggleNotSynced } from '../state/template-sync';
 import { renderActionGroups } from '../components/action-editor';
 import { t, m, tl } from '../i18n';
 import { readDirection } from '../../ui-kit/controllers/direction';
@@ -421,6 +421,7 @@ function designEdit<T extends RowConfig | ColumnConfig>(item: T, updates: Record
   const linked = !!sm.getConfig().template;
   const design = { ...item.design, ...updates } as Record<string, unknown>;
   for (const k of Object.keys(design)) if (design[k] === undefined || design[k] === '') delete design[k];
+  if (linked) keepCleared(item.design, design);
   // the merge lays the local design over the template's: a value background turned off here stays off
   if (linked && 'value_background' in updates && updates.value_background === undefined) design.value_background = { type: 'none' };
   // the same for the shape: None stays none, and a local shape without options does not take the template's
