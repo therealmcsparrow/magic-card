@@ -184,8 +184,8 @@
     "hash": "e76fd2ad"
   },
   "slider-builder.slider-builder.left-out": {
-    "text": "Opgeslagen zonder: {list}. Een opgeslagen schuifregelaar kan geen sjablonen of de entiteit van één kaart bevatten.",
-    "hash": "356e1b07"
+    "text": "Opgeslagen zonder: {list}. Een opgeslagen schuifregelaar kan geen sjablonen, geen entiteit van één kaart en geen te lange of ongeldige waarden bevatten.",
+    "hash": "72b1c57b"
   },
   "slider-builder.slider-builder.library-full": {
     "text": "De bibliotheek met schuifregelaars is vol. Verwijder in een ander tabblad een opgeslagen schuifregelaar in Magic Card Utils en sla opnieuw op.",
@@ -226,6 +226,10 @@
   "slider-builder.slider-builder.only-an-administrator": {
     "text": "Alleen een beheerder kan schuifregelaars opslaan. Je werk staat hier nog.",
     "hash": "4df53db0"
+  },
+  "slider-builder.slider-builder.play-entity": {
+    "text": "Entiteit voor afspeelvoorwaarde",
+    "hash": "6e97434e"
   },
   "slider-builder.slider-builder.redo": {
     "text": "Opnieuw",

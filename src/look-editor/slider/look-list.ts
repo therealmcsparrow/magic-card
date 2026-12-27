@@ -10,6 +10,7 @@ import { notice } from '../../ui-kit/templates/status';
 import { numericControl } from '../../utils/entity-control';
 import { entityStateColor, isEntityColor, moduleEntityId } from '../../utils/entity-color';
 import { t } from '../i18n';
+import { MAX_TEXT_CHARS } from './saved-values';
 import { usableDrawings } from '../../slider-look/drawings';
 import { SLIDER_PRESETS, TRACK_TILES } from './presets';
 import {
@@ -46,7 +47,7 @@ export interface LookListHost {
   /** The entity the slider controls; falls back to config.entity. */
   entity?: string;
   /** Settings that are left out of their section, because the caller does not keep them. */
-  leaveOut?: readonly ('live' | 'tick_every')[];
+  leaveOut?: readonly ('live' | 'tick_every' | 'trigger_entity')[];
   /** Applies a preset in place of the list, which otherwise sends it as one change. */
   pickPreset?(id: SliderPresetId): void;
   /** Shown between the presets and the sections. */
@@ -578,6 +579,8 @@ function animationsSection(h: LookListHost): TemplateResult {
           { value: 'fill', label: t('look-editor.mc-slider-look-editor.fill') },
         ]}
         .max=${SLIDER_ANIMATIONS_MAX}
+        .maxState=${MAX_TEXT_CHARS}
+        .noTriggerEntity=${!!h.leaveOut?.includes('trigger_entity')}
         .hass=${h.hass}
         .defaultEntity=${entityOf(h) ?? ''}
         .allowEntityColor=${true}

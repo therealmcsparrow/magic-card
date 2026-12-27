@@ -57,7 +57,7 @@ const text: Check = (v) => typeof v === 'string' && !/\{[{%#]|\p{Cs}/u.test(v);
 const ascii = (check: Check): Check => (v) => (typeof v !== 'string' || /^[ -~]*$/.test(v)) && check(v);
 const time = ascii((v) => cssTime(v) !== undefined);
 const amount: Check = (v) => num(v) && Math.abs(v as number) <= MAX_AMOUNT;
-/** The entities of an animation belong to one card: they are left out without a word, and the slider's own entity decides. */
+/** The entities of an animation belong to one card: they are left out, and the slider's own entity decides. */
 const ENTITY_KEYS = ['trigger_entity', 'entity'] as const;
 /** The settings of one background animation. On tap is missing, because a slider never plays it. */
 const ANIMATION: Partial<Record<Exclude<keyof SliderAnimation, (typeof ENTITY_KEYS)[number]>, Check>> = {
@@ -78,7 +78,8 @@ const ANIMATION: Partial<Record<Exclude<keyof SliderAnimation, (typeof ENTITY_KE
   intensity: amount,
   strength: amount,
 };
-const MAX_TEXT_CHARS = 64;
+/** The longest text in a background animation. */
+export const MAX_TEXT_CHARS = 64;
 const MAX_AMOUNT = 100000;
 
 /** A copy of one background animation, or undefined when anything in it is not usable. */
@@ -93,13 +94,18 @@ function animation(raw: unknown): Raw | undefined {
   return out.preset ? out : undefined;
 }
 
-/** The first background animations that are usable; `left` gets the others and those past the most a slider plays. */
+/**
+ * The first background animations that are usable; `left` gets the others, those past the most a slider plays, and the
+ * entity a play condition read. `entity` is not listed: only custom animations read it, and a slider plays none.
+ */
 function animations(list: unknown[], key: string, left: LeftOut[]): Raw[] {
   const out: Raw[] = [];
   list.forEach((raw, i) => {
     const e = out.length < SLIDER_ANIMATIONS_MAX ? animation(raw) : undefined;
-    if (e) out.push(e);
-    else left.push({ path: `${key}.${i}`, key, unknown: false });
+    if (e) {
+      out.push(e);
+      if ((raw as Raw).trigger_entity) left.push({ path: `${key}.${i}.trigger_entity`, key: 'trigger_entity', unknown: true });
+    } else left.push({ path: `${key}.${i}`, key, unknown: false });
   });
   return out;
 }

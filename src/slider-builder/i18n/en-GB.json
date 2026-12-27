@@ -247,7 +247,7 @@
     "max": 25
   },
   "slider-builder.slider-builder.left-out": {
-    "text": "Saved without: {list}. A saved slider cannot hold templates or the entity of one card.",
+    "text": "Saved without: {list}. A saved slider cannot hold templates, the entity of one card, or values that are too long or not valid.",
     "note": "Shown after saving when some settings could not be stored. {list} names those settings, separated by commas.",
     "max": 155,
     "vars": {
@@ -306,6 +306,11 @@
     "text": "Only an administrator can save sliders. Your work is still here.",
     "note": "Error after Save when the user has no administrator rights in Home Assistant.",
     "max": 100
+  },
+  "slider-builder.slider-builder.play-entity": {
+    "text": "Entity for play condition",
+    "note": "Name of the setting for the entity whose state decides when a background animation plays, used in a list of settings that were left out.",
+    "max": 50
   },
   "slider-builder.slider-builder.redo": {
     "text": "Redo",

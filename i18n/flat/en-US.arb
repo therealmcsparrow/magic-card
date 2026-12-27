@@ -46173,12 +46173,12 @@
     "x-max-length": 25,
     "x-source-hash": "e76fd2ad"
   },
-  "slider-builder.slider-builder.left-out": "Saved without: {list}. A saved slider cannot hold templates or the entity of one card.",
+  "slider-builder.slider-builder.left-out": "Saved without: {list}. A saved slider cannot hold templates, the entity of one card, or values that are too long or not valid.",
   "@slider-builder.slider-builder.left-out": {
     "description": "Shown after saving when some settings could not be stored. {list} names those settings, separated by commas. {list}: The names, separated by commas. Max 155 characters.",
-    "source_text": "Saved without: {list}. A saved slider cannot hold templates or the entity of one card.",
+    "source_text": "Saved without: {list}. A saved slider cannot hold templates, the entity of one card, or values that are too long or not valid.",
     "x-max-length": 155,
-    "x-source-hash": "356e1b07"
+    "x-source-hash": "72b1c57b"
   },
   "slider-builder.slider-builder.library-full": "The slider library is full. Delete a saved slider in Magic Card Utils in another tab, then save again.",
   "@slider-builder.slider-builder.library-full": {
@@ -46249,6 +46249,13 @@
     "source_text": "Only an administrator can save sliders. Your work is still here.",
     "x-max-length": 100,
     "x-source-hash": "4df53db0"
+  },
+  "slider-builder.slider-builder.play-entity": "Entity for play condition",
+  "@slider-builder.slider-builder.play-entity": {
+    "description": "Name of the setting for the entity whose state decides when a background animation plays, used in a list of settings that were left out. Max 50 characters.",
+    "source_text": "Entity for play condition",
+    "x-max-length": 50,
+    "x-source-hash": "6e97434e"
   },
   "slider-builder.slider-builder.redo": "Redo",
   "@slider-builder.slider-builder.redo": {

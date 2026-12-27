@@ -123,6 +123,10 @@ export class AnimationList extends LitElement {
   @property({ attribute: false }) targets?: Array<{ value: string; label: string }>;
   /** The most entries: Add is off from there. */
   @property({ type: Number }) max?: number;
+  /** The most characters in State value; any number when it is not set. */
+  @property({ type: Number }) maxState?: number;
+  /** No "Entity for play condition": Play reads `defaultEntity`. */
+  @property({ type: Boolean }) noTriggerEntity = false;
   /** What the Target "Module" choice is called (a tabs module's tab button reads "Tab"). */
   @property({ type: String }) moduleLabel = '';
   @property({ attribute: false }) hass?: HomeAssistant;
@@ -562,19 +566,7 @@ export class AnimationList extends LitElement {
         ${this._field(t('card-editor.animation-list.preset'), this._presetSelect(id('preset'), index, a.preset), id('preset'))}
         ${this.allowIcon || this.targets ? this._field(t('card-editor.animation-list.target'), this._target(index, a, this.spinIcon && spinsIcon(a, p) ? 'icon' : 'module')) : nothing}
         ${this._play(index, a, trigger, id('play'))}
-        ${trigger === 'state'
-          ? this._field(
-              t('card-editor.animation-list.state-value'),
-              html`<input
-                class="input"
-                id=${id('state')}
-                type="text"
-                .value=${a.state || ''}
-                @input=${(e: InputEvent) => this._patch(index, { state: (e.target as HTMLInputElement).value })}
-              />`,
-              id('state'),
-            )
-          : nothing}
+        ${this._stateValue(index, a, trigger, id('state'))}
         ${this._field(
           t('card-editor.animation-list.colour'),
           html`<mc-color-picker
@@ -776,19 +768,7 @@ export class AnimationList extends LitElement {
               ></mc-entity-picker>`,
             )
           : nothing}
-        ${trigger === 'state'
-          ? this._field(
-              t('card-editor.animation-list.state-value'),
-              html`<input
-                class="input"
-                id=${id('state')}
-                type="text"
-                .value=${a.state || ''}
-                @input=${(e: InputEvent) => this._patch(index, { state: (e.target as HTMLInputElement).value })}
-              />`,
-              id('state'),
-            )
-          : nothing}
+        ${this._stateValue(index, a, trigger, id('state'))}
         ${doc.kind === 'sequence'
           ? nothing
           : this._field(
@@ -867,15 +847,17 @@ export class AnimationList extends LitElement {
       disabled: !!tr.entity && !hasEntity && tr.value !== trigger,
     }));
     return html`
-      ${this._field(
-        t('card-editor.animation-list.entity-for-play-condition'),
-        html`<mc-entity-picker
-          .hass=${this.hass}
-          .value=${a.trigger_entity || ''}
-          .label=${this.defaultEntity && !this.requireTriggerEntity ? t('card-editor.animation-list.module-entity-entity', { entity: this.defaultEntity }) : t('card-editor.animation-list.entity-for-play-condition')}
-          @value-changed=${(e: CustomEvent) => this._patch(index, { trigger_entity: e.detail.value })}
-        ></mc-entity-picker>`,
-      )}
+      ${this.noTriggerEntity
+        ? nothing
+        : this._field(
+            t('card-editor.animation-list.entity-for-play-condition'),
+            html`<mc-entity-picker
+              .hass=${this.hass}
+              .value=${a.trigger_entity || ''}
+              .label=${this.defaultEntity && !this.requireTriggerEntity ? t('card-editor.animation-list.module-entity-entity', { entity: this.defaultEntity }) : t('card-editor.animation-list.entity-for-play-condition')}
+              @value-changed=${(e: CustomEvent) => this._patch(index, { trigger_entity: e.detail.value })}
+            ></mc-entity-picker>`,
+          )}
       ${this._field(
         t('card-editor.animation-list.play'),
         this._select(playId, trigger, opts, (v) => this._patch(index, { trigger: v as AnimationTrigger })),
@@ -885,6 +867,22 @@ export class AnimationList extends LitElement {
         ? html`<p class="help">${t('card-editor.animation-list.pick-an-entity-this-condition-never')}</p>`
         : nothing}
     `;
+  }
+
+  private _stateValue(index: number, a: AnimationConfig, trigger: string, id: string): TemplateResult | typeof nothing {
+    if (trigger !== 'state') return nothing;
+    return this._field(
+      t('card-editor.animation-list.state-value'),
+      html`<input
+        class="input"
+        id=${id}
+        type="text"
+        maxlength=${this.maxState ?? nothing}
+        .value=${a.state || ''}
+        @input=${(e: InputEvent) => this._patch(index, { state: (e.target as HTMLInputElement).value })}
+      />`,
+      id,
+    );
   }
 
   private _time(index: number, key: 'duration' | 'delay', value: string | undefined, placeholder: string | undefined): TemplateResult {

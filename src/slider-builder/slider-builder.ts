@@ -86,6 +86,7 @@ const PARTS: Partial<Record<string, readonly DrawingPart[]>> = { fill: ['track',
 
 /** The names of the settings that can be left out of a saved slider. */
 function settingName(path: string): string {
+  if (path.endsWith('.trigger_entity')) return t('slider-builder.slider-builder.play-entity');
   switch (path.split('.')[0]) {
     case 'slider_color':
       return look('look-editor.mc-slider-look-editor.slider-colour');
@@ -596,7 +597,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
           drawing: (part) => this._drawings.render(part),
           hass: testHass(this.hass, 60),
           entity: TEST_ENTITY,
-          leaveOut: ['live', 'tick_every'],
+          leaveOut: ['live', 'tick_every', 'trigger_entity'],
           pickPreset: (id) => this._pickPreset(id),
           notices: all
             ? html`<div>

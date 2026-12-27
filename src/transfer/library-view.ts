@@ -534,11 +534,11 @@ export class LibraryView extends LitElement implements LibraryViewApi {
               : t('transfer.library-view.could-not-reach-magic-card-utils-nothing');
   }
 
-  private async _after(done: string): Promise<void> {
+  private async _after(done: string, bad = false): Promise<void> {
     this._src.reset();
     this._edit = undefined;
     await this._load();
-    this._bad = false;
+    this._bad = bad;
     this._msg = done;
   }
 
@@ -708,7 +708,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     }
     this._panel = undefined;
     if (kind === 'image') this._ix?.invalidate(items.map((i) => i.id));
-    await this._after([t('transfer.library-view.imported-ok-of-total', { ok, total: items.length }), full ? t('transfer.library-view.n-did-not-fit-the-library-is-full', { n: full }) : '', bad ? t('transfer.library-view.n-could-not-be-saved', { n: bad }) : '', older ? t('transfer.library-view.saving-these-sliders-needs-newer-utils') : ''].filter(Boolean).join(' '));
+    await this._after([t('transfer.library-view.imported-ok-of-total', { ok, total: items.length }), full ? t('transfer.library-view.n-did-not-fit-the-library-is-full', { n: full }) : '', bad ? t('transfer.library-view.n-could-not-be-saved', { n: bad }) : '', older ? t('transfer.library-view.saving-these-sliders-needs-newer-utils') : ''].filter(Boolean).join(' '), !ok || older);
   }
 
   /** The entity ids of hass, offered by the mapping step. */
