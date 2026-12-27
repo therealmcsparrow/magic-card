@@ -2,8 +2,9 @@ import type { ImageDrawLimit } from '../contracts/image-draw-limit';
 
 /**
  * The work a browser does to draw an image, estimated from the cleaned tree. Only what can freeze a page counts: dashes,
- * masks and clip paths. A value the browser ignores is ignored here too. Magic Card Utils image_limits.py does the same sums in the same order and must refuse the same
- * images, so a change here is a change there. Every number is held within FAR, so no sum gives infinity or NaN.
+ * masks and clip paths. A value the browser ignores is ignored here too. Magic Card Utils image_limits.py does the same
+ * sums in the same order and must refuse the same images, so a change here is a change there. What is not known costs
+ * the most it can: NaN stands for a scale that is lost, and an image whose work is NaN is refused.
  */
 
 /** The most work of an image that may be saved. One unit is about a millisecond of drawing on a desktop computer. */
@@ -17,6 +18,12 @@ const MASK_USE = 4;
 const CLIP_USE = 1.4;
 /** A use costs the full price from 1 / SPREAD of the image. */
 const SPREAD = 2.5;
+/**
+ * A masked group costs this much more, as it can get a layer of its own. That layer is as fine in both directions as in
+ * the finest one, so it costs even more when the square of how uneven the scale is, divided by UNEVEN, is higher.
+ */
+const LAYER = 4;
+const UNEVEN = 100;
 /** A shape in a mask or clip path, each of its segments, and its outline when that is as long as the image. */
 const SHAPE = 0.06;
 const SEGMENT = 0.005;
@@ -28,8 +35,17 @@ const KNOT = 0.2;
 const JOINED_SHAPES = 42;
 const MAX_CHECKS = 500_000;
 const MAX_REFERENCES_DEEP = 100;
+/** An animation can enlarge a line by this much, and the segments in a mask or clip path until each is as long as the image. */
+const GROWN = 100;
+const GROWN_SEGMENT = 0.05;
+/** Bounds beyond this are not known. */
 const FAR = 1e9;
-const NEAR = 1e-9;
+/** A browser draws no more pixels than this for each unit of an image, whatever the size of the view box. */
+const PIXELS = 1000;
+/** The longest dash and the largest letters of a browser, and what it reads as zero. */
+const MAX_DASH = 33554400;
+const MAX_FONT = 10000;
+const ZERO = 1e-45;
 const PI = 3.141592653589793;
 
 /** The last number names the shape of a cubic curve, and is -1 for any other segment. */
@@ -42,8 +58,8 @@ interface Shape {
 }
 /** What an element covers; the last number is 1 when that is not known. */
 type Bounds = [x0: number, y0: number, x1: number, y1: number, unknown: number];
-/** Work, drawn length, dashes, dashes by width, dashes of strokes that do not scale, work by area, and the most of that. */
-type Work = [number, number, number, number, number, number, number];
+/** Work, drawn length, dashes, dashes by width, dashes of strokes that do not scale, and work by area. */
+type Work = [number, number, number, number, number, number];
 interface Use {
   kind: string;
   id: string;
@@ -52,6 +68,8 @@ interface Use {
   /** The longest side and the part of the image that the element covers. */
   extent: number;
   area: number;
+  /** How many times more a mask costs. */
+  layer: number;
 }
 interface Scope {
   kind: string;
@@ -72,10 +90,13 @@ interface Scope {
 interface State {
   scope: Scope | undefined;
   matrix: Matrix;
+  /** How many times larger one direction is than the other, by the view boxes. */
+  uneven: number;
   /** What a percentage is a part of: the width, the height, and the size for everything else. */
   view: [number, number, number];
   font: number;
   width: number;
+  miter: number;
   /** Dashes in one unit of length. */
   dash: number;
   painted: boolean;
@@ -94,7 +115,7 @@ const ITEM_RE = new RegExp(`${SPACE}(?:,${SPACE})?([+-]?(?:[0-9]+(?:[.][0-9]+)?|
 const TRANSFORM_RE = new RegExp(`${SPACE}(?:,${SPACE})?([a-zA-Z]+)${SPACE}[(]([^()]*)[)]${SPACE}`, 'g');
 const NONE_RE = /^(none|initial)$/i;
 const SCREEN_RE = /^([sld]?v|cq)(w|h|i|b|min|max)$/;
-/** The largest number a browser reads in a transform or view box. */
+/** The largest number of a browser. */
 const MAX_NUMBER = 3.4e38;
 const UNITS = new Map<string, number>(Object.entries({ px: 1, rem: 16, rlh: 18, ric: 16, rex: 8, rch: 8, rcap: 11, cm: 37.8, mm: 3.78, q: 0.945, in: 96, pt: 1.333, pc: 16 }));
 const FONT_UNITS = new Map<string, number>(Object.entries({ em: 1, ic: 1, lh: 1.2, ex: 0.5, ch: 0.5, cap: 0.7 }));
@@ -102,7 +123,9 @@ const FONTS = new Map<string, number>(Object.entries({ 'xx-small': 9, 'x-small':
 const ARGUMENTS = new Map<string, number[]>(Object.entries({ matrix: [6], translate: [1, 2], scale: [1, 2], rotate: [1, 3], skewX: [1], skewY: [1] }));
 const COUNTS = new Map<string, number>(Object.entries({ m: 2, l: 2, h: 1, v: 1, c: 6, s: 4, q: 4, t: 2, a: 7, z: 0 }));
 
-const held = (x: number): number => Math.max(-FAR, Math.min(FAR, x));
+const held = (x: number): number => Math.max(-MAX_NUMBER, Math.min(MAX_NUMBER, x));
+/** The most when x is not a number. */
+const atMost = (x: number, most: number): number => (x < most ? x : most);
 const num = (text: string): number => held(Number(text));
 const hypot = (x: number, y: number): number => Math.sqrt(x * x + y * y);
 
@@ -131,7 +154,7 @@ function lengths(text: string | null, whole: number, font: number, screen = 20):
     const unit = (m[2] ?? 'px').toLowerCase();
     const size = unit === '%' ? whole / 100 : SCREEN_RE.test(unit) ? screen : (UNITS.get(unit) ?? font * (FONT_UNITS.get(unit) ?? NaN));
     if (Number.isNaN(size)) return undefined;
-    found.push(num(m[1]) * size);
+    found.push(held(num(m[1]) * size));
   }
   return found.length ? found : undefined;
 }
@@ -156,17 +179,28 @@ function turn(degrees: number): [sin: number, cos: number] {
   return [sin, cos];
 }
 
-const SAME: Matrix = [1, 0, 0, 1, 0, 0];
+/** The larger of two scales divided by the smaller, from the sum of their squares and their product; 1 when nothing is drawn. */
+function ratio(squares: number, product: number): number {
+  if (product === 0) return 1;
+  const half = squares / Math.abs(product) / 2;
+  return half + Math.sqrt(Math.max(0, half * half - 1));
+}
 
-const joined = (m: Matrix, t: Matrix): Matrix =>
-  [
+const SAME: Matrix = [1, 0, 0, 1, 0, 0];
+const LOST: Matrix = [NaN, NaN, NaN, NaN, NaN, NaN];
+
+/** One transform after another. Above a scale of a million rounding hides what a smaller scale inside it draws. */
+function joined(m: Matrix, t: Matrix): Matrix {
+  const j: Matrix = [
     m[0] * t[0] + m[2] * t[1],
     m[1] * t[0] + m[3] * t[1],
     m[0] * t[2] + m[2] * t[3],
     m[1] * t[2] + m[3] * t[3],
     m[0] * t[4] + m[2] * t[5] + m[4],
     m[1] * t[4] + m[3] * t[5] + m[5],
-  ].map(held) as Matrix;
+  ];
+  return j[0] * j[0] + j[1] * j[1] + j[2] * j[2] + j[3] * j[3] <= 1e12 ? j : LOST;
+}
 
 function transformOf(text: string | null): Matrix {
   let m = SAME;
@@ -180,9 +214,10 @@ function transformOf(text: string | null): Matrix {
     else if (kind === 'translate') t = [1, 0, 0, 1, x, y];
     else if (kind === 'scale') t = [x, 0, 0, v[1] ?? x, 0, 0];
     else {
-      const [s, c] = turn(x);
+      // a browser rounds a large angle to another one
+      const [s, c] = turn(Math.abs(x) <= 1e4 ? x : NaN);
       const cy = v[2] ?? 0;
-      const tan = s / (Math.abs(c) < 1e-6 ? 1e-6 : c);
+      const tan = Math.abs(c) > 1e-4 ? s / c : NaN;
       t = kind === 'rotate' ? [c, s, -s, c, y - c * y + s * cy, cy - s * y - c * cy] : kind === 'skewX' ? [1, 0, tan, 1, 0, 0] : [1, tan, 0, 1, 0, 0];
     }
     m = joined(m, t);
@@ -190,25 +225,26 @@ function transformOf(text: string | null): Matrix {
   return m;
 }
 
-/** The level and upright box around a box after a transform. */
+/** The level and upright box around a box after a transform, or everything when that is not known. */
 function moved(m: Matrix, b: Box | Bounds): [number, number, number, number] {
-  const x = [b[0], b[2], b[0], b[2]].map((v, i) => held(m[0] * v + m[2] * b[i < 2 ? 1 : 3] + m[4]));
-  const y = [b[0], b[2], b[0], b[2]].map((v, i) => held(m[1] * v + m[3] * b[i < 2 ? 1 : 3] + m[5]));
-  return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)];
+  const x = [b[0], b[2], b[0], b[2]].map((v, i) => m[0] * v + m[2] * b[i < 2 ? 1 : 3] + m[4]);
+  const y = [b[0], b[2], b[0], b[2]].map((v, i) => m[1] * v + m[3] * b[i < 2 ? 1 : 3] + m[5]);
+  return [...x, ...y].every((v) => Math.abs(v) < FAR) ? [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)] : [-FAR, -FAR, FAR, FAR];
 }
 
-function widen(b: Bounds, x0: number, y0: number, x1: number, y1: number, unknown = 0): void {
+function widen(b: Bounds | Box, x0: number, y0: number, x1: number, y1: number): void {
   b[0] = Math.min(b[0], x0);
   b[1] = Math.min(b[1], y0);
   b[2] = Math.max(b[2], x1);
   b[3] = Math.max(b[3], y1);
-  b[4] = Math.max(b[4], unknown);
 }
 
 const scaleOf = (m: Matrix): number => Math.sqrt(Math.max(m[0] * m[0] + m[1] * m[1], m[2] * m[2] + m[3] * m[3]));
 /** A transform that keeps the sides of a rectangle level and upright. */
-const isStraight = (m: Matrix): boolean =>
-  (Math.abs(m[1]) < 1e-9 && Math.abs(m[2]) < 1e-9) || (Math.abs(m[0]) < 1e-9 && Math.abs(m[3]) < 1e-9);
+const isStraight = (m: Matrix): boolean => {
+  const [a, b, c, d] = m.map(Math.abs);
+  return b + c <= 1e-9 * (a + d) || a + d <= 1e-9 * (b + c);
+};
 
 /** Adds one segment through the points; `room` is how far it may leave their box. */
 function add(shape: Shape, points: number[], length: number, room = 0, knot = -1): void {
@@ -266,9 +302,9 @@ function pathShape(d: string): Shape {
       const rx = Math.abs(a[0]);
       const ry = Math.abs(a[1]);
       const small = Math.min(rx, ry);
-      if (small === 0) through([x, y, nextX, nextY]);
+      if (small < ZERO) through([x, y, nextX, nextY]);
       else {
-        const ratio = Math.max(rx, ry) / Math.max(small, NEAR);
+        const ratio = Math.max(rx, ry) / small;
         const around = 2 * PI * Math.max(rx, ry, (chord * ratio) / 2);
         const length = a[3] ? around : Math.min((PI / 2) * chord * ratio, around);
         add(shape, [x, y, nextX, nextY], length, length / 2);
@@ -332,11 +368,16 @@ function shapeOf(el: Element, view: State['view'], font: number): Shape | undefi
   const at = (name: string): number => get(name) ?? 0;
   switch (el.localName) {
     case 'path': {
-      let shape = pathShape(el.getAttribute('d') ?? '');
+      const shape = pathShape(el.getAttribute('d') ?? '');
       for (let c = el.firstElementChild; c; c = c.nextElementSibling) {
         for (const frame of (c.getAttribute('values') ?? '').split(';')) {
           const other = pathShape(frame);
-          if (other.length > shape.length) shape = other;
+          shape.length = Math.max(shape.length, other.length);
+          shape.segments = Math.max(shape.segments, other.segments);
+          other.boxes.forEach((b, i) => {
+            if (i < shape.boxes.length) widen(shape.boxes[i], b[0], b[1], b[2], b[3]);
+            else shape.boxes.push(b);
+          });
         }
       }
       return shape;
@@ -382,17 +423,18 @@ const plainRect = (el: Element, shape: Shape): boolean =>
   el.localName !== 'ellipse' &&
   shape.boxes.every((b) => b[0] === b[2] || b[1] === b[3]);
 
-/** What joining the shapes of a clip path costs: the pairs of segments whose boxes meet. */
-function joining(boxes: Box[], checks: { left: number }): number {
+/** What joining the shapes of a clip path costs: the pairs of segments whose boxes meet, or can meet when shapes move. */
+function joining(boxes: Box[], checks: { left: number }, moving: boolean): number {
   boxes.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]);
   let found = 0;
   let knots = 0;
   for (let i = 0; i < boxes.length; i++) {
     const a = boxes[i];
-    for (let j = i + 1; j < boxes.length && boxes[j][0] <= a[2]; j++) {
-      if (--checks.left < 0) return FAR;
-      if (boxes[j][1] > a[3] || a[1] > boxes[j][3]) continue;
-      if (a[4] >= 0 && a[4] === boxes[j][4]) knots++;
+    for (let j = i + 1; j < boxes.length && (moving || boxes[j][0] <= a[2]); j++) {
+      if (--checks.left < 0) return NaN;
+      const b = boxes[j];
+      if ((b[0] > a[2] || b[1] > a[3] || a[1] > b[3]) && !(moving && Math.abs(a[4]) !== Math.abs(b[4]))) continue;
+      if (a[4] > 0 && a[4] === b[4]) knots++;
       else found++;
     }
   }
@@ -402,13 +444,14 @@ function joining(boxes: Box[], checks: { left: number }): number {
 const NO_CONTENT = new Set(['defs', 'linearGradient', 'radialGradient', 'title']);
 const FIRST_REF_RE = /#([A-Za-z][\w.-]*)/;
 
-/** The work of the dashes and of the masks and clip paths in a cleaned tree. `animated` when an animation may set a stroke. */
+/** The work of the dashes and of the masks and clip paths in a cleaned tree. `animated` when parts may move, grow and get a stroke. */
 export function drawWork(root: Element, animated = false): { dashes: number; masks: number } {
   const box = plain(root.getAttribute('viewBox'));
-  const whole = Math.max(box[2] ?? 1, box[3] ?? 1, NEAR);
+  // an image can be shown stretched, cropped or at its own size, so the shortest side may fill the screen
+  const whole = Math.min(box[2] ?? 1, box[3] ?? 1, PIXELS);
   const scopes = new Map<string, Scope>();
   const scopeOf = (kind: string): Scope => ({
-    kind, own: [0, 0, 0, 0, 0, 0, 0], uses: [], fitted: false, region: [false, 1], boxes: [], shapes: 0, sure: 0, straight: false,
+    kind, own: [0, 0, 0, 0, 0, 0], uses: [], fitted: false, region: [false, 1], boxes: [], shapes: 0, sure: 0, straight: false,
   });
   const page = scopeOf('page');
   const viewOf = (w: number, h: number): State['view'] => [w, h, hypot(w, h) / hypot(1, 1)];
@@ -417,7 +460,7 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
   const visit = (el: Element, parent: State, outer: Bounds): void => {
     const name = el.localName;
     const get = (attribute: string): string | null => el.getAttribute(attribute);
-    let { scope, matrix, view, font, width, dash, painted, visible, used } = parent;
+    let { scope, matrix, uneven, view, font, width, miter, dash, painted, visible, used } = parent;
     const id = get('id');
     if (NO_CONTENT.has(name)) scope = undefined;
     else if (name === 'mask' || name === 'clipPath') {
@@ -428,10 +471,10 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
       if (name === 'mask') {
         const user = get('maskUnits') === 'userSpaceOnUse';
         const [w, h] = ['width', 'height'].map((side) => {
-          const part = length(get(side), user ? FAR : 1, font) ?? -1;
-          return part >= 0 ? part : user ? FAR : 1.2;
+          const part = length(get(side), user ? MAX_NUMBER : 1, font) ?? -1;
+          return part >= 0 ? part : user ? MAX_NUMBER : 1.2;
         });
-        scope.region = [user, held(w * h)];
+        scope.region = [user, w * h];
       }
       if (id && !scopes.has(id)) scopes.set(id, scope);
     }
@@ -446,24 +489,28 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
       if (h < 0) h = view[1];
       view = viewOf(w, h);
       if (inner.length === 4 && inner[2] > 0 && inner[3] > 0) {
-        const zoom = held(Math.max(w / inner[2], h / inner[3]));
+        const x = w / inner[2];
+        const y = h / inner[3];
+        const zoom = Math.max(x, y);
+        uneven *= ratio(x * x + y * y, x * y);
         matrix = joined(matrix, [zoom, 0, 0, zoom, 0, 0]);
         view = viewOf(inner[2], inner[3]);
       }
     }
     const size = get('font-size')?.toLowerCase() ?? '';
     const letter = FONTS.get(size) ?? (size === 'smaller' ? font / 1.2 : size === 'larger' ? font * 1.2 : length(size, font, font));
-    if (letter !== undefined && letter >= 0) font = held(letter);
+    if (letter !== undefined && letter >= 0) font = Math.min(letter, MAX_FONT);
     const thick = get('stroke-width')?.toLowerCase() === 'initial' ? 1 : length(get('stroke-width'), view[2], font);
     if (thick !== undefined && thick >= 0) width = thick;
+    miter = Math.max(miter, length(get('stroke-miterlimit'), 1, font) ?? 0);
     const list = get('stroke-dasharray') ?? '';
     const parts = lengths(list, view[2], font, 4);
     if (NONE_RE.test(list)) dash = 0;
     // a list with a negative length is not valid and leaves the dashes of the parent
     else if (parts?.every((x) => x >= 0)) {
       let period = 0;
-      for (const x of parts) period += x;
-      dash = period === 0 ? 0 : held(parts.length / 2 / period);
+      for (const x of parts) period += Math.min(x, MAX_DASH);
+      dash = period < ZERO ? 0 : parts.length / 2 / period;
     }
     // a binding or an animation can set the stroke of anything with an id
     painted = !!id || (get('stroke') === null ? painted : !NONE_RE.test(get('stroke')!));
@@ -492,61 +539,73 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
       } else if (lines > 0 || used || scope !== page) shape = shapeOf(el, view, font);
       if (shape) {
         const work = scope.own;
-        if (used) for (const b of shape.boxes) widen(bounds, b[0], b[1], b[2], b[3]);
+        // the corners of a stroke reach this far; a stroke that does not scale has no size in these units
+        const room = painted ? (width * miter) / 2 : 0;
+        if (used) {
+          for (const b of shape.boxes) widen(bounds, b[0] - room, b[1] - room, b[2] + room, b[3] + room);
+          if (still && painted) bounds[4] = 1;
+        }
         if (scope !== page) {
-          work[0] += SHAPE + SEGMENT * shape.segments;
+          work[0] += SHAPE + (animated ? GROWN_SEGMENT : SEGMENT) * shape.segments;
           work[1] += (shape.length * scale) / whole;
           if (scope.kind === 'clipPath') {
             scope.straight = !scope.shapes && isStraight(matrix) && plainRect(el, shape);
             scope.shapes++;
             // a browser skips what is hidden or not directly in the clip path, and a binding can hide what has an id
             if (visible && !id && !bounds[4] && el.parentElement?.localName === 'clipPath') scope.sure++;
-            for (const b of shape.boxes) scope.boxes.push([...moved(matrix, b), b[4] < 0 ? -1 : scope.shapes]);
+            for (const b of shape.boxes) scope.boxes.push([...moved(matrix, b), b[4] < 0 ? -scope.shapes : scope.shapes]);
           }
         }
         if (lines > 0) {
           if (still) {
-            // the pattern is in pixels of the screen; an image of 1000 pixels is assumed
-            const count = ((shape.length * scale) / whole) * 1000 * lines;
+            // the pattern is in pixels of the screen
+            const count = ((shape.length * scale) / whole) * PIXELS * lines;
             work[3] += count * width;
             work[4] += count;
           } else {
             const count = shape.length * lines;
             work[2] += count;
-            work[3] += (count * width * scale * 1000) / whole;
+            work[3] += (count * width * scale * PIXELS) / whole;
           }
         }
       }
     }
-    for (let c = el.firstElementChild; c; c = c.nextElementSibling) visit(c, { scope, matrix, view, font, width, dash, painted, visible, still, used }, bounds);
+    for (let c = el.firstElementChild; c; c = c.nextElementSibling) visit(c, { scope, matrix, uneven, view, font, width, miter, dash, painted, visible, still, used }, bounds);
     if (!used) return;
     const wide = Math.max(0, bounds[2] - bounds[0]);
     const high = Math.max(0, bounds[3] - bounds[1]);
-    const extent = held(Math.max(scale * Math.max(wide, high), bounds[4] * whole));
+    const known = wide < FAR && high < FAR;
+    if (!known) bounds[4] = 1;
+    const reach = known ? scale * Math.max(wide, high) : NaN;
+    const extent = bounds[4] ? Math.max(reach, 10 * whole) : reach;
     const part = scale / whole;
-    const area = bounds[4] ? FAR : held(wide * part * high * part);
-    for (const [kind, target] of uses) scope!.uses.push({ kind, id: target, scale, straight: isStraight(matrix), extent, area });
+    const area = bounds[4] ? NaN : wide * part * high * part;
+    const [a, b, c, d] = matrix;
+    const skewed = uneven * ratio(a * a + b * b + c * c + d * d, a * d - b * c);
+    const layer = name === 'g' || name === 'svg' ? Math.max(LAYER, (skewed * skewed) / UNEVEN) : 1;
+    for (const [kind, target] of uses) scope!.uses.push({ kind, id: target, scale, straight: isStraight(matrix), extent, area, layer });
     if (scope && bounds[0] <= bounds[2]) widen(outer, ...moved(own, bounds));
     if (scope) outer[4] = Math.max(outer[4], bounds[4]);
   };
   const none: Bounds = [FAR, FAR, -FAR, -FAR, 0];
-  visit(root, { scope: page, matrix: SAME, view: viewOf(box[2] ?? 1, box[3] ?? 1), font: 16, width: 1, dash: 0, painted: animated, visible: true, still: false, used: false }, none);
+  const [w, h] = [box[2] ?? 1, box[3] ?? 1];
+  visit(root, { scope: page, matrix: SAME, uneven: ratio(w * w + h * h, w * h), view: viewOf(w, h), font: 16, width: 1, miter: 4, dash: 0, painted: animated, visible: true, still: false, used: false }, none);
 
   const checks = { left: MAX_CHECKS };
   let joins = 0;
   const totalOf = (scope: Scope, deep: number): Work => {
     if (scope.total) return scope.total;
     const sum: Work = [...scope.own];
-    if (scope.busy) return sum;
-    if (deep > MAX_REFERENCES_DEEP) return [FAR, 0, 0, 0, 0, 0, 0];
+    if (scope.busy || deep > MAX_REFERENCES_DEEP) return [NaN, 0, 0, 0, 0, 0];
     scope.busy = true;
-    if (scope.kind === 'clipPath' && scope.shapes > 1 && scope.sure <= JOINED_SHAPES) joins += joining(scope.boxes, checks);
+    if (scope.kind === 'clipPath' && scope.shapes > 1 && scope.sure <= JOINED_SHAPES) joins += joining(scope.boxes, checks, animated);
     for (const use of scope.uses) {
-      const target = scopes.get(use.id);
-      if (target?.kind !== use.kind) continue;
+      const found = scopes.get(use.id);
+      // a browser makes a layer for a mask that does not exist too
+      const target = found?.kind === use.kind ? found : scopeOf(use.kind);
       const inner = totalOf(target, deep + 1);
       sum[0] += USE;
-      if (target.straight && target.shapes === 1 && !target.uses.length && use.straight) continue;
+      if (!animated && target.straight && target.shapes === 1 && !target.uses.length && use.straight) continue;
       const scale = target.fitted ? use.extent : use.scale;
       const [user, size] = target.region;
       const most = use.kind === 'mask' || target.uses.length ? MASK_USE : CLIP_USE;
@@ -556,17 +615,19 @@ export function drawWork(root: Element, animated = false): { dashes: number; mas
       sum[2] += inner[2];
       sum[3] += inner[3] * scale;
       sum[4] += inner[4] * scale;
-      sum[5] += most * Math.min(1, SPREAD * covered) + Math.min(inner[5] * scale * scale, inner[6]);
-      sum[6] += most + inner[6];
+      sum[5] += (most * (scope === page && !animated ? atMost(SPREAD * covered, 1) : 1) + inner[5]) * (use.kind === 'mask' ? use.layer : 1);
     }
-    for (let i = 0; i < 7; i++) sum[i] = Math.min(sum[i], FAR);
     scope.busy = false;
     scope.total = sum;
     return sum;
   };
-  const all = totalOf(page, 0);
-  const count = all[2] + all[4];
-  return { dashes: DASH * count + Math.min(DASH_WIDE * count, all[3] / 1000), masks: all[0] + all[5] + LENGTH * all[1] + joins };
+  const all = [...totalOf(page, 0)];
+  // a browser also follows the references of what nothing uses
+  for (const scope of scopes.values()) if (!scope.total) totalOf(scope, 0).forEach((x, i) => (all[i] += x));
+  const grown = animated ? GROWN : 1;
+  const count = all[2] + all[4] * grown;
+  const wider = (all[3] * grown) / 1000 + (animated ? DASH_WIDE * all[2] : 0);
+  return { dashes: DASH * count + atMost(wider, DASH_WIDE * count), masks: all[0] + all[5] + LENGTH * all[1] + joins };
 }
 
 /** What makes an image too heavy to save, or undefined when it draws in time. */
