@@ -227,6 +227,10 @@
     "text": "This file is compressed. Magic Card reads only plain JSON or YAML; unpack it first.",
     "hash": "77e1407c"
   },
+  "transfer.library-view.a-drawing-can-no-longer-be-used": {
+    "text": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the slider builder first.",
+    "hash": "c205be50"
+  },
   "transfer.library-view.added-n-to-this-card": {
     "text": "Added {n} to this card.",
     "hash": "54d82490"

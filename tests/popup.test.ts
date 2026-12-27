@@ -85,6 +85,15 @@ describe('pop-up utils', () => {
     expect(hashMatches('#k%C3%BCche', 'küche')).toBe(true);
   });
 
+  it('takes a trigger state that is a number or true, as YAML gives it without quotes', () => {
+    const at = (state: string) => states({ 'sensor.x': state });
+    for (const [state, text] of [[20, '20'], [0, '0'], [true, 'true']] as const) {
+      const t = { entity: 'sensor.x', state } as never;
+      expect(triggerFired(t, at('19'), at(text))).toBe(true);
+      expect(triggerFired(t, at('19'), at('21'))).toBe(false);
+    }
+    for (const state of ['', ' ', undefined, null]) expect(triggerFired({ entity: 'sensor.x', state } as never, at('19'), at('21'))).toBe(true);
+  });
   it('fires a trigger only when the entity changes into the state', () => {
     const t = { entity: 'binary_sensor.doorbell', state: 'on' };
     expect(triggerFired(t, states({ 'binary_sensor.doorbell': 'off' }), states({ 'binary_sensor.doorbell': 'on' }))).toBe(true);

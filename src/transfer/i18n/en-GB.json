@@ -361,6 +361,11 @@
     "note": "Import error when the chosen file starts like a gzip, zip, brotli or zstd archive. It tells the user to unpack the file first; the file is never decompressed. Keep JSON and YAML unchanged.",
     "max": 110
   },
+  "transfer.library-view.a-drawing-can-no-longer-be-used": {
+    "text": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the slider builder first.",
+    "note": "Error when a saved slider is renamed or duplicated while one of its own SVG drawings breaks a limit that was added later.",
+    "max": 140
+  },
   "transfer.library-view.added-n-to-this-card": {
     "text": "Added {n} to this card.",
     "note": "Confirmation after an import into the card's own library. {n} is how many items were added, as a number.",

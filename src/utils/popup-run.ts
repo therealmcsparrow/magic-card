@@ -47,7 +47,8 @@ export function triggerFired(
   const before = oldStates[entity]?.state;
   const after = newStates[entity]?.state;
   if (before === undefined || after === undefined || before === after) return false;
-  const want = trigger?.state?.trim();
+  // YAML gives a state without quotes as a number or a boolean
+  const want = `${trigger?.state ?? ''}`.trim();
   return want ? after === want : true;
 }
 

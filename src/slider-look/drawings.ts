@@ -52,7 +52,8 @@ const sidesOf = (v = ''): [number, number] | undefined => {
   return p.length === 4 && p.every(Number.isFinite) && w > 0 && h > 0 ? [Math.min(w, h), Math.max(w, h)] : undefined;
 };
 
-const numbersIn = (v: string): number[] => (v.match(/[+-]?\d*\.?\d+(?:e[+-]?\d+)?/gi) ?? []).map(Number);
+const NUMBERS_RE = /[+-]?\d*\.?\d+(?:e[+-]?\d+)?/gi;
+const numbersIn = (v: string): number[] => (v.match(NUMBERS_RE) ?? []).map(Number);
 
 // Math.hypot may give another last bit than the check in Magic Card Utils
 const long = (x: number, y: number): number => Math.sqrt(x * x + y * y);
@@ -78,14 +79,61 @@ function stretchOf(transform = ''): number {
 
 const SIZE_RE = /^(?:d|points|[cr]?[xy]|[xy][12]|r|width|height|stroke-width)$/;
 
+const PATH_RE = /[a-df-z]|[+-]?\d*\.?\d+(?:e[+-]?\d+)?/gi;
+/** How many numbers one step of a path command has, where it is not two. */
+const STEP_NUMBERS: Record<string, number> = { a: 7, c: 6, s: 4, q: 4, h: 1, v: 1 };
+
+/**
+ * An upper bound of the largest number of a path. An arc with radii that are too small for its two ends is enlarged until
+ * it reaches both, so a flat one gets far larger than its numbers. The steps of relative and smooth commands add up.
+ */
+function pathReach(path: string): number {
+  let [x, y, startX, startY, most, total] = [0, 0, 0, 0, 0, 0];
+  let command = '';
+  let n: number[] = [];
+  PATH_RE.lastIndex = 0;
+  for (let m; (m = PATH_RE.exec(path)); ) {
+    let [token] = m;
+    if (/[a-z]$/i.test(token)) {
+      command = token;
+      n = [];
+      if (/z/i.test(token)) [x, y] = [startX, startY];
+      continue;
+    }
+    const kind = command.toLowerCase();
+    if (kind === 'a' && (n.length === 3 || n.length === 4) && /^[01]/.test(token)) {
+      // a flag is one character, and the next number may follow at once
+      [token] = token;
+      PATH_RE.lastIndex = m.index + 1;
+    }
+    const last = +token;
+    most = Math.max(most, Math.abs(last));
+    total += Math.abs(last);
+    if (n.push(last) < (STEP_NUMBERS[kind] ?? 2)) continue;
+    const [fromX, fromY] = [x, y];
+    const [baseX, baseY] = command === kind ? [x, y] : [0, 0];
+    if (kind !== 'v') x = baseX + (kind === 'h' ? last : n[n.length - 2]);
+    if (kind !== 'h') y = baseY + last;
+    if (kind === 'm') [startX, startY] = [x, y];
+    if (kind === 'a') {
+      const [small, large] = [Math.abs(n[0]), Math.abs(n[1])].sort((a, b) => a - b);
+      if (small > 0) most = Math.max(most, large * Math.max(1, long(x - fromX, y - fromY) / 2 / small));
+    }
+    n = [];
+  }
+  return /[a-yT]/.test(path) ? Math.max(most, (total * DRAWING_MAX_REACH) / DRAWING_MAX_STEPS) : most;
+}
+
+/** Units in units of the drawing; any other one counts as an inch, the longest. */
+const UNITS: ReadonlyMap<string, number> = /* @__PURE__ */ new Map([['px', 1], ['mm', 96 / 25.4], ['cm', 96 / 2.54], ['pt', 96 / 72], ['pc', 16]]);
+
 /** An upper bound of the largest number of an attribute in units of the drawing, `side` being the larger side of its box. */
 function reachOf(name: string, value: string, side: number): number {
-  const n = numbersIn(value).map(Math.abs);
-  const most = Math.max(0, ...n);
+  if (name === 'd') return pathReach(value);
+  const most = Math.max(0, ...numbersIn(value).map(Math.abs));
   if (name === 'points') return most;
-  if (name === 'd') return /[a-yT]/.test(value) ? Math.max(most, (n.reduce((x, y) => x + y, 0) * DRAWING_MAX_REACH) / DRAWING_MAX_STEPS) : most;
-  // no unit is longer than an inch
-  return most * (/\(/.test(value) ? Infinity : /%/.test(value) ? side / 100 : /[a-df-z]/i.test(value) ? 96 : 1);
+  const unit = value.replace(NUMBERS_RE, '').trim().toLowerCase();
+  return most * (/\(/.test(value) ? Infinity : /%/.test(value) ? side / 100 : /[a-z]/.test(unit) ? (UNITS.get(unit) ?? 96) : 1);
 }
 
 /** The attributes of a start tag, or undefined when one is unknown, repeated or has a value that is not plain. */
@@ -144,11 +192,17 @@ function plainSvg(svg: string): boolean {
     const own = stretchOf(a.get('transform'));
     const scale = masks ? Math.max(1, own) : own * (scales[scales.length - 1] ?? 1);
     let reach = 0;
+    // a browser cuts a shape without curves off at the picture, so its position costs nothing
+    const straight = /^(?:line|poly\w+)$/.test(name) || (name === 'rect' && !a.has('rx') && !a.has('ry'));
     for (const [k, v] of a) {
       if (/^(?:maskC|clipPathU)/.test(k) && v[0] === 'o') return false;
       // the card leaves out the size of the root, and a gradient has no line
       if (!SIZE_RE.test(k) || (first && /^[whxy]/.test(k)) || /G/.test(name)) continue;
       const n = reachOf(k, v, larger);
+      if (straight && k !== 'stroke-width') {
+        if (!(n < Infinity)) return false;
+        continue;
+      }
       if (!(n * scale <= DRAWING_MAX_REACH * side)) return false;
       if (k === 'stroke-width') line = Math.max(line, n);
       else reach = Math.max(reach, n * scale);

@@ -523,18 +523,22 @@ export class LibraryView extends LitElement implements LibraryViewApi {
   private _fail(e: unknown): void {
     const c = String((e as { code?: string })?.code ?? '');
     const limit = refusedDrawLimit(e);
+    const errors = (e as { errors?: unknown })?.errors;
+    const drawing = Array.isArray(errors) && errors.some((x: { path?: unknown } | null) => String(x?.path).startsWith('drawings'));
     this._bad = true;
     this._msg = limit
       ? this._word(limit)
-      : c === 'unauthorized'
-        ? t('transfer.library-view.your-account-can-use-the-library-but-not')
-        : c === 'conflict'
-          ? t('transfer.library-view.it-changed-while-you-were-looking-the')
-          : c === 'library_full'
-            ? t('transfer.library-view.the-library-is-full')
-            : isOlderUtils(e)
-              ? t('transfer.library-view.saving-these-sliders-needs-newer-utils')
-              : t('transfer.library-view.could-not-reach-magic-card-utils-nothing');
+      : drawing
+        ? t('transfer.library-view.a-drawing-can-no-longer-be-used')
+        : c === 'unauthorized'
+          ? t('transfer.library-view.your-account-can-use-the-library-but-not')
+          : c === 'conflict'
+            ? t('transfer.library-view.it-changed-while-you-were-looking-the')
+            : c === 'library_full'
+              ? t('transfer.library-view.the-library-is-full')
+              : isOlderUtils(e)
+                ? t('transfer.library-view.saving-these-sliders-needs-newer-utils')
+                : t('transfer.library-view.could-not-reach-magic-card-utils-nothing');
   }
 
   private async _after(done: string, bad = false): Promise<void> {

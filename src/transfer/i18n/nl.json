@@ -227,6 +227,10 @@
     "text": "Dit bestand is gecomprimeerd. Magic Card leest alleen gewone JSON of YAML; pak het eerst uit.",
     "hash": "77e1407c"
   },
+  "transfer.library-view.a-drawing-can-no-longer-be-used": {
+    "text": "Een tekening in deze schuifregelaar is niet meer bruikbaar, dus er is niets gewijzigd. Vervang die eerst in de schuifregelaarbouwer.",
+    "hash": "c205be50"
+  },
   "transfer.library-view.added-n-to-this-card": {
     "text": "{n} toegevoegd aan deze kaart.",
     "hash": "54d82490"

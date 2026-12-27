@@ -38,8 +38,9 @@ export const DRAWING_MAX_MASKED = 8;
 export const DRAWING_MAX_MASK_WORK = 256;
 
 /**
- * How many times larger than the smaller side of the viewBox a coordinate, length or line width may be after its
- * transforms: a browser needs seconds to minutes for the edge of a far larger line.
+ * How many times larger than the smaller side of the viewBox a line width, and a coordinate or length of a shape that can
+ * have curves (path, circle, ellipse, rounded rect), may be after its transforms: a browser needs seconds to minutes for the edge of a
+ * far larger line. An arc counts with the radius a browser draws it with, which is larger when its ends are too far apart for its own.
  */
 export const DRAWING_MAX_REACH = 300;
 
