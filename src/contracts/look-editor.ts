@@ -82,6 +82,8 @@ export interface SliderLookEditorElement extends HTMLElement {
 /** <mc-design-look-editor> properties: the saved designs for a button or gauge, and saving its look as one. */
 export interface DesignLookEditorElement extends HTMLElement {
   config: ButtonModuleConfig | GaugeModuleConfig;
+  /** The card is linked to this template: a picked design marks what is the card's own. */
+  template?: string;
   hass?: HomeAssistant;
   /** The object before the last saved design that was picked (inspector-owned); shows Undo. */
   undo?: ButtonModuleConfig | GaugeModuleConfig;

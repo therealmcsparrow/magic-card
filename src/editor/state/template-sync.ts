@@ -137,8 +137,9 @@ export function wrapOnChangeWithSync(
       if (skipKeys.has(key)) continue;
       if (newRec[key] !== oldRec[key] && JSON.stringify(newRec[key]) !== JSON.stringify(oldRec[key])) notSynced.add(key);
     }
-    // a removed entity (Same as card) or slider look setting must stay removed: the merge restores the template's unless it is marked
-    for (const key of current.type === 'slider' ? ['entity', ...SLIDER_OWN_KEYS] : ['entity']) {
+    // a removed entity (Same as card), slider look setting or button state must stay removed: the merge restores the template's unless it is marked
+    const removable = current.type === 'slider' ? ['entity', ...SLIDER_OWN_KEYS] : ['entity', 'states', 'feedback'];
+    for (const key of removable) {
       if (oldRec[key] !== undefined && newRec[key] === undefined) notSynced.add(key);
     }
 

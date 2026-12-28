@@ -1,8 +1,9 @@
 import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { DESIGN_LOOK_EDITOR_TAG, LOOK_UNDO_TOAST_MS, type DesignLookEditorElement } from '../../contracts/look-editor';
-import type { SavedDesign } from '../../contracts/mcu-library';
+import { BUTTON_VALUE_KEYS, GAUGE_VALUE_KEYS, type SavedDesign } from '../../contracts/mcu-library';
 import { editorSystem } from '../../css/editor-stack';
+import { OWN_DESIGN } from '../../services/template-merge';
 import type { ButtonModuleConfig, GaugeModuleConfig, HomeAssistant } from '../../types';
 import { field } from '../../ui-kit/templates/field';
 import { t } from '../i18n';
@@ -20,6 +21,12 @@ const print = (c: unknown): string =>
   JSON.stringify(c, (_key, v: unknown) =>
     v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v,
   );
+
+/** On a linked card the whole look is the card's own now: the template must not fill in what the design leaves out. The icon stayed as it was. */
+function ownLook(c: Config): Config {
+  const keys = (c.type === 'gauge' ? GAUGE_VALUE_KEYS : BUTTON_VALUE_KEYS).filter((k) => k !== 'icon' && k !== 'design');
+  return { ...c, not_synced: [...new Set([...((c.not_synced ?? []) as string[]), ...keys, OWN_DESIGN])] };
+}
 
 function problemText(e: unknown): string {
   switch (e instanceof LibraryError ? e.problem : undefined) {
@@ -65,6 +72,7 @@ export class DesignLookEditor extends LitElement implements DesignLookEditorElem
 
   @property({ attribute: false }) config: Config = { type: 'button' } as Config;
   @property({ attribute: false }) hass?: HomeAssistant;
+  @property({ attribute: false }) template?: string;
   @property({ attribute: false }) undo?: Config;
   @property({ attribute: false }) onUndoChange?: (snapshot: Config | undefined) => void;
   @property({ attribute: false }) onChange?: (next: Config) => void;
@@ -94,7 +102,7 @@ export class DesignLookEditor extends LitElement implements DesignLookEditorElem
 
   private _apply(design: SavedDesign): void {
     const prev = this.config;
-    const next = applySavedDesign(prev, design);
+    const next = this.template ? ownLook(applySavedDesign(prev, design)) : applySavedDesign(prev, design);
     const { name } = design;
     if (print(prev) === print(next)) return this._toast(t('look-editor.my-sliders.name-is-already-applied', { name }));
     this.onUndoChange?.(prev);

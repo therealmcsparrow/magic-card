@@ -25,6 +25,22 @@ function keepLocal(item: object, local: object, marks: Set<string>, keys: readon
   }
 }
 
+/** Mark of a button or gauge with a saved design: its whole `design` is the card's own, also what is not in it. */
+export const OWN_DESIGN = 'design.*';
+
+/**
+ * The marked settings a button or gauge keeps as its own. One without a value is the template's again, except the states and
+ * results of a button, and the look settings a saved design leaves out.
+ */
+function ownSettings(local: CardModule, marks: Set<string>): string[] {
+  const whole = marks.has(OWN_DESIGN);
+  return [...marks].filter(
+    (k) =>
+      !/^(design|actions)/.test(k) &&
+      ((local as Record<string, unknown>)[k] !== undefined || /^(states|feedback)$/.test(k) || (whole && !/^(label|attribute|min|max|icon)$/.test(k))),
+  );
+}
+
 /** Card-level keys a linked card can override (mark not_synced) instead of taking the template's. */
 export const CARD_SYNC_KEYS = [
   'use_page_theme', 'theme',
@@ -259,13 +275,16 @@ export function mergeTemplateWithOverrides(
             }
           }
           if (mod.type === 'slider') keepLocal(mod, localMod, modNotSynced, SLIDER_OWN_KEYS);
+          if (mod.type === 'button' || mod.type === 'gauge') keepLocal(mod, localMod, modNotSynced, ownSettings(localMod, modNotSynced));
           // Layout children: the whole child list is one override (edits of any child mark it)
           const listKey = childListKey(mod);
           if (listKey && modNotSynced.has(listKey) && (localMod as Record<string, unknown>)[listKey] !== undefined) {
             (mod as Record<string, unknown>)[listKey] = deepClone((localMod as Record<string, unknown>)[listKey]);
           }
           // Design: only override not-synced design properties
-          if (localMod.design && modNotSynced.has('design')) {
+          if (modNotSynced.has(OWN_DESIGN)) {
+            mod.design = deepClone(localMod.design);
+          } else if (localMod.design && modNotSynced.has('design')) {
             mod.design = overDesign(mod.design, localMod.design);
           } else if (localMod.design) {
             const localDesign = localMod.design as Record<string, unknown>;

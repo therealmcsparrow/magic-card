@@ -23,6 +23,7 @@ export class DesignLookHost extends LookHost<Config> {
     return html`<mc-design-look-editor
       .config=${p.config}
       .hass=${this.hass}
+      .template=${this.template}
       .undo=${p.undo}
       .onUndoChange=${p.onUndoChange}
       .onChange=${p.onChange}
