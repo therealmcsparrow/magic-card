@@ -1,14 +1,9 @@
 import type { ImageMorph, ImageTrack } from '../contracts/image-animation';
 import type { ImageDrawLimit } from '../contracts/image-draw-limit';
 
-/**
- * The work a browser does to draw an image, estimated from the cleaned tree. Only what can freeze a page counts: dashes,
- * masks and clip paths, and shapes drawn far larger than the image. A value the browser ignores is ignored here too.
- * Magic Card Utils image_limits.py does the same sums in the same order and must refuse the same images, so a change
- * here is a change there. What is not known costs the most it can: NaN stands for a scale that is lost, and an image
- * whose work is NaN is refused. An image that is accepted can still take seconds to draw: that is estimated only here,
- * gives a warning and refuses nothing.
- */
+// The work a browser does to draw an image: dashes, masks, clip paths and shapes far larger than the image can freeze a page.
+// Magic Card Utils image_limits.py does the same sums in the same order: a change here is a change there. What is not known
+// costs the most it can, so work that is NaN is refused. Slow but accepted images are estimated only here, for a warning.
 
 /** The most work of an image that may be saved. One unit is about a millisecond of drawing on a desktop computer. */
 const MAX_WORK = 1500;
@@ -294,20 +289,19 @@ function add(shape: Shape, points: number[], length: number, room = 0, knot = -1
 }
 
 /**
- * A browser counts an arc in 32 bits and draws an angle that is nearly a quarter turn as that quarter turn. On a flat arc this changes
- * the size many times over, so an arc is measured closely only where it cannot: the angle within one turn, no radius below 1 / HUGE and
- * no end point beyond HUGE, the larger radius at most ORDINARY times the smaller one, half the chord at least SHORT of the radii, and
- * the end points no further from the origin than DISTANT times the smaller radius for each radius in half the chord. An arc that takes
- * the long way round on a chord over STRETCHED times its radii bulges by what a browser rounds, so its end points stay within NEARBY
- * times instead. SPARE covers what rounding moves there, to a thousandth of the size of the arc. From a radius of 1 a browser may also
- * put the points of an arc on whole numbers, which moves each side at most WHOLE and makes the arc at most 10 times WHOLE longer.
+ * A browser counts an arc in 32 bits, which can change the size of a flat arc many times over. So an arc is measured closely only where
+ * that cannot happen: an angle within one turn, no radius below 1 / HUGE, no end point beyond HUGE, and the limits below.
  */
-const ORDINARY = 4096;
-const NEARBY = 512;
-const DISTANT = 8192;
-const STRETCHED = 1.5;
 const HUGE = 2 ** 32;
+/** The most the larger radius is of the smaller one, and the least half the chord is, in radii. */
+const ORDINARY = 4096;
 const SHORT = 1 / 64;
+/** How far the end points may be from the origin, in smaller radii for each radius in half the chord. */
+const DISTANT = 8192;
+/** The same for an arc that takes the long way round on a chord over STRETCHED times its radii: it bulges by what a browser rounds. */
+const NEARBY = 512;
+const STRETCHED = 1.5;
+/** What rounding moves, and from a radius of 1 the points may go to whole numbers: a side moves WHOLE, the length 10 times that. */
 const SPARE = 1 + 1 / 32;
 const WHOLE = 0.5;
 
@@ -318,11 +312,10 @@ const WHOLE = 0.5;
 type Spread = [chord: number, rxLow: number, rxHigh: number, ryLow: number, ryHigh: number, long: number];
 
 /**
- * The outline of a path: never shorter than the drawn one, because a curve is no longer than the line through its points.
- * `spreads` says that the path is a frame of a change between frames that hold an arc. Between two frames a browser draws an arc with
- * a chord and radii between theirs, which can be far larger than the arc of both. So each arc is noted there and measured roughly,
- * with the longest chord, the largest radius and the smallest radius of all frames; a radius that changes its sign or is zero in only
- * some frames counts as the smallest radius there is.
+ * The outline of a path: never shorter than the drawn one, as a curve is no longer than the line through its points.
+ * `spreads`: the path is a frame of a morph whose frames hold an arc. Between frames an arc can be far larger than in both, so each
+ * is noted there and measured roughly, with the longest chord and the largest and smallest radius of all frames. A radius that
+ * changes its sign, or is zero in only some frames, counts as the smallest radius there is.
  */
 function pathShape(d: string, spreads?: Spread[]): Shape {
   const shape: Shape = { length: 0, segments: 0, boxes: [] };
@@ -337,6 +330,10 @@ function pathShape(d: string, spreads?: Spread[]): Shape {
   let cy = 0;
   let last = '';
   let arcs = 0;
+  // how far rounding in 32 bits may have moved this point, the start of the part, and the last control point
+  let drift = 0;
+  let startDrift = 0;
+  let lean = 0;
   const through = (points: number[], knot?: number): void => {
     let length = 0;
     for (let i = 2; i < points.length; i += 2) length += hypot(points[i] - points[i - 2], points[i + 1] - points[i - 1]);
@@ -352,7 +349,16 @@ function pathShape(d: string, spreads?: Spread[]): Shape {
     const n = a.length;
     const nextX = kind === 'z' ? startX : kind === 'v' ? x : a[kind === 'h' ? 0 : n - 2] + dx;
     const nextY = kind === 'z' ? startY : kind === 'h' ? y : a[n - 1] + dy;
+    // a browser rounds each point: relative steps add that up, an absolute point ends it, but the line to it runs from the moved point
+    const step = 2 ** -22 * (Math.abs(x) + Math.abs(y) + Math.abs(nextX) + Math.abs(nextY));
+    const loose = kind === 'z' ? drift + startDrift : relative ? 0 : drift;
+    let slack = step + loose;
+    if (kind === 'z') drift = startDrift;
+    else if (relative || kind === 'h' || kind === 'v') drift += step;
+    else drift = 0;
     if (kind === 'm') {
+      startDrift = drift;
+      slack = 0;
       // a fill closes the part before this one
       if (last && last !== 'z') add(shape, [x, y, startX, startY], 0);
       add(shape, [nextX, nextY], 0);
@@ -360,8 +366,9 @@ function pathShape(d: string, spreads?: Spread[]): Shape {
       startY = nextY;
       command = relative ? 'l' : 'L';
     } else if (kind === 'a') {
-      // in 32 bits the end points may lie a step further apart than they are written, and an arc grows with that
-      let chord = hypot(nextX - x, nextY - y) + 2 ** -22 * (Math.abs(x) + Math.abs(y) + Math.abs(nextX) + Math.abs(nextY));
+      // the end points may lie that much further apart than they are written, and an arc grows with that
+      let chord = hypot(nextX - x, nextY - y) + step + loose;
+      slack = 0;
       let rx = Math.abs(a[0]);
       let ry = Math.abs(a[1]);
       let small = Math.min(rx, ry);
@@ -394,7 +401,7 @@ function pathShape(d: string, spreads?: Spread[]): Shape {
         const far = Math.max(Math.abs(x), Math.abs(y), Math.abs(nextX), Math.abs(nextY));
         const out = rough / 2;
         const furthest = (long && half > STRETCHED ? NEARBY : DISTANT) * small * half;
-        if (!spreads && Math.abs(a[2]) <= 360 && small * HUGE >= 1 && far <= HUGE && big <= ORDINARY * small && half >= SHORT && far <= furthest) {
+        if (!spreads && Math.abs(a[2]) <= 360 && small * HUGE >= 1 && far <= HUGE && big <= ORDINARY * small && half >= SHORT && far + loose * 2 ** 22 <= furthest) {
           // a short arc stays in the ellipse on its chord, a long one within twice its own ellipse from the middle of the chord
           const reach = (long ? Math.max(2, half) : half) * SPARE;
           const lip = small * Math.max(1, half) * SPARE < 1 ? 0 : WHOLE;
@@ -413,8 +420,12 @@ function pathShape(d: string, spreads?: Spread[]): Shape {
       }
     } else if (kind === 'c' || kind === 's' || kind === 'q' || kind === 't') {
       const points = [x, y];
+      const smooth = kind === 's' ? last === 'c' || last === 's' : kind === 't' && (last === 'q' || last === 't');
+      // a mirrored control point is off by what the one before it was, and in a chain of t that adds up
+      const off = (smooth ? lean : 0) + step + (kind === 't' ? step + loose : 0);
+      lean = kind === 't' ? off : step;
+      slack = 2 * off + loose;
       if (kind === 's' || kind === 't') {
-        const smooth = kind === 's' ? last === 'c' || last === 's' : last === 'q' || last === 't';
         points.push(smooth ? 2 * x - cx : x, smooth ? 2 * y - cy : y);
       }
       for (let i = 0; i < n; i += 2) points.push(a[i] + dx, a[i + 1] + dy);
@@ -423,6 +434,7 @@ function pathShape(d: string, spreads?: Spread[]): Shape {
       cx = points[points.length - 4];
       cy = points[points.length - 3];
     } else through([x, y, nextX, nextY]);
+    shape.length += slack;
     x = held(nextX);
     y = held(nextY);
     last = kind;
