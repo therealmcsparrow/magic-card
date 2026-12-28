@@ -13,6 +13,7 @@ import { t } from '../i18n';
 import { lookListStyles, renderLookList, type LookListFold, type LookListSection, type LookListState } from './look-list';
 import { SLIDER_PRESETS } from './presets';
 import { getSlider } from './library';
+import { hasParts } from '../../contracts/parts.needs';
 import { applyPreset, changedCount, hasLookKeys, lookStatus, resetLook, resetToTemplate, withKeys } from './logic';
 import { MySliders, mySlidersStyles } from './my-sliders';
 import { LABELS, ownDrawing, ownDrawingStyles, withoutDrawing } from './own-drawings';
@@ -338,7 +339,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
         <p class="help status" id="sl-status">${this._status()}</p>
         <div class="btns">
           ${this.undo ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="undo" @click=${() => this._undo()}>${this._undoLabels.get(this.undo) || t('look-editor.mc-slider-look-editor.undo-look-change')}</button>` : nothing}
-          <button type="button" class="btn btn-secondary btn-sm" data-role="reset" ?disabled=${!hasLookKeys(c)} @click=${() => this._reset()}>${t('look-editor.mc-slider-look-editor.reset-look')}</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-role="reset" ?disabled=${!hasLookKeys(c) && !hasParts(c)} @click=${() => this._reset()}>${t('look-editor.mc-slider-look-editor.reset-look')}</button>
         </div>
       </div>
       ${renderLookList({

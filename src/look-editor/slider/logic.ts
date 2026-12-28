@@ -37,9 +37,12 @@ export function withKeys(c: Cfg, patch: Bag): Cfg {
 export const patchTo = (c: Cfg, next: Cfg): Bag =>
   Object.fromEntries(Object.keys({ ...c, ...next }).filter((k) => !same((c as Bag)[k], (next as Bag)[k])).map((k) => [k, (next as Bag)[k]]));
 
-/** Number of settings that differ between two configs: the look keys and the colours a preset may fill in. */
+/** The moved parts and own layers: a preset keeps them, a reset removes them. */
+const PARTS_KEYS = ['parts', 'layers'];
+
+/** Number of settings that differ between two configs: the look keys, the colours a preset may fill in, and parts and layers. */
 export const changedCount = (a: Cfg, b: Cfg): number =>
-  [...LOOK_KEYS, 'slider_color', 'track_color'].filter((k) => !same((a as Bag)[k], (b as Bag)[k])).length;
+  [...LOOK_KEYS, 'slider_color', 'track_color', ...PARTS_KEYS].filter((k) => !same((a as Bag)[k], (b as Bag)[k])).length;
 
 export const hasLookKeys = (c: Cfg): boolean => LOOK_KEYS.some((k) => (c as Bag)[k] !== undefined);
 
@@ -53,10 +56,10 @@ export function applyPreset(c: Cfg, id: SliderPresetId): Cfg {
   return { ...next, ...p.values, ...(coloured ? {} : p.colours) } as Cfg;
 }
 
-/** Reset look: every look key goes; entity, range, direction, show_value and the colours stay (rule 3). */
+/** Reset look: every look key, part and layer goes; entity, range, direction, show_value and the colours stay (rule 3). */
 export function resetLook(c: Cfg): Cfg {
   const next: Bag = { ...c };
-  for (const k of LOOK_KEYS) delete next[k];
+  for (const k of [...LOOK_KEYS, ...PARTS_KEYS]) delete next[k];
   return next as Cfg;
 }
 

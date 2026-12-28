@@ -19,6 +19,49 @@ Undo and Redo go through your changes. The buttons in the top bar show and hide 
 
 A saved design holds no templates and no entity of one card. The studio tells you which settings it left out.
 
+## Move, size and turn parts
+
+The settings of a module still say what a control is made of. On top of that, the studio lets you change each part by itself: where it is, how large it is, how far it is turned and how it looks. It works the same for all three.
+
+| Module | Parts |
+| --- | --- |
+| Slider | Track, fill, handle, value, icon, ticks |
+| Button | Icon, text, state |
+| Gauge | Arc, colour ranges, ticks, needle, value, unit, name, limits |
+
+Click a part in the preview, or choose it in the list of parts and layers. It gets a frame and the panel shows only its settings. **All settings**, or a click beside the parts, brings the other settings back. A click where parts overlap picks the one on top. A drag that starts inside the frame moves the selected part, also when another part lies over it.
+
+| To | With the pointer | With the keyboard |
+| --- | --- | --- |
+| Move | Drag inside the frame | Arrow keys on the frame: 1% of the control, 10% with Shift |
+| Size | Drag a corner | Arrow keys on a corner: 1%, 10% with Shift |
+| Turn | Drag the round handle. Hold Shift for steps of 15 degrees | Arrow keys on the handle: 1 degree, 15 with Shift |
+
+While you move a part, it snaps to the middle and the edges of the control and of other parts, and guide lines show where. Hold Alt to turn snapping off. Escape gives up a drag. Every value also has a number field in the panel.
+
+**Edit** and **Try** say what the pointer does in the preview: with Edit it selects and drags, with Try you use the control.
+
+Each part has its own colour, opacity and shadow. The parts of a button and of a slider, and the name of a gauge, can also have a background, border, corner radius and padding. Parts with text can have a font, and the arc of a gauge a background colour. A part that the settings of the module leave out, such as the needle when it is switched off, is marked in the list, and **Show this part** switches it on.
+
+Moving a part changes only where it is drawn. The reading order, the keyboard order and the area you can tap stay as they are.
+
+## Own layers
+
+**Add text**, **Add icon**, **Add shape** and **Add drawing** put a layer of your own over the control. The list shows the layers over the control, then the parts, then the layers behind it. A layer can be moved up or down in that order (also behind the control), hidden, locked, copied, renamed and deleted. A locked layer cannot be dragged, but its number fields still work. Parts can be hidden and reset.
+
+-   **Text** shows your own text, or the value, name or state of the entity. The value of a slider, or of a gauge that you can set, is the value the control sets.
+-   **Icon** is any icon.
+-   **Shape** is a rectangle, circle or line, with a border.
+-   **Drawing** is SVG code or a file. Scripts and links are removed, and text has to be converted to paths first. With a colour chosen, the whole drawing takes that colour.
+
+A layer's colour can follow the entity. **Show only when** hides a layer unless the state is one of the ones you list, or the value is above or below a number. A layer can pulse, spin, blink or float. These animations stay still when the device asks for reduced motion.
+
+A layer never takes a tap: you tap the control under it. Screen readers skip layers, so do not put anything in one that a viewer must hear.
+
+One design can have 20 layers. A text is at most 80 characters, one drawing at most 8 KiB and all drawings together 12 KiB.
+
+On a card, the module editor shows **Moved parts and own layers** with a **Remove** button. The keys are described for [buttons](../modules/controls/button.md#parts-and-own-layers), [gauges](../modules/controls/gauge.md#parts-and-own-layers) and [sliders](../modules/controls/slider.md#parts-and-own-layers).
+
 ## Sliders
 
 Most settings are the ones in the [Look](../modules/controls/slider.md#look) of a slider module, and Slider colour and Track colour are there too. Stops, Update while dragging and Tick every are not in the studio: they depend on what the slider controls, so you set them on the card.

@@ -29,7 +29,7 @@ function keepLocal(item: object, local: object, marks: Set<string>, keys: readon
 export const OWN_DESIGN = 'design.*';
 
 /**
- * The marked settings a button or gauge keeps as its own. One without a value is the template's again, except the states and
+ * The marked settings a button or gauge keeps as its own. One without a value is the template's again, except parts, layers, the states and
  * results of a button, and the look settings a saved design leaves out.
  */
 function ownSettings(local: CardModule, marks: Set<string>): string[] {
@@ -37,7 +37,7 @@ function ownSettings(local: CardModule, marks: Set<string>): string[] {
   return [...marks].filter(
     (k) =>
       !/^(design|actions)/.test(k) &&
-      ((local as Record<string, unknown>)[k] !== undefined || /^(states|feedback)$/.test(k) || (whole && !/^(label|attribute|min|max|icon)$/.test(k))),
+      ((local as Record<string, unknown>)[k] !== undefined || /^(states|feedback|parts|layers)$/.test(k) || (whole && !/^(label|attribute|min|max|icon)$/.test(k))),
   );
 }
 

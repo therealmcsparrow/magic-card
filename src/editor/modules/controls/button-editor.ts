@@ -14,6 +14,7 @@ import { entityIcon } from '../../../utils/entity-icon';
 import { renderIconFxEditor } from '../../components/icon-fx-editor';
 import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { entityFor, buildSyncContext } from '../base-editor';
+import { renderPartsField } from '../../components/parts-field';
 import { t } from '../../i18n';
 import { colourSync, entityOption, pickColour, shownColour } from '../../entity-colour-field';
 import { jinjaHelp } from '../../components/jinja-hint';
@@ -88,6 +89,7 @@ export const buttonEditor: ModuleEditor = {
         ${skipField(t('card-editor.button-states.look-per-state'), c.states ?? c.feedback)
           ? nothing
           : html`<mc-button-states-editor .config=${c} .hass=${hass} .entity=${eid} .syncCtx=${syncCtx} .onChange=${(next: ButtonModuleConfig) => onChange(next)}></mc-button-states-editor>`}
+        ${renderPartsField(c, onChange)}
         <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: CardModule) => onChange(next)}></mc-design-look-host>
       </div>
     `;

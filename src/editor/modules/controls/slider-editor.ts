@@ -11,6 +11,7 @@ import {
 } from '../../../utils/form-utils';
 import { numericControl } from '../../../utils/entity-control';
 import { entityFor, buildSyncContext } from '../base-editor';
+import { renderPartsField } from '../../components/parts-field';
 import { t } from '../../i18n';
 import { colourSync, entityOption, pickColour, shownColour } from '../../entity-colour-field';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
@@ -57,6 +58,7 @@ export const sliderEditor: ModuleEditor = {
         )}
         ${renderColorField(t('card-editor.slider-editor.slider-colour'), shownColour(at, 'slider_color'), (v) => onChange(pickColour(c, 'slider_color', v, !!template, eid)), 'slider_color', colourSync(syncCtx, c.type, 'slider_color'), '', '', paint)}
         ${renderColorField(t('card-editor.slider-editor.track-colour'), c.track_color, (v) => onChange({ ...c, track_color: v || undefined }), 'track_color', syncCtx, '', '', paint)}
+        ${renderPartsField(c, onChange)}
         <mc-slider-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: SliderModuleConfig) => onChange(next)}></mc-slider-look-host>
       </div>
     `;

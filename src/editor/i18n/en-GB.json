@@ -6395,6 +6395,26 @@
     "note": "Editor mode option that edits the card as raw YAML code; keep the format name.",
     "max": 10
   },
+  "card-editor.parts-field.change-them-in-the-design-studio": {
+    "text": "Change them in the Design studio.",
+    "note": "Hint under the line about moved parts and own layers in the card editor. Design studio is the name of the screen where they are edited.",
+    "max": 60
+  },
+  "card-editor.parts-field.moved-parts-and-own-layers": {
+    "text": "Moved parts and own layers",
+    "note": "Heading in the button, gauge and slider editor when the module has parts that were moved or restyled, or layers the user added.",
+    "max": 40
+  },
+  "card-editor.parts-field.remove": {
+    "text": "Remove",
+    "note": "Button that removes the moved parts and own layers of a module.",
+    "max": 14
+  },
+  "card-editor.parts-field.remove-moved-parts-and-own-layers": {
+    "text": "Remove moved parts and own layers",
+    "note": "Screen reader name of that Remove button.",
+    "max": 60
+  },
   "card-editor.picker-parts.close": {
     "text": "Close",
     "note": "Button in a picker window's title bar that closes the window.",

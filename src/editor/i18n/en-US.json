@@ -4703,6 +4703,22 @@
     "text": "YAML",
     "hash": "9b6e8abe"
   },
+  "card-editor.parts-field.change-them-in-the-design-studio": {
+    "text": "Change them in the Design studio.",
+    "hash": "efe0ca58"
+  },
+  "card-editor.parts-field.moved-parts-and-own-layers": {
+    "text": "Moved parts and own layers",
+    "hash": "9bc3b002"
+  },
+  "card-editor.parts-field.remove": {
+    "text": "Remove",
+    "hash": "c3812fc4"
+  },
+  "card-editor.parts-field.remove-moved-parts-and-own-layers": {
+    "text": "Remove moved parts and own layers",
+    "hash": "dba006a3"
+  },
   "card-editor.picker-parts.close": {
     "text": "Close",
     "hash": "7d9eb7ac"

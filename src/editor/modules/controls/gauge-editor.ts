@@ -13,6 +13,7 @@ import {
 import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { renderColorRangesField } from '../../components/color-ranges-field';
 import { entityFor, buildSyncContext } from '../base-editor';
+import { renderPartsField } from '../../components/parts-field';
 import { t } from '../../i18n';
 import { entityOption } from '../../entity-colour-field';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
@@ -114,6 +115,7 @@ export const gaugeEditor: ModuleEditor = {
             ${renderToggleField(t('card-editor.gauge-editor.value-in-range-colour'), !!c.value_range_color, (v) => onChange({ ...c, value_range_color: v || undefined }), 'value_range_color', syncCtx)}
           </div>
         </mc-ui-disclosure>
+        ${renderPartsField(c, onChange)}
         <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: CardModule) => onChange(next)}></mc-design-look-host>
       </div>
     `;

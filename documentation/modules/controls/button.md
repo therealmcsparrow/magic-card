@@ -61,6 +61,70 @@ With **Show the result of a tap** on, the button shows that it is busy and then 
 
 It works for actions that ask Home Assistant to do something, such as `toggle` and `perform-action`. Opening more info or another page has no result to show. When you switch something, the button waits until the entity really changes. When the entity does not exist, the button shows Failed. A second tap while the button is busy does nothing.
 
+## Parts and own layers
+
+`parts` moves, sizes, turns, hides or restyles a part of the button. `layers` adds your own text, icons, shapes and drawings over or behind it. You make them in the [Design studio](../../design-studio/README.md#move-size-and-turn-parts), or write them in YAML. Without these keys the button draws as usual. The card editor shows **Moved parts and own layers**, where you can remove both.
+
+Parts of a button: Icon (`icon`), text (`label`) and state (`state`).
+
+```yaml
+type: button
+entity: light.desk
+parts:
+  icon:
+    x: -20
+    scale: 1.4
+  label:
+    font_size: 18
+layers:
+  - kind: shape
+    shape: circle
+    x: 80
+    y: 8
+    w: 12
+    h: 20
+    color: entity
+    animate: pulse
+    when:
+      states: ["on"]
+```
+
+Places and sizes are percentages of the button, so a design keeps its proportions on a smaller or larger card.
+
+| Key in a part | Values |
+| --- | --- |
+| `x`, `y` | -100 to 100: how far it moves from its own place, in % of the width and height |
+| `scale` | 0.2 to 4 |
+| `rotate` | -180 to 180 degrees |
+| `hidden` | `true` or `false` |
+| `opacity` | 0 to 1 |
+| `color`, `background`, `border_color` | A colour, or `entity` for the colour of the entity |
+| `font_size`, `font_weight`, `letter_spacing` | 6 to 96, 100 to 900, -5 to 20 |
+| `font_family` | Up to four font names, 200 characters |
+| `border_width`, `radius`, `padding` | 0 to 12, 0 to 100, 0 to 40 |
+| `shadow` | `none`, `soft`, `strong` or `glow` |
+
+Which style keys have an effect depends on the part.
+
+| Key in a layer | Values |
+| --- | --- |
+| `kind` | `text`, `icon`, `shape` or `svg` (required) |
+| `id`, `name` | An id of lower-case letters, digits, `-` and `_` (40 at most), and the name in the studio's list |
+| `x`, `y` | Left and top edge, -100 to 200 (default 35) |
+| `w`, `h` | Width and height, 1 to 300 (default 30) |
+| `rotate`, `opacity`, `color` | As for a part |
+| `hidden`, `behind` | `true` hides the layer, or draws it behind the control |
+| `locked` | Only stops dragging in the studio |
+| `when` | `states` (up to 10, each up to 64 characters), `above`, `below`. Every rule you set must hold |
+| `animate`, `duration` | `pulse`, `spin`, `blink` or `float`, and 0.2 to 20 seconds for one round (default 2; blink takes at least 0.5) |
+| `text`, `show` | `text` layers: your text (80 characters), and `text`, `value`, `name` or `state` |
+| `font_size`, `font_weight`, `font_family` | `text` layers, as for a part |
+| `icon` | `icon` layers |
+| `shape`, `radius`, `border_width`, `border_color` | `shape` layers: `rect`, `circle` or `line` |
+| `svg` | `svg` layers: the drawing, at most 8 KiB, and 12 KiB for all drawings together |
+
+A module can have 20 layers. A value outside these limits, an unknown part and an unknown kind of layer are left out, and the rest is drawn.
+
 ## Saved looks
 
 **Saved looks** lists the button designs in [My designs](../../design-studio/README.md). Pick one to give this button its look. The button keeps its own entity, text, icon and actions. This needs Magic Card Utils.

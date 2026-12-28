@@ -74,6 +74,68 @@ With Segments, every range is drawn along the arc at its own place. The part up 
 
 In both, the filled part ends flat, exactly at the value. A part of the scale without a range uses the track colour, and the theme's primary colour once the value reaches it. Without any colour range the gauge draws as with One colour. Gradient needs a browser that supports `color-mix`. An older browser shows the range colours without the blend.
 
+## Parts and own layers
+
+`parts` moves, sizes, turns, hides or restyles a part of the gauge. `layers` adds your own text, icons, shapes and drawings over or behind it. You make them in the [Design studio](../../design-studio/README.md#move-size-and-turn-parts), or write them in YAML. Without these keys the gauge draws as usual. The card editor shows **Moved parts and own layers**, where you can remove both.
+
+Parts of a gauge: Arc (`arc`), colour ranges (`ranges`), tick marks (`ticks`), needle (`needle`), value (`value`), unit (`unit`), name (`name`) and limits (`limits`).
+
+```yaml
+type: gauge
+entity: sensor.outside_temperature
+parts:
+  needle:
+    color: "#ff8800"
+  name:
+    y: 10
+    font_size: 14
+layers:
+  - kind: icon
+    icon: mdi:fire
+    x: 42
+    y: 20
+    w: 16
+    h: 20
+    when:
+      above: 25
+```
+
+Places and sizes are percentages of the dial, so a design keeps its proportions on a smaller or larger card.
+
+| Key in a part | Values |
+| --- | --- |
+| `x`, `y` | -100 to 100: how far it moves from its own place, in % of the width and height |
+| `scale` | 0.2 to 4 |
+| `rotate` | -180 to 180 degrees |
+| `hidden` | `true` or `false` |
+| `opacity` | 0 to 1 |
+| `color`, `background`, `border_color` | A colour, or `entity` for the colour of the entity |
+| `font_size`, `font_weight`, `letter_spacing` | 6 to 96, 100 to 900, -5 to 20 |
+| `font_family` | Up to four font names, 200 characters |
+| `border_width`, `radius`, `padding` | 0 to 12, 0 to 100, 0 to 40 |
+| `shadow` | `none`, `soft`, `strong` or `glow` |
+
+Which style keys have an effect depends on the part.
+
+| Key in a layer | Values |
+| --- | --- |
+| `kind` | `text`, `icon`, `shape` or `svg` (required) |
+| `id`, `name` | An id of lower-case letters, digits, `-` and `_` (40 at most), and the name in the studio's list |
+| `x`, `y` | Left and top edge, -100 to 200 (default 35) |
+| `w`, `h` | Width and height, 1 to 300 (default 30) |
+| `rotate`, `opacity`, `color` | As for a part |
+| `hidden`, `behind` | `true` hides the layer, or draws it behind the control |
+| `locked` | Only stops dragging in the studio |
+| `when` | `states` (up to 10, each up to 64 characters), `above`, `below`. Every rule you set must hold |
+| `animate`, `duration` | `pulse`, `spin`, `blink` or `float`, and 0.2 to 20 seconds for one round (default 2; blink takes at least 0.5) |
+| `text`, `show` | `text` layers: your text (80 characters), and `text`, `value`, `name` or `state` |
+| `font_size`, `font_weight`, `font_family` | `text` layers, as for a part |
+| `icon` | `icon` layers |
+| `shape`, `radius`, `border_width`, `border_color` | `shape` layers: `rect`, `circle` or `line` |
+| `svg` | `svg` layers: the drawing, at most 8 KiB, and 12 KiB for all drawings together |
+
+A module can have 20 layers. A value outside these limits, an unknown part and an unknown kind of layer are left out, and the rest is drawn.
+
 ## Saved looks
 
 **Saved looks** lists the gauge designs in [My designs](../../design-studio/README.md). Pick one to give this gauge its look. The colour ranges are fitted to the Min and Max of this gauge, and its entity and dial settings stay. This needs Magic Card Utils.
