@@ -48,7 +48,7 @@ The colour follows Home Assistant's own state colours:
 
 ## In the editor
 
-On a module with an entity, colour fields have a palette button, "Use the entity's state color". Pressing it sets the value to `entity`. The field then shows a live swatch of the colour, the text "Entity color" and an Opacity field in `%` (empty is 100%). An opacity below 100 is stored as `entity N%`; 100 or empty is stored as `entity`. Pressing the button again clears the value. The stops of a gradient don't have the button.
+On a module with an entity, colour fields have a palette button, "Use the entity's state colour". Pressing it sets the value to `entity`. The field then shows a live swatch of the colour, the text "Entity colour" and an Opacity field in `%` (empty is 100%). An opacity below 100 is stored as `entity N%`; 100 or empty is stored as `entity`. Pressing the button again clears the value. The stops of a gradient don't have the button.
 
 The button is on the colour fields in the Design tab and on the module's own colour fields in the General tab. An entity that the module takes from the card or from the layout around it counts too.
 
