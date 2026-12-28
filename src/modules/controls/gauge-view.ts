@@ -7,31 +7,11 @@ import { safeColor } from '../../utils/safe-css';
 import { numericControl } from '../../utils/entity-control';
 import { stopControlEvent } from '../../utils/slider-track';
 import { currentRenderContext } from '../../services/render-context';
+import { ARCS, type Arc } from './gauge-arc';
 import { gaugeDial } from './gauge-dial';
 import { t } from '../../card/i18n';
 
 type SvgPart = TemplateResult | typeof nothing;
-
-/** The arc of one gauge style in a 100 wide viewBox: centre, radius, start angle and sweep in degrees (clockwise, 0 = east). */
-export interface Arc {
-  cx: number;
-  cy: number;
-  r: number;
-  a0: number;
-  sweep: number;
-  /** The track ends in round caps. */
-  round: boolean;
-  /** Needle length. */
-  hand: number;
-  /** Default font size of the value. */
-  font: number;
-}
-
-export const ARCS: Record<NonNullable<GaugeModuleConfig['gauge_style']>, Arc> = {
-  half: { cx: 50, cy: 55, r: 40, a0: 180, sweep: 180, round: true, hand: 40, font: 14 },
-  full: { cx: 50, cy: 50, r: 40, a0: -90, sweep: 360, round: false, hand: 30, font: 16 },
-  'three-quarter': { cx: 50, cy: 52, r: 40, a0: 135, sweep: 270, round: true, hand: 30, font: 16 },
-};
 
 /** Slices a gradient arc is drawn in. */
 const GRADIENT_SLICES = 36;

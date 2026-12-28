@@ -1,7 +1,6 @@
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
-import { angleToFraction } from '../../modules/controls/gauge-dial';
-import { ARCS, type Arc } from '../../modules/controls/gauge-view';
+import { angleToFraction, ARCS, type Arc } from '../../modules/controls/gauge-arc';
 import type { GaugeModuleConfig } from '../../types';
 import { CardPreview } from '../common/card-preview';
 import { t } from '../i18n';

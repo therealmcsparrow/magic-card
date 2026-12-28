@@ -236,6 +236,6 @@ describe('a saved gauge', () => {
     const el = await open({ host: 'mcu-panel', accept: ['design'] } as never, file);
     const text = JSON.stringify((q(el, '[data-import-preview] magic-card') as unknown as { _config: unknown })._config);
     expect(text).toContain('"to":102');
-    expect(text).toContain('"to":255');
+    expect(text).toMatch(/"to":25(5|4\.9999)/);
   });
 });

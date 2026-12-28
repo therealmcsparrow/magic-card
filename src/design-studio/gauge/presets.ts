@@ -1,4 +1,4 @@
-import { ARCS } from '../../modules/controls/gauge-view';
+import { ARCS } from '../../modules/controls/gauge-arc';
 import type { GaugeModuleConfig } from '../../types';
 import type { PartPreset } from '../common/fields';
 import { t } from '../i18n';

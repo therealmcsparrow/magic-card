@@ -5,18 +5,11 @@ import { formatControlValue, runServiceCall, snapValue, type NumericControl } fr
 import { formatEntityValue } from '../../utils/entity-value';
 import { clearPendingValue, controlKey, pendingValue, setPendingValue } from '../../utils/pending-value';
 import { createLive, type Live } from '../../slider-look/live';
-import { ARCS, drawGauge, drawingHeight, type Arc } from './gauge-view';
+import { ARCS, angleToFraction, type Arc } from './gauge-arc';
+import { drawGauge, drawingHeight } from './gauge-view';
 
 /** Pause after the last change before the value is sent (ms), so a few key presses are one call. */
 const SEND_MS = 300;
-
-/** Where a point of the drawing lies along the arc, 0 to 1. A point in the gap between the ends counts as the nearest end. */
-export function angleToFraction(arc: Pick<Arc, 'cx' | 'cy' | 'a0' | 'sweep'>, x: number, y: number): number {
-  const deg = (Math.atan2(y - arc.cy, x - arc.cx) * 180) / Math.PI;
-  const along = (((deg - arc.a0) % 360) + 360) % 360;
-  if (along <= arc.sweep) return along / arc.sweep;
-  return along - arc.sweep < 360 - along ? 1 : 0;
-}
 
 /** The value at a point of the drawing. */
 export function angleToValue(arc: Pick<Arc, 'cx' | 'cy' | 'a0' | 'sweep'>, x: number, y: number, limits: { min: number; max: number }): number {
