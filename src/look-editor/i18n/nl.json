@@ -979,6 +979,10 @@
     "text": "Je systeem heeft verminderde beweging aan, dus dit uiterlijk blijft stilstaan.",
     "hash": "244c5d4f"
   },
+  "look-editor.my-designs.my-designs": {
+    "text": "Mijn ontwerpen",
+    "hash": "60b1c470"
+  },
   "look-editor.my-sliders.could-not-open-name": {
     "text": "{name} kon niet worden geopend. Probeer het opnieuw.",
     "hash": "5a3d6959"

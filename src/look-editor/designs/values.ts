@@ -1,0 +1,156 @@
+import { ENTITY_PAINT_RE } from '../../contracts/entity-colour';
+import { BUTTON_VALUE_KEYS, GAUGE_VALUE_KEYS, type SavedDesignModule } from '../../contracts/mcu-library';
+import { parseLook } from '../../look-kit/parse-look';
+import { safeColor } from '../../utils/safe-css';
+import type { LeftOut } from '../slider/saved-values';
+
+// Which values a saved design of a button or gauge may hold. Used for a design that is saved, applied or read from a file, so
+// a value that is no plain setting (a template, an entity id) stops here. What passes, validate_design of Magic Card Utils
+// takes too. Plain code, no DOM.
+
+type Raw = Record<string, unknown>;
+type Check = (v: unknown) => boolean;
+export type { LeftOut };
+
+const hasOwn = (o: object, k: string): boolean => Object.prototype.hasOwnProperty.call(o, k);
+export const isObj = (v: unknown): v is Raw => typeof v === 'object' && v !== null && !Array.isArray(v);
+const num: Check = (v) => typeof v === 'number' && Number.isFinite(v);
+const within = (lo: number, hi: number): Check => (v) => num(v) && (v as number) >= lo && (v as number) <= hi;
+const bool: Check = (v) => typeof v === 'boolean';
+const oneOf = (all: string): Check => (v) => typeof v === 'string' && all.split(' ').includes(v);
+const icon: Check = (v) => typeof v === 'string' && /^[a-z0-9_-]+:[a-z0-9_.-]+$/i.test(v.trim());
+/** Longest colour looked at (safeColor's limit), checked before any pattern runs on the text. */
+const MAX_COLOUR_CHARS = 256;
+const plainColour: Check = (v) => typeof v === 'string' && v.length <= MAX_COLOUR_CHARS && !/[a-z_]\w*\.[a-z0-9_]/i.test(v) && safeColor(v) !== undefined;
+/** `entity` and `entity 40%` follow the entity of the card that uses the design; an entity id names one. */
+const colour: Check = (v) => {
+  if (plainColour(v)) return true;
+  const paint = typeof v === 'string' && v.length <= MAX_COLOUR_CHARS ? ENTITY_PAINT_RE.exec(v.trim()) : null;
+  return paint !== null && paint[1] === undefined;
+};
+/** The longest text a button shows in one state. */
+export const MAX_LABEL_CHARS = 80;
+/** Free text: no template, and no half of a character pair, which is no valid UTF-8. */
+const text: Check = (v) => typeof v === 'string' && v.length <= MAX_LABEL_CHARS && !/\{[{%#]|\p{Cs}/u.test(v);
+
+export const BUTTON_STATE_NAMES = ['off', 'on', 'unavailable', 'pressed', 'busy', 'done', 'failed'] as const;
+const STATE: Record<string, Check> = { icon, icon_color: colour, label: text };
+const FEEDBACK: Record<string, Check> = { enabled: bool, wait: within(1, 60), show: within(0.5, 10) };
+
+const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
+  button: { button_style: oneOf('default outline flat icon-only'), icon, icon_color: colour, use_entity_color: bool, show_state: bool },
+  gauge: {
+    gauge_style: oneOf('half full three-quarter'),
+    needle: bool,
+    needle_style: oneOf('line pointer dot'),
+    needle_color: colour,
+    track_color: colour,
+    range_style: oneOf('solid segments gradient'),
+    show_name: bool,
+    show_unit: bool,
+    show_min_max: bool,
+    ticks: within(0, 40),
+    thickness: within(2, 20),
+    size: within(40, 600),
+    value_size: within(6, 40),
+    value_range_color: bool,
+  },
+};
+const KEYS: Record<SavedDesignModule, readonly string[]> = { button: BUTTON_VALUE_KEYS, gauge: GAUGE_VALUE_KEYS };
+
+/** The design settings that may be shared, judged by the rules of the looks in the card picker; undefined when none is left. */
+export function sharedDesign(module: SavedDesignModule, raw: Raw, path: string, left: LeftOut[]): Raw | undefined {
+  const rest = { ...raw };
+  // an unusable value refuses the whole look: leave its setting out and judge the others again
+  while (Object.keys(rest).length) {
+    let source: string;
+    try {
+      source = JSON.stringify({ grammar: 1, modules: { [module]: { design: rest } } });
+    } catch {
+      break;
+    }
+    const got = parseLook(source);
+    const start = `/modules/${module}/design/`;
+    if (got.ok) {
+      for (const d of got.dropped) {
+        const at = d.path.slice(start.length).replace(/\//g, '.');
+        left.push({ path: `${path}.${at}`, key: at.split('.').filter((p) => !/^\d+$/.test(p)).pop() ?? at, unknown: true });
+      }
+      return (got.look.modules as Raw as Record<string, { design?: Raw }> | undefined)?.[module]?.design;
+    }
+    const key = got.path.startsWith(start) ? got.path.slice(start.length).split('/')[0].replace(/~1/g, '/').replace(/~0/g, '~') : '';
+    if (!hasOwn(rest, key)) {
+      // nothing readable is left, or all of it is too large
+      if (got.code !== 'empty') left.push({ path, key: 'design', unknown: false });
+      else for (const k of Object.keys(rest)) left.push({ path: `${path}.${k}`, key: k, unknown: true });
+      return undefined;
+    }
+    delete rest[key];
+    left.push({ path: `${path}.${key}`, key, unknown: false });
+  }
+  return undefined;
+}
+
+const defined = (v: Raw): [string, unknown][] => Object.entries(v).filter(([, x]) => x !== undefined);
+
+function pick(raw: Raw, checks: Record<string, Check>, path: string, left: LeftOut[]): Raw {
+  const out: Raw = {};
+  for (const [key, v] of defined(raw)) {
+    const known = hasOwn(checks, key);
+    if (known && checks[key](v)) out[key] = v;
+    else left.push({ path: `${path}${key}`, key, unknown: !known });
+  }
+  return out;
+}
+
+function states(module: SavedDesignModule, raw: Raw, left: LeftOut[]): Raw {
+  const out: Raw = {};
+  for (const [name, v] of defined(raw)) {
+    const path = `states.${name}`;
+    if (!(BUTTON_STATE_NAMES as readonly string[]).includes(name) || !isObj(v)) {
+      left.push({ path, key: name, unknown: isObj(v) });
+      continue;
+    }
+    const { design, ...rest } = v;
+    const look = pick(rest, STATE, `${path}.`, left);
+    if (isObj(design)) {
+      const d = sharedDesign(module, design, `${path}.design`, left);
+      if (d) look.design = d;
+    } else if (design !== undefined) left.push({ path: `${path}.design`, key: 'design', unknown: false });
+    if (Object.keys(look).length) out[name] = look;
+  }
+  return out;
+}
+
+/** The usable colour ranges; one without an end is not usable, because only a card knows where it stops. */
+function ranges(raw: unknown[], left: LeftOut[]): Raw[] {
+  const out: Raw[] = [];
+  raw.forEach((r, i) => {
+    if (isObj(r) && num(r.from) && num(r.to) && colour(r.color) && Object.keys(r).length === 3) out.push({ from: r.from, to: r.to, color: r.color });
+    else left.push({ path: `severity.${i}`, key: 'severity', unknown: false });
+  });
+  return out;
+}
+
+/** A new object with the settings of `raw` a saved design of this module may hold; `left` gets the rest. Never throws. */
+export function designValues(module: SavedDesignModule, raw: unknown, left: LeftOut[] = []): Raw {
+  const out: Raw = {};
+  for (const [key, v] of isObj(raw) ? defined(raw) : []) {
+    if (!KEYS[module].includes(key)) left.push({ path: key, key, unknown: true });
+    else if (key === 'design' && isObj(v)) {
+      const d = sharedDesign(module, v, 'design', left);
+      if (d) out.design = d;
+    } else if (key === 'states' && isObj(v)) {
+      const s = states(module, v, left);
+      if (Object.keys(s).length) out.states = s;
+    } else if (key === 'feedback' && isObj(v)) {
+      const f = pick(v, FEEDBACK, 'feedback.', left);
+      if (Object.keys(f).length) out.feedback = f;
+    } else if (key === 'severity' && Array.isArray(v)) {
+      const r = ranges(v, left);
+      if (r.length) out.severity = r;
+    } else if (hasOwn(VALUES[module], key) && VALUES[module][key](v)) out[key] = v;
+    else left.push({ path: key, key, unknown: false });
+  }
+  return out;
+}

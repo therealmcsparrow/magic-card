@@ -1309,6 +1309,11 @@
     "note": "Notice in the slider look editor when the device asks for reduced motion. Explains why the preview does not animate.",
     "max": 100
   },
+  "look-editor.my-designs.my-designs": {
+    "text": "My designs",
+    "note": "Heading above the saved designs of a button or gauge that the user kept under a name in Magic Card Utils. Plural noun.",
+    "max": 25
+  },
   "look-editor.my-sliders.could-not-open-name": {
     "text": "Could not open {name}. Try again.",
     "note": "Toast when a saved slider could not be fetched; nothing was changed. {name} is the saved slider's name, as the user typed it.",

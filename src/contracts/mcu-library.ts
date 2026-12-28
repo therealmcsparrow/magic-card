@@ -3,13 +3,15 @@ import type { DrawingPart, SliderDrawings } from './slider-drawings';
 import type { SliderLookConfig } from './slider-look';
 import type { ThemeDoc } from './theme-editor';
 
-/** Contract: Magic Card Utils library of saved icons, shapes, theme presets and sliders. Version 1.6.0. Mirrors magic-card-utils
+/** Contract: Magic Card Utils library of saved icons, shapes, theme presets, sliders and designs. Version 1.7.0. Mirrors magic-card-utils
  * custom_components/magic_card_utils/library_contract.py (same version). */
 
-export const MCU_LIBRARY_CONTRACT_VERSION = '1.6.0';
-export const MCU_LIBRARY_CONTRACT_REVISION = 5;
+export const MCU_LIBRARY_CONTRACT_VERSION = '1.7.0';
+export const MCU_LIBRARY_CONTRACT_REVISION = 6;
 /** Lowest contractRevision of <mc-library-view> that lists saved sliders. The Magic Card Utils panel compares it before it shows its Sliders list. */
 export const SLIDERS_MIN_CONTRACT_REVISION = 9;
+/** Lowest contractRevision of <mc-library-view> that lists saved designs of buttons and gauges. */
+export const DESIGNS_MIN_CONTRACT_REVISION = 10;
 export const PROVIDER_API_VERSION = 1;
 export const ICON_PREFIX = 'mcu';
 export const LIBRARY_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
@@ -28,6 +30,9 @@ export const MAX_SLIDERS = 100;
 export const SLIDER_MAX_BYTES = 48 * 1024;
 /** The drawings of one saved slider together, UTF-8. */
 export const SLIDER_DRAWINGS_MAX_BYTES = 32 * 1024;
+export const MAX_DESIGNS = 100;
+/** Compact JSON of one saved design, UTF-8, without created_at and updated_at. */
+export const DESIGN_MAX_BYTES = 16 * 1024;
 /** The settings a saved slider keeps in `values`: the look and the colours. What belongs to the card where the slider is
  * used stays out: entity, range, direction, live, stops, snap and tick_every. */
 export const SLIDER_VALUE_KEYS = [
@@ -92,10 +97,14 @@ export const CMD = {
   slidersGet: 'magic_card_utils/sliders_get',
   slidersSave: 'magic_card_utils/sliders_save',
   slidersDelete: 'magic_card_utils/sliders_delete',
+  designsList: 'magic_card_utils/designs_list',
+  designsGet: 'magic_card_utils/designs_get',
+  designsSave: 'magic_card_utils/designs_save',
+  designsDelete: 'magic_card_utils/designs_delete',
   subscribe: 'magic_card_utils/subscribe_library',
 } as const;
 
-/** Optional credit and text, on icons, shapes, theme presets and sliders. */
+/** Optional credit and text, on icons, shapes, theme presets, sliders and designs. */
 export interface ItemMeta {
   author?: string;
   description?: string;
@@ -177,6 +186,13 @@ export interface SliderSummary extends Omit<SavedSlider, 'drawings'> {
   parts: DrawingPart[];
 }
 
+/** The settings of a button or gauge that make up its look. */
+export const BUTTON_VALUE_KEYS = ['button_style', 'icon', 'icon_color', 'use_entity_color', 'show_state', 'design', 'states', 'feedback'] as const;
+export const GAUGE_VALUE_KEYS = [
+  'gauge_style', 'needle', 'needle_style', 'needle_color', 'track_color', 'range_style', 'show_name', 'show_unit',
+  'show_min_max', 'ticks', 'thickness', 'size', 'value_size', 'value_range_color', 'severity', 'design',
+] as const;
+
 /** The modules whose look is saved as a design. A slider has a store of its own. */
 export type SavedDesignModule = 'button' | 'gauge';
 
@@ -196,13 +212,14 @@ export interface SavedDesign extends SavedDesignInput {
   updated_at: string;
 }
 
-export type LibraryKind = 'icons' | 'shapes' | 'theme_presets' | 'sliders';
+export type LibraryKind = 'icons' | 'shapes' | 'theme_presets' | 'sliders' | 'designs';
 
 export type LibraryEvent =
   | { action: 'saved'; kind: 'icons'; icon: IconSummary }
   | { action: 'saved'; kind: 'shapes'; shape: SavedShape }
   | { action: 'saved'; kind: 'theme_presets'; theme_preset: SavedThemePreset }
   | { action: 'saved'; kind: 'sliders'; slider: SliderSummary }
+  | { action: 'saved'; kind: 'designs'; design: SavedDesign }
   | { action: 'deleted'; kind: LibraryKind; id: string };
 
 export type LibraryErrorCode = 'invalid_format' | 'not_found' | 'conflict' | 'library_full' | 'not_loaded' | 'save_failed' | 'unauthorized';

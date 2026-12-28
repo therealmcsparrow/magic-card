@@ -23,7 +23,7 @@ const COLOUR_RE = /^(?:#[0-9a-f]{3,8}|[a-z]{3,20}|(?:rgb|hsl)a?\([0-9\s.,%/]{1,4
 const SWATCH_KEYS = ['primary-color', 'accent-color', 'card-background-color', 'primary-text-color', 'secondary-text-color'];
 const cards = new WeakMap<TransferItem, Node>();
 
-/** The made-up light that moves a slider in its preview. */
+/** The made-up light behind a slider, button or gauge in its preview. */
 const SLIDER_LIGHT = { entity_id: 'light.magic_card_preview', state: 'on', attributes: { brightness: 153, supported_color_modes: ['rgb'], color_mode: 'rgb', rgb_color: [255, 170, 60] } };
 
 /** A card with one module and nothing around it. */
@@ -32,6 +32,10 @@ const cardWith = (module: object, rest?: object): object => ({ type: 'custom:mag
 /** The card that shows an item. The drawings of a slider come as they are read, because the neutral pattern would replace a gradient inside them; the card draws only usable ones, as pictures. */
 function cardFor(kind: TransferKind, item: TransferItem, safe: unknown): unknown {
   if (kind === 'shape') return cardWith({ type: 'text', text: item.name }, { shape: 'custom', shape_options: safe });
+  if (kind === 'design') {
+    const { module, values } = safe as TransferDataByKind['design'];
+    return cardWith({ ...values, type: module, entity: SLIDER_LIGHT.entity_id, ...(module === 'gauge' ? { attribute: 'brightness', max: 255 } : { label: item.name }) });
+  }
   if (kind !== 'slider') return safe;
   const drawings = (item.data as TransferDataByKind['slider']).drawings;
   return cardWith({ ...(safe as TransferDataByKind['slider']).values, ...(drawings ? { drawings } : {}), type: 'slider', entity: SLIDER_LIGHT.entity_id });
@@ -49,7 +53,7 @@ function realCard(kind: TransferKind, item: TransferItem, safe: unknown, demo: R
   let node = cards.get(item);
   if (!node) {
     const el = document.createElement('magic-card') as HTMLElement & { setConfig(c: unknown): void; hass: unknown };
-    const states = Object.fromEntries([...Object.values(demo), ...(kind === 'slider' ? [SLIDER_LIGHT] : [])].map((d) => [d.entity_id, { ...d, context: { id: '' }, last_changed: '', last_updated: '' }]));
+    const states = Object.fromEntries([...Object.values(demo), ...(kind === 'slider' || kind === 'design' ? [SLIDER_LIGHT] : [])].map((d) => [d.entity_id, { ...d, context: { id: '' }, last_changed: '', last_updated: '' }]));
     try {
       el.setConfig(cardFor(kind, item, safe));
     } catch {
@@ -80,7 +84,7 @@ export function importPreview(kind: TransferKind, items: readonly TransferItem[]
     ${items.map((i) => {
       const safe = previewSafe(kind, i.data as never);
       const src = picture(kind, safe);
-      const card = kind === 'card' || kind === 'shape' || kind === 'slider' ? realCard(kind, i, safe, states) : undefined;
+      const card = kind === 'card' || kind === 'shape' || kind === 'slider' || kind === 'design' ? realCard(kind, i, safe, states) : undefined;
       const icon = kind === 'icon' ? pathIcon(safe) : undefined;
       const swatch = kind === 'theme' && !wallTablet ? swatches(safe as ThemeDoc) : undefined;
       const stripes = html`<div aria-hidden="true" style=${`width:56px;height:56px;border-radius:8px;background:${NEUTRAL_PATTERN}`}></div>`;

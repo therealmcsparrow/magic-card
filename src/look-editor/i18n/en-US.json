@@ -979,6 +979,10 @@
     "text": "Your system has reduced motion on, so this look stays still.",
     "hash": "244c5d4f"
   },
+  "look-editor.my-designs.my-designs": {
+    "text": "My designs",
+    "hash": "60b1c470"
+  },
   "look-editor.my-sliders.could-not-open-name": {
     "text": "Could not open {name}. Try again.",
     "hash": "5a3d6959"
