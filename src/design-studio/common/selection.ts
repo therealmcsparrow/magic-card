@@ -720,27 +720,27 @@ export const selectionStyles = css`
     outline: 2px solid var(--primary-color);
   }
   .sel-corner[data-corner='nw'] {
-    left: 0;
+    left: 0 /* physical */;
     top: 0;
     cursor: nwse-resize;
   }
   .sel-corner[data-corner='ne'] {
-    left: 100%;
+    left: 100% /* physical */;
     top: 0;
     cursor: nesw-resize;
   }
   .sel-corner[data-corner='se'] {
-    left: 100%;
+    left: 100% /* physical */;
     top: 100%;
     cursor: nwse-resize;
   }
   .sel-corner[data-corner='sw'] {
-    left: 0;
+    left: 0 /* physical */;
     top: 100%;
     cursor: nesw-resize;
   }
   .sel-turn {
-    left: 50%;
+    left: 50% /* physical */;
     top: -28px;
     cursor: grab;
   }
@@ -748,7 +748,7 @@ export const selectionStyles = css`
     border-radius: 50%;
   }
   .sel-grip {
-    left: 50%;
+    left: 50% /* physical */;
     top: calc(100% + 28px);
   }
   .sel-radius {
@@ -781,8 +781,7 @@ export const selectionStyles = css`
     border-inline-start-width: 1px;
   }
   .sel-guide-y {
-    left: -16px;
-    right: -16px;
+    inset-inline: -16px;
     border-block-start-width: 1px;
   }
   @media (pointer: coarse) {

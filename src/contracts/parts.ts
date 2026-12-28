@@ -1,18 +1,14 @@
 /**
- * Contract: the parts and own layers of a slider, button or gauge. Version 1.0.0.
- *
- * `parts` moves, turns, sizes, hides or styles a part the module draws itself; `layers` adds text, icons, shapes and
- * drawings over or behind it. Both are optional: a module without them draws as it always did and loads nothing.
- *
- * - Places and sizes are a percentage of the box of the control: the button, the dial of the gauge or the slider. So a
- *   design keeps its proportions on a control of another size.
- * - Only the drawing changes. Reading order, focus order and the touch areas stay, and a layer never catches a tap and is
- *   hidden from screen readers.
- * - A value outside its limits, an unknown part and an unknown kind of layer are left out; the rest is drawn.
- * - Magic Card Utils checks saved designs by the same rules (library.py). Change both together.
+ * Contract: the parts and own layers of a slider, button or gauge. Magic Card Utils checks saved designs by the same rules (library.py).
  */
 export { hasParts } from './parts.needs';
 
+/**
+ * `parts` changes a part the module draws itself; `layers` adds drawings of its own. A module without them loads nothing.
+ * Places and sizes are a percentage of the box of the control, so a design keeps its proportions at another size.
+ * Reading order, focus order and touch areas stay; a layer never catches a tap and is hidden from screen readers.
+ * A value outside its limits, an unknown part or an unknown kind of layer is left out; the rest is drawn.
+ */
 export const PARTS_CONTRACT_VERSION = '1.0.0';
 
 export type PartsModule = 'button' | 'gauge' | 'slider';

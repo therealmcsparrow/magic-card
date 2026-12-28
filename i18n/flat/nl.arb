@@ -18781,6 +18781,34 @@
     "x-max-length": 10,
     "x-source-hash": "9b6e8abe"
   },
+  "card-editor.parts-field.change-them-in-the-design-studio": "Aanpassen doe je in de Ontwerpstudio.",
+  "@card-editor.parts-field.change-them-in-the-design-studio": {
+    "description": "Hint under the line about moved parts and own layers in the card editor. Design studio is the name of the screen where they are edited. Max 60 characters.",
+    "source_text": "Change them in the Design studio.",
+    "x-max-length": 60,
+    "x-source-hash": "efe0ca58"
+  },
+  "card-editor.parts-field.moved-parts-and-own-layers": "Verplaatste onderdelen en eigen lagen",
+  "@card-editor.parts-field.moved-parts-and-own-layers": {
+    "description": "Heading in the button, gauge and slider editor when the module has parts that were moved or restyled, or layers the user added. Max 40 characters.",
+    "source_text": "Moved parts and own layers",
+    "x-max-length": 40,
+    "x-source-hash": "9bc3b002"
+  },
+  "card-editor.parts-field.remove": "Verwijderen",
+  "@card-editor.parts-field.remove": {
+    "description": "Button that removes the moved parts and own layers of a module. Max 14 characters.",
+    "source_text": "Remove",
+    "x-max-length": 14,
+    "x-source-hash": "c3812fc4"
+  },
+  "card-editor.parts-field.remove-moved-parts-and-own-layers": "Verplaatste onderdelen en eigen lagen verwijderen",
+  "@card-editor.parts-field.remove-moved-parts-and-own-layers": {
+    "description": "Screen reader name of that Remove button. Max 60 characters.",
+    "source_text": "Remove moved parts and own layers",
+    "x-max-length": 60,
+    "x-source-hash": "dba006a3"
+  },
   "card-editor.picker-parts.close": "Sluiten",
   "@card-editor.picker-parts.close": {
     "description": "Button in a picker window's title bar that closes the window. Max 10 characters.",
@@ -24011,13 +24039,6 @@
     "x-max-length": 24,
     "x-source-hash": "7e744141"
   },
-  "design-studio.button.try-it": "Probeer het",
-  "@design-studio.button.try-it": {
-    "description": "Heading above a button that can be pressed in the preview. Max 24 characters.",
-    "source_text": "Try it",
-    "x-max-length": 24,
-    "x-source-hash": "fe695111"
-  },
   "design-studio.button.try-it-without-results": "Bezig, Klaar en Mislukt verschijnen hier zodra \"Resultaat van een tik tonen\" aanstaat.",
   "@design-studio.button.try-it-without-results": {
     "description": "Hint below the sample button while the results are off. Max 110 characters.",
@@ -24735,6 +24756,713 @@
     "x-max-length": 24,
     "x-source-hash": "6487036b"
   },
+  "design-studio.parts.add-drawing": "Tekening toevoegen",
+  "@design-studio.parts.add-drawing": {
+    "description": "Button that adds an own SVG layer. Max 24 characters.",
+    "source_text": "Add drawing",
+    "x-max-length": 24,
+    "x-source-hash": "05ea464a"
+  },
+  "design-studio.parts.add-icon": "Pictogram toevoegen",
+  "@design-studio.parts.add-icon": {
+    "description": "Button that adds an own icon layer. Max 24 characters.",
+    "source_text": "Add icon",
+    "x-max-length": 24,
+    "x-source-hash": "ac9dfbff"
+  },
+  "design-studio.parts.add-shape": "Vorm toevoegen",
+  "@design-studio.parts.add-shape": {
+    "description": "Button that adds an own shape layer. Max 24 characters.",
+    "source_text": "Add shape",
+    "x-max-length": 24,
+    "x-source-hash": "c04644da"
+  },
+  "design-studio.parts.add-text": "Tekst toevoegen",
+  "@design-studio.parts.add-text": {
+    "description": "Button that adds an own text layer. Max 24 characters.",
+    "source_text": "Add text",
+    "x-max-length": 24,
+    "x-source-hash": "1b4d1003"
+  },
+  "design-studio.parts.added": "{name} toegevoegd",
+  "@design-studio.parts.added": {
+    "description": "Read out after a layer is added. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "{name} added",
+    "x-max-length": 60,
+    "x-source-hash": "17ac53fd"
+  },
+  "design-studio.parts.all-settings": "Alle instellingen",
+  "@design-studio.parts.all-settings": {
+    "description": "Button back from the settings of one part to all settings. Max 30 characters.",
+    "source_text": "All settings",
+    "x-max-length": 30,
+    "x-source-hash": "04d2e8f9"
+  },
+  "design-studio.parts.animate-blink": "Knipperen",
+  "@design-studio.parts.animate-blink": {
+    "description": "Choice of animation of a layer. Max 20 characters.",
+    "source_text": "Blink",
+    "x-max-length": 20,
+    "x-source-hash": "a37430e2"
+  },
+  "design-studio.parts.animate-float": "Zweven",
+  "@design-studio.parts.animate-float": {
+    "description": "Choice of animation of a layer. Max 20 characters.",
+    "source_text": "Float",
+    "x-max-length": 20,
+    "x-source-hash": "1a693c00"
+  },
+  "design-studio.parts.animate-none": "Geen",
+  "@design-studio.parts.animate-none": {
+    "description": "Choice of animation of a layer: it does not move. Max 20 characters.",
+    "source_text": "None",
+    "x-max-length": 20,
+    "x-source-hash": "dc937b59"
+  },
+  "design-studio.parts.animate-pulse": "Pulseren",
+  "@design-studio.parts.animate-pulse": {
+    "description": "Choice of animation of a layer. Max 20 characters.",
+    "source_text": "Pulse",
+    "x-max-length": 20,
+    "x-source-hash": "f7a403c6"
+  },
+  "design-studio.parts.animate-spin": "Draaien",
+  "@design-studio.parts.animate-spin": {
+    "description": "Choice of animation of a layer. Max 20 characters.",
+    "source_text": "Spin",
+    "x-max-length": 20,
+    "x-source-hash": "b9e96ae5"
+  },
+  "design-studio.parts.animation": "Animatie",
+  "@design-studio.parts.animation": {
+    "description": "Label of the animation of a layer. Max 30 characters.",
+    "source_text": "Animation",
+    "x-max-length": 30,
+    "x-source-hash": "1dd10f24"
+  },
+  "design-studio.parts.background": "Achtergrond",
+  "@design-studio.parts.background": {
+    "description": "Label of the background colour of a part. Max 30 characters.",
+    "source_text": "Background",
+    "x-max-length": 30,
+    "x-source-hash": "ea2b8a87"
+  },
+  "design-studio.parts.behind": "Achter de bediening",
+  "@design-studio.parts.behind": {
+    "description": "Heading of the layers drawn under the control. Max 40 characters.",
+    "source_text": "Behind the control",
+    "x-max-length": 40,
+    "x-source-hash": "24a5f5f1"
+  },
+  "design-studio.parts.behind-control": "Achter de bediening tekenen",
+  "@design-studio.parts.behind-control": {
+    "description": "Switch of a layer. Max 40 characters.",
+    "source_text": "Draw behind the control",
+    "x-max-length": 40,
+    "x-source-hash": "9e75ecb5"
+  },
+  "design-studio.parts.border-colour": "Randkleur",
+  "@design-studio.parts.border-colour": {
+    "description": "Label of a colour. Max 30 characters.",
+    "source_text": "Border colour",
+    "x-max-length": 30,
+    "x-source-hash": "6c9e0b99"
+  },
+  "design-studio.parts.border-width": "Randbreedte",
+  "@design-studio.parts.border-width": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Border width",
+    "x-max-length": 30,
+    "x-source-hash": "182ee0a2"
+  },
+  "design-studio.parts.colour": "Kleur",
+  "@design-studio.parts.colour": {
+    "description": "Label of a colour. Max 30 characters.",
+    "source_text": "Colour",
+    "x-max-length": 30,
+    "x-source-hash": "3a9dfa58"
+  },
+  "design-studio.parts.control": "De bediening",
+  "@design-studio.parts.control": {
+    "description": "Heading of the parts that the module itself draws. Max 30 characters.",
+    "source_text": "The control",
+    "x-max-length": 30,
+    "x-source-hash": "2f5d6d4c"
+  },
+  "design-studio.parts.copied": "{name} gekopieerd",
+  "@design-studio.parts.copied": {
+    "description": "Read out after a layer is copied. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "{name} copied",
+    "x-max-length": 60,
+    "x-source-hash": "ce848b4a"
+  },
+  "design-studio.parts.copy": "{name} kopiëren",
+  "@design-studio.parts.copy": {
+    "description": "Label of an icon button. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "Copy {name}",
+    "x-max-length": 60,
+    "x-source-hash": "2cbe9c9f"
+  },
+  "design-studio.parts.delete": "{name} verwijderen",
+  "@design-studio.parts.delete": {
+    "description": "Label of an icon button. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "Delete {name}",
+    "x-max-length": 60,
+    "x-source-hash": "3cf8146e"
+  },
+  "design-studio.parts.deleted": "{name} verwijderd",
+  "@design-studio.parts.deleted": {
+    "description": "Read out after a layer is deleted. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "{name} deleted",
+    "x-max-length": 60,
+    "x-source-hash": "5c4c48b5"
+  },
+  "design-studio.parts.down": "{name} omlaag",
+  "@design-studio.parts.down": {
+    "description": "Label of an icon button: towards the back. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "Move {name} down",
+    "x-max-length": 60,
+    "x-source-hash": "1e946888"
+  },
+  "design-studio.parts.drawing-code": "SVG-code",
+  "@design-studio.parts.drawing-code": {
+    "description": "Label of the text box with the code of an own drawing. Max 30 characters.",
+    "source_text": "SVG code",
+    "x-max-length": 30,
+    "x-source-hash": "c9f6746a"
+  },
+  "design-studio.parts.drawing-code-help": "Plak een SVG van hooguit {max} KiB. Scripts en links worden verwijderd.",
+  "@design-studio.parts.drawing-code-help": {
+    "description": "Help under the SVG code. {max}: A number. Max 100 characters.",
+    "source_text": "Paste an SVG of at most {max} KiB. Scripts and links are removed.",
+    "x-max-length": 100,
+    "x-source-hash": "3dc8a831"
+  },
+  "design-studio.parts.drawing-file": "Uit een bestand",
+  "@design-studio.parts.drawing-file": {
+    "description": "Button that reads an SVG file. Max 24 characters.",
+    "source_text": "From a file",
+    "x-max-length": 24,
+    "x-source-hash": "28c7d509"
+  },
+  "design-studio.parts.drawing-too-large": "Deze tekening is te groot. Eén tekening mag {max} KiB zijn.",
+  "@design-studio.parts.drawing-too-large": {
+    "description": "Refusal of an SVG. {max} is a number. {max}: A number. Max 100 characters.",
+    "source_text": "This drawing is too large. One drawing can be {max} KiB.",
+    "x-max-length": 100,
+    "x-source-hash": "8e782edf"
+  },
+  "design-studio.parts.drawings-too-large": "De tekeningen van de lagen mogen samen {max} KiB zijn.",
+  "@design-studio.parts.drawings-too-large": {
+    "description": "Refusal of an SVG. {max} is a number. {max}: A number. Max 100 characters.",
+    "source_text": "The drawings of the layers together can be {max} KiB.",
+    "x-max-length": 100,
+    "x-source-hash": "1fc5450b"
+  },
+  "design-studio.parts.duration": "Duur (seconden)",
+  "@design-studio.parts.duration": {
+    "description": "Label of the time of one round of an animation. Max 30 characters.",
+    "source_text": "Duration (seconds)",
+    "x-max-length": 30,
+    "x-source-hash": "e4a69a7c"
+  },
+  "design-studio.parts.edit": "Bewerken",
+  "@design-studio.parts.edit": {
+    "description": "Choice: the pointer selects and drags parts in the preview. Max 20 characters.",
+    "source_text": "Edit",
+    "x-max-length": 20,
+    "x-source-hash": "464c4ffd"
+  },
+  "design-studio.parts.font": "Lettertype",
+  "@design-studio.parts.font": {
+    "description": "Label of the font. Max 30 characters.",
+    "source_text": "Font",
+    "x-max-length": 30,
+    "x-source-hash": "64d0b3ad"
+  },
+  "design-studio.parts.font-size": "Tekstgrootte",
+  "@design-studio.parts.font-size": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Text size",
+    "x-max-length": 30,
+    "x-source-hash": "d68761cc"
+  },
+  "design-studio.parts.font-weight": "Dikte",
+  "@design-studio.parts.font-weight": {
+    "description": "Label of the weight of the text. Max 30 characters.",
+    "source_text": "Weight",
+    "x-max-length": 30,
+    "x-source-hash": "81d27ef6"
+  },
+  "design-studio.parts.height": "Hoogte",
+  "@design-studio.parts.height": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Height",
+    "x-max-length": 30,
+    "x-source-hash": "bfe2eca4"
+  },
+  "design-studio.parts.hide": "{name} verbergen",
+  "@design-studio.parts.hide": {
+    "description": "Label of a switch button with an eye. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "Hide {name}",
+    "x-max-length": 60,
+    "x-source-hash": "9d8adcdc"
+  },
+  "design-studio.parts.icon": "Pictogram",
+  "@design-studio.parts.icon": {
+    "description": "Label of the icon of a layer. Max 30 characters.",
+    "source_text": "Icon",
+    "x-max-length": 30,
+    "x-source-hash": "a35abcd6"
+  },
+  "design-studio.parts.icon-is-off": "Het pictogram staat uit.",
+  "@design-studio.parts.icon-is-off": {
+    "description": "Why a part is not drawn. Max 80 characters.",
+    "source_text": "The icon is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "b915490d"
+  },
+  "design-studio.parts.layer-name": "Naam",
+  "@design-studio.parts.layer-name": {
+    "description": "Label of the name of a layer. Max 30 characters.",
+    "source_text": "Name",
+    "x-max-length": 30,
+    "x-source-hash": "dcd1d522"
+  },
+  "design-studio.parts.layers-full": "Een ontwerp kan {max} eigen lagen hebben.",
+  "@design-studio.parts.layers-full": {
+    "description": "Shown when no layer can be added. {max} is a number. {max}: A number. Max 80 characters.",
+    "source_text": "A design can have {max} own layers.",
+    "x-max-length": 80,
+    "x-source-hash": "bae4d392"
+  },
+  "design-studio.parts.letter-spacing": "Letterafstand",
+  "@design-studio.parts.letter-spacing": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Letter spacing",
+    "x-max-length": 30,
+    "x-source-hash": "4b2eb7f7"
+  },
+  "design-studio.parts.limits-are-off": "De grenzen staan uit.",
+  "@design-studio.parts.limits-are-off": {
+    "description": "Why a part is not drawn. Max 80 characters.",
+    "source_text": "The limits are switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "2dbe7932"
+  },
+  "design-studio.parts.lock": "{name} vergrendelen",
+  "@design-studio.parts.lock": {
+    "description": "Label of a switch button with a lock. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "Lock {name}",
+    "x-max-length": 60,
+    "x-source-hash": "d8f71586"
+  },
+  "design-studio.parts.move-x": "Horizontaal verschuiven",
+  "@design-studio.parts.move-x": {
+    "description": "Label of a number: how far a part is moved sideways. Max 30 characters.",
+    "source_text": "Move across",
+    "x-max-length": 30,
+    "x-source-hash": "229fe159"
+  },
+  "design-studio.parts.move-y": "Verticaal verschuiven",
+  "@design-studio.parts.move-y": {
+    "description": "Label of a number: how far a part is moved downwards. Max 30 characters.",
+    "source_text": "Move down",
+    "x-max-length": 30,
+    "x-source-hash": "40bb50da"
+  },
+  "design-studio.parts.moved-behind": "{name} staat nu achter de bediening",
+  "@design-studio.parts.moved-behind": {
+    "description": "Read out after a layer is moved. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "{name} is now behind the control",
+    "x-max-length": 80,
+    "x-source-hash": "3726c7bc"
+  },
+  "design-studio.parts.moved-down": "{name} omlaag verplaatst",
+  "@design-studio.parts.moved-down": {
+    "description": "Read out after a layer is moved. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "{name} moved down",
+    "x-max-length": 60,
+    "x-source-hash": "ae667b05"
+  },
+  "design-studio.parts.moved-up": "{name} omhoog verplaatst",
+  "@design-studio.parts.moved-up": {
+    "description": "Read out after a layer is moved. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "{name} moved up",
+    "x-max-length": 60,
+    "x-source-hash": "568157cf"
+  },
+  "design-studio.parts.name-is-off": "De naam staat uit.",
+  "@design-studio.parts.name-is-off": {
+    "description": "Why a part is not drawn. Max 80 characters.",
+    "source_text": "The name is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "07c168df"
+  },
+  "design-studio.parts.needle-is-off": "De wijzer staat uit.",
+  "@design-studio.parts.needle-is-off": {
+    "description": "Why a part is not drawn. Max 80 characters.",
+    "source_text": "The needle is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "a36db0e6"
+  },
+  "design-studio.parts.no-handle": "Deze stijl heeft geen knop.",
+  "@design-studio.parts.no-handle": {
+    "description": "Why a part of a slider is not drawn. Max 80 characters.",
+    "source_text": "This look has no handle.",
+    "x-max-length": 80,
+    "x-source-hash": "b5e9187d"
+  },
+  "design-studio.parts.no-limits-on-full": "Een volle cirkel heeft geen grenzen.",
+  "@design-studio.parts.no-limits-on-full": {
+    "description": "Why a part of a gauge is not drawn. Max 80 characters.",
+    "source_text": "A full circle has no limits.",
+    "x-max-length": 80,
+    "x-source-hash": "1f05ad78"
+  },
+  "design-studio.parts.no-ranges": "Er zijn nog geen gekleurde bereiken.",
+  "@design-studio.parts.no-ranges": {
+    "description": "Why a part of a gauge is not drawn. Max 80 characters.",
+    "source_text": "There are no coloured ranges yet.",
+    "x-max-length": 80,
+    "x-source-hash": "ccf10e83"
+  },
+  "design-studio.parts.no-text-in-icon-only": "De stijl met alleen een pictogram heeft geen tekst.",
+  "@design-studio.parts.no-text-in-icon-only": {
+    "description": "Why a part of a button is not drawn. Max 80 characters.",
+    "source_text": "The icon-only style has no text.",
+    "x-max-length": 80,
+    "x-source-hash": "4dd207a0"
+  },
+  "design-studio.parts.no-ticks": "Er zijn nog geen streepjes.",
+  "@design-studio.parts.no-ticks": {
+    "description": "Why a part is not drawn. Max 80 characters.",
+    "source_text": "There are no ticks yet.",
+    "x-max-length": 80,
+    "x-source-hash": "b351c05f"
+  },
+  "design-studio.parts.numbered": "{name} {n}",
+  "@design-studio.parts.numbered": {
+    "description": "Name of one of several layers of the same kind. {n}: A number that tells layers of one kind apart. {name}: The name of the part or layer. Max 40 characters.",
+    "source_text": "{name} {n}",
+    "x-max-length": 40,
+    "x-source-hash": "86459545"
+  },
+  "design-studio.parts.opacity": "Dekking (0 tot 1)",
+  "@design-studio.parts.opacity": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Opacity (0 to 1)",
+    "x-max-length": 30,
+    "x-source-hash": "fab7532e"
+  },
+  "design-studio.parts.over-control": "Over de bediening",
+  "@design-studio.parts.over-control": {
+    "description": "Heading of the layers drawn over the control. Max 40 characters.",
+    "source_text": "Over the control",
+    "x-max-length": 40,
+    "x-source-hash": "16fbea03"
+  },
+  "design-studio.parts.own-layers": "Eigen lagen",
+  "@design-studio.parts.own-layers": {
+    "description": "The layers a person added. Max 30 characters.",
+    "source_text": "Own layers",
+    "x-max-length": 30,
+    "x-source-hash": "98b840cd"
+  },
+  "design-studio.parts.padding": "Binnenruimte",
+  "@design-studio.parts.padding": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Padding",
+    "x-max-length": 30,
+    "x-source-hash": "ee0d7af0"
+  },
+  "design-studio.parts.parts-and-layers": "Onderdelen en lagen",
+  "@design-studio.parts.parts-and-layers": {
+    "description": "Heading of the list. Max 30 characters.",
+    "source_text": "Parts and layers",
+    "x-max-length": 30,
+    "x-source-hash": "be301b7b"
+  },
+  "design-studio.parts.place-x": "Positie horizontaal",
+  "@design-studio.parts.place-x": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Position across",
+    "x-max-length": 30,
+    "x-source-hash": "3bb9fa68"
+  },
+  "design-studio.parts.place-y": "Positie verticaal",
+  "@design-studio.parts.place-y": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Position down",
+    "x-max-length": 30,
+    "x-source-hash": "cb9d0511"
+  },
+  "design-studio.parts.pointer-on-preview": "Wat de aanwijzer doet in het voorbeeld",
+  "@design-studio.parts.pointer-on-preview": {
+    "description": "Label of the choice between editing and trying. Max 60 characters.",
+    "source_text": "What the pointer does in the preview",
+    "x-max-length": 60,
+    "x-source-hash": "9ea3b8ab"
+  },
+  "design-studio.parts.radius": "Hoekafronding",
+  "@design-studio.parts.radius": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Corner radius",
+    "x-max-length": 30,
+    "x-source-hash": "76a6d9f3"
+  },
+  "design-studio.parts.rename": "{name} hernoemen",
+  "@design-studio.parts.rename": {
+    "description": "Label of an icon button. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "Rename {name}",
+    "x-max-length": 60,
+    "x-source-hash": "e84e258e"
+  },
+  "design-studio.parts.reset-part": "{name} herstellen",
+  "@design-studio.parts.reset-part": {
+    "description": "Label of an icon button. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "Reset {name}",
+    "x-max-length": 60,
+    "x-source-hash": "6d0b81a3"
+  },
+  "design-studio.parts.reset-setting": "{name} herstellen",
+  "@design-studio.parts.reset-setting": {
+    "description": "Label of a reset button of one setting. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "Reset {name}",
+    "x-max-length": 60,
+    "x-source-hash": "6d0b81a3"
+  },
+  "design-studio.parts.sample-text": "Tekst",
+  "@design-studio.parts.sample-text": {
+    "description": "The words of a new text layer. Max 20 characters.",
+    "source_text": "Text",
+    "x-max-length": 20,
+    "x-source-hash": "71988c4d"
+  },
+  "design-studio.parts.settings-of": "Instellingen van {name}",
+  "@design-studio.parts.settings-of": {
+    "description": "Name of the region with the settings of one part or layer. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "Settings of {name}",
+    "x-max-length": 60,
+    "x-source-hash": "f1db247a"
+  },
+  "design-studio.parts.shadow": "Schaduw",
+  "@design-studio.parts.shadow": {
+    "description": "Label of a choice. Max 30 characters.",
+    "source_text": "Shadow",
+    "x-max-length": 30,
+    "x-source-hash": "4c764cb6"
+  },
+  "design-studio.parts.shadow-glow": "Gloed",
+  "@design-studio.parts.shadow-glow": {
+    "description": "Choice of shadow. Max 20 characters.",
+    "source_text": "Glow",
+    "x-max-length": 20,
+    "x-source-hash": "f534ed97"
+  },
+  "design-studio.parts.shadow-none": "Geen schaduw",
+  "@design-studio.parts.shadow-none": {
+    "description": "Choice of shadow. Max 20 characters.",
+    "source_text": "No shadow",
+    "x-max-length": 20,
+    "x-source-hash": "57d95577"
+  },
+  "design-studio.parts.shadow-soft": "Zacht",
+  "@design-studio.parts.shadow-soft": {
+    "description": "Choice of shadow. Max 20 characters.",
+    "source_text": "Soft",
+    "x-max-length": 20,
+    "x-source-hash": "5964d467"
+  },
+  "design-studio.parts.shadow-standard": "Standaard",
+  "@design-studio.parts.shadow-standard": {
+    "description": "Choice of shadow: as the look has it. Max 20 characters.",
+    "source_text": "Standard",
+    "x-max-length": 20,
+    "x-source-hash": "ef669154"
+  },
+  "design-studio.parts.shadow-strong": "Sterk",
+  "@design-studio.parts.shadow-strong": {
+    "description": "Choice of shadow. Max 20 characters.",
+    "source_text": "Strong",
+    "x-max-length": 20,
+    "x-source-hash": "30a04fdc"
+  },
+  "design-studio.parts.shape": "Vorm",
+  "@design-studio.parts.shape": {
+    "description": "Label of the shape of a layer. Max 30 characters.",
+    "source_text": "Shape",
+    "x-max-length": 30,
+    "x-source-hash": "e0e49270"
+  },
+  "design-studio.parts.shape-circle": "Cirkel",
+  "@design-studio.parts.shape-circle": {
+    "description": "Choice of shape. Max 20 characters.",
+    "source_text": "Circle",
+    "x-max-length": 20,
+    "x-source-hash": "b93d3bce"
+  },
+  "design-studio.parts.shape-line": "Lijn",
+  "@design-studio.parts.shape-line": {
+    "description": "Choice of shape. Max 20 characters.",
+    "source_text": "Line",
+    "x-max-length": 20,
+    "x-source-hash": "d7852cd0"
+  },
+  "design-studio.parts.shape-rect": "Rechthoek",
+  "@design-studio.parts.shape-rect": {
+    "description": "Choice of shape. Max 20 characters.",
+    "source_text": "Rectangle",
+    "x-max-length": 20,
+    "x-source-hash": "03069962"
+  },
+  "design-studio.parts.show": "Toont",
+  "@design-studio.parts.show": {
+    "description": "Label of what a text layer shows. Max 30 characters.",
+    "source_text": "Shows",
+    "x-max-length": 30,
+    "x-source-hash": "e714ae21"
+  },
+  "design-studio.parts.show-name": "Naam van de entiteit",
+  "@design-studio.parts.show-name": {
+    "description": "Choice of what a text layer shows. Max 30 characters.",
+    "source_text": "Name of the entity",
+    "x-max-length": 30,
+    "x-source-hash": "5787f065"
+  },
+  "design-studio.parts.show-state": "Toestand van de entiteit",
+  "@design-studio.parts.show-state": {
+    "description": "Choice of what a text layer shows. Max 30 characters.",
+    "source_text": "State of the entity",
+    "x-max-length": 30,
+    "x-source-hash": "5f5a5517"
+  },
+  "design-studio.parts.show-text": "Eigen tekst",
+  "@design-studio.parts.show-text": {
+    "description": "Choice of what a text layer shows. Max 30 characters.",
+    "source_text": "Own text",
+    "x-max-length": 30,
+    "x-source-hash": "9ba3336a"
+  },
+  "design-studio.parts.show-this-part": "Dit onderdeel tonen",
+  "@design-studio.parts.show-this-part": {
+    "description": "Button that switches on a part that is not drawn. Max 30 characters.",
+    "source_text": "Show this part",
+    "x-max-length": 30,
+    "x-source-hash": "8f95b20b"
+  },
+  "design-studio.parts.show-value": "Waarde van de bediening",
+  "@design-studio.parts.show-value": {
+    "description": "Choice of what a text layer shows. Max 30 characters.",
+    "source_text": "Value of the control",
+    "x-max-length": 30,
+    "x-source-hash": "e9388e19"
+  },
+  "design-studio.parts.size": "Grootte (%)",
+  "@design-studio.parts.size": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Size (%)",
+    "x-max-length": 30,
+    "x-source-hash": "c1043b33"
+  },
+  "design-studio.parts.state-is-off": "De toestand staat uit.",
+  "@design-studio.parts.state-is-off": {
+    "description": "Why a part is not drawn. Max 80 characters.",
+    "source_text": "The state is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "642eab88"
+  },
+  "design-studio.parts.text": "Tekst",
+  "@design-studio.parts.text": {
+    "description": "Label of the words of a text layer. Max 30 characters.",
+    "source_text": "Text",
+    "x-max-length": 30,
+    "x-source-hash": "71988c4d"
+  },
+  "design-studio.parts.try": "Proberen",
+  "@design-studio.parts.try": {
+    "description": "Choice: the control in the preview works as on a dashboard. Max 20 characters.",
+    "source_text": "Try",
+    "x-max-length": 20,
+    "x-source-hash": "85d6c071"
+  },
+  "design-studio.parts.turn": "Draaiing (graden)",
+  "@design-studio.parts.turn": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Turn (degrees)",
+    "x-max-length": 30,
+    "x-source-hash": "d737659d"
+  },
+  "design-studio.parts.unit-is-off": "De eenheid staat uit.",
+  "@design-studio.parts.unit-is-off": {
+    "description": "Why a part is not drawn. Max 80 characters.",
+    "source_text": "The unit is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "e2e66134"
+  },
+  "design-studio.parts.up": "{name} omhoog",
+  "@design-studio.parts.up": {
+    "description": "Label of an icon button: towards the front. {name}: The name of the part or layer. Max 60 characters.",
+    "source_text": "Move {name} up",
+    "x-max-length": 60,
+    "x-source-hash": "d1332175"
+  },
+  "design-studio.parts.value-is-off": "De waarde staat uit.",
+  "@design-studio.parts.value-is-off": {
+    "description": "Why a part is not drawn. Max 80 characters.",
+    "source_text": "The value is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "21a9165d"
+  },
+  "design-studio.parts.value-refused": "Deze waarde kan niet worden gebruikt.",
+  "@design-studio.parts.value-refused": {
+    "description": "Refusal of what was typed. Max 80 characters.",
+    "source_text": "This value cannot be used.",
+    "x-max-length": 80,
+    "x-source-hash": "4bde711e"
+  },
+  "design-studio.parts.when": "Alleen tonen als",
+  "@design-studio.parts.when": {
+    "description": "Heading of the conditions of a layer. Max 40 characters.",
+    "source_text": "Show only when",
+    "x-max-length": 40,
+    "x-source-hash": "33c3cb8c"
+  },
+  "design-studio.parts.when-above": "Waarde boven",
+  "@design-studio.parts.when-above": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Value above",
+    "x-max-length": 30,
+    "x-source-hash": "a063eaa9"
+  },
+  "design-studio.parts.when-below": "Waarde onder",
+  "@design-studio.parts.when-below": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Value below",
+    "x-max-length": 30,
+    "x-source-hash": "5db66598"
+  },
+  "design-studio.parts.when-states": "De toestand is een van",
+  "@design-studio.parts.when-states": {
+    "description": "Label of a list of states. Max 40 characters.",
+    "source_text": "The state is one of",
+    "x-max-length": 40,
+    "x-source-hash": "60308862"
+  },
+  "design-studio.parts.when-states-help": "Toestanden met komma's ertussen, hooguit {max}.",
+  "@design-studio.parts.when-states-help": {
+    "description": "Help under the list of states. {max}: A number. Max 80 characters.",
+    "source_text": "States with commas between them, at most {max}.",
+    "x-max-length": 80,
+    "x-source-hash": "faedca6c"
+  },
+  "design-studio.parts.width": "Breedte",
+  "@design-studio.parts.width": {
+    "description": "Label of a number. Max 30 characters.",
+    "source_text": "Width",
+    "x-max-length": 30,
+    "x-source-hash": "3019947b"
+  },
   "design-studio.preview.test-light": "Testlamp",
   "@design-studio.preview.test-light": {
     "description": "Name of the made-up light that the slider in the preview controls. Read out by a screen reader as the name of the slider. Max 20 characters.",
@@ -24745,12 +25473,215 @@
       "slider-builder.preview.test-light"
     ]
   },
-  "design-studio.slider.about-the-preview": "Dit is een testschuifregelaar: beweeg hem gerust, er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
+  "design-studio.selection.corner-radius": "Hoekradius van {name}",
+  "@design-studio.selection.corner-radius": {
+    "description": "Name of the handle that rounds the corners of the selected part or layer. {name}: the name of the part or layer. Max 60 characters.",
+    "source_text": "Corner radius of {name}",
+    "x-max-length": 60,
+    "x-source-hash": "6fe66332"
+  },
+  "design-studio.selection.degrees": "{value} graden",
+  "@design-studio.selection.degrees": {
+    "description": "Read out as the value of the turn handle. {value}: the turn in degrees. Max 30 characters.",
+    "source_text": "{value} degrees",
+    "x-max-length": 30,
+    "x-source-hash": "92bcd198"
+  },
+  "design-studio.selection.how-to": "Klik op een onderdeel om het te selecteren en versleep het. Met de handvatten verander je de grootte, draaiing en vorm.",
+  "@design-studio.selection.how-to": {
+    "description": "First sentences under the preview while parts can be edited. The text of the control follows. Max 130 characters.",
+    "source_text": "Click a part to select it, then drag it. The handles change its size, turn and shape.",
+    "x-max-length": 130,
+    "x-source-hash": "a0065f56"
+  },
+  "design-studio.selection.layer-icon": "Pictogramlaag",
+  "@design-studio.selection.layer-icon": {
+    "description": "Name of an own icon layer without a name of its own. Max 30 characters.",
+    "source_text": "Icon layer",
+    "x-max-length": 30,
+    "x-source-hash": "29a9b77e"
+  },
+  "design-studio.selection.layer-shape": "Vormlaag",
+  "@design-studio.selection.layer-shape": {
+    "description": "Name of an own shape layer without a name of its own. Max 30 characters.",
+    "source_text": "Shape layer",
+    "x-max-length": 30,
+    "x-source-hash": "b4fb7dec"
+  },
+  "design-studio.selection.layer-svg": "Tekeninglaag",
+  "@design-studio.selection.layer-svg": {
+    "description": "Name of an own drawing layer without a name of its own. Max 30 characters.",
+    "source_text": "Drawing layer",
+    "x-max-length": 30,
+    "x-source-hash": "e623958b"
+  },
+  "design-studio.selection.layer-text": "Tekstlaag",
+  "@design-studio.selection.layer-text": {
+    "description": "Name of an own text layer without a name of its own. Max 30 characters.",
+    "source_text": "Text layer",
+    "x-max-length": 30,
+    "x-source-hash": "2dc22e78"
+  },
+  "design-studio.selection.move": "{name} verplaatsen. Gebruik de pijltoetsen, met Shift in stappen van 10.",
+  "@design-studio.selection.move": {
+    "description": "Name of the frame round the selected part on the preview. {name}: the name of the part or layer. Max 90 characters.",
+    "source_text": "Move {name}. Use the arrow keys, with Shift for steps of 10.",
+    "x-max-length": 90,
+    "x-source-hash": "3cc8d23a"
+  },
+  "design-studio.selection.part-arc": "Boog",
+  "@design-studio.selection.part-arc": {
+    "description": "Part of a gauge. Max 24 characters.",
+    "source_text": "Arc",
+    "x-max-length": 24,
+    "x-source-hash": "7291b1b6"
+  },
+  "design-studio.selection.part-fill": "Vulling",
+  "@design-studio.selection.part-fill": {
+    "description": "Part of a slider: the filled piece of the track. Max 24 characters.",
+    "source_text": "Fill",
+    "x-max-length": 24,
+    "x-source-hash": "033955d4"
+  },
+  "design-studio.selection.part-handle": "Schuifknop",
+  "@design-studio.selection.part-handle": {
+    "description": "Part of a slider: the knob that is dragged. Max 24 characters.",
+    "source_text": "Handle",
+    "x-max-length": 24,
+    "x-source-hash": "fa04ae3d"
+  },
+  "design-studio.selection.part-icon": "Pictogram",
+  "@design-studio.selection.part-icon": {
+    "description": "Part of a button or slider. Max 24 characters.",
+    "source_text": "Icon",
+    "x-max-length": 24,
+    "x-source-hash": "a35abcd6"
+  },
+  "design-studio.selection.part-label": "Label",
+  "@design-studio.selection.part-label": {
+    "description": "Part of a button: its text. Max 24 characters.",
+    "source_text": "Label",
+    "x-max-length": 24,
+    "x-source-hash": "0e66373f"
+  },
+  "design-studio.selection.part-limits": "Laagste en hoogste waarde",
+  "@design-studio.selection.part-limits": {
+    "description": "Part of a gauge: the numbers at the ends of the arc. Max 40 characters.",
+    "source_text": "Lowest and highest value",
+    "x-max-length": 40,
+    "x-source-hash": "72f637ca"
+  },
+  "design-studio.selection.part-name": "Naam",
+  "@design-studio.selection.part-name": {
+    "description": "Part of a gauge: the name of the entity. Max 24 characters.",
+    "source_text": "Name",
+    "x-max-length": 24,
+    "x-source-hash": "dcd1d522"
+  },
+  "design-studio.selection.part-needle": "Wijzer",
+  "@design-studio.selection.part-needle": {
+    "description": "Part of a gauge. Max 24 characters.",
+    "source_text": "Needle",
+    "x-max-length": 24,
+    "x-source-hash": "8f1913f5"
+  },
+  "design-studio.selection.part-ranges": "Kleurbereiken",
+  "@design-studio.selection.part-ranges": {
+    "description": "Part of a gauge. Max 30 characters.",
+    "source_text": "Colour ranges",
+    "x-max-length": 30,
+    "x-source-hash": "8de38687"
+  },
+  "design-studio.selection.part-state": "Statustekst",
+  "@design-studio.selection.part-state": {
+    "description": "Part of a button: the text of the state. Max 24 characters.",
+    "source_text": "State text",
+    "x-max-length": 24,
+    "x-source-hash": "f03cf551"
+  },
+  "design-studio.selection.part-ticks": "Schaalstreepjes",
+  "@design-studio.selection.part-ticks": {
+    "description": "Part of a gauge or slider. Max 24 characters.",
+    "source_text": "Tick marks",
+    "x-max-length": 24,
+    "x-source-hash": "ac870439"
+  },
+  "design-studio.selection.part-track": "Baan",
+  "@design-studio.selection.part-track": {
+    "description": "Part of a slider: the bar the handle moves along. Max 24 characters.",
+    "source_text": "Track",
+    "x-max-length": 24,
+    "x-source-hash": "051f01f0"
+  },
+  "design-studio.selection.part-unit": "Eenheid",
+  "@design-studio.selection.part-unit": {
+    "description": "Part of a gauge: the unit of measurement. Max 24 characters.",
+    "source_text": "Unit",
+    "x-max-length": 24,
+    "x-source-hash": "4e545960"
+  },
+  "design-studio.selection.part-value": "Waarde",
+  "@design-studio.selection.part-value": {
+    "description": "Part of a gauge or slider: the value shown. Max 24 characters.",
+    "source_text": "Value",
+    "x-max-length": 24,
+    "x-source-hash": "8e37953d"
+  },
+  "design-studio.selection.size-bottom-left": "Grootte van {name}, linksonder",
+  "@design-studio.selection.size-bottom-left": {
+    "description": "Name of a corner handle of the selected part. {name}: the name of the part or layer. Max 60 characters.",
+    "source_text": "Size of {name}, bottom left",
+    "x-max-length": 60,
+    "x-source-hash": "1465ad18"
+  },
+  "design-studio.selection.size-bottom-right": "Grootte van {name}, rechtsonder",
+  "@design-studio.selection.size-bottom-right": {
+    "description": "Name of a corner handle of the selected part. {name}: the name of the part or layer. Max 60 characters.",
+    "source_text": "Size of {name}, bottom right",
+    "x-max-length": 60,
+    "x-source-hash": "36dfad2b"
+  },
+  "design-studio.selection.size-top-left": "Grootte van {name}, linksboven",
+  "@design-studio.selection.size-top-left": {
+    "description": "Name of a corner handle of the selected part. {name}: the name of the part or layer. Max 60 characters.",
+    "source_text": "Size of {name}, top left",
+    "x-max-length": 60,
+    "x-source-hash": "740b4da6"
+  },
+  "design-studio.selection.size-top-right": "Grootte van {name}, rechtsboven",
+  "@design-studio.selection.size-top-right": {
+    "description": "Name of a corner handle of the selected part. {name}: the name of the part or layer. Max 60 characters.",
+    "source_text": "Size of {name}, top right",
+    "x-max-length": 60,
+    "x-source-hash": "fc9a33d4"
+  },
+  "design-studio.selection.size-value": "{width} bij {height}",
+  "@design-studio.selection.size-value": {
+    "description": "Read out as the size of a layer, both in percent of the control. {height}: the height in percent. {width}: the width in percent. Max 30 characters.",
+    "source_text": "{width} by {height}",
+    "x-max-length": 30,
+    "x-source-hash": "c236502c"
+  },
+  "design-studio.selection.thickness": "Dikte van {name}",
+  "@design-studio.selection.thickness": {
+    "description": "Name of the handle for the thickness of the selected line or track, or of the border of the selected part or layer. {name}: the name of the part or layer. Max 60 characters.",
+    "source_text": "Thickness of {name}",
+    "x-max-length": 60,
+    "x-source-hash": "673e4be2"
+  },
+  "design-studio.selection.turn": "{name} draaien",
+  "@design-studio.selection.turn": {
+    "description": "Name of the handle that turns the selected part. {name}: the name of the part or layer. Max 50 characters.",
+    "source_text": "Turn {name}",
+    "x-max-length": 50,
+    "x-source-hash": "89069cde"
+  },
+  "design-studio.slider.about-the-preview": "Dit is een testschuifregelaar, dus er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
   "@design-studio.slider.about-the-preview": {
     "description": "Explanation under the preview. Max 165 characters.",
-    "source_text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colours.",
+    "source_text": "This is a test slider, so nothing in your home changes. A theme of your own can give other colours.",
     "x-max-length": 165,
-    "x-source-hash": "e8031434",
+    "x-source-hash": "0b0934cd",
     "x-aliases": [
       "slider-builder.slider-builder.about-the-preview"
     ]
@@ -25035,6 +25966,13 @@
       "slider-builder.slider-builder.needs-newer-utils"
     ]
   },
+  "design-studio.studio.new": "Nieuw",
+  "@design-studio.studio.new": {
+    "description": "Mark in the top bar: this design has not been saved yet. Max 14 characters.",
+    "source_text": "New",
+    "x-max-length": 14,
+    "x-source-hash": "18fdd549"
+  },
   "design-studio.studio.not-accepted": "Magic Card Utils heeft dit ontwerp niet geaccepteerd. Je werk staat hier nog.",
   "@design-studio.studio.not-accepted": {
     "description": "Error after Save when the stored form was refused as not valid. Max 120 characters.",
@@ -25175,6 +26113,13 @@
     "source_text": "This version of Magic Card cannot edit this kind of design. Update Magic Card and Magic Card Utils.",
     "x-max-length": 150,
     "x-source-hash": "5907e3a6"
+  },
+  "design-studio.studio.unsaved-changes": "Niet-opgeslagen wijzigingen",
+  "@design-studio.studio.unsaved-changes": {
+    "description": "Mark in the top bar: the design was changed after it was last saved. Max 28 characters.",
+    "source_text": "Unsaved changes",
+    "x-max-length": 28,
+    "x-source-hash": "a710c2b9"
   },
   "design-studio.studio.your-changes-are-not-saved": "Je wijzigingen aan dit ontwerp zijn nog niet opgeslagen.",
   "@design-studio.studio.your-changes-are-not-saved": {

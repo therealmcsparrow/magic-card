@@ -60,7 +60,7 @@ export type MorphMiss = 'namespace' | 'parent' | 'children' | 'second' | 'attrib
 /**
  * The only files that may call loadSvgCss (value-import src/svg-safety/css-loader.ts): the places where a user opens
  * or imports an SVG into an editor or a library (the transfer panel, for an SVG text read as an icon or an image; the design
- * studio, for a drawing of a slider part).
+ * studio, for a drawing of a slider part or an own layer).
  * Adding a file here is a change to this contract.
  */
 export const SVG_CSS_OPEN_SITES: readonly string[] = [
@@ -69,6 +69,7 @@ export const SVG_CSS_OPEN_SITES: readonly string[] = [
   'src/anim-studio/editors/draw-svg-dialog.ts',
   'src/transfer/panel.ts',
   'src/design-studio/slider/drawing-field.ts',
+  'src/design-studio/common/layer-panel.ts',
 ];
 
 /** How long one loadSvgCss call waits for the svg-css chunk before it resolves undefined. */
