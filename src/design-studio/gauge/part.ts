@@ -67,8 +67,8 @@ class GaugePart implements StudioPart {
     return t('design-studio.gauge.about-the-preview');
   }
 
-  open(item: SavedDesign | undefined): DesignConfig {
-    return item ? applySavedDesign(EMPTY, item) : EMPTY;
+  open(item: SavedDesign | undefined, dropped: string[]): DesignConfig {
+    return item ? applySavedDesign(EMPTY, item, dropped) : EMPTY;
   }
 
   stored(): void {
@@ -261,7 +261,7 @@ class GaugePart implements StudioPart {
           ])}
           ${ranges.map((r, i) => this._range(r, i, ranges))}
           <div>
-            <button type="button" class="btn btn-text btn-sm" data-role="add-range" ?disabled=${ranges.length >= MAX_RANGES} @click=${() => this._host.change({ severity: addRange(ranges) })}>
+            <button type="button" class="btn btn-text btn-sm" data-role="add-range" ?disabled=${ranges.length >= MAX_RANGES || addRange(ranges) === ranges} @click=${() => this._host.change({ severity: addRange(ranges) })}>
               <ha-icon icon="mdi:plus"></ha-icon>${t('design-studio.gauge.add-range')}
             </button>
           </div>

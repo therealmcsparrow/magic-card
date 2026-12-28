@@ -889,6 +889,14 @@
     "note": "Error after Save when the user has no administrator rights in Home Assistant.",
     "max": 100
   },
+  "design-studio.studio.opened-without": {
+    "text": "Opened without: {list}. This version of Magic Card does not know these settings. Saving removes them from the design.",
+    "note": "Shown when a saved design is opened that holds settings this version cannot use, for example because a newer version saved it. {list} names those settings, separated by commas.",
+    "max": 160,
+    "vars": {
+      "list": "The names, separated by commas."
+    }
+  },
   "design-studio.studio.part-did-not-load": {
     "text": "The settings of this design did not load.",
     "note": "Error when the file with the settings and preview of a slider, button or gauge could not be loaded. A button Try again follows.",

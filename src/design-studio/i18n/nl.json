@@ -675,6 +675,10 @@
     "text": "Alleen een beheerder kan ontwerpen opslaan. Je werk staat hier nog.",
     "hash": "d2d0295d"
   },
+  "design-studio.studio.opened-without": {
+    "text": "Geopend zonder: {list}. Deze versie van Magic Card kent deze instellingen niet. Opslaan verwijdert ze uit het ontwerp.",
+    "hash": "866268be"
+  },
   "design-studio.studio.part-did-not-load": {
     "text": "De instellingen van dit ontwerp zijn niet geladen.",
     "hash": "40e9157e"

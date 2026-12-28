@@ -34,7 +34,10 @@ function cardFor(kind: TransferKind, item: TransferItem, safe: unknown): unknown
   if (kind === 'shape') return cardWith({ type: 'text', text: item.name }, { shape: 'custom', shape_options: safe });
   if (kind === 'design') {
     const { module, values } = safe as TransferDataByKind['design'];
-    return cardWith({ ...values, type: module, entity: SLIDER_LIGHT.entity_id, ...(module === 'gauge' ? { attribute: 'brightness', max: 255 } : { label: item.name }) });
+    if (module === 'button') return cardWith({ ...values, type: module, entity: SLIDER_LIGHT.entity_id, label: item.name });
+    // saved ranges run from 0 to 100, the brightness to 255
+    const severity = (values as { severity?: Array<{ from: number; to: number; color: string }> }).severity?.map((r) => ({ ...r, from: r.from * 2.55, to: r.to * 2.55 }));
+    return cardWith({ ...values, ...(severity ? { severity } : {}), type: module, entity: SLIDER_LIGHT.entity_id, attribute: 'brightness', max: 255 });
   }
   if (kind !== 'slider') return safe;
   const drawings = (item.data as TransferDataByKind['slider']).drawings;

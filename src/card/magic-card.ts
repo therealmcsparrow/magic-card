@@ -1552,7 +1552,7 @@ export class MagicCard extends LitElement {
         data-mc-pass=${at?.['data-mc-pass'] ?? nothing}
         data-mc-blur=${at?.['data-mc-blur'] ?? nothing}
         ?inert=${!this.editMode && layer?.placement === 'background' && !hasActions}
-        role=${hasActions ? 'button' : nothing}
+        role=${hasActions ? ((mod as { interactive?: boolean }).interactive ? 'group' : 'button') : nothing}
         tabindex=${hasActions ? 0 : nothing}
         aria-label=${hasActions ? this._getActionLabel(mod) : nothing}
         data-mc-path=${this.editMode ? path : nothing}
@@ -1581,7 +1581,7 @@ export class MagicCard extends LitElement {
       >
         ${media}${renderValueBg(valueBg, this.hass)}${renderAnimFx(anim, shape, mod.id, this._dark, this._seasonalBudget)}${renderBorderFx(border)}${renderShape(shape, stroke, edge)}${renderRing(ring, shape)}
       </div>
-    `, layer ? undefined : shadow);
+    `, layer ? undefined : shadow || (states && states.shadow) || undefined);
   }
 
   /**

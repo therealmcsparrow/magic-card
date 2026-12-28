@@ -16,7 +16,7 @@ The Design studio needs the Magic Card Utils version that is released together w
 -   **Saved looks for buttons and gauges.** Pick a design from My designs in the card editor, or save the look of the module you are editing.
 
 ### Changed
--   On a card linked to a template, more settings of a button or gauge can differ from the template, such as the button style and the arc thickness. Before, these changes were lost when the card loaded again.
+-   On a card linked to a template, more settings of a button or gauge can differ from the template, such as the button style and the arc thickness. Before, these changes were lost when the card loaded again. A change like this that you made earlier, and that seemed lost, can now show up.
 
 ## 2026.12.06-beta.2 (2026-12-28)
 

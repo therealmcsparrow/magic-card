@@ -94,6 +94,9 @@ export interface GaugeReading {
   max: number;
 }
 
+/** Keeps the page still under a finger on the arc: browsers skip `touch-action` on a shape inside an svg. */
+const HOLD_TOUCH = { handleEvent: (e: Event): void => void (e.cancelable && e.preventDefault()), passive: false };
+
 /** The gauge as a control: what the arc and the keys do. */
 export interface GaugeControls {
   dragging: boolean;
@@ -219,7 +222,7 @@ export function drawGauge(c: GaugeModuleConfig, hass: HomeAssistant | undefined,
     class="mc-gauge-grip${on.dragging ? ' mc-dragging' : ''}"
     d=${full ? `${path(arc.a0, arc.a0 + 180)} ${path(arc.a0 + 180, arc.a0 + 360)}` : path(arc.a0, arc.a0 + arc.sweep)}
     fill="none" stroke="transparent" stroke-width=${thick + 12} stroke-linecap=${arc.round ? 'round' : nothing}
-    @pointerdown=${on.down} @pointerup=${stopControlEvent} @click=${stopControlEvent} />`;
+    @touchstart=${HOLD_TOUCH} @pointerdown=${on.down} @pointerup=${stopControlEvent} @click=${stopControlEvent} />`;
 
   const ticks = Math.round(clamp(c.ticks, 0, 40, 0));
   const tickMarks = ticks

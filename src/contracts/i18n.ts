@@ -82,7 +82,7 @@ export interface I18nModuleEntry {
 }
 
 export const I18N_MODULES = {
-  card: { bundle: 'magic-card.js (second copy in magic-card-animation-studio.js, accepted), magic-card-design-studio.js', folders: ['src/card (not src/card/pause-i18n)', 'src/modules (dashboard text only)', 'src/icons', 'src/utils (runtime files, dashboard text only)'], tables: 'inline', status: 'complete', slice: 'I1', dashboard: true },
+  card: { bundle: 'magic-card.js (second copy in magic-card-animation-studio.js, accepted), magic-card-design-slider.js', folders: ['src/card (not src/card/pause-i18n)', 'src/modules (dashboard text only)', 'src/icons', 'src/utils (runtime files, dashboard text only)'], tables: 'inline', status: 'complete', slice: 'I1', dashboard: true },
   labels: {
     bundle: 'magic-card-editor.js, magic-card-animation-studio.js, magic-card-icon-library.js (lm() numbers also in magic-card.js)',
     folders: [

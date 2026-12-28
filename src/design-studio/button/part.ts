@@ -86,9 +86,9 @@ class ButtonPart implements StudioPart {
     return t('design-studio.button.about-the-preview');
   }
 
-  open(item: SavedDesign | undefined): DesignConfig {
+  open(item: SavedDesign | undefined, dropped: string[]): DesignConfig {
     this._view = 'all';
-    return item ? applySavedDesign(EMPTY, item) : EMPTY;
+    return item ? applySavedDesign(EMPTY, item, dropped) : EMPTY;
   }
 
   stored(): void {

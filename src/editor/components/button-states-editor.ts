@@ -3,6 +3,7 @@ import { property, state } from 'lit/decorators.js';
 import type { ButtonFeedback, ButtonModuleConfig, ButtonState, ButtonStateLook, DesignConfig, HomeAssistant } from '../../types';
 import type { SyncContext } from '../../utils/sync-path';
 import { renderColorField, renderIconField, renderNumberField, renderSelectField, renderTextField, renderToggleField } from '../../utils/form-utils';
+import { entityOption } from '../entity-colour-field';
 import { t } from '../i18n';
 import './design-panel';
 
@@ -92,7 +93,7 @@ export class ButtonStatesEditor extends LitElement {
                 help: t('card-editor.button-states.text-help'),
               })}
           ${renderIconField(t('card-editor.button-editor.icon'), look.icon, (icon) => this._write({ icon: icon || undefined }), this.hass)}
-          ${renderColorField(t('card-editor.button-editor.icon-colour'), look.icon_color, (v) => this._write({ icon_color: v || undefined }))}
+          ${renderColorField(t('card-editor.button-editor.icon-colour'), look.icon_color, (v) => this._write({ icon_color: v || undefined }), undefined, undefined, '', '', entityOption({ ...c, entity: this.entity } as ButtonModuleConfig, this.hass))}
           <mc-design-panel
             .design=${look.design ?? {}}
             .hass=${this.hass}

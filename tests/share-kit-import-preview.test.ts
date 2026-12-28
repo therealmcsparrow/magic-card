@@ -229,3 +229,13 @@ describe('card render of hostile css', () => {
     expect(seen).toEqual([]);
   });
 });
+
+describe('a saved gauge', () => {
+  it('shows its ranges on the scale of the gauge', async () => {
+    const file = JSON.stringify({ magic_card_export: '1.1', kind: 'design', items: [{ id: 'g', name: 'G', data: { module: 'gauge', values: { gauge_style: 'half', severity: [{ from: 0, to: 40, color: '#00ff00' }, { from: 40, to: 100, color: '#ff0000' }] } } }] });
+    const el = await open({ host: 'mcu-panel', accept: ['design'] } as never, file);
+    const text = JSON.stringify((q(el, '[data-import-preview] magic-card') as unknown as { _config: unknown })._config);
+    expect(text).toContain('"to":102');
+    expect(text).toContain('"to":255');
+  });
+});

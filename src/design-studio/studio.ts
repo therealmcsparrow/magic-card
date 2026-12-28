@@ -116,6 +116,8 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
   @state() private _problem?: Problem;
   /** The settings the last save left out, by name. */
   @state() private _leftOut: string[] = [];
+  /** Settings of the opened design that this version cannot use; saving takes them out. */
+  @state() private _lost: string[] = [];
   @state() private _nameMissing = false;
   @state() private _fields: 'loading' | 'ready' | 'failed' = 'loading';
   @state() private _announce = '';
@@ -250,9 +252,11 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
     if (this._work !== EMPTY && s?.id === this._base?.id && s?.updated_at === this._base?.updated_at) return;
     this._closeUndoMessage();
     this._base = s;
-    this._work = { name: typeof s?.name === 'string' ? s.name.slice(0, NAME_MAX_CHARS) : '', config: part.open(s) };
+    const dropped: string[] = [];
+    this._work = { name: typeof s?.name === 'string' ? s.name.slice(0, NAME_MAX_CHARS) : '', config: part.open(s, dropped) };
     this._stored = print(this._work);
     this._forget();
+    this._lost = [...new Set(dropped.map((path) => part.settingName(path)))];
     part.reset();
   }
 
@@ -405,6 +409,7 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
     // the question was about these changes
     if (!this._dirty && this._window()?.open) this._window()?.close('action');
     this._leftOut = [...new Set(dropped.map((path) => part.settingName(path)))];
+    this._lost = [];
     this._toast({ text: t('design-studio.studio.saved', { name: name.trim() }) });
     this.dispatchEvent(new CustomEvent<DesignSavedDetail>(DESIGN_SAVED_EVENT, { detail: { module, item }, bubbles: true, composed: true }));
   }
@@ -505,6 +510,9 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
           </div>`
         : nothing}
       ${this._part?.notices() ?? nothing}
+      ${this._lost.length
+        ? html`<div data-role="lost">${notice({ tone: 'warn', text: t('design-studio.studio.opened-without', { list: new Intl.ListFormat(locale(), { type: 'unit' }).format(this._lost) }) })}</div>`
+        : nothing}
       ${this._leftOut.length
         ? html`<div data-role="left-out">${notice({ tone: 'warn', text: t('design-studio.studio.left-out', { list: new Intl.ListFormat(locale(), { type: 'unit' }).format(this._leftOut) }) })}</div>`
         : nothing}

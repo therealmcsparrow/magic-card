@@ -1,8 +1,7 @@
 import type { SavedDesign, SavedDesignInput, SavedSlider, SavedSliderInput } from './mcu-library';
 
-/** Contract: design studio. Version 1.0.0. The full-screen editor for a saved design of a slider, button or gauge, shipped
- * with Magic Card Utils as its own file. It needs magic-card.js on the page: the colour, icon and shape fields come with
- * window.MagicCard.loadEditor(), and the button and gauge are drawn by <magic-card> itself.
+/** Contract: design studio. Version 1.0.0. The full-screen editor for a saved slider, button or gauge, shipped with Magic Card
+ * Utils. It needs magic-card.js on the page, for the fields (window.MagicCard.loadEditor()) and to draw the preview.
  * The element covers the page while it is connected and removes nothing itself: the host takes it away on `mc-design-close`. */
 
 export const DESIGN_STUDIO_CONTRACT = '1.0.0';

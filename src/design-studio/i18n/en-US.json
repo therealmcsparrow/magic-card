@@ -675,6 +675,10 @@
     "text": "Only an administrator can save designs. Your work is still here.",
     "hash": "d2d0295d"
   },
+  "design-studio.studio.opened-without": {
+    "text": "Opened without: {list}. This version of Magic Card does not know these settings. Saving removes them from the design.",
+    "hash": "866268be"
+  },
   "design-studio.studio.part-did-not-load": {
     "text": "The settings of this design did not load.",
     "hash": "40e9157e"

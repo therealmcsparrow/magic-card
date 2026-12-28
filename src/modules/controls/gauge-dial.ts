@@ -216,6 +216,12 @@ class GaugeDial extends AsyncDirective {
   }
 
   private readonly onKey = (e: KeyboardEvent): void => {
+    // these run the tap action of the module around the dial
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (e.key === ' ') e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
     const { min, max, step } = this.ctrl;
     const now = this.shown() ?? min;
     const big = step * 10;

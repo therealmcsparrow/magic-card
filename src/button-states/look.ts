@@ -30,12 +30,13 @@ export function buttonInState(c: ButtonModuleConfig, state: ButtonState, hass?: 
     for (const k of ['icon_on', 'icon_off', 'svg', 'icon_fx'] as const) delete out[k];
   }
   if (look?.icon_color) Object.assign(out, { icon_color: look.icon_color, use_entity_color: false });
-  if (look?.design) {
+  const own = look?.design;
+  if (own && typeof own === 'object' && !Array.isArray(own)) {
     // the button's own rules are applied first, so the state's look is on top of them
     const base = resolveConditionalDesign(c.design, hass, c.entity);
-    const design = { ...base, ...look.design } as DesignConfig & Record<string, unknown>;
-    if (base?.hover && !look.design.hover && PASSING.includes(state)) {
-      design.hover = Object.fromEntries(Object.entries(base.hover).filter(([k]) => !(k in look.design!)));
+    const design = { ...base, ...own } as DesignConfig & Record<string, unknown>;
+    if (base?.hover && !own.hover && PASSING.includes(state)) {
+      design.hover = Object.fromEntries(Object.entries(base.hover).filter(([k]) => !(k in own)));
     }
     out.design = design;
   }

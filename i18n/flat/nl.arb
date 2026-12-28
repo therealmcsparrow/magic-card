@@ -25065,6 +25065,13 @@
       "slider-builder.slider-builder.only-an-administrator"
     ]
   },
+  "design-studio.studio.opened-without": "Geopend zonder: {list}. Deze versie van Magic Card kent deze instellingen niet. Opslaan verwijdert ze uit het ontwerp.",
+  "@design-studio.studio.opened-without": {
+    "description": "Shown when a saved design is opened that holds settings this version cannot use, for example because a newer version saved it. {list} names those settings, separated by commas. {list}: The names, separated by commas. Max 160 characters.",
+    "source_text": "Opened without: {list}. This version of Magic Card does not know these settings. Saving removes them from the design.",
+    "x-max-length": 160,
+    "x-source-hash": "866268be"
+  },
   "design-studio.studio.part-did-not-load": "De instellingen van dit ontwerp zijn niet geladen.",
   "@design-studio.studio.part-did-not-load": {
     "description": "Error when the file with the settings and preview of a slider, button or gauge could not be loaded. A button Try again follows. Max 90 characters.",

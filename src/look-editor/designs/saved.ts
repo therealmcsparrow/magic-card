@@ -52,16 +52,19 @@ export function toSavedDesign(module: SavedDesignModule, c: object, name: string
 
 /**
  * A card's button or gauge with a saved design: look settings the design lacks go. What a design cannot hold stays (an entity
- * in the look, a picture), and so does the icon of the card. Colour ranges follow the ends of the gauge.
+ * in the look, a picture), and so does the icon of the card. Colour ranges follow the ends of the gauge. `dropped` gets the
+ * paths of the settings of the design that are not used, such as those of a newer card.
  */
-export function applySavedDesign<T extends object>(c: T, s: SavedDesign | SavedDesignInput): T {
+export function applySavedDesign<T extends object>(c: T, s: SavedDesign | SavedDesignInput, dropped?: string[]): T {
   const next = copy(c) as Bag;
   const own = isObj(next.design) ? next.design : {};
   const shared = sharedDesign(s.module, own, '', []) ?? {};
   const kept = Object.fromEntries(Object.entries(own).filter(([k]) => !(k in shared)));
   const icon = next.icon;
   for (const k of KEYS[s.module]) delete next[k];
-  const values = copy(designValues(s.module, s?.values));
+  const left: LeftOut[] = [];
+  const values = copy(designValues(s.module, s?.values, left));
+  dropped?.push(...left.map((l) => l.path));
   if (values.severity) values.severity = scale(values.severity as Range[], [0, 100], limits(next));
   if (icon) values.icon = icon;
   const design = { ...kept, ...(values.design as Bag | undefined) };

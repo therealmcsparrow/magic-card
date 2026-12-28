@@ -56,13 +56,17 @@ export class ButtonStates {
   private _live?: HTMLElement;
 
   constructor(private readonly _host: ButtonStatesHost) {
+    this._region();
     const root = _host.renderRoot;
     root.addEventListener('pointerdown', (e) => (e as PointerEvent).button || this._press(e));
     root.addEventListener('keydown', (e) => ['Enter', ' '].includes((e as KeyboardEvent).key) && this._press(e));
   }
 
-  /** The button as it looks now, its mark for the wrapper, and the `hass` its actions call. */
-  view(c: ButtonModuleConfig, path: string): { mod: ButtonModuleConfig; mark: string; hass?: HomeAssistant } {
+  /**
+   * The button as it looks now, its mark for the wrapper, and the `hass` its actions call. `shadow` keeps the element that
+   * draws the shadow of a shape when only some states have one: without it a change of state would replace the button.
+   */
+  view(c: ButtonModuleConfig, path: string): { mod: ButtonModuleConfig; mark: string; shadow?: string; hass?: HomeAssistant } {
     const key = `${path}|${c.id}`;
     let b = this._buttons.get(key);
     if (!b) this._buttons.set(key, (b = { mark: `b${this._buttons.size}`, config: c }));
@@ -72,6 +76,7 @@ export class ButtonStates {
     return {
       mod: buttonInState(c, state, hass),
       mark: `${b.mark} ${state}${spins(c, state) ? ' spin' : ''}`,
+      shadow: Object.values(c.states ?? {}).some((s) => s?.design?.box_shadow) ? 'none' : undefined,
       hass: c.feedback?.enabled ? this._watched(b, c.feedback) : undefined,
     };
   }
@@ -81,7 +86,9 @@ export class ButtonStates {
     if (!el) return;
     this._pressed = el.dataset.mcButton!.split(' ')[0];
     const ends = ['pointerup', 'pointercancel', 'keyup', 'blur'];
-    const end = (): void => {
+    const end = (ev: Event): void => {
+      // another element that loses the focus says nothing about this press
+      if (ev.type === 'blur' && (ev.target as Partial<Node>).nodeType && ev.composedPath()[0] !== el) return;
       for (const n of ends) window.removeEventListener(n, end, true);
       this._pressed = '';
       this._host.requestUpdate();
@@ -151,7 +158,7 @@ export class ButtonStates {
       busy = true;
       if (tap.phase !== 'busy') continue;
       const now = tap.entity ? this._host.hass?.states?.[tap.entity] : undefined;
-      if (tap.was && now && (tap.changes ? now.state !== tap.was.state : now !== tap.was)) this._end(tap, 'done');
+      if (tap.was && now && (tap.changes ? now.state !== tap.was.state || now.last_changed !== tap.was.last_changed : now !== tap.was)) this._end(tap, 'done');
       else if (over) this._end(tap, tap.accepted && !tap.changes ? 'done' : 'failed');
     }
     if (!busy) {
@@ -160,15 +167,20 @@ export class ButtonStates {
     }
   }
 
-  /** Tell a screen reader and draw again. */
-  private _say(text: string): void {
+  /** The place for screen reader messages. It is there before the first message, or that one may not be read. */
+  private _region(): HTMLElement {
     if (!this._live?.isConnected) {
       this._live = Object.assign(document.createElement('div'), { className: 'mc-button-live' });
       this._live.setAttribute('role', 'status');
       this._live.setAttribute('data-mc-button-live', '');
       this._host.renderRoot.append(this._live);
     }
-    this._live.textContent = text;
+    return this._live;
+  }
+
+  /** Tell a screen reader and draw again. */
+  private _say(text: string): void {
+    this._region().textContent = text;
     this._host.requestUpdate();
   }
 }

@@ -32,12 +32,13 @@ export function moveEdge(ranges: readonly Range[], at: number, to: number): Rang
 /** The colour at an end: that of the range that starts there, or else of the one that stops there. */
 export const edgeColour = (ranges: readonly Range[], at: number): string => (ranges.find((r) => r.from === at) ?? ranges.find((r) => r.to === at))?.color ?? '';
 
-/** One range more: after the last one, or in the second half of it when that reaches the end of the gauge. */
-export function addRange(ranges: readonly Range[]): Range[] {
+/** One range more: after the last one, or in the second half of it when that reaches the end of the gauge. The same list when there is no room. */
+export function addRange(ranges: readonly Range[]): readonly Range[] {
   const color = RANGE_COLOURS[ranges.length % RANGE_COLOURS.length];
   if (!ranges.length) return [{ from: 0, to: 100, color }];
   const last = ranges.reduce((a, b) => (b.to > a.to ? b : a));
   if (last.to < 100) return [...ranges, { from: last.to, to: 100, color }];
   const half = Math.round((last.from + last.to) / 2);
+  if (half <= last.from || half >= last.to) return ranges;
   return [...ranges.map((r) => (r === last ? { ...r, to: half } : r)), { from: half, to: 100, color }];
 }

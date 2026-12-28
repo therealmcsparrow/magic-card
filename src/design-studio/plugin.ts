@@ -30,8 +30,8 @@ export interface StudioPart {
   /** The name of the module, in the language of the user. */
   readonly name: string;
   readonly empty: DesignConfig;
-  /** The settings of a stored design; without one, those of an empty design. */
-  open(item: StudioItem | undefined): DesignConfig;
+  /** The settings of a stored design; without one, those of an empty design. The paths of those that cannot be used go in `dropped`. */
+  open(item: StudioItem | undefined, dropped: string[]): DesignConfig;
   /** After a save: what the library holds now. */
   stored(item: StudioItem): void;
   /** The stored form. The paths of the settings that cannot be stored go in `dropped`. */
