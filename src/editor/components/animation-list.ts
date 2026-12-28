@@ -148,6 +148,8 @@ export class AnimationList extends LitElement {
   @state() private _catalogue?: CataloguePreset[];
 
   private _unsubLibrary?: () => void;
+  /** The place of the entry just deleted, until the shorter list is drawn: the focus then moves on from there. */
+  private _removed?: number;
 
   /** Whether only built-in presets are offered. */
   private get _plain(): boolean {
@@ -226,8 +228,17 @@ export class AnimationList extends LitElement {
     return this._catalogue?.find((e) => catRef(e.id) === preset || catLiveRef(e.id) === preset);
   }
 
-  /** The follow control is part of the lazy icon animator chunk: load it once an entry plays a catalogue preset with a glow. */
-  protected updated(): void {
+  /** The deleted entry takes its focused button along: the focus goes to Delete of the next entry, else of the previous one, else to Add. */
+  private _focusAfterRemove(): void {
+    const at = this._removed!;
+    this._removed = undefined;
+    const del = this.renderRoot.querySelectorAll<HTMLElement>('.cond-head .danger');
+    (del[at] ?? del[at - 1] ?? this.renderRoot.querySelector<HTMLElement>('.add'))?.focus();
+  }
+
+  protected updated(changed: PropertyValues): void {
+    if (this._removed !== undefined && this.animations.length < ((changed.get('animations') as AnimationConfig[] | undefined)?.length ?? 0)) this._focusAfterRemove();
+    // the follow control is part of the lazy icon animator chunk: load it once an entry plays a catalogue preset with a glow
     if (!customElements.get(FOLLOW_TAG) && this.animations.some((a) => this._catEntry(a.preset)?.glow))
       void loadIconAnimator().then((ok) => ok && this.requestUpdate());
   }
@@ -289,6 +300,7 @@ export class AnimationList extends LitElement {
   }
 
   private _remove(index: number): void {
+    this._removed = index;
     this._write(this.animations.filter((_a, i) => i !== index));
   }
 
@@ -904,7 +916,7 @@ export class AnimationList extends LitElement {
       <div class="list">
         ${this.animations.map((a, i) => this._block(a, i, notes[i]))}
         <div>
-          <button type="button" class="btn btn-text btn-sm" ?disabled=${this.max !== undefined && this.animations.length >= this.max} @click=${() => this._add()}>
+          <button type="button" class="btn btn-text btn-sm add" ?disabled=${this.max !== undefined && this.animations.length >= this.max} @click=${() => this._add()}>
             <ha-icon icon="mdi:plus"></ha-icon>${t('card-editor.animation-list.add-animation')}
           </button>
           ${this._plain
