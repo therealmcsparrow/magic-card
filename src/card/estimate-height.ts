@@ -3,12 +3,10 @@ import { controlReserve } from '../modules/controls/controls.needs';
 import { childSlots } from '../utils/module-path';
 
 /**
- * Height in px of a module with its default settings on a card of 400 px wide, plus the 8 px gap to the next one: 48,
- * or its own number for the types that differ a lot (few, because magic-card.js carries them; the numbers repeat where
- * that is close enough). A layout module is as high as its tallest visible column; the children of `horizontal` and
- * `slider-layout` are next to each other. Hidden modules and those behind the others or on top (`background` and
- * `overlay`) take no height, and neither does a video or poster that is not alone (`shared`) in its container: it lies
- * behind the other modules. Modules that a display condition hides count: the config does not tell.
+ * Height in px of a module with default settings on a card 400 px wide, plus the 8 px gap: 48, or its own number for the few
+ * types that differ a lot (magic-card.js carries them). A layout module is as high as its tallest visible column. Hidden,
+ * `background` and `overlay` modules take no height, nor does a video or poster that shares its container (`shared`): it
+ * lies behind the others. Modules that a display condition hides count: the config does not tell.
  */
 const moduleHeight = (m: CardModule, shared?: unknown): number => {
   const slots = childSlots(m)?.map((modules) => modules.filter((child) => !child?.hidden));

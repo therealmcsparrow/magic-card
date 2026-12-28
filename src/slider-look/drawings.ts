@@ -148,11 +148,9 @@ function attributesOf(text: string): Map<string, string> | undefined {
 }
 
 /**
- * True for one well-formed <svg> of known tags and plain values, with nothing between the tags. A mask or clip path may
- * not use another: the browser draws the inner one again for every use, so a short text could take minutes. For the same
- * reason the DRAWING_MAX_ limits hold, and a clip path has one element: two detailed ones can hang the browser. A mask
- * takes the scale of the element that uses it, and a line width that of the element that inherits it, so both are
- * compared with the limit at the end.
+ * True for one well-formed <svg> of known tags and plain values, with nothing between the tags. A short text could take a
+ * browser minutes, so a mask or clip path may not use another, a clip path has one element and the DRAWING_MAX_ limits
+ * hold. A mask takes the scale of its user and a line width that of its heir, so both are compared with the limit at the end.
  */
 function plainSvg(svg: string): boolean {
   const open: string[] = [];

@@ -226,11 +226,10 @@ export type LookParseResult =
 export type ParseLook = (text: string) => LookParseResult;
 
 /**
- * applyLook(config, look): a new card config plus a summary. Card target: every LOOK_CARD_KEYS key is removed from the card, then
- * the look's card keys are written. Module targets: every module (rows, columns, tabs and nested children included) whose type the
- * look names, or every module when it has `"*"`, gets its target keys replaced: `"*"` first, then the type's own keys over them.
- * A look that writes the colour the old `use_entity_color` switch beats takes that switch out of the module, unless it writes `entity`.
- * Entities, content, actions, templates and every other key outside the targets stay. The result holds no gallery id, URL or other trace.
+ * applyLook(config, look): a new card config plus a summary. The card's LOOK_CARD_KEYS keys are replaced by the look's. Every module,
+ * nested ones included, whose type the look names (or `"*"`) gets its target keys replaced: `"*"` first, then the type's own keys.
+ * Writing a colour that the old `use_entity_color` switch beats takes that switch out, unless the look writes `entity`. Every key
+ * outside the targets stays. The result holds no gallery id, URL or other trace.
  */
 export type ApplyLook = <C extends object>(config: C, look: LookDoc) => { config: C; summary: LookApplySummary };
 

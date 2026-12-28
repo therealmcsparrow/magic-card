@@ -118,11 +118,9 @@ export function toggleNotSynced(list: string[] | undefined, path: string, curren
 }
 
 /**
- * Wraps onChange to auto-detect changed top-level properties and add them to
- * not_synced (structural keys are ignored). Like the original, it sets
- * not_synced on the `updated` object it receives. A colour that was taken out is
- * stored as an empty one. An `updated` with fewer marks than `current` is an
- * earlier state (Undo) or a reset: it keeps its own marks.
+ * Wraps onChange to add changed top-level properties to not_synced on the `updated` object it receives (structural keys
+ * are ignored). A colour that was taken out is stored as an empty one. An `updated` with fewer marks than `current` is
+ * an earlier state (Undo) or a reset: it keeps its own marks.
  */
 export function wrapOnChangeWithSync(
   current: CardModule,
