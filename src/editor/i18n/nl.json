@@ -2907,6 +2907,10 @@
     "text": "Stip",
     "hash": "599079bc"
   },
+  "card-editor.gauge-editor.drag-along-the-arc-or-use-the": {
+    "text": "Sleep langs de boog, of gebruik de pijltjestoetsen, om de waarde in te stellen. Een entiteit die je niet kunt instellen, zoals een sensor, toont alleen haar waarde.",
+    "hash": "9e143b33"
+  },
   "card-editor.gauge-editor.entity": {
     "text": "Entiteit",
     "hash": "2ed3bb60"
@@ -2926,6 +2930,10 @@
   "card-editor.gauge-editor.half-semicircle": {
     "text": "Half (halve cirkel)",
     "hash": "814df010"
+  },
+  "card-editor.gauge-editor.interactive": {
+    "text": "Waarde instellen met de meter",
+    "hash": "165baac8"
   },
   "card-editor.gauge-editor.line": {
     "text": "Lijn",
@@ -2987,6 +2995,10 @@
     "text": "Grootte is de breedte in pixels. Boogdikte en waardegrootte gelden voor een meter van 100 breed.",
     "hash": "61d08e48"
   },
+  "card-editor.gauge-editor.step": {
+    "text": "Stap",
+    "hash": "8e6a6cca"
+  },
   "card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": {
     "text": "De boog krijgt de kleur van het hoogste bereik op of onder de waarde.",
     "hash": "ff7f78ac"
@@ -3002,6 +3014,10 @@
   "card-editor.gauge-editor.track-colour": {
     "text": "Kleur van de baan",
     "hash": "35fa3b90"
+  },
+  "card-editor.gauge-editor.update-while-dragging": {
+    "text": "Bijwerken tijdens het slepen",
+    "hash": "f7d07777"
   },
   "card-editor.gauge-editor.value-in-range-colour": {
     "text": "Waarde in bereikkleur",

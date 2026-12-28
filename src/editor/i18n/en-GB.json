@@ -3932,6 +3932,11 @@
     "note": "Needle style option: a round dot on the arc at the value.",
     "max": 12
   },
+  "card-editor.gauge-editor.drag-along-the-arc-or-use-the": {
+    "text": "Drag along the arc, or use the arrow keys, to set the value. An entity that cannot be set, such as a sensor, still only shows its value.",
+    "note": "Help below the switch 'Set the value with the gauge'.",
+    "max": 190
+  },
   "card-editor.gauge-editor.entity": {
     "text": "Entity",
     "note": "Label of the picker for the entity whose value the gauge displays.",
@@ -3956,6 +3961,11 @@
     "text": "Half (semicircle)",
     "note": "Gauge style option: the dial is drawn as a 180 degree semicircle.",
     "max": 30
+  },
+  "card-editor.gauge-editor.interactive": {
+    "text": "Set the value with the gauge",
+    "note": "Switch in the settings of the gauge. When on, dragging along the arc sets the value of the entity, like turning a dial.",
+    "max": 39
   },
   "card-editor.gauge-editor.line": {
     "text": "Line",
@@ -4032,6 +4042,11 @@
     "note": "Hint under the Size and Arc thickness fields of the gauge. The names match those field labels.",
     "max": 150
   },
+  "card-editor.gauge-editor.step": {
+    "text": "Step",
+    "note": "Number field: the size of one step of the value.",
+    "max": 12
+  },
   "card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": {
     "text": "The arc takes the colour of the highest range at or below the value.",
     "note": "Hint under the colour ranges in the gauge editor; explains which range colour the arc uses.",
@@ -4051,6 +4066,11 @@
     "text": "Track colour",
     "note": "Label of the colour field for the empty part of the gauge arc.",
     "max": 30
+  },
+  "card-editor.gauge-editor.update-while-dragging": {
+    "text": "Update while dragging",
+    "note": "Switch. When on, the entity gets the new value during the drag instead of only on release.",
+    "max": 32
   },
   "card-editor.gauge-editor.value-in-range-colour": {
     "text": "Value in range colour",

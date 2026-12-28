@@ -39,6 +39,14 @@ export const gaugeEditor: ModuleEditor = {
         ${renderAttributeField(t('card-editor.gauge-editor.attribute'), c.attribute, (v) => onChange({ ...c, attribute: v }), hass, eid, 'attribute', syncCtx, attributeCaption(scope))}
         ${renderNumberField(t('card-editor.gauge-editor.min'), c.min, (v) => onChange({ ...c, min: v }), undefined, 'min', syncCtx)}
         ${renderNumberField(t('card-editor.gauge-editor.max'), c.max, (v) => onChange({ ...c, max: v }), undefined, 'max', syncCtx)}
+        ${renderToggleField(t('card-editor.gauge-editor.interactive'), c.interactive === true, (v) => onChange({ ...c, interactive: v || undefined }), 'interactive', syncCtx)}
+        ${renderFieldHint(t('card-editor.gauge-editor.drag-along-the-arc-or-use-the'))}
+        ${c.interactive === true
+          ? html`
+              ${renderToggleField(t('card-editor.gauge-editor.update-while-dragging'), c.live === true, (v) => onChange({ ...c, live: v || undefined }), 'live', syncCtx)}
+              ${renderNumberField(t('card-editor.gauge-editor.step'), c.step, (v) => onChange({ ...c, step: v > 0 ? v : undefined }), { min: 0, optional: true, placeholder: t('card-editor.number-format.automatic') }, 'step', syncCtx)}
+            `
+          : nothing}
         ${renderSelectField(
           t('card-editor.gauge-editor.gauge-style'),
           (c.gauge_style as string) === 'quarter' ? 'half' : c.gauge_style,

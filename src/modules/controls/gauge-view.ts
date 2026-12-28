@@ -4,12 +4,16 @@ import { CardModule, ColorRange, HomeAssistant, GaugeModuleConfig } from '../../
 import { entityDisplayName, entityNumber, formatEntityValue } from '../../utils/entity-value';
 import { rangeColor } from '../../utils/color-ranges';
 import { safeColor } from '../../utils/safe-css';
+import { numericControl } from '../../utils/entity-control';
+import { stopControlEvent } from '../../utils/slider-track';
+import { currentRenderContext } from '../../services/render-context';
+import { gaugeDial } from './gauge-dial';
 import { t } from '../../card/i18n';
 
 type SvgPart = TemplateResult | typeof nothing;
 
 /** The arc of one gauge style in a 100 wide viewBox: centre, radius, start angle and sweep in degrees (clockwise, 0 = east). */
-interface Arc {
+export interface Arc {
   cx: number;
   cy: number;
   r: number;
@@ -23,7 +27,7 @@ interface Arc {
   font: number;
 }
 
-const ARCS: Record<NonNullable<GaugeModuleConfig['gauge_style']>, Arc> = {
+export const ARCS: Record<NonNullable<GaugeModuleConfig['gauge_style']>, Arc> = {
   half: { cx: 50, cy: 55, r: 40, a0: 180, sweep: 180, round: true, hand: 40, font: 14 },
   full: { cx: 50, cy: 50, r: 40, a0: -90, sweep: 360, round: false, hand: 30, font: 16 },
   'three-quarter': { cx: 50, cy: 52, r: 40, a0: 135, sweep: 270, round: true, hand: 30, font: 16 },
@@ -81,10 +85,37 @@ function rangeSlices(ranges: ColorRange[] | undefined, min: number, max: number,
   return { slices, gaps };
 }
 
+/** What the gauge shows: the value as a number (none: an empty arc with a text) and its ends. */
+export interface GaugeReading {
+  num: number | undefined;
+  valueText: string;
+  unit: string;
+  min: number;
+  max: number;
+}
+
+/** The gauge as a control: what the arc and the keys do. */
+export interface GaugeControls {
+  dragging: boolean;
+  down: (e: PointerEvent) => void;
+  key: (e: KeyboardEvent) => void;
+}
+
+/** The height of the drawing, which is 100 wide: the half gauge is as tall as its arc, needle text and labels need. */
+export function drawingHeight(c: GaugeModuleConfig, unavailable: boolean): number {
+  if (c.gauge_style && c.gauge_style !== 'half' && ARCS[c.gauge_style]) return 100;
+  const hand = c.needle !== false && !unavailable && c.needle_style !== 'dot';
+  return (hand ? 76 : 70) + Math.max(0, (clamp(c.thickness, 2, 20, 8) - 8) / 2);
+}
+
 export class GaugeView implements ModuleView {
   renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult {
     const c = config as GaugeModuleConfig;
     const entity = c.entity && hass ? hass.states[c.entity] : undefined;
+    if (c.interactive === true && entity && hass) {
+      const ctrl = numericControl(hass, entity, c.attribute || undefined, { min: c.min, max: c.max, step: c.step });
+      if (!ctrl.readOnly) return html`${gaugeDial(c, hass, entity, ctrl, currentRenderContext()?.requestUpdate)}`;
+    }
     const min = Number.isFinite(Number(c.min)) ? Number(c.min) : 0;
     const max = Number.isFinite(Number(c.max)) ? Number(c.max) : 100;
     const attribute = c.attribute || undefined;
@@ -110,141 +141,157 @@ export class GaugeView implements ModuleView {
         unit = num === undefined || c.show_unit === false ? '' : v.unit;
       }
     }
-    const unavailable = num === undefined;
-    const value = unavailable ? min : Math.max(min, Math.min(max, num!));
-    const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
-    // Ranges see the clamped value, so a value past max (or below min) keeps the edge range's colour.
-    const color = rangeColor(unavailable ? undefined : value, c.severity) || 'var(--primary-color, #03a9f4)';
-    const name = c.show_name === false ? '' : entity ? entityDisplayName(hass, entity) : c.entity || '';
-    const label = `${name ? `${name}: ` : ''}${valueText}${unit ? ` ${unit}` : ''}`;
-
-    const style = c.gauge_style && ARCS[c.gauge_style] ? c.gauge_style : 'half';
-    const arc = ARCS[style];
-    const full = style === 'full';
-    const { cx, cy, r } = arc;
-    const thick = clamp(c.thickness, 2, 20, 8);
-    const track = c.track_color || 'var(--divider-color, #e0e0e0)';
-    const dot = c.needle_style === 'dot';
-    const needleOn = c.needle !== false && !unavailable;
-    // A line or pointer needle takes the middle, so the value moves out of its way; a dot rides on the arc.
-    const hand = needleOn && !dot;
-
-    const point = (deg: number, radius = r): [number, number] => {
-      const rad = (deg * Math.PI) / 180;
-      return [r2(cx + radius * Math.cos(rad)), r2(cy + radius * Math.sin(rad))];
-    };
-    const path = (from: number, to: number): string => {
-      const [x1, y1] = point(from);
-      const [x2, y2] = point(to);
-      return `M ${x1} ${y1} A ${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${x2} ${y2}`;
-    };
-    const end = arc.a0 + Math.min((pct / 100) * arc.sweep, full ? 359.99 : arc.sweep);
-    const trackShape = (stroke: string, opacity?: number, part = false): TemplateResult =>
-      full
-        ? svg`<circle data-mc-part=${part ? 'background' : nothing} cx=${cx} cy=${cy} r=${r} fill="none" stroke=${stroke} stroke-opacity=${opacity ?? nothing} stroke-width=${thick} />`
-        : svg`<path data-mc-part=${part ? 'background' : nothing} d=${path(arc.a0, arc.a0 + arc.sweep)} fill="none" stroke=${stroke} stroke-opacity=${opacity ?? nothing} stroke-width=${thick} stroke-linecap=${arc.round ? 'round' : nothing} />`;
-    const valueShape = (stroke: string, cap: string | typeof nothing = 'round'): SvgPart =>
-      pct > 0 ? svg`<path d=${path(arc.a0, end)} fill="none" stroke=${stroke} stroke-width=${thick} stroke-linecap=${cap} />` : nothing;
-
-    // Colour ranges drawn along the arc: faint on the track, full up to the value (one mask does both).
-    const mode = c.range_style === 'segments' || c.range_style === 'gradient' ? c.range_style : '';
-    const { slices, gaps } = mode ? rangeSlices(c.severity, min, max, mode === 'gradient') : { slices: [], gaps: false };
-    let arcs: SvgPart;
-    if (slices.length) {
-      const maskId = `mc-gauge-${String(c.id ?? '').replace(/[^\w-]/g, '_')}`;
-      // The pieces reach under the round caps at both ends of the track. The value ends flat, exactly on its
-      // colour: a round end would show a piece of the next range.
-      const cap = arc.round ? ((thick / 2 / r) * 180) / Math.PI + 1 : 0;
-      const [sx, sy] = point(arc.a0);
-      arcs = svg`
-        ${trackShape(track, undefined, true)}
-        ${gaps && !unavailable && pct > 0 ? svg`${valueShape(color, nothing)}${arc.round ? svg`<circle cx=${sx} cy=${sy} r=${thick / 2} fill=${color} />` : nothing}` : nothing}
-        <mask id=${maskId} maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140">
-          ${trackShape('#fff', 0.3)}
-          ${unavailable ? nothing : valueShape('#fff', nothing)}
-          ${arc.round && pct > 0 && !unavailable ? svg`<circle cx=${sx} cy=${sy} r=${thick / 2} fill="#fff" />` : nothing}
-        </mask>
-        <g mask="url(#${maskId})">
-          ${slices.map(
-            (s, i) => svg`<path
-              d=${path(arc.a0 + s.from * arc.sweep - (i ? 0 : cap), Math.min(arc.a0 + s.to * arc.sweep + (i === slices.length - 1 ? cap : 0.6), arc.a0 + (full ? 359.99 : arc.sweep + cap + 0.6)))}
-              fill="none" stroke=${s.color} style=${s.mix ? `stroke: ${s.mix}` : nothing} stroke-width=${thick} />`,
-          )}
-        </g>`;
-    } else {
-      arcs = svg`${trackShape(track, undefined, true)}${valueShape(color)}`;
-    }
-
-    const ticks = Math.round(clamp(c.ticks, 0, 40, 0));
-    const tickMarks = ticks
-      ? svg`<g stroke="currentColor" stroke-opacity="0.5" stroke-width="1">
-          ${Array.from({ length: full ? ticks : ticks + 1 }, (_, i) => {
-            const a = arc.a0 + (arc.sweep * i) / ticks;
-            const [x1, y1] = point(a, r - thick / 2 - 2);
-            const [x2, y2] = point(a, r - thick / 2 - 5);
-            return svg`<line x1=${x1} y1=${y1} x2=${x2} y2=${y2} />`;
-          })}
-        </g>`
-      : nothing;
-
-    const needleColor = c.needle_color || color;
-    let needle: SvgPart = nothing;
-    if (needleOn) {
-      const [x, y] = point(end, dot ? r : arc.hand);
-      if (dot) {
-        needle = svg`<circle cx=${x} cy=${y} r=${thick / 2 + 2} fill=${needleColor} stroke="var(--card-background-color, #fff)" stroke-width="1.5" />`;
-      } else if (c.needle_style === 'pointer') {
-        const [ax, ay] = point(end + 90, 3);
-        const [bx, by] = point(end - 90, 3);
-        needle = svg`<polygon points="${ax},${ay} ${x},${y} ${bx},${by}" fill=${needleColor} />
-          <circle cx=${cx} cy=${cy} r="4" fill=${needleColor} />`;
-      } else {
-        needle = svg`<line x1=${cx} y1=${cy} x2=${x} y2=${y} stroke=${needleColor} stroke-width="2" stroke-linecap="round" />
-          <circle cx=${cx} cy=${cy} r="3" fill=${needleColor} />`;
-      }
-    }
-
-    // Where the value sits: on the bottom line of the half gauge, in the centre of the others, or under a line
-    // or pointer needle. Digits are about 0.71 em tall, so half of that puts their middle on the centre.
-    const half = style === 'half';
-    const font = clamp(c.value_size, 6, 40, arc.font);
-    const textSize = unavailable ? Math.min(font, 10) : font;
-    const ty = hand ? (half ? 75 : full ? 74 : 84) : r2(half ? cy + thick / 2 : cy + textSize * 0.355);
-    const text = svg`
-      <text class="mc-gauge-text" data-mc-part="state" x="50" y=${ty} text-anchor="middle" font-size=${textSize} font-weight="600" fill=${c.value_range_color && !unavailable ? color : 'currentColor'}>
-        ${valueText}${unit ? svg`<tspan class="mc-gauge-unit" font-size=${Math.round(font * 0.55)} font-weight="400" dx="1">${unit}</tspan>` : nothing}
-      </text>`;
-
-    // Min and max at the ends of the arc; a full circle has no ends to label.
-    const ends = !full && (c.show_min_max ?? half);
-    const endLabel = (x: number, y: number, value: number) =>
-      svg`<text x=${x} y=${y} text-anchor="middle" font-size="8" fill="currentColor" opacity="0.6">${value}</text>`;
-    const labelY = r2(point(arc.a0)[1] + thick / 2 + 9);
-    const endLabels = !ends
-      ? nothing
-      : svg`${endLabel(point(arc.a0)[0], labelY, min)}${endLabel(point(arc.a0 + arc.sweep)[0], labelY, max)}`;
-
-    // The drawing is 100 wide; the half gauge is as tall as its arc, needle text and labels need.
-    const vbH = half ? (hand ? 76 : 70) + Math.max(0, (thick - 8) / 2) : 100;
-    const size = clamp(c.size, 40, 600, 0);
-    const width = size || (half ? 140 : 120);
-    const height = half && !size && thick <= 8 ? (hand ? 109 : 100) : Math.round((width * vbH) / 100);
-
-    return html`
-      <div
-        class="mc-module mc-gauge mc-gauge--${style}${unavailable && c.entity ? ' mc-gauge--unavailable' : ''}"
-        style="text-align: center;"
-        role="meter"
-        aria-valuemin=${min}
-        aria-valuemax=${max}
-        aria-valuenow=${unavailable ? nothing : value}
-        aria-valuetext=${label}
-      >
-        <svg data-mc-flow-end viewBox="0 0 100 ${vbH}" width=${width} height=${height}>
-          ${arcs}${tickMarks}${needle}${text}${endLabels}
-        </svg>
-        ${name ? html`<div class="mc-gauge-name" data-mc-part="name">${name}</div>` : nothing}
-      </div>
-    `;
+    return drawGauge(c, hass, { num, valueText, unit, min, max });
   }
+}
+
+/** The drawing of a gauge; with `controls` it is a dial the user can turn. */
+export function drawGauge(c: GaugeModuleConfig, hass: HomeAssistant | undefined, reading: GaugeReading, controls?: GaugeControls): TemplateResult {
+  const { num, valueText, unit, min, max } = reading;
+  const entity = c.entity && hass ? hass.states[c.entity] : undefined;
+  const unavailable = num === undefined;
+  const value = unavailable ? min : Math.max(min, Math.min(max, num!));
+  const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
+  // Ranges see the clamped value, so a value past max (or below min) keeps the edge range's colour.
+  const color = rangeColor(unavailable ? undefined : value, c.severity) || 'var(--primary-color, #03a9f4)';
+  const name = c.show_name === false ? '' : entity ? entityDisplayName(hass, entity) : c.entity || '';
+  const label = `${name ? `${name}: ` : ''}${valueText}${unit ? ` ${unit}` : ''}`;
+
+  const style = c.gauge_style && ARCS[c.gauge_style] ? c.gauge_style : 'half';
+  const arc = ARCS[style];
+  const full = style === 'full';
+  const { cx, cy, r } = arc;
+  const thick = clamp(c.thickness, 2, 20, 8);
+  const track = c.track_color || 'var(--divider-color, #e0e0e0)';
+  const dot = c.needle_style === 'dot';
+  const needleOn = c.needle !== false && !unavailable;
+  // A line or pointer needle takes the middle, so the value moves out of its way; a dot rides on the arc.
+  const hand = needleOn && !dot;
+
+  const point = (deg: number, radius = r): [number, number] => {
+    const rad = (deg * Math.PI) / 180;
+    return [r2(cx + radius * Math.cos(rad)), r2(cy + radius * Math.sin(rad))];
+  };
+  const path = (from: number, to: number): string => {
+    const [x1, y1] = point(from);
+    const [x2, y2] = point(to);
+    return `M ${x1} ${y1} A ${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${x2} ${y2}`;
+  };
+  const end = arc.a0 + Math.min((pct / 100) * arc.sweep, full ? 359.99 : arc.sweep);
+  const trackShape = (stroke: string, opacity?: number, part = false): TemplateResult =>
+    full
+      ? svg`<circle data-mc-part=${part ? 'background' : nothing} cx=${cx} cy=${cy} r=${r} fill="none" stroke=${stroke} stroke-opacity=${opacity ?? nothing} stroke-width=${thick} />`
+      : svg`<path data-mc-part=${part ? 'background' : nothing} d=${path(arc.a0, arc.a0 + arc.sweep)} fill="none" stroke=${stroke} stroke-opacity=${opacity ?? nothing} stroke-width=${thick} stroke-linecap=${arc.round ? 'round' : nothing} />`;
+  const valueShape = (stroke: string, cap: string | typeof nothing = 'round'): SvgPart =>
+    pct > 0 ? svg`<path d=${path(arc.a0, end)} fill="none" stroke=${stroke} stroke-width=${thick} stroke-linecap=${cap} />` : nothing;
+
+  // Colour ranges drawn along the arc: faint on the track, full up to the value (one mask does both).
+  const mode = c.range_style === 'segments' || c.range_style === 'gradient' ? c.range_style : '';
+  const { slices, gaps } = mode ? rangeSlices(c.severity, min, max, mode === 'gradient') : { slices: [], gaps: false };
+  let arcs: SvgPart;
+  if (slices.length) {
+    const maskId = `mc-gauge-${String(c.id ?? '').replace(/[^\w-]/g, '_')}`;
+    // The pieces reach under the round caps at both ends of the track. The value ends flat, exactly on its
+    // colour: a round end would show a piece of the next range.
+    const cap = arc.round ? ((thick / 2 / r) * 180) / Math.PI + 1 : 0;
+    const [sx, sy] = point(arc.a0);
+    arcs = svg`
+      ${trackShape(track, undefined, true)}
+      ${gaps && !unavailable && pct > 0 ? svg`${valueShape(color, nothing)}${arc.round ? svg`<circle cx=${sx} cy=${sy} r=${thick / 2} fill=${color} />` : nothing}` : nothing}
+      <mask id=${maskId} maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140">
+        ${trackShape('#fff', 0.3)}
+        ${unavailable ? nothing : valueShape('#fff', nothing)}
+        ${arc.round && pct > 0 && !unavailable ? svg`<circle cx=${sx} cy=${sy} r=${thick / 2} fill="#fff" />` : nothing}
+      </mask>
+      <g mask="url(#${maskId})">
+        ${slices.map(
+          (s, i) => svg`<path
+            d=${path(arc.a0 + s.from * arc.sweep - (i ? 0 : cap), Math.min(arc.a0 + s.to * arc.sweep + (i === slices.length - 1 ? cap : 0.6), arc.a0 + (full ? 359.99 : arc.sweep + cap + 0.6)))}
+            fill="none" stroke=${s.color} style=${s.mix ? `stroke: ${s.mix}` : nothing} stroke-width=${thick} />`,
+        )}
+      </g>`;
+  } else {
+    arcs = svg`${trackShape(track, undefined, true)}${valueShape(color)}`;
+  }
+
+  // The part of the arc that can be held: a little wider than the arc. A touch that starts anywhere else scrolls the page.
+  const grip = (on: GaugeControls): TemplateResult => svg`<path
+    class="mc-gauge-grip${on.dragging ? ' mc-dragging' : ''}"
+    d=${full ? `${path(arc.a0, arc.a0 + 180)} ${path(arc.a0 + 180, arc.a0 + 360)}` : path(arc.a0, arc.a0 + arc.sweep)}
+    fill="none" stroke="transparent" stroke-width=${thick + 12} stroke-linecap=${arc.round ? 'round' : nothing}
+    @pointerdown=${on.down} @pointerup=${stopControlEvent} @click=${stopControlEvent} />`;
+
+  const ticks = Math.round(clamp(c.ticks, 0, 40, 0));
+  const tickMarks = ticks
+    ? svg`<g stroke="currentColor" stroke-opacity="0.5" stroke-width="1">
+        ${Array.from({ length: full ? ticks : ticks + 1 }, (_, i) => {
+          const a = arc.a0 + (arc.sweep * i) / ticks;
+          const [x1, y1] = point(a, r - thick / 2 - 2);
+          const [x2, y2] = point(a, r - thick / 2 - 5);
+          return svg`<line x1=${x1} y1=${y1} x2=${x2} y2=${y2} />`;
+        })}
+      </g>`
+    : nothing;
+
+  const needleColor = c.needle_color || color;
+  let needle: SvgPart = nothing;
+  if (needleOn) {
+    const [x, y] = point(end, dot ? r : arc.hand);
+    if (dot) {
+      needle = svg`<circle cx=${x} cy=${y} r=${thick / 2 + 2} fill=${needleColor} stroke="var(--card-background-color, #fff)" stroke-width="1.5" />`;
+    } else if (c.needle_style === 'pointer') {
+      const [ax, ay] = point(end + 90, 3);
+      const [bx, by] = point(end - 90, 3);
+      needle = svg`<polygon points="${ax},${ay} ${x},${y} ${bx},${by}" fill=${needleColor} />
+        <circle cx=${cx} cy=${cy} r="4" fill=${needleColor} />`;
+    } else {
+      needle = svg`<line x1=${cx} y1=${cy} x2=${x} y2=${y} stroke=${needleColor} stroke-width="2" stroke-linecap="round" />
+        <circle cx=${cx} cy=${cy} r="3" fill=${needleColor} />`;
+    }
+  }
+
+  // Where the value sits: on the bottom line of the half gauge, in the centre of the others, or under a line
+  // or pointer needle. Digits are about 0.71 em tall, so half of that puts their middle on the centre.
+  const half = style === 'half';
+  const font = clamp(c.value_size, 6, 40, arc.font);
+  const textSize = unavailable ? Math.min(font, 10) : font;
+  const ty = hand ? (half ? 75 : full ? 74 : 84) : r2(half ? cy + thick / 2 : cy + textSize * 0.355);
+  const text = svg`
+    <text class="mc-gauge-text" data-mc-part="state" x="50" y=${ty} text-anchor="middle" font-size=${textSize} font-weight="600" fill=${c.value_range_color && !unavailable ? color : 'currentColor'}>
+      ${valueText}${unit ? svg`<tspan class="mc-gauge-unit" font-size=${Math.round(font * 0.55)} font-weight="400" dx="1">${unit}</tspan>` : nothing}
+    </text>`;
+
+  // Min and max at the ends of the arc; a full circle has no ends to label.
+  const ends = !full && (c.show_min_max ?? half);
+  const endLabel = (x: number, y: number, value: number) =>
+    svg`<text x=${x} y=${y} text-anchor="middle" font-size="8" fill="currentColor" opacity="0.6">${value}</text>`;
+  const labelY = r2(point(arc.a0)[1] + thick / 2 + 9);
+  const endLabels = !ends
+    ? nothing
+    : svg`${endLabel(point(arc.a0)[0], labelY, min)}${endLabel(point(arc.a0 + arc.sweep)[0], labelY, max)}`;
+
+  const vbH = drawingHeight(c, unavailable);
+  const size = clamp(c.size, 40, 600, 0);
+  const width = size || (half ? 140 : 120);
+  const height = half && !size && thick <= 8 ? (hand ? 109 : 100) : Math.round((width * vbH) / 100);
+
+  return html`
+    <div
+      class="mc-module mc-gauge mc-gauge--${style}${unavailable && c.entity ? ' mc-gauge--unavailable' : ''}"
+      style="text-align: center;"
+      role=${controls ? 'slider' : 'meter'}
+      tabindex=${controls ? 0 : nothing}
+      aria-label=${controls ? entityDisplayName(hass, entity!) : nothing}
+      aria-valuemin=${min}
+      aria-valuemax=${max}
+      aria-valuenow=${unavailable ? nothing : value}
+      aria-valuetext=${controls ? `${valueText}${unit ? ` ${unit}` : ''}` : label}
+      @keydown=${controls ? controls.key : nothing}
+    >
+      <svg data-mc-flow-end viewBox="0 0 100 ${vbH}" width=${width} height=${height}>
+        ${arcs}${tickMarks}${needle}${text}${endLabels}${controls ? grip(controls) : nothing}
+      </svg>
+      ${name ? html`<div class="mc-gauge-name" data-mc-part="name">${name}</div>` : nothing}
+    </div>
+  `;
 }

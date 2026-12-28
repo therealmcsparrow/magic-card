@@ -1090,6 +1090,12 @@ export interface GaugeModuleConfig extends CardModule, NumberFormat {
   value_size?: number;
   /** The value takes the colour of its range. */
   value_range_color?: boolean;
+  /** The gauge is a dial: dragging along the arc sets the entity's value (default false). Entities that cannot be set stay a meter. */
+  interactive?: boolean;
+  /** Dial: send the value during the drag, at most 4 times a second (default: once, on release). */
+  live?: boolean;
+  /** Dial: the step of the value (default: the entity's own). */
+  step?: number;
 }
 
 export interface HorizontalModuleConfig extends CardModule {

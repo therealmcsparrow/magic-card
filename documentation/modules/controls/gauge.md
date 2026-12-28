@@ -1,6 +1,6 @@
 # Gauge
 
-An arc gauge for a numeric value: a half circle, a full circle or three quarters of a circle. It only displays the value.
+An arc gauge for a numeric value: a half circle, a full circle or three quarters of a circle. It displays the value, and can also set it, like a dial you turn.
 
 | | |
 | --- | --- |
@@ -18,6 +18,9 @@ An arc gauge for a numeric value: a half circle, a full circle or three quarters
 | Attribute | `attribute` | attribute name | none | Reads this attribute instead of the state. |
 | Min | `min` | number | `0` | Start of the arc. |
 | Max | `max` | number | `100` | End of the arc. |
+| Set the value with the gauge | `interactive` | boolean | `false` | Makes the gauge a dial. See [The gauge as a dial](#the-gauge-as-a-dial). |
+| Update while dragging | `live` | boolean | `false` | Sends the value during the drag, at most four times a second, instead of only on release. Shown when the gauge sets the value. |
+| Step | `step` | number above 0 | the entity's own step | The size of one step of the value. Shown when the gauge sets the value. |
 | Gauge style | `gauge_style` | `half`, `full`, `three-quarter` | `half` | Half (semicircle), Full (circle) or Three-quarter (270 degrees, open at the bottom). Any other value, like `quarter` from earlier versions, draws as Half. |
 | Show needle | `needle` | boolean | `true` | Draws a needle at the value. `false` leaves it out. |
 | Show name | `show_name` | boolean | `true` | Shows the entity's name under the gauge. |
@@ -52,6 +55,16 @@ The Look group under these fields is folded until one of its options is set.
 -   An entity without a number shows an empty arc with the state as text.
 -   Without an entity yet, the gauge shows a preview at the middle of the range.
 -   Min greater than or equal to max shows "Min must be less than max".
+
+## The gauge as a dial
+
+With `interactive: true`, dragging along the arc sets the value of the entity. The value is sent when you let go. Press Escape during the drag to keep the old value.
+
+With the keyboard, the arrow keys change the value by one step, Page Up and Page Down by ten steps, and Home and End go to the ends.
+
+This works for the same entities as the [slider](slider.md), such as a light, a volume or the target of a thermostat. For an entity that cannot be set, such as a `sensor`, or one that is unavailable, the gauge only shows the value. Min and max can narrow the entity's own range, not widen it.
+
+Only the arc itself reacts to a drag, so you can still scroll the page by touching the rest of the gauge. The tap action keeps working there too.
 
 ## Colour ranges on the arc
 

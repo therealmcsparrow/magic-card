@@ -2907,6 +2907,10 @@
     "text": "Dot",
     "hash": "599079bc"
   },
+  "card-editor.gauge-editor.drag-along-the-arc-or-use-the": {
+    "text": "Drag along the arc, or use the arrow keys, to set the value. An entity that cannot be set, such as a sensor, still only shows its value.",
+    "hash": "9e143b33"
+  },
   "card-editor.gauge-editor.entity": {
     "text": "Entity",
     "hash": "2ed3bb60"
@@ -2926,6 +2930,10 @@
   "card-editor.gauge-editor.half-semicircle": {
     "text": "Half (semicircle)",
     "hash": "814df010"
+  },
+  "card-editor.gauge-editor.interactive": {
+    "text": "Set the value with the gauge",
+    "hash": "165baac8"
   },
   "card-editor.gauge-editor.line": {
     "text": "Line",
@@ -2987,6 +2995,10 @@
     "text": "Size is the width in pixels. Arc thickness and value size are measured on a gauge that is 100 wide.",
     "hash": "61d08e48"
   },
+  "card-editor.gauge-editor.step": {
+    "text": "Step",
+    "hash": "8e6a6cca"
+  },
   "card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": {
     "text": "The arc takes the color of the highest range at or below the value.",
     "hash": "ff7f78ac"
@@ -3002,6 +3014,10 @@
   "card-editor.gauge-editor.track-colour": {
     "text": "Track color",
     "hash": "35fa3b90"
+  },
+  "card-editor.gauge-editor.update-while-dragging": {
+    "text": "Update while dragging",
+    "hash": "f7d07777"
   },
   "card-editor.gauge-editor.value-in-range-colour": {
     "text": "Value in range color",
