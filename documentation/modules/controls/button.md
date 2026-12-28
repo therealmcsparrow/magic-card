@@ -59,7 +59,7 @@ With **Show the result of a tap** on, the button shows that it is busy and then 
 | Wait at most (s) | `feedback.wait` | 1 to 60 | `10` | Without a result by then, the tap counts as failed. |
 | Show the result for (s) | `feedback.show` | 0.5 to 10 | `2` | How long Done or Failed stays visible. |
 
-It works for actions that ask Home Assistant to do something, such as `toggle` and `perform-action`. Opening more info or another page has no result to show. When you switch something, the button waits until the entity really changes. A second tap while the button is busy does nothing.
+It works for actions that ask Home Assistant to do something, such as `toggle` and `perform-action`. Opening more info or another page has no result to show. When you switch something, the button waits until the entity really changes. When the entity does not exist, the button shows Failed. A second tap while the button is busy does nothing.
 
 ## Saved looks
 

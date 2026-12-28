@@ -29,6 +29,8 @@ interface Tap {
   /** The call gives the entity another state, so an accepted call alone is not the end. */
   changes: boolean;
   accepted?: boolean;
+  /** None of the entities called exists. Home Assistant accepts such a call and does nothing. */
+  missing: boolean;
 }
 
 /** One entry per button of the card, kept by its place and id so two buttons on one entity stay apart. */
@@ -103,7 +105,8 @@ export class ButtonStates {
       const hass = this._host.hass;
       if (!hass || b.tap?.phase === 'busy') return Promise.resolve();
       const target = data?.entity_id ?? (rest[0] as { entity_id?: unknown } | undefined)?.entity_id;
-      const id = Array.isArray(target) ? target[0] : target;
+      const ids: unknown[] = [target].flat();
+      const id = ids[0];
       const was = typeof id === 'string' ? hass.states?.[id] : undefined;
       const tap: Tap = {
         phase: 'busy',
@@ -113,6 +116,7 @@ export class ButtonStates {
         entity: was && (id as string),
         was,
         changes: willChange(service, was?.state),
+        missing: ids.every((i) => typeof i === 'string' && /^\w+\.\w+$/.test(i) && !hass.states?.[i]),
       };
       b.tap = tap;
       this._say(t('button-states.run.working', { name: tap.name }));
@@ -127,7 +131,8 @@ export class ButtonStates {
         () => {
           if (b.tap !== tap || tap.phase !== 'busy') return;
           tap.accepted = true;
-          if (!tap.entity) this._end(tap, 'done');
+          if (tap.missing) this._end(tap, 'failed');
+          else if (!tap.entity) this._end(tap, 'done');
           else if (!tap.changes) tap.until = Math.min(tap.until, Date.now() + GRACE);
         },
         () => b.tap === tap && tap.phase === 'busy' && this._end(tap, 'failed'),
