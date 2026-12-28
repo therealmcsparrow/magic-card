@@ -42,7 +42,7 @@ Some existing cards can look different after this update: linked cards with colo
 -   A module you copy from a card without a template keeps the fields you left empty on purpose.
 -   Importing or duplicating a slider that needs a newer Magic Card Utils now says so.
 -   When the image editor or the icon editor cannot open a file, the reason now shows right below the start tiles, in sight. Before, you had to scroll down to find it.
--   The title in the top bar of the image editor and the icon editor stays on one line. In windows around 1,400 pixels wide it could show one letter per line.
+-   The title in the top bar of the image editor and the icon editor no longer shows one letter per line in windows around 1,400 pixels wide. It is on one line, or hidden when the bar has no room for it.
 -   The image editor and the icon editor can be used on a phone: Save is always in view, the drawing fills the space there is, and texts no longer overlap.
 -   When you delete an animation with the keyboard, the focus goes to the next animation, or to the one before it, or to Add animation.
 -   Warnings show a warning sign instead of a question mark.
