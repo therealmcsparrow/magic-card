@@ -38,8 +38,8 @@ export class CardPreview extends LitElement {
     `,
   ];
 
-  /** The module to draw, with an id. */
-  @property({ attribute: false }) module: Record<string, unknown> = {};
+  /** The module to draw, with an id. An equal one does not set the card up again. */
+  @property({ attribute: false, hasChanged: (a, b) => JSON.stringify(a) !== JSON.stringify(b) }) module: Record<string, unknown> = {};
   @property({ attribute: false }) hass?: HomeAssistant;
   @property({ type: Boolean, reflect: true }) dark = false;
 

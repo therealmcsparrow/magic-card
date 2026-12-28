@@ -7,6 +7,7 @@ type Files = Partial<Record<DesignModule, () => Promise<StudioPartFile>>>;
 
 const REAL: Files = {
   slider: () => import(/* webpackChunkName: "design-slider" */ './slider/part'),
+  button: () => import(/* webpackChunkName: "design-button" */ './button/part'),
   gauge: () => import(/* webpackChunkName: "design-gauge" */ './gauge/part'),
 };
 let files = REAL;

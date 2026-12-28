@@ -456,9 +456,9 @@ const selfTest = () => {
     ['the entry holding a svg-image module fails', { chunks: [{ ...entry, modules: ['./src/index.ts', './src/svg-image/client.ts'] }, icon, particles], sinks }, 1],
     ['the image sanitiser in a chunk that is not svg-image fails', { chunks: [entry, icon, particles, { id: 9, parents: [0], files: ['magic-card-image-editor.js'], names: ['image-editor'], modules: [IS] }], sinks }, 1],
     ['utils mode: no svg-icon chunk and no entry passes', { chunks: [particles], sinks: ['./src/particles/svg.ts'], utils: true }, 0],
-    ['utils mode: the design studio's slider file holds the image sanitiser', { chunks: [{ ...imageChunk, parents: [], names: ['design-slider'] }], sinks: [], utils: true }, 0],
+    ['utils mode: the slider file holds the image sanitiser', { chunks: [{ ...imageChunk, parents: [], names: ['design-slider'] }], sinks: [], utils: true }, 0],
     ['utils mode: another file with the image sanitiser fails', { chunks: [{ ...imageChunk, parents: [], names: ['magic-card-theme-editor'] }], sinks: [], utils: true }, 1],
-    ['the design studio's slider file name does not count in the card graph', { chunks: [entry, icon, { ...imageChunk, names: ['design-slider'] }], sinks }, 1],
+    ['the slider file name does not count in the card graph', { chunks: [entry, icon, { ...imageChunk, names: ['design-slider'] }], sinks }, 1],
     ['utils mode: a sink chunk without the sanitiser still fails', { chunks: [{ ...particles, parents: [], modules: ['./src/particles/svg.ts'] }], sinks: ['./src/particles/svg.ts'], utils: true }, 1],
     ['a missing svg-image chunk is not an error', { chunks: [entry, icon, particles], sinks }, 0],
   ];

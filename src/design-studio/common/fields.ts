@@ -202,6 +202,8 @@ export function designFields(o: {
   entity: string;
   moduleType: 'button' | 'gauge';
   variant?: string;
+  /** Only what changes while the mouse is over it. */
+  hoverOnly?: boolean;
   write: (design: ModuleDesign | undefined) => void;
 }): TemplateResult {
   return html`<mc-design-panel
@@ -211,6 +213,7 @@ export function designFields(o: {
     .moduleEntity=${o.entity}
     .moduleType=${o.moduleType}
     .moduleVariant=${o.variant ?? ''}
+    .hoverOnly=${o.hoverOnly ?? false}
     .onChange=${(patch: Bag) => {
       const next = Object.fromEntries(Object.entries({ ...o.design, ...patch }).filter(([k, v]) => k !== '_markNotSynced' && v !== undefined && v !== ''));
       o.write(Object.keys(next).length ? (next as ModuleDesign) : undefined);

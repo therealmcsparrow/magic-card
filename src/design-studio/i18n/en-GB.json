@@ -1,4 +1,266 @@
 {
+  "design-studio.button.about-the-preview": {
+    "text": "Pick a state to change only that one. Nothing you try here is sent to your home.",
+    "note": "Sentence under the preview of the button.",
+    "max": 140
+  },
+  "design-studio.button.after-a-tap": {
+    "text": "After a tap",
+    "note": "Heading of the settings for busy, done and failed.",
+    "max": 30
+  },
+  "design-studio.button.all-states": {
+    "text": "All states",
+    "note": "The settings that count for every state of the button.",
+    "max": 30
+  },
+  "design-studio.button.busy": {
+    "text": "Busy",
+    "note": "State of a button while its action is carried out.",
+    "max": 20
+  },
+  "design-studio.button.done": {
+    "text": "Done",
+    "note": "State of a button whose action succeeded.",
+    "max": 20
+  },
+  "design-studio.button.failed": {
+    "text": "Failed",
+    "note": "State of a button whose action failed.",
+    "max": 20
+  },
+  "design-studio.button.filled": {
+    "text": "Filled",
+    "note": "Button style with a filled background.",
+    "max": 14
+  },
+  "design-studio.button.flat": {
+    "text": "Flat",
+    "note": "Button style without a background or border.",
+    "max": 14
+  },
+  "design-studio.button.hover": {
+    "text": "Mouse over",
+    "note": "State of a button while the mouse is over it.",
+    "max": 24
+  },
+  "design-studio.button.icon": {
+    "text": "Icon",
+    "note": "Icon of the button.",
+    "max": 24
+  },
+  "design-studio.button.icon-colour": {
+    "text": "Icon colour",
+    "note": "Colour of the icon of the button.",
+    "max": 30
+  },
+  "design-studio.button.icon-follows-entity": {
+    "text": "Icon takes the colour of the entity",
+    "note": "Switch: the icon has the colour of the light.",
+    "max": 50
+  },
+  "design-studio.button.icon-only": {
+    "text": "Icon",
+    "note": "Button style with only an icon, no text.",
+    "max": 14
+  },
+  "design-studio.button.it-fails": {
+    "text": "It fails",
+    "note": "Choice: the tap on the sample button is refused.",
+    "max": 20
+  },
+  "design-studio.button.it-works": {
+    "text": "It works",
+    "note": "Choice: the tap on the sample button succeeds.",
+    "max": 20
+  },
+  "design-studio.button.label": {
+    "text": "Text",
+    "note": "Text field: what the button says in this state.",
+    "max": 24
+  },
+  "design-studio.button.label-help": {
+    "text": "Leave empty to keep the text of the button.",
+    "note": "Help below the text of one state.",
+    "max": 70
+  },
+  "design-studio.button.name": {
+    "text": "Button",
+    "note": "Name of the module being designed.",
+    "max": 30
+  },
+  "design-studio.button.no-answer": {
+    "text": "No answer",
+    "note": "Choice: the tap on the sample button gets no answer.",
+    "max": 20
+  },
+  "design-studio.button.off": {
+    "text": "Off",
+    "note": "State of a button whose light is off.",
+    "max": 20
+  },
+  "design-studio.button.on": {
+    "text": "On",
+    "note": "State of a button whose light is on.",
+    "max": 20
+  },
+  "design-studio.button.outline": {
+    "text": "Outline",
+    "note": "Button style with only a border.",
+    "max": 14
+  },
+  "design-studio.button.own-look": {
+    "text": "Changed",
+    "note": "Small mark on a state that has settings of its own.",
+    "max": 16
+  },
+  "design-studio.button.pick-a-state": {
+    "text": "Pick a state in the preview to give it a look of its own.",
+    "note": "Hint above the settings for all states.",
+    "max": 90
+  },
+  "design-studio.button.preset-answer": {
+    "text": "Clear answer",
+    "note": "Name of a ready-made button look.",
+    "max": 20
+  },
+  "design-studio.button.preset-answer-help": {
+    "text": "Shows busy after a tap, then green for done or red for failed.",
+    "note": "Describes the ready-made look Clear answer.",
+    "max": 90
+  },
+  "design-studio.button.preset-glow": {
+    "text": "Glow",
+    "note": "Name of a ready-made button look.",
+    "max": 20
+  },
+  "design-studio.button.preset-glow-help": {
+    "text": "A dark button that glows blue when it is on.",
+    "note": "Describes the ready-made look Glow.",
+    "max": 90
+  },
+  "design-studio.button.preset-lit": {
+    "text": "Lit",
+    "note": "Name of a ready-made button look.",
+    "max": 20
+  },
+  "design-studio.button.preset-lit-help": {
+    "text": "Turns amber when it is on and fades when it is unavailable.",
+    "note": "Describes the ready-made look Lit.",
+    "max": 90
+  },
+  "design-studio.button.preset-outline": {
+    "text": "Pill",
+    "note": "Name of a ready-made button look.",
+    "max": 20
+  },
+  "design-studio.button.preset-outline-help": {
+    "text": "A round outline that fills green when it is on.",
+    "note": "Describes the ready-made look Pill.",
+    "max": 90
+  },
+  "design-studio.button.preset-plain": {
+    "text": "Plain",
+    "note": "Name of a ready-made button look.",
+    "max": 20
+  },
+  "design-studio.button.preset-plain-help": {
+    "text": "A button without extra settings.",
+    "note": "Describes the ready-made look Plain.",
+    "max": 90
+  },
+  "design-studio.button.pressed": {
+    "text": "Pressed",
+    "note": "State of a button while it is held down.",
+    "max": 24
+  },
+  "design-studio.button.reset-state": {
+    "text": "Reset this state",
+    "note": "Button that removes the settings of the chosen state.",
+    "max": 30
+  },
+  "design-studio.button.results-are-off": {
+    "text": "You only see this state on a card when \"Show the result of a tap\" is on, under All states.",
+    "note": "Hint above the settings of the states busy, done and failed.",
+    "max": 130
+  },
+  "design-studio.button.sample-label": {
+    "text": "Living room",
+    "note": "Label of the sample button in the preview.",
+    "max": 24
+  },
+  "design-studio.button.setting-of-state": {
+    "text": "{state}: {setting}",
+    "note": "A setting of one state, in a list of settings that were not saved.",
+    "max": 80,
+    "vars": {
+      "setting": "the name of the setting",
+      "state": "the name of the state"
+    }
+  },
+  "design-studio.button.settings-for": {
+    "text": "Settings for: {state}",
+    "note": "Read by a screen reader after picking a state.",
+    "max": 60,
+    "vars": {
+      "state": "the name of the state"
+    }
+  },
+  "design-studio.button.show-for": {
+    "text": "Show the result for (s)",
+    "note": "Number field: seconds that done and failed stay visible.",
+    "max": 40
+  },
+  "design-studio.button.show-for-help": {
+    "text": "How long Done or Failed stays visible.",
+    "note": "Help below the time the result is visible.",
+    "max": 70
+  },
+  "design-studio.button.show-results": {
+    "text": "Show the result of a tap",
+    "note": "Switch for the states busy, done and failed.",
+    "max": 40
+  },
+  "design-studio.button.show-results-help": {
+    "text": "The button shows that it is busy, and then whether it worked.",
+    "note": "Help below the switch for the result of a tap.",
+    "max": 90
+  },
+  "design-studio.button.show-state": {
+    "text": "Show the state as text",
+    "note": "Switch: the button shows the state of its entity.",
+    "max": 40
+  },
+  "design-studio.button.style": {
+    "text": "Style",
+    "note": "Choice of the basic style of the button.",
+    "max": 24
+  },
+  "design-studio.button.try-it": {
+    "text": "Try it",
+    "note": "Heading above a button that can be pressed in the preview.",
+    "max": 24
+  },
+  "design-studio.button.try-it-without-results": {
+    "text": "Busy, Done and Failed appear here once \"Show the result of a tap\" is on.",
+    "note": "Hint below the sample button while the results are off.",
+    "max": 110
+  },
+  "design-studio.button.wait": {
+    "text": "Wait at most (s)",
+    "note": "Number field: seconds before a tap counts as failed.",
+    "max": 30
+  },
+  "design-studio.button.wait-help": {
+    "text": "Without a result by then, it counts as failed.",
+    "note": "Help below the longest wait.",
+    "max": 70
+  },
+  "design-studio.button.what-happens": {
+    "text": "What happens after a tap",
+    "note": "Choice of what the sample button gets as an answer.",
+    "max": 40
+  },
   "design-studio.common.design": {
     "text": "Design",
     "note": "Heading of the general design settings: background, border, shadow.",

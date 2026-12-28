@@ -1,4 +1,208 @@
 {
+  "design-studio.button.about-the-preview": {
+    "text": "Kies een toestand om alleen die te wijzigen. Wat je hier probeert, wordt niet naar je huis gestuurd.",
+    "hash": "e4035e1e"
+  },
+  "design-studio.button.after-a-tap": {
+    "text": "Na een tik",
+    "hash": "9ef58d13"
+  },
+  "design-studio.button.all-states": {
+    "text": "Alle toestanden",
+    "hash": "f1894114"
+  },
+  "design-studio.button.busy": {
+    "text": "Bezig",
+    "hash": "2b9cf77b"
+  },
+  "design-studio.button.done": {
+    "text": "Klaar",
+    "hash": "11a6767d"
+  },
+  "design-studio.button.failed": {
+    "text": "Mislukt",
+    "hash": "031a8f0f"
+  },
+  "design-studio.button.filled": {
+    "text": "Gevuld",
+    "hash": "3a1bc53f"
+  },
+  "design-studio.button.flat": {
+    "text": "Vlak",
+    "hash": "9285cedc"
+  },
+  "design-studio.button.hover": {
+    "text": "Muis erboven",
+    "hash": "bfc62d74"
+  },
+  "design-studio.button.icon": {
+    "text": "Pictogram",
+    "hash": "a35abcd6"
+  },
+  "design-studio.button.icon-colour": {
+    "text": "Kleur van pictogram",
+    "hash": "691d6a25"
+  },
+  "design-studio.button.icon-follows-entity": {
+    "text": "Pictogram krijgt de kleur van de entiteit",
+    "hash": "b4a91248"
+  },
+  "design-studio.button.icon-only": {
+    "text": "Icoon",
+    "hash": "a35abcd6"
+  },
+  "design-studio.button.it-fails": {
+    "text": "Het mislukt",
+    "hash": "96b0229a"
+  },
+  "design-studio.button.it-works": {
+    "text": "Het lukt",
+    "hash": "a64d06bd"
+  },
+  "design-studio.button.label": {
+    "text": "Tekst",
+    "hash": "71988c4d"
+  },
+  "design-studio.button.label-help": {
+    "text": "Laat leeg om de tekst van de knop te houden.",
+    "hash": "b851aa24"
+  },
+  "design-studio.button.name": {
+    "text": "Knop",
+    "hash": "707eab0c"
+  },
+  "design-studio.button.no-answer": {
+    "text": "Geen antwoord",
+    "hash": "7e49c68d"
+  },
+  "design-studio.button.off": {
+    "text": "Uit",
+    "hash": "ca7981b4"
+  },
+  "design-studio.button.on": {
+    "text": "Aan",
+    "hash": "13001175"
+  },
+  "design-studio.button.outline": {
+    "text": "Omlijnd",
+    "hash": "eabbf3ab"
+  },
+  "design-studio.button.own-look": {
+    "text": "Aangepast",
+    "hash": "2a6141e4"
+  },
+  "design-studio.button.pick-a-state": {
+    "text": "Kies een toestand in het voorbeeld om die een eigen uiterlijk te geven.",
+    "hash": "b8990440"
+  },
+  "design-studio.button.preset-answer": {
+    "text": "Duidelijk antwoord",
+    "hash": "2cc5d13f"
+  },
+  "design-studio.button.preset-answer-help": {
+    "text": "Toont bezig na een tik, daarna groen voor klaar of rood voor mislukt.",
+    "hash": "039f4e18"
+  },
+  "design-studio.button.preset-glow": {
+    "text": "Gloed",
+    "hash": "f534ed97"
+  },
+  "design-studio.button.preset-glow-help": {
+    "text": "Een donkere knop die blauw gloeit als hij aan is.",
+    "hash": "1e3f558b"
+  },
+  "design-studio.button.preset-lit": {
+    "text": "Verlicht",
+    "hash": "d587e23e"
+  },
+  "design-studio.button.preset-lit-help": {
+    "text": "Wordt amber als hij aan is en vaag als hij niet beschikbaar is.",
+    "hash": "8b256bcb"
+  },
+  "design-studio.button.preset-outline": {
+    "text": "Pil",
+    "hash": "9945c78b"
+  },
+  "design-studio.button.preset-outline-help": {
+    "text": "Een ronde omlijning die groen wordt als hij aan is.",
+    "hash": "c36dd1e9"
+  },
+  "design-studio.button.preset-plain": {
+    "text": "Eenvoudig",
+    "hash": "8b854ade"
+  },
+  "design-studio.button.preset-plain-help": {
+    "text": "Een knop zonder extra instellingen.",
+    "hash": "393b2079"
+  },
+  "design-studio.button.pressed": {
+    "text": "Ingedrukt",
+    "hash": "57997acc"
+  },
+  "design-studio.button.reset-state": {
+    "text": "Deze toestand herstellen",
+    "hash": "3905899c"
+  },
+  "design-studio.button.results-are-off": {
+    "text": "Je ziet deze toestand pas op een kaart als \"Resultaat van een tik tonen\" aanstaat, onder Alle toestanden.",
+    "hash": "ffca1482"
+  },
+  "design-studio.button.sample-label": {
+    "text": "Woonkamer",
+    "hash": "268d40ee"
+  },
+  "design-studio.button.setting-of-state": {
+    "text": "{state}: {setting}",
+    "hash": "ccc050f1"
+  },
+  "design-studio.button.settings-for": {
+    "text": "Instellingen voor: {state}",
+    "hash": "de70749c"
+  },
+  "design-studio.button.show-for": {
+    "text": "Resultaat tonen (s)",
+    "hash": "d6ce2643"
+  },
+  "design-studio.button.show-for-help": {
+    "text": "Hoe lang Klaar of Mislukt zichtbaar blijft.",
+    "hash": "3a50f0a7"
+  },
+  "design-studio.button.show-results": {
+    "text": "Resultaat van een tik tonen",
+    "hash": "f3baec1b"
+  },
+  "design-studio.button.show-results-help": {
+    "text": "De knop toont dat hij bezig is en daarna of het is gelukt.",
+    "hash": "4e2f8492"
+  },
+  "design-studio.button.show-state": {
+    "text": "Toestand als tekst tonen",
+    "hash": "e99206b6"
+  },
+  "design-studio.button.style": {
+    "text": "Stijl",
+    "hash": "7e744141"
+  },
+  "design-studio.button.try-it": {
+    "text": "Probeer het",
+    "hash": "fe695111"
+  },
+  "design-studio.button.try-it-without-results": {
+    "text": "Bezig, Klaar en Mislukt verschijnen hier zodra \"Resultaat van een tik tonen\" aanstaat.",
+    "hash": "8d4d643a"
+  },
+  "design-studio.button.wait": {
+    "text": "Hooguit wachten (s)",
+    "hash": "de6d1772"
+  },
+  "design-studio.button.wait-help": {
+    "text": "Is er dan geen resultaat, dan telt het als mislukt.",
+    "hash": "eb179af5"
+  },
+  "design-studio.button.what-happens": {
+    "text": "Wat er na een tik gebeurt",
+    "hash": "26d1b411"
+  },
   "design-studio.common.design": {
     "text": "Vormgeving",
     "hash": "0072e6b9"

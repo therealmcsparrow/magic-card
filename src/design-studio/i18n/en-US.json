@@ -1,4 +1,208 @@
 {
+  "design-studio.button.about-the-preview": {
+    "text": "Pick a state to change only that one. Nothing you try here is sent to your home.",
+    "hash": "e4035e1e"
+  },
+  "design-studio.button.after-a-tap": {
+    "text": "After a tap",
+    "hash": "9ef58d13"
+  },
+  "design-studio.button.all-states": {
+    "text": "All states",
+    "hash": "f1894114"
+  },
+  "design-studio.button.busy": {
+    "text": "Busy",
+    "hash": "2b9cf77b"
+  },
+  "design-studio.button.done": {
+    "text": "Done",
+    "hash": "11a6767d"
+  },
+  "design-studio.button.failed": {
+    "text": "Failed",
+    "hash": "031a8f0f"
+  },
+  "design-studio.button.filled": {
+    "text": "Filled",
+    "hash": "3a1bc53f"
+  },
+  "design-studio.button.flat": {
+    "text": "Flat",
+    "hash": "9285cedc"
+  },
+  "design-studio.button.hover": {
+    "text": "Mouse over",
+    "hash": "bfc62d74"
+  },
+  "design-studio.button.icon": {
+    "text": "Icon",
+    "hash": "a35abcd6"
+  },
+  "design-studio.button.icon-colour": {
+    "text": "Icon color",
+    "hash": "691d6a25"
+  },
+  "design-studio.button.icon-follows-entity": {
+    "text": "Icon takes the color of the entity",
+    "hash": "b4a91248"
+  },
+  "design-studio.button.icon-only": {
+    "text": "Icon",
+    "hash": "a35abcd6"
+  },
+  "design-studio.button.it-fails": {
+    "text": "It fails",
+    "hash": "96b0229a"
+  },
+  "design-studio.button.it-works": {
+    "text": "It works",
+    "hash": "a64d06bd"
+  },
+  "design-studio.button.label": {
+    "text": "Text",
+    "hash": "71988c4d"
+  },
+  "design-studio.button.label-help": {
+    "text": "Leave empty to keep the text of the button.",
+    "hash": "b851aa24"
+  },
+  "design-studio.button.name": {
+    "text": "Button",
+    "hash": "707eab0c"
+  },
+  "design-studio.button.no-answer": {
+    "text": "No answer",
+    "hash": "7e49c68d"
+  },
+  "design-studio.button.off": {
+    "text": "Off",
+    "hash": "ca7981b4"
+  },
+  "design-studio.button.on": {
+    "text": "On",
+    "hash": "13001175"
+  },
+  "design-studio.button.outline": {
+    "text": "Outline",
+    "hash": "eabbf3ab"
+  },
+  "design-studio.button.own-look": {
+    "text": "Changed",
+    "hash": "2a6141e4"
+  },
+  "design-studio.button.pick-a-state": {
+    "text": "Pick a state in the preview to give it a look of its own.",
+    "hash": "b8990440"
+  },
+  "design-studio.button.preset-answer": {
+    "text": "Clear answer",
+    "hash": "2cc5d13f"
+  },
+  "design-studio.button.preset-answer-help": {
+    "text": "Shows busy after a tap, then green for done or red for failed.",
+    "hash": "039f4e18"
+  },
+  "design-studio.button.preset-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.button.preset-glow-help": {
+    "text": "A dark button that glows blue when it is on.",
+    "hash": "1e3f558b"
+  },
+  "design-studio.button.preset-lit": {
+    "text": "Lit",
+    "hash": "d587e23e"
+  },
+  "design-studio.button.preset-lit-help": {
+    "text": "Turns amber when it is on and fades when it is unavailable.",
+    "hash": "8b256bcb"
+  },
+  "design-studio.button.preset-outline": {
+    "text": "Pill",
+    "hash": "9945c78b"
+  },
+  "design-studio.button.preset-outline-help": {
+    "text": "A round outline that fills green when it is on.",
+    "hash": "c36dd1e9"
+  },
+  "design-studio.button.preset-plain": {
+    "text": "Plain",
+    "hash": "8b854ade"
+  },
+  "design-studio.button.preset-plain-help": {
+    "text": "A button without extra settings.",
+    "hash": "393b2079"
+  },
+  "design-studio.button.pressed": {
+    "text": "Pressed",
+    "hash": "57997acc"
+  },
+  "design-studio.button.reset-state": {
+    "text": "Reset this state",
+    "hash": "3905899c"
+  },
+  "design-studio.button.results-are-off": {
+    "text": "You only see this state on a card when \"Show the result of a tap\" is on, under All states.",
+    "hash": "ffca1482"
+  },
+  "design-studio.button.sample-label": {
+    "text": "Living room",
+    "hash": "268d40ee"
+  },
+  "design-studio.button.setting-of-state": {
+    "text": "{state}: {setting}",
+    "hash": "ccc050f1"
+  },
+  "design-studio.button.settings-for": {
+    "text": "Settings for: {state}",
+    "hash": "de70749c"
+  },
+  "design-studio.button.show-for": {
+    "text": "Show the result for (s)",
+    "hash": "d6ce2643"
+  },
+  "design-studio.button.show-for-help": {
+    "text": "How long Done or Failed stays visible.",
+    "hash": "3a50f0a7"
+  },
+  "design-studio.button.show-results": {
+    "text": "Show the result of a tap",
+    "hash": "f3baec1b"
+  },
+  "design-studio.button.show-results-help": {
+    "text": "The button shows that it is busy, and then whether it worked.",
+    "hash": "4e2f8492"
+  },
+  "design-studio.button.show-state": {
+    "text": "Show the state as text",
+    "hash": "e99206b6"
+  },
+  "design-studio.button.style": {
+    "text": "Style",
+    "hash": "7e744141"
+  },
+  "design-studio.button.try-it": {
+    "text": "Try it",
+    "hash": "fe695111"
+  },
+  "design-studio.button.try-it-without-results": {
+    "text": "Busy, Done and Failed appear here once \"Show the result of a tap\" is on.",
+    "hash": "8d4d643a"
+  },
+  "design-studio.button.wait": {
+    "text": "Wait at most (s)",
+    "hash": "de6d1772"
+  },
+  "design-studio.button.wait-help": {
+    "text": "Without a result by then, it counts as failed.",
+    "hash": "eb179af5"
+  },
+  "design-studio.button.what-happens": {
+    "text": "What happens after a tap",
+    "hash": "26d1b411"
+  },
   "design-studio.common.design": {
     "text": "Design",
     "hash": "0072e6b9"

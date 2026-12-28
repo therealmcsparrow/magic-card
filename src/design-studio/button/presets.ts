@@ -1,0 +1,69 @@
+import type { PartPreset } from '../common/fields';
+import { t } from '../i18n';
+
+/** A small still button: its off and on state next to each other. */
+const still = (off: string, on: string, radius: number, extra = ''): string =>
+  `<svg viewBox="0 0 56 40" width="56" height="40" aria-hidden="true" focusable="false"><rect x="2" y="8" width="24" height="24" rx="${radius}" ${off}/><rect x="30" y="8" width="24" height="24" rx="${radius}" ${on}/>${extra}</svg>`;
+const GREY = 'fill="rgba(128,128,128,.35)"';
+
+export const buttonPresets = (): PartPreset[] => [
+  {
+    id: 'plain',
+    label: t('design-studio.button.preset-plain'),
+    description: t('design-studio.button.preset-plain-help'),
+    preview: still(GREY, GREY, 6),
+    values: {},
+  },
+  {
+    id: 'lit',
+    label: t('design-studio.button.preset-lit'),
+    description: t('design-studio.button.preset-lit-help'),
+    preview: still(GREY, 'fill="#ffb300"', 7),
+    values: {
+      states: {
+        on: { icon_color: '#3e2723', design: { background: '#ffb300', color: '#3e2723' } },
+        unavailable: { design: { opacity: 0.5 } },
+      },
+    },
+  },
+  {
+    id: 'glow',
+    label: t('design-studio.button.preset-glow'),
+    description: t('design-studio.button.preset-glow-help'),
+    preview: still('fill="#1c2733"', 'fill="#1c2733" stroke="#4fc3f7" stroke-width="2"', 7, '<rect x="28" y="6" width="28" height="28" rx="9" fill="#4fc3f7" opacity=".3"/>'),
+    values: {
+      icon_color: '#90a4ae',
+      design: { background: '#1c2733', color: '#eceff1', border_radius: '14px' },
+      states: {
+        on: { icon_color: '#4fc3f7', design: { box_shadow: '0 0 16px rgba(79, 195, 247, 0.7)' } },
+        pressed: { design: { background: '#263849' } },
+        unavailable: { design: { opacity: 0.5 } },
+      },
+    },
+  },
+  {
+    id: 'outline',
+    label: t('design-studio.button.preset-outline'),
+    description: t('design-studio.button.preset-outline-help'),
+    preview: still('fill="none" stroke="#9e9e9e" stroke-width="1.5"', 'fill="#43a047"', 12),
+    values: {
+      button_style: 'outline',
+      design: { border_radius: '999px' },
+      states: { on: { icon_color: '#ffffff', design: { background: '#2e7d32', color: '#ffffff' } } },
+    },
+  },
+  {
+    id: 'answer',
+    label: t('design-studio.button.preset-answer'),
+    description: t('design-studio.button.preset-answer-help'),
+    preview: still('fill="#2e7d32"', 'fill="#c62828"', 7, '<path d="M8 20l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M37 15l10 10M47 15L37 25" stroke="#fff" stroke-width="2.5"/>'),
+    values: {
+      feedback: { enabled: true },
+      states: {
+        busy: { design: { opacity: 0.75 } },
+        done: { icon_color: '#ffffff', design: { background: '#2e7d32', color: '#ffffff' } },
+        failed: { icon_color: '#ffffff', design: { background: '#c62828', color: '#ffffff' } },
+      },
+    },
+  },
+];

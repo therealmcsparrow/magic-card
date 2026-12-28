@@ -335,6 +335,8 @@ look-editor	look-editor.mc-slider-look-editor.slider-colour	Slider color
 look-editor	look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or	The fill starts in the Slider color, which can also follow the entity. Gradient and Auto build on it.
 look-editor	look-editor.my-sliders.name-applied-own-colours-kept	{name} applied. This slider keeps its own colors.
 forum-shot	forum-shot.element.modes-legend	Colors
+design-studio	design-studio.button.icon-colour	Icon color
+design-studio	design-studio.button.icon-follows-entity	Icon takes the color of the entity
 design-studio	design-studio.drawing-field.keeps-its-own-colours	The drawing keeps its own colors.
 design-studio	design-studio.drawing-field.use-slider-colour	Use slider color
 design-studio	design-studio.gauge.about-the-preview	This is a test gauge: drag the handles on the arc to change its color ranges and thickness. A theme of your own can give other colors.
