@@ -74,6 +74,10 @@ With Segments, every range is drawn along the arc at its own place. The part up 
 
 In both, the filled part ends flat, exactly at the value. A part of the scale without a range uses the track colour, and the theme's primary colour once the value reaches it. Without any colour range the gauge draws as with One colour. Gradient needs a browser that supports `color-mix`. An older browser shows the range colours without the blend.
 
+## Saved looks
+
+**Saved looks** lists the gauge designs in [My designs](../../design-studio/README.md). Pick one to give this gauge its look. The colour ranges are fitted to the Min and Max of this gauge, and its entity and dial settings stay. This needs Magic Card Utils.
+
 ## Example
 
 ```yaml

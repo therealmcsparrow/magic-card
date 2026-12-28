@@ -33,6 +33,38 @@ The state and attribute are formatted by Home Assistant, with the unit. Decimals
 
 The label can be a [Jinja template](../../yaml/value-syntax.md#jinja-templates). `entity` is the button's entity and `card_entity` is the card's. The tooltip and the accessible name use the rendered text.
 
+## Look per state
+
+A button can look different in each state. Open **Look per state** in the General tab, choose a state and change its text, icon, icon colour or design. Everything you leave empty stays as the button has it.
+
+| State | Key | When |
+| --- | --- | --- |
+| Off | `off` | The entity is off, or the button has no entity |
+| On | `on` | The entity is on or active, such as an open cover or a locked lock |
+| Unavailable | `unavailable` | The entity is unavailable or does not exist |
+| Pressed | `pressed` | While you press the button |
+| Busy | `busy` | After a tap, until the result is known |
+| Done | `done` | The tap worked |
+| Failed | `failed` | The tap did not work |
+
+The looks are stored under `states`. Each state takes `label`, `icon`, `icon_color` and `design`, with the same `design` keys as the button itself. The look while the mouse is over the button is the [hover design](../../design/hover.md). A state look goes on top of the conditional design rules of the button.
+
+## After a tap
+
+With **Show the result of a tap** on, the button shows that it is busy and then whether it worked. Busy has a spinning icon, Done a tick and Failed an exclamation mark, unless the state has an icon of its own. A screen reader says the result.
+
+| Label | Key | Type / values | Default | Effect |
+| --- | --- | --- | --- | --- |
+| Show the result of a tap | `feedback.enabled` | boolean | `false` | Shows Busy, then Done or Failed. |
+| Wait at most (s) | `feedback.wait` | 1 to 60 | `10` | Without a result by then, the tap counts as failed. |
+| Show the result for (s) | `feedback.show` | 0.5 to 10 | `2` | How long Done or Failed stays visible. |
+
+It works for actions that ask Home Assistant to do something, such as `toggle` and `perform-action`. Opening more info or another page has no result to show. When you switch something, the button waits until the entity really changes. A second tap while the button is busy does nothing.
+
+## Saved looks
+
+**Saved looks** lists the button designs in [My designs](../../design-studio/README.md). Pick one to give this button its look. The button keeps its own entity, text, icon and actions. This needs Magic Card Utils.
+
 ## Icon and text
 
 The Design tab has an Icon & text section in the Style group, for buttons only. Its settings are `design` keys, so they also work in the hover design and in conditional design rules. A key you leave out keeps the button as it is today.
@@ -98,6 +130,29 @@ After that the actions are yours to change. A button without actions does nothin
       action: toggle
     hold_action:
       action: more-info
+```
+
+A garage door button that shows the result of a tap, with a look of its own while the door is open:
+
+```yaml
+- type: button
+  entity: cover.garage
+  label: Garage
+  icon: mdi:garage
+  feedback:
+    enabled: true
+    wait: 30
+  states:
+    on:
+      label: Garage is open
+      icon: mdi:garage-open
+      design:
+        background: "#ff9800"
+    failed:
+      label: Did not move
+  actions:
+    tap_action:
+      action: toggle
 ```
 
 A tall button with the icon above a truncated label, a round icon background, and a different layout while the light is on:

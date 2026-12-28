@@ -401,7 +401,7 @@
     "max": 110
   },
   "transfer.library-view.a-drawing-can-no-longer-be-used": {
-    "text": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the slider builder first.",
+    "text": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the Design studio first.",
     "note": "Error when a saved slider is renamed or duplicated while one of its own SVG drawings breaks a limit that was added later.",
     "max": 140
   },
@@ -688,7 +688,7 @@
   },
   "transfer.library-view.new-slider": {
     "text": "New slider",
-    "note": "Button that opens the slider builder with an empty slider.",
+    "note": "Button that opens the Design studio with an empty slider.",
     "max": 25
   },
   "transfer.library-view.rename": {

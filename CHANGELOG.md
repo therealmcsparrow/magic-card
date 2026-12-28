@@ -4,6 +4,20 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
+## Unreleased
+
+The Design studio needs the Magic Card Utils version that is released together with this one. Everything else works without it.
+
+### Added
+-   **Design studio.** The slider builder is now the Design studio, for sliders, buttons and gauges. It opens from Magic Card Utils and saves everything in My designs. Your saved sliders are there too, and cards that use them do not change. See [Design studio](documentation/design-studio/README.md).
+-   **A look per state for buttons.** A button can have its own text, icon, colours and design when it is off, on, unavailable or pressed. See [Look per state](documentation/modules/controls/button.md#look-per-state).
+-   **Buttons that show the result of a tap.** Switch on Show the result of a tap, and the button shows that it is busy and then whether it worked. It is off for existing buttons. See [After a tap](documentation/modules/controls/button.md#after-a-tap).
+-   **The gauge as a dial.** With Set the value with the gauge on, you drag along the arc to set a thermostat, a light or a volume. The keyboard works too. See [The gauge as a dial](documentation/modules/controls/gauge.md#the-gauge-as-a-dial).
+-   **Saved looks for buttons and gauges.** Pick a design from My designs in the card editor, or save the look of the module you are editing.
+
+### Changed
+-   On a card linked to a template, more settings of a button or gauge can differ from the template, such as the button style and the arc thickness. Before, these changes were lost when the card loaded again.
+
 ## 2026.12.06-beta.2 (2026-12-28)
 
 A pre-release. Saving a slider with background animations needs Magic Card Utils 2026.12.5-beta.2. Everything else works with Magic Card Utils 2026.12.5-beta.1 too.

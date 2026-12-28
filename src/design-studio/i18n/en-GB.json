@@ -785,7 +785,7 @@
   },
   "design-studio.studio.colours": {
     "text": "Colours",
-    "note": "Heading of the section with the slider colour and the track colour.",
+    "note": "Heading of the section with the colour settings of the slider or button.",
     "max": 15
   },
   "design-studio.studio.conflict": {
@@ -858,7 +858,7 @@
   },
   "design-studio.studio.name-copy": {
     "text": "{name} (copy)",
-    "note": "Name of a slider saved as a copy. {name} is the name of the original.",
+    "note": "Name of a design saved as a copy. {name} is the name of the original.",
     "max": 25,
     "vars": {
       "name": "The name of the slider."
@@ -881,7 +881,7 @@
   },
   "design-studio.studio.not-running": {
     "text": "Magic Card Utils is not running. Check the integration, then save again.",
-    "note": "Error after Save when the integration that stores sliders is not loaded.",
+    "note": "Error after Save when the integration that stores designs is not loaded.",
     "max": 105
   },
   "design-studio.studio.only-an-administrator": {
@@ -906,17 +906,17 @@
   },
   "design-studio.studio.save": {
     "text": "Save",
-    "note": "Button in the top bar that stores the slider in the library.",
+    "note": "Button in the top bar that stores the design in the library.",
     "max": 15
   },
   "design-studio.studio.save-as-a-copy": {
     "text": "Save as a copy",
-    "note": "Button that stores the work as a new slider next to the existing one.",
+    "note": "Button that stores the work as a new design next to the existing one.",
     "max": 30
   },
   "design-studio.studio.saved": {
     "text": "{name} is saved.",
-    "note": "Confirmation after saving. {name} is the name of the slider.",
+    "note": "Confirmation after saving. {name} is the name of the design.",
     "max": 35,
     "vars": {
       "name": "The name of the slider."
@@ -924,12 +924,12 @@
   },
   "design-studio.studio.saving": {
     "text": "Saving…",
-    "note": "Text of the Save button while the slider is being stored.",
+    "note": "Text of the Save button while the design is being stored.",
     "max": 20
   },
   "design-studio.studio.start-empty": {
     "text": "Start empty",
-    "note": "Button that clears every setting and drawing of the slider.",
+    "note": "Button that clears every setting and drawing of the design.",
     "max": 25
   },
   "design-studio.studio.try-again": {

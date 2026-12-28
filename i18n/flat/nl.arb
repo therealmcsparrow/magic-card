@@ -10446,6 +10446,34 @@
     "x-max-length": 25,
     "x-source-hash": "b0a8b5c8"
   },
+  "button-states.run.button": "Knop",
+  "@button-states.run.button": {
+    "description": "Name of a button without a label, read by a screen reader before its result. Max 20 characters.",
+    "source_text": "Button",
+    "x-max-length": 20,
+    "x-source-hash": "707eab0c"
+  },
+  "button-states.run.done": "{name}: klaar",
+  "@button-states.run.done": {
+    "description": "Read by a screen reader when the action of a button succeeded. {name}: the label of the button. Max 40 characters.",
+    "source_text": "{name}: done",
+    "x-max-length": 40,
+    "x-source-hash": "77759a43"
+  },
+  "button-states.run.failed": "{name}: mislukt",
+  "@button-states.run.failed": {
+    "description": "Read by a screen reader when the action of a button failed or got no answer. {name}: the label of the button. Max 40 characters.",
+    "source_text": "{name}: failed",
+    "x-max-length": 40,
+    "x-source-hash": "795b01c1"
+  },
+  "button-states.run.working": "{name}: bezig",
+  "@button-states.run.working": {
+    "description": "Read by a screen reader after a tap, while Home Assistant carries out the action. {name}: the label of the button. Max 40 characters.",
+    "source_text": "{name}: working",
+    "x-max-length": 40,
+    "x-source-hash": "3a5840cd"
+  },
   "card-editor.action-editor.action": "Actie",
   "@card-editor.action-editor.action": {
     "description": "Label of the dropdown that picks what happens on this gesture, such as toggle or navigate. Max 10 characters.",
@@ -11460,6 +11488,139 @@
     "source_text": "Use entity icon",
     "x-max-length": 30,
     "x-source-hash": "e4d865ae"
+  },
+  "card-editor.button-states.after-a-tap": "Na een tik",
+  "@card-editor.button-states.after-a-tap": {
+    "description": "Heading of a fold-out section in the button settings. Max 29 characters.",
+    "source_text": "After a tap",
+    "x-max-length": 29,
+    "x-source-hash": "9ef58d13"
+  },
+  "card-editor.button-states.busy": "Bezig",
+  "@card-editor.button-states.busy": {
+    "description": "Option in the list of button states in the card editor. The action is still running. Max 30 characters.",
+    "source_text": "Busy",
+    "x-max-length": 30,
+    "x-source-hash": "2b9cf77b"
+  },
+  "card-editor.button-states.done": "Klaar",
+  "@card-editor.button-states.done": {
+    "description": "Option in the list of button states in the card editor. The action worked. Max 30 characters.",
+    "source_text": "Done",
+    "x-max-length": 30,
+    "x-source-hash": "11a6767d"
+  },
+  "card-editor.button-states.failed": "Mislukt",
+  "@card-editor.button-states.failed": {
+    "description": "Option in the list of button states in the card editor. The action did not work. Max 30 characters.",
+    "source_text": "Failed",
+    "x-max-length": 30,
+    "x-source-hash": "031a8f0f"
+  },
+  "card-editor.button-states.look-per-state": "Uiterlijk per toestand",
+  "@card-editor.button-states.look-per-state": {
+    "description": "Heading of a fold-out section in the button settings. Max 34 characters.",
+    "source_text": "Look per state",
+    "x-max-length": 34,
+    "x-source-hash": "bfcec40f"
+  },
+  "card-editor.button-states.off": "Uit",
+  "@card-editor.button-states.off": {
+    "description": "Option in the list of button states in the card editor. Max 30 characters.",
+    "source_text": "Off",
+    "x-max-length": 30,
+    "x-source-hash": "ca7981b4"
+  },
+  "card-editor.button-states.on": "Aan",
+  "@card-editor.button-states.on": {
+    "description": "Option in the list of button states in the card editor. Max 30 characters.",
+    "source_text": "On",
+    "x-max-length": 30,
+    "x-source-hash": "13001175"
+  },
+  "card-editor.button-states.pressed": "Ingedrukt",
+  "@card-editor.button-states.pressed": {
+    "description": "Option in the list of button states in the card editor. Max 30 characters.",
+    "source_text": "Pressed",
+    "x-max-length": 30,
+    "x-source-hash": "57997acc"
+  },
+  "card-editor.button-states.reset-this-state": "Deze toestand herstellen",
+  "@card-editor.button-states.reset-this-state": {
+    "description": "Button that removes the look of one state. Max 37 characters.",
+    "source_text": "Reset this state",
+    "x-max-length": 37,
+    "x-source-hash": "3905899c"
+  },
+  "card-editor.button-states.results-are-off": "Je ziet deze toestand alleen als \"Resultaat van een tik tonen\" aanstaat, onder Na een tik.",
+  "@card-editor.button-states.results-are-off": {
+    "description": "Help text at the states Busy, Done and Failed. Quotes the switch and the section below it. Max 141 characters.",
+    "source_text": "You only see this state when \"Show the result of a tap\" is on, under After a tap.",
+    "x-max-length": 141,
+    "x-source-hash": "bd79fea4"
+  },
+  "card-editor.button-states.show-for": "Resultaat tonen (s)",
+  "@card-editor.button-states.show-for": {
+    "description": "Label of a number field, in seconds: how long Done or Failed stays visible. Max 48 characters.",
+    "source_text": "Show the result for (s)",
+    "x-max-length": 48,
+    "x-source-hash": "d6ce2643"
+  },
+  "card-editor.button-states.show-results": "Resultaat van een tik tonen",
+  "@card-editor.button-states.show-results": {
+    "description": "Switch: the button shows busy, then done or failed. Max 50 characters.",
+    "source_text": "Show the result of a tap",
+    "x-max-length": 50,
+    "x-source-hash": "f3baec1b"
+  },
+  "card-editor.button-states.show-results-help": "De knop toont dat hij bezig is en daarna of het is gelukt.",
+  "@card-editor.button-states.show-results-help": {
+    "description": "Help text under the switch that shows the result of a tap. Max 109 characters.",
+    "source_text": "The button shows that it is busy, and then whether it worked.",
+    "x-max-length": 109,
+    "x-source-hash": "4e2f8492"
+  },
+  "card-editor.button-states.state": "Toestand",
+  "@card-editor.button-states.state": {
+    "description": "Label of the list of button states: off, on, busy and so on. Max 20 characters.",
+    "source_text": "State",
+    "x-max-length": 20,
+    "x-source-hash": "a3b50c47"
+  },
+  "card-editor.button-states.state-changed": "{state} (aangepast)",
+  "@card-editor.button-states.state-changed": {
+    "description": "A button state that has a look of its own, in the list of states. {state}: The name of the state, such as On. Max 40 characters.",
+    "source_text": "{state} (changed)",
+    "x-max-length": 40,
+    "x-source-hash": "8eb5e60b"
+  },
+  "card-editor.button-states.text": "Tekst",
+  "@card-editor.button-states.text": {
+    "description": "Label of a text field: what the button says in this state. Max 18 characters.",
+    "source_text": "Text",
+    "x-max-length": 18,
+    "x-source-hash": "71988c4d"
+  },
+  "card-editor.button-states.text-help": "Laat leeg om de tekst van de knop te houden.",
+  "@card-editor.button-states.text-help": {
+    "description": "Help text under the text field of a button state. Max 80 characters.",
+    "source_text": "Leave empty to keep the text of the button.",
+    "x-max-length": 80,
+    "x-source-hash": "b851aa24"
+  },
+  "card-editor.button-states.unavailable": "Niet beschikbaar",
+  "@card-editor.button-states.unavailable": {
+    "description": "Option in the list of button states in the card editor. Max 30 characters.",
+    "source_text": "Unavailable",
+    "x-max-length": 30,
+    "x-source-hash": "ca184496"
+  },
+  "card-editor.button-states.wait": "Hooguit wachten (s)",
+  "@card-editor.button-states.wait": {
+    "description": "Label of a number field, in seconds. After that the tap counts as failed. Max 37 characters.",
+    "source_text": "Wait at most (s)",
+    "x-max-length": 37,
+    "x-source-hash": "de6d1772"
   },
   "card-editor.camera-editor.aspect-ratio": "Beeldverhouding",
   "@card-editor.camera-editor.aspect-ratio": {
@@ -13724,6 +13885,27 @@
     "x-max-length": 100,
     "x-source-hash": "1a86f614"
   },
+  "card-editor.design-look-host.could-not-load-the-saved-looks": "De opgeslagen vormgeving kon niet worden geladen.",
+  "@card-editor.design-look-host.could-not-load-the-saved-looks": {
+    "description": "Error in the button and gauge settings, next to a Try again button. Max 60 characters.",
+    "source_text": "Couldn't load the saved looks.",
+    "x-max-length": 60,
+    "x-source-hash": "642e1cb1"
+  },
+  "card-editor.design-look-host.loading-saved-looks": "Opgeslagen vormgeving laden…",
+  "@card-editor.design-look-host.loading-saved-looks": {
+    "description": "Shown while the list of saved looks loads. Max 44 characters.",
+    "source_text": "Loading saved looks…",
+    "x-max-length": 44,
+    "x-source-hash": "b7c3cbfc"
+  },
+  "card-editor.design-look-host.saved-looks": "Opgeslagen vormgeving",
+  "@card-editor.design-look-host.saved-looks": {
+    "description": "Heading above the saved designs in the button and gauge settings. Max 29 characters.",
+    "source_text": "Saved looks",
+    "x-max-length": 29,
+    "x-source-hash": "d94d1e6f"
+  },
   "card-editor.design-panel.a-background-image-replaces-a-gradient": "Een achtergrondafbeelding vervangt hier een kleurverloop. Verwijder de afbeelding om een kleurverloop te gebruiken.",
   "@card-editor.design-panel.a-background-image-replaces-a-gradient": {
     "description": "Notice in the design Background section; explains an image blocks the gradient and how to free it. Max 130 characters.",
@@ -15559,6 +15741,13 @@
     "x-max-length": 12,
     "x-source-hash": "599079bc"
   },
+  "card-editor.gauge-editor.drag-along-the-arc-or-use-the": "Sleep langs de boog, of gebruik de pijltjestoetsen, om de waarde in te stellen. Een entiteit die je niet kunt instellen, zoals een sensor, toont alleen haar waarde.",
+  "@card-editor.gauge-editor.drag-along-the-arc-or-use-the": {
+    "description": "Help below the switch 'Set the value with the gauge'. Max 190 characters.",
+    "source_text": "Drag along the arc, or use the arrow keys, to set the value. An entity that cannot be set, such as a sensor, still only shows its value.",
+    "x-max-length": 190,
+    "x-source-hash": "9e143b33"
+  },
   "card-editor.gauge-editor.entity": "Entiteit",
   "@card-editor.gauge-editor.entity": {
     "description": "Label of the picker for the entity whose value the gauge displays. Max 10 characters.",
@@ -15593,6 +15782,13 @@
     "source_text": "Half (semicircle)",
     "x-max-length": 30,
     "x-source-hash": "814df010"
+  },
+  "card-editor.gauge-editor.interactive": "Waarde instellen met de meter",
+  "@card-editor.gauge-editor.interactive": {
+    "description": "Switch in the settings of the gauge. When on, dragging along the arc sets the value of the entity, like turning a dial. Max 39 characters.",
+    "source_text": "Set the value with the gauge",
+    "x-max-length": 39,
+    "x-source-hash": "165baac8"
   },
   "card-editor.gauge-editor.line": "Lijn",
   "@card-editor.gauge-editor.line": {
@@ -15699,6 +15895,13 @@
     "x-max-length": 150,
     "x-source-hash": "61d08e48"
   },
+  "card-editor.gauge-editor.step": "Stap",
+  "@card-editor.gauge-editor.step": {
+    "description": "Number field: the size of one step of the value. Max 12 characters.",
+    "source_text": "Step",
+    "x-max-length": 12,
+    "x-source-hash": "8e6a6cca"
+  },
   "card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": "De boog krijgt de kleur van het hoogste bereik op of onder de waarde.",
   "@card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": {
     "description": "Hint under the colour ranges in the gauge editor; explains which range colour the arc uses. Max 110 characters.",
@@ -15726,6 +15929,13 @@
     "source_text": "Track colour",
     "x-max-length": 30,
     "x-source-hash": "35fa3b90"
+  },
+  "card-editor.gauge-editor.update-while-dragging": "Bijwerken tijdens het slepen",
+  "@card-editor.gauge-editor.update-while-dragging": {
+    "description": "Switch. When on, the entity gets the new value during the drag instead of only on release. Max 32 characters.",
+    "source_text": "Update while dragging",
+    "x-max-length": 32,
+    "x-source-hash": "f7d07777"
   },
   "card-editor.gauge-editor.value-in-range-colour": "Waarde in bereikkleur",
   "@card-editor.gauge-editor.value-in-range-colour": {
@@ -23478,6 +23688,1496 @@
     "source_text": "Spinbox",
     "x-max-length": 15,
     "x-source-hash": "d539f275"
+  },
+  "design-studio.button.about-the-preview": "Kies een toestand om alleen die te wijzigen. Wat je hier probeert, wordt niet naar je huis gestuurd.",
+  "@design-studio.button.about-the-preview": {
+    "description": "Sentence under the preview of the button. Max 140 characters.",
+    "source_text": "Pick a state to change only that one. Nothing you try here is sent to your home.",
+    "x-max-length": 140,
+    "x-source-hash": "e4035e1e"
+  },
+  "design-studio.button.after-a-tap": "Na een tik",
+  "@design-studio.button.after-a-tap": {
+    "description": "Heading of the settings for busy, done and failed. Max 30 characters.",
+    "source_text": "After a tap",
+    "x-max-length": 30,
+    "x-source-hash": "9ef58d13"
+  },
+  "design-studio.button.all-states": "Alle toestanden",
+  "@design-studio.button.all-states": {
+    "description": "The settings that count for every state of the button. Max 30 characters.",
+    "source_text": "All states",
+    "x-max-length": 30,
+    "x-source-hash": "f1894114"
+  },
+  "design-studio.button.busy": "Bezig",
+  "@design-studio.button.busy": {
+    "description": "State of a button while its action is carried out. Max 20 characters.",
+    "source_text": "Busy",
+    "x-max-length": 20,
+    "x-source-hash": "2b9cf77b"
+  },
+  "design-studio.button.done": "Klaar",
+  "@design-studio.button.done": {
+    "description": "State of a button whose action succeeded. Max 20 characters.",
+    "source_text": "Done",
+    "x-max-length": 20,
+    "x-source-hash": "11a6767d"
+  },
+  "design-studio.button.failed": "Mislukt",
+  "@design-studio.button.failed": {
+    "description": "State of a button whose action failed. Max 20 characters.",
+    "source_text": "Failed",
+    "x-max-length": 20,
+    "x-source-hash": "031a8f0f"
+  },
+  "design-studio.button.filled": "Gevuld",
+  "@design-studio.button.filled": {
+    "description": "Button style with a filled background. Max 14 characters.",
+    "source_text": "Filled",
+    "x-max-length": 14,
+    "x-source-hash": "3a1bc53f"
+  },
+  "design-studio.button.flat": "Vlak",
+  "@design-studio.button.flat": {
+    "description": "Button style without a background or border. Max 14 characters.",
+    "source_text": "Flat",
+    "x-max-length": 14,
+    "x-source-hash": "9285cedc"
+  },
+  "design-studio.button.hover": "Muis erboven",
+  "@design-studio.button.hover": {
+    "description": "State of a button while the mouse is over it. Max 24 characters.",
+    "source_text": "Mouse over",
+    "x-max-length": 24,
+    "x-source-hash": "bfc62d74"
+  },
+  "design-studio.button.icon": "Pictogram",
+  "@design-studio.button.icon": {
+    "description": "Icon of the button. Max 24 characters.",
+    "source_text": "Icon",
+    "x-max-length": 24,
+    "x-source-hash": "a35abcd6"
+  },
+  "design-studio.button.icon-colour": "Kleur van pictogram",
+  "@design-studio.button.icon-colour": {
+    "description": "Colour of the icon of the button. Max 30 characters.",
+    "source_text": "Icon colour",
+    "x-max-length": 30,
+    "x-source-hash": "691d6a25"
+  },
+  "design-studio.button.icon-follows-entity": "Pictogram krijgt de kleur van de entiteit",
+  "@design-studio.button.icon-follows-entity": {
+    "description": "Switch: the icon has the colour of the light. Max 50 characters.",
+    "source_text": "Icon takes the colour of the entity",
+    "x-max-length": 50,
+    "x-source-hash": "b4a91248"
+  },
+  "design-studio.button.icon-only": "Icoon",
+  "@design-studio.button.icon-only": {
+    "description": "Button style with only an icon, no text. Max 14 characters.",
+    "source_text": "Icon",
+    "x-max-length": 14,
+    "x-source-hash": "a35abcd6"
+  },
+  "design-studio.button.it-fails": "Het mislukt",
+  "@design-studio.button.it-fails": {
+    "description": "Choice: the tap on the sample button is refused. Max 20 characters.",
+    "source_text": "It fails",
+    "x-max-length": 20,
+    "x-source-hash": "96b0229a"
+  },
+  "design-studio.button.it-works": "Het lukt",
+  "@design-studio.button.it-works": {
+    "description": "Choice: the tap on the sample button succeeds. Max 20 characters.",
+    "source_text": "It works",
+    "x-max-length": 20,
+    "x-source-hash": "a64d06bd"
+  },
+  "design-studio.button.label": "Tekst",
+  "@design-studio.button.label": {
+    "description": "Text field: what the button says in this state. Max 24 characters.",
+    "source_text": "Text",
+    "x-max-length": 24,
+    "x-source-hash": "71988c4d"
+  },
+  "design-studio.button.label-help": "Laat leeg om de tekst van de knop te houden.",
+  "@design-studio.button.label-help": {
+    "description": "Help below the text of one state. Max 70 characters.",
+    "source_text": "Leave empty to keep the text of the button.",
+    "x-max-length": 70,
+    "x-source-hash": "b851aa24"
+  },
+  "design-studio.button.name": "Knop",
+  "@design-studio.button.name": {
+    "description": "Name of the module being designed. Max 30 characters.",
+    "source_text": "Button",
+    "x-max-length": 30,
+    "x-source-hash": "707eab0c"
+  },
+  "design-studio.button.no-answer": "Geen antwoord",
+  "@design-studio.button.no-answer": {
+    "description": "Choice: the tap on the sample button gets no answer. Max 20 characters.",
+    "source_text": "No answer",
+    "x-max-length": 20,
+    "x-source-hash": "7e49c68d"
+  },
+  "design-studio.button.off": "Uit",
+  "@design-studio.button.off": {
+    "description": "State of a button whose light is off. Max 20 characters.",
+    "source_text": "Off",
+    "x-max-length": 20,
+    "x-source-hash": "ca7981b4"
+  },
+  "design-studio.button.on": "Aan",
+  "@design-studio.button.on": {
+    "description": "State of a button whose light is on. Max 20 characters.",
+    "source_text": "On",
+    "x-max-length": 20,
+    "x-source-hash": "13001175"
+  },
+  "design-studio.button.outline": "Omlijnd",
+  "@design-studio.button.outline": {
+    "description": "Button style with only a border. Max 14 characters.",
+    "source_text": "Outline",
+    "x-max-length": 14,
+    "x-source-hash": "eabbf3ab"
+  },
+  "design-studio.button.own-look": "Aangepast",
+  "@design-studio.button.own-look": {
+    "description": "Small mark on a state that has settings of its own. Max 16 characters.",
+    "source_text": "Changed",
+    "x-max-length": 16,
+    "x-source-hash": "2a6141e4"
+  },
+  "design-studio.button.pick-a-state": "Kies een toestand in het voorbeeld om die een eigen uiterlijk te geven.",
+  "@design-studio.button.pick-a-state": {
+    "description": "Hint above the settings for all states. Max 90 characters.",
+    "source_text": "Pick a state in the preview to give it a look of its own.",
+    "x-max-length": 90,
+    "x-source-hash": "b8990440"
+  },
+  "design-studio.button.preset-answer": "Duidelijk antwoord",
+  "@design-studio.button.preset-answer": {
+    "description": "Name of a ready-made button look. Max 20 characters.",
+    "source_text": "Clear answer",
+    "x-max-length": 20,
+    "x-source-hash": "2cc5d13f"
+  },
+  "design-studio.button.preset-answer-help": "Toont bezig na een tik, daarna groen voor klaar of rood voor mislukt.",
+  "@design-studio.button.preset-answer-help": {
+    "description": "Describes the ready-made look Clear answer. Max 90 characters.",
+    "source_text": "Shows busy after a tap, then green for done or red for failed.",
+    "x-max-length": 90,
+    "x-source-hash": "039f4e18"
+  },
+  "design-studio.button.preset-glow": "Gloed",
+  "@design-studio.button.preset-glow": {
+    "description": "Name of a ready-made button look. Max 20 characters.",
+    "source_text": "Glow",
+    "x-max-length": 20,
+    "x-source-hash": "f534ed97"
+  },
+  "design-studio.button.preset-glow-help": "Een donkere knop die blauw gloeit als hij aan is.",
+  "@design-studio.button.preset-glow-help": {
+    "description": "Describes the ready-made look Glow. Max 90 characters.",
+    "source_text": "A dark button that glows blue when it is on.",
+    "x-max-length": 90,
+    "x-source-hash": "1e3f558b"
+  },
+  "design-studio.button.preset-lit": "Verlicht",
+  "@design-studio.button.preset-lit": {
+    "description": "Name of a ready-made button look. Max 20 characters.",
+    "source_text": "Lit",
+    "x-max-length": 20,
+    "x-source-hash": "d587e23e"
+  },
+  "design-studio.button.preset-lit-help": "Wordt amber als hij aan is en vaag als hij niet beschikbaar is.",
+  "@design-studio.button.preset-lit-help": {
+    "description": "Describes the ready-made look Lit. Max 90 characters.",
+    "source_text": "Turns amber when it is on and fades when it is unavailable.",
+    "x-max-length": 90,
+    "x-source-hash": "8b256bcb"
+  },
+  "design-studio.button.preset-outline": "Pil",
+  "@design-studio.button.preset-outline": {
+    "description": "Name of a ready-made button look. Max 20 characters.",
+    "source_text": "Pill",
+    "x-max-length": 20,
+    "x-source-hash": "9945c78b"
+  },
+  "design-studio.button.preset-outline-help": "Een ronde omlijning die groen wordt als hij aan is.",
+  "@design-studio.button.preset-outline-help": {
+    "description": "Describes the ready-made look Pill. Max 90 characters.",
+    "source_text": "A round outline that fills green when it is on.",
+    "x-max-length": 90,
+    "x-source-hash": "c36dd1e9"
+  },
+  "design-studio.button.preset-plain": "Eenvoudig",
+  "@design-studio.button.preset-plain": {
+    "description": "Name of a ready-made button look. Max 20 characters.",
+    "source_text": "Plain",
+    "x-max-length": 20,
+    "x-source-hash": "8b854ade"
+  },
+  "design-studio.button.preset-plain-help": "Een knop zonder extra instellingen.",
+  "@design-studio.button.preset-plain-help": {
+    "description": "Describes the ready-made look Plain. Max 90 characters.",
+    "source_text": "A button without extra settings.",
+    "x-max-length": 90,
+    "x-source-hash": "393b2079"
+  },
+  "design-studio.button.pressed": "Ingedrukt",
+  "@design-studio.button.pressed": {
+    "description": "State of a button while it is held down. Max 24 characters.",
+    "source_text": "Pressed",
+    "x-max-length": 24,
+    "x-source-hash": "57997acc"
+  },
+  "design-studio.button.reset-state": "Deze toestand herstellen",
+  "@design-studio.button.reset-state": {
+    "description": "Button that removes the settings of the chosen state. Max 30 characters.",
+    "source_text": "Reset this state",
+    "x-max-length": 30,
+    "x-source-hash": "3905899c"
+  },
+  "design-studio.button.results-are-off": "Je ziet deze toestand pas op een kaart als \"Resultaat van een tik tonen\" aanstaat, onder Alle toestanden.",
+  "@design-studio.button.results-are-off": {
+    "description": "Hint above the settings of the states busy, done and failed. Max 130 characters.",
+    "source_text": "You only see this state on a card when \"Show the result of a tap\" is on, under All states.",
+    "x-max-length": 130,
+    "x-source-hash": "ffca1482"
+  },
+  "design-studio.button.sample-label": "Woonkamer",
+  "@design-studio.button.sample-label": {
+    "description": "Label of the sample button in the preview. Max 24 characters.",
+    "source_text": "Living room",
+    "x-max-length": 24,
+    "x-source-hash": "268d40ee"
+  },
+  "design-studio.button.setting-of-state": "{state}: {setting}",
+  "@design-studio.button.setting-of-state": {
+    "description": "A setting of one state, in a list of settings that were not saved. {setting}: the name of the setting. {state}: the name of the state. Max 80 characters.",
+    "source_text": "{state}: {setting}",
+    "x-max-length": 80,
+    "x-source-hash": "ccc050f1"
+  },
+  "design-studio.button.settings-for": "Instellingen voor: {state}",
+  "@design-studio.button.settings-for": {
+    "description": "Read by a screen reader after picking a state. {state}: the name of the state. Max 60 characters.",
+    "source_text": "Settings for: {state}",
+    "x-max-length": 60,
+    "x-source-hash": "de70749c"
+  },
+  "design-studio.button.show-for": "Resultaat tonen (s)",
+  "@design-studio.button.show-for": {
+    "description": "Number field: seconds that done and failed stay visible. Max 40 characters.",
+    "source_text": "Show the result for (s)",
+    "x-max-length": 40,
+    "x-source-hash": "d6ce2643"
+  },
+  "design-studio.button.show-for-help": "Hoe lang Klaar of Mislukt zichtbaar blijft.",
+  "@design-studio.button.show-for-help": {
+    "description": "Help below the time the result is visible. Max 70 characters.",
+    "source_text": "How long Done or Failed stays visible.",
+    "x-max-length": 70,
+    "x-source-hash": "3a50f0a7"
+  },
+  "design-studio.button.show-results": "Resultaat van een tik tonen",
+  "@design-studio.button.show-results": {
+    "description": "Switch for the states busy, done and failed. Max 40 characters.",
+    "source_text": "Show the result of a tap",
+    "x-max-length": 40,
+    "x-source-hash": "f3baec1b"
+  },
+  "design-studio.button.show-results-help": "De knop toont dat hij bezig is en daarna of het is gelukt.",
+  "@design-studio.button.show-results-help": {
+    "description": "Help below the switch for the result of a tap. Max 90 characters.",
+    "source_text": "The button shows that it is busy, and then whether it worked.",
+    "x-max-length": 90,
+    "x-source-hash": "4e2f8492"
+  },
+  "design-studio.button.show-state": "Toestand als tekst tonen",
+  "@design-studio.button.show-state": {
+    "description": "Switch: the button shows the state of its entity. Max 40 characters.",
+    "source_text": "Show the state as text",
+    "x-max-length": 40,
+    "x-source-hash": "e99206b6"
+  },
+  "design-studio.button.style": "Stijl",
+  "@design-studio.button.style": {
+    "description": "Choice of the basic style of the button. Max 24 characters.",
+    "source_text": "Style",
+    "x-max-length": 24,
+    "x-source-hash": "7e744141"
+  },
+  "design-studio.button.try-it": "Probeer het",
+  "@design-studio.button.try-it": {
+    "description": "Heading above a button that can be pressed in the preview. Max 24 characters.",
+    "source_text": "Try it",
+    "x-max-length": 24,
+    "x-source-hash": "fe695111"
+  },
+  "design-studio.button.try-it-without-results": "Bezig, Klaar en Mislukt verschijnen hier zodra \"Resultaat van een tik tonen\" aanstaat.",
+  "@design-studio.button.try-it-without-results": {
+    "description": "Hint below the sample button while the results are off. Max 110 characters.",
+    "source_text": "Busy, Done and Failed appear here once \"Show the result of a tap\" is on.",
+    "x-max-length": 110,
+    "x-source-hash": "8d4d643a"
+  },
+  "design-studio.button.wait": "Hooguit wachten (s)",
+  "@design-studio.button.wait": {
+    "description": "Number field: seconds before a tap counts as failed. Max 30 characters.",
+    "source_text": "Wait at most (s)",
+    "x-max-length": 30,
+    "x-source-hash": "de6d1772"
+  },
+  "design-studio.button.wait-help": "Is er dan geen resultaat, dan telt het als mislukt.",
+  "@design-studio.button.wait-help": {
+    "description": "Help below the longest wait. Max 70 characters.",
+    "source_text": "Without a result by then, it counts as failed.",
+    "x-max-length": 70,
+    "x-source-hash": "eb179af5"
+  },
+  "design-studio.button.what-happens": "Wat er na een tik gebeurt",
+  "@design-studio.button.what-happens": {
+    "description": "Choice of what the sample button gets as an answer. Max 40 characters.",
+    "source_text": "What happens after a tap",
+    "x-max-length": 40,
+    "x-source-hash": "26d1b411"
+  },
+  "design-studio.common.design": "Vormgeving",
+  "@design-studio.common.design": {
+    "description": "Heading of the general design settings: background, border, shadow. Max 24 characters.",
+    "source_text": "Design",
+    "x-max-length": 24,
+    "x-source-hash": "0072e6b9"
+  },
+  "design-studio.common.design-setting": "Vormgeving: {name}",
+  "@design-studio.common.design-setting": {
+    "description": "A general design setting that was left out of the saved design; {name} is its name in the configuration. {name}: The name of the setting in the configuration. Max 60 characters.",
+    "source_text": "Design: {name}",
+    "x-max-length": 60,
+    "x-source-hash": "8d19905f"
+  },
+  "design-studio.common.unavailable": "Niet beschikbaar",
+  "@design-studio.common.unavailable": {
+    "description": "State of the made-up entity in the preview. Max 24 characters.",
+    "source_text": "Unavailable",
+    "x-max-length": 24,
+    "x-source-hash": "ca184496"
+  },
+  "design-studio.drawing-field.bad-size": "De breedte en hoogte van de tekening moeten tussen 1 en 4096 eenheden liggen.",
+  "@design-studio.drawing-field.bad-size": {
+    "description": "Refusal of an SVG file whose viewBox is too small or too large. Max 110 characters.",
+    "source_text": "The width and height of the drawing must be between 1 and 4096 units.",
+    "x-max-length": 110,
+    "x-source-hash": "39a97db8",
+    "x-aliases": [
+      "slider-builder.drawing-field.bad-size"
+    ]
+  },
+  "design-studio.drawing-field.bad-viewbox": "Deze SVG heeft geen afmetingen. Geef hem een viewBox, of een breedte en hoogte, en probeer het opnieuw.",
+  "@design-studio.drawing-field.bad-viewbox": {
+    "description": "Refusal of an SVG file without a usable viewBox. viewBox is the name of an SVG attribute. Max 140 characters.",
+    "source_text": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
+    "x-max-length": 140,
+    "x-source-hash": "120bdbab",
+    "x-aliases": [
+      "slider-builder.drawing-field.bad-viewbox"
+    ]
+  },
+  "design-studio.drawing-field.could-not-open-images": "De opgeslagen afbeeldingen konden niet worden geopend.",
+  "@design-studio.drawing-field.could-not-open-images": {
+    "description": "Error after the From Images button when the list of images fails. Max 80 characters.",
+    "source_text": "The saved images could not be opened.",
+    "x-max-length": 80,
+    "x-source-hash": "e6994ca8",
+    "x-aliases": [
+      "slider-builder.drawing-field.could-not-open-images"
+    ]
+  },
+  "design-studio.drawing-field.could-not-read": "Het bestand kon niet worden gelezen.",
+  "@design-studio.drawing-field.could-not-read": {
+    "description": "Error when the browser cannot read the chosen file. Max 55 characters.",
+    "source_text": "The file could not be read.",
+    "x-max-length": 55,
+    "x-source-hash": "f60f4735",
+    "x-aliases": [
+      "slider-builder.drawing-field.could-not-read"
+    ]
+  },
+  "design-studio.drawing-field.empty": "In deze SVG staat niets om te tekenen.",
+  "@design-studio.drawing-field.empty": {
+    "description": "Refusal of an SVG file without any shape in it. Max 55 characters.",
+    "source_text": "There is nothing to draw in this SVG.",
+    "x-max-length": 55,
+    "x-source-hash": "b1adfa6f",
+    "x-aliases": [
+      "slider-builder.drawing-field.empty"
+    ]
+  },
+  "design-studio.drawing-field.fill": "Tekening voor de vulling",
+  "@design-studio.drawing-field.fill": {
+    "description": "Heading of the group where the user adds an own drawing for the filled part of the slider. Max 40 characters.",
+    "source_text": "Fill drawing",
+    "x-max-length": 40,
+    "x-source-hash": "886f59a7",
+    "x-aliases": [
+      "slider-builder.drawing-field.fill"
+    ]
+  },
+  "design-studio.drawing-field.fill-help": "De vulling gebruikt dezelfde instelling voor passend maken als de baan.",
+  "@design-studio.drawing-field.fill-help": {
+    "description": "Hint in the Fill drawing group: Stretch or Repeat is set at the track and also applies to the fill. Max 100 characters.",
+    "source_text": "The fill uses the same fit as the track.",
+    "x-max-length": 100,
+    "x-source-hash": "bf947788",
+    "x-aliases": [
+      "slider-builder.drawing-field.fill-help"
+    ]
+  },
+  "design-studio.drawing-field.fit": "Passend maken",
+  "@design-studio.drawing-field.fit": {
+    "description": "Label of the choice between Stretch and Repeat: how the drawing fills the track. Max 25 characters.",
+    "source_text": "Fit",
+    "x-max-length": 25,
+    "x-source-hash": "9f872ed4",
+    "x-aliases": [
+      "slider-builder.drawing-field.fit"
+    ]
+  },
+  "design-studio.drawing-field.from-images": "Uit Afbeeldingen",
+  "@design-studio.drawing-field.from-images": {
+    "description": "Button that opens the list of images saved in Magic Card Utils. Images is the name of that list. Max 30 characters.",
+    "source_text": "From Images",
+    "x-max-length": 30,
+    "x-source-hash": "8508cccd",
+    "x-aliases": [
+      "slider-builder.drawing-field.from-images"
+    ]
+  },
+  "design-studio.drawing-field.handle": "Tekening voor het handvat",
+  "@design-studio.drawing-field.handle": {
+    "description": "Heading of the group where the user adds an own drawing for the handle (the knob the user drags). Max 40 characters.",
+    "source_text": "Handle drawing",
+    "x-max-length": 40,
+    "x-source-hash": "23f89206",
+    "x-aliases": [
+      "slider-builder.drawing-field.handle"
+    ]
+  },
+  "design-studio.drawing-field.height-px": "Hoogte (px)",
+  "@design-studio.drawing-field.height-px": {
+    "description": "Number field: height of the drawn handle in pixels. Max 20 characters.",
+    "source_text": "Height (px)",
+    "x-max-length": 20,
+    "x-source-hash": "a8af39af",
+    "x-aliases": [
+      "slider-builder.drawing-field.height-px"
+    ]
+  },
+  "design-studio.drawing-field.keeps-its-own-colours": "De tekening houdt haar eigen kleuren.",
+  "@design-studio.drawing-field.keeps-its-own-colours": {
+    "description": "Hint under the Use slider colour switch while it is off. Max 55 characters.",
+    "source_text": "The drawing keeps its own colours.",
+    "x-max-length": 55,
+    "x-source-hash": "681a75ad",
+    "x-aliases": [
+      "slider-builder.drawing-field.keeps-its-own-colours"
+    ]
+  },
+  "design-studio.drawing-field.remove": "Verwijderen",
+  "@design-studio.drawing-field.remove": {
+    "description": "Button that takes the drawing away from this part of the slider. Max 20 characters.",
+    "source_text": "Remove",
+    "x-max-length": 20,
+    "x-source-hash": "c3812fc4",
+    "x-aliases": [
+      "slider-builder.drawing-field.remove"
+    ]
+  },
+  "design-studio.drawing-field.removed": "Verwijderd uit de tekening: {list}",
+  "@design-studio.drawing-field.removed": {
+    "description": "Shown after a file was cleaned. {list} names SVG elements and attributes, separated by commas. {list}: The names, separated by commas. Max 50 characters.",
+    "source_text": "Removed from the drawing: {list}",
+    "x-max-length": 50,
+    "x-source-hash": "464542b6",
+    "x-aliases": [
+      "slider-builder.drawing-field.removed"
+    ]
+  },
+  "design-studio.drawing-field.removed-and-more": "Verwijderd uit de tekening: {list} en nog {more, plural, one {# onderdeel} other {# onderdelen}}",
+  "@design-studio.drawing-field.removed-and-more": {
+    "description": "Shown after a file was cleaned, when the list is long. {list} names SVG elements and attributes; {more} counts the ones not named. {list}: The names, separated by commas. {more}: How many names were left out of the list. Max 130 characters.",
+    "source_text": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
+    "x-max-length": 130,
+    "x-source-hash": "80b4fd19",
+    "x-plural": [
+      "one",
+      "other"
+    ],
+    "x-aliases": [
+      "slider-builder.drawing-field.removed-and-more"
+    ]
+  },
+  "design-studio.drawing-field.repeat": "Herhalen",
+  "@design-studio.drawing-field.repeat": {
+    "description": "Choice under Fit: the drawing keeps its shape and is repeated along the track. Max 20 characters.",
+    "source_text": "Repeat",
+    "x-max-length": 20,
+    "x-source-hash": "b6b7a006",
+    "x-aliases": [
+      "slider-builder.drawing-field.repeat"
+    ]
+  },
+  "design-studio.drawing-field.replace-svg": "SVG vervangen",
+  "@design-studio.drawing-field.replace-svg": {
+    "description": "Button that opens the file window to choose another SVG file in place of the present drawing. Max 25 characters.",
+    "source_text": "Replace SVG",
+    "x-max-length": 25,
+    "x-source-hash": "375a13e0",
+    "x-aliases": [
+      "slider-builder.drawing-field.replace-svg"
+    ]
+  },
+  "design-studio.drawing-field.size-of-max": "Alle tekeningen samen: {size} van {max} KiB",
+  "@design-studio.drawing-field.size-of-max": {
+    "description": "Shows how much of the allowed size the drawings of this slider use together. {size} and {max} are numbers. {max}: The largest size allowed, a number of KiB. {size}: The size in use, a number of KiB. Max 65 characters.",
+    "source_text": "All drawings together: {size} of {max} KiB",
+    "x-max-length": 65,
+    "x-source-hash": "5c761c33",
+    "x-aliases": [
+      "slider-builder.drawing-field.size-of-max"
+    ]
+  },
+  "design-studio.drawing-field.stretch": "Uitrekken",
+  "@design-studio.drawing-field.stretch": {
+    "description": "Choice under Fit: one copy of the drawing is stretched over the whole track. Max 20 characters.",
+    "source_text": "Stretch",
+    "x-max-length": 20,
+    "x-source-hash": "a33fbcf8",
+    "x-aliases": [
+      "slider-builder.drawing-field.stretch"
+    ]
+  },
+  "design-studio.drawing-field.text": "Deze SVG bevat tekst. Zet de tekst om in paden en probeer het opnieuw.",
+  "@design-studio.drawing-field.text": {
+    "description": "Refusal of an SVG file with text in it. Paths are the outlines a drawing program can turn text into. Max 100 characters.",
+    "source_text": "This SVG contains text. Convert the text to paths and try again.",
+    "x-max-length": 100,
+    "x-source-hash": "ae23f290",
+    "x-aliases": [
+      "slider-builder.drawing-field.text"
+    ]
+  },
+  "design-studio.drawing-field.the-drawing": "De tekening zoals die nu is",
+  "@design-studio.drawing-field.the-drawing": {
+    "description": "Text alternative of the small picture that shows the drawing chosen for a slider part. Max 45 characters.",
+    "source_text": "The drawing as it is now",
+    "x-max-length": 45,
+    "x-source-hash": "b3888163",
+    "x-aliases": [
+      "slider-builder.drawing-field.the-drawing"
+    ]
+  },
+  "design-studio.drawing-field.the-shape-in-the-slider-colour": "Alleen de vorm van de tekening wordt gebruikt.",
+  "@design-studio.drawing-field.the-shape-in-the-slider-colour": {
+    "description": "Hint under the Use slider colour switch while it is on. Max 65 characters.",
+    "source_text": "Only the shape of the drawing is used.",
+    "x-max-length": 65,
+    "x-source-hash": "c8d3a0d0",
+    "x-aliases": [
+      "slider-builder.drawing-field.the-shape-in-the-slider-colour"
+    ]
+  },
+  "design-studio.drawing-field.too-large": "Deze tekening is te groot. Alle tekeningen van een schuifregelaar samen mogen {max} KiB zijn.",
+  "@design-studio.drawing-field.too-large": {
+    "description": "Refusal of an SVG file. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 130 characters.",
+    "source_text": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
+    "x-max-length": 130,
+    "x-source-hash": "ba28af09",
+    "x-aliases": [
+      "slider-builder.drawing-field.too-large"
+    ]
+  },
+  "design-studio.drawing-field.too-large-together": "Met deze tekening zou de schuifregelaar meer dan {max} KiB bevatten. Verwijder een andere tekening of kies een eenvoudigere.",
+  "@design-studio.drawing-field.too-large-together": {
+    "description": "Refusal of an SVG file that is fine by itself but not together with the drawings already in the slider. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 170 characters.",
+    "source_text": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
+    "x-max-length": 170,
+    "x-source-hash": "fcc22944",
+    "x-aliases": [
+      "slider-builder.drawing-field.too-large-together"
+    ]
+  },
+  "design-studio.drawing-field.track": "Tekening voor de baan",
+  "@design-studio.drawing-field.track": {
+    "description": "Heading of the group where the user adds an own drawing for the track of the slider (the bar the handle moves along). Max 35 characters.",
+    "source_text": "Track drawing",
+    "x-max-length": 35,
+    "x-source-hash": "156328ab",
+    "x-aliases": [
+      "slider-builder.drawing-field.track"
+    ]
+  },
+  "design-studio.drawing-field.unsafe": "Deze SVG bevat code die onveilig kan zijn en is daarom niet toegevoegd.",
+  "@design-studio.drawing-field.unsafe": {
+    "description": "Refusal of an SVG file that could not be made safe. Max 100 characters.",
+    "source_text": "This SVG contains code that could be unsafe, so it was not added.",
+    "x-max-length": 100,
+    "x-source-hash": "f86b2c23",
+    "x-aliases": [
+      "slider-builder.drawing-field.unsafe"
+    ]
+  },
+  "design-studio.drawing-field.unusable": "Dit bestand is geen bruikbare SVG.",
+  "@design-studio.drawing-field.unusable": {
+    "description": "Refusal of a file that is no SVG or cannot be read as one. Max 60 characters.",
+    "source_text": "This file is not an SVG that can be used.",
+    "x-max-length": 60,
+    "x-source-hash": "f97bf5cd",
+    "x-aliases": [
+      "slider-builder.drawing-field.unusable"
+    ]
+  },
+  "design-studio.drawing-field.upload-svg": "SVG uploaden",
+  "@design-studio.drawing-field.upload-svg": {
+    "description": "Button that opens the file window to choose an SVG file from this device. Max 25 characters.",
+    "source_text": "Upload SVG",
+    "x-max-length": 25,
+    "x-source-hash": "25be4dcf",
+    "x-aliases": [
+      "slider-builder.drawing-field.upload-svg"
+    ]
+  },
+  "design-studio.drawing-field.use-slider-colour": "Kleur van de schuifregelaar gebruiken",
+  "@design-studio.drawing-field.use-slider-colour": {
+    "description": "Switch. On: the drawing is painted in one colour, the colour of the slider. Off: it keeps its own colours. Max 55 characters.",
+    "source_text": "Use slider colour",
+    "x-max-length": 55,
+    "x-source-hash": "e738e1b3",
+    "x-aliases": [
+      "slider-builder.drawing-field.use-slider-colour"
+    ]
+  },
+  "design-studio.drawing-field.width-px": "Breedte (px)",
+  "@design-studio.drawing-field.width-px": {
+    "description": "Number field: width of the drawn handle in pixels. Max 25 characters.",
+    "source_text": "Width (px)",
+    "x-max-length": 25,
+    "x-source-hash": "bad5f0ee",
+    "x-aliases": [
+      "slider-builder.drawing-field.width-px"
+    ]
+  },
+  "design-studio.gauge.about-the-preview": "Dit is een testmeter: sleep de handvatten op de boog om de kleurbereiken en de dikte te wijzigen. Een eigen thema kan andere kleuren geven.",
+  "@design-studio.gauge.about-the-preview": {
+    "description": "Under the preview. Max 240 characters.",
+    "source_text": "This is a test gauge: drag the handles on the arc to change its colour ranges and thickness. A theme of your own can give other colours.",
+    "x-max-length": 240,
+    "x-source-hash": "adeceb52"
+  },
+  "design-studio.gauge.add-range": "Bereik toevoegen",
+  "@design-studio.gauge.add-range": {
+    "description": "Button in the section Colour ranges. Max 24 characters.",
+    "source_text": "Add range",
+    "x-max-length": 24,
+    "x-source-hash": "55fb64b6"
+  },
+  "design-studio.gauge.arc": "Boog",
+  "@design-studio.gauge.arc": {
+    "description": "Section heading: shape, size and thickness of the arc. Max 24 characters.",
+    "source_text": "Arc",
+    "x-max-length": 24,
+    "x-source-hash": "7291b1b6"
+  },
+  "design-studio.gauge.arc-thickness": "Dikte van de boog",
+  "@design-studio.gauge.arc-thickness": {
+    "description": "Number field and handle on the preview. Max 30 characters.",
+    "source_text": "Arc thickness",
+    "x-max-length": 30,
+    "x-source-hash": "3d383425"
+  },
+  "design-studio.gauge.colour-of-range-n": "Kleur van bereik {n}",
+  "@design-studio.gauge.colour-of-range-n": {
+    "description": "Colour field. {n}: The number of the range, counted from 1. Max 36 characters.",
+    "source_text": "Colour of range {n}",
+    "x-max-length": 36,
+    "x-source-hash": "23d8a699"
+  },
+  "design-studio.gauge.colour-ranges": "Kleurbereiken",
+  "@design-studio.gauge.colour-ranges": {
+    "description": "Section heading. Max 30 characters.",
+    "source_text": "Colour ranges",
+    "x-max-length": 30,
+    "x-source-hash": "8de38687"
+  },
+  "design-studio.gauge.colour-ranges-help": "Bereiken lopen van 0 tot 100% van de meter en passen dus bij elk minimum en maximum.",
+  "@design-studio.gauge.colour-ranges-help": {
+    "description": "Help in the section Colour ranges. Max 140 characters.",
+    "source_text": "Ranges run from 0 to 100% of the gauge, so they fit any minimum and maximum.",
+    "x-max-length": 140,
+    "x-source-hash": "1b7f96ac"
+  },
+  "design-studio.gauge.delete-range-n": "Bereik {n} verwijderen",
+  "@design-studio.gauge.delete-range-n": {
+    "description": "Button in the section Colour ranges. {n}: The number of the range, counted from 1. Max 30 characters.",
+    "source_text": "Delete range {n}",
+    "x-max-length": 30,
+    "x-source-hash": "235e9085"
+  },
+  "design-studio.gauge.dot": "Punt",
+  "@design-studio.gauge.dot": {
+    "description": "Needle style: a dot on the arc. Max 14 characters.",
+    "source_text": "Dot",
+    "x-max-length": 14,
+    "x-source-hash": "599079bc"
+  },
+  "design-studio.gauge.end-of-colour-range": "Grens {n} van de kleurbereiken",
+  "@design-studio.gauge.end-of-colour-range": {
+    "description": "Handle on the preview, read by screen readers. {n}: The number of the range, counted from 1. Max 50 characters.",
+    "source_text": "Boundary {n} of the colour ranges",
+    "x-max-length": 50,
+    "x-source-hash": "6dfa5250"
+  },
+  "design-studio.gauge.enlarged": "Vergroot",
+  "@design-studio.gauge.enlarged": {
+    "description": "The preview is larger than on a card. Max 16 characters.",
+    "source_text": "Enlarged",
+    "x-max-length": 16,
+    "x-source-hash": "525016e8"
+  },
+  "design-studio.gauge.from-percent": "Van (%)",
+  "@design-studio.gauge.from-percent": {
+    "description": "Start of a colour range. Max 20 characters.",
+    "source_text": "From (%)",
+    "x-max-length": 20,
+    "x-source-hash": "d9134ad8"
+  },
+  "design-studio.gauge.full": "Hele cirkel",
+  "@design-studio.gauge.full": {
+    "description": "A whole circle. Max 18 characters.",
+    "source_text": "Full circle",
+    "x-max-length": 18,
+    "x-source-hash": "2fc85e9a"
+  },
+  "design-studio.gauge.gradient": "Verloop",
+  "@design-studio.gauge.gradient": {
+    "description": "The ranges blend into each other. Max 18 characters.",
+    "source_text": "Gradient",
+    "x-max-length": 18,
+    "x-source-hash": "2523561c"
+  },
+  "design-studio.gauge.half": "Half",
+  "@design-studio.gauge.half": {
+    "description": "Half a circle. Max 16 characters.",
+    "source_text": "Half",
+    "x-max-length": 16,
+    "x-source-hash": "8082c15c"
+  },
+  "design-studio.gauge.line": "Lijn",
+  "@design-studio.gauge.line": {
+    "description": "Needle style. Max 14 characters.",
+    "source_text": "Line",
+    "x-max-length": 14,
+    "x-source-hash": "d7852cd0"
+  },
+  "design-studio.gauge.name": "Meter",
+  "@design-studio.gauge.name": {
+    "description": "Name of the module, after the title of the studio. Max 20 characters.",
+    "source_text": "Gauge",
+    "x-max-length": 20,
+    "x-source-hash": "f6d8f4c8"
+  },
+  "design-studio.gauge.needle": "Naald",
+  "@design-studio.gauge.needle": {
+    "description": "Section heading. Max 20 characters.",
+    "source_text": "Needle",
+    "x-max-length": 20,
+    "x-source-hash": "8f1913f5"
+  },
+  "design-studio.gauge.needle-colour": "Kleur van de naald",
+  "@design-studio.gauge.needle-colour": {
+    "description": "Colour field. Max 30 characters.",
+    "source_text": "Needle colour",
+    "x-max-length": 30,
+    "x-source-hash": "7d462013"
+  },
+  "design-studio.gauge.needle-style": "Stijl van de naald",
+  "@design-studio.gauge.needle-style": {
+    "description": "Choice of line, pointer or dot. Max 24 characters.",
+    "source_text": "Needle style",
+    "x-max-length": 24,
+    "x-source-hash": "5ff805cc"
+  },
+  "design-studio.gauge.one-colour": "Eén kleur",
+  "@design-studio.gauge.one-colour": {
+    "description": "The whole arc takes the colour of the range the value is in. Max 18 characters.",
+    "source_text": "One colour",
+    "x-max-length": 18,
+    "x-source-hash": "95230b16"
+  },
+  "design-studio.gauge.pointer": "Wijzer",
+  "@design-studio.gauge.pointer": {
+    "description": "Needle style: a tapered hand. Max 14 characters.",
+    "source_text": "Pointer",
+    "x-max-length": 14,
+    "x-source-hash": "d00f1e4d"
+  },
+  "design-studio.gauge.preset-classic": "Klassiek",
+  "@design-studio.gauge.preset-classic": {
+    "description": "Name or description of a ready-made gauge in the list of presets. Max 18 characters.",
+    "source_text": "Classic",
+    "x-max-length": 18,
+    "x-source-hash": "ae25d648"
+  },
+  "design-studio.gauge.preset-classic-help": "Halve cirkel met een naald",
+  "@design-studio.gauge.preset-classic-help": {
+    "description": "Name or description of a ready-made gauge in the list of presets. Max 60 characters.",
+    "source_text": "Half circle with a needle",
+    "x-max-length": 60,
+    "x-source-hash": "6ace8270"
+  },
+  "design-studio.gauge.preset-cold-to-warm": "Koud naar warm",
+  "@design-studio.gauge.preset-cold-to-warm": {
+    "description": "Name or description of a ready-made gauge in the list of presets. Max 18 characters.",
+    "source_text": "Cold to warm",
+    "x-max-length": 18,
+    "x-source-hash": "6eb8c511"
+  },
+  "design-studio.gauge.preset-cold-to-warm-help": "Van blauw naar rood, in elkaar overlopend",
+  "@design-studio.gauge.preset-cold-to-warm-help": {
+    "description": "Name or description of a ready-made gauge in the list of presets. Max 60 characters.",
+    "source_text": "Blue to red, blended",
+    "x-max-length": 60,
+    "x-source-hash": "f067ed85"
+  },
+  "design-studio.gauge.preset-dial": "Draaiknop",
+  "@design-studio.gauge.preset-dial": {
+    "description": "Name or description of a ready-made gauge in the list of presets. Max 18 characters.",
+    "source_text": "Dial",
+    "x-max-length": 18,
+    "x-source-hash": "9f2c3557"
+  },
+  "design-studio.gauge.preset-dial-help": "Dunne boog met een punt en maatstreepjes",
+  "@design-studio.gauge.preset-dial-help": {
+    "description": "Name or description of a ready-made gauge in the list of presets. Max 60 characters.",
+    "source_text": "Thin arc with a dot and tick marks",
+    "x-max-length": 60,
+    "x-source-hash": "dbe8dc80"
+  },
+  "design-studio.gauge.preset-ring": "Ring",
+  "@design-studio.gauge.preset-ring": {
+    "description": "Name or description of a ready-made gauge in the list of presets. Max 18 characters.",
+    "source_text": "Ring",
+    "x-max-length": 18,
+    "x-source-hash": "b3f952e8"
+  },
+  "design-studio.gauge.preset-ring-help": "Hele cirkel met een grote waarde",
+  "@design-studio.gauge.preset-ring-help": {
+    "description": "Name or description of a ready-made gauge in the list of presets. Max 60 characters.",
+    "source_text": "Full circle with a large value",
+    "x-max-length": 60,
+    "x-source-hash": "895cdf17"
+  },
+  "design-studio.gauge.preset-traffic-light": "Stoplicht",
+  "@design-studio.gauge.preset-traffic-light": {
+    "description": "Name or description of a ready-made gauge in the list of presets. Max 18 characters.",
+    "source_text": "Traffic light",
+    "x-max-length": 18,
+    "x-source-hash": "fcf40410"
+  },
+  "design-studio.gauge.preset-traffic-light-help": "Groen, oranje en rood langs de boog",
+  "@design-studio.gauge.preset-traffic-light-help": {
+    "description": "Name or description of a ready-made gauge in the list of presets. Max 60 characters.",
+    "source_text": "Green, orange and red along the arc",
+    "x-max-length": 60,
+    "x-source-hash": "c3451057"
+  },
+  "design-studio.gauge.range-n": "Bereik {n}",
+  "@design-studio.gauge.range-n": {
+    "description": "Heading of one colour range. {n}: The number of the range, counted from 1. Max 20 characters.",
+    "source_text": "Range {n}",
+    "x-max-length": 20,
+    "x-source-hash": "b67c65db"
+  },
+  "design-studio.gauge.real-size": "Ware grootte",
+  "@design-studio.gauge.real-size": {
+    "description": "The preview is as large as on a card. Max 16 characters.",
+    "source_text": "Real size",
+    "x-max-length": 16,
+    "x-source-hash": "ce3fc857"
+  },
+  "design-studio.gauge.segments": "Segmenten",
+  "@design-studio.gauge.segments": {
+    "description": "Every range shows along the arc. Max 18 characters.",
+    "source_text": "Segments",
+    "x-max-length": 18,
+    "x-source-hash": "48c64fe0"
+  },
+  "design-studio.gauge.shape": "Vorm",
+  "@design-studio.gauge.shape": {
+    "description": "Choice of half, three-quarter or full circle. Max 24 characters.",
+    "source_text": "Shape",
+    "x-max-length": 24,
+    "x-source-hash": "e0e49270"
+  },
+  "design-studio.gauge.show-as": "Tonen als",
+  "@design-studio.gauge.show-as": {
+    "description": "How the colour ranges show on the arc. Max 24 characters.",
+    "source_text": "Show as",
+    "x-max-length": 24,
+    "x-source-hash": "e6565cb8"
+  },
+  "design-studio.gauge.show-min-and-max": "Minimum en maximum tonen",
+  "@design-studio.gauge.show-min-and-max": {
+    "description": "Switch: the numbers at the ends of the arc. Max 40 characters.",
+    "source_text": "Show minimum and maximum",
+    "x-max-length": 40,
+    "x-source-hash": "0280f438"
+  },
+  "design-studio.gauge.show-name": "Naam tonen",
+  "@design-studio.gauge.show-name": {
+    "description": "Switch that shows or hides this part of the gauge. Max 30 characters.",
+    "source_text": "Show name",
+    "x-max-length": 30,
+    "x-source-hash": "0e222b6a"
+  },
+  "design-studio.gauge.show-needle": "Naald tonen",
+  "@design-studio.gauge.show-needle": {
+    "description": "Switch that shows or hides this part of the gauge. Max 30 characters.",
+    "source_text": "Show needle",
+    "x-max-length": 30,
+    "x-source-hash": "7ac5bcf8"
+  },
+  "design-studio.gauge.show-unit": "Eenheid tonen",
+  "@design-studio.gauge.show-unit": {
+    "description": "Switch: the unit of the value, such as %. Max 30 characters.",
+    "source_text": "Show unit",
+    "x-max-length": 30,
+    "x-source-hash": "eaef0003"
+  },
+  "design-studio.gauge.size-of-the-preview": "Grootte van het voorbeeld",
+  "@design-studio.gauge.size-of-the-preview": {
+    "description": "Name of the choice between enlarged and real size. Max 40 characters.",
+    "source_text": "Size of the preview",
+    "x-max-length": 40,
+    "x-source-hash": "653aebe0"
+  },
+  "design-studio.gauge.size-px": "Grootte (px)",
+  "@design-studio.gauge.size-px": {
+    "description": "Width of the gauge in pixels. Max 24 characters.",
+    "source_text": "Size (px)",
+    "x-max-length": 24,
+    "x-source-hash": "2c1cb5c6"
+  },
+  "design-studio.gauge.test-value": "Testwaarde",
+  "@design-studio.gauge.test-value": {
+    "description": "Name of the made-up sensor and label of the slider that sets it. Max 30 characters.",
+    "source_text": "Test value",
+    "x-max-length": 30,
+    "x-source-hash": "58a80d5d"
+  },
+  "design-studio.gauge.three-quarter": "Driekwart",
+  "@design-studio.gauge.three-quarter": {
+    "description": "Three quarters of a circle. Max 18 characters.",
+    "source_text": "Three-quarter",
+    "x-max-length": 18,
+    "x-source-hash": "2d0a83e7"
+  },
+  "design-studio.gauge.tick-marks": "Maatstreepjes",
+  "@design-studio.gauge.tick-marks": {
+    "description": "Number of equal steps marked along the arc. Max 30 characters.",
+    "source_text": "Tick marks",
+    "x-max-length": 30,
+    "x-source-hash": "ac870439"
+  },
+  "design-studio.gauge.tick-marks-help": "Het aantal gelijke stappen langs de boog. 0 toont er geen.",
+  "@design-studio.gauge.tick-marks-help": {
+    "description": "Help under Tick marks. Max 90 characters.",
+    "source_text": "The number of equal steps along the arc. 0 shows none.",
+    "x-max-length": 90,
+    "x-source-hash": "12d0e0b7"
+  },
+  "design-studio.gauge.to-percent": "Tot (%)",
+  "@design-studio.gauge.to-percent": {
+    "description": "End of a colour range. Max 20 characters.",
+    "source_text": "To (%)",
+    "x-max-length": 20,
+    "x-source-hash": "8ad4c55f"
+  },
+  "design-studio.gauge.track-colour": "Kleur van de baan",
+  "@design-studio.gauge.track-colour": {
+    "description": "Colour of the empty part of the arc. Max 30 characters.",
+    "source_text": "Track colour",
+    "x-max-length": 30,
+    "x-source-hash": "35fa3b90"
+  },
+  "design-studio.gauge.value-and-text": "Waarde en tekst",
+  "@design-studio.gauge.value-and-text": {
+    "description": "Section heading. Max 30 characters.",
+    "source_text": "Value and text",
+    "x-max-length": 30,
+    "x-source-hash": "a4b55202"
+  },
+  "design-studio.gauge.value-in-range-colour": "Waarde in kleur van het bereik",
+  "@design-studio.gauge.value-in-range-colour": {
+    "description": "Switch: the number takes the colour of its range. Max 40 characters.",
+    "source_text": "Value in range colour",
+    "x-max-length": 40,
+    "x-source-hash": "7b4f06b3"
+  },
+  "design-studio.gauge.value-size": "Grootte van de waarde",
+  "@design-studio.gauge.value-size": {
+    "description": "Text size of the value, where the gauge is 100 wide. Max 24 characters.",
+    "source_text": "Value size",
+    "x-max-length": 24,
+    "x-source-hash": "6487036b"
+  },
+  "design-studio.preview.test-light": "Testlamp",
+  "@design-studio.preview.test-light": {
+    "description": "Name of the made-up light that the slider in the preview controls. Read out by a screen reader as the name of the slider. Max 20 characters.",
+    "source_text": "Test light",
+    "x-max-length": 20,
+    "x-source-hash": "dc35b341",
+    "x-aliases": [
+      "slider-builder.preview.test-light"
+    ]
+  },
+  "design-studio.slider.about-the-preview": "Dit is een testschuifregelaar: beweeg hem gerust, er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
+  "@design-studio.slider.about-the-preview": {
+    "description": "Explanation under the preview. Max 165 characters.",
+    "source_text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colours.",
+    "x-max-length": 165,
+    "x-source-hash": "e8031434",
+    "x-aliases": [
+      "slider-builder.slider-builder.about-the-preview"
+    ]
+  },
+  "design-studio.slider.contrast-is-not-checked": "Bij een tekening in eigen kleuren wordt het contrast niet gecontroleerd. Kijk of de schuifregelaar in licht en donker goed te zien is.",
+  "@design-studio.slider.contrast-is-not-checked": {
+    "description": "Note shown while a drawing does not use the slider colour. Max 180 characters.",
+    "source_text": "Contrast is not checked for a drawing in its own colours. Check that the slider is easy to see in light and dark.",
+    "x-max-length": 180,
+    "x-source-hash": "2bdd6227",
+    "x-aliases": [
+      "slider-builder.slider-builder.contrast-is-not-checked"
+    ]
+  },
+  "design-studio.slider.direction": "Richting",
+  "@design-studio.slider.direction": {
+    "description": "Label of the choice between a horizontal and a vertical slider in the preview. Max 20 characters.",
+    "source_text": "Direction",
+    "x-max-length": 20,
+    "x-source-hash": "9c8a9579",
+    "x-aliases": [
+      "slider-builder.slider-builder.direction"
+    ]
+  },
+  "design-studio.slider.handle-icon": "Pictogram op het handvat",
+  "@design-studio.slider.handle-icon": {
+    "description": "Name of the setting for the icon on the handle, used in a list of settings that were left out. Max 40 characters.",
+    "source_text": "Handle icon",
+    "x-max-length": 40,
+    "x-source-hash": "481b19ec",
+    "x-aliases": [
+      "slider-builder.slider-builder.handle-icon"
+    ]
+  },
+  "design-studio.slider.horizontal": "Horizontaal",
+  "@design-studio.slider.horizontal": {
+    "description": "Choice: show the slider in the preview lying down. Max 20 characters.",
+    "source_text": "Horizontal",
+    "x-max-length": 20,
+    "x-source-hash": "0abba441",
+    "x-aliases": [
+      "slider-builder.slider-builder.horizontal"
+    ]
+  },
+  "design-studio.slider.name": "Schuifregelaar",
+  "@design-studio.slider.name": {
+    "description": "Name of the thing being edited, shown in the title of the settings panel. Max 25 characters.",
+    "source_text": "Slider",
+    "x-max-length": 25,
+    "x-source-hash": "14f34284",
+    "x-aliases": [
+      "slider-builder.slider-builder.slider"
+    ]
+  },
+  "design-studio.slider.play-entity": "Entiteit voor afspeelvoorwaarde",
+  "@design-studio.slider.play-entity": {
+    "description": "Name of the setting for the entity whose state decides when a background animation plays, used in a list of settings that were left out. Max 50 characters.",
+    "source_text": "Entity for play condition",
+    "x-max-length": 50,
+    "x-source-hash": "6e97434e",
+    "x-aliases": [
+      "slider-builder.slider-builder.play-entity"
+    ]
+  },
+  "design-studio.slider.saving-removes-this-drawing": "Bij opslaan wordt deze tekening uit de schuifregelaar verwijderd.",
+  "@design-studio.slider.saving-removes-this-drawing": {
+    "description": "Second sentence of a warning about a stored drawing that can no longer be used, after \"This drawing cannot be shown, so the slider uses its normal part.\" The user can keep the stored drawing by closing without saving. Max 85 characters.",
+    "source_text": "Saving removes this drawing from the slider.",
+    "x-max-length": 85,
+    "x-source-hash": "6872e8ad",
+    "x-aliases": [
+      "slider-builder.slider-builder.saving-removes-this-drawing"
+    ]
+  },
+  "design-studio.slider.track-colour": "Kleur van de baan",
+  "@design-studio.slider.track-colour": {
+    "description": "Label of the colour field for the part of the slider that is not filled. Max 30 characters.",
+    "source_text": "Track colour",
+    "x-max-length": 30,
+    "x-source-hash": "35fa3b90",
+    "x-aliases": [
+      "slider-builder.slider-builder.track-colour"
+    ]
+  },
+  "design-studio.slider.vertical": "Verticaal",
+  "@design-studio.slider.vertical": {
+    "description": "Choice: show the slider in the preview standing up. Max 20 characters.",
+    "source_text": "Vertical",
+    "x-max-length": 20,
+    "x-source-hash": "727cd3a6",
+    "x-aliases": [
+      "slider-builder.slider-builder.vertical"
+    ]
+  },
+  "design-studio.studio.all-settings-cleared": "Alle instellingen gewist.",
+  "@design-studio.studio.all-settings-cleared": {
+    "description": "Message after Start empty, with an Undo button. Max 40 characters.",
+    "source_text": "All settings cleared.",
+    "x-max-length": 40,
+    "x-source-hash": "4409b725",
+    "x-aliases": [
+      "slider-builder.slider-builder.all-settings-cleared"
+    ]
+  },
+  "design-studio.studio.close-without-saving": "Sluiten zonder op te slaan?",
+  "@design-studio.studio.close-without-saving": {
+    "description": "Title of the question that appears when the user closes the editor with unsaved changes. Max 45 characters.",
+    "source_text": "Close without saving?",
+    "x-max-length": 45,
+    "x-source-hash": "e30d18d0",
+    "x-aliases": [
+      "slider-builder.slider-builder.close-without-saving"
+    ]
+  },
+  "design-studio.studio.colours": "Kleuren",
+  "@design-studio.studio.colours": {
+    "description": "Heading of the section with the colour settings of the slider or button. Max 15 characters.",
+    "source_text": "Colours",
+    "x-max-length": 15,
+    "x-source-hash": "88f20221",
+    "x-aliases": [
+      "slider-builder.slider-builder.colours"
+    ]
+  },
+  "design-studio.studio.conflict": "Dit ontwerp is ergens anders gewijzigd nadat je het opende. Sla dat van jou op als kopie om beide te houden.",
+  "@design-studio.studio.conflict": {
+    "description": "Error after Save when another person or window saved the same design first. A button Save as a copy follows. A design is a saved slider, button or gauge look. Max 160 characters.",
+    "source_text": "This design was changed somewhere else after you opened it. Save yours as a copy to keep both.",
+    "x-max-length": 160,
+    "x-source-hash": "eed64b15",
+    "x-aliases": [
+      "slider-builder.slider-builder.conflict"
+    ]
+  },
+  "design-studio.studio.could-not-save": "Het ontwerp kon niet worden opgeslagen. Je werk staat hier nog. Probeer het opnieuw.",
+  "@design-studio.studio.could-not-save": {
+    "description": "Error after Save for any other reason, such as a lost connection. Max 125 characters.",
+    "source_text": "The design could not be saved. Your work is still here. Try again.",
+    "x-max-length": 125,
+    "x-source-hash": "605a997a",
+    "x-aliases": [
+      "slider-builder.slider-builder.could-not-save"
+    ]
+  },
+  "design-studio.studio.dark": "Donker",
+  "@design-studio.studio.dark": {
+    "description": "Choice: show the preview on a dark background. Max 15 characters.",
+    "source_text": "Dark",
+    "x-max-length": 15,
+    "x-source-hash": "60acc53f",
+    "x-aliases": [
+      "slider-builder.slider-builder.dark"
+    ]
+  },
+  "design-studio.studio.deleted": "Dit ontwerp is verwijderd nadat je het opende. Sla dat van jou op als kopie om het te houden.",
+  "@design-studio.studio.deleted": {
+    "description": "Error after Save when the design no longer exists. A button Save as a copy follows. Max 140 characters.",
+    "source_text": "This design was deleted after you opened it. Save yours as a copy to keep it.",
+    "x-max-length": 140,
+    "x-source-hash": "7e54f8e9",
+    "x-aliases": [
+      "slider-builder.slider-builder.deleted"
+    ]
+  },
+  "design-studio.studio.design-studio": "Ontwerpstudio",
+  "@design-studio.studio.design-studio": {
+    "description": "Title of the full-screen editor in which the user designs a slider, button or gauge. The name of a product part. Max 35 characters.",
+    "source_text": "Design studio",
+    "x-max-length": 35,
+    "x-source-hash": "0ac90a5a",
+    "x-aliases": [
+      "slider-builder.slider-builder.slider-builder"
+    ]
+  },
+  "design-studio.studio.discard-changes": "Wijzigingen weggooien",
+  "@design-studio.studio.discard-changes": {
+    "description": "Button that closes the editor and loses the changes. Max 35 characters.",
+    "source_text": "Discard changes",
+    "x-max-length": 35,
+    "x-source-hash": "f9bfa3dc",
+    "x-aliases": [
+      "slider-builder.slider-builder.discard-changes"
+    ]
+  },
+  "design-studio.studio.fields-did-not-load": "De velden voor kleur, pictogram en vorm zijn niet geladen.",
+  "@design-studio.studio.fields-did-not-load": {
+    "description": "Error when a part of the editor could not be loaded. A button Try again follows. Max 85 characters.",
+    "source_text": "The colour, icon and shape fields did not load.",
+    "x-max-length": 85,
+    "x-source-hash": "1ece0c36",
+    "x-aliases": [
+      "slider-builder.slider-builder.fields-did-not-load"
+    ]
+  },
+  "design-studio.studio.keep-editing": "Verder bewerken",
+  "@design-studio.studio.keep-editing": {
+    "description": "Button that closes the question and goes back to the editor. Max 25 characters.",
+    "source_text": "Keep editing",
+    "x-max-length": 25,
+    "x-source-hash": "e76fd2ad",
+    "x-aliases": [
+      "slider-builder.slider-builder.keep-editing"
+    ]
+  },
+  "design-studio.studio.left-out": "Opgeslagen zonder: {list}. Een opgeslagen ontwerp kan geen sjablonen, geen entiteit van één kaart en geen te lange of ongeldige waarden bevatten.",
+  "@design-studio.studio.left-out": {
+    "description": "Shown after saving when some settings could not be stored. {list} names those settings, separated by commas. {list}: The names, separated by commas. Max 155 characters.",
+    "source_text": "Saved without: {list}. A saved design cannot hold templates, the entity of one card, or values that are too long or not valid.",
+    "x-max-length": 155,
+    "x-source-hash": "c8566def",
+    "x-aliases": [
+      "slider-builder.slider-builder.left-out"
+    ]
+  },
+  "design-studio.studio.library-full": "De bibliotheek is vol. Verwijder in een ander tabblad een opgeslagen ontwerp in Magic Card Utils en sla opnieuw op.",
+  "@design-studio.studio.library-full": {
+    "description": "Error after Save when no more designs can be stored. The work stays open. Max 190 characters.",
+    "source_text": "The library is full. Delete a saved design in Magic Card Utils in another tab, then save again.",
+    "x-max-length": 190,
+    "x-source-hash": "3753466e",
+    "x-aliases": [
+      "slider-builder.slider-builder.library-full"
+    ]
+  },
+  "design-studio.studio.light": "Licht",
+  "@design-studio.studio.light": {
+    "description": "Choice: show the preview on a light background. The opposite of dark, not a lamp. Max 15 characters.",
+    "source_text": "Light",
+    "x-max-length": 15,
+    "x-source-hash": "dbcd5e7b",
+    "x-aliases": [
+      "slider-builder.slider-builder.light"
+    ]
+  },
+  "design-studio.studio.light-or-dark": "Licht of donker",
+  "@design-studio.studio.light-or-dark": {
+    "description": "Label of the choice between a light and a dark preview. Max 25 characters.",
+    "source_text": "Light or dark",
+    "x-max-length": 25,
+    "x-source-hash": "9c259901",
+    "x-aliases": [
+      "slider-builder.slider-builder.light-or-dark"
+    ]
+  },
+  "design-studio.studio.name": "Naam",
+  "@design-studio.studio.name": {
+    "description": "Label and placeholder of the name field in the top bar. Max 40 characters.",
+    "source_text": "Design name",
+    "x-max-length": 40,
+    "x-source-hash": "ccc9466d",
+    "x-aliases": [
+      "slider-builder.slider-builder.name"
+    ]
+  },
+  "design-studio.studio.name-copy": "{name} (kopie)",
+  "@design-studio.studio.name-copy": {
+    "description": "Name of a design saved as a copy. {name} is the name of the original. {name}: The name of the slider. Max 25 characters.",
+    "source_text": "{name} (copy)",
+    "x-max-length": 25,
+    "x-source-hash": "83ad538b",
+    "x-aliases": [
+      "slider-builder.slider-builder.name-copy"
+    ]
+  },
+  "design-studio.studio.needs-a-name": "Geef het ontwerp een naam voordat je het opslaat.",
+  "@design-studio.studio.needs-a-name": {
+    "description": "Error when the user presses Save while the name field is empty. Max 80 characters.",
+    "source_text": "Give the design a name before you save it.",
+    "x-max-length": 80,
+    "x-source-hash": "89cd0243",
+    "x-aliases": [
+      "slider-builder.slider-builder.needs-a-name"
+    ]
+  },
+  "design-studio.studio.needs-newer-utils": "Voor het opslaan van ontwerpen is een nieuwere versie van Magic Card Utils nodig.",
+  "@design-studio.studio.needs-newer-utils": {
+    "description": "Error after Save when the installed integration cannot store designs. Max 120 characters.",
+    "source_text": "Saving designs needs a newer version of Magic Card Utils.",
+    "x-max-length": 120,
+    "x-source-hash": "aebdd7f4",
+    "x-aliases": [
+      "slider-builder.slider-builder.needs-newer-utils"
+    ]
+  },
+  "design-studio.studio.not-accepted": "Magic Card Utils heeft dit ontwerp niet geaccepteerd. Je werk staat hier nog.",
+  "@design-studio.studio.not-accepted": {
+    "description": "Error after Save when the stored form was refused as not valid. Max 120 characters.",
+    "source_text": "Magic Card Utils did not accept this design. Your work is still here.",
+    "x-max-length": 120,
+    "x-source-hash": "b713c2c7",
+    "x-aliases": [
+      "slider-builder.slider-builder.not-accepted"
+    ]
+  },
+  "design-studio.studio.not-running": "Magic Card Utils is niet actief. Controleer de integratie en sla opnieuw op.",
+  "@design-studio.studio.not-running": {
+    "description": "Error after Save when the integration that stores designs is not loaded. Max 105 characters.",
+    "source_text": "Magic Card Utils is not running. Check the integration, then save again.",
+    "x-max-length": 105,
+    "x-source-hash": "e6bbc14e",
+    "x-aliases": [
+      "slider-builder.slider-builder.not-running"
+    ]
+  },
+  "design-studio.studio.only-an-administrator": "Alleen een beheerder kan ontwerpen opslaan. Je werk staat hier nog.",
+  "@design-studio.studio.only-an-administrator": {
+    "description": "Error after Save when the user has no administrator rights in Home Assistant. Max 100 characters.",
+    "source_text": "Only an administrator can save designs. Your work is still here.",
+    "x-max-length": 100,
+    "x-source-hash": "d2d0295d",
+    "x-aliases": [
+      "slider-builder.slider-builder.only-an-administrator"
+    ]
+  },
+  "design-studio.studio.part-did-not-load": "De instellingen van dit ontwerp zijn niet geladen.",
+  "@design-studio.studio.part-did-not-load": {
+    "description": "Error when the file with the settings and preview of a slider, button or gauge could not be loaded. A button Try again follows. Max 90 characters.",
+    "source_text": "The settings of this design did not load.",
+    "x-max-length": 90,
+    "x-source-hash": "40e9157e"
+  },
+  "design-studio.studio.redo": "Opnieuw",
+  "@design-studio.studio.redo": {
+    "description": "Button in the top bar that brings back the change that was undone. Max 15 characters.",
+    "source_text": "Redo",
+    "x-max-length": 15,
+    "x-source-hash": "74273989",
+    "x-aliases": [
+      "slider-builder.slider-builder.redo"
+    ]
+  },
+  "design-studio.studio.redone": "Wijziging opnieuw uitgevoerd.",
+  "@design-studio.studio.redone": {
+    "description": "Read out by a screen reader after Redo. Max 45 characters.",
+    "source_text": "Change made again.",
+    "x-max-length": 45,
+    "x-source-hash": "8d4fee79",
+    "x-aliases": [
+      "slider-builder.slider-builder.redone"
+    ]
+  },
+  "design-studio.studio.save": "Opslaan",
+  "@design-studio.studio.save": {
+    "description": "Button in the top bar that stores the design in the library. Max 15 characters.",
+    "source_text": "Save",
+    "x-max-length": 15,
+    "x-source-hash": "1509f561",
+    "x-aliases": [
+      "slider-builder.slider-builder.save"
+    ]
+  },
+  "design-studio.studio.save-as-a-copy": "Opslaan als kopie",
+  "@design-studio.studio.save-as-a-copy": {
+    "description": "Button that stores the work as a new design next to the existing one. Max 30 characters.",
+    "source_text": "Save as a copy",
+    "x-max-length": 30,
+    "x-source-hash": "0ed28074",
+    "x-aliases": [
+      "slider-builder.slider-builder.save-as-a-copy"
+    ]
+  },
+  "design-studio.studio.saved": "{name} is opgeslagen.",
+  "@design-studio.studio.saved": {
+    "description": "Confirmation after saving. {name} is the name of the design. {name}: The name of the slider. Max 35 characters.",
+    "source_text": "{name} is saved.",
+    "x-max-length": 35,
+    "x-source-hash": "aa161efb",
+    "x-aliases": [
+      "slider-builder.slider-builder.saved"
+    ]
+  },
+  "design-studio.studio.saving": "Opslaan…",
+  "@design-studio.studio.saving": {
+    "description": "Text of the Save button while the design is being stored. Max 20 characters.",
+    "source_text": "Saving…",
+    "x-max-length": 20,
+    "x-source-hash": "23e39291",
+    "x-aliases": [
+      "slider-builder.slider-builder.saving"
+    ]
+  },
+  "design-studio.studio.start-empty": "Leeg beginnen",
+  "@design-studio.studio.start-empty": {
+    "description": "Button that clears every setting and drawing of the design. Max 25 characters.",
+    "source_text": "Start empty",
+    "x-max-length": 25,
+    "x-source-hash": "c0adcac6",
+    "x-aliases": [
+      "slider-builder.slider-builder.start-empty"
+    ]
+  },
+  "design-studio.studio.try-again": "Opnieuw proberen",
+  "@design-studio.studio.try-again": {
+    "description": "Button that loads the missing fields again. Max 30 characters.",
+    "source_text": "Try again",
+    "x-max-length": 30,
+    "x-source-hash": "d8b8392e",
+    "x-aliases": [
+      "slider-builder.slider-builder.try-again"
+    ]
+  },
+  "design-studio.studio.undone": "Wijziging ongedaan gemaakt.",
+  "@design-studio.studio.undone": {
+    "description": "Read out by a screen reader after Undo. Max 45 characters.",
+    "source_text": "Change undone.",
+    "x-max-length": 45,
+    "x-source-hash": "a31e4ded",
+    "x-aliases": [
+      "slider-builder.slider-builder.undone"
+    ]
+  },
+  "design-studio.studio.unknown-kind": "Deze versie van Magic Card kan dit soort ontwerp niet bewerken. Werk Magic Card en Magic Card Utils bij.",
+  "@design-studio.studio.unknown-kind": {
+    "description": "Shown instead of the settings when the design is of a kind this version does not know. Max 150 characters.",
+    "source_text": "This version of Magic Card cannot edit this kind of design. Update Magic Card and Magic Card Utils.",
+    "x-max-length": 150,
+    "x-source-hash": "5907e3a6"
+  },
+  "design-studio.studio.your-changes-are-not-saved": "Je wijzigingen aan dit ontwerp zijn nog niet opgeslagen.",
+  "@design-studio.studio.your-changes-are-not-saved": {
+    "description": "Text of the question about closing with unsaved changes. Max 90 characters.",
+    "source_text": "Your changes to this design are not saved yet.",
+    "x-max-length": 90,
+    "x-source-hash": "26515236",
+    "x-aliases": [
+      "slider-builder.slider-builder.your-changes-are-not-saved"
+    ]
   },
   "forum-shot.card-table.column-card": "Kaart",
   "@forum-shot.card-table.column-card": {
@@ -38206,6 +39906,104 @@
     "x-max-length": 15,
     "x-source-hash": "6d031af1"
   },
+  "look-editor.designs.could-not-save": "De vormgeving kon niet worden opgeslagen. Probeer het opnieuw.",
+  "@look-editor.designs.could-not-save": {
+    "description": "Error when saving a look. Max 74 characters.",
+    "source_text": "The look could not be saved. Try again.",
+    "x-max-length": 74,
+    "x-source-hash": "fd071ee2"
+  },
+  "look-editor.designs.library-full": "De bibliotheek is vol. Verwijder een opgeslagen ontwerp in Magic Card Utils en sla opnieuw op.",
+  "@look-editor.designs.library-full": {
+    "description": "Error when saving a look. Max 140 characters.",
+    "source_text": "The library is full. Delete a saved design in Magic Card Utils, then save again.",
+    "x-max-length": 140,
+    "x-source-hash": "2c61b6c4"
+  },
+  "look-editor.designs.name": "Naam",
+  "@look-editor.designs.name": {
+    "description": "Placeholder of the name field for saving a look. Max 20 characters.",
+    "source_text": "Name",
+    "x-max-length": 20,
+    "x-source-hash": "dcd1d522"
+  },
+  "look-editor.designs.name-is-taken": "Je hebt al een ontwerp met de naam {name}. Kies een andere naam.",
+  "@look-editor.designs.name-is-taken": {
+    "description": "Error when saving a look under a name that is in use. {name}: The name of the saved design. Max 140 characters.",
+    "source_text": "You already have a design called {name}. Choose another name.",
+    "x-max-length": 140,
+    "x-source-hash": "3023e0af"
+  },
+  "look-editor.designs.name-saved": "{name} opgeslagen in Mijn ontwerpen.",
+  "@look-editor.designs.name-saved": {
+    "description": "Message after saving a look. {name}: The name of the saved design. Max 80 characters.",
+    "source_text": "{name} saved in My designs.",
+    "x-max-length": 80,
+    "x-source-hash": "f741c729"
+  },
+  "look-editor.designs.name-saved-partly": "{name} opgeslagen in Mijn ontwerpen. Instellingen die bij deze kaart horen, zijn weggelaten.",
+  "@look-editor.designs.name-saved-partly": {
+    "description": "Message after saving a look of which parts, such as templates or entities, cannot be saved. {name}: The name of the saved design. Max 160 characters.",
+    "source_text": "{name} saved in My designs. Settings that belong to this card were left out.",
+    "x-max-length": 160,
+    "x-source-hash": "57932a5e"
+  },
+  "look-editor.designs.needs-newer-utils": "Voor het opslaan van ontwerpen is een nieuwere versie van Magic Card Utils nodig.",
+  "@look-editor.designs.needs-newer-utils": {
+    "description": "Error when saving a look. Max 103 characters.",
+    "source_text": "Saving designs needs a newer version of Magic Card Utils.",
+    "x-max-length": 103,
+    "x-source-hash": "aebdd7f4"
+  },
+  "look-editor.designs.not-accepted": "Magic Card Utils heeft deze vormgeving niet geaccepteerd.",
+  "@look-editor.designs.not-accepted": {
+    "description": "Error when saving a look. Max 79 characters.",
+    "source_text": "Magic Card Utils did not accept this look.",
+    "x-max-length": 79,
+    "x-source-hash": "bfbf7de9"
+  },
+  "look-editor.designs.only-an-administrator": "Alleen een beheerder kan ontwerpen opslaan.",
+  "@look-editor.designs.only-an-administrator": {
+    "description": "Error when saving a look. Max 74 characters.",
+    "source_text": "Only an administrator can save designs.",
+    "x-max-length": 74,
+    "x-source-hash": "af0edcc6"
+  },
+  "look-editor.designs.save": "Opslaan",
+  "@look-editor.designs.save": {
+    "description": "Button that saves the look of a button or gauge. Max 20 characters.",
+    "source_text": "Save",
+    "x-max-length": 20,
+    "x-source-hash": "1509f561"
+  },
+  "look-editor.designs.save-help": "Slaat het op in Mijn ontwerpen, zodat je het op andere kaarten kunt gebruiken.",
+  "@look-editor.designs.save-help": {
+    "description": "Help text under the name field for saving a look. Max 103 characters.",
+    "source_text": "Saves it in My designs, so you can use it on other cards.",
+    "x-max-length": 103,
+    "x-source-hash": "aaa6d1b6"
+  },
+  "look-editor.designs.save-this-look": "Deze vormgeving opslaan",
+  "@look-editor.designs.save-this-look": {
+    "description": "Label of the name field with which the look of a button or gauge is saved. Max 34 characters.",
+    "source_text": "Save this look",
+    "x-max-length": 34,
+    "x-source-hash": "5b40ceea"
+  },
+  "look-editor.designs.type-a-name": "Typ eerst een naam.",
+  "@look-editor.designs.type-a-name": {
+    "description": "Error when saving a look without a name. Max 40 characters.",
+    "source_text": "Type a name first.",
+    "x-max-length": 40,
+    "x-source-hash": "792001e1"
+  },
+  "look-editor.designs.with-magic-card-utils": "Met de nieuwste Magic Card Utils kun je hier vormgeving opslaan en op andere kaarten gebruiken.",
+  "@look-editor.designs.with-magic-card-utils": {
+    "description": "Shown when Magic Card Utils is missing or too old for saved designs. Max 148 characters.",
+    "source_text": "With the newest Magic Card Utils you can save looks here and use them on other cards.",
+    "x-max-length": 148,
+    "x-source-hash": "6a6fccc3"
+  },
   "look-editor.element.0-dots-moving-dashes-instead": "0 stippen: in plaats daarvan bewegende streepjes.",
   "@look-editor.element.0-dots-moving-dashes-instead": {
     "description": "Hint under the dot count in the flow look editor. Tells the user that a count of zero draws moving dashes instead of dots. Max 50 characters.",
@@ -39957,6 +41755,13 @@
     "x-max-length": 100,
     "x-source-hash": "244c5d4f"
   },
+  "look-editor.my-designs.my-designs": "Mijn ontwerpen",
+  "@look-editor.my-designs.my-designs": {
+    "description": "Heading above the saved designs of a button or gauge that the user kept under a name in Magic Card Utils. Plural noun. Max 25 characters.",
+    "source_text": "My designs",
+    "x-max-length": 25,
+    "x-source-hash": "60b1c470"
+  },
   "look-editor.my-sliders.could-not-open-name": "{name} kon niet worden geopend. Probeer het opnieuw.",
   "@look-editor.my-sliders.could-not-open-name": {
     "description": "Toast when a saved slider could not be fetched; nothing was changed. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 60 characters.",
@@ -40696,6 +42501,20 @@
     "x-max-length": 25,
     "x-source-hash": "79b6c5ff"
   },
+  "mcu-panel.panel.button": "Knop",
+  "@mcu-panel.panel.button": {
+    "description": "Type line in the inspector for a saved button. Max 20 characters.",
+    "source_text": "Button",
+    "x-max-length": 20,
+    "x-source-hash": "707eab0c"
+  },
+  "mcu-panel.panel.buttons": "Knoppen",
+  "@mcu-panel.panel.buttons": {
+    "description": "Chip in My designs that shows only the saved buttons. Max 20 characters.",
+    "source_text": "Buttons",
+    "x-max-length": 20,
+    "x-source-hash": "d452583a"
+  },
   "mcu-panel.panel.cancel": "Annuleren",
   "@mcu-panel.panel.cancel": {
     "description": "Button that closes the edit, duplicate or delete window without saving anything. Max 10 characters.",
@@ -40755,7 +42574,7 @@
   },
   "mcu-panel.panel.choose-an-image": "Kies een afbeelding",
   "@mcu-panel.panel.choose-an-image": {
-    "description": "Title of the dialog in the slider builder that lists the images saved in the Library. Max 30 characters.",
+    "description": "Title of the dialog in the Design studio that lists the images saved in the Library. Max 30 characters.",
     "source_text": "Choose an image",
     "x-max-length": 30,
     "x-source-hash": "ceed9fd5"
@@ -40970,6 +42789,13 @@
     "x-max-length": 20,
     "x-source-hash": "526e0087"
   },
+  "mcu-panel.panel.design-type": "Soort ontwerp",
+  "@mcu-panel.panel.design-type": {
+    "description": "Read by screen readers: name of the row of chips Sliders, Buttons and Gauges in My designs. Max 40 characters.",
+    "source_text": "Type of design",
+    "x-max-length": 40,
+    "x-source-hash": "732fba91"
+  },
   "mcu-panel.panel.details": "Details",
   "@mcu-panel.panel.details": {
     "description": "Accessible name of the details panel beside the list. Max 15 characters.",
@@ -41173,6 +42999,20 @@
     "x-max-length": 90,
     "x-source-hash": "87c3964a"
   },
+  "mcu-panel.panel.gauge": "Meter",
+  "@mcu-panel.panel.gauge": {
+    "description": "Type line in the inspector for a saved gauge. Max 20 characters.",
+    "source_text": "Gauge",
+    "x-max-length": 20,
+    "x-source-hash": "f6d8f4c8"
+  },
+  "mcu-panel.panel.gauges": "Meters",
+  "@mcu-panel.panel.gauges": {
+    "description": "Chip in My designs that shows only the saved gauges. Max 20 characters.",
+    "source_text": "Gauges",
+    "x-max-length": 20,
+    "x-source-hash": "8f29ebdc"
+  },
   "mcu-panel.panel.home": "Start",
   "@mcu-panel.panel.home": {
     "description": "Label of the Home tab in the panel tab bar: the start view with quick-create buttons and recent changes. Max 10 characters.",
@@ -41194,12 +43034,12 @@
     "x-max-length": 15,
     "x-source-hash": "eae96e02"
   },
-  "mcu-panel.panel.icons-shapes-images-and-presets": "Pictogrammen, vormen, afbeeldingen, schuifregelaars en presets.",
+  "mcu-panel.panel.icons-shapes-images-and-presets": "Pictogrammen, vormen, afbeeldingen, presets en je ontwerpen.",
   "@mcu-panel.panel.icons-shapes-images-and-presets": {
     "description": "One-line description on the Library card of the Home view. Max 70 characters.",
-    "source_text": "Icons, shapes, images, sliders and presets.",
+    "source_text": "Icons, shapes, images, presets and your designs.",
     "x-max-length": 70,
-    "x-source-hash": "0c1b7f15"
+    "x-source-hash": "1d5f98a5"
   },
   "mcu-panel.panel.id": "ID",
   "@mcu-panel.panel.id": {
@@ -41268,12 +43108,12 @@
     "x-max-length": 65,
     "x-source-hash": "0fdc1e5b"
   },
-  "mcu-panel.panel.install-magic-card-to-make-sliders-here": "Installeer Magic Card om hier schuifregelaars te maken.",
-  "@mcu-panel.panel.install-magic-card-to-make-sliders-here": {
-    "description": "Notice in the Sliders part of the Library when Magic Card is not installed. Max 65 characters.",
-    "source_text": "Install Magic Card to make sliders here.",
-    "x-max-length": 65,
-    "x-source-hash": "ecebf75d"
+  "mcu-panel.panel.install-magic-card-to-make-designs-here": "Installeer Magic Card om hier ontwerpen te maken.",
+  "@mcu-panel.panel.install-magic-card-to-make-designs-here": {
+    "description": "Notice in My designs when Magic Card is not installed. Max 80 characters.",
+    "source_text": "Install Magic Card to make designs here.",
+    "x-max-length": 80,
+    "x-source-hash": "68f0cf9c"
   },
   "mcu-panel.panel.kind": "Soort",
   "@mcu-panel.panel.kind": {
@@ -41368,7 +43208,7 @@
   },
   "mcu-panel.panel.loading-the-images": "Afbeeldingen laden…",
   "@mcu-panel.panel.loading-the-images": {
-    "description": "Shown in the image dialog of the slider builder while the list of saved images is read. Max 35 characters.",
+    "description": "Shown in the image dialog of the Design studio while the list of saved images is read. Max 35 characters.",
     "source_text": "Loading the images…",
     "x-max-length": 35,
     "x-source-hash": "10134ffc"
@@ -41471,12 +43311,12 @@
     "x-max-length": 175,
     "x-source-hash": "ecaa55e6"
   },
-  "mcu-panel.panel.making-sliders-here-needs-magic-card": "Om hier schuifregelaars te maken is Magic Card {version} of nieuwer nodig. Werk Magic Card bij.",
-  "@mcu-panel.panel.making-sliders-here-needs-magic-card": {
-    "description": "Notice in the Sliders part of the Library when the installed Magic Card is too old. {version} is the lowest Magic Card version that has saved sliders. {version}: The value that replaces version in the text. Max 135 characters.",
-    "source_text": "Making sliders here needs Magic Card {version} or newer. Update Magic Card.",
-    "x-max-length": 135,
-    "x-source-hash": "62eb43b7"
+  "mcu-panel.panel.making-designs-here-needs-magic-card": "Voor deze ontwerpen is Magic Card {version} of nieuwer nodig. Werk Magic Card bij.",
+  "@mcu-panel.panel.making-designs-here-needs-magic-card": {
+    "description": "Notice in My designs when the installed Magic Card is too old for the chosen type. {version}: The lowest Magic Card version that knows this type of design. Max 145 characters.",
+    "source_text": "Making these designs here needs Magic Card {version} or newer. Update Magic Card.",
+    "x-max-length": 145,
+    "x-source-hash": "fb45afbb"
   },
   "mcu-panel.panel.making-the-picture": "De afbeelding wordt gemaakt…",
   "@mcu-panel.panel.making-the-picture": {
@@ -41505,6 +43345,13 @@
     "source_text": "More actions for {name}",
     "x-max-length": 40,
     "x-source-hash": "fa2c04db"
+  },
+  "mcu-panel.panel.my-designs": "Mijn ontwerpen",
+  "@mcu-panel.panel.my-designs": {
+    "description": "Library filter chip that shows the saved sliders, buttons and gauges. Max 24 characters.",
+    "source_text": "My designs",
+    "x-max-length": 24,
+    "x-source-hash": "60b1c470"
   },
   "mcu-panel.panel.n-linked-cards": "{n, plural, one {# gekoppelde kaart} other {# gekoppelde kaarten}}",
   "@mcu-panel.panel.n-linked-cards": {
@@ -41570,6 +43417,20 @@
     "x-max-length": 24,
     "x-source-hash": "cd620440"
   },
+  "mcu-panel.panel.new-button": "Nieuwe knop",
+  "@mcu-panel.panel.new-button": {
+    "description": "Button in My designs, and quick-create button on the Home view: opens the Design studio on an empty button. Max 24 characters.",
+    "source_text": "New button",
+    "x-max-length": 24,
+    "x-source-hash": "c499cbe3"
+  },
+  "mcu-panel.panel.new-gauge": "Nieuwe meter",
+  "@mcu-panel.panel.new-gauge": {
+    "description": "Button in My designs, and quick-create button on the Home view: opens the Design studio on an empty gauge. Max 24 characters.",
+    "source_text": "New gauge",
+    "x-max-length": 24,
+    "x-source-hash": "c8f11dbe"
+  },
   "mcu-panel.panel.new-icon": "Nieuw pictogram",
   "@mcu-panel.panel.new-icon": {
     "description": "Quick-create button on the Home view: opens the icon editor on an empty icon. Max 24 characters.",
@@ -41593,7 +43454,7 @@
   },
   "mcu-panel.panel.new-slider": "Nieuwe schuifregelaar",
   "@mcu-panel.panel.new-slider": {
-    "description": "Button in the Sliders part of the Library, and quick-create button on the Home view: opens the slider builder on an empty slider. Max 24 characters.",
+    "description": "Button in My designs, and quick-create button on the Home view: opens the Design studio on an empty slider. Max 24 characters.",
     "source_text": "New slider",
     "x-max-length": 24,
     "x-source-hash": "b656b2c7"
@@ -41752,12 +43613,12 @@
     "x-max-length": 95,
     "x-source-hash": "a634e825"
   },
-  "mcu-panel.panel.only-administrators-can-create-or-change-sliders": "Alleen beheerders kunnen schuifregelaars maken of wijzigen.",
-  "@mcu-panel.panel.only-administrators-can-create-or-change-sliders": {
-    "description": "Notice in the Library for users who are not Home Assistant administrators and try to open the slider builder. Max 80 characters.",
-    "source_text": "Only administrators can create or change sliders.",
-    "x-max-length": 80,
-    "x-source-hash": "946b6281"
+  "mcu-panel.panel.only-administrators-can-create-or-change-designs": "Alleen beheerders kunnen ontwerpen maken of wijzigen.",
+  "@mcu-panel.panel.only-administrators-can-create-or-change-designs": {
+    "description": "Notice in the Library for users who are not Home Assistant administrators and try to open the Design studio. Max 100 characters.",
+    "source_text": "Only administrators can create or change designs.",
+    "x-max-length": 100,
+    "x-source-hash": "d19a3dd7"
   },
   "mcu-panel.panel.open-in-studio": "Openen in de studio",
   "@mcu-panel.panel.open-in-studio": {
@@ -42031,7 +43892,7 @@
   },
   "mcu-panel.panel.sliders": "Schuifregelaars",
   "@mcu-panel.panel.sliders": {
-    "description": "Library filter chip that shows only the saved sliders. Max 24 characters.",
+    "description": "Chip in My designs that shows only the saved sliders. Max 24 characters.",
     "source_text": "Sliders",
     "x-max-length": 24,
     "x-source-hash": "87f9787a"
@@ -42085,6 +43946,20 @@
     "x-max-length": 15,
     "x-source-hash": "56b564b7"
   },
+  "mcu-panel.panel.that-design-could-not-be-read-try-again": "Dat ontwerp kon niet worden gelezen. Probeer het opnieuw.",
+  "@mcu-panel.panel.that-design-could-not-be-read-try-again": {
+    "description": "Notice in the Library when a chosen design fails to open in the Design studio. Max 90 characters.",
+    "source_text": "That design could not be read. Try again.",
+    "x-max-length": 90,
+    "x-source-hash": "92a84278"
+  },
+  "mcu-panel.panel.that-design-no-longer-exists": "Dat ontwerp bestaat niet meer.",
+  "@mcu-panel.panel.that-design-no-longer-exists": {
+    "description": "Notice in the Library when a chosen design has been deleted in the meantime. Max 60 characters.",
+    "source_text": "That design no longer exists.",
+    "x-max-length": 60,
+    "x-source-hash": "9d048fab"
+  },
   "mcu-panel.panel.that-file-has-no-templates-to-import": "Dat bestand bevat geen sjablonen om te importeren.",
   "@mcu-panel.panel.that-file-has-no-templates-to-import": {
     "description": "Error when the chosen file is not a template export or holds no usable template. Max 60 characters.",
@@ -42112,20 +43987,6 @@
     "source_text": "That shape no longer exists.",
     "x-max-length": 45,
     "x-source-hash": "10a53b14"
-  },
-  "mcu-panel.panel.that-slider-could-not-be-read-try-again": "Die schuifregelaar kon niet worden gelezen. Probeer het opnieuw.",
-  "@mcu-panel.panel.that-slider-could-not-be-read-try-again": {
-    "description": "Notice in the Library when a chosen slider fails to open in the slider builder. Max 65 characters.",
-    "source_text": "That slider could not be read. Try again.",
-    "x-max-length": 65,
-    "x-source-hash": "9279c697"
-  },
-  "mcu-panel.panel.that-slider-no-longer-exists": "Die schuifregelaar bestaat niet meer.",
-  "@mcu-panel.panel.that-slider-no-longer-exists": {
-    "description": "Notice in the Library when a chosen slider has been deleted in the meantime. Max 45 characters.",
-    "source_text": "That slider no longer exists.",
-    "x-max-length": 45,
-    "x-source-hash": "f020d007"
   },
   "mcu-panel.panel.the-animation-could-not-be-deleted": "De animatie kon niet worden verwijderd",
   "@mcu-panel.panel.the-animation-could-not-be-deleted": {
@@ -42332,7 +44193,7 @@
   },
   "mcu-panel.panel.there-are-no-saved-images-yet": "Er zijn nog geen opgeslagen afbeeldingen. Je kunt ze maken onder Afbeeldingen in de bibliotheek.",
   "@mcu-panel.panel.there-are-no-saved-images-yet": {
-    "description": "Shown in the image dialog of the slider builder when no image has been saved. Max 120 characters.",
+    "description": "Shown in the image dialog of the Design studio when no image has been saved. Max 120 characters.",
     "source_text": "There are no saved images yet. You can make them under Images in the Library.",
     "x-max-length": 120,
     "x-source-hash": "690658e9"
@@ -45979,521 +47840,6 @@
     "source_text": "Wall tablet preview, {mode} mode. A 1280 by 800 pixel tablet with one sample card, drawn at one fifth size to show how text looks from 3 metres.",
     "x-max-length": 200,
     "x-source-hash": "2f6e4db9"
-  },
-  "slider-builder.drawing-field.bad-size": "De breedte en hoogte van de tekening moeten tussen 1 en 4096 eenheden liggen.",
-  "@slider-builder.drawing-field.bad-size": {
-    "description": "Refusal of an SVG file whose viewBox is too small or too large. Max 110 characters.",
-    "source_text": "The width and height of the drawing must be between 1 and 4096 units.",
-    "x-max-length": 110,
-    "x-source-hash": "39a97db8"
-  },
-  "slider-builder.drawing-field.bad-viewbox": "Deze SVG heeft geen afmetingen. Geef hem een viewBox, of een breedte en hoogte, en probeer het opnieuw.",
-  "@slider-builder.drawing-field.bad-viewbox": {
-    "description": "Refusal of an SVG file without a usable viewBox. viewBox is the name of an SVG attribute. Max 140 characters.",
-    "source_text": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
-    "x-max-length": 140,
-    "x-source-hash": "120bdbab"
-  },
-  "slider-builder.drawing-field.could-not-open-images": "De opgeslagen afbeeldingen konden niet worden geopend.",
-  "@slider-builder.drawing-field.could-not-open-images": {
-    "description": "Error after the From Images button when the list of images fails. Max 80 characters.",
-    "source_text": "The saved images could not be opened.",
-    "x-max-length": 80,
-    "x-source-hash": "e6994ca8"
-  },
-  "slider-builder.drawing-field.could-not-read": "Het bestand kon niet worden gelezen.",
-  "@slider-builder.drawing-field.could-not-read": {
-    "description": "Error when the browser cannot read the chosen file. Max 55 characters.",
-    "source_text": "The file could not be read.",
-    "x-max-length": 55,
-    "x-source-hash": "f60f4735"
-  },
-  "slider-builder.drawing-field.empty": "In deze SVG staat niets om te tekenen.",
-  "@slider-builder.drawing-field.empty": {
-    "description": "Refusal of an SVG file without any shape in it. Max 55 characters.",
-    "source_text": "There is nothing to draw in this SVG.",
-    "x-max-length": 55,
-    "x-source-hash": "b1adfa6f"
-  },
-  "slider-builder.drawing-field.fill": "Tekening voor de vulling",
-  "@slider-builder.drawing-field.fill": {
-    "description": "Heading of the group where the user adds an own drawing for the filled part of the slider. Max 40 characters.",
-    "source_text": "Fill drawing",
-    "x-max-length": 40,
-    "x-source-hash": "886f59a7"
-  },
-  "slider-builder.drawing-field.fill-help": "De vulling gebruikt dezelfde instelling voor passend maken als de baan.",
-  "@slider-builder.drawing-field.fill-help": {
-    "description": "Hint in the Fill drawing group: Stretch or Repeat is set at the track and also applies to the fill. Max 100 characters.",
-    "source_text": "The fill uses the same fit as the track.",
-    "x-max-length": 100,
-    "x-source-hash": "bf947788"
-  },
-  "slider-builder.drawing-field.fit": "Passend maken",
-  "@slider-builder.drawing-field.fit": {
-    "description": "Label of the choice between Stretch and Repeat: how the drawing fills the track. Max 25 characters.",
-    "source_text": "Fit",
-    "x-max-length": 25,
-    "x-source-hash": "9f872ed4"
-  },
-  "slider-builder.drawing-field.from-images": "Uit Afbeeldingen",
-  "@slider-builder.drawing-field.from-images": {
-    "description": "Button that opens the list of images saved in Magic Card Utils. Images is the name of that list. Max 30 characters.",
-    "source_text": "From Images",
-    "x-max-length": 30,
-    "x-source-hash": "8508cccd"
-  },
-  "slider-builder.drawing-field.handle": "Tekening voor het handvat",
-  "@slider-builder.drawing-field.handle": {
-    "description": "Heading of the group where the user adds an own drawing for the handle (the knob the user drags). Max 40 characters.",
-    "source_text": "Handle drawing",
-    "x-max-length": 40,
-    "x-source-hash": "23f89206"
-  },
-  "slider-builder.drawing-field.height-px": "Hoogte (px)",
-  "@slider-builder.drawing-field.height-px": {
-    "description": "Number field: height of the drawn handle in pixels. Max 20 characters.",
-    "source_text": "Height (px)",
-    "x-max-length": 20,
-    "x-source-hash": "a8af39af"
-  },
-  "slider-builder.drawing-field.keeps-its-own-colours": "De tekening houdt haar eigen kleuren.",
-  "@slider-builder.drawing-field.keeps-its-own-colours": {
-    "description": "Hint under the Use slider colour switch while it is off. Max 55 characters.",
-    "source_text": "The drawing keeps its own colours.",
-    "x-max-length": 55,
-    "x-source-hash": "681a75ad"
-  },
-  "slider-builder.drawing-field.remove": "Verwijderen",
-  "@slider-builder.drawing-field.remove": {
-    "description": "Button that takes the drawing away from this part of the slider. Max 20 characters.",
-    "source_text": "Remove",
-    "x-max-length": 20,
-    "x-source-hash": "c3812fc4"
-  },
-  "slider-builder.drawing-field.removed": "Verwijderd uit de tekening: {list}",
-  "@slider-builder.drawing-field.removed": {
-    "description": "Shown after a file was cleaned. {list} names SVG elements and attributes, separated by commas. {list}: The names, separated by commas. Max 50 characters.",
-    "source_text": "Removed from the drawing: {list}",
-    "x-max-length": 50,
-    "x-source-hash": "464542b6"
-  },
-  "slider-builder.drawing-field.removed-and-more": "Verwijderd uit de tekening: {list} en nog {more, plural, one {# onderdeel} other {# onderdelen}}",
-  "@slider-builder.drawing-field.removed-and-more": {
-    "description": "Shown after a file was cleaned, when the list is long. {list} names SVG elements and attributes; {more} counts the ones not named. {list}: The names, separated by commas. {more}: How many names were left out of the list. Max 130 characters.",
-    "source_text": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
-    "x-max-length": 130,
-    "x-source-hash": "80b4fd19",
-    "x-plural": [
-      "one",
-      "other"
-    ]
-  },
-  "slider-builder.drawing-field.repeat": "Herhalen",
-  "@slider-builder.drawing-field.repeat": {
-    "description": "Choice under Fit: the drawing keeps its shape and is repeated along the track. Max 20 characters.",
-    "source_text": "Repeat",
-    "x-max-length": 20,
-    "x-source-hash": "b6b7a006"
-  },
-  "slider-builder.drawing-field.replace-svg": "SVG vervangen",
-  "@slider-builder.drawing-field.replace-svg": {
-    "description": "Button that opens the file window to choose another SVG file in place of the present drawing. Max 25 characters.",
-    "source_text": "Replace SVG",
-    "x-max-length": 25,
-    "x-source-hash": "375a13e0"
-  },
-  "slider-builder.drawing-field.size-of-max": "Alle tekeningen samen: {size} van {max} KiB",
-  "@slider-builder.drawing-field.size-of-max": {
-    "description": "Shows how much of the allowed size the drawings of this slider use together. {size} and {max} are numbers. {max}: The largest size allowed, a number of KiB. {size}: The size in use, a number of KiB. Max 65 characters.",
-    "source_text": "All drawings together: {size} of {max} KiB",
-    "x-max-length": 65,
-    "x-source-hash": "5c761c33"
-  },
-  "slider-builder.drawing-field.stretch": "Uitrekken",
-  "@slider-builder.drawing-field.stretch": {
-    "description": "Choice under Fit: one copy of the drawing is stretched over the whole track. Max 20 characters.",
-    "source_text": "Stretch",
-    "x-max-length": 20,
-    "x-source-hash": "a33fbcf8"
-  },
-  "slider-builder.drawing-field.text": "Deze SVG bevat tekst. Zet de tekst om in paden en probeer het opnieuw.",
-  "@slider-builder.drawing-field.text": {
-    "description": "Refusal of an SVG file with text in it. Paths are the outlines a drawing program can turn text into. Max 100 characters.",
-    "source_text": "This SVG contains text. Convert the text to paths and try again.",
-    "x-max-length": 100,
-    "x-source-hash": "ae23f290"
-  },
-  "slider-builder.drawing-field.the-drawing": "De tekening zoals die nu is",
-  "@slider-builder.drawing-field.the-drawing": {
-    "description": "Text alternative of the small picture that shows the drawing chosen for a slider part. Max 45 characters.",
-    "source_text": "The drawing as it is now",
-    "x-max-length": 45,
-    "x-source-hash": "b3888163"
-  },
-  "slider-builder.drawing-field.the-shape-in-the-slider-colour": "Alleen de vorm van de tekening wordt gebruikt.",
-  "@slider-builder.drawing-field.the-shape-in-the-slider-colour": {
-    "description": "Hint under the Use slider colour switch while it is on. Max 65 characters.",
-    "source_text": "Only the shape of the drawing is used.",
-    "x-max-length": 65,
-    "x-source-hash": "c8d3a0d0"
-  },
-  "slider-builder.drawing-field.too-large": "Deze tekening is te groot. Alle tekeningen van een schuifregelaar samen mogen {max} KiB zijn.",
-  "@slider-builder.drawing-field.too-large": {
-    "description": "Refusal of an SVG file. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 130 characters.",
-    "source_text": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
-    "x-max-length": 130,
-    "x-source-hash": "ba28af09"
-  },
-  "slider-builder.drawing-field.too-large-together": "Met deze tekening zou de schuifregelaar meer dan {max} KiB bevatten. Verwijder een andere tekening of kies een eenvoudigere.",
-  "@slider-builder.drawing-field.too-large-together": {
-    "description": "Refusal of an SVG file that is fine by itself but not together with the drawings already in the slider. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 170 characters.",
-    "source_text": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
-    "x-max-length": 170,
-    "x-source-hash": "fcc22944"
-  },
-  "slider-builder.drawing-field.track": "Tekening voor de baan",
-  "@slider-builder.drawing-field.track": {
-    "description": "Heading of the group where the user adds an own drawing for the track of the slider (the bar the handle moves along). Max 35 characters.",
-    "source_text": "Track drawing",
-    "x-max-length": 35,
-    "x-source-hash": "156328ab"
-  },
-  "slider-builder.drawing-field.unsafe": "Deze SVG bevat code die onveilig kan zijn en is daarom niet toegevoegd.",
-  "@slider-builder.drawing-field.unsafe": {
-    "description": "Refusal of an SVG file that could not be made safe. Max 100 characters.",
-    "source_text": "This SVG contains code that could be unsafe, so it was not added.",
-    "x-max-length": 100,
-    "x-source-hash": "f86b2c23"
-  },
-  "slider-builder.drawing-field.unusable": "Dit bestand is geen bruikbare SVG.",
-  "@slider-builder.drawing-field.unusable": {
-    "description": "Refusal of a file that is no SVG or cannot be read as one. Max 60 characters.",
-    "source_text": "This file is not an SVG that can be used.",
-    "x-max-length": 60,
-    "x-source-hash": "f97bf5cd"
-  },
-  "slider-builder.drawing-field.upload-svg": "SVG uploaden",
-  "@slider-builder.drawing-field.upload-svg": {
-    "description": "Button that opens the file window to choose an SVG file from this device. Max 25 characters.",
-    "source_text": "Upload SVG",
-    "x-max-length": 25,
-    "x-source-hash": "25be4dcf"
-  },
-  "slider-builder.drawing-field.use-slider-colour": "Kleur van de schuifregelaar gebruiken",
-  "@slider-builder.drawing-field.use-slider-colour": {
-    "description": "Switch. On: the drawing is painted in one colour, the colour of the slider. Off: it keeps its own colours. Max 55 characters.",
-    "source_text": "Use slider colour",
-    "x-max-length": 55,
-    "x-source-hash": "e738e1b3"
-  },
-  "slider-builder.drawing-field.width-px": "Breedte (px)",
-  "@slider-builder.drawing-field.width-px": {
-    "description": "Number field: width of the drawn handle in pixels. Max 25 characters.",
-    "source_text": "Width (px)",
-    "x-max-length": 25,
-    "x-source-hash": "bad5f0ee"
-  },
-  "slider-builder.preview.test-light": "Testlamp",
-  "@slider-builder.preview.test-light": {
-    "description": "Name of the made-up light that the slider in the preview controls. Read out by a screen reader as the name of the slider. Max 20 characters.",
-    "source_text": "Test light",
-    "x-max-length": 20,
-    "x-source-hash": "dc35b341"
-  },
-  "slider-builder.slider-builder.about-the-preview": "Dit is een testschuifregelaar: beweeg hem gerust, er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
-  "@slider-builder.slider-builder.about-the-preview": {
-    "description": "Explanation under the preview. Max 165 characters.",
-    "source_text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colours.",
-    "x-max-length": 165,
-    "x-source-hash": "e8031434"
-  },
-  "slider-builder.slider-builder.all-settings-cleared": "Alle instellingen gewist.",
-  "@slider-builder.slider-builder.all-settings-cleared": {
-    "description": "Message after Start empty, with an Undo button. Max 40 characters.",
-    "source_text": "All settings cleared.",
-    "x-max-length": 40,
-    "x-source-hash": "4409b725"
-  },
-  "slider-builder.slider-builder.close-without-saving": "Sluiten zonder op te slaan?",
-  "@slider-builder.slider-builder.close-without-saving": {
-    "description": "Title of the question that appears when the user closes the editor with unsaved changes. Max 45 characters.",
-    "source_text": "Close without saving?",
-    "x-max-length": 45,
-    "x-source-hash": "e30d18d0"
-  },
-  "slider-builder.slider-builder.colours": "Kleuren",
-  "@slider-builder.slider-builder.colours": {
-    "description": "Heading of the section with the slider colour and the track colour. Max 15 characters.",
-    "source_text": "Colours",
-    "x-max-length": 15,
-    "x-source-hash": "88f20221"
-  },
-  "slider-builder.slider-builder.conflict": "Deze schuifregelaar is ergens anders gewijzigd nadat je hem opende. Sla die van jou op als kopie om beide te houden.",
-  "@slider-builder.slider-builder.conflict": {
-    "description": "Error after Save when another person or window saved the same slider first. A button Save as a copy follows. Max 160 characters.",
-    "source_text": "This slider was changed somewhere else after you opened it. Save yours as a copy to keep both.",
-    "x-max-length": 160,
-    "x-source-hash": "fa4fcb6a"
-  },
-  "slider-builder.slider-builder.contrast-is-not-checked": "Bij een tekening in eigen kleuren wordt het contrast niet gecontroleerd. Kijk of de schuifregelaar in licht en donker goed te zien is.",
-  "@slider-builder.slider-builder.contrast-is-not-checked": {
-    "description": "Note shown while a drawing does not use the slider colour. Max 180 characters.",
-    "source_text": "Contrast is not checked for a drawing in its own colours. Check that the slider is easy to see in light and dark.",
-    "x-max-length": 180,
-    "x-source-hash": "2bdd6227"
-  },
-  "slider-builder.slider-builder.could-not-save": "De schuifregelaar kon niet worden opgeslagen. Je werk staat hier nog. Probeer het opnieuw.",
-  "@slider-builder.slider-builder.could-not-save": {
-    "description": "Error after Save for any other reason, such as a lost connection. Max 125 characters.",
-    "source_text": "The slider could not be saved. Your work is still here. Try again.",
-    "x-max-length": 125,
-    "x-source-hash": "e2b6afe5"
-  },
-  "slider-builder.slider-builder.dark": "Donker",
-  "@slider-builder.slider-builder.dark": {
-    "description": "Choice: show the preview on a dark background. Max 15 characters.",
-    "source_text": "Dark",
-    "x-max-length": 15,
-    "x-source-hash": "60acc53f"
-  },
-  "slider-builder.slider-builder.deleted": "Deze schuifregelaar is verwijderd nadat je hem opende. Sla die van jou op als kopie om hem te houden.",
-  "@slider-builder.slider-builder.deleted": {
-    "description": "Error after Save when the slider no longer exists. A button Save as a copy follows. Max 140 characters.",
-    "source_text": "This slider was deleted after you opened it. Save yours as a copy to keep it.",
-    "x-max-length": 140,
-    "x-source-hash": "6a7e32c9"
-  },
-  "slider-builder.slider-builder.direction": "Richting",
-  "@slider-builder.slider-builder.direction": {
-    "description": "Label of the choice between a horizontal and a vertical slider in the preview. Max 20 characters.",
-    "source_text": "Direction",
-    "x-max-length": 20,
-    "x-source-hash": "9c8a9579"
-  },
-  "slider-builder.slider-builder.discard-changes": "Wijzigingen weggooien",
-  "@slider-builder.slider-builder.discard-changes": {
-    "description": "Button that closes the editor and loses the changes. Max 35 characters.",
-    "source_text": "Discard changes",
-    "x-max-length": 35,
-    "x-source-hash": "f9bfa3dc"
-  },
-  "slider-builder.slider-builder.fields-did-not-load": "De velden voor kleur, pictogram en vorm zijn niet geladen.",
-  "@slider-builder.slider-builder.fields-did-not-load": {
-    "description": "Error when a part of the editor could not be loaded. A button Try again follows. Max 85 characters.",
-    "source_text": "The colour, icon and shape fields did not load.",
-    "x-max-length": 85,
-    "x-source-hash": "1ece0c36"
-  },
-  "slider-builder.slider-builder.handle-icon": "Pictogram op het handvat",
-  "@slider-builder.slider-builder.handle-icon": {
-    "description": "Name of the setting for the icon on the handle, used in a list of settings that were left out. Max 40 characters.",
-    "source_text": "Handle icon",
-    "x-max-length": 40,
-    "x-source-hash": "481b19ec"
-  },
-  "slider-builder.slider-builder.horizontal": "Horizontaal",
-  "@slider-builder.slider-builder.horizontal": {
-    "description": "Choice: show the slider in the preview lying down. Max 20 characters.",
-    "source_text": "Horizontal",
-    "x-max-length": 20,
-    "x-source-hash": "0abba441"
-  },
-  "slider-builder.slider-builder.keep-editing": "Verder bewerken",
-  "@slider-builder.slider-builder.keep-editing": {
-    "description": "Button that closes the question and goes back to the editor. Max 25 characters.",
-    "source_text": "Keep editing",
-    "x-max-length": 25,
-    "x-source-hash": "e76fd2ad"
-  },
-  "slider-builder.slider-builder.left-out": "Opgeslagen zonder: {list}. Een opgeslagen schuifregelaar kan geen sjablonen, geen entiteit van één kaart en geen te lange of ongeldige waarden bevatten.",
-  "@slider-builder.slider-builder.left-out": {
-    "description": "Shown after saving when some settings could not be stored. {list} names those settings, separated by commas. {list}: The names, separated by commas. Max 155 characters.",
-    "source_text": "Saved without: {list}. A saved slider cannot hold templates, the entity of one card, or values that are too long or not valid.",
-    "x-max-length": 155,
-    "x-source-hash": "72b1c57b"
-  },
-  "slider-builder.slider-builder.library-full": "De bibliotheek met schuifregelaars is vol. Verwijder in een ander tabblad een opgeslagen schuifregelaar in Magic Card Utils en sla opnieuw op.",
-  "@slider-builder.slider-builder.library-full": {
-    "description": "Error after Save when no more sliders can be stored. The work stays open. Max 190 characters.",
-    "source_text": "The slider library is full. Delete a saved slider in Magic Card Utils in another tab, then save again.",
-    "x-max-length": 190,
-    "x-source-hash": "c05f9193"
-  },
-  "slider-builder.slider-builder.light": "Licht",
-  "@slider-builder.slider-builder.light": {
-    "description": "Choice: show the preview on a light background. The opposite of dark, not a lamp. Max 15 characters.",
-    "source_text": "Light",
-    "x-max-length": 15,
-    "x-source-hash": "dbcd5e7b"
-  },
-  "slider-builder.slider-builder.light-or-dark": "Licht of donker",
-  "@slider-builder.slider-builder.light-or-dark": {
-    "description": "Label of the choice between a light and a dark preview. Max 25 characters.",
-    "source_text": "Light or dark",
-    "x-max-length": 25,
-    "x-source-hash": "9c259901"
-  },
-  "slider-builder.slider-builder.name": "Naam",
-  "@slider-builder.slider-builder.name": {
-    "description": "Label and placeholder of the name field in the top bar. Max 40 characters.",
-    "source_text": "Slider name",
-    "x-max-length": 40,
-    "x-source-hash": "70097b2d"
-  },
-  "slider-builder.slider-builder.name-copy": "{name} (kopie)",
-  "@slider-builder.slider-builder.name-copy": {
-    "description": "Name of a slider saved as a copy. {name} is the name of the original. {name}: The name of the slider. Max 25 characters.",
-    "source_text": "{name} (copy)",
-    "x-max-length": 25,
-    "x-source-hash": "83ad538b"
-  },
-  "slider-builder.slider-builder.needs-a-name": "Geef de schuifregelaar een naam voordat je hem opslaat.",
-  "@slider-builder.slider-builder.needs-a-name": {
-    "description": "Error when the user presses Save while the name field is empty. Max 80 characters.",
-    "source_text": "Give the slider a name before you save it.",
-    "x-max-length": 80,
-    "x-source-hash": "12545921"
-  },
-  "slider-builder.slider-builder.needs-newer-utils": "Voor het opslaan van schuifregelaars is een nieuwere versie van Magic Card Utils nodig.",
-  "@slider-builder.slider-builder.needs-newer-utils": {
-    "description": "Error after Save when the installed integration cannot store sliders. Max 120 characters.",
-    "source_text": "Saving sliders needs a newer version of Magic Card Utils.",
-    "x-max-length": 120,
-    "x-source-hash": "23b8f0f9"
-  },
-  "slider-builder.slider-builder.not-accepted": "Magic Card Utils heeft deze schuifregelaar niet geaccepteerd. Je werk staat hier nog.",
-  "@slider-builder.slider-builder.not-accepted": {
-    "description": "Error after Save when the stored form was refused as not valid. Max 120 characters.",
-    "source_text": "Magic Card Utils did not accept this slider. Your work is still here.",
-    "x-max-length": 120,
-    "x-source-hash": "09fe71b6"
-  },
-  "slider-builder.slider-builder.not-running": "Magic Card Utils is niet actief. Controleer de integratie en sla opnieuw op.",
-  "@slider-builder.slider-builder.not-running": {
-    "description": "Error after Save when the integration that stores sliders is not loaded. Max 105 characters.",
-    "source_text": "Magic Card Utils is not running. Check the integration, then save again.",
-    "x-max-length": 105,
-    "x-source-hash": "e6bbc14e"
-  },
-  "slider-builder.slider-builder.only-an-administrator": "Alleen een beheerder kan schuifregelaars opslaan. Je werk staat hier nog.",
-  "@slider-builder.slider-builder.only-an-administrator": {
-    "description": "Error after Save when the user has no administrator rights in Home Assistant. Max 100 characters.",
-    "source_text": "Only an administrator can save sliders. Your work is still here.",
-    "x-max-length": 100,
-    "x-source-hash": "4df53db0"
-  },
-  "slider-builder.slider-builder.play-entity": "Entiteit voor afspeelvoorwaarde",
-  "@slider-builder.slider-builder.play-entity": {
-    "description": "Name of the setting for the entity whose state decides when a background animation plays, used in a list of settings that were left out. Max 50 characters.",
-    "source_text": "Entity for play condition",
-    "x-max-length": 50,
-    "x-source-hash": "6e97434e"
-  },
-  "slider-builder.slider-builder.redo": "Opnieuw",
-  "@slider-builder.slider-builder.redo": {
-    "description": "Button in the top bar that brings back the change that was undone. Max 15 characters.",
-    "source_text": "Redo",
-    "x-max-length": 15,
-    "x-source-hash": "74273989"
-  },
-  "slider-builder.slider-builder.redone": "Wijziging opnieuw uitgevoerd.",
-  "@slider-builder.slider-builder.redone": {
-    "description": "Read out by a screen reader after Redo. Max 45 characters.",
-    "source_text": "Change made again.",
-    "x-max-length": 45,
-    "x-source-hash": "8d4fee79"
-  },
-  "slider-builder.slider-builder.save": "Opslaan",
-  "@slider-builder.slider-builder.save": {
-    "description": "Button in the top bar that stores the slider in the library. Max 15 characters.",
-    "source_text": "Save",
-    "x-max-length": 15,
-    "x-source-hash": "1509f561"
-  },
-  "slider-builder.slider-builder.save-as-a-copy": "Opslaan als kopie",
-  "@slider-builder.slider-builder.save-as-a-copy": {
-    "description": "Button that stores the work as a new slider next to the existing one. Max 30 characters.",
-    "source_text": "Save as a copy",
-    "x-max-length": 30,
-    "x-source-hash": "0ed28074"
-  },
-  "slider-builder.slider-builder.saved": "{name} is opgeslagen.",
-  "@slider-builder.slider-builder.saved": {
-    "description": "Confirmation after saving. {name} is the name of the slider. {name}: The name of the slider. Max 35 characters.",
-    "source_text": "{name} is saved.",
-    "x-max-length": 35,
-    "x-source-hash": "aa161efb"
-  },
-  "slider-builder.slider-builder.saving": "Opslaan…",
-  "@slider-builder.slider-builder.saving": {
-    "description": "Text of the Save button while the slider is being stored. Max 20 characters.",
-    "source_text": "Saving…",
-    "x-max-length": 20,
-    "x-source-hash": "23e39291"
-  },
-  "slider-builder.slider-builder.saving-removes-this-drawing": "Bij opslaan wordt deze tekening uit de schuifregelaar verwijderd.",
-  "@slider-builder.slider-builder.saving-removes-this-drawing": {
-    "description": "Second sentence of a warning about a stored drawing that can no longer be used, after \"This drawing cannot be shown, so the slider uses its normal part.\" The user can keep the stored drawing by closing without saving. Max 85 characters.",
-    "source_text": "Saving removes this drawing from the slider.",
-    "x-max-length": 85,
-    "x-source-hash": "6872e8ad"
-  },
-  "slider-builder.slider-builder.slider": "Schuifregelaar",
-  "@slider-builder.slider-builder.slider": {
-    "description": "Name of the thing being edited, shown in the title of the settings panel. Max 25 characters.",
-    "source_text": "Slider",
-    "x-max-length": 25,
-    "x-source-hash": "14f34284"
-  },
-  "slider-builder.slider-builder.slider-builder": "Schuifregelaarbouwer",
-  "@slider-builder.slider-builder.slider-builder": {
-    "description": "Title of the full-screen editor in which the user designs a slider. Max 35 characters.",
-    "source_text": "Slider builder",
-    "x-max-length": 35,
-    "x-source-hash": "5414e2ab"
-  },
-  "slider-builder.slider-builder.start-empty": "Leeg beginnen",
-  "@slider-builder.slider-builder.start-empty": {
-    "description": "Button that clears every setting and drawing of the slider. Max 25 characters.",
-    "source_text": "Start empty",
-    "x-max-length": 25,
-    "x-source-hash": "c0adcac6"
-  },
-  "slider-builder.slider-builder.track-colour": "Kleur van de baan",
-  "@slider-builder.slider-builder.track-colour": {
-    "description": "Label of the colour field for the part of the slider that is not filled. Max 30 characters.",
-    "source_text": "Track colour",
-    "x-max-length": 30,
-    "x-source-hash": "35fa3b90"
-  },
-  "slider-builder.slider-builder.try-again": "Opnieuw proberen",
-  "@slider-builder.slider-builder.try-again": {
-    "description": "Button that loads the missing fields again. Max 30 characters.",
-    "source_text": "Try again",
-    "x-max-length": 30,
-    "x-source-hash": "d8b8392e"
-  },
-  "slider-builder.slider-builder.undone": "Wijziging ongedaan gemaakt.",
-  "@slider-builder.slider-builder.undone": {
-    "description": "Read out by a screen reader after Undo. Max 45 characters.",
-    "source_text": "Change undone.",
-    "x-max-length": 45,
-    "x-source-hash": "a31e4ded"
-  },
-  "slider-builder.slider-builder.vertical": "Verticaal",
-  "@slider-builder.slider-builder.vertical": {
-    "description": "Choice: show the slider in the preview standing up. Max 20 characters.",
-    "source_text": "Vertical",
-    "x-max-length": 20,
-    "x-source-hash": "727cd3a6"
-  },
-  "slider-builder.slider-builder.your-changes-are-not-saved": "Je wijzigingen aan deze schuifregelaar zijn nog niet opgeslagen.",
-  "@slider-builder.slider-builder.your-changes-are-not-saved": {
-    "description": "Text of the question about closing with unsaved changes. Max 90 characters.",
-    "source_text": "Your changes to this slider are not saved yet.",
-    "x-max-length": 90,
-    "x-source-hash": "b302faf9"
   },
   "svg-editor.combine.c": "{c, plural, one {1 open lijn is weggelaten.} other {# open lijnen zijn weggelaten.}}",
   "@svg-editor.combine.c": {
@@ -56824,6 +58170,17 @@
       "other"
     ]
   },
+  "transfer.count.designs": "{n, plural, one {# ontwerp} other {# ontwerpen}}",
+  "@transfer.count.designs": {
+    "description": "Count of saved designs of buttons and gauges in an import or export summary. {n} is the number of items. {n}: The count the text is about. Max 20 characters.",
+    "source_text": "{n, plural, one {# design} other {# designs}}",
+    "x-max-length": 20,
+    "x-source-hash": "6021b137",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
   "transfer.count.n": "{n, plural, one {# animatie} other {# animaties}}",
   "@transfer.count.n": {
     "description": "Count of animations in an import or export summary. {n} is the number of items. Same pattern as the theme, shape, image and icon counts. {n}: The count the text is about. Max 20 characters.",
@@ -56890,6 +58247,34 @@
       "other"
     ]
   },
+  "transfer.design.key-is-not-a-setting": "\"{key}\" is geen instelling van een opgeslagen ontwerp en is weggelaten.",
+  "@transfer.design.key-is-not-a-setting": {
+    "description": "Import note about an unknown entry in a design file. {key} is shown in quotes. {key}: The entry's name from the file; do not translate it. Max 100 characters.",
+    "source_text": "\"{key}\" is not a setting of a saved design, so it was left out.",
+    "x-max-length": 100,
+    "x-source-hash": "87a77461"
+  },
+  "transfer.design.module-is-not-known": "Een ontwerp moet voor een knop of een meter zijn.",
+  "@transfer.design.module-is-not-known": {
+    "description": "Import error: a design entry does not say which kind of module it is for, or names another one. Max 80 characters.",
+    "source_text": "A design must be for a button or a gauge.",
+    "x-max-length": 80,
+    "x-source-hash": "8b4af7a9"
+  },
+  "transfer.design.no-usable-settings": "Het ontwerp heeft geen bruikbare instellingen.",
+  "@transfer.design.no-usable-settings": {
+    "description": "Import error: nothing in this design entry can be used. Max 80 characters.",
+    "source_text": "The design has no usable settings.",
+    "x-max-length": 80,
+    "x-source-hash": "1357b8c8"
+  },
+  "transfer.design.too-large": "Het ontwerp is groter dan {max} KB.",
+  "@transfer.design.too-large": {
+    "description": "Import error: this design entry is over the size limit. {max}: The size limit in kilobytes, a number. Max 55 characters.",
+    "source_text": "The design is larger than {max} KB.",
+    "x-max-length": 55,
+    "x-source-hash": "6847ba18"
+  },
   "transfer.envelope.animation-files-are-imported-in-the-card": "Animatiebestanden importeer je in de kaarteditor (Mijn animaties) of in de animatiestudio.",
   "@transfer.envelope.animation-files-are-imported-in-the-card": {
     "description": "Hint in the import report when an animation file is opened in the wrong place. It tells the user where animation files are imported. Max 145 characters.",
@@ -56917,6 +58302,13 @@
     "source_text": "Card files are imported in the card editor.",
     "x-max-length": 70,
     "x-source-hash": "51852ea0"
+  },
+  "transfer.envelope.design-files-are-imported-in-magic-card": "Ontwerpen van knoppen en meters importeer je in Magic Card Utils > Bibliotheek.",
+  "@transfer.envelope.design-files-are-imported-in-magic-card": {
+    "description": "Hint in the import report when a file with saved designs of buttons or gauges is opened in the wrong place. It tells the user where such files are imported. Max 95 characters.",
+    "source_text": "Button and gauge designs are imported in Magic Card Utils > Library.",
+    "x-max-length": 95,
+    "x-source-hash": "fadbf1ff"
   },
   "transfer.envelope.icon-files-are-imported-in-the-card": "Pictogrambestanden importeer je in de kaarteditor (Mijn pictogrammen) of in de SVG-editor.",
   "@transfer.envelope.icon-files-are-imported-in-the-card": {
@@ -57249,12 +58641,12 @@
     "x-max-length": 110,
     "x-source-hash": "77e1407c"
   },
-  "transfer.library-view.a-drawing-can-no-longer-be-used": "Een tekening in deze schuifregelaar is niet meer bruikbaar, dus er is niets gewijzigd. Vervang die eerst in de schuifregelaarbouwer.",
+  "transfer.library-view.a-drawing-can-no-longer-be-used": "Een tekening in deze schuifregelaar is niet meer bruikbaar, dus er is niets gewijzigd. Vervang die eerst in de ontwerpstudio.",
   "@transfer.library-view.a-drawing-can-no-longer-be-used": {
     "description": "Error when a saved slider is renamed or duplicated while one of its own SVG drawings breaks a limit that was added later. Max 140 characters.",
-    "source_text": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the slider builder first.",
+    "source_text": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the Design studio first.",
     "x-max-length": 140,
-    "x-source-hash": "c205be50"
+    "x-source-hash": "2d395aca"
   },
   "transfer.library-view.added-n-to-this-card": "{n} toegevoegd aan deze kaart.",
   "@transfer.library-view.added-n-to-this-card": {
@@ -57312,9 +58704,9 @@
     "x-max-length": 25,
     "x-source-hash": "3cf8146e"
   },
-  "transfer.library-view.delete-name-cards-keep-their-own-copy": "{name} verwijderen? Kaarten die de schuifregelaar gebruiken, houden hun eigen kopie.",
+  "transfer.library-view.delete-name-cards-keep-their-own-copy": "{name} verwijderen? Kaarten die dit gebruiken, houden hun eigen kopie.",
   "@transfer.library-view.delete-name-cards-keep-their-own-copy": {
-    "description": "Confirmation question before deleting a saved slider. {name} is the slider's name. Starts as a question, then a reassurance. {name}: The value that replaces name in the text. Max 100 characters.",
+    "description": "Confirmation question before deleting a saved slider or design. {name} is its name. Starts as a question, then a reassurance. {name}: The value that replaces name in the text. Max 100 characters.",
     "source_text": "Delete {name}? Cards that use it keep their own copy.",
     "x-max-length": 100,
     "x-source-hash": "5f4bd514"
@@ -57339,6 +58731,13 @@
     "source_text": "Deleted {name}.",
     "x-max-length": 25,
     "x-source-hash": "1f9ebcfd"
+  },
+  "transfer.library-view.designs": "Ontwerpen",
+  "@transfer.library-view.designs": {
+    "description": "Tab name in the library window. Lists saved designs (plural noun): the looks of a button or gauge that a user kept under a name. Max 20 characters.",
+    "source_text": "Designs",
+    "x-max-length": 20,
+    "x-source-hash": "b0c70a73"
   },
   "transfer.library-view.duplicate": "Dupliceren",
   "@transfer.library-view.duplicate": {
@@ -57445,26 +58844,26 @@
     "x-max-length": 10,
     "x-source-hash": "f5387f9b"
   },
-  "transfer.library-view.kind-2": "{kind, select, animation {Animaties zoeken} shape {Vormen zoeken} icon {Pictogrammen zoeken} image {Afbeeldingen zoeken} slider {Schuifregelaars zoeken} other {Themapresets zoeken}}",
+  "transfer.library-view.kind-2": "{kind, select, animation {Animaties zoeken} shape {Vormen zoeken} icon {Pictogrammen zoeken} image {Afbeeldingen zoeken} slider {Schuifregelaars zoeken} design {Ontwerpen zoeken} other {Themapresets zoeken}}",
   "@transfer.library-view.kind-2": {
-    "description": "Search box placeholder that changes with the open tab. {kind} is one of animation, shape, icon, image, slider or other (other means theme presets); these words are codes, do not translate them. {kind}: The value that replaces kind in the text. Max 35 characters.",
-    "source_text": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} slider {Search sliders} other {Search theme presets}}",
+    "description": "Search box placeholder that changes with the open tab. {kind} is one of animation, shape, icon, image, slider, design or other (other means theme presets); these words are codes, do not translate them. {kind}: The value that replaces kind in the text. Max 35 characters.",
+    "source_text": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} slider {Search sliders} design {Search designs} other {Search theme presets}}",
     "x-max-length": 35,
-    "x-source-hash": "dc43c1e5"
+    "x-source-hash": "e41fc69c"
   },
-  "transfer.library-view.kind-3": "{kind, select, animation {Geen animaties gevonden voor \"{q}\".} shape {Geen vormen gevonden voor \"{q}\".} icon {Geen pictogrammen gevonden voor \"{q}\".} image {Geen afbeeldingen gevonden voor \"{q}\".} slider {Geen schuifregelaars gevonden voor \"{q}\".} other {Geen themapresets gevonden voor \"{q}\".}}",
+  "transfer.library-view.kind-3": "{kind, select, animation {Geen animaties gevonden voor \"{q}\".} shape {Geen vormen gevonden voor \"{q}\".} icon {Geen pictogrammen gevonden voor \"{q}\".} image {Geen afbeeldingen gevonden voor \"{q}\".} slider {Geen schuifregelaars gevonden voor \"{q}\".} design {Geen ontwerpen gevonden voor \"{q}\".} other {Geen themapresets gevonden voor \"{q}\".}}",
   "@transfer.library-view.kind-3": {
-    "description": "Empty search result. {kind} is a code: animation, shape, icon, image, slider or other (other means theme presets); do not translate the codes. {q} is the search text the user typed. {kind}: The value that replaces kind in the text. {q}: The value that replaces q in the text. Max 50 characters.",
-    "source_text": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} slider {No sliders match \"{q}\".} other {No theme presets match \"{q}\".}}",
+    "description": "Empty search result. {kind} is a code: animation, shape, icon, image, slider, design or other (other means theme presets); do not translate the codes. {q} is the search text the user typed. {kind}: The value that replaces kind in the text. {q}: The value that replaces q in the text. Max 50 characters.",
+    "source_text": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} slider {No sliders match \"{q}\".} design {No designs match \"{q}\".} other {No theme presets match \"{q}\".}}",
     "x-max-length": 50,
-    "x-source-hash": "78abd9d1"
+    "x-source-hash": "c6b88e7f"
   },
-  "transfer.library-view.kind-4": "{kind, select, animation {Nog geen animaties.} shape {Nog geen vormen.} icon {Nog geen pictogrammen.} image {Nog geen afbeeldingen.} slider {Nog geen schuifregelaars.} other {Nog geen themapresets.}}",
+  "transfer.library-view.kind-4": "{kind, select, animation {Nog geen animaties.} shape {Nog geen vormen.} icon {Nog geen pictogrammen.} image {Nog geen afbeeldingen.} slider {Nog geen schuifregelaars.} design {Nog geen ontwerpen.} other {Nog geen themapresets.}}",
   "@transfer.library-view.kind-4": {
-    "description": "Empty state of a tab with nothing saved. {kind} is a code: animation, shape, icon, image, slider or other (other means theme presets); do not translate the codes. {kind}: The value that replaces kind in the text. Max 45 characters.",
-    "source_text": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} slider {No sliders here yet.} other {No theme presets here yet.}}",
+    "description": "Empty state of a tab with nothing saved. {kind} is a code: animation, shape, icon, image, slider, design or other (other means theme presets); do not translate the codes. {kind}: The value that replaces kind in the text. Max 45 characters.",
+    "source_text": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} slider {No sliders here yet.} design {No designs here yet.} other {No theme presets here yet.}}",
     "x-max-length": 45,
-    "x-source-hash": "ade0d6b7"
+    "x-source-hash": "4a5739e5"
   },
   "transfer.library-view.loading": "Laden...",
   "@transfer.library-view.loading": {
@@ -57536,6 +58935,13 @@
     "x-max-length": 60,
     "x-source-hash": "76e2db72"
   },
+  "transfer.library-view.new-design": "Nieuw ontwerp",
+  "@transfer.library-view.new-design": {
+    "description": "Button that opens the Design studio with an empty button or gauge. Max 25 characters.",
+    "source_text": "New design",
+    "x-max-length": 25,
+    "x-source-hash": "2781f2d9"
+  },
   "transfer.library-view.new-icon": "Nieuw pictogram",
   "@transfer.library-view.new-icon": {
     "description": "Button that opens the icon editor with an empty animated icon. Max 15 characters.",
@@ -57559,7 +58965,7 @@
   },
   "transfer.library-view.new-slider": "Nieuwe schuifregelaar",
   "@transfer.library-view.new-slider": {
-    "description": "Button that opens the slider builder with an empty slider. Max 25 characters.",
+    "description": "Button that opens the Design studio with an empty slider. Max 25 characters.",
     "source_text": "New slider",
     "x-max-length": 25,
     "x-source-hash": "b656b2c7"
@@ -57605,6 +59011,13 @@
     "source_text": "Save",
     "x-max-length": 10,
     "x-source-hash": "1509f561"
+  },
+  "transfer.library-view.saving-these-designs-needs-newer-utils": "Voor het opslaan van deze ontwerpen is een nieuwere versie van Magic Card Utils nodig.",
+  "@transfer.library-view.saving-these-designs-needs-newer-utils": {
+    "description": "Message after an import or Duplicate when the installed integration does not know saved designs or a setting of one. Magic Card Utils is a product name. Max 120 characters.",
+    "source_text": "Saving these designs needs a newer version of Magic Card Utils.",
+    "x-max-length": 120,
+    "x-source-hash": "fe6601bf"
   },
   "transfer.library-view.saving-these-sliders-needs-newer-utils": "Voor het opslaan van deze schuifregelaars is een nieuwere versie van Magic Card Utils nodig.",
   "@transfer.library-view.saving-these-sliders-needs-newer-utils": {
@@ -57803,6 +59216,17 @@
       "other"
     ]
   },
+  "transfer.panel.export-designs": "{n, plural, one {# ontwerp exporteren} other {# ontwerpen exporteren}}",
+  "@transfer.panel.export-designs": {
+    "description": "Heading and button of the export step; counts the saved designs of buttons and gauges that are exported. {n}: The count the text is about. Max 32 characters.",
+    "source_text": "{n, plural, one {Export # design} other {Export # designs}}",
+    "x-max-length": 32,
+    "x-source-hash": "dd611701",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
   "transfer.panel.export-icons": "{n, plural, one {# pictogram exporteren} other {# pictogrammen exporteren}}",
   "@transfer.panel.export-icons": {
     "description": "Heading and button of the export step; counts the icons that are exported. {n}: The count the text is about. Max 25 characters.",
@@ -57903,6 +59327,17 @@
     "source_text": "{n, plural, one {Import # card} other {Import # cards}}",
     "x-max-length": 25,
     "x-source-hash": "709027fd",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "transfer.panel.import-designs": "{n, plural, one {# ontwerp importeren} other {# ontwerpen importeren}}",
+  "@transfer.panel.import-designs": {
+    "description": "Heading and button of the import step; counts the saved designs of buttons and gauges that are imported. {n}: The count the text is about. Max 32 characters.",
+    "source_text": "{n, plural, one {Import # design} other {Import # designs}}",
+    "x-max-length": 32,
+    "x-source-hash": "b203cc5b",
     "x-plural": [
       "one",
       "other"
@@ -58116,6 +59551,17 @@
     "source_text": "{n, plural, one {{source} holds # card.} other {{source} holds # cards.}}",
     "x-max-length": 40,
     "x-source-hash": "595f7f59",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "transfer.panel.source-holds-designs": "{n, plural, one {{source} bevat # ontwerp.} other {{source} bevat # ontwerpen.}}",
+  "@transfer.panel.source-holds-designs": {
+    "description": "Line under the import heading: what the chosen file or pasted text holds (saved designs of buttons and gauges). {n}: The count the text is about. {source}: The file name, or a word for the pasted text. Max 45 characters.",
+    "source_text": "{n, plural, one {{source} holds # design.} other {{source} holds # designs.}}",
+    "x-max-length": 45,
+    "x-source-hash": "29cc7271",
     "x-plural": [
       "one",
       "other"
