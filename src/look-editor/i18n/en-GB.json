@@ -1,4 +1,83 @@
 {
+  "look-editor.designs.could-not-save": {
+    "text": "The look could not be saved. Try again.",
+    "note": "Error when saving a look.",
+    "max": 74
+  },
+  "look-editor.designs.library-full": {
+    "text": "The library is full. Delete a saved design in Magic Card Utils, then save again.",
+    "note": "Error when saving a look.",
+    "max": 140
+  },
+  "look-editor.designs.name": {
+    "text": "Name",
+    "note": "Placeholder of the name field for saving a look.",
+    "max": 20
+  },
+  "look-editor.designs.name-is-taken": {
+    "text": "You already have a design called {name}. Choose another name.",
+    "note": "Error when saving a look under a name that is in use.",
+    "max": 140,
+    "vars": {
+      "name": "The name of the saved design."
+    }
+  },
+  "look-editor.designs.name-saved": {
+    "text": "{name} saved in My designs.",
+    "note": "Message after saving a look.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the saved design."
+    }
+  },
+  "look-editor.designs.name-saved-partly": {
+    "text": "{name} saved in My designs. Settings that belong to this card were left out.",
+    "note": "Message after saving a look of which parts, such as templates or entities, cannot be saved.",
+    "max": 160,
+    "vars": {
+      "name": "The name of the saved design."
+    }
+  },
+  "look-editor.designs.needs-newer-utils": {
+    "text": "Saving designs needs a newer version of Magic Card Utils.",
+    "note": "Error when saving a look.",
+    "max": 103
+  },
+  "look-editor.designs.not-accepted": {
+    "text": "Magic Card Utils did not accept this look.",
+    "note": "Error when saving a look.",
+    "max": 79
+  },
+  "look-editor.designs.only-an-administrator": {
+    "text": "Only an administrator can save designs.",
+    "note": "Error when saving a look.",
+    "max": 74
+  },
+  "look-editor.designs.save": {
+    "text": "Save",
+    "note": "Button that saves the look of a button or gauge.",
+    "max": 20
+  },
+  "look-editor.designs.save-help": {
+    "text": "Saves it in My designs, so you can use it on other cards.",
+    "note": "Help text under the name field for saving a look.",
+    "max": 103
+  },
+  "look-editor.designs.save-this-look": {
+    "text": "Save this look",
+    "note": "Label of the name field with which the look of a button or gauge is saved.",
+    "max": 34
+  },
+  "look-editor.designs.type-a-name": {
+    "text": "Type a name first.",
+    "note": "Error when saving a look without a name.",
+    "max": 40
+  },
+  "look-editor.designs.with-magic-card-utils": {
+    "text": "With the newest Magic Card Utils you can save looks here and use them on other cards.",
+    "note": "Shown when Magic Card Utils is missing or too old for saved designs.",
+    "max": 148
+  },
   "look-editor.element.0-dots-moving-dashes-instead": {
     "text": "0 dots: moving dashes instead.",
     "note": "Hint under the dot count in the flow look editor. Tells the user that a count of zero draws moving dashes instead of dots.",

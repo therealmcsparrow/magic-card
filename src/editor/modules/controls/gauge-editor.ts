@@ -1,6 +1,6 @@
 import { html, nothing } from 'lit';
 import type { ModuleEditor } from '../../../contracts/module-editor';
-import type { GaugeModuleConfig } from '../../../types';
+import type { CardModule, GaugeModuleConfig } from '../../../types';
 import {
   renderToggleField,
   renderAttributeField,
@@ -114,6 +114,7 @@ export const gaugeEditor: ModuleEditor = {
             ${renderToggleField(t('card-editor.gauge-editor.value-in-range-colour'), !!c.value_range_color, (v) => onChange({ ...c, value_range_color: v || undefined }), 'value_range_color', syncCtx)}
           </div>
         </mc-ui-disclosure>
+        <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: CardModule) => onChange(next)}></mc-design-look-host>
       </div>
     `;
   },

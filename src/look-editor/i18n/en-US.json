@@ -1,4 +1,60 @@
 {
+  "look-editor.designs.could-not-save": {
+    "text": "The look could not be saved. Try again.",
+    "hash": "fd071ee2"
+  },
+  "look-editor.designs.library-full": {
+    "text": "The library is full. Delete a saved design in Magic Card Utils, then save again.",
+    "hash": "2c61b6c4"
+  },
+  "look-editor.designs.name": {
+    "text": "Name",
+    "hash": "dcd1d522"
+  },
+  "look-editor.designs.name-is-taken": {
+    "text": "You already have a design called {name}. Choose another name.",
+    "hash": "3023e0af"
+  },
+  "look-editor.designs.name-saved": {
+    "text": "{name} saved in My designs.",
+    "hash": "f741c729"
+  },
+  "look-editor.designs.name-saved-partly": {
+    "text": "{name} saved in My designs. Settings that belong to this card were left out.",
+    "hash": "57932a5e"
+  },
+  "look-editor.designs.needs-newer-utils": {
+    "text": "Saving designs needs a newer version of Magic Card Utils.",
+    "hash": "aebdd7f4"
+  },
+  "look-editor.designs.not-accepted": {
+    "text": "Magic Card Utils did not accept this look.",
+    "hash": "bfbf7de9"
+  },
+  "look-editor.designs.only-an-administrator": {
+    "text": "Only an administrator can save designs.",
+    "hash": "af0edcc6"
+  },
+  "look-editor.designs.save": {
+    "text": "Save",
+    "hash": "1509f561"
+  },
+  "look-editor.designs.save-help": {
+    "text": "Saves it in My designs, so you can use it on other cards.",
+    "hash": "aaa6d1b6"
+  },
+  "look-editor.designs.save-this-look": {
+    "text": "Save this look",
+    "hash": "5b40ceea"
+  },
+  "look-editor.designs.type-a-name": {
+    "text": "Type a name first.",
+    "hash": "792001e1"
+  },
+  "look-editor.designs.with-magic-card-utils": {
+    "text": "With the newest Magic Card Utils you can save looks here and use them on other cards.",
+    "hash": "6a6fccc3"
+  },
   "look-editor.element.0-dots-moving-dashes-instead": {
     "text": "0 dots: moving dashes instead.",
     "hash": "2cd27b03"

@@ -1,4 +1,4 @@
-import { CMD, type SavedDesign, type SavedDesignModule } from '../../contracts/mcu-library';
+import { CMD, type SavedDesign, type SavedDesignInput, type SavedDesignModule } from '../../contracts/mcu-library';
 import { libraryCall, type Hass } from '../../services/library-call';
 import { SliderLibraryError as LibraryError } from '../slider/library';
 
@@ -18,4 +18,11 @@ export async function listDesigns(h: Hass | undefined, module: SavedDesignModule
   return (all as SavedDesign[])
     .filter((d) => d?.module === module && typeof d.id === 'string' && typeof d.name === 'string' && d.name !== '')
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+}
+
+/** Saves a new design; the answer is the design as it was stored. */
+export async function saveDesign(h: Hass | undefined, design: SavedDesignInput): Promise<SavedDesign> {
+  const saved = (await call(h, { type: CMD.designsSave, design }))?.design as SavedDesign | undefined;
+  if (typeof saved?.id !== 'string') throw new LibraryError('unreachable');
+  return saved;
 }

@@ -773,6 +773,104 @@
     "note": "Switch label in the button editor to show the entity's own icon; the icon editor has the same label for a module.",
     "max": 30
   },
+  "card-editor.button-states.after-a-tap": {
+    "text": "After a tap",
+    "note": "Heading of a fold-out section in the button settings.",
+    "max": 29
+  },
+  "card-editor.button-states.busy": {
+    "text": "Busy",
+    "note": "Option in the list of button states in the card editor. The action is still running.",
+    "max": 30
+  },
+  "card-editor.button-states.done": {
+    "text": "Done",
+    "note": "Option in the list of button states in the card editor. The action worked.",
+    "max": 30
+  },
+  "card-editor.button-states.failed": {
+    "text": "Failed",
+    "note": "Option in the list of button states in the card editor. The action did not work.",
+    "max": 30
+  },
+  "card-editor.button-states.look-per-state": {
+    "text": "Look per state",
+    "note": "Heading of a fold-out section in the button settings.",
+    "max": 34
+  },
+  "card-editor.button-states.off": {
+    "text": "Off",
+    "note": "Option in the list of button states in the card editor.",
+    "max": 30
+  },
+  "card-editor.button-states.on": {
+    "text": "On",
+    "note": "Option in the list of button states in the card editor.",
+    "max": 30
+  },
+  "card-editor.button-states.pressed": {
+    "text": "Pressed",
+    "note": "Option in the list of button states in the card editor.",
+    "max": 30
+  },
+  "card-editor.button-states.reset-this-state": {
+    "text": "Reset this state",
+    "note": "Button that removes the look of one state.",
+    "max": 37
+  },
+  "card-editor.button-states.results-are-off": {
+    "text": "You only see this state when \"Show the result of a tap\" is on, under After a tap.",
+    "note": "Help text at the states Busy, Done and Failed. Quotes the switch and the section below it.",
+    "max": 141
+  },
+  "card-editor.button-states.show-for": {
+    "text": "Show the result for (s)",
+    "note": "Label of a number field, in seconds: how long Done or Failed stays visible.",
+    "max": 48
+  },
+  "card-editor.button-states.show-results": {
+    "text": "Show the result of a tap",
+    "note": "Switch: the button shows busy, then done or failed.",
+    "max": 50
+  },
+  "card-editor.button-states.show-results-help": {
+    "text": "The button shows that it is busy, and then whether it worked.",
+    "note": "Help text under the switch that shows the result of a tap.",
+    "max": 109
+  },
+  "card-editor.button-states.state": {
+    "text": "State",
+    "note": "Label of the list of button states: off, on, busy and so on.",
+    "max": 20
+  },
+  "card-editor.button-states.state-changed": {
+    "text": "{state} (changed)",
+    "note": "A button state that has a look of its own, in the list of states.",
+    "max": 40,
+    "vars": {
+      "state": "The name of the state, such as On."
+    }
+  },
+  "card-editor.button-states.text": {
+    "text": "Text",
+    "note": "Label of a text field: what the button says in this state.",
+    "max": 18
+  },
+  "card-editor.button-states.text-help": {
+    "text": "Leave empty to keep the text of the button.",
+    "note": "Help text under the text field of a button state.",
+    "max": 80
+  },
+  "card-editor.button-states.unavailable": {
+    "text": "Unavailable",
+    "note": "Option in the list of button states in the card editor.",
+    "max": 30
+  },
+  "card-editor.button-states.wait": {
+    "text": "Wait at most (s)",
+    "note": "Label of a number field, in seconds. After that the tap counts as failed.",
+    "max": 37
+  },
   "card-editor.camera-editor.aspect-ratio": {
     "text": "Aspect ratio",
     "note": "Label of the field for the width-to-height shape of the camera picture, for example 16:9.",
@@ -2474,6 +2572,21 @@
     "vars": {
       "error": "The value that replaces error in the text."
     }
+  },
+  "card-editor.design-look-host.could-not-load-the-saved-looks": {
+    "text": "Couldn't load the saved looks.",
+    "note": "Error in the button and gauge settings, next to a Try again button.",
+    "max": 60
+  },
+  "card-editor.design-look-host.loading-saved-looks": {
+    "text": "Loading saved looks…",
+    "note": "Shown while the list of saved looks loads.",
+    "max": 44
+  },
+  "card-editor.design-look-host.saved-looks": {
+    "text": "Saved looks",
+    "note": "Heading above the saved designs in the button and gauge settings.",
+    "max": 29
   },
   "card-editor.design-panel.a-background-image-replaces-a-gradient": {
     "text": "A background image replaces a gradient here. Remove the image to use a gradient.",

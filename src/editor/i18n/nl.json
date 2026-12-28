@@ -579,6 +579,82 @@
     "text": "Entiteitspictogram gebruiken",
     "hash": "e4d865ae"
   },
+  "card-editor.button-states.after-a-tap": {
+    "text": "Na een tik",
+    "hash": "9ef58d13"
+  },
+  "card-editor.button-states.busy": {
+    "text": "Bezig",
+    "hash": "2b9cf77b"
+  },
+  "card-editor.button-states.done": {
+    "text": "Klaar",
+    "hash": "11a6767d"
+  },
+  "card-editor.button-states.failed": {
+    "text": "Mislukt",
+    "hash": "031a8f0f"
+  },
+  "card-editor.button-states.look-per-state": {
+    "text": "Uiterlijk per toestand",
+    "hash": "bfcec40f"
+  },
+  "card-editor.button-states.off": {
+    "text": "Uit",
+    "hash": "ca7981b4"
+  },
+  "card-editor.button-states.on": {
+    "text": "Aan",
+    "hash": "13001175"
+  },
+  "card-editor.button-states.pressed": {
+    "text": "Ingedrukt",
+    "hash": "57997acc"
+  },
+  "card-editor.button-states.reset-this-state": {
+    "text": "Deze toestand herstellen",
+    "hash": "3905899c"
+  },
+  "card-editor.button-states.results-are-off": {
+    "text": "Je ziet deze toestand alleen als \"Resultaat van een tik tonen\" aanstaat, onder Na een tik.",
+    "hash": "bd79fea4"
+  },
+  "card-editor.button-states.show-for": {
+    "text": "Resultaat tonen (s)",
+    "hash": "d6ce2643"
+  },
+  "card-editor.button-states.show-results": {
+    "text": "Resultaat van een tik tonen",
+    "hash": "f3baec1b"
+  },
+  "card-editor.button-states.show-results-help": {
+    "text": "De knop toont dat hij bezig is en daarna of het is gelukt.",
+    "hash": "4e2f8492"
+  },
+  "card-editor.button-states.state": {
+    "text": "Toestand",
+    "hash": "a3b50c47"
+  },
+  "card-editor.button-states.state-changed": {
+    "text": "{state} (aangepast)",
+    "hash": "8eb5e60b"
+  },
+  "card-editor.button-states.text": {
+    "text": "Tekst",
+    "hash": "71988c4d"
+  },
+  "card-editor.button-states.text-help": {
+    "text": "Laat leeg om de tekst van de knop te houden.",
+    "hash": "b851aa24"
+  },
+  "card-editor.button-states.unavailable": {
+    "text": "Niet beschikbaar",
+    "hash": "ca184496"
+  },
+  "card-editor.button-states.wait": {
+    "text": "Hooguit wachten (s)",
+    "hash": "de6d1772"
+  },
   "card-editor.camera-editor.aspect-ratio": {
     "text": "Beeldverhouding",
     "hash": "d7ad336f"
@@ -1862,6 +1938,18 @@
   "card-editor.custom-card-editor.the-visual-editor-does-not-support-this": {
     "text": "De visuele editor ondersteunt deze configuratie niet: {error}",
     "hash": "1a86f614"
+  },
+  "card-editor.design-look-host.could-not-load-the-saved-looks": {
+    "text": "De opgeslagen vormgeving kon niet worden geladen.",
+    "hash": "642e1cb1"
+  },
+  "card-editor.design-look-host.loading-saved-looks": {
+    "text": "Opgeslagen vormgeving laden…",
+    "hash": "b7c3cbfc"
+  },
+  "card-editor.design-look-host.saved-looks": {
+    "text": "Opgeslagen vormgeving",
+    "hash": "d94d1e6f"
   },
   "card-editor.design-panel.a-background-image-replaces-a-gradient": {
     "text": "Een achtergrondafbeelding vervangt hier een kleurverloop. Verwijder de afbeelding om een kleurverloop te gebruiken.",

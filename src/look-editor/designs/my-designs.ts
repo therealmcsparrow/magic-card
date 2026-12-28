@@ -10,6 +10,8 @@ import { listDesigns } from './library';
 // none, whatever the reason. It takes the styles of My sliders (`mySlidersStyles`).
 
 export class MyDesigns implements ReactiveController {
+  /** The library has answered, so designs can be saved too. */
+  available = false;
   private _items: SavedDesign[] = [];
   /** The design that has the tab stop. */
   private _stop?: string;
@@ -52,6 +54,10 @@ export class MyDesigns implements ReactiveController {
     this._refocus = -1;
   }
 
+  has(name: string): boolean {
+    return this._items.some((d) => d.name.toLowerCase() === name.toLowerCase());
+  }
+
   load(): void {
     const turn = ++this._turn;
     listDesigns(this._host.hass, this._module).then(
@@ -60,6 +66,7 @@ export class MyDesigns implements ReactiveController {
         const at = this._buttons().indexOf((this._host.renderRoot as ShadowRoot).activeElement as HTMLElement);
         // the button that has the focus goes with its design: the next one takes over
         if (at >= 0 && !list.some((d) => d.id === this._items[at]?.id)) this._refocus = at;
+        this.available = true;
         this._items = list;
         this._host.requestUpdate();
       },
