@@ -480,6 +480,9 @@ export const styles = [
       color: var(--secondary-text-color);
     }
     .try {
+      /* handles that reach past the preview stay above the states below it */
+      position: relative;
+      z-index: 1;
       inline-size: 100%;
       max-inline-size: 420px;
     }

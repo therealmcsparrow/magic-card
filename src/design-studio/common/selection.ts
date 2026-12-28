@@ -18,7 +18,9 @@ import {
 
 export type PartTarget = { kind: 'part'; name: PartName } | { kind: 'layer'; id: string };
 
-export type PartPatch = Partial<Pick<PartLook, 'x' | 'y' | 'scale' | 'rotate' | 'radius' | 'border_width'>> & Partial<Pick<OwnLayer, 'w' | 'h'>> & { track_thickness?: number };
+/** Settings of the slider itself: its track is clipped to a box that these shape. */
+type TrackPatch = { track_thickness?: number; track_radius?: number };
+export type PartPatch = Partial<Pick<PartLook, 'x' | 'y' | 'scale' | 'rotate' | 'radius' | 'border_width'>> & Partial<Pick<OwnLayer, 'w' | 'h'>> & TrackPatch;
 
 /** detail of `mc-part-select`; no target: nothing is selected. */
 export interface PartSelect {
@@ -40,13 +42,13 @@ const keyOf = (target: PartTarget | undefined): string => (!target ? '' : target
 /** A setting that says what a part or layer does anyway is left out. */
 const STANDARD: Record<string, number> = { x: 0, y: 0, scale: 1, rotate: 0 };
 
-/** What an edit changes in the settings of a module: `parts` or `layers`, undefined when none is left, or the thickness of a slider's track. */
+/** What an edit changes in the settings of a module: `parts` or `layers`, undefined when none is left, or the thickness or corners of a slider's track. */
 export function applyPartEdit(
   config: { parts?: Partial<Record<PartName, PartLook>>; layers?: OwnLayer[] },
   target: PartTarget,
   patch: PartPatch,
-): { parts?: Partial<Record<PartName, PartLook>> } | { layers?: OwnLayer[] } | { track_thickness: number } {
-  if (patch.track_thickness !== undefined) return { track_thickness: patch.track_thickness };
+): { parts?: Partial<Record<PartName, PartLook>> } | { layers?: OwnLayer[] } | TrackPatch {
+  if (patch.track_thickness !== undefined || patch.track_radius !== undefined) return patch as TrackPatch;
   if (target.kind === 'layer') {
     return {
       layers: config.layers?.map((layer, i) => {
@@ -104,9 +106,11 @@ const CORNER_LABELS: Record<Corner, (name: string) => string> = {
 /** A handle under the frame that changes one length in px. */
 interface Grip {
   mode: 'radius' | 'thickness';
-  key: 'radius' | 'border_width' | 'track_thickness';
+  key: 'radius' | 'border_width' | 'track_radius' | 'track_thickness';
   now: number;
   limits: readonly [number, number];
+  /** The value follows a pointer that moves sideways, not up and down. */
+  sideways?: boolean;
   /** The change of the value for a pointer that moved by `d`. */
   by: (d: Point) => number;
 }
@@ -158,6 +162,7 @@ const BORDER_PACE = 0.25;
 const radiusGrip = (now: number): Grip => ({ mode: 'radius', key: 'radius', now, limits: PART_LIMITS.radius, by: (d) => d.x });
 const borderGrip = (now: number): Grip => ({ mode: 'thickness', key: 'border_width', now, limits: PART_LIMITS.border_width, by: (d) => d.y * BORDER_PACE });
 const TRACK_THICKNESS = [2, 96] as const;
+const TRACK_RADIUS = [0, 48] as const;
 const ARROWS: Record<string, readonly [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
 export class PartSelection implements ReactiveController {
@@ -319,17 +324,26 @@ export class PartSelection implements ReactiveController {
 
   private _partGrips(name: PartName, kind: string, look: PartLook, element: Element): Grip[] {
     if (kind !== 'box' && kind !== 'surface') return [];
+    if (name === 'track') return this._trackGrips(element);
     const grips: Grip[] = [];
     // corners show only on something with a surface or a border
     if (kind === 'surface' || look.background !== undefined || look.border_width || look.border_color !== undefined) grips.push(radiusGrip(look.radius ?? cornersOf(element as HTMLElement)));
-    const module = this._source.module() as unknown as SliderModuleConfig;
-    if (name !== 'track') grips.push(borderGrip(look.border_width ?? 0));
-    else if (!module.drawings?.track) {
-      const standard = (SLIDER_LOOK_DEFAULTS.track_thickness as Record<string, number>)[module.track_style ?? 'standard'];
-      // the track grows to both sides, so its edge stays under the pointer
-      grips.push({ mode: 'thickness', key: 'track_thickness', now: module.track_thickness ?? standard, limits: TRACK_THICKNESS, by: (d) => 2 * (module.direction === 'vertical' ? d.x : d.y) });
-    }
+    grips.push(borderGrip(look.border_width ?? 0));
     return grips;
+  }
+
+  private _trackGrips(element: Element): Grip[] {
+    const module = this._source.module() as unknown as SliderModuleConfig;
+    if (module.drawings?.track) return [];
+    const style = module.track_style ?? 'standard';
+    const sideways = module.direction === 'vertical';
+    // the box round the track has its corners; the segments have their own, 4 px unless set
+    const corners = style === 'segmented' ? 4 : cornersOf(element.closest<HTMLElement>('.mc-sl-box, .mc-tile-slider') ?? (element as HTMLElement));
+    return [
+      { ...radiusGrip(module.track_radius ?? corners), key: 'track_radius', limits: TRACK_RADIUS },
+      // the track grows to both sides, so its edge stays under the pointer
+      { mode: 'thickness', key: 'track_thickness', now: module.track_thickness ?? (SLIDER_LOOK_DEFAULTS.track_thickness as Record<string, number>)[style], limits: TRACK_THICKNESS, sideways, by: (d) => 2 * (sideways ? d.x : d.y) },
+    ];
   }
 
   /** A part of the gauge's drawing, from its own measures: exact also when it is turned. */
@@ -578,7 +592,7 @@ export class PartSelection implements ReactiveController {
     const label = grip.mode === 'radius' ? t('design-studio.selection.corner-radius', { name }) : t('design-studio.selection.thickness', { name });
     const now = roundTo(grip.now, 1);
     return html`<div
-      class="sel-handle sel-grip sel-${grip.mode}"
+      class="sel-handle sel-grip sel-${grip.mode} ${grip.sideways ? 'sel-sideways' : ''}"
       style=${item.grips.length > 1 ? `left: calc(50% ${grip.mode === 'radius' ? '-' : '+'} 22px)` : nothing}
       role="slider"
       tabindex="0"
@@ -749,6 +763,13 @@ export const selectionStyles = css`
   .sel-thickness::before {
     inline-size: 16px;
     block-size: 8px;
+  }
+  .sel-sideways {
+    cursor: ew-resize;
+  }
+  .sel-sideways::before {
+    inline-size: 8px;
+    block-size: 16px;
   }
   .sel-guide {
     position: absolute;

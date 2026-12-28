@@ -119,7 +119,7 @@ export class SliderPreview extends LitElement {
     type: 'slider',
     slot: () => this.renderRoot?.querySelector<HTMLElement>('.slot') ?? null,
     root: () => this.renderRoot?.querySelector<HTMLElement>('.slot'),
-    module: () => this.config as unknown as Record<string, unknown>,
+    module: () => ({ ...this.config, direction: this.vertical ? 'vertical' : 'horizontal' }),
     hass: () => testHass(this.hass, this._pct),
   });
 
