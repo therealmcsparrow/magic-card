@@ -4,7 +4,7 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
-## 2026.12.06-beta.2 (unreleased)
+## 2026.12.06-beta.2 (2026-12-28)
 
 A pre-release. Saving a slider with background animations needs Magic Card Utils 2026.12.5-beta.2. Everything else works with Magic Card Utils 2026.12.5-beta.1 too.
 
