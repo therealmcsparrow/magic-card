@@ -10,6 +10,10 @@ import { lookListStyles, renderLookList, type LookListFold, type LookListSection
 import { SLIDER_PRESETS } from '../../look-editor/slider/presets';
 import { applySaved, refusedDrawings, toSaved } from '../../look-editor/slider/saved';
 import { provideAnimChunk } from '../../slider-look/animations';
+import { resolveLook } from '../../slider-look/resolve';
+import { hasSliderLook } from '../../contracts/slider-look.needs';
+import type { PartName } from '../../contracts/parts';
+import { PartPanel, partPanelStyles, type Undrawn } from '../common/part-panel';
 import type { SliderModuleConfig } from '../../types';
 import { seg } from '../../ui-kit/templates/choice';
 import { field } from '../../ui-kit/templates/field';
@@ -79,6 +83,25 @@ function settingName(path: string): string {
   }
 }
 
+/** The parts that the look of a slider leaves out. */
+function undrawn(name: PartName, c: Bag): Undrawn | undefined {
+  const config = c as unknown as SliderModuleConfig;
+  const look = resolveLook(config);
+  const plain = !hasSliderLook(config);
+  switch (name) {
+    case 'handle':
+      return !config.drawings?.handle && (plain || look.thumb === 'none') ? { why: t('design-studio.parts.no-handle'), patch: { thumb: 'circle' } } : undefined;
+    case 'value':
+      return (plain ? config.show_value === false : look.position === 'hidden') ? { why: t('design-studio.parts.value-is-off'), patch: { show_value: undefined, value_position: undefined } } : undefined;
+    case 'icon':
+      return plain || !look.showIcon ? { why: t('design-studio.parts.icon-is-off'), patch: { show_icon: true } } : undefined;
+    case 'ticks':
+      return look.ticks || look.limits ? undefined : { why: t('design-studio.parts.no-ticks'), patch: { ticks: true } };
+    default:
+      return undefined;
+  }
+}
+
 class SliderPart implements StudioPart {
   readonly empty = EMPTY as unknown as DesignConfig;
   private _vertical = false;
@@ -87,8 +110,10 @@ class SliderPart implements StudioPart {
   private _open = new Set<LookListFold>(['fill']);
   private readonly _listState: LookListState = { update: () => this._host.update() };
   private readonly _drawings: DrawingFields;
+  private readonly _panel: PartPanel;
 
   constructor(private readonly _host: StudioHost) {
+    this._panel = new PartPanel(_host, 'slider', undrawn);
     this._drawings = new DrawingFields(_host.element, {
       drawings: () => this._config.drawings,
       setDrawings: (drawings) => _host.change({ drawings }),
@@ -97,7 +122,7 @@ class SliderPart implements StudioPart {
   }
 
   private get _config(): SliderModuleConfig {
-    return this._host.config as unknown as SliderModuleConfig;
+    return this._panel.config() as unknown as SliderModuleConfig;
   }
 
   get name(): string {
@@ -110,7 +135,7 @@ class SliderPart implements StudioPart {
 
   open(item: SavedSlider | undefined): DesignConfig {
     this._refused = refusedDrawings(item);
-    return (item ? applySaved(EMPTY, item) : EMPTY) as unknown as DesignConfig;
+    return this._panel.open((item ? applySaved(EMPTY, item) : EMPTY) as unknown as DesignConfig);
   }
 
   stored(item: SavedSlider): void {
@@ -123,17 +148,19 @@ class SliderPart implements StudioPart {
 
   reset(): void {
     this._drawings.reset();
+    this._panel.reset();
   }
 
   field(patch: Bag, config: DesignConfig): string {
     const keys = Object.keys(patch);
     const [key] = keys;
     if (keys.length !== 1) return '';
+    if (key === 'parts' || key === 'layers') return this._panel.field(patch, config);
     return key === 'slider_animations' ? typedField(config.slider_animations, patch[key]) : isContinuous(key, patch[key]) ? key : '';
   }
 
   settingName(path: string): string {
-    return settingName(path);
+    return this._panel.settingName(path) ?? settingName(path);
   }
 
   private _replace(config: SliderModuleConfig, text: string): void {
@@ -162,7 +189,7 @@ class SliderPart implements StudioPart {
   }
 
   switches(): TemplateResult {
-    return html`<div data-role="direction">
+    return html`${this._panel.modeSwitch()}<div data-role="direction">
       ${seg({
         role: 'radiogroup',
         label: t('design-studio.slider.direction'),
@@ -180,7 +207,12 @@ class SliderPart implements StudioPart {
   }
 
   preview(): TemplateResult {
-    return html`<mc-design-slider-preview .config=${this._config} .hass=${this._host.hass} .dark=${this._host.dark} .vertical=${this._vertical}></mc-design-slider-preview>`;
+    return html`<mc-design-slider-preview .config=${this._config} .hass=${this._host.hass} .dark=${this._host.dark} .vertical=${this._vertical}
+      .edit=${this._panel.editing}
+      .selected=${this._panel.selected}
+      @mc-part-select=${this._panel.onSelect}
+      @mc-part-edit=${this._panel.onEdit}
+    ></mc-design-slider-preview>`;
   }
 
   private _colour(key: 'slider_color' | 'track_color', label: string): TemplateResult {
@@ -213,6 +245,10 @@ class SliderPart implements StudioPart {
   }
 
   drawer(): TemplateResult {
+    return this._panel.drawer(() => this._settings());
+  }
+
+  private _settings(): TemplateResult {
     const all = !this._host.modifiedOnly;
     const sections = (['fill', 'handle', 'value', 'shape', 'animations'] as const).filter((s) => this._shows(s));
     const colours = this._shows('colours');
@@ -257,11 +293,11 @@ class SliderPart implements StudioPart {
           state: this._listState,
         })}
       </div>
-      ${!all && !colours && !sections.length ? html`<p class="help" role="status">${look('look-editor.element.none-modified')}</p>` : nothing}`;
+      ${!all && !this._panel.used && !colours && !sections.length ? html`<p class="help" role="status">${look('look-editor.element.none-modified')}</p>` : nothing}`;
   }
 }
 
-export const styles = [lookListStyles, drawingFieldStyles];
+export const styles = [lookListStyles, drawingFieldStyles, partPanelStyles];
 export const create = (host: StudioHost): StudioPart => new SliderPart(host) as unknown as StudioPart;
 
 declare global {

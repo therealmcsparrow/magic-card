@@ -10,6 +10,8 @@ import { slider } from '../../ui-kit/templates/slider';
 import { previewHass } from '../common/card-preview';
 import { colourField, designField, designFields, numberField, PartSections } from '../common/fields';
 import { t } from '../i18n';
+import type { PartName } from '../../contracts/parts';
+import { PartPanel, partPanelStyles, type Undrawn } from '../common/part-panel';
 import { isContinuous, withKeys, type Bag, type DesignConfig, type StudioHost, type StudioPart } from '../plugin';
 import { gaugePresets } from './presets';
 import { GAUGE_ENTITY, GAUGE_PREVIEW_TAG, GaugePreview, THICKNESS, type GaugeEdit } from './preview';
@@ -43,6 +45,27 @@ function rangeField(before: Range[], after: Range[]): string {
   return colours.length === 1 && after.every((r, n) => r.from === before[n].from && r.to === before[n].to) && isContinuous('color', after[i].color) ? `severity.${i}.color` : '';
 }
 
+/** The parts that the settings of a gauge leave out. */
+function undrawn(name: PartName, c: Bag): Undrawn | undefined {
+  switch (name) {
+    case 'ranges':
+      return readRanges(c.severity).length ? undefined : { why: t('design-studio.parts.no-ranges'), patch: { severity: addRange([]) } };
+    case 'ticks':
+      return (c.ticks as number) > 0 ? undefined : { why: t('design-studio.parts.no-ticks'), patch: { ticks: 10 } };
+    case 'needle':
+      return c.needle === false ? { why: t('design-studio.parts.needle-is-off'), patch: { needle: undefined } } : undefined;
+    case 'unit':
+      return c.show_unit === false ? { why: t('design-studio.parts.unit-is-off'), patch: { show_unit: undefined } } : undefined;
+    case 'name':
+      return c.show_name === false ? { why: t('design-studio.parts.name-is-off'), patch: { show_name: undefined } } : undefined;
+    case 'limits':
+      if (c.gauge_style === 'full') return { why: t('design-studio.parts.no-limits-on-full'), patch: { gauge_style: undefined } };
+      return ((c.show_min_max as boolean | undefined) ?? (c.gauge_style ?? 'half') === 'half') ? undefined : { why: t('design-studio.parts.limits-are-off'), patch: { show_min_max: true } };
+    default:
+      return undefined;
+  }
+}
+
 class GaugePart implements StudioPart {
   readonly empty = EMPTY;
   /** What a drag on the preview changes until it ends. */
@@ -51,13 +74,15 @@ class GaugePart implements StudioPart {
   private _value = START_VALUE;
   private _away = false;
   private readonly _sections: PartSections;
+  private readonly _panel: PartPanel;
 
   constructor(private readonly _host: StudioHost) {
     this._sections = new PartSections(_host, EMPTY, KEYS, ['arc', 'ranges']);
+    this._panel = new PartPanel(_host, 'gauge', undrawn);
   }
 
   private get _config(): Config {
-    return (this._draft ? withKeys(this._host.config, this._draft) : this._host.config) as unknown as Config;
+    return this._panel.config(this._draft ? withKeys(this._host.config, this._draft) : this._host.config) as unknown as Config;
   }
 
   get name(): string {
@@ -69,7 +94,7 @@ class GaugePart implements StudioPart {
   }
 
   open(item: SavedDesign | undefined, dropped: string[]): DesignConfig {
-    return item ? applySavedDesign(EMPTY, item, dropped) : EMPTY;
+    return this._panel.open(item ? applySavedDesign(EMPTY, item, dropped) : EMPTY);
   }
 
   stored(): void {
@@ -82,18 +107,22 @@ class GaugePart implements StudioPart {
 
   reset(): void {
     this._draft = undefined;
+    this._panel.reset();
   }
 
   field(patch: Bag, config: DesignConfig): string {
     const keys = Object.keys(patch);
     const [key] = keys;
     if (keys.length !== 1) return '';
+    if (key === 'parts' || key === 'layers') return this._panel.field(patch, config);
     if (key === 'severity') return rangeField(readRanges(config.severity), readRanges(patch.severity));
     if (key === 'design') return designField(config.design, patch.design);
     return isContinuous(key, patch[key]) ? key : '';
   }
 
   settingName(path: string): string {
+    const part = this._panel.settingName(path);
+    if (part) return part;
     if (path.startsWith('severity')) return t('design-studio.gauge.colour-ranges');
     if (path === 'track_color') return t('design-studio.gauge.track-colour');
     if (path === 'needle_color') return t('design-studio.gauge.needle-colour');
@@ -105,7 +134,7 @@ class GaugePart implements StudioPart {
   }
 
   switches(): TemplateResult {
-    return html`<div data-role="zoom">
+    return html`${this._panel.modeSwitch()}<div data-role="zoom">
       ${seg({
         role: 'radiogroup',
         label: t('design-studio.gauge.size-of-the-preview'),
@@ -138,6 +167,10 @@ class GaugePart implements StudioPart {
         .hass=${this._hass()}
         .dark=${this._host.dark}
         .handles=${this._large}
+        .edit=${this._panel.editing}
+        .selected=${this._panel.selected}
+        @mc-part-select=${this._panel.onSelect}
+        @mc-part-edit=${this._panel.onEdit}
         @mc-gauge-edit=${(e: CustomEvent<GaugeEdit>) => {
           const { patch, done } = e.detail;
           this._draft = done ? undefined : (patch as Bag | undefined);
@@ -223,6 +256,10 @@ class GaugePart implements StudioPart {
   }
 
   drawer(): TemplateResult {
+    return this._panel.drawer(() => this._settings());
+  }
+
+  private _settings(): TemplateResult {
     const c = this._config;
     const s = this._sections;
     const all = !this._host.modifiedOnly;
@@ -296,12 +333,12 @@ class GaugePart implements StudioPart {
       ${fold('design', t('design-studio.common.design'), () =>
         designFields({ hass: this._hass(), design: c.design as ModuleDesign | undefined, entity: GAUGE_ENTITY, moduleType: 'gauge', write: (design) => this._host.change({ design }) }),
       )}
-      ${!all && !Object.keys(KEYS).some((name) => s.shows(name)) ? s.noneModified() : nothing}
+      ${!all && !this._panel.used && !Object.keys(KEYS).some((name) => s.shows(name)) ? s.noneModified() : nothing}
     </div>`;
   }
 }
 
-export const styles = [kitSlider, lookListStyles];
+export const styles = [kitSlider, lookListStyles, partPanelStyles];
 export const create = (host: StudioHost): StudioPart => new GaugePart(host);
 
 declare global {

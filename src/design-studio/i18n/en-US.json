@@ -543,6 +543,410 @@
     "text": "Value size",
     "hash": "6487036b"
   },
+  "design-studio.parts.add-drawing": {
+    "text": "Add drawing",
+    "hash": "05ea464a"
+  },
+  "design-studio.parts.add-icon": {
+    "text": "Add icon",
+    "hash": "ac9dfbff"
+  },
+  "design-studio.parts.add-shape": {
+    "text": "Add shape",
+    "hash": "c04644da"
+  },
+  "design-studio.parts.add-text": {
+    "text": "Add text",
+    "hash": "1b4d1003"
+  },
+  "design-studio.parts.added": {
+    "text": "{name} added",
+    "hash": "17ac53fd"
+  },
+  "design-studio.parts.all-settings": {
+    "text": "All settings",
+    "hash": "04d2e8f9"
+  },
+  "design-studio.parts.animate-blink": {
+    "text": "Blink",
+    "hash": "a37430e2"
+  },
+  "design-studio.parts.animate-float": {
+    "text": "Float",
+    "hash": "1a693c00"
+  },
+  "design-studio.parts.animate-none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "design-studio.parts.animate-pulse": {
+    "text": "Pulse",
+    "hash": "f7a403c6"
+  },
+  "design-studio.parts.animate-spin": {
+    "text": "Spin",
+    "hash": "b9e96ae5"
+  },
+  "design-studio.parts.animation": {
+    "text": "Animation",
+    "hash": "1dd10f24"
+  },
+  "design-studio.parts.background": {
+    "text": "Background",
+    "hash": "ea2b8a87"
+  },
+  "design-studio.parts.behind": {
+    "text": "Behind the control",
+    "hash": "24a5f5f1"
+  },
+  "design-studio.parts.behind-control": {
+    "text": "Draw behind the control",
+    "hash": "9e75ecb5"
+  },
+  "design-studio.parts.border-colour": {
+    "text": "Border color",
+    "hash": "6c9e0b99"
+  },
+  "design-studio.parts.border-width": {
+    "text": "Border width",
+    "hash": "182ee0a2"
+  },
+  "design-studio.parts.colour": {
+    "text": "Color",
+    "hash": "3a9dfa58"
+  },
+  "design-studio.parts.control": {
+    "text": "The control",
+    "hash": "2f5d6d4c"
+  },
+  "design-studio.parts.copied": {
+    "text": "{name} copied",
+    "hash": "ce848b4a"
+  },
+  "design-studio.parts.copy": {
+    "text": "Copy {name}",
+    "hash": "2cbe9c9f"
+  },
+  "design-studio.parts.delete": {
+    "text": "Delete {name}",
+    "hash": "3cf8146e"
+  },
+  "design-studio.parts.deleted": {
+    "text": "{name} deleted",
+    "hash": "5c4c48b5"
+  },
+  "design-studio.parts.down": {
+    "text": "Move {name} down",
+    "hash": "1e946888"
+  },
+  "design-studio.parts.drawing-code": {
+    "text": "SVG code",
+    "hash": "c9f6746a"
+  },
+  "design-studio.parts.drawing-code-help": {
+    "text": "Paste an SVG of at most {max} KiB. Scripts and links are removed.",
+    "hash": "3dc8a831"
+  },
+  "design-studio.parts.drawing-file": {
+    "text": "From a file",
+    "hash": "28c7d509"
+  },
+  "design-studio.parts.drawing-too-large": {
+    "text": "This drawing is too large. One drawing can be {max} KiB.",
+    "hash": "8e782edf"
+  },
+  "design-studio.parts.drawings-too-large": {
+    "text": "The drawings of the layers together can be {max} KiB.",
+    "hash": "1fc5450b"
+  },
+  "design-studio.parts.duration": {
+    "text": "Duration (seconds)",
+    "hash": "e4a69a7c"
+  },
+  "design-studio.parts.edit": {
+    "text": "Edit",
+    "hash": "464c4ffd"
+  },
+  "design-studio.parts.font": {
+    "text": "Font",
+    "hash": "64d0b3ad"
+  },
+  "design-studio.parts.font-size": {
+    "text": "Text size",
+    "hash": "d68761cc"
+  },
+  "design-studio.parts.font-weight": {
+    "text": "Weight",
+    "hash": "81d27ef6"
+  },
+  "design-studio.parts.height": {
+    "text": "Height",
+    "hash": "bfe2eca4"
+  },
+  "design-studio.parts.hide": {
+    "text": "Hide {name}",
+    "hash": "9d8adcdc"
+  },
+  "design-studio.parts.icon": {
+    "text": "Icon",
+    "hash": "a35abcd6"
+  },
+  "design-studio.parts.icon-is-off": {
+    "text": "The icon is switched off.",
+    "hash": "b915490d"
+  },
+  "design-studio.parts.layer-name": {
+    "text": "Name",
+    "hash": "dcd1d522"
+  },
+  "design-studio.parts.layers-full": {
+    "text": "A design can have {max} own layers.",
+    "hash": "bae4d392"
+  },
+  "design-studio.parts.letter-spacing": {
+    "text": "Letter spacing",
+    "hash": "4b2eb7f7"
+  },
+  "design-studio.parts.limits-are-off": {
+    "text": "The limits are switched off.",
+    "hash": "2dbe7932"
+  },
+  "design-studio.parts.lock": {
+    "text": "Lock {name}",
+    "hash": "d8f71586"
+  },
+  "design-studio.parts.move-x": {
+    "text": "Move across",
+    "hash": "229fe159"
+  },
+  "design-studio.parts.move-y": {
+    "text": "Move down",
+    "hash": "40bb50da"
+  },
+  "design-studio.parts.moved-behind": {
+    "text": "{name} is now behind the control",
+    "hash": "3726c7bc"
+  },
+  "design-studio.parts.moved-down": {
+    "text": "{name} moved down",
+    "hash": "ae667b05"
+  },
+  "design-studio.parts.moved-up": {
+    "text": "{name} moved up",
+    "hash": "568157cf"
+  },
+  "design-studio.parts.name-is-off": {
+    "text": "The name is switched off.",
+    "hash": "07c168df"
+  },
+  "design-studio.parts.needle-is-off": {
+    "text": "The needle is switched off.",
+    "hash": "a36db0e6"
+  },
+  "design-studio.parts.no-handle": {
+    "text": "This look has no handle.",
+    "hash": "b5e9187d"
+  },
+  "design-studio.parts.no-limits-on-full": {
+    "text": "A full circle has no limits.",
+    "hash": "1f05ad78"
+  },
+  "design-studio.parts.no-ranges": {
+    "text": "There are no colored ranges yet.",
+    "hash": "ccf10e83"
+  },
+  "design-studio.parts.no-text-in-icon-only": {
+    "text": "The icon-only style has no text.",
+    "hash": "4dd207a0"
+  },
+  "design-studio.parts.no-ticks": {
+    "text": "There are no ticks yet.",
+    "hash": "b351c05f"
+  },
+  "design-studio.parts.numbered": {
+    "text": "{name} {n}",
+    "hash": "86459545"
+  },
+  "design-studio.parts.opacity": {
+    "text": "Opacity (0 to 1)",
+    "hash": "fab7532e"
+  },
+  "design-studio.parts.over-control": {
+    "text": "Over the control",
+    "hash": "16fbea03"
+  },
+  "design-studio.parts.own-layers": {
+    "text": "Own layers",
+    "hash": "98b840cd"
+  },
+  "design-studio.parts.padding": {
+    "text": "Padding",
+    "hash": "ee0d7af0"
+  },
+  "design-studio.parts.parts-and-layers": {
+    "text": "Parts and layers",
+    "hash": "be301b7b"
+  },
+  "design-studio.parts.place-x": {
+    "text": "Position across",
+    "hash": "3bb9fa68"
+  },
+  "design-studio.parts.place-y": {
+    "text": "Position down",
+    "hash": "cb9d0511"
+  },
+  "design-studio.parts.pointer-on-preview": {
+    "text": "What the pointer does in the preview",
+    "hash": "9ea3b8ab"
+  },
+  "design-studio.parts.radius": {
+    "text": "Corner radius",
+    "hash": "76a6d9f3"
+  },
+  "design-studio.parts.rename": {
+    "text": "Rename {name}",
+    "hash": "e84e258e"
+  },
+  "design-studio.parts.reset-part": {
+    "text": "Reset {name}",
+    "hash": "6d0b81a3"
+  },
+  "design-studio.parts.reset-setting": {
+    "text": "Reset {name}",
+    "hash": "6d0b81a3"
+  },
+  "design-studio.parts.sample-text": {
+    "text": "Text",
+    "hash": "71988c4d"
+  },
+  "design-studio.parts.settings-of": {
+    "text": "Settings of {name}",
+    "hash": "f1db247a"
+  },
+  "design-studio.parts.shadow": {
+    "text": "Shadow",
+    "hash": "4c764cb6"
+  },
+  "design-studio.parts.shadow-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.parts.shadow-none": {
+    "text": "No shadow",
+    "hash": "57d95577"
+  },
+  "design-studio.parts.shadow-soft": {
+    "text": "Soft",
+    "hash": "5964d467"
+  },
+  "design-studio.parts.shadow-standard": {
+    "text": "Standard",
+    "hash": "ef669154"
+  },
+  "design-studio.parts.shadow-strong": {
+    "text": "Strong",
+    "hash": "30a04fdc"
+  },
+  "design-studio.parts.shape": {
+    "text": "Shape",
+    "hash": "e0e49270"
+  },
+  "design-studio.parts.shape-circle": {
+    "text": "Circle",
+    "hash": "b93d3bce"
+  },
+  "design-studio.parts.shape-line": {
+    "text": "Line",
+    "hash": "d7852cd0"
+  },
+  "design-studio.parts.shape-rect": {
+    "text": "Rectangle",
+    "hash": "03069962"
+  },
+  "design-studio.parts.show": {
+    "text": "Shows",
+    "hash": "e714ae21"
+  },
+  "design-studio.parts.show-name": {
+    "text": "Name of the entity",
+    "hash": "5787f065"
+  },
+  "design-studio.parts.show-state": {
+    "text": "State of the entity",
+    "hash": "5f5a5517"
+  },
+  "design-studio.parts.show-text": {
+    "text": "Own text",
+    "hash": "9ba3336a"
+  },
+  "design-studio.parts.show-this-part": {
+    "text": "Show this part",
+    "hash": "8f95b20b"
+  },
+  "design-studio.parts.show-value": {
+    "text": "Value of the control",
+    "hash": "e9388e19"
+  },
+  "design-studio.parts.size": {
+    "text": "Size (%)",
+    "hash": "c1043b33"
+  },
+  "design-studio.parts.state-is-off": {
+    "text": "The state is switched off.",
+    "hash": "642eab88"
+  },
+  "design-studio.parts.text": {
+    "text": "Text",
+    "hash": "71988c4d"
+  },
+  "design-studio.parts.try": {
+    "text": "Try",
+    "hash": "85d6c071"
+  },
+  "design-studio.parts.turn": {
+    "text": "Turn (degrees)",
+    "hash": "d737659d"
+  },
+  "design-studio.parts.unit-is-off": {
+    "text": "The unit is switched off.",
+    "hash": "e2e66134"
+  },
+  "design-studio.parts.up": {
+    "text": "Move {name} up",
+    "hash": "d1332175"
+  },
+  "design-studio.parts.value-is-off": {
+    "text": "The value is switched off.",
+    "hash": "21a9165d"
+  },
+  "design-studio.parts.value-refused": {
+    "text": "This value cannot be used.",
+    "hash": "4bde711e"
+  },
+  "design-studio.parts.when": {
+    "text": "Show only when",
+    "hash": "33c3cb8c"
+  },
+  "design-studio.parts.when-above": {
+    "text": "Value above",
+    "hash": "a063eaa9"
+  },
+  "design-studio.parts.when-below": {
+    "text": "Value below",
+    "hash": "5db66598"
+  },
+  "design-studio.parts.when-states": {
+    "text": "The state is one of",
+    "hash": "60308862"
+  },
+  "design-studio.parts.when-states-help": {
+    "text": "States with commas between them, at most {max}.",
+    "hash": "faedca6c"
+  },
+  "design-studio.parts.width": {
+    "text": "Width",
+    "hash": "3019947b"
+  },
   "design-studio.preview.test-light": {
     "text": "Test light",
     "hash": "dc35b341"

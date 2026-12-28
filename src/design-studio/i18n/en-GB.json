@@ -718,6 +718,578 @@
     "note": "Text size of the value, where the gauge is 100 wide.",
     "max": 24
   },
+  "design-studio.parts.add-drawing": {
+    "text": "Add drawing",
+    "note": "Button that adds an own SVG layer.",
+    "max": 24
+  },
+  "design-studio.parts.add-icon": {
+    "text": "Add icon",
+    "note": "Button that adds an own icon layer.",
+    "max": 24
+  },
+  "design-studio.parts.add-shape": {
+    "text": "Add shape",
+    "note": "Button that adds an own shape layer.",
+    "max": 24
+  },
+  "design-studio.parts.add-text": {
+    "text": "Add text",
+    "note": "Button that adds an own text layer.",
+    "max": 24
+  },
+  "design-studio.parts.added": {
+    "text": "{name} added",
+    "note": "Read out after a layer is added.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.all-settings": {
+    "text": "All settings",
+    "note": "Button back from the settings of one part to all settings.",
+    "max": 30
+  },
+  "design-studio.parts.animate-blink": {
+    "text": "Blink",
+    "note": "Choice of animation of a layer.",
+    "max": 20
+  },
+  "design-studio.parts.animate-float": {
+    "text": "Float",
+    "note": "Choice of animation of a layer.",
+    "max": 20
+  },
+  "design-studio.parts.animate-none": {
+    "text": "None",
+    "note": "Choice of animation of a layer: it does not move.",
+    "max": 20
+  },
+  "design-studio.parts.animate-pulse": {
+    "text": "Pulse",
+    "note": "Choice of animation of a layer.",
+    "max": 20
+  },
+  "design-studio.parts.animate-spin": {
+    "text": "Spin",
+    "note": "Choice of animation of a layer.",
+    "max": 20
+  },
+  "design-studio.parts.animation": {
+    "text": "Animation",
+    "note": "Label of the animation of a layer.",
+    "max": 30
+  },
+  "design-studio.parts.background": {
+    "text": "Background",
+    "note": "Label of the background colour of a part.",
+    "max": 30
+  },
+  "design-studio.parts.behind": {
+    "text": "Behind the control",
+    "note": "Heading of the layers drawn under the control.",
+    "max": 40
+  },
+  "design-studio.parts.behind-control": {
+    "text": "Draw behind the control",
+    "note": "Switch of a layer.",
+    "max": 40
+  },
+  "design-studio.parts.border-colour": {
+    "text": "Border colour",
+    "note": "Label of a colour.",
+    "max": 30
+  },
+  "design-studio.parts.border-width": {
+    "text": "Border width",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.colour": {
+    "text": "Colour",
+    "note": "Label of a colour.",
+    "max": 30
+  },
+  "design-studio.parts.control": {
+    "text": "The control",
+    "note": "Heading of the parts that the module itself draws.",
+    "max": 30
+  },
+  "design-studio.parts.copied": {
+    "text": "{name} copied",
+    "note": "Read out after a layer is copied.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.copy": {
+    "text": "Copy {name}",
+    "note": "Label of an icon button.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.delete": {
+    "text": "Delete {name}",
+    "note": "Label of an icon button.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.deleted": {
+    "text": "{name} deleted",
+    "note": "Read out after a layer is deleted.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.down": {
+    "text": "Move {name} down",
+    "note": "Label of an icon button: towards the back.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.drawing-code": {
+    "text": "SVG code",
+    "note": "Label of the text box with the code of an own drawing.",
+    "max": 30
+  },
+  "design-studio.parts.drawing-code-help": {
+    "text": "Paste an SVG of at most {max} KiB. Scripts and links are removed.",
+    "note": "Help under the SVG code.",
+    "max": 100,
+    "vars": {
+      "max": "A number."
+    }
+  },
+  "design-studio.parts.drawing-file": {
+    "text": "From a file",
+    "note": "Button that reads an SVG file.",
+    "max": 24
+  },
+  "design-studio.parts.drawing-too-large": {
+    "text": "This drawing is too large. One drawing can be {max} KiB.",
+    "note": "Refusal of an SVG. {max} is a number.",
+    "max": 100,
+    "vars": {
+      "max": "A number."
+    }
+  },
+  "design-studio.parts.drawings-too-large": {
+    "text": "The drawings of the layers together can be {max} KiB.",
+    "note": "Refusal of an SVG. {max} is a number.",
+    "max": 100,
+    "vars": {
+      "max": "A number."
+    }
+  },
+  "design-studio.parts.duration": {
+    "text": "Duration (seconds)",
+    "note": "Label of the time of one round of an animation.",
+    "max": 30
+  },
+  "design-studio.parts.edit": {
+    "text": "Edit",
+    "note": "Choice: the pointer selects and drags parts in the preview.",
+    "max": 20
+  },
+  "design-studio.parts.font": {
+    "text": "Font",
+    "note": "Label of the font.",
+    "max": 30
+  },
+  "design-studio.parts.font-size": {
+    "text": "Text size",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.font-weight": {
+    "text": "Weight",
+    "note": "Label of the weight of the text.",
+    "max": 30
+  },
+  "design-studio.parts.height": {
+    "text": "Height",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.hide": {
+    "text": "Hide {name}",
+    "note": "Label of a switch button with an eye.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.icon": {
+    "text": "Icon",
+    "note": "Label of the icon of a layer.",
+    "max": 30
+  },
+  "design-studio.parts.icon-is-off": {
+    "text": "The icon is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.layer-name": {
+    "text": "Name",
+    "note": "Label of the name of a layer.",
+    "max": 30
+  },
+  "design-studio.parts.layers-full": {
+    "text": "A design can have {max} own layers.",
+    "note": "Shown when no layer can be added. {max} is a number.",
+    "max": 80,
+    "vars": {
+      "max": "A number."
+    }
+  },
+  "design-studio.parts.letter-spacing": {
+    "text": "Letter spacing",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.limits-are-off": {
+    "text": "The limits are switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.lock": {
+    "text": "Lock {name}",
+    "note": "Label of a switch button with a lock.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.move-x": {
+    "text": "Move across",
+    "note": "Label of a number: how far a part is moved sideways.",
+    "max": 30
+  },
+  "design-studio.parts.move-y": {
+    "text": "Move down",
+    "note": "Label of a number: how far a part is moved downwards.",
+    "max": 30
+  },
+  "design-studio.parts.moved-behind": {
+    "text": "{name} is now behind the control",
+    "note": "Read out after a layer is moved.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.moved-down": {
+    "text": "{name} moved down",
+    "note": "Read out after a layer is moved.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.moved-up": {
+    "text": "{name} moved up",
+    "note": "Read out after a layer is moved.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.name-is-off": {
+    "text": "The name is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.needle-is-off": {
+    "text": "The needle is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.no-handle": {
+    "text": "This look has no handle.",
+    "note": "Why a part of a slider is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.no-limits-on-full": {
+    "text": "A full circle has no limits.",
+    "note": "Why a part of a gauge is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.no-ranges": {
+    "text": "There are no coloured ranges yet.",
+    "note": "Why a part of a gauge is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.no-text-in-icon-only": {
+    "text": "The icon-only style has no text.",
+    "note": "Why a part of a button is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.no-ticks": {
+    "text": "There are no ticks yet.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.numbered": {
+    "text": "{name} {n}",
+    "note": "Name of one of several layers of the same kind.",
+    "max": 40,
+    "vars": {
+      "n": "A number that tells layers of one kind apart.",
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.opacity": {
+    "text": "Opacity (0 to 1)",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.over-control": {
+    "text": "Over the control",
+    "note": "Heading of the layers drawn over the control.",
+    "max": 40
+  },
+  "design-studio.parts.own-layers": {
+    "text": "Own layers",
+    "note": "The layers a person added.",
+    "max": 30
+  },
+  "design-studio.parts.padding": {
+    "text": "Padding",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.parts-and-layers": {
+    "text": "Parts and layers",
+    "note": "Heading of the list.",
+    "max": 30
+  },
+  "design-studio.parts.place-x": {
+    "text": "Position across",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.place-y": {
+    "text": "Position down",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.pointer-on-preview": {
+    "text": "What the pointer does in the preview",
+    "note": "Label of the choice between editing and trying.",
+    "max": 60
+  },
+  "design-studio.parts.radius": {
+    "text": "Corner radius",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.rename": {
+    "text": "Rename {name}",
+    "note": "Label of an icon button.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.reset-part": {
+    "text": "Reset {name}",
+    "note": "Label of an icon button.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.reset-setting": {
+    "text": "Reset {name}",
+    "note": "Label of a reset button of one setting.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.sample-text": {
+    "text": "Text",
+    "note": "The words of a new text layer.",
+    "max": 20
+  },
+  "design-studio.parts.settings-of": {
+    "text": "Settings of {name}",
+    "note": "Name of the region with the settings of one part or layer.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.shadow": {
+    "text": "Shadow",
+    "note": "Label of a choice.",
+    "max": 30
+  },
+  "design-studio.parts.shadow-glow": {
+    "text": "Glow",
+    "note": "Choice of shadow.",
+    "max": 20
+  },
+  "design-studio.parts.shadow-none": {
+    "text": "No shadow",
+    "note": "Choice of shadow.",
+    "max": 20
+  },
+  "design-studio.parts.shadow-soft": {
+    "text": "Soft",
+    "note": "Choice of shadow.",
+    "max": 20
+  },
+  "design-studio.parts.shadow-standard": {
+    "text": "Standard",
+    "note": "Choice of shadow: as the look has it.",
+    "max": 20
+  },
+  "design-studio.parts.shadow-strong": {
+    "text": "Strong",
+    "note": "Choice of shadow.",
+    "max": 20
+  },
+  "design-studio.parts.shape": {
+    "text": "Shape",
+    "note": "Label of the shape of a layer.",
+    "max": 30
+  },
+  "design-studio.parts.shape-circle": {
+    "text": "Circle",
+    "note": "Choice of shape.",
+    "max": 20
+  },
+  "design-studio.parts.shape-line": {
+    "text": "Line",
+    "note": "Choice of shape.",
+    "max": 20
+  },
+  "design-studio.parts.shape-rect": {
+    "text": "Rectangle",
+    "note": "Choice of shape.",
+    "max": 20
+  },
+  "design-studio.parts.show": {
+    "text": "Shows",
+    "note": "Label of what a text layer shows.",
+    "max": 30
+  },
+  "design-studio.parts.show-name": {
+    "text": "Name of the entity",
+    "note": "Choice of what a text layer shows.",
+    "max": 30
+  },
+  "design-studio.parts.show-state": {
+    "text": "State of the entity",
+    "note": "Choice of what a text layer shows.",
+    "max": 30
+  },
+  "design-studio.parts.show-text": {
+    "text": "Own text",
+    "note": "Choice of what a text layer shows.",
+    "max": 30
+  },
+  "design-studio.parts.show-this-part": {
+    "text": "Show this part",
+    "note": "Button that switches on a part that is not drawn.",
+    "max": 30
+  },
+  "design-studio.parts.show-value": {
+    "text": "Value of the control",
+    "note": "Choice of what a text layer shows.",
+    "max": 30
+  },
+  "design-studio.parts.size": {
+    "text": "Size (%)",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.state-is-off": {
+    "text": "The state is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.text": {
+    "text": "Text",
+    "note": "Label of the words of a text layer.",
+    "max": 30
+  },
+  "design-studio.parts.try": {
+    "text": "Try",
+    "note": "Choice: the control in the preview works as on a dashboard.",
+    "max": 20
+  },
+  "design-studio.parts.turn": {
+    "text": "Turn (degrees)",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.unit-is-off": {
+    "text": "The unit is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.up": {
+    "text": "Move {name} up",
+    "note": "Label of an icon button: towards the front.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.value-is-off": {
+    "text": "The value is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.value-refused": {
+    "text": "This value cannot be used.",
+    "note": "Refusal of what was typed.",
+    "max": 80
+  },
+  "design-studio.parts.when": {
+    "text": "Show only when",
+    "note": "Heading of the conditions of a layer.",
+    "max": 40
+  },
+  "design-studio.parts.when-above": {
+    "text": "Value above",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.when-below": {
+    "text": "Value below",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.when-states": {
+    "text": "The state is one of",
+    "note": "Label of a list of states.",
+    "max": 40
+  },
+  "design-studio.parts.when-states-help": {
+    "text": "States with commas between them, at most {max}.",
+    "note": "Help under the list of states.",
+    "max": 80,
+    "vars": {
+      "max": "A number."
+    }
+  },
+  "design-studio.parts.width": {
+    "text": "Width",
+    "note": "Label of a number.",
+    "max": 30
+  },
   "design-studio.preview.test-light": {
     "text": "Test light",
     "note": "Name of the made-up light that the slider in the preview controls. Read out by a screen reader as the name of the slider.",

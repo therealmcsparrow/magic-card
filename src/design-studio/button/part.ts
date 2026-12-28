@@ -8,8 +8,10 @@ import { seg } from '../../ui-kit/templates/choice';
 import { field, switchRow } from '../../ui-kit/templates/field';
 import { shownValue } from '../../ui-kit/templates/shown-value';
 import { previewHass } from '../common/card-preview';
+import { PartPanel, partPanelStyles, type Undrawn } from '../common/part-panel';
 import { colourField, designField, designFields, iconField, numberField, PartSections } from '../common/fields';
 import { t } from '../i18n';
+import type { PartName } from '../../contracts/parts';
 import { isContinuous, type Bag, type DesignConfig, type StudioHost, type StudioPart } from '../plugin';
 import { buttonPresets } from './presets';
 import { BUTTON_ENTITY, BUTTON_PREVIEW_TAG, ButtonPreview } from './preview';
@@ -59,6 +61,13 @@ function statesField(before: Config['states'], after: Config['states']): string 
   return name && `states.${state}.${name}`;
 }
 
+/** The parts that the style and switches of a button leave out. */
+function undrawn(name: PartName, c: Bag): Undrawn | undefined {
+  if (name === 'icon') return undefined;
+  if (c.button_style === 'icon-only') return { why: t('design-studio.parts.no-text-in-icon-only'), patch: { button_style: undefined } };
+  return name === 'state' && c.show_state !== true ? { why: t('design-studio.parts.state-is-off'), patch: { show_state: true } } : undefined;
+}
+
 class ButtonPart implements StudioPart {
   readonly empty = EMPTY;
   /** What the settings are for: the whole button, or one state. */
@@ -66,16 +75,18 @@ class ButtonPart implements StudioPart {
   private _on = false;
   private _outcome: Outcome = 'works';
   private readonly _sections: PartSections;
+  private readonly _panel: PartPanel;
   /** The made-up homes, kept so that a change elsewhere in the house does not draw every button again. */
   private _homes = new Map<string, HomeAssistant>();
   private _homesFor: unknown[] = [];
 
   constructor(private readonly _host: StudioHost) {
     this._sections = new PartSections(_host, EMPTY, KEYS, ['look', 'state', 'feedback']);
+    this._panel = new PartPanel(_host, 'button', undrawn);
   }
 
   private get _config(): Config {
-    return this._host.config as unknown as Config;
+    return this._panel.config() as unknown as Config;
   }
 
   get name(): string {
@@ -88,7 +99,7 @@ class ButtonPart implements StudioPart {
 
   open(item: SavedDesign | undefined, dropped: string[]): DesignConfig {
     this._view = 'all';
-    return item ? applySavedDesign(EMPTY, item, dropped) : EMPTY;
+    return this._panel.open(item ? applySavedDesign(EMPTY, item, dropped) : EMPTY);
   }
 
   stored(): void {
@@ -100,19 +111,22 @@ class ButtonPart implements StudioPart {
   }
 
   reset(): void {
-    // no setting of the old design is held outside the config
+    this._panel.reset();
   }
 
   field(patch: Bag, config: DesignConfig): string {
     const keys = Object.keys(patch);
     const [key] = keys;
     if (keys.length !== 1) return '';
+    if (key === 'parts' || key === 'layers') return this._panel.field(patch, config);
     if (key === 'design') return designField(config.design, patch.design);
     if (key === 'states') return statesField(config.states as Config['states'], patch.states as Config['states']);
     return isContinuous(key, patch[key]) ? key : '';
   }
 
   settingName(path: string): string {
+    const part = this._panel.settingName(path);
+    if (part) return part;
     const [, state, rest] = /^states\.(\w+)\.?(.*)$/.exec(path) ?? [];
     if (state) {
       const name = this._stateName(state as View);
@@ -218,6 +232,7 @@ class ButtonPart implements StudioPart {
 
   private _show(view: View | 'all'): void {
     this._view = view;
+    this._panel.select(undefined);
     this._host.say(t('design-studio.button.settings-for', { state: this._stateName(view) }));
     this._host.update();
   }
@@ -227,7 +242,12 @@ class ButtonPart implements StudioPart {
     return html`<div class="states" role="group" aria-label=${t('design-studio.button.all-states')}>${VIEWS.map((v) => this._tile(v))}</div>
       <div class="look try" data-role="try">
         <div class="label">${t('design-studio.button.try-it')}</div>
+        ${this._panel.modeSwitch()}
         <mc-design-button-preview
+          .edit=${this._panel.editing}
+          .selected=${this._panel.selected}
+          @mc-part-select=${this._panel.onSelect}
+          @mc-part-edit=${this._panel.onEdit}
           .module=${this._module({ actions: { tap_action: { action: 'toggle' }, hold_action: { action: 'none' }, double_tap_action: { action: 'none' } } })}
           .hass=${this._hass(this._on ? 'on' : 'off', true)}
           .dark=${this._host.dark}
@@ -330,6 +350,10 @@ class ButtonPart implements StudioPart {
   }
 
   drawer(): TemplateResult {
+    return this._panel.drawer(() => this._settings());
+  }
+
+  private _settings(): TemplateResult {
     const c = this._config;
     const s = this._sections;
     if (this._view !== 'all') return html`<div class="look" data-view=${this._view}>${this._state(this._view)}</div>`;
@@ -394,13 +418,14 @@ class ButtonPart implements StudioPart {
             `,
           })
         : nothing}
-      ${!all && !Object.keys(KEYS).some((name) => s.shows(name)) ? s.noneModified() : nothing}
+      ${!all && !this._panel.used && !Object.keys(KEYS).some((name) => s.shows(name)) ? s.noneModified() : nothing}
     </div>`;
   }
 }
 
 export const styles = [
   lookListStyles,
+  partPanelStyles,
   css`
     .states {
       inline-size: 100%;

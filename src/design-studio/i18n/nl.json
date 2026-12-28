@@ -543,6 +543,410 @@
     "text": "Grootte van de waarde",
     "hash": "6487036b"
   },
+  "design-studio.parts.add-drawing": {
+    "text": "Tekening toevoegen",
+    "hash": "05ea464a"
+  },
+  "design-studio.parts.add-icon": {
+    "text": "Pictogram toevoegen",
+    "hash": "ac9dfbff"
+  },
+  "design-studio.parts.add-shape": {
+    "text": "Vorm toevoegen",
+    "hash": "c04644da"
+  },
+  "design-studio.parts.add-text": {
+    "text": "Tekst toevoegen",
+    "hash": "1b4d1003"
+  },
+  "design-studio.parts.added": {
+    "text": "{name} toegevoegd",
+    "hash": "17ac53fd"
+  },
+  "design-studio.parts.all-settings": {
+    "text": "Alle instellingen",
+    "hash": "04d2e8f9"
+  },
+  "design-studio.parts.animate-blink": {
+    "text": "Knipperen",
+    "hash": "a37430e2"
+  },
+  "design-studio.parts.animate-float": {
+    "text": "Zweven",
+    "hash": "1a693c00"
+  },
+  "design-studio.parts.animate-none": {
+    "text": "Geen",
+    "hash": "dc937b59"
+  },
+  "design-studio.parts.animate-pulse": {
+    "text": "Pulseren",
+    "hash": "f7a403c6"
+  },
+  "design-studio.parts.animate-spin": {
+    "text": "Draaien",
+    "hash": "b9e96ae5"
+  },
+  "design-studio.parts.animation": {
+    "text": "Animatie",
+    "hash": "1dd10f24"
+  },
+  "design-studio.parts.background": {
+    "text": "Achtergrond",
+    "hash": "ea2b8a87"
+  },
+  "design-studio.parts.behind": {
+    "text": "Achter de bediening",
+    "hash": "24a5f5f1"
+  },
+  "design-studio.parts.behind-control": {
+    "text": "Achter de bediening tekenen",
+    "hash": "9e75ecb5"
+  },
+  "design-studio.parts.border-colour": {
+    "text": "Randkleur",
+    "hash": "6c9e0b99"
+  },
+  "design-studio.parts.border-width": {
+    "text": "Randbreedte",
+    "hash": "182ee0a2"
+  },
+  "design-studio.parts.colour": {
+    "text": "Kleur",
+    "hash": "3a9dfa58"
+  },
+  "design-studio.parts.control": {
+    "text": "De bediening",
+    "hash": "2f5d6d4c"
+  },
+  "design-studio.parts.copied": {
+    "text": "{name} gekopieerd",
+    "hash": "ce848b4a"
+  },
+  "design-studio.parts.copy": {
+    "text": "{name} kopiëren",
+    "hash": "2cbe9c9f"
+  },
+  "design-studio.parts.delete": {
+    "text": "{name} verwijderen",
+    "hash": "3cf8146e"
+  },
+  "design-studio.parts.deleted": {
+    "text": "{name} verwijderd",
+    "hash": "5c4c48b5"
+  },
+  "design-studio.parts.down": {
+    "text": "{name} omlaag",
+    "hash": "1e946888"
+  },
+  "design-studio.parts.drawing-code": {
+    "text": "SVG-code",
+    "hash": "c9f6746a"
+  },
+  "design-studio.parts.drawing-code-help": {
+    "text": "Plak een SVG van hooguit {max} KiB. Scripts en links worden verwijderd.",
+    "hash": "3dc8a831"
+  },
+  "design-studio.parts.drawing-file": {
+    "text": "Uit een bestand",
+    "hash": "28c7d509"
+  },
+  "design-studio.parts.drawing-too-large": {
+    "text": "Deze tekening is te groot. Eén tekening mag {max} KiB zijn.",
+    "hash": "8e782edf"
+  },
+  "design-studio.parts.drawings-too-large": {
+    "text": "De tekeningen van de lagen mogen samen {max} KiB zijn.",
+    "hash": "1fc5450b"
+  },
+  "design-studio.parts.duration": {
+    "text": "Duur (seconden)",
+    "hash": "e4a69a7c"
+  },
+  "design-studio.parts.edit": {
+    "text": "Bewerken",
+    "hash": "464c4ffd"
+  },
+  "design-studio.parts.font": {
+    "text": "Lettertype",
+    "hash": "64d0b3ad"
+  },
+  "design-studio.parts.font-size": {
+    "text": "Tekstgrootte",
+    "hash": "d68761cc"
+  },
+  "design-studio.parts.font-weight": {
+    "text": "Dikte",
+    "hash": "81d27ef6"
+  },
+  "design-studio.parts.height": {
+    "text": "Hoogte",
+    "hash": "bfe2eca4"
+  },
+  "design-studio.parts.hide": {
+    "text": "{name} verbergen",
+    "hash": "9d8adcdc"
+  },
+  "design-studio.parts.icon": {
+    "text": "Pictogram",
+    "hash": "a35abcd6"
+  },
+  "design-studio.parts.icon-is-off": {
+    "text": "Het pictogram staat uit.",
+    "hash": "b915490d"
+  },
+  "design-studio.parts.layer-name": {
+    "text": "Naam",
+    "hash": "dcd1d522"
+  },
+  "design-studio.parts.layers-full": {
+    "text": "Een ontwerp kan {max} eigen lagen hebben.",
+    "hash": "bae4d392"
+  },
+  "design-studio.parts.letter-spacing": {
+    "text": "Letterafstand",
+    "hash": "4b2eb7f7"
+  },
+  "design-studio.parts.limits-are-off": {
+    "text": "De grenzen staan uit.",
+    "hash": "2dbe7932"
+  },
+  "design-studio.parts.lock": {
+    "text": "{name} vergrendelen",
+    "hash": "d8f71586"
+  },
+  "design-studio.parts.move-x": {
+    "text": "Horizontaal verschuiven",
+    "hash": "229fe159"
+  },
+  "design-studio.parts.move-y": {
+    "text": "Verticaal verschuiven",
+    "hash": "40bb50da"
+  },
+  "design-studio.parts.moved-behind": {
+    "text": "{name} staat nu achter de bediening",
+    "hash": "3726c7bc"
+  },
+  "design-studio.parts.moved-down": {
+    "text": "{name} omlaag verplaatst",
+    "hash": "ae667b05"
+  },
+  "design-studio.parts.moved-up": {
+    "text": "{name} omhoog verplaatst",
+    "hash": "568157cf"
+  },
+  "design-studio.parts.name-is-off": {
+    "text": "De naam staat uit.",
+    "hash": "07c168df"
+  },
+  "design-studio.parts.needle-is-off": {
+    "text": "De wijzer staat uit.",
+    "hash": "a36db0e6"
+  },
+  "design-studio.parts.no-handle": {
+    "text": "Deze stijl heeft geen knop.",
+    "hash": "b5e9187d"
+  },
+  "design-studio.parts.no-limits-on-full": {
+    "text": "Een volle cirkel heeft geen grenzen.",
+    "hash": "1f05ad78"
+  },
+  "design-studio.parts.no-ranges": {
+    "text": "Er zijn nog geen gekleurde bereiken.",
+    "hash": "ccf10e83"
+  },
+  "design-studio.parts.no-text-in-icon-only": {
+    "text": "De stijl met alleen een pictogram heeft geen tekst.",
+    "hash": "4dd207a0"
+  },
+  "design-studio.parts.no-ticks": {
+    "text": "Er zijn nog geen streepjes.",
+    "hash": "b351c05f"
+  },
+  "design-studio.parts.numbered": {
+    "text": "{name} {n}",
+    "hash": "86459545"
+  },
+  "design-studio.parts.opacity": {
+    "text": "Dekking (0 tot 1)",
+    "hash": "fab7532e"
+  },
+  "design-studio.parts.over-control": {
+    "text": "Over de bediening",
+    "hash": "16fbea03"
+  },
+  "design-studio.parts.own-layers": {
+    "text": "Eigen lagen",
+    "hash": "98b840cd"
+  },
+  "design-studio.parts.padding": {
+    "text": "Binnenruimte",
+    "hash": "ee0d7af0"
+  },
+  "design-studio.parts.parts-and-layers": {
+    "text": "Onderdelen en lagen",
+    "hash": "be301b7b"
+  },
+  "design-studio.parts.place-x": {
+    "text": "Positie horizontaal",
+    "hash": "3bb9fa68"
+  },
+  "design-studio.parts.place-y": {
+    "text": "Positie verticaal",
+    "hash": "cb9d0511"
+  },
+  "design-studio.parts.pointer-on-preview": {
+    "text": "Wat de aanwijzer doet in het voorbeeld",
+    "hash": "9ea3b8ab"
+  },
+  "design-studio.parts.radius": {
+    "text": "Hoekafronding",
+    "hash": "76a6d9f3"
+  },
+  "design-studio.parts.rename": {
+    "text": "{name} hernoemen",
+    "hash": "e84e258e"
+  },
+  "design-studio.parts.reset-part": {
+    "text": "{name} herstellen",
+    "hash": "6d0b81a3"
+  },
+  "design-studio.parts.reset-setting": {
+    "text": "{name} herstellen",
+    "hash": "6d0b81a3"
+  },
+  "design-studio.parts.sample-text": {
+    "text": "Tekst",
+    "hash": "71988c4d"
+  },
+  "design-studio.parts.settings-of": {
+    "text": "Instellingen van {name}",
+    "hash": "f1db247a"
+  },
+  "design-studio.parts.shadow": {
+    "text": "Schaduw",
+    "hash": "4c764cb6"
+  },
+  "design-studio.parts.shadow-glow": {
+    "text": "Gloed",
+    "hash": "f534ed97"
+  },
+  "design-studio.parts.shadow-none": {
+    "text": "Geen schaduw",
+    "hash": "57d95577"
+  },
+  "design-studio.parts.shadow-soft": {
+    "text": "Zacht",
+    "hash": "5964d467"
+  },
+  "design-studio.parts.shadow-standard": {
+    "text": "Standaard",
+    "hash": "ef669154"
+  },
+  "design-studio.parts.shadow-strong": {
+    "text": "Sterk",
+    "hash": "30a04fdc"
+  },
+  "design-studio.parts.shape": {
+    "text": "Vorm",
+    "hash": "e0e49270"
+  },
+  "design-studio.parts.shape-circle": {
+    "text": "Cirkel",
+    "hash": "b93d3bce"
+  },
+  "design-studio.parts.shape-line": {
+    "text": "Lijn",
+    "hash": "d7852cd0"
+  },
+  "design-studio.parts.shape-rect": {
+    "text": "Rechthoek",
+    "hash": "03069962"
+  },
+  "design-studio.parts.show": {
+    "text": "Toont",
+    "hash": "e714ae21"
+  },
+  "design-studio.parts.show-name": {
+    "text": "Naam van de entiteit",
+    "hash": "5787f065"
+  },
+  "design-studio.parts.show-state": {
+    "text": "Toestand van de entiteit",
+    "hash": "5f5a5517"
+  },
+  "design-studio.parts.show-text": {
+    "text": "Eigen tekst",
+    "hash": "9ba3336a"
+  },
+  "design-studio.parts.show-this-part": {
+    "text": "Dit onderdeel tonen",
+    "hash": "8f95b20b"
+  },
+  "design-studio.parts.show-value": {
+    "text": "Waarde van de bediening",
+    "hash": "e9388e19"
+  },
+  "design-studio.parts.size": {
+    "text": "Grootte (%)",
+    "hash": "c1043b33"
+  },
+  "design-studio.parts.state-is-off": {
+    "text": "De toestand staat uit.",
+    "hash": "642eab88"
+  },
+  "design-studio.parts.text": {
+    "text": "Tekst",
+    "hash": "71988c4d"
+  },
+  "design-studio.parts.try": {
+    "text": "Proberen",
+    "hash": "85d6c071"
+  },
+  "design-studio.parts.turn": {
+    "text": "Draaiing (graden)",
+    "hash": "d737659d"
+  },
+  "design-studio.parts.unit-is-off": {
+    "text": "De eenheid staat uit.",
+    "hash": "e2e66134"
+  },
+  "design-studio.parts.up": {
+    "text": "{name} omhoog",
+    "hash": "d1332175"
+  },
+  "design-studio.parts.value-is-off": {
+    "text": "De waarde staat uit.",
+    "hash": "21a9165d"
+  },
+  "design-studio.parts.value-refused": {
+    "text": "Deze waarde kan niet worden gebruikt.",
+    "hash": "4bde711e"
+  },
+  "design-studio.parts.when": {
+    "text": "Alleen tonen als",
+    "hash": "33c3cb8c"
+  },
+  "design-studio.parts.when-above": {
+    "text": "Waarde boven",
+    "hash": "a063eaa9"
+  },
+  "design-studio.parts.when-below": {
+    "text": "Waarde onder",
+    "hash": "5db66598"
+  },
+  "design-studio.parts.when-states": {
+    "text": "De toestand is een van",
+    "hash": "60308862"
+  },
+  "design-studio.parts.when-states-help": {
+    "text": "Toestanden met komma's ertussen, hooguit {max}.",
+    "hash": "faedca6c"
+  },
+  "design-studio.parts.width": {
+    "text": "Breedte",
+    "hash": "3019947b"
+  },
   "design-studio.preview.test-light": {
     "text": "Testlamp",
     "hash": "dc35b341"

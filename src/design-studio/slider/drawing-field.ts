@@ -1,10 +1,11 @@
 import { css, html, nothing, type LitElement, type TemplateResult } from 'lit';
 import { DRAWINGS_MAX_BYTES, DRAWING_HANDLE_PX, type DrawingPart, type SliderDrawing, type SliderDrawings } from '../../contracts/slider-drawings';
 import { drawingUrl } from '../../slider-look/drawings';
-import { cleanDrawing, type DrawingError } from '../../svg-image/clean-drawing';
+import { cleanDrawing } from '../../svg-image/clean-drawing';
 import { loadSvgCss } from '../../svg-safety/css-loader';
 import { field, switchRow } from '../../ui-kit/templates/field';
 import { seg } from '../../ui-kit/templates/choice';
+import { drawingError } from '../common/drawing-error';
 import { locale, t } from '../i18n';
 
 // The Drawing group of one slider part: an own SVG from a file or from the image library, and how it is drawn.
@@ -30,25 +31,6 @@ export const DRAWING_NAMES: Record<DrawingPart, () => string> = {
 };
 
 const max = DRAWINGS_MAX_BYTES / 1024;
-function why(e: DrawingError): string {
-  switch (e) {
-    case 'too_large':
-      return t('design-studio.drawing-field.too-large', { max });
-    case 'bad_size':
-      return t('design-studio.drawing-field.bad-size');
-    case 'bad_viewbox':
-      return t('design-studio.drawing-field.bad-viewbox');
-    case 'unsafe_markup':
-      return t('design-studio.drawing-field.unsafe');
-    case 'empty':
-      return t('design-studio.drawing-field.empty');
-    case 'text':
-      return t('design-studio.drawing-field.text');
-    default:
-      return t('design-studio.drawing-field.unusable');
-  }
-}
-
 export interface DrawingFieldsIo {
   drawings(): SliderDrawings | undefined;
   /** One edit: always a new object, or undefined when no drawing is left. */
@@ -107,7 +89,7 @@ export class DrawingFields {
       problem = () => t('design-studio.drawing-field.could-not-read');
       if (markup !== undefined) {
         const r = cleanDrawing(markup, await loadSvgCss());
-        if ('error' in r) note = { error: why(r.error) };
+        if ('error' in r) note = { error: drawingError(r.error, max) };
         else if (sizeOf(this._io.drawings(), part) + bytesOf(r.svg) > DRAWINGS_MAX_BYTES) note = { error: t('design-studio.drawing-field.too-large-together', { max }) };
         else {
           note = r.removed.length ? { removed: r.removed } : undefined;
@@ -133,7 +115,7 @@ export class DrawingFields {
       // the latest choice counts, so a file still being read is dropped
       this._turn[part] = undefined;
       this._busy.delete(part);
-      this._notes[part] = { error: why('too_large') };
+      this._notes[part] = { error: drawingError('too_large', max) };
       this._host.requestUpdate();
     } else void this._take(part, read, () => t('design-studio.drawing-field.could-not-read'));
     // so the same file can be chosen again
