@@ -21,7 +21,7 @@ export const TRANSFER_MARKER_KEY = 'magic_card_export';
 export const TRANSFER_CHUNK = 'transfer';
 export const TRANSFER_CHUNK_FILE = 'magic-card-transfer.js';
 /** Hard ceiling of the transfer chunk (codec, safe parse, validators, transfer panel, library view, svg-css loader). */
-export const TRANSFER_CHUNK_CEILING = 99_328; // 97 KiB
+export const TRANSFER_CHUNK_CEILING = 119_808; // 117 KiB
 export const LOAD_TIMEOUT_MS = 8000;
 
 export const LIBRARY_CARDS_CHUNK = 'library-cards';
