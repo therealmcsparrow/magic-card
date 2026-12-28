@@ -236,11 +236,6 @@
     "note": "Choice of the basic style of the button.",
     "max": 24
   },
-  "design-studio.button.try-it": {
-    "text": "Try it",
-    "note": "Heading above a button that can be pressed in the preview.",
-    "max": 24
-  },
   "design-studio.button.try-it-without-results": {
     "text": "Busy, Done and Failed appear here once \"Show the result of a tap\" is on.",
     "note": "Hint below the sample button while the results are off.",
@@ -1295,6 +1290,14 @@
     "note": "Name of the made-up light that the slider in the preview controls. Read out by a screen reader as the name of the slider.",
     "max": 20
   },
+  "design-studio.selection.corner-radius": {
+    "text": "Corner radius of {name}",
+    "note": "Name of the handle that rounds the corners of the selected part or layer.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
   "design-studio.selection.degrees": {
     "text": "{value} degrees",
     "note": "Read out as the value of the turn handle.",
@@ -1302,6 +1305,11 @@
     "vars": {
       "value": "the turn in degrees"
     }
+  },
+  "design-studio.selection.how-to": {
+    "text": "Click a part to select it, then drag it. The handles change its size, turn and shape.",
+    "note": "First sentences under the preview while parts can be edited. The text of the control follows.",
+    "max": 130
   },
   "design-studio.selection.layer-icon": {
     "text": "Icon layer",
@@ -1442,6 +1450,14 @@
       "width": "the width in percent"
     }
   },
+  "design-studio.selection.thickness": {
+    "text": "Thickness of {name}",
+    "note": "Name of the handle for the thickness of the selected line or track, or of the border of the selected part or layer.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
   "design-studio.selection.turn": {
     "text": "Turn {name}",
     "note": "Name of the handle that turns the selected part.",
@@ -1451,7 +1467,7 @@
     }
   },
   "design-studio.slider.about-the-preview": {
-    "text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colours.",
+    "text": "This is a test slider, so nothing in your home changes. A theme of your own can give other colours.",
     "note": "Explanation under the preview.",
     "max": 165
   },

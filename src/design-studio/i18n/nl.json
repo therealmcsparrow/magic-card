@@ -183,10 +183,6 @@
     "text": "Stijl",
     "hash": "7e744141"
   },
-  "design-studio.button.try-it": {
-    "text": "Probeer het",
-    "hash": "fe695111"
-  },
   "design-studio.button.try-it-without-results": {
     "text": "Bezig, Klaar en Mislukt verschijnen hier zodra \"Resultaat van een tik tonen\" aanstaat.",
     "hash": "8d4d643a"
@@ -951,9 +947,17 @@
     "text": "Testlamp",
     "hash": "dc35b341"
   },
+  "design-studio.selection.corner-radius": {
+    "text": "Hoekradius van {name}",
+    "hash": "6fe66332"
+  },
   "design-studio.selection.degrees": {
     "text": "{value} graden",
     "hash": "92bcd198"
+  },
+  "design-studio.selection.how-to": {
+    "text": "Klik op een onderdeel om het te selecteren en versleep het. Met de handvatten verander je de grootte, draaiing en vorm.",
+    "hash": "a0065f56"
   },
   "design-studio.selection.layer-icon": {
     "text": "Pictogramlaag",
@@ -1051,13 +1055,17 @@
     "text": "{width} bij {height}",
     "hash": "c236502c"
   },
+  "design-studio.selection.thickness": {
+    "text": "Dikte van {name}",
+    "hash": "673e4be2"
+  },
   "design-studio.selection.turn": {
     "text": "{name} draaien",
     "hash": "89069cde"
   },
   "design-studio.slider.about-the-preview": {
-    "text": "Dit is een testschuifregelaar: beweeg hem gerust, er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
-    "hash": "e8031434"
+    "text": "Dit is een testschuifregelaar, dus er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
+    "hash": "0b0934cd"
   },
   "design-studio.slider.contrast-is-not-checked": {
     "text": "Bij een tekening in eigen kleuren wordt het contrast niet gecontroleerd. Kijk of de schuifregelaar in licht en donker goed te zien is.",

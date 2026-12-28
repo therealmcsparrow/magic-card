@@ -183,10 +183,6 @@
     "text": "Style",
     "hash": "7e744141"
   },
-  "design-studio.button.try-it": {
-    "text": "Try it",
-    "hash": "fe695111"
-  },
   "design-studio.button.try-it-without-results": {
     "text": "Busy, Done and Failed appear here once \"Show the result of a tap\" is on.",
     "hash": "8d4d643a"
@@ -951,9 +947,17 @@
     "text": "Test light",
     "hash": "dc35b341"
   },
+  "design-studio.selection.corner-radius": {
+    "text": "Corner radius of {name}",
+    "hash": "6fe66332"
+  },
   "design-studio.selection.degrees": {
     "text": "{value} degrees",
     "hash": "92bcd198"
+  },
+  "design-studio.selection.how-to": {
+    "text": "Click a part to select it, then drag it. The handles change its size, turn and shape.",
+    "hash": "a0065f56"
   },
   "design-studio.selection.layer-icon": {
     "text": "Icon layer",
@@ -1051,13 +1055,17 @@
     "text": "{width} by {height}",
     "hash": "c236502c"
   },
+  "design-studio.selection.thickness": {
+    "text": "Thickness of {name}",
+    "hash": "673e4be2"
+  },
   "design-studio.selection.turn": {
     "text": "Turn {name}",
     "hash": "89069cde"
   },
   "design-studio.slider.about-the-preview": {
-    "text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colors.",
-    "hash": "e8031434"
+    "text": "This is a test slider, so nothing in your home changes. A theme of your own can give other colors.",
+    "hash": "0b0934cd"
   },
   "design-studio.slider.contrast-is-not-checked": {
     "text": "Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.",

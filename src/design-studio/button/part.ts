@@ -94,7 +94,7 @@ class ButtonPart implements StudioPart {
   }
 
   get about(): string {
-    return t('design-studio.button.about-the-preview');
+    return this._panel.about(t('design-studio.button.about-the-preview'));
   }
 
   open(item: SavedDesign | undefined, dropped: string[]): DesignConfig {
@@ -167,8 +167,8 @@ class ButtonPart implements StudioPart {
     return nothing;
   }
 
-  switches(): typeof nothing {
-    return nothing;
+  switches(): TemplateResult {
+    return this._panel.modeSwitch();
   }
 
   private _hass(state: string, tried = false): HomeAssistant {
@@ -239,10 +239,7 @@ class ButtonPart implements StudioPart {
 
   preview(): TemplateResult {
     const outcome = this._outcome;
-    return html`<div class="states" role="group" aria-label=${t('design-studio.button.all-states')}>${VIEWS.map((v) => this._tile(v))}</div>
-      <div class="look try" data-role="try">
-        <div class="label">${t('design-studio.button.try-it')}</div>
-        ${this._panel.modeSwitch()}
+    return html`<div class="look try" data-role="try">
         <mc-design-button-preview
           .edit=${this._panel.editing}
           .selected=${this._panel.selected}
@@ -252,23 +249,25 @@ class ButtonPart implements StudioPart {
           .hass=${this._hass(this._on ? 'on' : 'off', true)}
           .dark=${this._host.dark}
         ></mc-design-button-preview>
-        ${seg<Outcome>({
-          role: 'radiogroup',
-          label: t('design-studio.button.what-happens'),
-          full: true,
-          items: [
-            { value: 'works', label: t('design-studio.button.it-works') },
-            { value: 'fails', label: t('design-studio.button.it-fails') },
-            { value: 'silent', label: t('design-studio.button.no-answer') },
-          ],
-          value: outcome,
-          onChange: (v) => {
-            this._outcome = v;
-            this._host.update();
-          },
-        })}
-        ${this._config.feedback?.enabled ? nothing : html`<p class="help">${t('design-studio.button.try-it-without-results')}</p>`}
-      </div>`;
+        ${this._panel.editing
+          ? nothing
+          : html`${seg<Outcome>({
+              role: 'radiogroup',
+              label: t('design-studio.button.what-happens'),
+              full: true,
+              items: [
+                { value: 'works', label: t('design-studio.button.it-works') },
+                { value: 'fails', label: t('design-studio.button.it-fails') },
+                { value: 'silent', label: t('design-studio.button.no-answer') },
+              ],
+              value: outcome,
+              onChange: (v) => {
+                this._outcome = v;
+                this._host.update();
+              },
+            })}${this._config.feedback?.enabled ? nothing : html`<p class="help">${t('design-studio.button.try-it-without-results')}</p>`}`}
+      </div>
+      <div class="states" role="group" aria-label=${t('design-studio.button.all-states')}>${VIEWS.map((v) => this._tile(v))}</div>`;
   }
 
   private _switch(key: 'use_entity_color' | 'show_state', label: string, help?: string): TemplateResult {

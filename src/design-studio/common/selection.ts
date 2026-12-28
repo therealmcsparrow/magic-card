@@ -1,11 +1,12 @@
 import { css, html, nothing, type ReactiveController, type ReactiveControllerHost, type TemplateResult } from 'lit';
 import { LAYER_BOX, LAYER_LIMITS, PART_LIMITS, PART_NAMES, type OwnLayer, type PartLook, type PartName, type PartsModule } from '../../contracts/parts';
 import { ARCS } from '../../modules/controls/gauge-arc';
+import { SLIDER_LOOK_DEFAULTS } from '../../contracts/slider-look.defaults';
 import { BOXES } from '../../parts';
 import { shown } from '../../parts/layers';
 import { PART_TARGETS } from '../../parts/style';
 import { layerValues, partValues } from '../../parts/values';
-import type { CardModule, GaugeModuleConfig, HomeAssistant } from '../../types';
+import type { CardModule, GaugeModuleConfig, HomeAssistant, SliderModuleConfig } from '../../types';
 import { t } from '../i18n';
 import {
   boundsOf, contains, cornerOf, limited, rectOf, resizeRect, rotatePoint, roundTo, scaleFactor, snapMove, snapPoint, turned, unionBounds, wrapDegrees,
@@ -17,7 +18,7 @@ import {
 
 export type PartTarget = { kind: 'part'; name: PartName } | { kind: 'layer'; id: string };
 
-export type PartPatch = Partial<Pick<PartLook, 'x' | 'y' | 'scale' | 'rotate'>> & Partial<Pick<OwnLayer, 'w' | 'h'>>;
+export type PartPatch = Partial<Pick<PartLook, 'x' | 'y' | 'scale' | 'rotate' | 'radius' | 'border_width'>> & Partial<Pick<OwnLayer, 'w' | 'h'>> & { track_thickness?: number };
 
 /** detail of `mc-part-select`; no target: nothing is selected. */
 export interface PartSelect {
@@ -39,12 +40,13 @@ const keyOf = (target: PartTarget | undefined): string => (!target ? '' : target
 /** A setting that says what a part or layer does anyway is left out. */
 const STANDARD: Record<string, number> = { x: 0, y: 0, scale: 1, rotate: 0 };
 
-/** The settings of a module with an edit applied: the `parts` or `layers` to write, undefined when none is left. */
+/** What an edit changes in the settings of a module: `parts` or `layers`, undefined when none is left, or the thickness of a slider's track. */
 export function applyPartEdit(
   config: { parts?: Partial<Record<PartName, PartLook>>; layers?: OwnLayer[] },
   target: PartTarget,
   patch: PartPatch,
-): { parts?: Partial<Record<PartName, PartLook>> } | { layers?: OwnLayer[] } {
+): { parts?: Partial<Record<PartName, PartLook>> } | { layers?: OwnLayer[] } | { track_thickness: number } {
+  if (patch.track_thickness !== undefined) return { track_thickness: patch.track_thickness };
   if (target.kind === 'layer') {
     return {
       layers: config.layers?.map((layer, i) => {
@@ -99,6 +101,16 @@ const CORNER_LABELS: Record<Corner, (name: string) => string> = {
   sw: (name) => t('design-studio.selection.size-bottom-left', { name }),
 };
 
+/** A handle under the frame that changes one length in px. */
+interface Grip {
+  mode: 'radius' | 'thickness';
+  key: 'radius' | 'border_width' | 'track_thickness';
+  now: number;
+  limits: readonly [number, number];
+  /** The change of the value for a pointer that moved by `d`. */
+  by: (d: Point) => number;
+}
+
 /** One thing that can be selected, where it is drawn now. */
 interface Item {
   key: string;
@@ -112,9 +124,10 @@ interface Item {
   editable: boolean;
   /** x, y, rotate and scale of a part; x, y, w, h and rotate of a layer, with their standards. */
   now: Required<Pick<PartPatch, 'x' | 'y' | 'rotate'>> & PartPatch;
+  grips: Grip[];
 }
 
-type Mode = 'move' | 'turn' | Corner;
+type Mode = 'move' | 'turn' | Grip['mode'] | Corner;
 
 interface SelectionHost extends ReactiveControllerHost, HTMLElement {
   edit: boolean;
@@ -140,6 +153,11 @@ const HIT = 16;
 const FRAME = 40;
 const SCALE_STEP = 0.01;
 const TURN_STEP = 15;
+/** A border is at most 12 px wide, too little to follow the pointer. */
+const BORDER_PACE = 0.25;
+const radiusGrip = (now: number): Grip => ({ mode: 'radius', key: 'radius', now, limits: PART_LIMITS.radius, by: (d) => d.x });
+const borderGrip = (now: number): Grip => ({ mode: 'thickness', key: 'border_width', now, limits: PART_LIMITS.border_width, by: (d) => d.y * BORDER_PACE });
+const TRACK_THICKNESS = [2, 96] as const;
 const ARROWS: Record<string, readonly [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
 export class PartSelection implements ReactiveController {
@@ -254,6 +272,7 @@ export class PartSelection implements ReactiveController {
         pickable: free && !!wrapper.querySelector('.mc-parts-layer') && shown(layer, { hass, mod: module as unknown as CardModule, stateObj }),
         editable: free,
         now: { x, y, w, h, rotate },
+        grips: layer.kind !== 'shape' ? [] : [...(layer.shape === 'line' || layer.shape === 'circle' ? [] : [radiusGrip(layer.radius ?? 0)]), borderGrip(layer.border_width || (layer.shape === 'line' ? 2 : 0))],
       });
     });
     return { front, behind };
@@ -293,9 +312,24 @@ export class PartSelection implements ReactiveController {
         if (rotate && elements.length === 1 && one.offsetWidth) rect = { ...rect, w: one.offsetWidth * scale, h: one.offsetHeight * scale, rotate };
       }
       pivot ??= name === 'ticks' && type === 'slider' ? { x: box.left + box.width * (0.5 + x / 100), y: box.top + box.height * (0.5 + y / 100) } : { x: rect.cx, y: rect.cy };
-      items.push({ key: `part:${name}`, target: { kind: 'part', name }, rect, pivot, pickable: !look.hidden, editable: !look.hidden, now: { x, y, scale, rotate } });
+      items.push({ key: `part:${name}`, target: { kind: 'part', name }, rect, pivot, pickable: !look.hidden, editable: !look.hidden, now: { x, y, scale, rotate }, grips: this._partGrips(name, kind, look, elements[0]) });
     }
     return items;
+  }
+
+  private _partGrips(name: PartName, kind: string, look: PartLook, element: Element): Grip[] {
+    if (kind !== 'box' && kind !== 'surface') return [];
+    const grips: Grip[] = [];
+    // corners show only on something with a surface or a border
+    if (kind === 'surface' || look.background !== undefined || look.border_width || look.border_color !== undefined) grips.push(radiusGrip(look.radius ?? cornersOf(element as HTMLElement)));
+    const module = this._source.module() as unknown as SliderModuleConfig;
+    if (name !== 'track') grips.push(borderGrip(look.border_width ?? 0));
+    else if (!module.drawings?.track) {
+      const standard = (SLIDER_LOOK_DEFAULTS.track_thickness as Record<string, number>)[module.track_style ?? 'standard'];
+      // the track grows to both sides, so its edge stays under the pointer
+      grips.push({ mode: 'thickness', key: 'track_thickness', now: module.track_thickness ?? standard, limits: TRACK_THICKNESS, by: (d) => 2 * (module.direction === 'vertical' ? d.x : d.y) });
+    }
+    return grips;
   }
 
   /** A part of the gauge's drawing, from its own measures: exact also when it is turned. */
@@ -459,6 +493,8 @@ export class PartSelection implements ReactiveController {
     const d = { x: to.x - from.x, y: to.y - from.y };
     this._guides = [];
     if (mode === 'turn') return { rotate: turned(item.now.rotate, item.pivot, from, to, e.shiftKey ? TURN_STEP : 0) };
+    const grip = item.grips.find((g) => g.mode === mode);
+    if (grip) return { [grip.key]: limited(grip.now + grip.by(rotatePoint(d, -item.rect.rotate)), grip.limits, 0) };
     if (mode === 'move') {
       if (!e.altKey) {
         const b = boundsOf(item.rect);
@@ -472,13 +508,13 @@ export class PartSelection implements ReactiveController {
     if (item.target.kind === 'part') return { scale: limited((item.now.scale ?? 1) * scaleFactor(item.pivot, from, to), PART_LIMITS.scale, 2) };
     // the sides of a turned layer are not parallel to the guides
     if (!e.altKey && !item.rect.rotate) {
-      const corner = cornerOf(item.rect, mode);
+      const corner = cornerOf(item.rect, mode as Corner);
       const s = snapPoint({ x: corner.x + d.x, y: corner.y + d.y }, targets, SNAP);
       d.x += s.dx;
       d.y += s.dy;
       this._guides = s.guides;
     }
-    return this._sized(item, mode, box, d);
+    return this._sized(item, mode as Corner, box, d);
   }
 
   private _moved(item: Item, dx: number, dy: number): PartPatch {
@@ -509,12 +545,14 @@ export class PartSelection implements ReactiveController {
     const steps = e.shiftKey ? 10 : 1;
     // right and up: more
     const more = ax || -ay;
+    const grip = item.grips.find((g) => g.mode === mode);
     let patch: PartPatch;
-    if (mode === 'move') patch = this._moved(item, ax * steps, ay * steps);
+    if (grip) patch = { [grip.key]: limited(grip.now + more * steps, grip.limits, 0) };
+    else if (mode === 'move') patch = this._moved(item, ax * steps, ay * steps);
     else if (mode === 'turn') patch = { rotate: Math.round(wrapDegrees(item.now.rotate + more * (e.shiftKey ? TURN_STEP : 1))) };
     else if (item.target.kind === 'part') patch = { scale: limited((item.now.scale ?? 1) + more * steps * SCALE_STEP, PART_LIMITS.scale, 2) };
-    else patch = this._sized(item, mode, box, rotatePoint({ x: (ax * steps * box.width) / 100, y: (ay * steps * box.height) / 100 }, item.rect.rotate));
-    if (Object.entries(patch).some(([k, v]) => item.now[k as keyof PartPatch] !== v)) this._send(item.target, patch, true);
+    else patch = this._sized(item, mode as Corner, box, rotatePoint({ x: (ax * steps * box.width) / 100, y: (ay * steps * box.height) / 100 }, item.rect.rotate));
+    if (Object.entries(patch).some(([k, v]) => (grip ? grip.now : item.now[k as keyof PartPatch]) !== v)) this._send(item.target, patch, true);
   }
 
   private _corner(item: Item, corner: Corner, name: string): TemplateResult {
@@ -536,6 +574,25 @@ export class PartSelection implements ReactiveController {
     ></div>`;
   }
 
+  private _grip(item: Item, grip: Grip, name: string): TemplateResult {
+    const label = grip.mode === 'radius' ? t('design-studio.selection.corner-radius', { name }) : t('design-studio.selection.thickness', { name });
+    const now = roundTo(grip.now, 1);
+    return html`<div
+      class="sel-handle sel-grip sel-${grip.mode}"
+      style=${item.grips.length > 1 ? `left: calc(50% ${grip.mode === 'radius' ? '-' : '+'} 22px)` : nothing}
+      role="slider"
+      tabindex="0"
+      title=${label}
+      aria-label=${label}
+      aria-valuemin=${grip.limits[0]}
+      aria-valuemax=${grip.limits[1]}
+      aria-valuenow=${now}
+      aria-valuetext=${`${now} px`}
+      @pointerdown=${(e: PointerEvent) => this._handle(e, grip.mode)}
+      @keydown=${(e: KeyboardEvent) => this._key(e, grip.mode)}
+    ></div>`;
+  }
+
   private _frame(item: Item): TemplateResult {
     const { cx, cy, w, h, rotate } = item.rect;
     const width = Math.max(w, FRAME);
@@ -552,7 +609,7 @@ export class PartSelection implements ReactiveController {
       @keydown=${(e: KeyboardEvent) => this._key(e, 'move')}
     >
       ${item.editable
-        ? html`${(['nw', 'ne', 'se', 'sw'] as const).map((c) => this._corner(item, c, name))}<div
+        ? html`${(['nw', 'ne', 'se', 'sw'] as const).map((c) => this._corner(item, c, name))}${item.grips.map((g) => this._grip(item, g, name))}<div
               class="sel-handle sel-turn"
               role="slider"
               tabindex="0"
@@ -579,6 +636,14 @@ export class PartSelection implements ReactiveController {
       ${item ? this._frame(item) : nothing}
     </div>`;
   }
+}
+
+/** The corner radius an element has of itself, in px; a round end counts as half its height. */
+function cornersOf(element: HTMLElement): number {
+  const radius = getComputedStyle(element).borderTopLeftRadius || '0';
+  const side = Math.min(element.offsetWidth, element.offsetHeight) || 0;
+  const px = radius.includes('%') ? (parseFloat(radius) / 100) * side : parseFloat(radius);
+  return Math.round(Math.min(px || 0, side / 2));
 }
 
 function clip(b: Bounds, to: Bounds): Bounds {
@@ -668,6 +733,23 @@ export const selectionStyles = css`
   .sel-turn::before {
     border-radius: 50%;
   }
+  .sel-grip {
+    left: 50%;
+    top: calc(100% + 28px);
+  }
+  .sel-radius {
+    cursor: ew-resize;
+  }
+  .sel-radius::before {
+    border-start-start-radius: 100%;
+  }
+  .sel-thickness {
+    cursor: ns-resize;
+  }
+  .sel-thickness::before {
+    inline-size: 16px;
+    block-size: 8px;
+  }
   .sel-guide {
     position: absolute;
     border: 0 dashed var(--error-color);
@@ -690,6 +772,9 @@ export const selectionStyles = css`
     }
     .sel-turn {
       top: -36px;
+    }
+    .sel-grip {
+      top: calc(100% + 36px);
     }
   }
   @media (forced-colors: active) {

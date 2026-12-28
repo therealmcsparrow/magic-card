@@ -130,7 +130,7 @@ class SliderPart implements StudioPart {
   }
 
   get about(): string {
-    return t('design-studio.slider.about-the-preview');
+    return this._panel.about(t('design-studio.slider.about-the-preview'));
   }
 
   open(item: SavedSlider | undefined): DesignConfig {
@@ -154,7 +154,7 @@ class SliderPart implements StudioPart {
   field(patch: Bag, config: DesignConfig): string {
     const keys = Object.keys(patch);
     const [key] = keys;
-    if (keys.length !== 1) return '';
+    if (keys.length !== 1 || this._panel.dragged) return '';
     if (key === 'parts' || key === 'layers') return this._panel.field(patch, config);
     return key === 'slider_animations' ? typedField(config.slider_animations, patch[key]) : isContinuous(key, patch[key]) ? key : '';
   }

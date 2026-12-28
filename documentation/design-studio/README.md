@@ -36,6 +36,10 @@ Click a part in the preview, or choose it in the list of parts and layers. It ge
 | Move | Drag inside the frame | Arrow keys on the frame: 1% of the control, 10% with Shift |
 | Size | Drag a corner | Arrow keys on a corner: 1%, 10% with Shift |
 | Turn | Drag the round handle. Hold Shift for steps of 15 degrees | Arrow keys on the handle: 1 degree, 15 with Shift |
+| Round the corners | Drag the rounded handle below the frame sideways | Arrow keys on the handle: 1 px, 10 with Shift |
+| Change the thickness | Drag the flat handle below the frame | Arrow keys on the handle: 1 px, 10 with Shift |
+
+The two handles below the frame show up on parts and shapes where they have an effect. The thickness is that of the track of a slider and of a line. On other parts and shapes it is the thickness of the border.
 
 While you move a part, it snaps to the middle and the edges of the control and of other parts, and guide lines show where. Hold Alt to turn snapping off. Escape gives up a drag. Every value also has a number field in the panel.
 
@@ -90,7 +94,7 @@ The preview shows the button in all its states side by side: Off, On, Unavailabl
 -   With **All states** chosen, a setting changes the whole button.
 -   Click a state in the preview to change only that one. What you leave alone stays as it is for all states. **Reset this state** removes its own look.
 -   Under **After a tap** you choose whether the button shows the result of a tap. See [After a tap](../modules/controls/button.md#after-a-tap).
--   **Try it** has a button that you can tap. Choose whether the test works, fails or gets no answer.
+-   The button at the top can be tapped after you choose **Try**. Choose whether the test works, fails or gets no answer.
 
 ## Gauges
 

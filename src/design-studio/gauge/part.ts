@@ -90,7 +90,7 @@ class GaugePart implements StudioPart {
   }
 
   get about(): string {
-    return t('design-studio.gauge.about-the-preview');
+    return this._panel.about(t('design-studio.gauge.about-the-preview'));
   }
 
   open(item: SavedDesign | undefined, dropped: string[]): DesignConfig {

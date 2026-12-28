@@ -73,6 +73,16 @@ export class PartPanel {
     return this._selected;
   }
 
+  /** The change being written is a drag that ended: a step of its own in the history. */
+  get dragged(): boolean {
+    return this._dragged;
+  }
+
+  /** The text under the preview: how to select while editing, then what the control's own text says. */
+  about(text: string): string {
+    return this.editing ? `${t('design-studio.selection.how-to')} ${text}` : text;
+  }
+
   /** The settings as drawn, a drag that goes on included. */
   config(base: DesignConfig = this._host.config): DesignConfig {
     return this._draft ? withKeys(base, this._draft) : base;

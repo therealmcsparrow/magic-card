@@ -115,6 +115,10 @@ export const designStudioStyles = css`
   .drawer p {
     margin: 0;
   }
+  /* the drawer clips what sticks out, and scrolls sideways for it */
+  .drawer .field-reset {
+    margin-inline-end: 0;
+  }
   .stage {
     box-sizing: border-box;
     inline-size: 100%;
