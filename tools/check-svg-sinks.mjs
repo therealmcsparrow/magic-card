@@ -46,7 +46,7 @@ const RULES_REL = 'tools/svg-sinks.json';
 export const SANITIZER = './src/icons/svg-sanitize.ts';
 export const IMAGE_SANITIZER = './src/svg-image/sanitize.ts';
 /** The files of the utils build that hold the image sanitiser. */
-export const UTILS_IMAGE_SANITIZER_ENTRIES = ['design-slider', 'design-button', 'design-gauge'];
+export const UTILS_IMAGE_SANITIZER_ENTRIES = ['design-parts'];
 export const SANITIZERS = [SANITIZER, IMAGE_SANITIZER];
 const IMAGE_DIR = './src/svg-image/';
 const ENTRY = 'magic-card.js';
@@ -457,6 +457,7 @@ const selfTest = () => {
     ['the image sanitiser in a chunk that is not svg-image fails', { chunks: [entry, icon, particles, { id: 9, parents: [0], files: ['magic-card-image-editor.js'], names: ['image-editor'], modules: [IS] }], sinks }, 1],
     ['utils mode: no svg-icon chunk and no entry passes', { chunks: [particles], sinks: ['./src/particles/svg.ts'], utils: true }, 0],
     ...UTILS_IMAGE_SANITIZER_ENTRIES.map((name) => [`utils mode: ${name} holds the image sanitiser`, { chunks: [{ ...imageChunk, parents: [], names: [name] }], sinks: [], utils: true }, 0]),
+    ...['design-button', 'design-gauge', 'design-slider'].map((name) => [`utils mode: ${name} holds its own image sanitiser`, { chunks: [{ ...imageChunk, parents: [], names: [name] }], sinks: [], utils: true }, 1]),
     ['utils mode: the design studio frame with the image sanitiser fails', { chunks: [{ ...imageChunk, parents: [], names: ['design-studio'] }], sinks: [], utils: true }, 1],
     ['utils mode: another file with the image sanitiser fails', { chunks: [{ ...imageChunk, parents: [], names: ['magic-card-theme-editor'] }], sinks: [], utils: true }, 1],
     ['the slider file name does not count in the card graph', { chunks: [entry, icon, { ...imageChunk, names: ['design-slider'] }], sinks }, 1],

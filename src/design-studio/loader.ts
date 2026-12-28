@@ -3,12 +3,15 @@ import type { StudioPartFile } from './plugin';
 
 // Loads the part of the design studio for one module, the first time that module is designed.
 
-type Files = Partial<Record<DesignModule, () => Promise<StudioPartFile>>>;
+/** Runs an import(), with another URL after a failure. */
+type Get = <T>(load: () => Promise<T>) => Promise<T>;
+type Files = Partial<Record<DesignModule, (get: Get) => Promise<StudioPartFile>>>;
 
+const shared = (get: Get) => get(() => import(/* webpackChunkName: "design-parts" */ './part-files'));
 const REAL: Files = {
-  slider: () => import(/* webpackChunkName: "design-slider" */ './slider/part'),
-  button: () => import(/* webpackChunkName: "design-button" */ './button/part'),
-  gauge: () => import(/* webpackChunkName: "design-gauge" */ './gauge/part'),
+  slider: async (get) => get((await shared(get)).slider),
+  button: async (get) => get((await shared(get)).button),
+  gauge: async (get) => get((await shared(get)).gauge),
 };
 let files = REAL;
 
@@ -29,18 +32,18 @@ export const hasPart = (module: unknown): module is DesignModule => typeof modul
  */
 export async function loadPart(module: DesignModule): Promise<StudioPartFile> {
   const n = failed.get(module) ?? 0;
-  const load = files[module]!;
-  try {
-    if (!n || typeof __webpack_require__ === 'undefined') return await load();
+  const get: Get = (load) => {
+    if (!n || typeof __webpack_require__ === 'undefined') return load();
     const u = __webpack_require__.u;
     __webpack_require__.u = (id) => `${u(id)}?r=${n}`;
-    let file: Promise<StudioPartFile>;
     try {
-      file = load();
+      return load();
     } finally {
       __webpack_require__.u = u;
     }
-    return await file;
+  };
+  try {
+    return await files[module]!(get);
   } catch (err) {
     failed.set(module, n + 1);
     throw err;
