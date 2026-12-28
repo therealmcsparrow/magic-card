@@ -2,6 +2,7 @@ import { CORNER_TYPES, MAX_SHAPE_POINTS } from '../../contracts/custom-shape';
 import { ENTITY_PAINT_RE } from '../../contracts/entity-colour';
 import type { SliderValueKey } from '../../contracts/mcu-library';
 import { SLIDER_ANIMATIONS_MAX, SLIDER_ANIMATION_PRESETS, type SliderAnimation } from '../../contracts/slider-look';
+import { layerValues, partValues } from '../../parts/values';
 import { cssTime, safeColor } from '../../utils/safe-css';
 
 // Which values a saved slider may hold, for each of SLIDER_VALUE_KEYS. Used for a slider that is saved, applied or read
@@ -110,7 +111,7 @@ function animations(list: unknown[], key: string, left: LeftOut[]): Raw[] {
   return out;
 }
 
-const VALUES: Record<Exclude<SliderValueKey, 'track_shape_options' | 'slider_animations'>, Check> = {
+const VALUES: Record<Exclude<SliderValueKey, 'track_shape_options' | 'slider_animations' | 'parts' | 'layers'>, Check> = {
   track_style: oneOf('standard thin pill segmented glass big-fill'),
   track_thickness: num,
   track_radius: num,
@@ -158,6 +159,9 @@ export function sliderValues(raw: unknown, left: LeftOut[] = []): Partial<Record
       } else if (!path && key === 'slider_animations' && Array.isArray(v)) {
         const list = animations(v, key, left);
         if (list.length) out[key] = list;
+      } else if (!path && (key === 'parts' || key === 'layers')) {
+        const p = key === 'parts' ? partValues('slider', v, left) : layerValues(v, left);
+        if (p) out[key] = p;
       } else if (!unknown && checks[key](v)) out[key] = typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v;
       else left.push({ path: path + key, key, unknown: unknown && key !== 'track_shape_options' && key !== 'slider_animations' });
     }

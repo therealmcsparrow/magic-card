@@ -1,6 +1,7 @@
 import type { CustomShapeOptions, CustomShapesConfig } from './contracts/custom-shape';
 import type { CustomIconsConfig } from './contracts/mcu-library';
 import type { EntityScopeNode } from './contracts/entity-scope';
+import type { PartsConfig } from './contracts/parts';
 import type { SliderLookConfig } from './contracts/slider-look';
 import type { FlowLookConfig } from './contracts/flow-look';
 import type { BackgroundLayerConfig } from './contracts/bg-stack';
@@ -1028,7 +1029,7 @@ export interface ButtonFeedback {
   show?: number;
 }
 
-export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat {
+export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat, PartsConfig {
   type: 'button';
   label?: string;
   icon?: string;
@@ -1045,7 +1046,7 @@ export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat
   feedback?: ButtonFeedback;
 }
 
-export interface SliderModuleConfig extends CardModule, SliderLookConfig, NumberFormat {
+export interface SliderModuleConfig extends CardModule, SliderLookConfig, NumberFormat, PartsConfig {
   type: 'slider';
   attribute?: string;
   show_value?: boolean;
@@ -1085,7 +1086,7 @@ export interface LightModuleConfig extends CardModule, IconFxKeys {
   compact?: boolean;
 }
 
-export interface GaugeModuleConfig extends CardModule, NumberFormat {
+export interface GaugeModuleConfig extends CardModule, NumberFormat, PartsConfig {
   type: 'gauge';
   min?: number;
   max?: number;

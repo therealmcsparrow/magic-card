@@ -1,5 +1,6 @@
 import { ENTITY_PAINT_RE } from '../../contracts/entity-colour';
 import { BUTTON_VALUE_KEYS, GAUGE_VALUE_KEYS, type SavedDesignModule } from '../../contracts/mcu-library';
+import { layerValues, partValues } from '../../parts/values';
 import { parseLook } from '../../look-kit/parse-look';
 import { safeColor } from '../../utils/safe-css';
 import type { LeftOut } from '../slider/saved-values';
@@ -146,6 +147,9 @@ export function designValues(module: SavedDesignModule, raw: unknown, left: Left
     } else if (key === 'feedback' && isObj(v)) {
       const f = pick(v, FEEDBACK, 'feedback.', left);
       if (Object.keys(f).length) out.feedback = f;
+    } else if (key === 'parts' || key === 'layers') {
+      const p = key === 'parts' ? partValues(module, v, left) : layerValues(v, left);
+      if (p) out[key] = p;
     } else if (key === 'severity' && Array.isArray(v)) {
       const r = ranges(v, left);
       if (r.length) out.severity = r;

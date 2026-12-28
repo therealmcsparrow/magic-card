@@ -10,7 +10,7 @@ import { SLIDER_LOOK_KEYS } from '../contracts/slider-look.needs';
 const REMOVABLE_KEYS = new Set(['icon_fx', 'icon_on', 'icon_off', 'svg', 'entity']);
 
 /** What a slider look sets, picked or by hand: a linked card keeps its own value of each, or its absence, when not_synced marks it. */
-export const SLIDER_OWN_KEYS: readonly string[] = [...SLIDER_LOOK_KEYS, 'slider_color', 'track_color', 'show_value'];
+export const SLIDER_OWN_KEYS: readonly string[] = [...SLIDER_LOOK_KEYS, 'slider_color', 'track_color', 'show_value', 'parts', 'layers'];
 
 /**
  * A linked card's own Hide and layer name of a row, column or module (not_synced marks them): kept,

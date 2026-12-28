@@ -63,6 +63,8 @@ export const SLIDER_VALUE_KEYS = [
   'slider_color',
   'track_color',
   'show_value',
+  'parts',
+  'layers',
 ] as const;
 /** */
 export const AUTHOR_MAX_CHARS = 80;
@@ -161,7 +163,7 @@ export interface SavedThemePreset extends SavedThemePresetInput {
 
 export type SliderValueKey = (typeof SLIDER_VALUE_KEYS)[number];
 
-type KeptSliderKey = Exclude<keyof SliderLookConfig, 'drawings' | 'live' | 'stops' | 'snap' | 'tick_every'> | 'slider_color' | 'track_color' | 'show_value';
+type KeptSliderKey = Exclude<keyof SliderLookConfig, 'drawings' | 'live' | 'stops' | 'snap' | 'tick_every'> | 'slider_color' | 'track_color' | 'show_value' | 'parts' | 'layers';
 type Never<T extends never> = T;
 /** Does not compile while SLIDER_VALUE_KEYS misses a setting of the look, or names one that is not part of it. */
 export type SliderValueKeysComplete = Never<Exclude<KeptSliderKey, SliderValueKey> | Exclude<SliderValueKey, KeptSliderKey>>;
@@ -187,10 +189,10 @@ export interface SliderSummary extends Omit<SavedSlider, 'drawings'> {
 }
 
 /** The settings of a button or gauge that make up its look. */
-export const BUTTON_VALUE_KEYS = ['button_style', 'icon', 'icon_color', 'use_entity_color', 'show_state', 'design', 'states', 'feedback'] as const;
+export const BUTTON_VALUE_KEYS = ['button_style', 'icon', 'icon_color', 'use_entity_color', 'show_state', 'design', 'states', 'feedback', 'parts', 'layers'] as const;
 export const GAUGE_VALUE_KEYS = [
   'gauge_style', 'needle', 'needle_style', 'needle_color', 'track_color', 'range_style', 'show_name', 'show_unit',
-  'show_min_max', 'ticks', 'thickness', 'size', 'value_size', 'value_range_color', 'severity', 'design',
+  'show_min_max', 'ticks', 'thickness', 'size', 'value_size', 'value_range_color', 'severity', 'design', 'parts', 'layers',
 ] as const;
 
 /** The modules whose look is saved as a design. A slider has a store of its own. */
