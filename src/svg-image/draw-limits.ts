@@ -265,8 +265,8 @@ const isStraight = (m: Matrix): boolean => {
   return b + c <= 1e-9 * (a + d) || a + d <= 1e-9 * (b + c);
 };
 
-/** Adds one segment that stays in the box of the points. */
-function add(shape: Shape, points: number[], length: number, knot = -1): void {
+/** Adds one segment through the points; `room` is how far it may leave their box. */
+function add(shape: Shape, points: number[], length: number, room = 0, knot = -1): void {
   let [x0, y0] = points;
   let x1 = x0;
   let y1 = y0;
@@ -278,11 +278,29 @@ function add(shape: Shape, points: number[], length: number, knot = -1): void {
   }
   shape.length += length;
   shape.segments++;
-  shape.boxes.push([x0, y0, x1, y1, knot]);
+  shape.boxes.push([x0 - room, y0 - room, x1 + room, y1 + room, knot]);
 }
 
-/** The outline of a path: never shorter than the drawn one, because a curve is no longer than the line through its points. */
-function pathShape(d: string): Shape {
+/**
+ * A browser counts an arc in 32 bits and draws an angle that is nearly a quarter turn as that quarter turn. On a flat arc this changes
+ * the size many times over, so an arc is measured closely only where it cannot: the angle within one turn, no radius below 1 / HUGE and
+ * no end point beyond HUGE, the larger radius at most ORDINARY times the smaller one, half the chord at least SHORT of the radii, and
+ * the end points no further from the origin than ORDINARY times the smaller radius for each radius in half the chord. SPARE covers what
+ * rounding moves there. From a radius of 1 a browser may also put the points of an arc on whole numbers, which moves each side at most
+ * WHOLE and makes the arc at most 10 times WHOLE longer.
+ */
+const ORDINARY = 512;
+const HUGE = 2 ** 32;
+const SHORT = 1 / 64;
+const SPARE = 1 + 1 / 32;
+const WHOLE = 0.5;
+
+/**
+ * The outline of a path: never shorter than the drawn one, because a curve is no longer than the line through its points.
+ * `morphs` says that the path changes between frames that hold an arc: between two frames an arc can be larger than in both, so none
+ * is measured closely then.
+ */
+function pathShape(d: string, morphs = false): Shape {
   const shape: Shape = { length: 0, segments: 0, boxes: [] };
   let command = '';
   let args: number[] = [];
@@ -297,7 +315,7 @@ function pathShape(d: string): Shape {
   const through = (points: number[], knot?: number): void => {
     let length = 0;
     for (let i = 2; i < points.length; i += 2) length += hypot(points[i] - points[i - 2], points[i + 1] - points[i - 1]);
-    add(shape, points, length, knot);
+    add(shape, points, length, 0, knot);
   };
   const run = (): void => {
     const kind = command.toLowerCase();
@@ -319,18 +337,38 @@ function pathShape(d: string): Shape {
     } else if (kind === 'a') {
       const rx = Math.abs(a[0]);
       const ry = Math.abs(a[1]);
-      if (Math.min(rx, ry) < ZERO) through([x, y, nextX, nextY]);
+      const small = Math.min(rx, ry);
+      if (small < ZERO) through([x, y, nextX, nextY]);
       else {
-        const [s, c] = turn(a[2]);
+        const big = Math.max(rx, ry);
         const hx = (nextX - x) / 2;
         const hy = (nextY - y) / 2;
+        // never too short, whatever the angle: the chord enlarged by the ratio of the radii
+        const chord = hypot(nextX - x, nextY - y);
+        const ratio = big / small;
+        const around = 2 * PI * Math.max(rx, ry, (chord * ratio) / 2);
+        const rough = a[3] ? around : Math.min((PI / 2) * chord * ratio, around);
+        const [s, c] = turn(a[2]);
         // half the chord measured in radii; from 1 the radii grow with it, and the arc is half an ellipse on the chord
         const half = hypot((c * hx + s * hy) / rx, (c * hy - s * hx) / ry);
-        // a short arc stays in the ellipse on its chord, a long one within twice its own ellipse from the middle of the chord
-        const reach = a[3] && half < 1 ? 2 : half;
-        const wide = reach * hypot(rx * c, ry * s);
-        const high = reach * hypot(rx * s, ry * c);
-        add(shape, [x + hx - wide, y + hy - high, x + hx + wide, y + hy + high], PI * reach * Math.max(rx, ry));
+        const most = ORDINARY * small;
+        const far = Math.max(Math.abs(x), Math.abs(y), Math.abs(nextX), Math.abs(nextY));
+        const out = rough / 2;
+        if (!morphs && Math.abs(a[2]) <= 360 && small * HUGE >= 1 && far <= HUGE && big <= most && half >= SHORT && far <= most * half) {
+          // a short arc stays in the ellipse on its chord, a long one within twice its own ellipse from the middle of the chord
+          const reach = (a[3] ? Math.max(2, half) : half) * SPARE;
+          const lip = small * Math.max(1, half) * SPARE < 1 ? 0 : WHOLE;
+          const wide = reach * hypot(rx * c, ry * s) + lip;
+          const high = reach * hypot(rx * s, ry * c) + lip;
+          // and never beyond the rough measure
+          const box = [
+            Math.max(x + hx - wide, Math.min(x, nextX) - out),
+            Math.max(y + hy - high, Math.min(y, nextY) - out),
+            Math.min(x + hx + wide, Math.max(x, nextX) + out),
+            Math.min(y + hy + high, Math.max(y, nextY) + out),
+          ];
+          add(shape, box, Math.min(rough, PI * reach * big + 10 * lip));
+        } else add(shape, [x, y, nextX, nextY], rough, out);
         shape.curved = true;
       }
     } else if (kind === 'c' || kind === 's' || kind === 'q' || kind === 't') {
@@ -393,10 +431,13 @@ function shapeOf(el: Element, view: State['view'], font: number): Shape | undefi
   const at = (name: string): number => get(name) ?? 0;
   switch (el.localName) {
     case 'path': {
-      const shape = pathShape(el.getAttribute('d') ?? '');
+      // an arc changes only into the arc of another frame, so frames without one leave the arcs of the path as they are
+      let morphs = false;
+      for (let c = el.firstElementChild; c; c = c.nextElementSibling) morphs ||= /[aA]/.test(c.getAttribute('values') ?? '');
+      const shape = pathShape(el.getAttribute('d') ?? '', morphs);
       for (let c = el.firstElementChild; c; c = c.nextElementSibling) {
         for (const frame of (c.getAttribute('values') ?? '').split(';')) {
-          const other = pathShape(frame);
+          const other = pathShape(frame, true);
           shape.length = Math.max(shape.length, other.length);
           shape.segments = Math.max(shape.segments, other.segments);
           shape.curved ||= other.curved;
