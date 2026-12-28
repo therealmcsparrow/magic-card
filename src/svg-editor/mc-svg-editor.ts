@@ -2058,7 +2058,11 @@ export class McSvgEditor extends LitElement implements StageHost {
     this.startBusy = undefined;
     if (typeof r === 'object') return this.take(r.doc);
     if (r) this.startError = r;
-    if (this.startError) void this.updateComplete.then(() => this.renderRoot.querySelector<HTMLElement>(`#${at}`)?.focus({ preventScroll: true }));
+    if (this.startError)
+      void this.updateComplete.then(() => {
+        this.renderRoot.querySelector<HTMLElement>(`#${at}`)?.focus({ preventScroll: true });
+        this.renderRoot.querySelector('#start-status')?.scrollIntoView?.({ block: 'nearest' });
+      });
   }
 
   replaceOne(s: Shape, patch: Partial<Shape>): Doc {

@@ -257,8 +257,10 @@ function topBar(ed: McSvgEditor, tail = true): TemplateResult {
   const kb = (o: KitButtonOptions): TemplateResult => (fr ? barBtn(o) : button(o));
   const fb = fr ? kb : undefined;
   const ib = (label: string, g: GlyphName, on: () => void, o: BtnOpts = {}): TemplateResult => (fr ? barBtn({ label, glyph: g, iconOnly: true, disabledReason: o.disabled ? label : undefined, keys: o.keys, onClick: () => on() }) : btn(label, g, on, o));
-  // narrow windows (and 200 % zoom): the title is read by screen readers only and secondary buttons keep their glyph and lose the word, so the bar needs two rows at most
+  // narrow windows (and 200 % zoom): the title is read by screen readers only and secondary buttons keep their glyph and lose the word, so the bar stays one row where it can
   const tight = ed.layout === 'compact' || sm || ed.crowdW > 0;
+  // the smallest windows: the bar takes more than one row and Close is its glyph
+  const small = fr && (sm || ed.layout === 'compact');
   const image = ed.source.kind.startsWith('image');
   const o = ed.out;
   const zone = o.error === 'over' ? ' is-error' : o.bytes >= 24 * 1024 ? ' is-warn' : '';
@@ -266,7 +268,7 @@ function topBar(ed: McSvgEditor, tail = true): TemplateResult {
   const chip_ = ed.savedLabel;
   const exported = img ? img.slot('transfer', z, tight, fb) : kb({ label: t('svg-editor.views.export-import'), glyph: tight ? 'swapVertical' : undefined, iconOnly: tight, variant: 'secondary', size: z, haspopup: 'menu', expanded: ed.menu?.key === 'xfer', onClick: (e) => ed.xferMenu(e.currentTarget as HTMLElement) });
   return html`<header class="topbar">
-    ${kb({ label: t('svg-editor.views.close'), glyph: 'arrowLeft', variant: 'secondary', size: z, onClick: () => ed.back() })}
+    ${kb({ label: t('svg-editor.views.close'), glyph: 'arrowLeft', iconOnly: small, variant: 'secondary', size: z, onClick: () => ed.back() })}
     <h1 class=${tight ? 'title sr' : 'title'}>${image ? t('svg-editor.views.image-editor') : t('svg-editor.views.icon-editor')}</h1>
     ${edit
       ? ro
@@ -383,6 +385,7 @@ function startPanel(ed: McSvgEditor): TemplateResult {
       input.value = '';
       void ed.startFile(file);
     }} />
+    <p id="start-status" class="help error" role="alert">${ed.startError ? glyph('alertCircle', 16) : nothing}${ed.startError ?? ''}</p>
     <div id="start-panel">
     ${mode === 'icon'
       ? html`<form class="startform" @submit=${(e: Event) => {
@@ -421,7 +424,6 @@ function startPanel(ed: McSvgEditor): TemplateResult {
         </div>`
       : nothing}
     </div>
-    <p id="start-status" class="help error" role="alert">${ed.startError ? glyph('alertCircle', 16) : nothing}${ed.startError ?? ''}</p>
     <p class="help">${t('svg-editor.views.pasted-and-opened-files-are-cleaned')}</p>
   </div>`;
 }
@@ -527,6 +529,9 @@ function mods(ed: McSvgEditor): Record<'pos' | 'opt' | 'paint' | 'layer' | 'doc'
   };
 }
 
+/** Nothing picked yet on an opened drawing: a one-line hint shows until a layer is picked, in the drawer or, in a narrow window with the drawer closed, above the drawing. */
+const unpicked = (ed: McSvgEditor): boolean => ed.tab === 'inspector' && !ed.selected.length && !ed.pt && !ed.pointCtx && !ed.railUsed;
+
 /** The editor in the studio frame: bar, tool rail, stage with its zoom pill, and the Inspector, Layers and Library drawer. */
 function studioFrame(ed: McSvgEditor): TemplateResult {
   ed.gridBase ||= ed.grid;
@@ -543,16 +548,14 @@ function studioFrame(ed: McSvgEditor): TemplateResult {
     drawerToggle: t('svg-editor.views.inspector'),
     previewPaused: t('svg-editor.views.frame-preview-paused'),
     previewLive: t('svg-editor.views.frame-preview-live'),
-    emptyHint: t('svg-editor.views.frame-empty-hint'),
+    emptyHint: ed.narrow && !ed.drawer ? undefined : t('svg-editor.views.frame-empty-hint'),
     startHint: t('svg-editor.views.frame-start-hint'),
   };
   const order = ed.img ? (['inspector', 'layers'] as const) : (['inspector', 'layers', 'library'] as const);
   const inspect = ed.tab === 'inspector';
   const empty = inspect && ed.modOnly && !Object.values(mods(ed)).some(Boolean);
-  // nothing picked yet on an opened drawing: the frame shows its one-line hint in the drawer until a layer is picked
-  const unpicked = inspect && !sel.length && !ed.pt && !ed.pointCtx && !ed.railUsed;
   const tabs = order.map((k) => html`<button type="button" role="tab" id=${`tab-${k}`} aria-selected=${aria(ed.tab === k)} aria-controls="drawer-body" tabindex=${ed.tab === k ? '0' : '-1'} @click=${() => ed.showTab(k)}>${k === 'layers' ? t('svg-editor.views.layers') : k === 'library' ? t('svg-editor.views.library') : t('svg-editor.views.inspector')}</button>`);
-  return html`<mc-ui-studio-frame studio=${ed.img ? 'image-editor' : 'icon-editor'} fixed-drawer edge-to-edge start-mode="rail" toggles .toggleIcons=${TOGGLE_ICONS} .empty=${unpicked} .scheme=${(ed.hass as { themes?: { darkMode?: boolean } } | undefined)?.themes?.darkMode ? 'dark' : 'light'} .strings=${strings}
+  return html`<mc-ui-studio-frame studio=${ed.img ? 'image-editor' : 'icon-editor'} fixed-drawer edge-to-edge start-mode="rail" toggles .toggleIcons=${TOGGLE_ICONS} .empty=${unpicked(ed)} .scheme=${(ed.hass as { themes?: { darkMode?: boolean } } | undefined)?.themes?.darkMode ? 'dark' : 'light'} .strings=${strings}
     .selectionLabel=${sel.length === 1 ? sel[0].name || t('svg-editor.views.layer') : sel.length ? t('svg-editor.views.c-shapes-selected', { c: sel.length }) : ed.doc.name || (ed.img ? t('svg-editor.views.image-editor') : t('svg-editor.views.icon-editor'))}
     .measure=${stageMeasure(ed, b)}
     @mc-frame-drawer=${(e: CustomEvent<FrameDrawerChange>) => (ed.drawer = e.detail.open)}
@@ -590,14 +593,15 @@ function stageMeasure(ed: McSvgEditor, b: Box | undefined): FrameMeasure {
   };
 }
 
-/** The "w x h px" line under the image: it follows the image's bottom-right corner on the canvas and leaves when that corner is off screen. */
+/** The "w x h px" line under the image: it follows the image's bottom-right corner on the canvas and leaves when that corner is off screen or under the zoom buttons. */
 function dimsLine(ed: McSvgEditor): TemplateResult | typeof nothing {
   const f = ed.doc.vb;
   const v = ed.view;
   const [w, h] = ed.fieldBox;
   const left = v.x + (f.x + f.w) * v.zoom;
   const top = v.y + (f.y + f.h) * v.zoom + 6;
-  if (w > 0 && h > 0 && (left < 80 || left > w || top > h - 18)) return nothing;
+  // near the bottom end corner the zoom buttons would cover it
+  if (w > 0 && h > 0 && (left < 80 || left > w || top > h - (left > w - 150 ? 66 : 18))) return nothing;
   return html`<p class="dims" style=${`left:${left}px;top:${top}px`}>${t('svg-editor.views.w-x-h-px', { w: f.w, h: f.h })}</p>`;
 }
 
@@ -605,7 +609,7 @@ function dimsLine(ed: McSvgEditor): TemplateResult | typeof nothing {
 function stageSection(ed: McSvgEditor, framed: boolean): TemplateResult {
   return html`
     <section class=${framed ? 'center fstage' : 'center'} slot=${framed ? 'stage' : nothing} aria-label=${ed.img ? ed.img.title : t('svg-editor.views.icon-editor')}>
-      ${framed ? html`<div class="fover">${ed.picker ? picker(ed) : nothing}${ed.img?.barTail()}${floatBar(ed)}</div>` : html`${floatBar(ed)}`}
+      ${framed ? html`<div class="fover">${ed.picker ? picker(ed) : nothing}${ed.img?.barTail()}${floatBar(ed)}${ed.narrow && !ed.drawer && unpicked(ed) ? html`<p class="help">${t('svg-editor.views.frame-empty-hint')}</p>` : nothing}</div>` : html`${floatBar(ed)}`}
       <div class="stagebox">
       <div
         class=${`stage tool-${ed.tool}${ed.img?.hasRef ? ' has-ref' : ''}`}
