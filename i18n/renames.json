@@ -6,5 +6,297 @@
   {
     "from": "theme-editor.editor-view.this-theme-is-too-large-to-save",
     "to": "theme-editor.editor-view.magic-card-utils-has-no-room-for-this-theme"
+  },
+  {
+    "from": "slider-builder.drawing-field.bad-size",
+    "to": "design-studio.drawing-field.bad-size"
+  },
+  {
+    "from": "slider-builder.drawing-field.bad-viewbox",
+    "to": "design-studio.drawing-field.bad-viewbox"
+  },
+  {
+    "from": "slider-builder.drawing-field.could-not-open-images",
+    "to": "design-studio.drawing-field.could-not-open-images"
+  },
+  {
+    "from": "slider-builder.drawing-field.could-not-read",
+    "to": "design-studio.drawing-field.could-not-read"
+  },
+  {
+    "from": "slider-builder.drawing-field.empty",
+    "to": "design-studio.drawing-field.empty"
+  },
+  {
+    "from": "slider-builder.drawing-field.fill",
+    "to": "design-studio.drawing-field.fill"
+  },
+  {
+    "from": "slider-builder.drawing-field.fill-help",
+    "to": "design-studio.drawing-field.fill-help"
+  },
+  {
+    "from": "slider-builder.drawing-field.fit",
+    "to": "design-studio.drawing-field.fit"
+  },
+  {
+    "from": "slider-builder.drawing-field.from-images",
+    "to": "design-studio.drawing-field.from-images"
+  },
+  {
+    "from": "slider-builder.drawing-field.handle",
+    "to": "design-studio.drawing-field.handle"
+  },
+  {
+    "from": "slider-builder.drawing-field.height-px",
+    "to": "design-studio.drawing-field.height-px"
+  },
+  {
+    "from": "slider-builder.drawing-field.keeps-its-own-colours",
+    "to": "design-studio.drawing-field.keeps-its-own-colours"
+  },
+  {
+    "from": "slider-builder.drawing-field.remove",
+    "to": "design-studio.drawing-field.remove"
+  },
+  {
+    "from": "slider-builder.drawing-field.removed",
+    "to": "design-studio.drawing-field.removed"
+  },
+  {
+    "from": "slider-builder.drawing-field.removed-and-more",
+    "to": "design-studio.drawing-field.removed-and-more"
+  },
+  {
+    "from": "slider-builder.drawing-field.repeat",
+    "to": "design-studio.drawing-field.repeat"
+  },
+  {
+    "from": "slider-builder.drawing-field.replace-svg",
+    "to": "design-studio.drawing-field.replace-svg"
+  },
+  {
+    "from": "slider-builder.drawing-field.size-of-max",
+    "to": "design-studio.drawing-field.size-of-max"
+  },
+  {
+    "from": "slider-builder.drawing-field.stretch",
+    "to": "design-studio.drawing-field.stretch"
+  },
+  {
+    "from": "slider-builder.drawing-field.text",
+    "to": "design-studio.drawing-field.text"
+  },
+  {
+    "from": "slider-builder.drawing-field.the-drawing",
+    "to": "design-studio.drawing-field.the-drawing"
+  },
+  {
+    "from": "slider-builder.drawing-field.the-shape-in-the-slider-colour",
+    "to": "design-studio.drawing-field.the-shape-in-the-slider-colour"
+  },
+  {
+    "from": "slider-builder.drawing-field.too-large",
+    "to": "design-studio.drawing-field.too-large"
+  },
+  {
+    "from": "slider-builder.drawing-field.too-large-together",
+    "to": "design-studio.drawing-field.too-large-together"
+  },
+  {
+    "from": "slider-builder.drawing-field.track",
+    "to": "design-studio.drawing-field.track"
+  },
+  {
+    "from": "slider-builder.drawing-field.unsafe",
+    "to": "design-studio.drawing-field.unsafe"
+  },
+  {
+    "from": "slider-builder.drawing-field.unusable",
+    "to": "design-studio.drawing-field.unusable"
+  },
+  {
+    "from": "slider-builder.drawing-field.upload-svg",
+    "to": "design-studio.drawing-field.upload-svg"
+  },
+  {
+    "from": "slider-builder.drawing-field.use-slider-colour",
+    "to": "design-studio.drawing-field.use-slider-colour"
+  },
+  {
+    "from": "slider-builder.drawing-field.width-px",
+    "to": "design-studio.drawing-field.width-px"
+  },
+  {
+    "from": "slider-builder.preview.test-light",
+    "to": "design-studio.preview.test-light"
+  },
+  {
+    "from": "slider-builder.slider-builder.about-the-preview",
+    "to": "design-studio.slider.about-the-preview"
+  },
+  {
+    "from": "slider-builder.slider-builder.all-settings-cleared",
+    "to": "design-studio.studio.all-settings-cleared"
+  },
+  {
+    "from": "slider-builder.slider-builder.close-without-saving",
+    "to": "design-studio.studio.close-without-saving"
+  },
+  {
+    "from": "slider-builder.slider-builder.colours",
+    "to": "design-studio.studio.colours"
+  },
+  {
+    "from": "slider-builder.slider-builder.conflict",
+    "to": "design-studio.studio.conflict"
+  },
+  {
+    "from": "slider-builder.slider-builder.contrast-is-not-checked",
+    "to": "design-studio.slider.contrast-is-not-checked"
+  },
+  {
+    "from": "slider-builder.slider-builder.could-not-save",
+    "to": "design-studio.studio.could-not-save"
+  },
+  {
+    "from": "slider-builder.slider-builder.dark",
+    "to": "design-studio.studio.dark"
+  },
+  {
+    "from": "slider-builder.slider-builder.deleted",
+    "to": "design-studio.studio.deleted"
+  },
+  {
+    "from": "slider-builder.slider-builder.direction",
+    "to": "design-studio.slider.direction"
+  },
+  {
+    "from": "slider-builder.slider-builder.discard-changes",
+    "to": "design-studio.studio.discard-changes"
+  },
+  {
+    "from": "slider-builder.slider-builder.fields-did-not-load",
+    "to": "design-studio.studio.fields-did-not-load"
+  },
+  {
+    "from": "slider-builder.slider-builder.handle-icon",
+    "to": "design-studio.slider.handle-icon"
+  },
+  {
+    "from": "slider-builder.slider-builder.horizontal",
+    "to": "design-studio.slider.horizontal"
+  },
+  {
+    "from": "slider-builder.slider-builder.keep-editing",
+    "to": "design-studio.studio.keep-editing"
+  },
+  {
+    "from": "slider-builder.slider-builder.left-out",
+    "to": "design-studio.studio.left-out"
+  },
+  {
+    "from": "slider-builder.slider-builder.library-full",
+    "to": "design-studio.studio.library-full"
+  },
+  {
+    "from": "slider-builder.slider-builder.light",
+    "to": "design-studio.studio.light"
+  },
+  {
+    "from": "slider-builder.slider-builder.light-or-dark",
+    "to": "design-studio.studio.light-or-dark"
+  },
+  {
+    "from": "slider-builder.slider-builder.name",
+    "to": "design-studio.studio.name"
+  },
+  {
+    "from": "slider-builder.slider-builder.name-copy",
+    "to": "design-studio.studio.name-copy"
+  },
+  {
+    "from": "slider-builder.slider-builder.needs-a-name",
+    "to": "design-studio.studio.needs-a-name"
+  },
+  {
+    "from": "slider-builder.slider-builder.needs-newer-utils",
+    "to": "design-studio.studio.needs-newer-utils"
+  },
+  {
+    "from": "slider-builder.slider-builder.not-accepted",
+    "to": "design-studio.studio.not-accepted"
+  },
+  {
+    "from": "slider-builder.slider-builder.not-running",
+    "to": "design-studio.studio.not-running"
+  },
+  {
+    "from": "slider-builder.slider-builder.only-an-administrator",
+    "to": "design-studio.studio.only-an-administrator"
+  },
+  {
+    "from": "slider-builder.slider-builder.play-entity",
+    "to": "design-studio.slider.play-entity"
+  },
+  {
+    "from": "slider-builder.slider-builder.redo",
+    "to": "design-studio.studio.redo"
+  },
+  {
+    "from": "slider-builder.slider-builder.redone",
+    "to": "design-studio.studio.redone"
+  },
+  {
+    "from": "slider-builder.slider-builder.save",
+    "to": "design-studio.studio.save"
+  },
+  {
+    "from": "slider-builder.slider-builder.save-as-a-copy",
+    "to": "design-studio.studio.save-as-a-copy"
+  },
+  {
+    "from": "slider-builder.slider-builder.saved",
+    "to": "design-studio.studio.saved"
+  },
+  {
+    "from": "slider-builder.slider-builder.saving",
+    "to": "design-studio.studio.saving"
+  },
+  {
+    "from": "slider-builder.slider-builder.saving-removes-this-drawing",
+    "to": "design-studio.slider.saving-removes-this-drawing"
+  },
+  {
+    "from": "slider-builder.slider-builder.slider",
+    "to": "design-studio.slider.name"
+  },
+  {
+    "from": "slider-builder.slider-builder.slider-builder",
+    "to": "design-studio.studio.design-studio"
+  },
+  {
+    "from": "slider-builder.slider-builder.start-empty",
+    "to": "design-studio.studio.start-empty"
+  },
+  {
+    "from": "slider-builder.slider-builder.track-colour",
+    "to": "design-studio.slider.track-colour"
+  },
+  {
+    "from": "slider-builder.slider-builder.try-again",
+    "to": "design-studio.studio.try-again"
+  },
+  {
+    "from": "slider-builder.slider-builder.undone",
+    "to": "design-studio.studio.undone"
+  },
+  {
+    "from": "slider-builder.slider-builder.vertical",
+    "to": "design-studio.slider.vertical"
+  },
+  {
+    "from": "slider-builder.slider-builder.your-changes-are-not-saved",
+    "to": "design-studio.studio.your-changes-are-not-saved"
   }
 ]

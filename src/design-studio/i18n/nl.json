@@ -1,0 +1,302 @@
+{
+  "design-studio.drawing-field.bad-size": {
+    "text": "De breedte en hoogte van de tekening moeten tussen 1 en 4096 eenheden liggen.",
+    "hash": "39a97db8"
+  },
+  "design-studio.drawing-field.bad-viewbox": {
+    "text": "Deze SVG heeft geen afmetingen. Geef hem een viewBox, of een breedte en hoogte, en probeer het opnieuw.",
+    "hash": "120bdbab"
+  },
+  "design-studio.drawing-field.could-not-open-images": {
+    "text": "De opgeslagen afbeeldingen konden niet worden geopend.",
+    "hash": "e6994ca8"
+  },
+  "design-studio.drawing-field.could-not-read": {
+    "text": "Het bestand kon niet worden gelezen.",
+    "hash": "f60f4735"
+  },
+  "design-studio.drawing-field.empty": {
+    "text": "In deze SVG staat niets om te tekenen.",
+    "hash": "b1adfa6f"
+  },
+  "design-studio.drawing-field.fill": {
+    "text": "Tekening voor de vulling",
+    "hash": "886f59a7"
+  },
+  "design-studio.drawing-field.fill-help": {
+    "text": "De vulling gebruikt dezelfde instelling voor passend maken als de baan.",
+    "hash": "bf947788"
+  },
+  "design-studio.drawing-field.fit": {
+    "text": "Passend maken",
+    "hash": "9f872ed4"
+  },
+  "design-studio.drawing-field.from-images": {
+    "text": "Uit Afbeeldingen",
+    "hash": "8508cccd"
+  },
+  "design-studio.drawing-field.handle": {
+    "text": "Tekening voor het handvat",
+    "hash": "23f89206"
+  },
+  "design-studio.drawing-field.height-px": {
+    "text": "Hoogte (px)",
+    "hash": "a8af39af"
+  },
+  "design-studio.drawing-field.keeps-its-own-colours": {
+    "text": "De tekening houdt haar eigen kleuren.",
+    "hash": "681a75ad"
+  },
+  "design-studio.drawing-field.remove": {
+    "text": "Verwijderen",
+    "hash": "c3812fc4"
+  },
+  "design-studio.drawing-field.removed": {
+    "text": "Verwijderd uit de tekening: {list}",
+    "hash": "464542b6"
+  },
+  "design-studio.drawing-field.removed-and-more": {
+    "text": "Verwijderd uit de tekening: {list} en nog {more, plural, one {# onderdeel} other {# onderdelen}}",
+    "hash": "80b4fd19"
+  },
+  "design-studio.drawing-field.repeat": {
+    "text": "Herhalen",
+    "hash": "b6b7a006"
+  },
+  "design-studio.drawing-field.replace-svg": {
+    "text": "SVG vervangen",
+    "hash": "375a13e0"
+  },
+  "design-studio.drawing-field.size-of-max": {
+    "text": "Alle tekeningen samen: {size} van {max} KiB",
+    "hash": "5c761c33"
+  },
+  "design-studio.drawing-field.stretch": {
+    "text": "Uitrekken",
+    "hash": "a33fbcf8"
+  },
+  "design-studio.drawing-field.text": {
+    "text": "Deze SVG bevat tekst. Zet de tekst om in paden en probeer het opnieuw.",
+    "hash": "ae23f290"
+  },
+  "design-studio.drawing-field.the-drawing": {
+    "text": "De tekening zoals die nu is",
+    "hash": "b3888163"
+  },
+  "design-studio.drawing-field.the-shape-in-the-slider-colour": {
+    "text": "Alleen de vorm van de tekening wordt gebruikt.",
+    "hash": "c8d3a0d0"
+  },
+  "design-studio.drawing-field.too-large": {
+    "text": "Deze tekening is te groot. Alle tekeningen van een schuifregelaar samen mogen {max} KiB zijn.",
+    "hash": "ba28af09"
+  },
+  "design-studio.drawing-field.too-large-together": {
+    "text": "Met deze tekening zou de schuifregelaar meer dan {max} KiB bevatten. Verwijder een andere tekening of kies een eenvoudigere.",
+    "hash": "fcc22944"
+  },
+  "design-studio.drawing-field.track": {
+    "text": "Tekening voor de baan",
+    "hash": "156328ab"
+  },
+  "design-studio.drawing-field.unsafe": {
+    "text": "Deze SVG bevat code die onveilig kan zijn en is daarom niet toegevoegd.",
+    "hash": "f86b2c23"
+  },
+  "design-studio.drawing-field.unusable": {
+    "text": "Dit bestand is geen bruikbare SVG.",
+    "hash": "f97bf5cd"
+  },
+  "design-studio.drawing-field.upload-svg": {
+    "text": "SVG uploaden",
+    "hash": "25be4dcf"
+  },
+  "design-studio.drawing-field.use-slider-colour": {
+    "text": "Kleur van de schuifregelaar gebruiken",
+    "hash": "e738e1b3"
+  },
+  "design-studio.drawing-field.width-px": {
+    "text": "Breedte (px)",
+    "hash": "bad5f0ee"
+  },
+  "design-studio.preview.test-light": {
+    "text": "Testlamp",
+    "hash": "dc35b341"
+  },
+  "design-studio.slider.about-the-preview": {
+    "text": "Dit is een testschuifregelaar: beweeg hem gerust, er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
+    "hash": "e8031434"
+  },
+  "design-studio.slider.contrast-is-not-checked": {
+    "text": "Bij een tekening in eigen kleuren wordt het contrast niet gecontroleerd. Kijk of de schuifregelaar in licht en donker goed te zien is.",
+    "hash": "2bdd6227"
+  },
+  "design-studio.slider.direction": {
+    "text": "Richting",
+    "hash": "9c8a9579"
+  },
+  "design-studio.slider.handle-icon": {
+    "text": "Pictogram op het handvat",
+    "hash": "481b19ec"
+  },
+  "design-studio.slider.horizontal": {
+    "text": "Horizontaal",
+    "hash": "0abba441"
+  },
+  "design-studio.slider.name": {
+    "text": "Schuifregelaar",
+    "hash": "14f34284"
+  },
+  "design-studio.slider.play-entity": {
+    "text": "Entiteit voor afspeelvoorwaarde",
+    "hash": "6e97434e"
+  },
+  "design-studio.slider.saving-removes-this-drawing": {
+    "text": "Bij opslaan wordt deze tekening uit de schuifregelaar verwijderd.",
+    "hash": "6872e8ad"
+  },
+  "design-studio.slider.track-colour": {
+    "text": "Kleur van de baan",
+    "hash": "35fa3b90"
+  },
+  "design-studio.slider.vertical": {
+    "text": "Verticaal",
+    "hash": "727cd3a6"
+  },
+  "design-studio.studio.all-settings-cleared": {
+    "text": "Alle instellingen gewist.",
+    "hash": "4409b725"
+  },
+  "design-studio.studio.close-without-saving": {
+    "text": "Sluiten zonder op te slaan?",
+    "hash": "e30d18d0"
+  },
+  "design-studio.studio.colours": {
+    "text": "Kleuren",
+    "hash": "88f20221"
+  },
+  "design-studio.studio.conflict": {
+    "text": "Dit ontwerp is ergens anders gewijzigd nadat je het opende. Sla dat van jou op als kopie om beide te houden.",
+    "hash": "eed64b15"
+  },
+  "design-studio.studio.could-not-save": {
+    "text": "Het ontwerp kon niet worden opgeslagen. Je werk staat hier nog. Probeer het opnieuw.",
+    "hash": "605a997a"
+  },
+  "design-studio.studio.dark": {
+    "text": "Donker",
+    "hash": "60acc53f"
+  },
+  "design-studio.studio.deleted": {
+    "text": "Dit ontwerp is verwijderd nadat je het opende. Sla dat van jou op als kopie om het te houden.",
+    "hash": "7e54f8e9"
+  },
+  "design-studio.studio.design-studio": {
+    "text": "Ontwerpstudio",
+    "hash": "0ac90a5a"
+  },
+  "design-studio.studio.discard-changes": {
+    "text": "Wijzigingen weggooien",
+    "hash": "f9bfa3dc"
+  },
+  "design-studio.studio.fields-did-not-load": {
+    "text": "De velden voor kleur, pictogram en vorm zijn niet geladen.",
+    "hash": "1ece0c36"
+  },
+  "design-studio.studio.keep-editing": {
+    "text": "Verder bewerken",
+    "hash": "e76fd2ad"
+  },
+  "design-studio.studio.left-out": {
+    "text": "Opgeslagen zonder: {list}. Een opgeslagen ontwerp kan geen sjablonen, geen entiteit van één kaart en geen te lange of ongeldige waarden bevatten.",
+    "hash": "c8566def"
+  },
+  "design-studio.studio.library-full": {
+    "text": "De bibliotheek is vol. Verwijder in een ander tabblad een opgeslagen ontwerp in Magic Card Utils en sla opnieuw op.",
+    "hash": "3753466e"
+  },
+  "design-studio.studio.light": {
+    "text": "Licht",
+    "hash": "dbcd5e7b"
+  },
+  "design-studio.studio.light-or-dark": {
+    "text": "Licht of donker",
+    "hash": "9c259901"
+  },
+  "design-studio.studio.name": {
+    "text": "Naam",
+    "hash": "ccc9466d"
+  },
+  "design-studio.studio.name-copy": {
+    "text": "{name} (kopie)",
+    "hash": "83ad538b"
+  },
+  "design-studio.studio.needs-a-name": {
+    "text": "Geef het ontwerp een naam voordat je het opslaat.",
+    "hash": "89cd0243"
+  },
+  "design-studio.studio.needs-newer-utils": {
+    "text": "Voor het opslaan van ontwerpen is een nieuwere versie van Magic Card Utils nodig.",
+    "hash": "aebdd7f4"
+  },
+  "design-studio.studio.not-accepted": {
+    "text": "Magic Card Utils heeft dit ontwerp niet geaccepteerd. Je werk staat hier nog.",
+    "hash": "b713c2c7"
+  },
+  "design-studio.studio.not-running": {
+    "text": "Magic Card Utils is niet actief. Controleer de integratie en sla opnieuw op.",
+    "hash": "e6bbc14e"
+  },
+  "design-studio.studio.only-an-administrator": {
+    "text": "Alleen een beheerder kan ontwerpen opslaan. Je werk staat hier nog.",
+    "hash": "d2d0295d"
+  },
+  "design-studio.studio.part-did-not-load": {
+    "text": "De instellingen van dit ontwerp zijn niet geladen.",
+    "hash": "40e9157e"
+  },
+  "design-studio.studio.redo": {
+    "text": "Opnieuw",
+    "hash": "74273989"
+  },
+  "design-studio.studio.redone": {
+    "text": "Wijziging opnieuw uitgevoerd.",
+    "hash": "8d4fee79"
+  },
+  "design-studio.studio.save": {
+    "text": "Opslaan",
+    "hash": "1509f561"
+  },
+  "design-studio.studio.save-as-a-copy": {
+    "text": "Opslaan als kopie",
+    "hash": "0ed28074"
+  },
+  "design-studio.studio.saved": {
+    "text": "{name} is opgeslagen.",
+    "hash": "aa161efb"
+  },
+  "design-studio.studio.saving": {
+    "text": "Opslaan…",
+    "hash": "23e39291"
+  },
+  "design-studio.studio.start-empty": {
+    "text": "Leeg beginnen",
+    "hash": "c0adcac6"
+  },
+  "design-studio.studio.try-again": {
+    "text": "Opnieuw proberen",
+    "hash": "d8b8392e"
+  },
+  "design-studio.studio.undone": {
+    "text": "Wijziging ongedaan gemaakt.",
+    "hash": "a31e4ded"
+  },
+  "design-studio.studio.unknown-kind": {
+    "text": "Deze versie van Magic Card kan dit soort ontwerp niet bewerken. Werk Magic Card en Magic Card Utils bij.",
+    "hash": "5907e3a6"
+  },
+  "design-studio.studio.your-changes-are-not-saved": {
+    "text": "Je wijzigingen aan dit ontwerp zijn nog niet opgeslagen.",
+    "hash": "26515236"
+  }
+}

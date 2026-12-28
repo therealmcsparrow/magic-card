@@ -1,7 +1,7 @@
 import { css } from 'lit';
 
-/** The layout of the slider builder. The top bar, buttons and fields come from the shared studio styles. */
-export const sliderBuilderStyles = css`
+/** The layout of the design studio. The top bar, buttons and fields come from the shared studio styles. */
+export const designStudioStyles = css`
   :host {
     position: fixed;
     /* physical sides: inset, inset-inline-start and inset-inline-end came after Chromium 85 */

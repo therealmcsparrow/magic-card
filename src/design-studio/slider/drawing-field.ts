@@ -1,11 +1,11 @@
 import { css, html, nothing, type LitElement, type TemplateResult } from 'lit';
-import { DRAWINGS_MAX_BYTES, DRAWING_HANDLE_PX, type DrawingPart, type SliderDrawing, type SliderDrawings } from '../contracts/slider-drawings';
-import { drawingUrl } from '../slider-look/drawings';
-import { cleanDrawing, type DrawingError } from '../svg-image/clean-drawing';
-import { loadSvgCss } from '../svg-safety/css-loader';
-import { field, switchRow } from '../ui-kit/templates/field';
-import { seg } from '../ui-kit/templates/choice';
-import { locale, t } from './i18n';
+import { DRAWINGS_MAX_BYTES, DRAWING_HANDLE_PX, type DrawingPart, type SliderDrawing, type SliderDrawings } from '../../contracts/slider-drawings';
+import { drawingUrl } from '../../slider-look/drawings';
+import { cleanDrawing, type DrawingError } from '../../svg-image/clean-drawing';
+import { loadSvgCss } from '../../svg-safety/css-loader';
+import { field, switchRow } from '../../ui-kit/templates/field';
+import { seg } from '../../ui-kit/templates/choice';
+import { locale, t } from '../i18n';
 
 // The Drawing group of one slider part: an own SVG from a file or from the image library, and how it is drawn.
 
@@ -24,28 +24,28 @@ const sizeOf = (d: SliderDrawings | undefined, except?: DrawingPart): number =>
 const kib = (bytes: number): string => new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(Math.ceil((bytes / 1024) * 10) / 10);
 
 export const DRAWING_NAMES: Record<DrawingPart, () => string> = {
-  track: () => t('slider-builder.drawing-field.track'),
-  fill: () => t('slider-builder.drawing-field.fill'),
-  handle: () => t('slider-builder.drawing-field.handle'),
+  track: () => t('design-studio.drawing-field.track'),
+  fill: () => t('design-studio.drawing-field.fill'),
+  handle: () => t('design-studio.drawing-field.handle'),
 };
 
 const max = DRAWINGS_MAX_BYTES / 1024;
 function why(e: DrawingError): string {
   switch (e) {
     case 'too_large':
-      return t('slider-builder.drawing-field.too-large', { max });
+      return t('design-studio.drawing-field.too-large', { max });
     case 'bad_size':
-      return t('slider-builder.drawing-field.bad-size');
+      return t('design-studio.drawing-field.bad-size');
     case 'bad_viewbox':
-      return t('slider-builder.drawing-field.bad-viewbox');
+      return t('design-studio.drawing-field.bad-viewbox');
     case 'unsafe_markup':
-      return t('slider-builder.drawing-field.unsafe');
+      return t('design-studio.drawing-field.unsafe');
     case 'empty':
-      return t('slider-builder.drawing-field.empty');
+      return t('design-studio.drawing-field.empty');
     case 'text':
-      return t('slider-builder.drawing-field.text');
+      return t('design-studio.drawing-field.text');
     default:
-      return t('slider-builder.drawing-field.unusable');
+      return t('design-studio.drawing-field.unusable');
   }
 }
 
@@ -104,11 +104,11 @@ export class DrawingFields {
     let problem = failed;
     try {
       const markup = await read();
-      problem = () => t('slider-builder.drawing-field.could-not-read');
+      problem = () => t('design-studio.drawing-field.could-not-read');
       if (markup !== undefined) {
         const r = cleanDrawing(markup, await loadSvgCss());
         if ('error' in r) note = { error: why(r.error) };
-        else if (sizeOf(this._io.drawings(), part) + bytesOf(r.svg) > DRAWINGS_MAX_BYTES) note = { error: t('slider-builder.drawing-field.too-large-together', { max }) };
+        else if (sizeOf(this._io.drawings(), part) + bytesOf(r.svg) > DRAWINGS_MAX_BYTES) note = { error: t('design-studio.drawing-field.too-large-together', { max }) };
         else {
           note = r.removed.length ? { removed: r.removed } : undefined;
           drawing = { ...this._io.drawings()?.[part], svg: r.svg };
@@ -135,7 +135,7 @@ export class DrawingFields {
       this._busy.delete(part);
       this._notes[part] = { error: why('too_large') };
       this._host.requestUpdate();
-    } else void this._take(part, read, () => t('slider-builder.drawing-field.could-not-read'));
+    } else void this._take(part, read, () => t('design-studio.drawing-field.could-not-read'));
     // so the same file can be chosen again
     input.value = '';
   }
@@ -179,21 +179,21 @@ export class DrawingFields {
   private _options(part: DrawingPart, d: Drawing): TemplateResult {
     return html`${switchRow({
       id: `sb-colour-${part}`,
-      label: t('slider-builder.drawing-field.use-slider-colour'),
-      help: d.colour ? t('slider-builder.drawing-field.the-shape-in-the-slider-colour') : t('slider-builder.drawing-field.keeps-its-own-colours'),
+      label: t('design-studio.drawing-field.use-slider-colour'),
+      help: d.colour ? t('design-studio.drawing-field.the-shape-in-the-slider-colour') : t('design-studio.drawing-field.keeps-its-own-colours'),
       checked: d.colour === 'slider',
       onChange: (on) => this._patch(part, { colour: on ? 'slider' : undefined }),
     })}
     ${part === 'track'
       ? html`<div class="field">
-          <div class="field-head"><span class="lbl">${t('slider-builder.drawing-field.fit')}</span></div>
+          <div class="field-head"><span class="lbl">${t('design-studio.drawing-field.fit')}</span></div>
           ${seg({
             role: 'radiogroup',
-            label: t('slider-builder.drawing-field.fit'),
+            label: t('design-studio.drawing-field.fit'),
             full: true,
             items: [
-              { value: 'stretch', label: t('slider-builder.drawing-field.stretch') },
-              { value: 'repeat', label: t('slider-builder.drawing-field.repeat') },
+              { value: 'stretch', label: t('design-studio.drawing-field.stretch') },
+              { value: 'repeat', label: t('design-studio.drawing-field.repeat') },
             ],
             value: d.fit ?? 'stretch',
             onChange: (v) => this._patch(part, { fit: v === 'repeat' ? 'repeat' : undefined }),
@@ -201,7 +201,7 @@ export class DrawingFields {
         </div>`
       : nothing}
     ${part === 'handle'
-      ? html`<div class="two">${this._handleSize('width', t('slider-builder.drawing-field.width-px'), d)}${this._handleSize('height', t('slider-builder.drawing-field.height-px'), d)}</div>`
+      ? html`<div class="two">${this._handleSize('width', t('design-studio.drawing-field.width-px'), d)}${this._handleSize('height', t('design-studio.drawing-field.height-px'), d)}</div>`
       : nothing}`;
   }
 
@@ -212,7 +212,7 @@ export class DrawingFields {
     const list = new Intl.ListFormat(locale(), { type: 'unit' }).format(n.removed.slice(0, NAMED_MAX));
     const more = n.removed.length - NAMED_MAX;
     return html`<p class="help" role="status">
-      ${more > 0 ? t('slider-builder.drawing-field.removed-and-more', { list, more }) : t('slider-builder.drawing-field.removed', { list })}
+      ${more > 0 ? t('design-studio.drawing-field.removed-and-more', { list, more }) : t('design-studio.drawing-field.removed', { list })}
     </p>`;
   }
 
@@ -225,23 +225,23 @@ export class DrawingFields {
     return html`<div class="drawing" data-drawing=${part} role="group" aria-label=${name} aria-busy=${busy ? 'true' : 'false'}>
       <div class="drawing-head">
         <span class="lbl">${name}</span>
-        ${d ? html`<img class="drawing-thumb" src=${drawingUrl(d.svg, false)} alt=${t('slider-builder.drawing-field.the-drawing')} />` : nothing}
+        ${d ? html`<img class="drawing-thumb" src=${drawingUrl(d.svg, false)} alt=${t('design-studio.drawing-field.the-drawing')} />` : nothing}
       </div>
-      ${part === 'fill' && (d || all?.track) ? html`<p class="help">${t('slider-builder.drawing-field.fill-help')}</p>` : nothing}
+      ${part === 'fill' && (d || all?.track) ? html`<p class="help">${t('design-studio.drawing-field.fill-help')}</p>` : nothing}
       <div class="inline">
         <button type="button" class="btn btn-secondary btn-sm" data-role="upload" @click=${(e: Event) => ((e.currentTarget as HTMLElement).nextElementSibling as HTMLInputElement).click()}>
-          ${d ? t('slider-builder.drawing-field.replace-svg') : t('slider-builder.drawing-field.upload-svg')}
+          ${d ? t('design-studio.drawing-field.replace-svg') : t('design-studio.drawing-field.upload-svg')}
         </button>
-        <input type="file" hidden accept=".svg,image/svg+xml" aria-label=${t('slider-builder.drawing-field.upload-svg')} @change=${(e: Event) => this._upload(part, e)} />
+        <input type="file" hidden accept=".svg,image/svg+xml" aria-label=${t('design-studio.drawing-field.upload-svg')} @change=${(e: Event) => this._upload(part, e)} />
         ${pick
-          ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="from-images" @click=${() => void this._take(part, async () => pick(), () => t('slider-builder.drawing-field.could-not-open-images'))}>
-              ${t('slider-builder.drawing-field.from-images')}
+          ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="from-images" @click=${() => void this._take(part, async () => pick(), () => t('design-studio.drawing-field.could-not-open-images'))}>
+              ${t('design-studio.drawing-field.from-images')}
             </button>`
           : nothing}
-        ${d ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="remove" @click=${() => this._remove(part)}>${t('slider-builder.drawing-field.remove')}</button>` : nothing}
+        ${d ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="remove" @click=${() => this._remove(part)}>${t('design-studio.drawing-field.remove')}</button>` : nothing}
       </div>
       ${this._note(part)}
-      ${d ? html`<p class="help">${t('slider-builder.drawing-field.size-of-max', { size: kib(sizeOf(all)), max })}</p>${this._options(part, d)}` : nothing}
+      ${d ? html`<p class="help">${t('design-studio.drawing-field.size-of-max', { size: kib(sizeOf(all)), max })}</p>${this._options(part, d)}` : nothing}
     </div>`;
   }
 }

@@ -1,0 +1,302 @@
+{
+  "design-studio.drawing-field.bad-size": {
+    "text": "The width and height of the drawing must be between 1 and 4096 units.",
+    "hash": "39a97db8"
+  },
+  "design-studio.drawing-field.bad-viewbox": {
+    "text": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
+    "hash": "120bdbab"
+  },
+  "design-studio.drawing-field.could-not-open-images": {
+    "text": "The saved images could not be opened.",
+    "hash": "e6994ca8"
+  },
+  "design-studio.drawing-field.could-not-read": {
+    "text": "The file could not be read.",
+    "hash": "f60f4735"
+  },
+  "design-studio.drawing-field.empty": {
+    "text": "There is nothing to draw in this SVG.",
+    "hash": "b1adfa6f"
+  },
+  "design-studio.drawing-field.fill": {
+    "text": "Fill drawing",
+    "hash": "886f59a7"
+  },
+  "design-studio.drawing-field.fill-help": {
+    "text": "The fill uses the same fit as the track.",
+    "hash": "bf947788"
+  },
+  "design-studio.drawing-field.fit": {
+    "text": "Fit",
+    "hash": "9f872ed4"
+  },
+  "design-studio.drawing-field.from-images": {
+    "text": "From Images",
+    "hash": "8508cccd"
+  },
+  "design-studio.drawing-field.handle": {
+    "text": "Handle drawing",
+    "hash": "23f89206"
+  },
+  "design-studio.drawing-field.height-px": {
+    "text": "Height (px)",
+    "hash": "a8af39af"
+  },
+  "design-studio.drawing-field.keeps-its-own-colours": {
+    "text": "The drawing keeps its own colors.",
+    "hash": "681a75ad"
+  },
+  "design-studio.drawing-field.remove": {
+    "text": "Remove",
+    "hash": "c3812fc4"
+  },
+  "design-studio.drawing-field.removed": {
+    "text": "Removed from the drawing: {list}",
+    "hash": "464542b6"
+  },
+  "design-studio.drawing-field.removed-and-more": {
+    "text": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
+    "hash": "80b4fd19"
+  },
+  "design-studio.drawing-field.repeat": {
+    "text": "Repeat",
+    "hash": "b6b7a006"
+  },
+  "design-studio.drawing-field.replace-svg": {
+    "text": "Replace SVG",
+    "hash": "375a13e0"
+  },
+  "design-studio.drawing-field.size-of-max": {
+    "text": "All drawings together: {size} of {max} KiB",
+    "hash": "5c761c33"
+  },
+  "design-studio.drawing-field.stretch": {
+    "text": "Stretch",
+    "hash": "a33fbcf8"
+  },
+  "design-studio.drawing-field.text": {
+    "text": "This SVG contains text. Convert the text to paths and try again.",
+    "hash": "ae23f290"
+  },
+  "design-studio.drawing-field.the-drawing": {
+    "text": "The drawing as it is now",
+    "hash": "b3888163"
+  },
+  "design-studio.drawing-field.the-shape-in-the-slider-colour": {
+    "text": "Only the shape of the drawing is used.",
+    "hash": "c8d3a0d0"
+  },
+  "design-studio.drawing-field.too-large": {
+    "text": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
+    "hash": "ba28af09"
+  },
+  "design-studio.drawing-field.too-large-together": {
+    "text": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
+    "hash": "fcc22944"
+  },
+  "design-studio.drawing-field.track": {
+    "text": "Track drawing",
+    "hash": "156328ab"
+  },
+  "design-studio.drawing-field.unsafe": {
+    "text": "This SVG contains code that could be unsafe, so it was not added.",
+    "hash": "f86b2c23"
+  },
+  "design-studio.drawing-field.unusable": {
+    "text": "This file is not an SVG that can be used.",
+    "hash": "f97bf5cd"
+  },
+  "design-studio.drawing-field.upload-svg": {
+    "text": "Upload SVG",
+    "hash": "25be4dcf"
+  },
+  "design-studio.drawing-field.use-slider-colour": {
+    "text": "Use slider color",
+    "hash": "e738e1b3"
+  },
+  "design-studio.drawing-field.width-px": {
+    "text": "Width (px)",
+    "hash": "bad5f0ee"
+  },
+  "design-studio.preview.test-light": {
+    "text": "Test light",
+    "hash": "dc35b341"
+  },
+  "design-studio.slider.about-the-preview": {
+    "text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colors.",
+    "hash": "e8031434"
+  },
+  "design-studio.slider.contrast-is-not-checked": {
+    "text": "Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.",
+    "hash": "2bdd6227"
+  },
+  "design-studio.slider.direction": {
+    "text": "Direction",
+    "hash": "9c8a9579"
+  },
+  "design-studio.slider.handle-icon": {
+    "text": "Handle icon",
+    "hash": "481b19ec"
+  },
+  "design-studio.slider.horizontal": {
+    "text": "Horizontal",
+    "hash": "0abba441"
+  },
+  "design-studio.slider.name": {
+    "text": "Slider",
+    "hash": "14f34284"
+  },
+  "design-studio.slider.play-entity": {
+    "text": "Entity for play condition",
+    "hash": "6e97434e"
+  },
+  "design-studio.slider.saving-removes-this-drawing": {
+    "text": "Saving removes this drawing from the slider.",
+    "hash": "6872e8ad"
+  },
+  "design-studio.slider.track-colour": {
+    "text": "Track color",
+    "hash": "35fa3b90"
+  },
+  "design-studio.slider.vertical": {
+    "text": "Vertical",
+    "hash": "727cd3a6"
+  },
+  "design-studio.studio.all-settings-cleared": {
+    "text": "All settings cleared.",
+    "hash": "4409b725"
+  },
+  "design-studio.studio.close-without-saving": {
+    "text": "Close without saving?",
+    "hash": "e30d18d0"
+  },
+  "design-studio.studio.colours": {
+    "text": "Colors",
+    "hash": "88f20221"
+  },
+  "design-studio.studio.conflict": {
+    "text": "This design was changed somewhere else after you opened it. Save yours as a copy to keep both.",
+    "hash": "eed64b15"
+  },
+  "design-studio.studio.could-not-save": {
+    "text": "The design could not be saved. Your work is still here. Try again.",
+    "hash": "605a997a"
+  },
+  "design-studio.studio.dark": {
+    "text": "Dark",
+    "hash": "60acc53f"
+  },
+  "design-studio.studio.deleted": {
+    "text": "This design was deleted after you opened it. Save yours as a copy to keep it.",
+    "hash": "7e54f8e9"
+  },
+  "design-studio.studio.design-studio": {
+    "text": "Design studio",
+    "hash": "0ac90a5a"
+  },
+  "design-studio.studio.discard-changes": {
+    "text": "Discard changes",
+    "hash": "f9bfa3dc"
+  },
+  "design-studio.studio.fields-did-not-load": {
+    "text": "The color, icon and shape fields did not load.",
+    "hash": "1ece0c36"
+  },
+  "design-studio.studio.keep-editing": {
+    "text": "Keep editing",
+    "hash": "e76fd2ad"
+  },
+  "design-studio.studio.left-out": {
+    "text": "Saved without: {list}. A saved design cannot hold templates, the entity of one card, or values that are too long or not valid.",
+    "hash": "c8566def"
+  },
+  "design-studio.studio.library-full": {
+    "text": "The library is full. Delete a saved design in Magic Card Utils in another tab, then save again.",
+    "hash": "3753466e"
+  },
+  "design-studio.studio.light": {
+    "text": "Light",
+    "hash": "dbcd5e7b"
+  },
+  "design-studio.studio.light-or-dark": {
+    "text": "Light or dark",
+    "hash": "9c259901"
+  },
+  "design-studio.studio.name": {
+    "text": "Design name",
+    "hash": "ccc9466d"
+  },
+  "design-studio.studio.name-copy": {
+    "text": "{name} (copy)",
+    "hash": "83ad538b"
+  },
+  "design-studio.studio.needs-a-name": {
+    "text": "Give the design a name before you save it.",
+    "hash": "89cd0243"
+  },
+  "design-studio.studio.needs-newer-utils": {
+    "text": "Saving designs needs a newer version of Magic Card Utils.",
+    "hash": "aebdd7f4"
+  },
+  "design-studio.studio.not-accepted": {
+    "text": "Magic Card Utils did not accept this design. Your work is still here.",
+    "hash": "b713c2c7"
+  },
+  "design-studio.studio.not-running": {
+    "text": "Magic Card Utils is not running. Check the integration, then save again.",
+    "hash": "e6bbc14e"
+  },
+  "design-studio.studio.only-an-administrator": {
+    "text": "Only an administrator can save designs. Your work is still here.",
+    "hash": "d2d0295d"
+  },
+  "design-studio.studio.part-did-not-load": {
+    "text": "The settings of this design did not load.",
+    "hash": "40e9157e"
+  },
+  "design-studio.studio.redo": {
+    "text": "Redo",
+    "hash": "74273989"
+  },
+  "design-studio.studio.redone": {
+    "text": "Change made again.",
+    "hash": "8d4fee79"
+  },
+  "design-studio.studio.save": {
+    "text": "Save",
+    "hash": "1509f561"
+  },
+  "design-studio.studio.save-as-a-copy": {
+    "text": "Save as a copy",
+    "hash": "0ed28074"
+  },
+  "design-studio.studio.saved": {
+    "text": "{name} is saved.",
+    "hash": "aa161efb"
+  },
+  "design-studio.studio.saving": {
+    "text": "Saving…",
+    "hash": "23e39291"
+  },
+  "design-studio.studio.start-empty": {
+    "text": "Start empty",
+    "hash": "c0adcac6"
+  },
+  "design-studio.studio.try-again": {
+    "text": "Try again",
+    "hash": "d8b8392e"
+  },
+  "design-studio.studio.undone": {
+    "text": "Change undone.",
+    "hash": "a31e4ded"
+  },
+  "design-studio.studio.unknown-kind": {
+    "text": "This version of Magic Card cannot edit this kind of design. Update Magic Card and Magic Card Utils.",
+    "hash": "5907e3a6"
+  },
+  "design-studio.studio.your-changes-are-not-saved": {
+    "text": "Your changes to this design are not saved yet.",
+    "hash": "26515236"
+  }
+}

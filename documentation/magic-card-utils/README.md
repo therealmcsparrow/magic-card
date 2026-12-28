@@ -9,7 +9,7 @@ Install it from the [Magic Card Utils repository](https://github.com/therealmcsp
 The panel has six tabs:
 
 -   **Templates**: saved card templates. See [Templates](../editor/templates.md).
--   **Library**: your saved icons, shapes, sliders, animations and theme presets. New icon, New shape and New slider open the editors. For sliders, see the [slider builder](../slider-builder/README.md). Edit opens a saved item.
+-   **Library**: your saved icons, shapes, sliders, animations and theme presets. New icon, New shape and New slider open the editors. For sliders, see the [slider builder](../design-studio/README.md). Edit opens a saved item.
 -   **Animations**: your own animations, in the [animation studio](../animation-studio/README.md).
 -   **Themes**: the [theme editor](../themes/README.md) and your theme presets.
 -   **Icons**: your saved icons, with New icon, Edit, Rename, Delete and Export. New icon opens the [SVG editor](../svg-editor/README.md) without a card.

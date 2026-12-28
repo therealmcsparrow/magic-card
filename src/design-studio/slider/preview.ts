@@ -1,24 +1,24 @@
 import { LitElement, css, html, nothing, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
-import { ENTITY_PAINT_KEYS } from '../contracts/entity-colour';
-import { hasSliderLook } from '../contracts/slider-look.needs';
-import { animationStyles } from '../css/animations';
-import { controlsViewStyles } from '../css/controls-styles';
-import { mcVariables } from '../css/tokens';
-import { withRenderContext, type RenderContext } from '../services/render-context';
-import { sliderLookView } from '../slider-look/view';
-import type { HomeAssistant, SliderModuleConfig } from '../types';
-import { entityPaint, paintKeys } from '../utils/entity-color';
-import { formatControlValue, numericControl } from '../utils/entity-control';
-import { safeColor } from '../utils/safe-css';
-import { renderTrack } from '../utils/slider-track';
-import { t } from './i18n';
+import { ENTITY_PAINT_KEYS } from '../../contracts/entity-colour';
+import { hasSliderLook } from '../../contracts/slider-look.needs';
+import { animationStyles } from '../../css/animations';
+import { controlsViewStyles } from '../../css/controls-styles';
+import { mcVariables } from '../../css/tokens';
+import { withRenderContext, type RenderContext } from '../../services/render-context';
+import { sliderLookView } from '../../slider-look/view';
+import type { HomeAssistant, SliderModuleConfig } from '../../types';
+import { entityPaint, paintKeys } from '../../utils/entity-color';
+import { formatControlValue, numericControl } from '../../utils/entity-control';
+import { safeColor } from '../../utils/safe-css';
+import { renderTrack } from '../../utils/slider-track';
+import { t } from '../i18n';
 
 // The slider as a card draws it, on a light that does not exist: moving it only changes the test value kept here.
 
-export const SLIDER_BUILDER_PREVIEW_TAG = 'mc-slider-builder-preview';
+export const SLIDER_PREVIEW_TAG = 'mc-design-slider-preview';
 /** The made-up light. A light, because it has a colour the slider can follow. */
-export const TEST_ENTITY = 'light.magic_card_slider_builder';
+export const TEST_ENTITY = 'light.magic_card_design_studio';
 const START_PCT = 60;
 
 type ServiceData = { brightness_pct?: number };
@@ -35,7 +35,7 @@ export function testHass(real: unknown, pct: number, set: (pct: number) => void 
         entity_id: TEST_ENTITY,
         state: on ? 'on' : 'off',
         attributes: {
-          friendly_name: t('slider-builder.preview.test-light'),
+          friendly_name: t('design-studio.preview.test-light'),
           supported_color_modes: ['rgb'],
           color_mode: on ? 'rgb' : undefined,
           brightness: on ? Math.round((pct / 100) * 255) : undefined,
@@ -47,7 +47,7 @@ export function testHass(real: unknown, pct: number, set: (pct: number) => void 
   } as unknown as HomeAssistant;
 }
 
-export class SliderBuilderPreview extends LitElement {
+export class SliderPreview extends LitElement {
   static styles = [
     mcVariables,
     controlsViewStyles,
@@ -129,7 +129,7 @@ export class SliderBuilderPreview extends LitElement {
   private readonly _context: RenderContext = {
     template: () => ({}) as ReturnType<RenderContext['template']>,
     requestUpdate: () => this.requestUpdate(),
-    instance: 'slider-builder',
+    instance: 'design-studio',
   } as RenderContext;
 
   /** The plain slider, for a config without a look. */
@@ -145,7 +145,7 @@ export class SliderBuilderPreview extends LitElement {
         max: 100,
         step: 1,
         vertical: this.vertical,
-        label: t('slider-builder.preview.test-light'),
+        label: t('design-studio.preview.test-light'),
         valueText: text,
         style: `--mc-slider-color: ${safeColor(c.slider_color) || 'var(--primary-color)'};${track ? ` --mc-slider-background: ${track};` : ''}`,
         onCommit: (v) => (this._pct = v),
@@ -156,7 +156,7 @@ export class SliderBuilderPreview extends LitElement {
 
   protected render(): TemplateResult {
     const hass = testHass(this.hass, this._pct, (pct) => (this._pct = pct));
-    const config = { ...this.config, id: 'slider-builder', type: 'slider', entity: TEST_ENTITY, direction: this.vertical ? 'vertical' : 'horizontal' } as SliderModuleConfig;
+    const config = { ...this.config, id: 'design-studio', type: 'slider', entity: TEST_ENTITY, direction: this.vertical ? 'vertical' : 'horizontal' } as SliderModuleConfig;
     const c = paintKeys(config, ENTITY_PAINT_KEYS, (v) => entityPaint(v, hass.states[TEST_ENTITY]));
     return html`<div class="slot">${withRenderContext(this._context, () => (hasSliderLook(config) ? sliderLookView.renderPreview(c, hass) : this._plain(c, hass)))}</div>`;
   }

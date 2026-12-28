@@ -177,6 +177,25 @@ export interface SliderSummary extends Omit<SavedSlider, 'drawings'> {
   parts: DrawingPart[];
 }
 
+/** The modules whose look is saved as a design. A slider has a store of its own. */
+export type SavedDesignModule = 'button' | 'gauge';
+
+/** A saved look of a button or gauge: only settings of BUTTON_VALUE_KEYS or GAUGE_VALUE_KEYS, without the entity, actions or range of a card. */
+export interface SavedDesignInput {
+  id?: string;
+  name: string;
+  author?: string;
+  description?: string;
+  module: SavedDesignModule;
+  values: Record<string, unknown>;
+}
+
+export interface SavedDesign extends SavedDesignInput {
+  id: string;
+  created_at: string;
+  updated_at: string;
+}
+
 export type LibraryKind = 'icons' | 'shapes' | 'theme_presets' | 'sliders';
 
 export type LibraryEvent =

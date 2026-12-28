@@ -16,6 +16,7 @@ const REGISTERED_IMPORT_SITES = [
   'src/anim-studio/icon-library-loader.ts',
   'src/anim-studio/preset-catalogue-loader.ts',
   'src/anim-studio/pseudo-toggle.ts',
+  'src/design-studio/loader.ts',
   'src/editor/components/icon-animator/loader.ts',
   'src/editor/components/preset-catalogue-loader.ts',
   'src/editor/custom/icon-host.ts',

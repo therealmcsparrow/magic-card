@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Magic Card slider builder harness</title>
+<title>Magic Card design studio harness</title>
 <style>
   :root { --primary-color:#03a9f4; --primary-background-color:#fafafa; --card-background-color:#fff;
     --secondary-background-color:#f2f3f5; --primary-text-color:#212121; --secondary-text-color:#5f6368;
@@ -19,7 +19,7 @@
 <body>
   <script src="./shims.js"></script>
   <script type="module" src="../.harness-build/magic-card.js"></script>
-  <script type="module" src="../.harness-build/utils/magic-card-slider-builder.js"></script>
+  <script type="module" src="../.harness-build/utils/magic-card-design-studio.js"></script>
   <!-- ?theme=dark, ?dir=rtl, ?lang=nl; window.library holds the saved sliders, window.failNext = 'conflict' refuses the next save -->
   <script type="module">
     const q = new URLSearchParams(location.search);
@@ -30,10 +30,10 @@
     window.library = [];
     window.events = [];
     window.image = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f60"/></svg>';
-    const el = document.createElement('magic-card-slider-builder');
+    const el = document.createElement('magic-card-design-studio');
     el.hass = { language, locale: { language }, states: {}, themes: { darkMode: q.get('theme') === 'dark' }, user: { is_admin: true } };
     el.backend = {
-      async save(input, base) {
+      async save(module, input, base) {
         const code = window.failNext;
         window.failNext = undefined;
         const old = window.library.find((s) => s.id === input.id);
@@ -45,8 +45,9 @@
       },
       async pickImage() { return window.image; },
     };
-    for (const type of ['mc-slider-saved', 'mc-slider-close']) el.addEventListener(type, (e) => window.events.push([type, e.detail]));
-    el.addEventListener('mc-slider-close', () => el.remove());
+    for (const type of ['mc-design-saved', 'mc-design-close']) el.addEventListener(type, (e) => window.events.push([type, e.detail]));
+    el.addEventListener('mc-design-close', () => el.remove());
+    el.module = q.get('module') ?? 'slider';
     document.body.append(el);
   </script>
 </body>

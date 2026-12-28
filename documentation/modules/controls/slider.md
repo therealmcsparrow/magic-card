@@ -83,7 +83,7 @@ On a card linked to a template, a setting that differs from the template has a *
 
 ### My sliders
 
-My sliders lists the sliders you saved in the [slider builder](../../slider-builder/README.md) of Magic Card Utils. The list follows the library: a slider that you save there appears here, and one that you delete there disappears. It is not there when nothing is saved, or without a Magic Card Utils version with saved sliders.
+My sliders lists the sliders you saved in the [slider builder](../../design-studio/README.md) of Magic Card Utils. The list follows the library: a slider that you save there appears here, and one that you delete there disappears. It is not there when nothing is saved, or without a Magic Card Utils version with saved sliders.
 
 Picking one replaces the look keys with a copy of the saved ones, including its drawings, so the card does not need Magic Card Utils to show them. Slider colour, Track colour and the entity colour of the card stay. Where the card has none, it takes the saved colour. The notice says when the card kept colours that differ from the saved ones. A saved drawing that cannot be used is left out, and a warning names it.
 
@@ -217,7 +217,7 @@ The track and fill are clipped to the shape. The handle stays on the track and i
 - On tap does not work here, because a tap sets the slider. Your own animations (`custom:`) and the other animation presets do not work either. The slider leaves out an entry with one of those.
 - The gaps of a segmented track stay empty.
 - The animations stop while the slider is off screen or while the card is paused, and they are not shown when the device asks for [reduced motion](#errors-and-reduced-motion).
-- A slider you save in the [slider builder](../../slider-builder/README.md) keeps its animations, but not the Entity for play condition.
+- A slider you save in the [slider builder](../../design-studio/README.md) keeps its animations, but not the Entity for play condition.
 
 ### Drawings
 
