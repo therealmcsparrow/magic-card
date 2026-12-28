@@ -388,6 +388,11 @@
       "raw": 6144,
       "ceiling": 6144,
       "note": "The looks per state of a button and the result of a tap, loaded when a card uses them. 6 KiB, measured 5,353 + 5 %, rounded up to 1 KiB."
+    },
+    "magic-card-parts.js": {
+      "raw": 24576,
+      "ceiling": 24576,
+      "note": "Moved and styled parts and own layers of a button, gauge or slider, loaded when a card uses them. Provisional: the contract ceiling (lazy-module LAZY_CHUNK_CEILINGS), not yet measured; set it to measured + 5 %, rounded up to 1 KiB."
     }
   },
   "approved_raises": [

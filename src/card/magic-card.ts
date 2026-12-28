@@ -95,6 +95,9 @@ import { defineBgStack } from '../layers/stack/mc-bg-stack';
 import type { CardPause } from './card-pause';
 import { buttonStatesIfLoaded } from './button-states-seam';
 import type { ButtonStates } from '../button-states/run';
+import { partsIfLoaded } from './parts-seam';
+import type { Parts } from '../parts';
+import { wantsParts } from '../contracts/parts.needs';
 import { pauseIfLoaded } from './pause-seam';
 import type { StatusController } from '../contracts/card-status';
 import { statusIfLoaded } from './status-seam';
@@ -397,6 +400,7 @@ export class MagicCard extends LitElement {
   private _pauseWait = false;
   /** The looks per state and tap signs of the card's buttons; made once a button uses them and the chunk is there. */
   private _buttons?: ButtonStates;
+  private _parts?: Parts;
   private _pauseReady = (): void => {
     if (this.isConnected) this.requestUpdate();
   };
@@ -1503,6 +1507,11 @@ export class MagicCard extends LitElement {
     if (looks && !this._buttons) lazyChunks['button-states'].whenReady(this._chunkReady);
     const states = looks && this._buttons?.view(b, path);
     if (states) mod = states.mod;
+    // moved parts and own layers, likewise
+    const wants = wantsParts(mod);
+    if (wants) this._parts ??= partsIfLoaded()?.api.create();
+    if (wants && !this._parts) lazyChunks.parts.whenReady(this._chunkReady);
+    const parts = wants ? this._parts?.view(mod, path, this.hass) : undefined;
     const design = resolveConditionalDesign(mod.design as DesignConfig, this.hass, mod.entity);
     const stateObj = mod.entity ? this.hass?.states[mod.entity] : undefined;
     const anim = this._resolveAnim(design, stateObj, { spinIcon: mod.type === 'icon' });
@@ -1565,6 +1574,7 @@ export class MagicCard extends LitElement {
         data-mc-run=${anim?.run ?? nothing} data-mc-v2=${v2Index ?? nothing}
         data-mc-anim-fx=${anim?.fx.length ? '' : nothing}
         data-mc-button=${(states && states.mark) || nothing}
+        data-mc-parts=${parts?.mark ?? nothing}
         data-mc-flash=${animFlashes(anim) ? '' : nothing}
         data-mc-border-fx=${border ? '' : nothing}
         data-mc-ring=${ring ? '' : nothing}
@@ -1579,7 +1589,7 @@ export class MagicCard extends LitElement {
         @contextmenu=${hasActions ? (e: Event) => e.preventDefault() : nothing}
         @keydown=${hasActions ? (e: KeyboardEvent) => this._onKeyDown(e, acting) : nothing}
       >
-        ${media}${renderValueBg(valueBg, this.hass)}${renderAnimFx(anim, shape, mod.id, this._dark, this._seasonalBudget)}${renderBorderFx(border)}${renderShape(shape, stroke, edge)}${renderRing(ring, shape)}
+        ${media}${renderValueBg(valueBg, this.hass)}${renderAnimFx(anim, shape, mod.id, this._dark, this._seasonalBudget)}${renderBorderFx(border)}${renderShape(shape, stroke, edge)}${renderRing(ring, shape)}${parts?.content ?? nothing}
       </div>
     `, layer ? undefined : shadow || (states && states.shadow) || undefined);
   }

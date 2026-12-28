@@ -68,6 +68,8 @@ export const lazyChunks: Record<LazyChunkName, LazyChunkControl> = {
   templates: lazyChunk('templates', () => import(/* webpackChunkName: "templates" */ '../services/templates-chunk')),
   // a button's look per state and its busy, done and failed signs; the card reads it through src/card/button-states-seam.ts
   'button-states': lazyChunk('button-states', () => import(/* webpackChunkName: "button-states" */ '../button-states')),
+  // moved and styled parts and own layers of a button, gauge or slider; the card reads it through src/card/parts-seam.ts
+  parts: lazyChunk('parts', () => import(/* webpackChunkName: "parts" */ '../parts')),
 };
 
 /**

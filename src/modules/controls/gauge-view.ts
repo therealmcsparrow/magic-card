@@ -128,6 +128,12 @@ export class GaugeView implements ModuleView {
   }
 }
 
+/** True when the unit is moved, sized, turned or given a shadow apart from the value. */
+const hasOwnPlace = (parts: unknown): boolean => {
+  const u = (parts as { unit?: Record<string, unknown> } | undefined)?.unit;
+  return !!u && ['x', 'y', 'scale', 'rotate', 'shadow'].some((k) => u[k] !== undefined);
+};
+
 /** The drawing of a gauge; with `controls` it is a dial the user can turn. */
 export function drawGauge(c: GaugeModuleConfig, hass: HomeAssistant | undefined, reading: GaugeReading, controls?: GaugeControls): TemplateResult {
   const { num, valueText, unit, min, max } = reading;
@@ -161,12 +167,14 @@ export function drawGauge(c: GaugeModuleConfig, hass: HomeAssistant | undefined,
     return `M ${x1} ${y1} A ${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${x2} ${y2}`;
   };
   const end = arc.a0 + Math.min((pct / 100) * arc.sweep, full ? 359.99 : arc.sweep);
+  // the name of a drawn element for the parts of the config; a gauge without them carries none
+  const look = (name: string) => (c.parts ? name : nothing);
   const trackShape = (stroke: string, opacity?: number, part = false): TemplateResult =>
     full
-      ? svg`<circle data-mc-part=${part ? 'background' : nothing} cx=${cx} cy=${cy} r=${r} fill="none" stroke=${stroke} stroke-opacity=${opacity ?? nothing} stroke-width=${thick} />`
-      : svg`<path data-mc-part=${part ? 'background' : nothing} d=${path(arc.a0, arc.a0 + arc.sweep)} fill="none" stroke=${stroke} stroke-opacity=${opacity ?? nothing} stroke-width=${thick} stroke-linecap=${arc.round ? 'round' : nothing} />`;
-  const valueShape = (stroke: string, cap: string | typeof nothing = 'round'): SvgPart =>
-    pct > 0 ? svg`<path d=${path(arc.a0, end)} fill="none" stroke=${stroke} stroke-width=${thick} stroke-linecap=${cap} />` : nothing;
+      ? svg`<circle data-mc-part=${part ? 'background' : nothing} data-mc-look=${part ? look('arc') : nothing} cx=${cx} cy=${cy} r=${r} fill="none" stroke=${stroke} stroke-opacity=${opacity ?? nothing} stroke-width=${thick} />`
+      : svg`<path data-mc-part=${part ? 'background' : nothing} data-mc-look=${part ? look('arc') : nothing} d=${path(arc.a0, arc.a0 + arc.sweep)} fill="none" stroke=${stroke} stroke-opacity=${opacity ?? nothing} stroke-width=${thick} stroke-linecap=${arc.round ? 'round' : nothing} />`;
+  const valueShape = (stroke: string, cap: string | typeof nothing = 'round', part = true): SvgPart =>
+    pct > 0 ? svg`<path data-mc-look=${part ? look('arc') : nothing} d=${path(arc.a0, end)} fill="none" stroke=${stroke} stroke-width=${thick} stroke-linecap=${cap} />` : nothing;
 
   // Colour ranges drawn along the arc: faint on the track, full up to the value (one mask does both).
   const mode = c.range_style === 'segments' || c.range_style === 'gradient' ? c.range_style : '';
@@ -180,13 +188,13 @@ export function drawGauge(c: GaugeModuleConfig, hass: HomeAssistant | undefined,
     const [sx, sy] = point(arc.a0);
     arcs = svg`
       ${trackShape(track, undefined, true)}
-      ${gaps && !unavailable && pct > 0 ? svg`${valueShape(color, nothing)}${arc.round ? svg`<circle cx=${sx} cy=${sy} r=${thick / 2} fill=${color} />` : nothing}` : nothing}
+      ${gaps && !unavailable && pct > 0 ? svg`${valueShape(color, nothing)}${arc.round ? svg`<circle data-mc-look=${look('arc')} cx=${sx} cy=${sy} r=${thick / 2} fill=${color} />` : nothing}` : nothing}
       <mask id=${maskId} maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140">
         ${trackShape('#fff', 0.3)}
-        ${unavailable ? nothing : valueShape('#fff', nothing)}
+        ${unavailable ? nothing : valueShape('#fff', nothing, false)}
         ${arc.round && pct > 0 && !unavailable ? svg`<circle cx=${sx} cy=${sy} r=${thick / 2} fill="#fff" />` : nothing}
       </mask>
-      <g mask="url(#${maskId})">
+      <g data-mc-look=${look('ranges')} mask="url(#${maskId})">
         ${slices.map(
           (s, i) => svg`<path
             d=${path(arc.a0 + s.from * arc.sweep - (i ? 0 : cap), Math.min(arc.a0 + s.to * arc.sweep + (i === slices.length - 1 ? cap : 0.6), arc.a0 + (full ? 359.99 : arc.sweep + cap + 0.6)))}
@@ -206,7 +214,7 @@ export function drawGauge(c: GaugeModuleConfig, hass: HomeAssistant | undefined,
 
   const ticks = Math.round(clamp(c.ticks, 0, 40, 0));
   const tickMarks = ticks
-    ? svg`<g stroke="currentColor" stroke-opacity="0.5" stroke-width="1">
+    ? svg`<g data-mc-look=${look('ticks')} stroke="currentColor" stroke-opacity="0.5" stroke-width="1">
         ${Array.from({ length: full ? ticks : ticks + 1 }, (_, i) => {
           const a = arc.a0 + (arc.sweep * i) / ticks;
           const [x1, y1] = point(a, r - thick / 2 - 2);
@@ -221,15 +229,15 @@ export function drawGauge(c: GaugeModuleConfig, hass: HomeAssistant | undefined,
   if (needleOn) {
     const [x, y] = point(end, dot ? r : arc.hand);
     if (dot) {
-      needle = svg`<circle cx=${x} cy=${y} r=${thick / 2 + 2} fill=${needleColor} stroke="var(--card-background-color, #fff)" stroke-width="1.5" />`;
+      needle = svg`<circle data-mc-look=${look('needle')} cx=${x} cy=${y} r=${thick / 2 + 2} fill=${needleColor} stroke="var(--card-background-color, #fff)" stroke-width="1.5" />`;
     } else if (c.needle_style === 'pointer') {
       const [ax, ay] = point(end + 90, 3);
       const [bx, by] = point(end - 90, 3);
-      needle = svg`<polygon points="${ax},${ay} ${x},${y} ${bx},${by}" fill=${needleColor} />
-        <circle cx=${cx} cy=${cy} r="4" fill=${needleColor} />`;
+      needle = svg`<polygon data-mc-look=${look('needle')} points="${ax},${ay} ${x},${y} ${bx},${by}" fill=${needleColor} />
+        <circle data-mc-look=${look('needle')} cx=${cx} cy=${cy} r="4" fill=${needleColor} />`;
     } else {
-      needle = svg`<line x1=${cx} y1=${cy} x2=${x} y2=${y} stroke=${needleColor} stroke-width="2" stroke-linecap="round" />
-        <circle cx=${cx} cy=${cy} r="3" fill=${needleColor} />`;
+      needle = svg`<line data-mc-look=${look('needle')} x1=${cx} y1=${cy} x2=${x} y2=${y} stroke=${needleColor} stroke-width="2" stroke-linecap="round" />
+        <circle data-mc-look=${look('needle')} cx=${cx} cy=${cy} r="3" fill=${needleColor} />`;
     }
   }
 
@@ -239,15 +247,24 @@ export function drawGauge(c: GaugeModuleConfig, hass: HomeAssistant | undefined,
   const font = clamp(c.value_size, 6, 40, arc.font);
   const textSize = unavailable ? Math.min(font, 10) : font;
   const ty = hand ? (half ? 75 : full ? 74 : 84) : r2(half ? cy + thick / 2 : cy + textSize * 0.355);
-  const text = svg`
-    <text class="mc-gauge-text" data-mc-part="state" x="50" y=${ty} text-anchor="middle" font-size=${textSize} font-weight="600" fill=${c.value_range_color && !unavailable ? color : 'currentColor'}>
-      ${valueText}${unit ? svg`<tspan class="mc-gauge-unit" font-size=${Math.round(font * 0.55)} font-weight="400" dx="1">${unit}</tspan>` : nothing}
+  const fill = c.value_range_color && !unavailable ? color : 'currentColor';
+  const words = (show: string | typeof nothing = nothing) => svg`${valueText}${unit ? svg`<tspan class="mc-gauge-unit" visibility=${show} font-size=${Math.round(font * 0.55)} font-weight="400" dx="1">${unit}</tspan>` : nothing}`;
+  // A piece of a text cannot be moved: a unit with a place, size, turn or shadow of its own is a second copy of the same
+  // text that shows only the unit, so it starts exactly where it stood.
+  const text = unit && hasOwnPlace(c.parts)
+    ? svg`<g class="mc-gauge-text" data-mc-part="state" text-anchor="middle" font-size=${textSize} font-weight="600" fill=${fill}>
+        <text class="mc-gauge-digits" x="50" y=${ty}>${words('hidden')}</text>
+        <text class="mc-gauge-unit-own" aria-hidden="true" visibility="hidden" x="50" y=${ty}>${words('visible')}</text>
+      </g>`
+    : svg`
+    <text class="mc-gauge-text" data-mc-part="state" x="50" y=${ty} text-anchor="middle" font-size=${textSize} font-weight="600" fill=${fill}>
+      ${words()}
     </text>`;
 
   // Min and max at the ends of the arc; a full circle has no ends to label.
   const ends = !full && (c.show_min_max ?? half);
   const endLabel = (x: number, y: number, value: number) =>
-    svg`<text x=${x} y=${y} text-anchor="middle" font-size="8" fill="currentColor" opacity="0.6">${value}</text>`;
+    svg`<text data-mc-look=${look('limits')} x=${x} y=${y} text-anchor="middle" font-size="8" fill="currentColor" opacity="0.6">${value}</text>`;
   const labelY = r2(point(arc.a0)[1] + thick / 2 + 9);
   const endLabels = !ends
     ? nothing
@@ -271,7 +288,7 @@ export function drawGauge(c: GaugeModuleConfig, hass: HomeAssistant | undefined,
       aria-valuetext=${controls ? `${valueText}${unit ? ` ${unit}` : ''}` : label}
       @keydown=${controls ? controls.key : nothing}
     >
-      <svg data-mc-flow-end viewBox="0 0 100 ${vbH}" width=${width} height=${height}>
+      <svg data-mc-flow-end viewBox="0 0 100 ${vbH}" width=${width} height=${height} style=${c.parts ? `--mc-vbh:${vbH}px` : nothing}>
         ${arcs}${tickMarks}${needle}${text}${endLabels}${controls ? grip(controls) : nothing}
       </svg>
       ${name ? html`<div class="mc-gauge-name" data-mc-part="name">${name}</div>` : nothing}

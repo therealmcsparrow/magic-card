@@ -10,6 +10,7 @@ import { hasAnimations } from './animation.needs';
 import { hasFlows } from './flows.needs';
 import { SEASONAL_PRESET_IDS } from './seasonal.needs';
 import { wantsSvgIcon } from '../icons/needs';
+import { wantsParts } from '../contracts/parts.needs';
 import { configHas } from './config-walk';
 import { lazyChunks } from './lazy-chunks';
 import { askForRelativeTime } from './relative-time';
@@ -59,6 +60,8 @@ export const LAZY_FEATURES: Record<LazyChunkName, LazyFeature> = {
   anim: row('anim', (c) => configHas(c, hasAnimations)),
   // a button with a look per state or feedback after a tap
   'button-states': row('button-states', (c) => configHas(c, (n) => n.type === 'button' && (n.states || n.feedback))),
+  // a button, gauge or slider with moved or styled parts, or with layers of its own
+  parts: row('parts', (c) => configHas(c, wantsParts)),
   // the card is linked to a template (card level only)
   templates: row('templates', (c) => {
     try {
