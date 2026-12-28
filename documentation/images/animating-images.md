@@ -108,6 +108,7 @@ If the save fails, the window says why, for example "This image is larger than t
 ## Limits and older versions
 
 - An animated image can be up to 1 MiB with Magic Card Utils 2026.11.02 or newer. The animation counts toward that size.
+- An image with too many dashes, or with masks and clip paths that take too long to draw, is refused when you open or save it. See [Images that are too heavy to draw](README.md#images-that-are-too-heavy-to-draw).
 - The library no longer has a limit on the number of images.
 - A card on an older Magic Card version shows an animated image as a still picture, and a very large image as missing. Update the card.
 - Share codes do not carry animations yet. An imported SVG loses any animation inside it.

@@ -1,4 +1,4 @@
-// Contract: look grammar. Version 2.1.0 (LOOK_GRAMMAR_CONTRACT), grammar 1 (LOOK_GRAMMAR). The one parser for gallery looks: keys,
+// Contract: look grammar. Version 2.2.0 (LOOK_GRAMMAR_CONTRACT), grammar 1 (LOOK_GRAMMAR). The one parser for gallery looks: keys,
 // value grammar, verdict and codes. Card, gallery CI and smoke test run the same parseLook and lookTraits (src/look-kit/, built
 // to dist/look-kit.mjs) and must give the same verdict for every entry of src/look-kit/fixtures/corpus.json.
 
@@ -12,7 +12,7 @@ import type {
   SliderModuleConfig,
 } from '../types';
 
-export const LOOK_GRAMMAR_CONTRACT = '2.1.0';
+export const LOOK_GRAMMAR_CONTRACT = '2.2.0';
 /** Grammar number a look declares in its `grammar` field. A look with a higher number is refused with `grammar_unsupported`. */
 export const LOOK_GRAMMAR = 1;
 
@@ -48,8 +48,8 @@ export type LookModuleType = (typeof LOOK_MODULE_TYPES)[number];
  */
 export const LOOK_CARD_KEYS = [
   'background', 'border_radius', 'padding', 'border_width', 'border_style', 'border_color', 'opacity', 'backdrop_filter', 'margin',
-  'box_shadow', 'card_height', 'overflow', 'shape', 'shape_options', 'ring', 'value_background', 'pause_button', 'pause_button_corner',
-  'layers_low_power', 'hover', 'seasonal', 'css',
+  'box_shadow', 'card_height', 'content_position', 'overflow', 'shape', 'shape_options', 'ring', 'value_background', 'pause_button',
+  'pause_button_corner', 'layers_low_power', 'hover', 'seasonal', 'css',
 ] as const;
 
 /** Keys every module target may set. `design` is the module's DesignConfig, walked with the DesignConfig table. */
@@ -83,7 +83,7 @@ export const LOOK_MODULE_KEYS = {
     'segment_gap', 'glass_blur', 'icon_position', 'thumb', 'thumb_size', 'thumb_border', 'thumb_border_color', 'thumb_glow',
     'value_position', 'ticks', 'tick_every', 'show_limits', 'track_shape', 'track_shape_options',
   ],
-  button: ['button_style'],
+  button: ['button_style', 'icon_color'],
   image: ['fit', 'aspect_ratio', 'colors'],
   gauge: ['severity'],
 } as const satisfies { readonly [T in keyof LookModuleConfigs]: readonly LookKnownKeys<LookModuleConfigs[T]>[] };
@@ -135,6 +135,7 @@ export type LookTableName =
 export type LookKeyRule =
   | 'drop' // the key is dropped
   | 'value' // a scalar (string, finite number, boolean) judged by the value, font or css rule
+  | { words: readonly string[] } // one of these words; any other value drops the key
   | { object: LookTableName } // a plain object, walked with the named table
   | { array: LookTableName | 'value' } // an array of scalars ('value') or of objects (a table name)
   | { value: true; object: LookTableName }; // either form: `seasonal` (scene name, `true`, SeasonalConfig), ring `min` and `max`
@@ -225,10 +226,10 @@ export type LookParseResult =
 export type ParseLook = (text: string) => LookParseResult;
 
 /**
- * applyLook(config, look): a new card config plus a summary. Card target: every LOOK_CARD_KEYS key is removed from the card, then
- * the look's card keys are written. Module targets: every module (rows, columns, tabs and nested children included) whose type the
- * look names, or every module when it has `"*"`, gets its target keys replaced: `"*"` first, then the type's own keys over them.
- * Entities, content, actions, templates and every key outside the targets stay. The result holds no gallery id, URL or other trace.
+ * applyLook(config, look): a new card config plus a summary. The card's LOOK_CARD_KEYS keys are replaced by the look's. Every module,
+ * nested ones included, whose type the look names (or `"*"`) gets its target keys replaced: `"*"` first, then the type's own keys.
+ * Writing a colour that the old `use_entity_color` switch beats takes that switch out, unless the look writes `entity`. Every key
+ * outside the targets stays. The result holds no gallery id, URL or other trace.
  */
 export type ApplyLook = <C extends object>(config: C, look: LookDoc) => { config: C; summary: LookApplySummary };
 

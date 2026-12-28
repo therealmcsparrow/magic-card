@@ -65,7 +65,7 @@ Add an opacity with a percentage: `entity 50%`, or `entity.rgb_color 50%`. Choos
 
 A slider has a look when one of the look keys below is set. A slider without one looks and works as before, and the look code is not loaded. The Look block is in the General tab, under Track colour. Set the keys in YAML, or use the editor. The editor reads them back the same way, so opening and saving a slider without changes leaves its YAML as it was.
 
-The block is a plain list. At the top are the name of the current look, or of the preset that a look of your own is closest to, **Undo** and **Reset look**. Then come the presets, **My sliders** when you have saved sliders, and the sections Track and fill, Handle, Value display, Shape and Stops. Track and fill starts with a picture of each track style. The slider in the card preview shows your changes.
+The block is a plain list. At the top are the name of the current look, or of the preset that a look of your own is closest to, **Undo** and **Reset look**. Then come the presets, **My sliders** when you have saved sliders, and the sections Track and fill, Handle, Value display, Shape, Stops and Background animations. Track and fill starts with a picture of each track style. The slider in the card preview shows your changes.
 
 Presets are editor only. Picking one clears the look keys, then writes its own. Slider colour and Track colour stay as they are, also when Slider colour is the entity colour. Only Neon has colours of its own, and it uses them when the slider has none. Each setting stays editable afterwards.
 
@@ -77,13 +77,15 @@ Presets are editor only. Picking one clears the look keys, then writes its own. 
 | Glass | Glass track, pill handle, value in the track | See-through track, pill handle |
 | Big fill | Big fill track, no handle, value in the track, auto fill, updates while you drag | Large fill with icon and value. Updates while you drag. |
 
-Reset look removes the look keys. Slider colour and Track colour stay, and so does `use_entity_color`. With only its colours set, a slider still says Default look here. After a preset, a saved slider or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a setting of the slider. Undo goes back one step.
+Reset look removes the look keys. Slider colour and Track colour stay, and so does `use_entity_color`. With only its colours set, a slider still says Default look here. After a preset, a saved slider or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a setting of the slider. Each preset, saved slider, reset and removed drawing is a step of its own, and Undo goes back one step at a time, up to 20 steps.
+
+On a card linked to a template, a setting that differs from the template has a **Reset to template** button under it. See [Overrides](../../editor/templates.md#overrides).
 
 ### My sliders
 
 My sliders lists the sliders you saved in the [slider builder](../../slider-builder/README.md) of Magic Card Utils. The list follows the library: a slider that you save there appears here, and one that you delete there disappears. It is not there when nothing is saved, or without a Magic Card Utils version with saved sliders.
 
-Picking one replaces the look keys with a copy of the saved ones, including its drawings, so the card does not need Magic Card Utils to show them. Slider colour, Track colour and the entity colour of the card stay. Where the card has none, it takes the saved colour. The notice says when the card kept colours that differ from the saved ones.
+Picking one replaces the look keys with a copy of the saved ones, including its drawings, so the card does not need Magic Card Utils to show them. Slider colour, Track colour and the entity colour of the card stay. Where the card has none, it takes the saved colour. The notice says when the card kept colours that differ from the saved ones. A saved drawing that cannot be used is left out, and a warning names it.
 
 ### Track and fill
 
@@ -178,6 +180,45 @@ The track and fill are clipped to the shape. The handle stays on the track and i
 - A stop label can be a [Jinja template](../../yaml/value-syntax.md#jinja-templates). The card renders it first, then cuts the result to 8 characters.
 - Home and End go to the first and last stop.
 
+### Background animations
+
+`slider_animations` is a list of animations that play inside the slider, such as an aurora or falling stars. In the editor, open Background animations in the Look and choose Add animation.
+
+```yaml
+- type: slider
+  entity: light.desk
+  track_style: pill
+  track_thickness: 40
+  slider_animations:
+    - preset: aurora
+      target: track
+      duration: 12s
+    - preset: meteor-shower
+      target: fill
+      trigger: entity_on
+      color: "#ffffff"
+      strength: 60
+```
+
+| Label | Key | Values | Default | Effect |
+| --- | --- | --- | --- | --- |
+| Preset | `preset` | `aurora`, `lava-lamp`, `plasma-gradient`, `gradient-flow`, `color-cycle-bg`, `starfield`, `meteor-shower`, `bokeh`, `matrix-rain`, `smoke`, `clouds-drift`, `water-ripple`, `fireworks` | None | Which animation plays. Every entry needs one. See [Backgrounds](../../design/animations.md#backgrounds) for the names and the values each one starts with. |
+| Target | `target` | `track`, `fill` | `track` | Track plays along the whole bar, behind the fill. Fill plays only in the filled part and moves along with the value. |
+| Play | `trigger` | `always`, `entity_on`, `state` | `always` | When it plays: always, while the entity is on, or while it has the state in `state`. |
+| State value | `state` | A state | None | For `trigger: state`. |
+| Entity for play condition | `trigger_entity` | An entity id | The slider's entity | Looks at another entity for Play. |
+| Animation colour | `color` | Any colour, or an entity colour | See below | The colour of the animation. |
+
+`strength`, `duration`, `delay`, `easing`, `iterations`, `direction`, `intensity` and `id` work as in [Entry fields](../../design/animations.md#entry-fields).
+
+- A slider plays at most 4 animations. The first 4 that can play count, and the editor stops you from adding more.
+- Without a colour of its own, an animation in the track takes the colour of the fill. One in the fill is white, or black on a very light fill. `color-cycle-bg` starts from red there.
+- An animation can depend on a state, but not on a value: there is no "above 50". The fill already follows the value, and so does an animation in it.
+- On tap does not work here, because a tap sets the slider. Your own animations (`custom:`) and the other animation presets do not work either. The slider leaves out an entry with one of those.
+- The gaps of a segmented track stay empty.
+- The animations stop while the slider is off screen or while the card is paused, and they are not shown when the device asks for [reduced motion](#errors-and-reduced-motion).
+- A slider you save in the [slider builder](../../slider-builder/README.md) keeps its animations, but not the Entity for play condition.
+
 ### Drawings
 
 `drawings` holds your own SVG drawings for the slider, saved as text in the card. It has up to three parts: `track`, `fill` and `handle`. Draw them for a horizontal slider. You get them by picking a slider under [My sliders](#my-sliders), or by writing them in YAML.
@@ -217,7 +258,7 @@ Limits:
 
 - All drawings of one slider together can be at most 32 KiB. Above that, the slider uses none of them.
 - The root needs `xmlns` and a `viewBox` of four numbers, with a width and height above 0. Its `width`, `height`, `x` and `y` are ignored.
-- Only shapes, groups, gradients, clip paths and masks are allowed. Text, titles, comments, styles, animation, scripts and links are not, and a reference has the form `url(#id)`. A mask or clip path cannot use another mask or clip path. Dashed lines (`stroke-dasharray`) are not allowed, because a small drawing with many dashes can freeze the browser. For the same reason a clip path can hold only one shape, a drawing can use masks and clip paths 8 times (fewer when they hold many shapes), and at most 64 elements can sit inside one another. A drawing with anything else is left out, and the slider shows its normal part.
+- Only shapes, groups, gradients, clip paths and masks are allowed. Text, titles, comments, styles, animation, scripts and links are not, and a reference has the form `url(#id)`. A mask or clip path cannot use another mask or clip path. Dashed lines (`stroke-dasharray`) are not allowed, because a small drawing with many dashes can freeze the browser. For the same reason a clip path can hold only one shape, a drawing can use masks and clip paths 8 times (fewer when they hold many shapes), and at most 64 elements can sit inside one another. A drawing with anything drawn far outside its `viewBox` is refused too: after its transforms, no line width, and no coordinate or size of a path, circle, ellipse or rounded rectangle, can be more than 300 times the smaller side of the `viewBox`. Many shapes that large together are also too much. Lines, polylines, polygons and rectangles without rounded corners may be any size. An arc whose ends are too far apart for its radius counts with the larger radius that the browser draws. An `<svg>` inside the drawing and the unit `objectBoundingBox` on a mask's content or a clip path are not allowed. A drawing with anything else is left out, and the slider shows its normal part. A slider in your library that has such a drawing stays there: you can still list, export, apply and delete it, but you cannot rename or duplicate it until you replace that drawing. The slider builder opens it without that drawing and shows a warning, because saving it there removes the drawing.
 
 ### Big fill
 
@@ -236,7 +277,7 @@ Big fill is a large track with the entity's icon and its value. It is for wall t
 ### Errors and reduced motion
 
 - Failed call: the fill goes back to the entity's value. For 5 seconds the track shows an outline in the error colour and an alert icon at the value end, and screen readers hear "Couldn't set {name}". The colour is never the only cue.
-- Reduced motion: the handle does not grow while you drag, and the bubble appears and disappears without a fade. Nothing moves while the slider is idle.
+- Reduced motion: the handle does not grow while you drag, and the bubble appears and disappears without a fade. [Background animations](#background-animations) are not shown. Without them, nothing moves while the slider is idle.
 - Keyboard: arrows move by one step. Page Up and Page Down move by a tenth of the range. Home and End go to the ends, or to the first and last stop.
 - Touch: on a horizontal slider, a sideways drag on the track moves the value, and the page still scrolls up and down. A vertical slider works the other way round. Start a swipe on the card background, not on the track, to change view.
 

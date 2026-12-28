@@ -311,6 +311,10 @@
     "text": "Deze afbeelding en je wijzigingen weggooien? Ze staat nog niet in de bibliotheek.",
     "hash": "493a2952"
   },
+  "image-animator.mc-image-animator.drawn-too-large": {
+    "text": "Delen van deze afbeelding zijn veel groter getekend dan de afbeelding zelf en kunnen je dashboard laten vastlopen. Maak ze kleiner.",
+    "hash": "b26e9dc4"
+  },
   "image-animator.mc-image-animator.enter-path-data-for-example-m0-0": {
     "text": "Voer padgegevens in, bijvoorbeeld M0 0 L50 20.",
     "hash": "3f998515"
@@ -322,6 +326,10 @@
   "image-animator.mc-image-animator.keep-settings-open": {
     "text": "Instellingen openhouden",
     "hash": "23a9037e"
+  },
+  "image-animator.mc-image-animator.masks-too-heavy": {
+    "text": "Het tekenen van de maskers en clippaden duurt te lang en kan je dashboard laten vastlopen. Gebruik er minder of maak ze eenvoudiger.",
+    "hash": "4f4ef2d5"
   },
   "image-animator.mc-image-animator.modified-only": {
     "text": "Alleen gewijzigd",
@@ -359,6 +367,10 @@
     "text": "Opgeslagen. Magic Card kon niet controleren waar deze afbeelding wordt gebruikt.",
     "hash": "e1319538"
   },
+  "image-animator.mc-image-animator.saved-slow-to-draw": {
+    "text": "Opgeslagen. Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten.",
+    "hash": "16a46946"
+  },
   "image-animator.mc-image-animator.saving": {
     "text": "Bezig met opslaan…",
     "hash": "23e39291"
@@ -370,6 +382,10 @@
   "image-animator.mc-image-animator.settings": {
     "text": "Instellingen",
     "hash": "74a883a0"
+  },
+  "image-animator.mc-image-animator.slow-to-draw": {
+    "text": "Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten. Je kunt de afbeelding nog steeds opslaan.",
+    "hash": "297aa286"
   },
   "image-animator.mc-image-animator.the-saved-animation-of-this-image-is-not": {
     "text": "De opgeslagen animatie van deze afbeelding is niet geldig, dus je kunt hem hier niet animeren.",
@@ -406,6 +422,10 @@
   "image-animator.mc-image-animator.this-image-was-changed-somewhere-else-close-this": {
     "text": "Deze afbeelding is elders gewijzigd. Sluit dit venster en open het opnieuw.",
     "hash": "c8a63749"
+  },
+  "image-animator.mc-image-animator.too-many-dashes": {
+    "text": "De stippellijnen hebben te veel streepjes en kunnen je dashboard laten vastlopen. Maak de streepjes langer of de lijnen korter.",
+    "hash": "6c81cfa7"
   },
   "image-animator.mc-image-animator.used-on-at-least-count-cards-some-dashboards-could": {
     "text": "Gebruikt op minstens {count, plural, one {# kaart} other {# kaarten}}. Magic Card kon niet controleren of alle dashboards gelezen zijn. Opslaan verandert hoe de afbeelding daar eruitziet.",

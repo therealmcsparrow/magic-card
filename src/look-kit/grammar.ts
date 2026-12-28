@@ -1,4 +1,4 @@
-// Key tables of the look grammar (contract look-grammar 2.1.0): one LookKeyTable per table name, over its types.ts interface.
+// Key tables of the look grammar (contract look-grammar 2.2.0): one LookKeyTable per table name, over its types.ts interface.
 // Plus the css declaration and font-family readers the parser and the traits share. Pure TS, no DOM.
 
 import type {
@@ -67,6 +67,7 @@ export const LOOK_KEY_TABLES: { [N in LookTableName]: LookKeyTable<LookTableShap
     margin: 'value',
     box_shadow: 'value',
     card_height: 'value',
+    content_position: { words: ['center', 'spread'] },
     overflow: 'value',
     shape: 'value',
     shape_options: { object: 'ShapeOptions' },

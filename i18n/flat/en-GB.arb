@@ -9418,6 +9418,12 @@
     "x-max-length": 25,
     "x-source-hash": "a37fb6c8"
   },
+  "card-editor.animation-list.name-not-played-here": "{name} (not played here)",
+  "@card-editor.animation-list.name-not-played-here": {
+    "description": "Animation dropdown option. {name} is the name of the animation. The bracket warns that this list of animations, for example of a slider, cannot play it. {name}: The value that replaces name in the text. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "2bc0cfca"
+  },
   "card-editor.animation-list.name-not-played-on-tabs": "{name} (not played on tabs)",
   "@card-editor.animation-list.name-not-played-on-tabs": {
     "description": "Animation dropdown option. {name} is the animation's display name. The bracket warns that tab buttons cannot play this animation. {name}: The value that replaces name in the text. Max 45 characters.",
@@ -11121,6 +11127,12 @@
     "description": "Accessible label of a colour option. {name} is the label of the colour field, for example Icon colour. {name}: The value that replaces name in the text. Max 40 characters.",
     "x-max-length": 40,
     "x-source-hash": "906535c5"
+  },
+  "card-editor.color-picker.entity-colour-no-entity": "Entity colour (no entity)",
+  "@card-editor.color-picker.entity-colour-no-entity": {
+    "description": "Shown in a colour field that uses the entity colour while no entity is chosen. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "a8ec2163"
   },
   "card-editor.color-picker.gradient": "Gradient",
   "@card-editor.color-picker.gradient": {
@@ -24883,6 +24895,12 @@
     "x-max-length": 96,
     "x-source-hash": "493a2952"
   },
+  "image-animator.mc-image-animator.drawn-too-large": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+  "@image-animator.mc-image-animator.drawn-too-large": {
+    "description": "Error when an SVG image is saved, opened or imported. Some shapes are hundreds of times larger than the visible image, so drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "x-max-length": 150,
+    "x-source-hash": "b26e9dc4"
+  },
   "image-animator.mc-image-animator.enter-path-data-for-example-m0-0": "Enter path data, for example M0 0 L50 20.",
   "@image-animator.mc-image-animator.enter-path-data-for-example-m0-0": {
     "description": "Error when the path field is empty or holds characters path data cannot have. Max 123 characters.",
@@ -24900,6 +24918,12 @@
     "description": "Accessible name of the pin button that keeps the settings drawer open while you work on the picture. Max 24 characters.",
     "x-max-length": 24,
     "x-source-hash": "23a9037e"
+  },
+  "image-animator.mc-image-animator.masks-too-heavy": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+  "@image-animator.mc-image-animator.masks-too-heavy": {
+    "description": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved. Max 150 characters.",
+    "x-max-length": 150,
+    "x-source-hash": "4f4ef2d5"
   },
   "image-animator.mc-image-animator.modified-only": "Modified only",
   "@image-animator.mc-image-animator.modified-only": {
@@ -24955,6 +24979,12 @@
     "x-max-length": 84,
     "x-source-hash": "e1319538"
   },
+  "image-animator.mc-image-animator.saved-slow-to-draw": "Saved. This image may be slow to draw, because it has very many long lines or outlines.",
+  "@image-animator.mc-image-animator.saved-slow-to-draw": {
+    "description": "Warning shown right after an SVG image was saved. The image is in the library, but its lines and filled outlines are so long that drawing it can take seconds. Max 140 characters.",
+    "x-max-length": 140,
+    "x-source-hash": "16a46946"
+  },
   "image-animator.mc-image-animator.saving": "Saving…",
   "@image-animator.mc-image-animator.saving": {
     "description": "Status line in the image animator while the save is running. Max 24 characters.",
@@ -24972,6 +25002,12 @@
     "description": "Name of the settings drawer and of the bar button that opens it on a narrow screen. Max 16 characters.",
     "x-max-length": 16,
     "x-source-hash": "74a883a0"
+  },
+  "image-animator.mc-image-animator.slow-to-draw": "This image may be slow to draw, because it has very many long lines or outlines. You can still save it.",
+  "@image-animator.mc-image-animator.slow-to-draw": {
+    "description": "Warning when an SVG image is opened from a file or saved. The image is accepted, but its lines and filled outlines are so long that drawing it can take seconds. It informs and never blocks saving. Max 160 characters.",
+    "x-max-length": 160,
+    "x-source-hash": "297aa286"
   },
   "image-animator.mc-image-animator.the-saved-animation-of-this-image-is-not": "The saved animation of this image is not valid, so the image cannot be animated here.",
   "@image-animator.mc-image-animator.the-saved-animation-of-this-image-is-not": {
@@ -25026,6 +25062,12 @@
     "description": "Error in the image animator when a save finds the image changed since it was opened. Max 98 characters.",
     "x-max-length": 98,
     "x-source-hash": "c8a63749"
+  },
+  "image-animator.mc-image-animator.too-many-dashes": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+  "@image-animator.mc-image-animator.too-many-dashes": {
+    "description": "Error when an SVG image is saved, opened or imported. Its dashed lines hold so many dashes that drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "x-max-length": 150,
+    "x-source-hash": "6c81cfa7"
   },
   "image-animator.mc-image-animator.used-on-at-least-count-cards-some-dashboards-could": "Used on at least {count, plural, one {# card} other {# cards}}. Magic Card could not check every dashboard. Saving changes how the image looks there.",
   "@image-animator.mc-image-animator.used-on-at-least-count-cards-some-dashboards-could": {
@@ -25616,6 +25658,36 @@
     "description": "Error when the browser fails to read the chosen file. It tells the user to try the file again or another one. Max 45 characters.",
     "x-max-length": 45,
     "x-source-hash": "f60f4735"
+  },
+  "image-editor.library.drawn-too-large": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+  "@image-editor.library.drawn-too-large": {
+    "description": "Error when an SVG image is saved, opened or imported. Some shapes are hundreds of times larger than the visible image, so drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "x-max-length": 150,
+    "x-source-hash": "b26e9dc4"
+  },
+  "image-editor.library.masks-too-heavy": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+  "@image-editor.library.masks-too-heavy": {
+    "description": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved. Max 150 characters.",
+    "x-max-length": 150,
+    "x-source-hash": "4f4ef2d5"
+  },
+  "image-editor.library.saved-slow-to-draw": "Saved. This image may be slow to draw, because it has very many long lines or outlines.",
+  "@image-editor.library.saved-slow-to-draw": {
+    "description": "Warning shown right after an SVG image was saved. The image is in the library, but its lines and filled outlines are so long that drawing it can take seconds. Max 140 characters.",
+    "x-max-length": 140,
+    "x-source-hash": "16a46946"
+  },
+  "image-editor.library.slow-to-draw": "This image may be slow to draw, because it has very many long lines or outlines. You can still save it.",
+  "@image-editor.library.slow-to-draw": {
+    "description": "Warning when an SVG image is saved, opened or imported. The image is accepted, but its lines and filled outlines are so long that drawing it can take seconds. It informs and never blocks saving. Max 160 characters.",
+    "x-max-length": 160,
+    "x-source-hash": "297aa286"
+  },
+  "image-editor.library.too-many-dashes": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+  "@image-editor.library.too-many-dashes": {
+    "description": "Error when an SVG image is saved, opened or imported. Its dashed lines hold so many dashes that drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "x-max-length": 150,
+    "x-source-hash": "6c81cfa7"
   },
   "image-editor.paint-ui.a-gradient-needs-at-least-2-stops": "A gradient needs at least 2 stops.",
   "@image-editor.paint-ui.a-gradient-needs-at-least-2-stops": {
@@ -27283,6 +27355,18 @@
     "x-max-length": 80,
     "x-source-hash": "9c9b580c"
   },
+  "image-transfer.reader.drawn-too-large": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+  "@image-transfer.reader.drawn-too-large": {
+    "description": "Error when an SVG image is saved, opened or imported. Some shapes are hundreds of times larger than the visible image, so drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "x-max-length": 150,
+    "x-source-hash": "b26e9dc4"
+  },
+  "image-transfer.reader.masks-too-heavy": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+  "@image-transfer.reader.masks-too-heavy": {
+    "description": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved. Max 150 characters.",
+    "x-max-length": 150,
+    "x-source-hash": "4f4ef2d5"
+  },
   "image-transfer.reader.n": "{n, plural, one {# more connection is not valid, so it was left out.} other {# more connections are not valid, so they were left out.}}",
   "@image-transfer.reader.n": {
     "description": "Import warning. {n} is how many further connections were skipped because they have no name. {n}: The count the text is about. Max 90 characters.",
@@ -27303,6 +27387,12 @@
       "other"
     ]
   },
+  "image-transfer.reader.slow-to-draw": "This image may be slow to draw, because it has very many long lines or outlines. You can still import it.",
+  "@image-transfer.reader.slow-to-draw": {
+    "description": "Import note for an SVG image, shown after the name of the image and a colon. The image is imported, but its lines and filled outlines are so long that drawing it can take seconds. It informs and never blocks the import. Max 160 characters.",
+    "x-max-length": 160,
+    "x-source-hash": "31e04c17"
+  },
   "image-transfer.reader.the-image-could-not-be-read": "The image could not be read.",
   "@image-transfer.reader.the-image-could-not-be-read": {
     "description": "Error in the import report for an image entry that has no readable drawing. It tells the user that image could not be imported. Max 45 characters.",
@@ -27320,6 +27410,12 @@
     "description": "Import error. {kb} is the largest file size allowed, in kilobytes. {kb}: The value that replaces kb in the text. Max 55 characters.",
     "x-max-length": 55,
     "x-source-hash": "bd2f98a0"
+  },
+  "image-transfer.reader.too-many-dashes": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+  "@image-transfer.reader.too-many-dashes": {
+    "description": "Error when an SVG image is saved, opened or imported. Its dashed lines hold so many dashes that drawing them would make the browser hang. Nothing is saved. Max 150 characters.",
+    "x-max-length": 150,
+    "x-source-hash": "6c81cfa7"
   },
   "labels.animation-conflicts.filter": "filter",
   "@labels.animation-conflicts.filter": {
@@ -33511,6 +33607,12 @@
     "x-max-length": 15,
     "x-source-hash": "5dec20de"
   },
+  "look-editor.mc-slider-look-editor.animation-colours": "Without a colour of its own, an animation in the track takes the colour of the fill. One in the fill is white, or black on a very light fill. Colour cycle background starts from red there.",
+  "@look-editor.mc-slider-look-editor.animation-colours": {
+    "description": "Help text in the Background animations section. Track and fill are the two parts of a slider where an animation can play. Colour cycle background is the name of an animation. Max 230 characters.",
+    "x-max-length": 230,
+    "x-source-hash": "f468bedd"
+  },
   "look-editor.mc-slider-look-editor.apply": "Apply",
   "@look-editor.mc-slider-look-editor.apply": {
     "description": "Button next to the stop-count field that applies the Add evenly settings. Max 10 characters.",
@@ -33540,6 +33642,12 @@
     "description": "Hint under the Auto fill option in the slider look editor. Tells the user which slider types can use it. Max 95 characters.",
     "x-max-length": 95,
     "x-source-hash": "7187134c"
+  },
+  "look-editor.mc-slider-look-editor.background-animations": "Background animations",
+  "@look-editor.mc-slider-look-editor.background-animations": {
+    "description": "Section heading for the animations that play inside the slider, in the track or in the filled part. A noun. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "f72f1811"
   },
   "look-editor.mc-slider-look-editor.beside-the-slider": "Beside the slider",
   "@look-editor.mc-slider-look-editor.beside-the-slider": {
@@ -33739,6 +33847,12 @@
     "x-max-length": 10,
     "x-source-hash": "0e66373f"
   },
+  "look-editor.mc-slider-look-editor.label-reset-to-the-template": "{label}: reset to the template.",
+  "@look-editor.mc-slider-look-editor.label-reset-to-the-template": {
+    "description": "Toast after Reset to template on one setting of a slider look, followed by an Undo button. The name can be a plural, so the text has no verb that depends on it. {label}: The name of the setting, as it stands above it, for example 'Track style'. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "2f8720f0"
+  },
   "look-editor.mc-slider-look-editor.light-s-colour": "Light's colour",
   "@look-editor.mc-slider-look-editor.light-s-colour": {
     "description": "Value shown after 'Colour source:' when the fill takes the actual colour of the light entity. 'Light' is a Home Assistant light. Max 25 characters.",
@@ -33778,6 +33892,26 @@
     "description": "Summary beside the Stops heading. {n} is the number of colour stops in the slider gradient. A stop is one colour point along the gradient. {n}: The count the text is about. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "75d490e5",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "look-editor.mc-slider-look-editor.n-animations": "{n, plural, one {# animation} other {# animations}}",
+  "@look-editor.mc-slider-look-editor.n-animations": {
+    "description": "Summary beside the Background animations heading. {n} is the number of animations of this slider. {n}: The count the text is about. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "626cefeb",
+    "x-plural": [
+      "one",
+      "other"
+    ]
+  },
+  "look-editor.mc-slider-look-editor.n-animations-is-the-most": "{n, plural, one {# animation is the most.} other {# animations are the most.}}",
+  "@look-editor.mc-slider-look-editor.n-animations-is-the-most": {
+    "description": "Hint shown when no more animations can be added. {n} is the largest number of animations a slider can have. {n}: The most animations a slider can have. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "e572ddd6",
     "x-plural": [
       "one",
       "other"
@@ -33843,6 +33977,12 @@
     "x-max-length": 70,
     "x-source-hash": "268e3d86"
   },
+  "look-editor.mc-slider-look-editor.own-drawings": "Own drawings",
+  "@look-editor.mc-slider-look-editor.own-drawings": {
+    "description": "Name of a setting: the user's own SVG drawings for the track, the fill and the handle of a slider. Used in 'Reset to template: Own drawings'. A noun. Max 35 characters.",
+    "x-max-length": 35,
+    "x-source-hash": "cf943820"
+  },
   "look-editor.mc-slider-look-editor.pill": "Pill",
   "@look-editor.mc-slider-look-editor.pill": {
     "description": "Option in the slider shape button group: a fully rounded, capsule-shaped bar. Not a medicine. Max 10 characters.",
@@ -33872,6 +34012,18 @@
     "description": "Button in the slider Look header that removes every look setting. An Undo toast follows. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "f03606d8"
+  },
+  "look-editor.mc-slider-look-editor.reset-to-template": "Reset to template",
+  "@look-editor.mc-slider-look-editor.reset-to-template": {
+    "description": "Small button under a setting of a slider look on a card linked to a template. It drops the value of the card, so the setting follows the template again. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "7b544dfb"
+  },
+  "look-editor.mc-slider-look-editor.reset-to-template-label": "Reset to template: {label}",
+  "@look-editor.mc-slider-look-editor.reset-to-template-label": {
+    "description": "What a screen reader says for the button Reset to template under a setting. {label}: The name of the setting, as it stands above it, for example 'Track style'. Max 70 characters.",
+    "x-max-length": 70,
+    "x-source-hash": "773f5771"
   },
   "look-editor.mc-slider-look-editor.segmented": "Segmented",
   "@look-editor.mc-slider-look-editor.segmented": {
@@ -34058,6 +34210,12 @@
     "description": "Hint on the show-on-hover value option in the slider look editor. Explains the 2 second fallback on touch screens. Max 135 characters.",
     "x-max-length": 135,
     "x-source-hash": "f3ba3cdd"
+  },
+  "look-editor.mc-slider-look-editor.track": "Track",
+  "@look-editor.mc-slider-look-editor.track": {
+    "description": "Choice for where a background animation plays: along the whole slider bar, behind the filled part. A noun. Max 12 characters.",
+    "x-max-length": 12,
+    "x-source-hash": "051f01f0"
   },
   "look-editor.mc-slider-look-editor.track-and-fill": "Track and fill",
   "@look-editor.mc-slider-look-editor.track-and-fill": {
@@ -39623,11 +39781,11 @@
     "x-max-length": 25,
     "x-source-hash": "e76fd2ad"
   },
-  "slider-builder.slider-builder.left-out": "Saved without: {list}. A saved slider cannot hold templates or the entity of one card.",
+  "slider-builder.slider-builder.left-out": "Saved without: {list}. A saved slider cannot hold templates, the entity of one card, or values that are too long or not valid.",
   "@slider-builder.slider-builder.left-out": {
     "description": "Shown after saving when some settings could not be stored. {list} names those settings, separated by commas. {list}: The names, separated by commas. Max 155 characters.",
     "x-max-length": 155,
-    "x-source-hash": "356e1b07"
+    "x-source-hash": "72b1c57b"
   },
   "slider-builder.slider-builder.library-full": "The slider library is full. Delete a saved slider in Magic Card Utils in another tab, then save again.",
   "@slider-builder.slider-builder.library-full": {
@@ -39689,6 +39847,12 @@
     "x-max-length": 100,
     "x-source-hash": "4df53db0"
   },
+  "slider-builder.slider-builder.play-entity": "Entity for play condition",
+  "@slider-builder.slider-builder.play-entity": {
+    "description": "Name of the setting for the entity whose state decides when a background animation plays, used in a list of settings that were left out. Max 50 characters.",
+    "x-max-length": 50,
+    "x-source-hash": "6e97434e"
+  },
   "slider-builder.slider-builder.redo": "Redo",
   "@slider-builder.slider-builder.redo": {
     "description": "Button in the top bar that brings back the change that was undone. Max 15 characters.",
@@ -39724,6 +39888,12 @@
     "description": "Text of the Save button while the slider is being stored. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "23e39291"
+  },
+  "slider-builder.slider-builder.saving-removes-this-drawing": "Saving removes this drawing from the slider.",
+  "@slider-builder.slider-builder.saving-removes-this-drawing": {
+    "description": "Second sentence of a warning about a stored drawing that can no longer be used, after \"This drawing cannot be shown, so the slider uses its normal part.\" The user can keep the stored drawing by closing without saving. Max 85 characters.",
+    "x-max-length": 85,
+    "x-source-hash": "6872e8ad"
   },
   "slider-builder.slider-builder.slider": "Slider",
   "@slider-builder.slider-builder.slider": {
@@ -49018,6 +49188,12 @@
     "x-max-length": 110,
     "x-source-hash": "77e1407c"
   },
+  "transfer.library-view.a-drawing-can-no-longer-be-used": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the slider builder first.",
+  "@transfer.library-view.a-drawing-can-no-longer-be-used": {
+    "description": "Error when a saved slider is renamed or duplicated while one of its own SVG drawings breaks a limit that was added later. Max 140 characters.",
+    "x-max-length": 140,
+    "x-source-hash": "c205be50"
+  },
   "transfer.library-view.added-n-to-this-card": "Added {n} to this card.",
   "@transfer.library-view.added-n-to-this-card": {
     "description": "Confirmation after an import into the card's own library. {n} is how many items were added, as a number. {n}: The value that replaces n in the text. Max 40 characters.",
@@ -49318,6 +49494,12 @@
     "x-max-length": 10,
     "x-source-hash": "1509f561"
   },
+  "transfer.library-view.saving-these-sliders-needs-newer-utils": "Saving these sliders needs a newer version of Magic Card Utils.",
+  "@transfer.library-view.saving-these-sliders-needs-newer-utils": {
+    "description": "Message after an import or Duplicate when the installed integration does not know a setting of the slider. Magic Card Utils is a product name. Max 120 characters.",
+    "x-max-length": 120,
+    "x-source-hash": "249b8a8c"
+  },
   "transfer.library-view.select-name": "Select {name}",
   "@transfer.library-view.select-name": {
     "description": "Accessible label for a row's tick box, read by screen readers. {name} is the item's name. {name}: The value that replaces name in the text. Max 25 characters.",
@@ -49341,6 +49523,12 @@
     "description": "Tab name in the library window. Lists saved sliders (plural noun): the looks of a slider module that a user kept under a name. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "87f9787a"
+  },
+  "transfer.library-view.slow-to-draw": "This image may be slow to draw, because it has very many long lines or outlines.",
+  "@transfer.library-view.slow-to-draw": {
+    "description": "Follows the message that the entities in a saved SVG image are mapped. The image is in the library, but its lines and filled outlines are so long that drawing it can take seconds. Max 140 characters.",
+    "x-max-length": 140,
+    "x-source-hash": "123ef8d0"
   },
   "transfer.library-view.source": "Source",
   "@transfer.library-view.source": {

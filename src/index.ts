@@ -24,7 +24,7 @@ window.customCards = window.customCards || [];
 window.customCards.push({
   type: CARD_TAG,
   name: CARD_NAME,
-  // A getter: the card picker reads it when it opens, after the locale is known.
+  // A getter: the card picker reads it when its list of cards opens, after the locale is known.
   get description() {
     loadSuggestions();
     return t('card.index.card-picker-description');

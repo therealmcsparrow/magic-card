@@ -14,6 +14,7 @@ import { cleanImageValue, morphMiss, morphTable } from '../svg-safety/image-valu
 import { parseLenient } from '../svg-safety/parse';
 import { IMAGE_POLICY } from '../svg-safety/policy-image';
 import { byteLength, escapeAttr, escapeText, kindOf } from '../svg-safety/values';
+import { drawCheck } from './draw-limits';
 
 // The image sanitiser: reduces markup to an allow-list of drawing elements and attributes; its output is the only branded markup.
 
@@ -313,13 +314,17 @@ export function serializeImage(root: Element | null): SanitisedImageMarkup {
   return brand(out.join(''));
 }
 
+const NO_CHECK: ReturnType<typeof drawCheck> = { limit: undefined, slow: false };
+
 /** Sanitises a drawing to markup. The result of a refused or empty text has no markup. */
 export function sanitizeImage(markup: string, options: SanitizeOptions = {}): SanitizedImage {
   const r = parseImage(markup, options);
   if ('error' in r) return { markup: serializeImage(null), viewBox: '', ids: [], stripped: r.stripped, error: r.error, bytes: r.bytes };
   const out = serializeImage(r.root);
   if (sizeOf(out) > IMAGE_MAX_BYTES) return { markup: serializeImage(null), viewBox: '', ids: [], stripped: r.stripped, error: 'too_large', bytes: sizeOf(out) };
-  return { markup: out, viewBox: r.viewBox, ids: r.ids, stripped: r.stripped, bytes: r.bytes };
+  const { limit, slow } = options.save ? drawCheck(r.root, options.animation) : NO_CHECK;
+  if (limit) return { markup: serializeImage(null), viewBox: '', ids: [], stripped: r.stripped, error: limit, bytes: r.bytes };
+  return { markup: out, viewBox: r.viewBox, ids: r.ids, stripped: r.stripped, bytes: r.bytes, ...(slow ? { slow } : {}) };
 }
 
 /** The cleaned tree in an inert <template>, ready to be cloned into stages. */

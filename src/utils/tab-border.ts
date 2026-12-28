@@ -1,3 +1,4 @@
+import { canMix, entityColorCss, isEntityColor } from './entity-color';
 import { cssLengths, safeColor, str } from './safe-css';
 
 /** Border sides or corners, and the longest list of colours or style words. */
@@ -6,9 +7,16 @@ const SIDES_MAX = 256;
 // The border-style words (safe-css has the same list; a second user there would add a function to the card bundle).
 const BORDER_STYLE = /^(?:none|hidden|solid|dashed|dotted|double|groove|ridge|inset|outset)$/;
 
-/** A colour the browser also accepts as a colour (where it can tell), never one with a function outside the allow-list. */
-export function colour(v: unknown): string | undefined {
+/** The CSS of an entity colour value (`entity`, `entity N%`); undefined when the entity gives no colour. */
+export type EntityCss = (value: string) => string | undefined;
+
+/**
+ * A colour the browser also accepts as a colour (where it can tell), never one with a function outside the allow-list.
+ * An entity colour value becomes what `entity` gives for it.
+ */
+export function colour(v: unknown, entity?: EntityCss): string | undefined {
   const c = safeColor(v);
+  if (c?.startsWith('entity')) return isEntityColor(c) ? entity?.(c) : undefined;
   return c && (typeof CSS === 'undefined' || typeof CSS.supports !== 'function' || CSS.supports('color', c)) ? c : undefined;
 }
 
@@ -35,15 +43,25 @@ export function splitTop(s: string, sep: ',' | ' '): string[] {
   return out;
 }
 
-/** One to four colours, one per side in CSS order; one colour is read exactly as any other colour. */
-export function colours(v: unknown): string | undefined {
+/**
+ * One to four colours, one per side in CSS order; one colour is read exactly as any other colour. In a list, a side whose
+ * entity gives no colour takes the text colour, so the other sides stay; with no colour on any side there is no value.
+ */
+export function colours(v: unknown, entity?: EntityCss): string | undefined {
   const s = str(v);
   if (!s || s.length > SIDES_MAX) return undefined;
-  const parts = splitTop(s, ' ');
-  if (parts.length === 1) return colour(s);
+  const parts: string[] = [];
+  for (const p of splitTop(s, ' ')) {
+    // `entity 40%` is one colour
+    if (parts[parts.length - 1] === 'entity' && isEntityColor(`entity ${p}`)) parts[parts.length - 1] = `entity ${p}`;
+    else parts.push(p);
+  }
+  if (parts.length === 1) return colour(s, entity);
   if (parts.length > SIDES) return undefined;
-  const out = parts.map(colour);
-  return out.every(Boolean) ? out.join(' ') : undefined;
+  const out = parts.map((p) => colour(p, entity));
+  if (!out.some(Boolean)) return undefined;
+  const all = out.map((c, i) => c ?? (isEntityColor(parts[i]) ? 'currentColor' : undefined));
+  return all.every(Boolean) ? all.join(' ') : undefined;
 }
 
 /** One to four border-style words, one per side in CSS order. */
@@ -54,11 +72,15 @@ export function styles(v: unknown): string | undefined {
   return parts.length <= SIDES && parts.every((w) => BORDER_STYLE.test(w)) ? parts.join(' ') : undefined;
 }
 
-/** The hover Border width, style and colour of a tabs module as declarations for its tab buttons; each value passes the checks of tab_border_*. */
-export function tabBorderStyle(d: unknown): string {
+/**
+ * The hover Border width, style and colour of a tabs module as declarations for its tab buttons; each value passes the checks
+ * of tab_border_*. An entity colour reads the property the card sets on the module, with its opacity only where the browser
+ * can mix colours; without `entityColor`, the colour the entity has now, it counts as not set.
+ */
+export function tabBorderStyle(d: unknown, entityColor?: string): string {
   const r = d && typeof d === 'object' && !Array.isArray(d) ? (d as Record<string, unknown>) : {};
   const width = length(r.border_width, 4, 32, false);
   const style = styles(r.border_style) ?? (width ? 'solid' : undefined);
-  const color = colours(r.border_color);
+  const color = colours(r.border_color, (v) => (entityColor ? entityColorCss(canMix() ? v : 'entity') : undefined));
   return [width && `border-width: ${width}`, style && `border-style: ${style}`, color && `border-color: ${color}`].filter(Boolean).join('; ');
 }

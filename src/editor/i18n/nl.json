@@ -283,6 +283,10 @@
     "text": "{name} ({id})",
     "hash": "a37fb6c8"
   },
+  "card-editor.animation-list.name-not-played-here": {
+    "text": "{name} (niet hier)",
+    "hash": "2bc0cfca"
+  },
   "card-editor.animation-list.name-not-played-on-tabs": {
     "text": "{name} (niet op tabbladen)",
     "hash": "5b167f32"
@@ -1410,6 +1414,10 @@
   "card-editor.color-picker.entity-colour-for-name": {
     "text": "Entiteitskleur voor {name}",
     "hash": "906535c5"
+  },
+  "card-editor.color-picker.entity-colour-no-entity": {
+    "text": "Entiteitskleur (geen entiteit)",
+    "hash": "a8ec2163"
   },
   "card-editor.color-picker.gradient": {
     "text": "Kleurverloop",

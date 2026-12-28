@@ -433,6 +433,11 @@
     "note": "Question shown when the user closes the animator with edits to an uploaded drawing that was never saved.",
     "max": 96
   },
+  "image-animator.mc-image-animator.drawn-too-large": {
+    "text": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+    "note": "Error when an SVG image is saved, opened or imported. Some shapes are hundreds of times larger than the visible image, so drawing them would make the browser hang. Nothing is saved.",
+    "max": 150
+  },
   "image-animator.mc-image-animator.enter-path-data-for-example-m0-0": {
     "text": "Enter path data, for example M0 0 L50 20.",
     "note": "Error when the path field is empty or holds characters path data cannot have.",
@@ -447,6 +452,11 @@
     "text": "Keep settings open",
     "note": "Accessible name of the pin button that keeps the settings drawer open while you work on the picture.",
     "max": 24
+  },
+  "image-animator.mc-image-animator.masks-too-heavy": {
+    "text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+    "note": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved.",
+    "max": 150
   },
   "image-animator.mc-image-animator.modified-only": {
     "text": "Modified only",
@@ -496,6 +506,11 @@
     "note": "Status after a save when no dashboard could be read to count the cards.",
     "max": 84
   },
+  "image-animator.mc-image-animator.saved-slow-to-draw": {
+    "text": "Saved. This image may be slow to draw, because it has very many long lines or outlines.",
+    "note": "Warning shown right after an SVG image was saved. The image is in the library, but its lines and filled outlines are so long that drawing it can take seconds.",
+    "max": 140
+  },
   "image-animator.mc-image-animator.saving": {
     "text": "Saving…",
     "note": "Status line in the image animator while the save is running.",
@@ -510,6 +525,11 @@
     "text": "Settings",
     "note": "Name of the settings drawer and of the bar button that opens it on a narrow screen.",
     "max": 16
+  },
+  "image-animator.mc-image-animator.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines. You can still save it.",
+    "note": "Warning when an SVG image is opened from a file or saved. The image is accepted, but its lines and filled outlines are so long that drawing it can take seconds. It informs and never blocks saving.",
+    "max": 160
   },
   "image-animator.mc-image-animator.the-saved-animation-of-this-image-is-not": {
     "text": "The saved animation of this image is not valid, so the image cannot be animated here.",
@@ -555,6 +575,11 @@
     "text": "This image was changed somewhere else. Close this window and open it again.",
     "note": "Error in the image animator when a save finds the image changed since it was opened.",
     "max": 98
+  },
+  "image-animator.mc-image-animator.too-many-dashes": {
+    "text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+    "note": "Error when an SVG image is saved, opened or imported. Its dashed lines hold so many dashes that drawing them would make the browser hang. Nothing is saved.",
+    "max": 150
   },
   "image-animator.mc-image-animator.used-on-at-least-count-cards-some-dashboards-could": {
     "text": "Used on at least {count, plural, one {# card} other {# cards}}. Magic Card could not check every dashboard. Saving changes how the image looks there.",

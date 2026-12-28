@@ -361,6 +361,11 @@
     "note": "Import error when the chosen file starts like a gzip, zip, brotli or zstd archive. It tells the user to unpack the file first; the file is never decompressed. Keep JSON and YAML unchanged.",
     "max": 110
   },
+  "transfer.library-view.a-drawing-can-no-longer-be-used": {
+    "text": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the slider builder first.",
+    "note": "Error when a saved slider is renamed or duplicated while one of its own SVG drawings breaks a limit that was added later.",
+    "max": 140
+  },
   "transfer.library-view.added-n-to-this-card": {
     "text": "Added {n} to this card.",
     "note": "Confirmation after an import into the card's own library. {n} is how many items were added, as a number.",
@@ -673,6 +678,11 @@
     "note": "Button that confirms a rename in the library window. Verb.",
     "max": 10
   },
+  "transfer.library-view.saving-these-sliders-needs-newer-utils": {
+    "text": "Saving these sliders needs a newer version of Magic Card Utils.",
+    "note": "Message after an import or Duplicate when the installed integration does not know a setting of the slider. Magic Card Utils is a product name.",
+    "max": 120
+  },
   "transfer.library-view.select-name": {
     "text": "Select {name}",
     "note": "Accessible label for a row's tick box, read by screen readers. {name} is the item's name.",
@@ -695,6 +705,11 @@
     "text": "Sliders",
     "note": "Tab name in the library window. Lists saved sliders (plural noun): the looks of a slider module that a user kept under a name.",
     "max": 20
+  },
+  "transfer.library-view.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines.",
+    "note": "Follows the message that the entities in a saved SVG image are mapped. The image is in the library, but its lines and filled outlines are so long that drawing it can take seconds.",
+    "max": 140
   },
   "transfer.library-view.source": {
     "text": "Source",

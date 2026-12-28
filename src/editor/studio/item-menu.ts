@@ -6,7 +6,7 @@ import { MenuOpenAt, MenuPopover } from '../../ui-kit/controllers/menu-popover';
 import { copyText } from '../components/copy-text';
 import { ModuleRegistry } from '../../modules/module-registry';
 import { readDesignClipboard } from '../../utils/design-clipboard';
-import { cleanItem, readModuleClipboard } from '../state/module-clipboard';
+import { copyItem, readModuleClipboard } from '../state/module-clipboard';
 import { toYaml } from '../../utils/yaml-utils';
 import { orderedYamlConfig } from '../modes/yaml-editor';
 import { TEMPLATE_ID_HINT, templateIdMissing } from '../state/flows';
@@ -384,7 +384,7 @@ export class ItemMenu implements ReactiveController {
   private async _copyYaml(sel: Selection, name: string): Promise<void> {
     const config = this._sm?.getConfig();
     if (!config) return;
-    const item = sel.kind === 'card' ? orderedYamlConfig(config) : cleanItem(itemAt(config, sel));
+    const item = sel.kind === 'card' ? orderedYamlConfig(config) : copyItem(itemAt(config, sel), !!config.template);
     // undefined keys (no name / template) are left out like the YAML editor does
     const text = toYaml(JSON.parse(JSON.stringify(item ?? {})));
     const label = t('card-editor.item-menu.name-yaml', { name });

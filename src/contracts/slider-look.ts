@@ -1,12 +1,12 @@
 import type { TemplateResult } from 'lit';
-import type { ShapeKind, ShapeOptions } from '../types';
+import type { AnimationConfig, ShapeKind, ShapeOptions } from '../types';
 import type { ModuleView } from './lazy-module';
 import type { SliderDrawings } from './slider-drawings';
 
-/** Contract: slider looks. Version 1.2.0. */
+/** Contract: slider looks. Version 1.3.0. */
 
-export const SLIDER_LOOK_CONTRACT = '1.2.0';
-export const SLIDER_LOOK_CONTRACT_REVISION = 6;
+export const SLIDER_LOOK_CONTRACT = '1.3.0';
+export const SLIDER_LOOK_CONTRACT_REVISION = 7;
 
 export type SliderTrackStyle = 'standard' | 'thin' | 'pill' | 'segmented' | 'glass' | 'big-fill';
 export type SliderThumb = 'line' | 'circle' | 'pill' | 'square' | 'none';
@@ -19,6 +19,22 @@ export interface SliderStop {
   /** Shown under the tick (8 characters, full text in aria-valuetext). */
   label?: string;
 }
+
+export type SliderAnimationTarget = 'track' | 'fill';
+
+/** One background animation of a slider. `target`: along the whole bar behind the fill (`track`, also when absent), or only in the filled part. */
+export interface SliderAnimation extends Omit<AnimationConfig, 'target'> {
+  target?: SliderAnimationTarget;
+}
+
+/** The first valid entries play, the rest is ignored. */
+export const SLIDER_ANIMATIONS_MAX = 4;
+
+/** The presets a slider plays: the Backgrounds group of ANIMATION_PRESETS (src/utils/animation-presets.ts). */
+export const SLIDER_ANIMATION_PRESETS: readonly string[] = [
+  'aurora', 'lava-lamp', 'plasma-gradient', 'gradient-flow', 'color-cycle-bg', 'starfield', 'meteor-shower', 'bokeh',
+  'matrix-rain', 'smoke', 'clouds-drift', 'water-ripple', 'fireworks',
+];
 
 export interface SliderLookConfig {
   /** Track style; unset = standard (today). Picking standard in the editor removes the key. */
@@ -69,6 +85,8 @@ export interface SliderLookConfig {
   snap?: boolean;
   /** Drawings of the user's own for track, fill and handle (contract slider-drawings). */
   drawings?: SliderDrawings;
+  /** Background animations in the track and the fill. */
+  slider_animations?: SliderAnimation[];
 }
 
 // SLIDER_LOOK_KEYS and hasSliderLook live in slider-look.needs.ts, which magic-card.js imports; re-exported unchanged.

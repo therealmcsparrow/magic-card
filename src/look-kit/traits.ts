@@ -1,4 +1,4 @@
-// lookTraits: the facts a tile carries, `animated` and `fonts`, computed from a parsed look (contract look-grammar 2.1.0).
+// lookTraits: the facts a tile carries, `animated` and `fonts`, computed from a parsed look (contract look-grammar 2.2.0).
 // Both rules are fixed for grammar 1. Pure TS, no DOM.
 
 import { LOOK_FONT_KEYS, type LookDoc, type LookTraits } from '../contracts/look-grammar';

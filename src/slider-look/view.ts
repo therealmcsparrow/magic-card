@@ -10,13 +10,14 @@ import { entityDisplayName, formatEntityValue } from '../utils/entity-value';
 import { safeColor } from '../utils/safe-css';
 import { currentRenderContext, currentRenderPass } from '../services/render-context';
 import { t } from '../card/i18n';
-import { alphaOf, css, lift, LIGHT_CARD, parseColour, PRIMARY_SHADE, SURFACE_DARK, SURFACE_LIGHT, thumbColours, type RGB } from './colour';
+import { alphaOf, css, lift, LIGHT_CARD, mix, parseColour, PRIMARY_SHADE, ratio, SURFACE_DARK, SURFACE_LIGHT, thumbColours, type RGB } from './colour';
 import { bigFillColours, bigFillIcon, fillSamples } from './big-fill';
+import { segmentCut, segmentShift, sliderAnimationEntries, sliderFx } from './animations';
 import { ownParts } from './drawings-loader';
 import { createLive, type Live } from './live';
 import { ShapeBox, trackShape } from './shape';
 import { ERROR_MS, HIT_PX, LINGER_MS, nearestStop, resolveLook, segmentCount, stopKey, stopsIn, tickValues } from './resolve';
-import { SLIDER_LOOK_CSS } from './css';
+import { SLIDER_ANIMATED_CSS, SLIDER_LOOK_CSS } from './css';
 import { lookRtlSheet } from './rtl-sheet';
 
 // The slider-look view: the whole slider for a module with look keys. Interaction, ARIA and keys stay in renderTrack; this
@@ -193,6 +194,27 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     : look.radius;
   const segs = style === 'segmented' ? segmentCount(look, min, max, step) : 0;
 
+  const animated = sliderAnimationEntries(c.slider_animations).length > 0;
+  // white on the fill, black only where white would be lost (contrast under 2); a see-through fill counts with the card behind it
+  const overCard = (s = ''): RGB | undefined => {
+    const rgb = readColour(s);
+    return rgb && mix(surface, rgb, alphaOf(s) * (style === 'glass' ? 0.7 : 1));
+  };
+  const onFill = (read = overCard) =>
+    css(fillSamples(read(fill), sampleMode, read(look.fillTo)).some((sample) => ratio(SURFACE_LIGHT, sample) < 2) ? [0, 0, 0] : SURFACE_LIGHT);
+  // a variable or a named colour: only the page knows it, so the layer asks there once the render is done
+  const tune = [fill, look.fillTo].every((s) => !s || parseColour(s)) ? undefined : (el?: Element) => el && queueMicrotask(() => {
+    const layer = (el as HTMLElement).style;
+    layer.setProperty('--mc-anim-color', onFill((s) => {
+      if (s) layer.color = s;
+      return s ? overCard(getComputedStyle(el).color) : undefined;
+    }));
+    layer.color = '';
+  });
+  const fx = animated ? sliderFx(c.slider_animations, hass, c.entity, fill, onFill(), tune) : {};
+  /** The place of the fill layer's clip among the segments. */
+  const shift = (f: number) => segmentShift(f, segs, look.gap);
+
   const trackColour = safeColor(c.track_color) ?? safeColor(design.background);
   const vars = [
     `--mc-slider-color: ${fill}`,
@@ -206,6 +228,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     `--sl-ring: ${ring}`,
     `--sl-icon: ${iconColour}`,
     `--sl-bo: ${px(Math.max(across, look.thickness) / 2 + 10)}`,
+    animated && segs ? `--sl-cut: ${segmentCut(segs, look.gap, radius, vertical)}` : '',
     bfc ? `--bf-text: ${bfc.text}; --bf-out: ${bfc.outline}` : '',
     hasThumb ? `--tw: ${px(tw)}; --th: ${px(thh)}; --tr: ${look.thumb === 'square' ? '4px' : look.thumb === 'circle' ? '50%' : '999px'}` : '',
     hasThumb ? `--sl-tb: ${px(look.thumbBorder)}; --sl-tbc: ${look.thumbBorderColour}; --sl-glow: ${px(look.thumbGlow)}` : '',
@@ -270,6 +293,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const texts = () => st.wrap.value?.closest('.mc-slider-container')?.querySelectorAll<HTMLElement>('[data-val]') ?? [];
   const show = (f: number, text: string) => {
     st.wrap.value?.style.setProperty('--v', String(f));
+    if (animated && segs) st.wrap.value?.style.setProperty('--sl-o', shift(f));
     st.wrap.value?.toggleAttribute('data-vl', f > HIGH);
     for (const n of texts()) n.textContent = text;
   };
@@ -302,6 +326,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
         return html`<i class="mc-sl-s" style="--i: ${i}; --n: ${segs}; --p: ${p}%"><b></b></i>`;
       })}</div>`
     : html`<div class="mc-sl-f"></div>`);
+  const trackPart = own?.track ?? html`<div class="mc-sl-t"></div>`;
   const thumb = own?.handle ?? (hasThumb
     ? html`<div class="mc-sl-th">${look.thumbIcon ? html`<ha-icon icon=${look.thumbIcon}></ha-icon>` : nothing}</div>`
     : nothing);
@@ -312,9 +337,9 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const mark = st.err && look.position !== 'beside' ? html`<div class="mc-sl-e">${alertIcon()}</div>` : nothing;
 
   const icon = bf && look.showIcon ? bigFillIcon(hass, c.entity, look.icon, vertical && look.iconPos === 'center') : nothing;
-  const parts = html`<div class="mc-sl-p" ${ref(st.wrap)} ${ref(st.gone)} style="--v: ${st.drag?.f ?? frac}" ?data-error=${st.err} ?data-vl=${(st.drag?.f ?? frac) > HIGH}>
+  const parts = html`<div class="mc-sl-p" ${ref(st.wrap)} ${ref(st.gone)} style="--v: ${st.drag?.f ?? frac}${animated && segs ? `; --sl-o: ${shift(st.drag?.f ?? frac)}` : ''}" ?data-error=${st.err} ?data-vl=${(st.drag?.f ?? frac) > HIGH}>
     <div class="mc-sl-box" ${shape ? ref(st.shape.ref) : nothing}>
-      ${own?.track ?? html`<div class="mc-sl-t"></div>`}${fillBox}${shape && !own?.track ? html`<svg class="mc-sl-sh" aria-hidden="true"><path></path></svg>` : nothing}${outline ? html`<div class="mc-sl-o"></div>` : nothing}${look.thumb === 'line' && !segs && !own?.handle ? html`<div class="mc-sl-g"></div>` : nothing}
+      ${animated ? html`${trackPart}${fx.track ?? nothing}${fillBox}${fx.fill ?? nothing}` : html`${trackPart}${fillBox}`}${shape && !own?.track ? html`<svg class="mc-sl-sh" aria-hidden="true"><path></path></svg>` : nothing}${outline ? html`<div class="mc-sl-o"></div>` : nothing}${look.thumb === 'line' && !segs && !own?.handle ? html`<div class="mc-sl-g"></div>` : nothing}
     </div>${tickParts}${labelParts}${icon}${thumb}${bubble ? valueBox('mc-sl-b') : nothing}${onTrack ? valueBox('mc-sl-v') : nothing}${mark}<span class="mc-sl-m" aria-hidden="true" .textContent=${message}></span>
   </div>`;
 
@@ -355,7 +380,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
       : html`<span class="mc-slider-value" data-val .textContent=${st.drag?.text ?? valueText}></span>`
     : nothing;
 
-  return html`<style>${SLIDER_LOOK_CSS + (own?.css ?? '')}</style>
+  return html`<style>${(animated ? SLIDER_ANIMATED_CSS : SLIDER_LOOK_CSS) + (own?.css ?? '')}</style>
     <div class="mc-module mc-slider mc-slider-container ${vertical ? 'mc-slider-container--vertical' : 'mc-slider-container--horizontal'} ${vertical && bf ? 'mc-slider-container--bigfill' : ''}" ${lookRtlSheet()}>
       ${track}${beside}
       <span class="mc-sl-sr" role="status" ${ref(st.status)} .textContent=${message}></span>

@@ -1,5 +1,7 @@
+import type { HassEntity } from '../../types';
+import { entityPaint } from '../../utils/entity-color';
 import { str, unitOpacity } from '../../utils/safe-css';
-import { colour, colours, length, splitTop, styles } from '../../utils/tab-border';
+import { colour, colours, length, splitTop, styles, type EntityCss } from '../../utils/tab-border';
 
 // The tab_ design keys of a tabs module as custom properties plus `data-mc-tab` tokens. Every value is checked
 // against its own grammar and rebuilt from the parsed parts; the tokens are constants of this file, never config text.
@@ -139,14 +141,14 @@ function shadow(v: unknown): string | undefined {
 }
 
 /** One value of one per-tab key, checked against its grammar; undefined when it fails. */
-function parse(kind: Kind, v: unknown): string | undefined {
+function parse(kind: Kind, v: unknown, entity?: EntityCss): string | undefined {
   switch (kind) {
     case 'colour':
-      return colour(v);
+      return colour(v, entity);
     case 'bw':
       return length(v, 4, 32, false);
     case 'sides':
-      return colours(v);
+      return colours(v, entity);
     case 'bs':
       return styles(v);
     case 'radius':
@@ -194,8 +196,10 @@ const plain = (v: unknown): Record<string, unknown> | undefined => (v && typeof 
 /**
  * `phase`: the active tab's index, so a switch alternates the animation name and restarts it.
  * `style`: the tab style, for the Pills reading of the old indicator colour.
+ * `stateObj`: the entity the colours `entity` and `entity N%` follow; without its colour such a key counts as not set.
  */
-export function tabLook(design: unknown, phase = 0, style = 'default'): TabLook {
+export function tabLook(design: unknown, phase = 0, style = 'default', stateObj?: HassEntity): TabLook {
+  const entity: EntityCss = (v) => entityPaint(v, stateObj);
   const vars: Record<string, string> = {};
   const tokens = new Set<string>();
   const d = plain(design) ?? {};
@@ -204,10 +208,10 @@ export function tabLook(design: unknown, phase = 0, style = 'default'): TabLook 
     tokens.add(token);
   };
   for (const [key, prop, token] of COLOURS) {
-    const c = colour(d[key]);
+    const c = colour(d[key], entity);
     if (c) put(prop, c, token);
   }
-  const barBorder = colours(d.tab_bar_border_color);
+  const barBorder = colours(d.tab_bar_border_color, entity);
   if (barBorder) put('--mc-tb-bc', barBorder, 'bar-border');
   const barSides = styles(d.tab_bar_border_style);
   if (barSides) put('--mc-tb-bs', barSides, 'bar-border');
@@ -217,9 +221,9 @@ export function tabLook(design: unknown, phase = 0, style = 'default'): TabLook 
   }
   // the Design > Border fields are the base look of the tab buttons; a valid tab_border key wins
   const base: Record<string, unknown> = { ...d };
-  for (const [k, kind] of [['width', 'bw'], ['style', 'bs'], ['color', 'sides']] as const) if (parse(kind, d[`tab_border_${k}`]) === undefined) base[`tab_border_${k}`] = d[`border_${k}`];
+  for (const [k, kind] of [['width', 'bw'], ['style', 'bs'], ['color', 'sides']] as const) if (parse(kind, d[`tab_border_${k}`], entity) === undefined) base[`tab_border_${k}`] = d[`border_${k}`];
   for (const [key, kind, suffix, token] of TAB_FIELDS) {
-    const v = parse(kind, base[key]);
+    const v = parse(kind, base[key], entity);
     if (v) put(`--mc-tt-${suffix}`, v, token);
     if (v && kind === 'sides') focusColour(vars, 'tt', v);
   }
@@ -231,14 +235,14 @@ export function tabLook(design: unknown, phase = 0, style = 'default'): TabLook 
     const st = { ...plain(d[obj]) };
     if (obj === 'tab_active') {
       // the new keys win; an old key fills in only what is not set
-      const ind = colour(d.tab_indicator_color);
+      const first = (...values: unknown[]): unknown => values.find((v) => colour(v, entity));
       const pill = style === 'pills';
-      st.tab_color = colour(st.tab_color) ?? colour(d.tab_active_color);
-      st.tab_background = colour(st.tab_background) ?? colour(d.tab_active_background) ?? (pill ? ind : undefined);
-      st.tab_border_color = colours(st.tab_border_color) ?? (pill ? undefined : ind);
+      st.tab_color = first(st.tab_color, d.tab_active_color);
+      st.tab_background = first(st.tab_background, d.tab_active_background, pill ? d.tab_indicator_color : undefined);
+      if (!colours(st.tab_border_color, entity)) st.tab_border_color = pill ? undefined : first(d.tab_indicator_color);
     }
     for (const [key, kind, suffix, , token] of TAB_FIELDS) {
-      const v = parse(kind, st[key]);
+      const v = parse(kind, st[key], entity);
       if (v) put(`--mc-t${p}-${suffix}`, v, `${p}-${token}`);
       if (v && kind === 'sides') focusColour(vars, `t${p}`, v);
     }

@@ -40,7 +40,7 @@ async function build() {
   rmSync(BUILD_DIR, { recursive: true, force: true });
   mkdirSync(BUILD_DIR, { recursive: true });
   const webpack = require('webpack');
-  const config = require(join(ROOT, 'webpack.config.js'))({}, { mode: 'production' });
+  const config = require(join(ROOT, 'webpack.config.js'))({}, { mode: 'production' }).find((c) => c.name === 'card');
   config.output = { ...config.output, path: BUILD_DIR, clean: true };
   // hidden: a map file, no sourceMappingURL comment, so magic-card.js is byte-identical to the dist build
   config.devtool = 'hidden-source-map';

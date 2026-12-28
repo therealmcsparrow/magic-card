@@ -47,6 +47,14 @@
     "text": "Koppeling {n} is niet geldig, dus is weggelaten.",
     "hash": "9c9b580c"
   },
+  "image-transfer.reader.drawn-too-large": {
+    "text": "Delen van deze afbeelding zijn veel groter getekend dan de afbeelding zelf en kunnen je dashboard laten vastlopen. Maak ze kleiner.",
+    "hash": "b26e9dc4"
+  },
+  "image-transfer.reader.masks-too-heavy": {
+    "text": "Het tekenen van de maskers en clippaden duurt te lang en kan je dashboard laten vastlopen. Gebruik er minder of maak ze eenvoudiger.",
+    "hash": "4f4ef2d5"
+  },
   "image-transfer.reader.n": {
     "text": "{n, plural, one {# andere koppeling is niet geldig, dus is weggelaten.} other {# andere koppelingen zijn niet geldig, dus zijn weggelaten.}}",
     "hash": "3e1302d5"
@@ -54,6 +62,10 @@
   "image-transfer.reader.only-the-first-max-connections-were-kept": {
     "text": "{max, plural, one {Alleen de eerste # koppeling is bewaard.} other {Alleen de eerste # koppelingen zijn bewaard.}}",
     "hash": "3c8c85e8"
+  },
+  "image-transfer.reader.slow-to-draw": {
+    "text": "Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten. Je kunt de afbeelding nog steeds importeren.",
+    "hash": "31e04c17"
   },
   "image-transfer.reader.the-image-could-not-be-read": {
     "text": "De afbeelding kon niet worden gelezen.",
@@ -66,5 +78,9 @@
   "image-transfer.reader.the-image-is-larger-than-kb-kb": {
     "text": "De afbeelding is groter dan {kb} KB.",
     "hash": "bd2f98a0"
+  },
+  "image-transfer.reader.too-many-dashes": {
+    "text": "De stippellijnen hebben te veel streepjes en kunnen je dashboard laten vastlopen. Maak de streepjes langer of de lijnen korter.",
+    "hash": "6c81cfa7"
   }
 }

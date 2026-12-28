@@ -17,7 +17,7 @@ import {
 } from '../../utils/animation-presets';
 import { generateId } from '../../utils/id-generator';
 import { SCENE_INSETS } from '../../utils/seasonal.needs';
-import type { AnimationPreset } from '../../utils/animation-presets';
+import type { AnimationGroup, AnimationPreset } from '../../utils/animation-presets';
 import type { LibraryHass } from '../../anim-studio/animation-library';
 import { animLibrary } from '../../utils/anim-hooks';
 import { CUSTOM_PREFIX, customRefId, isCustomRef, validateAnimationDoc, type AnimationDoc } from '../../anim-studio/model';
@@ -30,6 +30,7 @@ import { openLibrary } from '../custom/library-sheet';
 import { cardStateOf } from '../custom/bridge';
 import { docBytes, hasCopy, keepPicked, setAnimationCopy } from '../custom/animation-copies';
 
+import type { EntityOffer } from './color-picker';
 import './color-picker';
 import './unit-field';
 import './entity-picker';
@@ -117,6 +118,16 @@ export class AnimationList extends LitElement {
    * presets and no "On tap" play, because the element has no layer for them.
    */
   @property({ type: Boolean }) motionOnly = false;
+  /** Only the built-in presets of these groups: no library, card copies or catalogue, and no "On tap" play. */
+  @property({ attribute: false }) groups?: AnimationGroup[];
+  /** The Target choices in place of module, icon and label; a new entry gets the first. */
+  @property({ attribute: false }) targets?: Array<{ value: string; label: string }>;
+  /** The most entries: Add is off from there. */
+  @property({ type: Number }) max?: number;
+  /** The most characters in State value; any number when it is not set. */
+  @property({ type: Number }) maxState?: number;
+  /** No "Entity for play condition": Play reads `defaultEntity`. */
+  @property({ type: Boolean }) noTriggerEntity = false;
   /** What the Target "Module" choice is called (a tabs module's tab button reads "Tab"). */
   @property({ type: String }) moduleLabel = '';
   @property({ attribute: false }) hass?: HomeAssistant;
@@ -125,7 +136,7 @@ export class AnimationList extends LitElement {
   /** Card / row / column: no default entity, so entity Play options need "Entity for play condition". */
   @property({ type: Boolean }) requireTriggerEntity = false;
   /** The Color field offers the module entity's state colour (`entity` / `entity N%`). */
-  @property({ type: Boolean }) allowEntityColor = false;
+  @property({ type: Boolean }) allowEntityColor: EntityOffer = false;
   @property({ type: String }) entityColor = '';
   @property({ attribute: false }) onChange?: (list: AnimationConfig[]) => void;
 
@@ -137,13 +148,25 @@ export class AnimationList extends LitElement {
   @state() private _catalogue?: CataloguePreset[];
 
   private _unsubLibrary?: () => void;
+  /** The place of the entry just deleted, until the shorter list is drawn: the focus then moves on from there. */
+  private _removed?: number;
+
+  /** Whether only built-in presets are offered. */
+  private get _plain(): boolean {
+    return this.motionOnly || !!this.groups;
+  }
+
+  private _offers(p: AnimationPreset): boolean {
+    if (this.groups && (!this.groups.includes(p.group) || p.trigger === 'tap')) return false;
+    return !this.motionOnly || isMotionPreset(p);
+  }
 
   connectedCallback(): void {
     super.connectedCallback();
     this._unsubLibrary ??= animLibrary().subscribe(() => {
       this._libVersion = animLibrary().version;
     });
-    if (!this._catalogue && !this.motionOnly)
+    if (!this._catalogue && !this._plain)
       void loadCatalogue().then((m) => {
         if (m) this._catalogue = m.CATALOGUE;
       });
@@ -157,7 +180,7 @@ export class AnimationList extends LitElement {
 
   protected willUpdate(changed: PropertyValues): void {
     // the picker needs the library: one shared fetch / subscription per page (lazy)
-    if (changed.has('hass') && !this.motionOnly) animLibrary().ensure(this.hass as unknown as LibraryHass | undefined);
+    if (changed.has('hass') && !this._plain) animLibrary().ensure(this.hass as unknown as LibraryHass | undefined);
   }
 
   /** "My animations": the library's documents, only once it answered. */
@@ -205,8 +228,17 @@ export class AnimationList extends LitElement {
     return this._catalogue?.find((e) => catRef(e.id) === preset || catLiveRef(e.id) === preset);
   }
 
-  /** The follow control is part of the lazy icon animator chunk: load it once an entry plays a catalogue preset with a glow. */
-  protected updated(): void {
+  /** The deleted entry takes its focused button along: the focus goes to Delete of the next entry, else of the previous one, else to Add. */
+  private _focusAfterRemove(): void {
+    const at = this._removed!;
+    this._removed = undefined;
+    const del = this.renderRoot.querySelectorAll<HTMLElement>('.cond-head .danger');
+    (del[at] ?? del[at - 1] ?? this.renderRoot.querySelector<HTMLElement>('.add'))?.focus();
+  }
+
+  protected updated(changed: PropertyValues): void {
+    if (this._removed !== undefined && this.animations.length < ((changed.get('animations') as AnimationConfig[] | undefined)?.length ?? 0)) this._focusAfterRemove();
+    // the follow control is part of the lazy icon animator chunk: load it once an entry plays a catalogue preset with a glow
     if (!customElements.get(FOLLOW_TAG) && this.animations.some((a) => this._catEntry(a.preset)?.glow))
       void loadIconAnimator().then((ok) => ok && this.requestUpdate());
   }
@@ -261,11 +293,14 @@ export class AnimationList extends LitElement {
   }
 
   private _add(): void {
-    const first = this.motionOnly ? ANIMATION_PRESETS.find(isMotionPreset) ?? ANIMATION_PRESETS[0] : ANIMATION_PRESETS[0];
-    this._write([...this.animations, newAnimation(first.id, generateId('anim'), this.spinIcon)]);
+    const first = ANIMATION_PRESETS.find((p) => this._offers(p)) ?? ANIMATION_PRESETS[0];
+    const entry = newAnimation(first.id, generateId('anim'), this.spinIcon);
+    if (this.targets?.length) entry.target = this.targets[0].value as AnimationConfig['target'];
+    this._write([...this.animations, entry]);
   }
 
   private _remove(index: number): void {
+    this._removed = index;
     this._write(this.animations.filter((_a, i) => i !== index));
   }
 
@@ -305,9 +340,9 @@ export class AnimationList extends LitElement {
   }
 
   private _presetSelect(id: string, index: number, value: string): TemplateResult {
-    const motion = this.motionOnly;
-    const mine = motion ? [] : this._mine();
-    const card = motion ? [] : this._cardDocs();
+    const plain = this._plain;
+    const mine = plain ? [] : this._mine();
+    const card = plain ? [] : this._cardDocs();
     // two entries that read the same (a built-in "Pendulum" and an imported one) show the id after the name
     const seen = new Map<string, number>();
     const key = (n: string): string => n.trim().toLowerCase();
@@ -318,10 +353,13 @@ export class AnimationList extends LitElement {
     // a Follows entity pick shows its plain entry in the dropdown
     const shown = ent ? catRef(ent.id) : value;
     const preset = getAnimationPreset(value);
-    const known = (motion ? !!preset && isMotionPreset(preset) : !!preset) || !!this._catEntry(value) || (!cat && !!this._doc(value)) || (isCustomRef(value) && card.some((d) => d.id === customRefId(value)));
+    const known = (!!preset && this._offers(preset)) || !!this._catEntry(value) || (!cat && !!this._doc(value)) || (isCustomRef(value) && card.some((d) => d.id === customRefId(value)));
     // a stored catalogue pick reads as its id until the catalogue loaded (or when it is not in it)
-    const unknown = motion && (preset || isCustomRef(value))
-      ? t('card-editor.animation-list.name-not-played-on-tabs', { name: preset ? lt(preset.name) : customRefId(value) })
+    const name = preset ? lt(preset.name) : customRefId(value);
+    const unknown = plain && (preset || isCustomRef(value))
+      ? this.groups
+        ? t('card-editor.animation-list.name-not-played-here', { name })
+        : t('card-editor.animation-list.name-not-played-on-tabs', { name })
       : cat
         ? this._doc(value)?.name ?? customRefId(value)
         : isCustomRef(value)
@@ -345,15 +383,15 @@ export class AnimationList extends LitElement {
                 ${card.map((d) => html`<option value=${CUSTOM_PREFIX + d.id} ?selected=${CUSTOM_PREFIX + d.id === value}>${label(d.name, d.id)}</option>`)}
               </optgroup>`
             : nothing}
-          ${ANIMATION_GROUPS.filter((g) => !motion || ANIMATION_PRESETS.some((p) => p.group === g && isMotionPreset(p))).map(
+          ${ANIMATION_GROUPS.filter((g) => !plain || ANIMATION_PRESETS.some((p) => p.group === g && this._offers(p))).map(
             (g) => html`<optgroup label=${lt(GROUP_LABELS[g])}>
-              ${ANIMATION_PRESETS.filter((p) => p.group === g && (!motion || isMotionPreset(p))).map(
+              ${ANIMATION_PRESETS.filter((p) => p.group === g && this._offers(p)).map(
                 (p) => html`<option value=${p.id} ?selected=${p.id === value}>${lt(p.name)}</option>`,
               )}
-              ${g === LIGHT_GROUP && !motion ? this._catOptions(g, shown) : nothing}
+              ${g === LIGHT_GROUP && !plain ? this._catOptions(g, shown) : nothing}
             </optgroup>`,
           )}
-          ${this._catalogue && !motion
+          ${this._catalogue && !plain
             ? // the catalogue comes in CATALOGUE_GROUPS order
               [...new Set(this._catalogue.map((e) => e.group))].filter((g) => g !== LIGHT_GROUP).map(
                 (g) => html`<optgroup label=${g}>${this._catOptions(g, shown)}</optgroup>`,
@@ -369,12 +407,12 @@ export class AnimationList extends LitElement {
   }
 
   private _target(index: number, a: AnimationConfig, fallback: 'module' | 'icon' = 'module'): TemplateResult {
-    const opts = [
+    const opts = this.targets ?? [
       { value: 'module', label: this.moduleLabel || t('card-editor.animation-list.module') },
       { value: 'icon', label: t('card-editor.animation-list.icon') },
       ...(this.allowLabel ? [{ value: 'label', label: t('card-editor.animation-list.label') }] : []),
     ];
-    const current = opts.some((o) => o.value === a.target) ? a.target : fallback;
+    const current = opts.some((o) => o.value === a.target) ? a.target : this.targets ? opts[0].value : fallback;
     const pick = (v: string) => this._patch(index, { target: v as AnimationConfig['target'] });
     const onKey = (e: KeyboardEvent) => {
       if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
@@ -511,7 +549,7 @@ export class AnimationList extends LitElement {
   }
 
   private _block(a: AnimationConfig, index: number, note: string | undefined): TemplateResult {
-    if (isCustomRef(a.preset)) return this._customBlock(a, index, note);
+    if (isCustomRef(a.preset) && !this.groups) return this._customBlock(a, index, note);
     const p = getAnimationPreset(a.preset);
     if (p?.seasonal) return this._seasonalBlock(a, index, note, p);
     const d = p?.defaults;
@@ -539,21 +577,9 @@ export class AnimationList extends LitElement {
         </div>
         ${note ? html`<p class="help anim-note">${note}</p>` : nothing}
         ${this._field(t('card-editor.animation-list.preset'), this._presetSelect(id('preset'), index, a.preset), id('preset'))}
-        ${this.allowIcon ? this._field(t('card-editor.animation-list.target'), this._target(index, a, this.spinIcon && spinsIcon(a, p) ? 'icon' : 'module')) : nothing}
+        ${this.allowIcon || this.targets ? this._field(t('card-editor.animation-list.target'), this._target(index, a, this.spinIcon && spinsIcon(a, p) ? 'icon' : 'module')) : nothing}
         ${this._play(index, a, trigger, id('play'))}
-        ${trigger === 'state'
-          ? this._field(
-              t('card-editor.animation-list.state-value'),
-              html`<input
-                class="input"
-                id=${id('state')}
-                type="text"
-                .value=${a.state || ''}
-                @input=${(e: InputEvent) => this._patch(index, { state: (e.target as HTMLInputElement).value })}
-              />`,
-              id('state'),
-            )
-          : nothing}
+        ${this._stateValue(index, a, trigger, id('state'))}
         ${this._field(
           t('card-editor.animation-list.colour'),
           html`<mc-color-picker
@@ -755,19 +781,7 @@ export class AnimationList extends LitElement {
               ></mc-entity-picker>`,
             )
           : nothing}
-        ${trigger === 'state'
-          ? this._field(
-              t('card-editor.animation-list.state-value'),
-              html`<input
-                class="input"
-                id=${id('state')}
-                type="text"
-                .value=${a.state || ''}
-                @input=${(e: InputEvent) => this._patch(index, { state: (e.target as HTMLInputElement).value })}
-              />`,
-              id('state'),
-            )
-          : nothing}
+        ${this._stateValue(index, a, trigger, id('state'))}
         ${doc.kind === 'sequence'
           ? nothing
           : this._field(
@@ -840,21 +854,23 @@ export class AnimationList extends LitElement {
    */
   private _play(index: number, a: AnimationConfig, trigger: string, playId: string): TemplateResult {
     const hasEntity = !!(a.trigger_entity || (!this.requireTriggerEntity && this.defaultEntity));
-    const opts = TRIGGERS.filter((tr) => !this.motionOnly || tr.value !== 'tap' || trigger === 'tap').map((tr) => ({
+    const opts = TRIGGERS.filter((tr) => !this._plain || tr.value !== 'tap' || trigger === 'tap').map((tr) => ({
       ...tr,
       label: t(tr.label),
       disabled: !!tr.entity && !hasEntity && tr.value !== trigger,
     }));
     return html`
-      ${this._field(
-        t('card-editor.animation-list.entity-for-play-condition'),
-        html`<mc-entity-picker
-          .hass=${this.hass}
-          .value=${a.trigger_entity || ''}
-          .label=${this.defaultEntity && !this.requireTriggerEntity ? t('card-editor.animation-list.module-entity-entity', { entity: this.defaultEntity }) : t('card-editor.animation-list.entity-for-play-condition')}
-          @value-changed=${(e: CustomEvent) => this._patch(index, { trigger_entity: e.detail.value })}
-        ></mc-entity-picker>`,
-      )}
+      ${this.noTriggerEntity
+        ? nothing
+        : this._field(
+            t('card-editor.animation-list.entity-for-play-condition'),
+            html`<mc-entity-picker
+              .hass=${this.hass}
+              .value=${a.trigger_entity || ''}
+              .label=${this.defaultEntity && !this.requireTriggerEntity ? t('card-editor.animation-list.module-entity-entity', { entity: this.defaultEntity }) : t('card-editor.animation-list.entity-for-play-condition')}
+              @value-changed=${(e: CustomEvent) => this._patch(index, { trigger_entity: e.detail.value })}
+            ></mc-entity-picker>`,
+          )}
       ${this._field(
         t('card-editor.animation-list.play'),
         this._select(playId, trigger, opts, (v) => this._patch(index, { trigger: v as AnimationTrigger })),
@@ -864,6 +880,22 @@ export class AnimationList extends LitElement {
         ? html`<p class="help">${t('card-editor.animation-list.pick-an-entity-this-condition-never')}</p>`
         : nothing}
     `;
+  }
+
+  private _stateValue(index: number, a: AnimationConfig, trigger: string, id: string): TemplateResult | typeof nothing {
+    if (trigger !== 'state') return nothing;
+    return this._field(
+      t('card-editor.animation-list.state-value'),
+      html`<input
+        class="input"
+        id=${id}
+        type="text"
+        maxlength=${this.maxState ?? nothing}
+        .value=${a.state || ''}
+        @input=${(e: InputEvent) => this._patch(index, { state: (e.target as HTMLInputElement).value })}
+      />`,
+      id,
+    );
   }
 
   private _time(index: number, key: 'duration' | 'delay', value: string | undefined, placeholder: string | undefined): TemplateResult {
@@ -884,10 +916,10 @@ export class AnimationList extends LitElement {
       <div class="list">
         ${this.animations.map((a, i) => this._block(a, i, notes[i]))}
         <div>
-          <button type="button" class="btn btn-text btn-sm" @click=${() => this._add()}>
+          <button type="button" class="btn btn-text btn-sm add" ?disabled=${this.max !== undefined && this.animations.length >= this.max} @click=${() => this._add()}>
             <ha-icon icon="mdi:plus"></ha-icon>${t('card-editor.animation-list.add-animation')}
           </button>
-          ${this.motionOnly
+          ${this._plain
             ? nothing
             : html`<button type="button" class="btn btn-text btn-sm" @click=${(e: Event) => void openLibrary(e.currentTarget as HTMLElement, this.hass, 'animation')}>${t('card-editor.animation-list.library')}</button>`}
         </div>

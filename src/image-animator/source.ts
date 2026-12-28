@@ -7,6 +7,7 @@ import {
   type ImageListResult,
   type SavedImage,
 } from '../contracts/mcu-library-images';
+import type { ImageDrawLimit } from '../contracts/image-draw-limit';
 import type { SanitizedImage } from '../contracts/svg-image';
 import { loadImageTools } from './image-loader';
 import { t } from './i18n';
@@ -20,7 +21,7 @@ export interface LibraryHass {
   callWS<T>(msg: Record<string, unknown>): Promise<T>;
 }
 
-export type FailReason = 'missing' | 'too_large' | 'not_svg' | 'unsafe_markup' | 'needs_utils' | 'invalid_animation' | 'conflict' | 'failed';
+export type FailReason = 'missing' | 'too_large' | 'not_svg' | 'unsafe_markup' | 'needs_utils' | 'invalid_animation' | 'conflict' | 'failed' | ImageDrawLimit;
 export interface Failed {
   ok: false;
   reason: FailReason;
@@ -42,6 +43,8 @@ export interface Opened {
   maxBytes: number;
   /** An upload that is not in the library yet; the first save adds it. */
   isNew?: boolean;
+  /** The image may take seconds to draw: a warning, and it can be saved all the same. Known for an upload and after a save. */
+  slow?: boolean;
 }
 
 export interface Caps {
@@ -68,7 +71,7 @@ export async function readCaps(hass: LibraryHass): Promise<Caps | undefined> {
 
 /** The reason a sanitiser error is shown as. */
 export function reasonOf(error: NonNullable<SanitizedImage['error']>): FailReason {
-  return error === 'too_large' ? 'too_large' : error === 'unsafe_markup' || error === 'too_complex' ? 'unsafe_markup' : 'not_svg';
+  return error === 'too_large' || error === 'too_many_dashes' || error === 'masks_too_heavy' || error === 'drawn_too_large' ? error : error === 'unsafe_markup' || error === 'too_complex' ? 'unsafe_markup' : 'not_svg';
 }
 
 /** Bytes a record counts against the cap: the svg plus the compact JSON of its bindings and animation (each left out when empty). */
@@ -130,11 +133,11 @@ async function openUpload(hass: LibraryHass, file: File): Promise<Opened | Faile
   }
   const tools = await loadImageTools();
   if (!tools) return { ok: false, reason: 'failed' };
-  const clean = tools.api.sanitizeImage(text, { file: true });
+  const clean = tools.api.sanitizeImage(text, { file: true, save: true });
   if (clean.error) return { ok: false, reason: reasonOf(clean.error) };
   if (recordBytes(clean.markup, undefined, undefined) > caps.maxBytes) return { ok: false, reason: 'too_large' };
   const name = file.name.replace(/\.svg$/i, '').replace(/[-_]+/g, ' ').trim().slice(0, 64) || t('image-animator.source.image');
-  return { ok: true, id: freeId(name, caps.ids), name, svg: clean.markup, viewBox: clean.viewBox, bindings: [], canSave: true, maxBytes: caps.maxBytes, isNew: true };
+  return { ok: true, id: freeId(name, caps.ids), name, svg: clean.markup, viewBox: clean.viewBox, bindings: [], canSave: true, maxBytes: caps.maxBytes, isNew: true, slow: clean.slow };
 }
 
 /** Opens a library image, or a sanitised upload as a new image that is written to the library on its first save. */

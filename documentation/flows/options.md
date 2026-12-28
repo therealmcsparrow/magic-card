@@ -128,7 +128,7 @@ On a light card, a line colour or line end colour that is too pale to show is da
 - A colour, or `entity`, works as for `color`.
 - Unset: the theme's secondary text colour at 50% opacity, which reads on light and dark cards.
 
-The editor offers the entity colour button on Colour only. Type `entity` in Idle colour to use it there.
+Colour and Idle colour both have the entity colour button in the editor when the flow, or the module it starts from, has an entity. Without one, a stored `entity` shows as "Entity colour (no entity)".
 
 ## Width, dots and speed
 

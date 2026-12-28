@@ -73,7 +73,7 @@ The window that opens for a new image has three tiles: **Blank canvas**, **Paste
 
 Both are cleaned and read in the same way as Import an SVG file, below, and the same summary says what was removed.
 
-If the file or text cannot be opened, the window stays open and says why in one line under the tiles, for example "That file is too big to open (over 8 MB). Try a smaller copy.", "That SVG is too big to open (over 8 MB). Try a smaller copy." or "That drawing is over 256 KiB." Nothing changes, your pasted text stays in the box, and the focus goes back to the button you used. A file or text can be up to 8 MB to be opened, but the cleaned drawing must still fit in the image size limit (256 KiB, or 1 MiB with Magic Card Utils 2026.11.02 or newer).
+If the file or text cannot be opened, the window stays open and says why in one line under the tiles, for example "That file is too big to open (over 8 MB). Try a smaller copy.", "That SVG is too big to open (over 8 MB). Try a smaller copy." or "That drawing is over 256 KiB." An image that could freeze your dashboard is refused here too. See [Images that are too heavy to draw](README.md#images-that-are-too-heavy-to-draw). Nothing changes, your pasted text stays in the box, and the focus goes back to the button you used. A file or text can be up to 8 MB to be opened, but the cleaned drawing must still fit in the image size limit (256 KiB, or 1 MiB with Magic Card Utils 2026.11.02 or newer).
 
 Start from… while you draw replaces your drawing with the new one as one step. Undo brings the old one back, and the image keeps its name, so Save updates the same image. Close or Esc closes the window and leaves the drawing as it is. In a new image, closing the window before the first drawing closes the editor.
 
@@ -140,6 +140,9 @@ If a save fails, the Save window shows the reason in words and stays open, so yo
 
 - **Too big to save: 270 KiB of 256 KiB.** The drawing is over the limit. Simplify it, then save again.
 - **The library does not accept the text "javascript:", in the layer "Title". Change it, then save again.** The library refuses some words in text layers. The Save window names the word and, where it can find it, the layer.
+- **The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.** The drawing has too many dashes. Change the dashes of its lines, then save again.
+- **The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.** Simplify the masks and clip paths, or remove some.
+- **Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.** Look for a shape or group with a very large scale. All three messages are explained in [Images that are too heavy to draw](README.md#images-that-are-too-heavy-to-draw).
 - **This image was changed somewhere else.** Choose Save as a copy to keep your work, or Reload to see the other version.
 - **You can look at this image but not change it. Ask an administrator.** Your account is view-only.
 - **The library refused this image: {reason}.** The library gave a reason. If it gave none, the editor says "The library refused this image. Use Export file to keep a copy."

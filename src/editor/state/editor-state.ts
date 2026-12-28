@@ -53,6 +53,7 @@ import { EDITOR_DEBOUNCE_MS, EDITOR_DRAG_IDLE_MS, EDITOR_DRAG_SEND_MS } from '..
 import { clampSelection, itemAt, layoutModuleAt, moduleAt, selectionFromPath, selectionToPath } from '../studio/selection';
 import { ChildStep, childListKey, childSlots } from '../../utils/module-path';
 import { descendantAt, hasSlotNodes, mutableSlot } from '../../utils/module-path-edit';
+import { designToCopy, keepCleared } from './template-sync';
 import { copyModuleToClipboard, docPool, pasteAnimations, readModuleClip, referencedDocs } from './module-clipboard';
 import { animationDocList, customAnimationIds } from '../../utils/custom-animations';
 import { withTemplateAnimations } from '../../services/template-merge';
@@ -283,9 +284,9 @@ export class EditorStateManager {
     this.notify();
   }
 
-  /** The linked template's custom animations (fetched with the template; undefined when none). */
-  setTemplateAnimations(docs: Array<Record<string, unknown>> | undefined): void {
-    this.state = { ...this.state, templateAnimations: docs };
+  /** The linked template's custom animations (undefined when none) and its config, fetched together. */
+  setTemplateAnimations(docs: Array<Record<string, unknown>> | undefined, config?: EditorState['templateConfig']): void {
+    this.state = { ...this.state, templateAnimations: docs, templateConfig: config };
     this.notify();
   }
 
@@ -520,12 +521,14 @@ export class EditorStateManager {
 
   /** Copy the target's design to the design clipboard (src/utils/design-clipboard.ts). */
   copyDesign(target: DesignTarget): void {
-    copyDesign(this._designItem(this.state.config, target)?.design as DesignConfig | undefined);
+    const { config } = this.state;
+    copyDesign(designToCopy(this._designItem(config, target)?.design as DesignConfig | undefined, !!config.template));
   }
 
   /**
    * Paste the clipboard design onto the target (one undo step). On a template-linked card it is an
-   * override: a module marks each changed design key, a row / column its whole design.
+   * override: a module marks each changed design key, a row / column its whole design. A colour the
+   * paste leaves out stays empty there, or the template's would come back.
    */
   pasteDesign(target: DesignTarget, mode: PasteMode): boolean {
     const clip = readDesignClipboard();
@@ -539,6 +542,7 @@ export class EditorStateManager {
     if (config.template && target.module !== undefined && (target.child?.length || target.slot !== undefined)) {
       this._markChildList(config, target.row, target.col!, target.module);
     } else if (config.template) {
+      keepCleared(before, next);
       const marks = new Set(item.not_synced || []);
       if (target.module === undefined) marks.add('design');
       else
@@ -797,7 +801,7 @@ export class EditorStateManager {
     const mod = moduleAt(this.state.config, sel);
     if (!mod) return undefined;
     const pool = docPool(this._playedDocs(this.state.config));
-    return copyModuleToClipboard(mod, referencedDocs(mod, pool));
+    return copyModuleToClipboard(mod, referencedDocs(mod, pool), !!this.state.config.template);
   }
 
   /**

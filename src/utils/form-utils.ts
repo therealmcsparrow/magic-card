@@ -364,7 +364,10 @@ export function renderColorField(
   /** Offer Solid | Gradient: 'linear' (angle only) or 'css' (linear and radial). Default: solid only. */
   gradient: '' | 'linear' | 'css' = '',
   gradientNote = '',
-  /** Offer "entity colour" (contract entity-colour): `color`, the entity's live state colour, and `attributes`, also a colour from one of them (slider colours). */
+  /**
+   * The field takes an "entity colour" (contract entity-colour): `color`, the entity's live state colour (none without an entity),
+   * and `attributes`, also a colour from one of them (slider colours). Left out: the field never takes one.
+   */
   entity?: { color?: string; attributes?: Record<string, unknown> },
 ): TemplateResult {
   if (skipField(label, value)) return html``;
@@ -376,7 +379,7 @@ export function renderColorField(
         .label=${label}
         .gradient=${gradient}
         .gradientNote=${gradientNote}
-        .allowEntity=${!!entity?.color}
+        .allowEntity=${!!entity && (!!entity.color || 'none')}
         .allowAttribute=${!!entity?.attributes}
         .entityColor=${entity?.color ?? ''}
         .entityAttributes=${entity?.attributes}

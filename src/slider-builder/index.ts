@@ -8,6 +8,8 @@ import { UiTileGroup } from '../ui-kit/elements/tile-group';
 import { UiToast } from '../ui-kit/elements/toast';
 import { UiWindow } from '../ui-kit/elements/window';
 import { StudioFrame } from '../ui-kit/frame/studio-frame';
+import { resolveAnimations } from '../anim-studio/resolve';
+import { provideAnimChunk } from '../slider-look/animations';
 import { buildCustom } from '../utils/shape-custom';
 import { useCustomBuilder } from '../utils/shape-custom-loader';
 import { SLIDER_BUILDER_PREVIEW_TAG, SliderBuilderPreview } from './preview';
@@ -26,6 +28,8 @@ defineKitElements([
 ]);
 // the preview draws a custom track shape at once: the builder of those outlines is part of this file
 useCustomBuilder(buildCustom);
+// and so are the animations in the track and the fill, whose keyframes are in the styles of the preview
+provideAnimChunk({ module: () => ({ resolveAnimations }), load: async () => true, whenReady: (cb) => cb() });
 
 for (const [tag, ctor] of [
   [SLIDER_BUILDER_PREVIEW_TAG, SliderBuilderPreview],

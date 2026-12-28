@@ -201,20 +201,21 @@ export class McImageAnimator extends LitElement {
     } finally {
       this._saving = false;
     }
-    if (r.ok) this._saved(o, r.id, r.notice.kind === 'unknown', r.summary?.updated_at);
+    if (r.ok) this._saved(o, r.id, r.notice.kind === 'unknown', r.summary?.updated_at, r.slow);
     else if (r.reason !== 'cancelled') this._reason = r.reason;
     if (this._closeAfterSave) {
       this._closeAfterSave = false;
-      this._close();
+      // a warning that this save brings up is read first; the next Close closes
+      if (!(r.ok && r.slow && !o.slow)) this._close();
     }
   }
 
   /** Takes the library's id and time, marks what was sent as clean and tells the opener. */
-  private _saved(o: Opened, id: string, unchecked: boolean, updatedAt: string | undefined): void {
+  private _saved(o: Opened, id: string, unchecked: boolean, updatedAt: string | undefined, slow?: boolean): void {
     this._unchecked = unchecked;
     void this._readLibrary();
     const now = this._opened ?? o;
-    this._opened = { ...now, id, isNew: false, updatedAt: updatedAt ?? now.updatedAt };
+    this._opened = { ...now, id, isNew: false, updatedAt: updatedAt ?? now.updatedAt, slow };
     this._clean = snapshot(o);
     this._note = 'saved';
     this._announce(id);
@@ -647,6 +648,12 @@ export class McImageAnimator extends LitElement {
         return t('image-animator.mc-image-animator.this-file-is-not-an-svg-drawing');
       case 'unsafe_markup':
         return t('image-animator.mc-image-animator.this-drawing-contains-markup-that-cannot-be');
+      case 'too_many_dashes':
+        return t('image-animator.mc-image-animator.too-many-dashes');
+      case 'masks_too_heavy':
+        return t('image-animator.mc-image-animator.masks-too-heavy');
+      case 'drawn_too_large':
+        return t('image-animator.mc-image-animator.drawn-too-large');
       case 'needs_utils':
         return t('image-animator.mc-image-animator.animating-needs-a-newer-magic-card-utils');
       case 'invalid_animation':
@@ -713,13 +720,16 @@ export class McImageAnimator extends LitElement {
 
   private _warnings(o: Opened): TemplateResult | typeof nothing {
     const heavy = o.animation ? heavyReasons(o.animation) : [];
-    if (!heavy.length && !this._libraryBytes) return nothing;
+    if (!heavy.length && !this._libraryBytes && !o.slow) return nothing;
     return html`<div class="warnings">
       ${heavy.length
         ? html`<p role="status">${t('image-animator.mc-image-animator.this-animation-is-heavy-and-may-run-slowly-on')}</p>
             <ul>${heavy.map((r) => html`<li>${this._heavyLine(r)}</li>`)}</ul>`
         : nothing}
       ${this._libraryBytes ? html`<p role="status">${t('image-animator.mc-image-animator.your-image-library-is-over-50-mib-a-large')}</p>` : nothing}
+      ${o.slow
+        ? html`<p role="status">${this._note === 'saved' ? t('image-animator.mc-image-animator.saved-slow-to-draw') : t('image-animator.mc-image-animator.slow-to-draw')}</p>`
+        : nothing}
     </div>`;
   }
 

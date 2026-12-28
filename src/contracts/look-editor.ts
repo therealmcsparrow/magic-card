@@ -7,7 +7,7 @@ import type { MessageIndex } from './i18n';
  * settings count, tier notices. */
 
 export const LOOK_EDITOR_CONTRACT = '1.1.0';
-export const LOOK_EDITOR_CONTRACT_REVISION = 5;
+export const LOOK_EDITOR_CONTRACT_REVISION = 6;
 
 export const FLOW_LOOK_EDITOR_TAG = 'mc-flow-look-editor';
 export const SLIDER_LOOK_EDITOR_TAG = 'mc-slider-look-editor';
@@ -45,7 +45,7 @@ export interface FlowLookEditorElement extends HTMLElement {
   hass?: HomeAssistant;
   /** The flow's key on the card (flowKeys); used for the budget lookup and section state. */
   flowKey: string;
-  /** Optional CSS colour the swatch of an 'entity' colour shows (the host resolves the flow's entity, else the From module's). */
+  /** Optional CSS colour the swatch of an 'entity' colour shows (the host resolves the flow's entity, else the From module's). Undefined: the flow has no entity. */
   entityColor?: string;
   /** Requested / drawn / quality per flow key (quality = the card's tier). */
   budget?: FlowBudget;
@@ -64,12 +64,15 @@ export interface SliderLookEditorElement extends HTMLElement {
   hass?: HomeAssistant;
   /** Template id for not_synced marking (same as the other module fields). */
   template?: string;
+  /** Optional: the same slider in the linked template. With it, a setting that differs shows Reset to template. */
+  templateModule?: SliderModuleConfig;
   /** Optional: the entity the slider controls (host-resolved: template or source entity); falls back to config.entity. */
   entity?: string;
   /** Open sections (rule 10; inspector-owned) and their toggle. */
   open: ReadonlySet<string>;
   onToggle?: (section: string) => void;
-  /** The object before the last preset / reset (inspector-owned); shows the inline Undo. */
+  /** The object before the last change that can be undone (inspector-owned); shows the inline Undo. After an Undo the
+   * inspector may hand in the one before it, so each preset, saved slider or reset is undone on its own. */
   undo?: SliderModuleConfig;
   onUndoChange?: (snapshot: SliderModuleConfig | undefined) => void;
   onChange?: (next: SliderModuleConfig) => void;

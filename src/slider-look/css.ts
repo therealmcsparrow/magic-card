@@ -85,6 +85,26 @@ export const SLIDER_LOOK_CSS = `
 @media (prefers-reduced-motion:reduce){.mc-sl-f,.mc-sl-th,.mc-sl-b{transition:none}.mc-tile-slider.mc-dragging .mc-sl-th{--sc:1}}
 `.replace(/\n/g, '');
 
+// The animation layers, only on the page of a slider that has them. The clip of the fill layer is the one of .mc-sl-f. With
+// segments a mask (--sl-cut) leaves the gaps free, and --sl-o moves the clip to where the fill of the segments ends (segmentCut
+// and segmentShift in animations.ts). Colour cycle turns the hue, which the white or black of the fill layer does not have, so
+// it gets a red there.
+export const SLIDER_FX_CSS = `
+.mc-sl-box .mc-sl-fx,.mc-sl-fx>.mc-anim-fx{position:absolute;top:0;right:0;bottom:0;left:0}
+.mc-sl-fx{border-radius:var(--sl-r);pointer-events:none}
+.mc-sl-fx--f{--mca-color-cycle-bg-c:#f44;clip-path:inset(0 calc((1 - var(--v)) * 100% + var(--sl-o,0px)) 0 0 round var(--sl-r));transition:clip-path 180ms ease-in-out}
+.mc-tile-slider--vertical .mc-sl-fx--f{clip-path:inset(calc((1 - var(--v)) * 100% + var(--sl-o,0px)) 0 0 0 round var(--sl-r))}
+.mc-tile-slider.mc-dragging .mc-sl-fx--f,.mc-sl--segmented .mc-sl-fx--f{transition:none}
+.mc-sl--segmented .mc-sl-fx{--sl-r:0px;-webkit-mask:var(--sl-cut);mask:var(--sl-cut)}
+.mc-tile-slider[data-mc-rtl] .mc-sl-fx{transform:scaleX(-1)}
+.mc-tile-slider[offscreen] .mc-sl-p .mc-sl-fi{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.mc-sl-fx--f{transition:none}}
+`.replace(/\n/g, '');
+
+// The sheet of a slider with animations. Its pause rule leaves the layers and their particles out: without their animation the
+// fade-in and the particles would start over when the slider is back on screen or its card plays again.
+export const SLIDER_ANIMATED_CSS = SLIDER_LOOK_CSS.replace('.mc-sl-p *{', '.mc-sl-p :not(.mc-anim-fx):not(.mc-sl-fi){') + SLIDER_FX_CSS;
+
 // The mirrored rules of a right-to-left horizontal track, adopted by the page only (the track's markup stays the same in both directions).
 export const SLIDER_LOOK_RTL_CSS = `
 .mc-tile-slider[data-mc-rtl] .mc-sl-f{transform:scaleX(-1)}

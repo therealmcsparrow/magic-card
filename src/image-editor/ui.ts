@@ -152,6 +152,7 @@ export function detailsWin(x: ImageExt): TemplateResult {
       <p class="help">${t('image-editor.ui.name-is-the-only-thing-you-need')}</p>
       ${d.fault ? notice({ tone: 'error', text: d.fault }) : nothing}
       ${x.libraryWarn ? notice({ tone: 'warn', text: t('image-editor.ui.the-library-holds-mib-mib-very-large-libraries', { mib: Math.round(x.libraryWarn.bytes / 1048576) }) }) : nothing}
+      ${x.shell.out.slow ? notice({ tone: 'warn', text: t('image-editor.library.slow-to-draw') }) : nothing}
       <details class="more" ?open=${d.more} @toggle=${(e: Event) => (d.more = (e.target as HTMLDetailsElement).open)}>
         <summary>${t('image-editor.ui.more-details')}</summary>
         ${input('img-keywords', t('image-editor.ui.keywords'), d.keywords, (v) => set({ keywords: v }))}

@@ -1,4 +1,4 @@
-// applyLook: a parsed look plus a card config to a new config and the summary of what Keep changes (contract look-grammar 2.1.0).
+// applyLook: a parsed look plus a card config to a new config and the summary of what Keep changes (contract look-grammar 2.2.0).
 // Replaces at the targets (card keys, per-module-type keys, design key by key); never changes its input. Pure TS, no DOM.
 
 import {
@@ -11,6 +11,7 @@ import {
   type LookDoc,
   type LookModuleType,
 } from '../contracts/look-grammar';
+import { SWITCH_KEY, dropSwitch } from '../utils/colour-switch';
 import { LOOK_KEY_TABLES } from './grammar';
 
 type Plain = Record<string, unknown>;
@@ -129,6 +130,9 @@ export const applyLook: ApplyLook = <C extends object>(config: C, look: LookDoc)
           } else m[k] = withAnimationIds(copy(src[k]), k);
         }
       }
+      // the old switch would hide the colour the look writes
+      const colour = SWITCH_KEY[t];
+      if (m.use_entity_color && own && colour && has(own, colour) && own[colour] !== 'entity') dropSwitch(m, !!next.template);
       if (Object.keys(design).length > 0) m.design = design;
       else delete m.design;
       removed.forEach((n) => {

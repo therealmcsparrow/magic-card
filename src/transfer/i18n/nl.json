@@ -227,6 +227,10 @@
     "text": "Dit bestand is gecomprimeerd. Magic Card leest alleen gewone JSON of YAML; pak het eerst uit.",
     "hash": "77e1407c"
   },
+  "transfer.library-view.a-drawing-can-no-longer-be-used": {
+    "text": "Een tekening in deze schuifregelaar is niet meer bruikbaar, dus er is niets gewijzigd. Vervang die eerst in de schuifregelaarbouwer.",
+    "hash": "c205be50"
+  },
   "transfer.library-view.added-n-to-this-card": {
     "text": "{n} toegevoegd aan deze kaart.",
     "hash": "54d82490"
@@ -427,6 +431,10 @@
     "text": "Opslaan",
     "hash": "1509f561"
   },
+  "transfer.library-view.saving-these-sliders-needs-newer-utils": {
+    "text": "Voor het opslaan van deze schuifregelaars is een nieuwere versie van Magic Card Utils nodig.",
+    "hash": "249b8a8c"
+  },
   "transfer.library-view.select-name": {
     "text": "{name} selecteren",
     "hash": "cbe2f067"
@@ -442,6 +450,10 @@
   "transfer.library-view.sliders": {
     "text": "Schuifregelaars",
     "hash": "87f9787a"
+  },
+  "transfer.library-view.slow-to-draw": {
+    "text": "Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten.",
+    "hash": "123ef8d0"
   },
   "transfer.library-view.source": {
     "text": "Bron",

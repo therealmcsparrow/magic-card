@@ -86,6 +86,16 @@
       "n": "The value that replaces n in the text."
     }
   },
+  "image-transfer.reader.drawn-too-large": {
+    "text": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+    "note": "Error when an SVG image is saved, opened or imported. Some shapes are hundreds of times larger than the visible image, so drawing them would make the browser hang. Nothing is saved.",
+    "max": 150
+  },
+  "image-transfer.reader.masks-too-heavy": {
+    "text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+    "note": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved.",
+    "max": 150
+  },
   "image-transfer.reader.n": {
     "text": "{n, plural, one {# more connection is not valid, so it was left out.} other {# more connections are not valid, so they were left out.}}",
     "note": "Import warning. {n} is how many further connections were skipped because they have no name.",
@@ -101,6 +111,11 @@
     "vars": {
       "max": "The most connections an image keeps."
     }
+  },
+  "image-transfer.reader.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines. You can still import it.",
+    "note": "Import note for an SVG image, shown after the name of the image and a colon. The image is imported, but its lines and filled outlines are so long that drawing it can take seconds. It informs and never blocks the import.",
+    "max": 160
   },
   "image-transfer.reader.the-image-could-not-be-read": {
     "text": "The image could not be read.",
@@ -119,5 +134,10 @@
     "vars": {
       "kb": "The value that replaces kb in the text."
     }
+  },
+  "image-transfer.reader.too-many-dashes": {
+    "text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+    "note": "Error when an SVG image is saved, opened or imported. Its dashed lines hold so many dashes that drawing them would make the browser hang. Nothing is saved.",
+    "max": 150
   }
 }

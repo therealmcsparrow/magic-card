@@ -9,7 +9,7 @@ import { t } from '../i18n';
 type Bag = Record<string, unknown>;
 
 const PARTS: readonly DrawingPart[] = ['track', 'fill', 'handle'];
-const LABELS: Record<DrawingPart, () => string> = {
+export const LABELS: Record<DrawingPart, () => string> = {
   track: () => t('look-editor.own-drawings.track-drawing'),
   fill: () => t('look-editor.own-drawings.fill-drawing'),
   handle: () => t('look-editor.own-drawings.handle-drawing'),

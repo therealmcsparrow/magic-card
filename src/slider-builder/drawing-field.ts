@@ -23,7 +23,7 @@ const sizeOf = (d: SliderDrawings | undefined, except?: DrawingPart): number =>
   (Object.keys(d ?? {}) as DrawingPart[]).reduce((n, p) => n + (p === except ? 0 : bytesOf(d![p]!.svg)), 0);
 const kib = (bytes: number): string => new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(Math.ceil((bytes / 1024) * 10) / 10);
 
-const PARTS: Record<DrawingPart, () => string> = {
+export const DRAWING_NAMES: Record<DrawingPart, () => string> = {
   track: () => t('slider-builder.drawing-field.track'),
   fill: () => t('slider-builder.drawing-field.fill'),
   handle: () => t('slider-builder.drawing-field.handle'),
@@ -220,7 +220,7 @@ export class DrawingFields {
     const all = this._io.drawings();
     const d = all?.[part] as Drawing | undefined;
     const pick = this._io.pickImage();
-    const name = PARTS[part]();
+    const name = DRAWING_NAMES[part]();
     const busy = this._busy.has(part);
     return html`<div class="drawing" data-drawing=${part} role="group" aria-label=${name} aria-busy=${busy ? 'true' : 'false'}>
       <div class="drawing-head">

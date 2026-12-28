@@ -30,7 +30,7 @@ import { fieldReset } from '../components/field-reset';
 import { jinjaHelp } from '../components/jinja-hint';
 import { GridRowLike, hasColumnWidths, normalizeWidth } from '../../utils/column-widths';
 import { applyRowLayout, effectiveWidths, widthWeights } from '../../utils/column-widths-edit';
-import { toggleNotSynced } from '../state/template-sync';
+import { keepCleared, toggleNotSynced } from '../state/template-sync';
 import { renderActionGroups } from '../components/action-editor';
 import { t, m, tl } from '../i18n';
 import { readDirection } from '../../ui-kit/controllers/direction';
@@ -369,7 +369,7 @@ export function renderNestedColumnGeneral(at: SlotOwner, slot: number, mod: RowM
 
 export function renderNestedColumnDesign(at: SlotOwner, slot: number, mod: RowModuleConfig, sm: EditorStateManager, hass?: HomeAssistant): TemplateResult {
   const col = (mod.columns?.[slot] ?? { modules: [] }) as ColumnConfig;
-  return renderDesign('column', col.design || {}, hass, (updates) => {
+  return renderDesign('column', col.design || {}, sm, hass, (updates) => {
     // the row module's column list is the template override, not the column's own not_synced
     const { design } = designEdit({ ...col, not_synced: ['design'] }, updates, sm);
     sm.updateNestedColumn(at.row, at.col, at.module, at.child, slot, { design });
@@ -406,10 +406,11 @@ export function renderTabGeneral(at: SlotOwner, slot: number, mod: TabsModuleCon
 function renderDesign(
   target: 'row' | 'column',
   design: DesignConfig,
+  sm: EditorStateManager,
   hass: HomeAssistant | undefined,
   onChange: (u: Record<string, unknown>) => void,
 ): TemplateResult {
-  return html`<mc-design-panel .design=${design} .hass=${hass} .target=${target} .onChange=${onChange}></mc-design-panel>`;
+  return html`<mc-design-panel .design=${design} .hass=${hass} .target=${target} .linked=${!!sm.getConfig().template} .onChange=${onChange}></mc-design-panel>`;
 }
 
 /**
@@ -421,6 +422,7 @@ function designEdit<T extends RowConfig | ColumnConfig>(item: T, updates: Record
   const linked = !!sm.getConfig().template;
   const design = { ...item.design, ...updates } as Record<string, unknown>;
   for (const k of Object.keys(design)) if (design[k] === undefined || design[k] === '') delete design[k];
+  if (linked) keepCleared(item.design, design);
   // the merge lays the local design over the template's: a value background turned off here stays off
   if (linked && 'value_background' in updates && updates.value_background === undefined) design.value_background = { type: 'none' };
   // the same for the shape: None stays none, and a local shape without options does not take the template's
@@ -434,11 +436,11 @@ function designEdit<T extends RowConfig | ColumnConfig>(item: T, updates: Record
 }
 
 export function renderRowDesign(ri: number, row: RowConfig, sm: EditorStateManager, hass?: HomeAssistant): TemplateResult {
-  return renderDesign('row', row.design || {}, hass, (updates) => sm.updateRow(ri, designEdit(row, updates, sm)));
+  return renderDesign('row', row.design || {}, sm, hass, (updates) => sm.updateRow(ri, designEdit(row, updates, sm)));
 }
 
 export function renderColumnDesign(ri: number, ci: number, col: ColumnConfig, sm: EditorStateManager, hass?: HomeAssistant): TemplateResult {
-  return renderDesign('column', col.design || {}, hass, (updates) => sm.updateColumn(ri, ci, designEdit(col, updates, sm)));
+  return renderDesign('column', col.design || {}, sm, hass, (updates) => sm.updateColumn(ri, ci, designEdit(col, updates, sm)));
 }
 
 function renderDisplayConditions(

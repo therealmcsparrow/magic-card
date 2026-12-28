@@ -13,20 +13,20 @@ import { t } from '../i18n';
 import { lookListStyles, renderLookList, type LookListFold, type LookListSection, type LookListState } from './look-list';
 import { SLIDER_PRESETS } from './presets';
 import { getSlider } from './library';
-import { applyPreset, changedCount, hasLookKeys, lookStatus, resetLook, withKeys } from './logic';
+import { applyPreset, changedCount, hasLookKeys, lookStatus, resetLook, resetToTemplate, withKeys } from './logic';
 import { MySliders, mySlidersStyles } from './my-sliders';
-import { ownDrawing, ownDrawingStyles, withoutDrawing } from './own-drawings';
-import { applySaved, keptColours } from './saved';
+import { LABELS, ownDrawing, ownDrawingStyles, withoutDrawing } from './own-drawings';
+import { applySaved, keptColours, refusedDrawings } from './saved';
 
 // <mc-slider-look-editor> (contract look-editor 1.0.0): the Look block of the slider editor.
 // Every change is one `onChange` with the whole next config. The settings are the shared list of look-list.ts; this
 // element adds the status bar, Undo, Reset look, My sliders, the drawings of the card, the notices and the toast.
 
 type Bag = Record<string, unknown>;
-type Section = 'track' | 'thumb' | 'value' | 'shape' | 'stops';
-const SECTIONS: readonly LookListSection[] = ['presets', 'fill', 'handle', 'value', 'shape', 'stops'];
+type Section = 'track' | 'thumb' | 'value' | 'shape' | 'stops' | 'animations';
+const SECTIONS: readonly LookListSection[] = ['presets', 'fill', 'handle', 'value', 'shape', 'stops', 'animations'];
 /** The name the host keeps for each folding section. */
-const SECTION_KEYS: Record<LookListFold, Section> = { fill: 'track', handle: 'thumb', value: 'value', shape: 'shape', stops: 'stops' };
+const SECTION_KEYS: Record<LookListFold, Section> = { fill: 'track', handle: 'thumb', value: 'value', shape: 'shape', stops: 'stops', animations: 'animations' };
 
 export class SliderLookEditor extends LitElement implements SliderLookEditorElement {
   static styles = [
@@ -65,6 +65,8 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   @property({ attribute: false }) config: SliderModuleConfig = { type: 'slider' } as SliderModuleConfig;
   @property({ attribute: false }) hass?: HomeAssistant;
   @property({ attribute: false }) template?: string;
+  /** The same slider in the linked template: a setting that differs from it can go back. */
+  @property({ attribute: false }) templateModule?: SliderModuleConfig;
   /** The entity the slider controls (the host resolves a template or source entity); falls back to config.entity. */
   @property({ attribute: false }) entity?: string;
   @property({ attribute: false }) open: ReadonlySet<string> = new Set();
@@ -94,21 +96,41 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
 
   /** The user closed Track and fill, which is open by itself while a look key is set. */
   @state() private _trackClosed = false;
-  @state() private _undoLabel = '';
+  /** What the Undo button says, per config it brings back; without an entry it has a general text. */
+  private _undoLabels = new WeakMap<SliderModuleConfig, string>();
+  /** The last config sent, until the host hands one back: the Undo of a change that follows at once goes back to it. */
+  private _sent?: SliderModuleConfig;
   @state() private _rm = false;
+  /** The drawings that the last saved slider had and this slider did not get, until the next step. */
+  @state() private _refused?: { module?: string; parts: DrawingPart[] };
   private _list: LookListState = { update: () => this.requestUpdate() };
   private _mine = new MySliders(this, (id, name) => void this._applySaved(id, name));
   /** Goes up with every change here: a saved slider that arrives after a later one is dropped. */
   private _picking = 0;
   /** The Remove button that had the focus is gone: Undo takes it over once the host has handed the snapshot back. */
   private _toUndo = false;
+  /** Undo was used: once the host has answered, the focus goes to the Undo that is left, or stays in the group. */
+  private _undone = false;
 
   private _step(): number {
     this._toUndo = false;
+    this._undone = false;
+    this._refused = undefined;
     return ++this._picking;
   }
 
+  protected willUpdate(changed: PropertyValues): void {
+    if (changed.has('config')) this._sent = undefined;
+  }
+
   protected updated(changed: PropertyValues): void {
+    if (this._undone && changed.has('undo')) {
+      this._undone = false;
+      const reset = this.renderRoot.querySelector<HTMLButtonElement>('[data-role=reset]');
+      // Reset look is disabled when the undo left no look keys: the preset chips are the next place
+      const chip = this.renderRoot.querySelector('mc-ui-chip-group')?.shadowRoot?.querySelector<HTMLElement>('[tabindex="0"]');
+      (this.renderRoot.querySelector<HTMLElement>('[data-role=undo]') ?? (reset && !reset.disabled ? reset : chip))?.focus();
+    }
     if (!this._toUndo) return;
     const undo = this.renderRoot.querySelector<HTMLElement>('[data-role=undo]');
     undo?.focus({ preventScroll: true });
@@ -149,8 +171,19 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     this._step();
     this._rm = false;
     if (this.undo) this.onUndoChange?.(undefined);
-    this._undoLabel = '';
+    this._send(next);
+  }
+
+  private _send(next: SliderModuleConfig): void {
+    this._sent = next;
     this.onChange?.(next);
+  }
+
+  /** One change that can be undone on its own; `label` is what the Undo button says. */
+  private _change(prev: SliderModuleConfig, next: SliderModuleConfig, label = ''): void {
+    this._undoLabels.set(this._sent ?? prev, label);
+    this.onUndoChange?.(prev);
+    this._send(next);
   }
 
   private _toast(text: string, undoable: boolean): void {
@@ -176,9 +209,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
       this._toast(t('look-editor.mc-slider-look-editor.name-look-is-already-applied', { name }), false);
       return;
     }
-    this._undoLabel = t('look-editor.mc-slider-look-editor.undo-name-look', { name });
-    this.onUndoChange?.(prev);
-    this.onChange?.(next);
+    this._change(prev, next, t('look-editor.mc-slider-look-editor.undo-name-look', { name }));
     this._watchChunk();
     this._toast(t('look-editor.mc-slider-look-editor.name-look-applied-count', { name, count: n }), true);
   }
@@ -204,14 +235,13 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     const prev = this._c;
     const next = applySaved(prev, s);
     this._list.refused = false;
+    this._refused = { module, parts: refusedDrawings(s) };
     this._rm = motionState().reduced;
     if (!changedCount(prev, next) && (prev.show_value ?? true) === (next.show_value ?? true) && !!prev.use_entity_color === !!next.use_entity_color) {
       this._toast(t('look-editor.my-sliders.name-is-already-applied', { name }), false);
       return;
     }
-    this._undoLabel = '';
-    this.onUndoChange?.(prev);
-    this.onChange?.(next);
+    this._change(prev, next);
     this._watchChunk();
     this._toast(keptColours(next, s) ? t('look-editor.my-sliders.name-applied-own-colours-kept', { name }) : t('look-editor.my-sliders.name-applied', { name }), true);
   }
@@ -220,11 +250,29 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     const prev = this._c;
     this._step();
     this._rm = false;
-    this._undoLabel = '';
     this._toUndo = true;
-    this.onUndoChange?.(prev);
-    this.onChange?.(withKeys(prev, { drawings: withoutDrawing(prev, part) }));
+    this._change(prev, withKeys(prev, { drawings: withoutDrawing(prev, part) }));
     this._toast(t('look-editor.own-drawings.drawing-removed'), true);
+  }
+
+  /** Reset to template for one setting; nothing while the setting follows the template. */
+  private _toTemplate(keys: readonly string[], label: string): TemplateResult | typeof nothing {
+    const next = resetToTemplate(this._c, this.templateModule, keys);
+    if (!next) return nothing;
+    return html`<button
+      type="button"
+      class="btn btn-text btn-sm to-template"
+      aria-label=${t('look-editor.mc-slider-look-editor.reset-to-template-label', { label })}
+      @click=${() => {
+        const prev = this._c;
+        this._step();
+        this._list.refused = false;
+        this._rm = false;
+        this._toUndo = true;
+        this._change(prev, next, t('look-editor.mc-slider-look-editor.undo-reset'));
+        this._toast(t('look-editor.mc-slider-look-editor.label-reset-to-the-template', { label }), true);
+      }}
+    ><ha-icon icon="mdi:backup-restore"></ha-icon>${t('look-editor.mc-slider-look-editor.reset-to-template')}</button>`;
   }
 
   private _reset(): void {
@@ -234,9 +282,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     if (!n) return;
     this._step();
     this._rm = false;
-    this._undoLabel = t('look-editor.mc-slider-look-editor.undo-reset');
-    this.onUndoChange?.(prev);
-    this.onChange?.(next);
+    this._change(prev, next, t('look-editor.mc-slider-look-editor.undo-reset'));
     this._toast(t('look-editor.mc-slider-look-editor.look-reset-count', { count: n }), true);
   }
 
@@ -244,18 +290,11 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     const snap = this.undo;
     if (!snap) return;
     this._step();
-    this._undoLabel = '';
     this._rm = false;
+    this._undone = true;
     this.onUndoChange?.(undefined);
-    this.onChange?.(snap);
-    // the Undo button is gone after this: keep focus in the group (Reset look) and say what happened
+    this._send(snap);
     this._toast(t('look-editor.mc-slider-look-editor.look-change-undone'), false);
-    void this.updateComplete.then(() => {
-      const reset = this.renderRoot.querySelector<HTMLButtonElement>('[data-role=reset]');
-      // Reset look is disabled when the undo left no look keys: the preset chips are the next place
-      const chip = this.renderRoot.querySelector('mc-ui-chip-group')?.shadowRoot?.querySelector<HTMLElement>('[tabindex="0"]');
-      (reset && !reset.disabled ? reset : chip)?.focus();
-    });
   }
 
   // ── render ──
@@ -280,9 +319,14 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
 
   private _notices(): TemplateResult | typeof nothing {
     const failed = lazyChunks['slider-look'].failed();
-    if (!failed && !this._rm) return nothing;
+    const { drawings } = this._c;
+    const refused = this._refused?.module === this._c.id ? (this._refused?.parts ?? []).filter((p) => !drawings?.[p]) : [];
+    if (!failed && !this._rm && !refused.length) return nothing;
     return html`<div class="notices" data-section="notices">
       ${failed ? notice({ tone: 'warn', text: t('look-editor.mc-slider-look-editor.the-slider-look-could-not-be-loaded-so') }) : nothing}
+      ${refused.length
+        ? html`<div class="notices" data-role="refused">${refused.map((p) => notice({ tone: 'warn', text: [LABELS[p](), t('look-editor.own-drawings.this-drawing-cannot-be-shown')] }))}</div>`
+        : nothing}
       ${this._rm ? notice({ tone: 'info', text: this._rmText() }) : nothing}
     </div>`;
   }
@@ -293,7 +337,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
       <div class="bar" data-section="status">
         <p class="help status" id="sl-status">${this._status()}</p>
         <div class="btns">
-          ${this.undo ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="undo" @click=${() => this._undo()}>${this._undoLabel || t('look-editor.mc-slider-look-editor.undo-look-change')}</button>` : nothing}
+          ${this.undo ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="undo" @click=${() => this._undo()}>${this._undoLabels.get(this.undo) || t('look-editor.mc-slider-look-editor.undo-look-change')}</button>` : nothing}
           <button type="button" class="btn btn-secondary btn-sm" data-role="reset" ?disabled=${!hasLookKeys(c)} @click=${() => this._reset()}>${t('look-editor.mc-slider-look-editor.reset-look')}</button>
         </div>
       </div>
@@ -304,6 +348,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
         sections: SECTIONS,
         notices: html`${this._mine.render()}${this._notices()}`,
         drawing: (part) => ownDrawing(c, part, () => this._removeDrawing(part)),
+        reset: (keys, label) => this._toTemplate(keys, label),
         state: this._list,
         change: (patch) => this._set(patch),
         pickPreset: (id) => this._applyPreset(id),

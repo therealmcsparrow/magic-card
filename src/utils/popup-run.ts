@@ -1,5 +1,6 @@
 import type { HassEntity, PopupConfig, PopupTrigger } from '../types';
 import { POPUP_DEFAULTS, isValidPopupHash, normalizePopupHash, urlWithHash } from './popup-hash';
+import { sameState } from './trigger';
 
 /** The run-time half of the pop-up helpers; only the `popup` chunk imports it. */
 
@@ -47,8 +48,9 @@ export function triggerFired(
   const before = oldStates[entity]?.state;
   const after = newStates[entity]?.state;
   if (before === undefined || after === undefined || before === after) return false;
-  const want = trigger?.state?.trim();
-  return want ? after === want : true;
+  // YAML gives a state without quotes as a number or a boolean
+  const want = `${trigger?.state ?? ''}`.trim();
+  return want ? sameState(after, want) && !sameState(before, want) : true;
 }
 
 /** A CSS length: numbers are px, strings are kept (trimmed); invalid → undefined. */

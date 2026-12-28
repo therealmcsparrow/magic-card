@@ -311,6 +311,10 @@
     "text": "Discard this image and your changes? It is not in the library yet.",
     "hash": "493a2952"
   },
+  "image-animator.mc-image-animator.drawn-too-large": {
+    "text": "Parts of this image are drawn far larger than the image itself and could freeze your dashboard. Make them smaller.",
+    "hash": "b26e9dc4"
+  },
   "image-animator.mc-image-animator.enter-path-data-for-example-m0-0": {
     "text": "Enter path data, for example M0 0 L50 20.",
     "hash": "3f998515"
@@ -322,6 +326,10 @@
   "image-animator.mc-image-animator.keep-settings-open": {
     "text": "Keep settings open",
     "hash": "23a9037e"
+  },
+  "image-animator.mc-image-animator.masks-too-heavy": {
+    "text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
+    "hash": "4f4ef2d5"
   },
   "image-animator.mc-image-animator.modified-only": {
     "text": "Modified only",
@@ -359,6 +367,10 @@
     "text": "Saved. Magic Card could not check where this image is used.",
     "hash": "e1319538"
   },
+  "image-animator.mc-image-animator.saved-slow-to-draw": {
+    "text": "Saved. This image may be slow to draw, because it has very many long lines or outlines.",
+    "hash": "16a46946"
+  },
   "image-animator.mc-image-animator.saving": {
     "text": "Saving…",
     "hash": "23e39291"
@@ -370,6 +382,10 @@
   "image-animator.mc-image-animator.settings": {
     "text": "Settings",
     "hash": "74a883a0"
+  },
+  "image-animator.mc-image-animator.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines. You can still save it.",
+    "hash": "297aa286"
   },
   "image-animator.mc-image-animator.the-saved-animation-of-this-image-is-not": {
     "text": "The saved animation of this image is not valid, so the image cannot be animated here.",
@@ -406,6 +422,10 @@
   "image-animator.mc-image-animator.this-image-was-changed-somewhere-else-close-this": {
     "text": "This image was changed somewhere else. Close this window and open it again.",
     "hash": "c8a63749"
+  },
+  "image-animator.mc-image-animator.too-many-dashes": {
+    "text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
+    "hash": "6c81cfa7"
   },
   "image-animator.mc-image-animator.used-on-at-least-count-cards-some-dashboards-could": {
     "text": "Used on at least {count, plural, one {# card} other {# cards}}. Magic Card could not check every dashboard. Saving changes how the image looks there.",

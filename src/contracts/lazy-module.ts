@@ -50,7 +50,7 @@ export const LAZY_CHUNK_CEILINGS: Record<LazyChunkName, number> = {
   /** <mc-ring>, <mc-shape>, <mc-value-bg> and the ring path. */
   decor: 49_152,
   'flow-look': 32_768,
-  'slider-look': 28_672,
+  'slider-look': 31_744,
   /** Stack (15.3 KiB measured) + placement runtime and layer CSS (about 5-6 KiB). */
   layers: 24_576,
   /** Icon source, <mc-svg-icon>, the SVG sanitiser and the `mcu:` library client (about 61 KiB raw measured before the move). */
@@ -171,7 +171,7 @@ export const STATUS_CHUNK_CEILING = 16_384;
 /** The slider-drawings chunk (contract slider-drawings): the check of a slider's own drawings and the parts drawn from them. */
 export const SLIDER_DRAWINGS_CHUNK_FILE = 'magic-card-slider-drawings.js';
 /** Same meaning as LAZY_CHUNK_CEILINGS. */
-export const SLIDER_DRAWINGS_CHUNK_CEILING = 8_192;
+export const SLIDER_DRAWINGS_CHUNK_CEILING = 9_216;
 
 /** One lazily loaded chunk (src/utils/lazy-chunk.ts). */
 export interface LazyChunk {

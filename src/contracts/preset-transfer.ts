@@ -21,7 +21,7 @@ export const TRANSFER_MARKER_KEY = 'magic_card_export';
 export const TRANSFER_CHUNK = 'transfer';
 export const TRANSFER_CHUNK_FILE = 'magic-card-transfer.js';
 /** Hard ceiling of the transfer chunk (codec, safe parse, validators, transfer panel, library view, svg-css loader). */
-export const TRANSFER_CHUNK_CEILING = 94_208; // 92 KiB
+export const TRANSFER_CHUNK_CEILING = 99_328; // 97 KiB
 export const LOAD_TIMEOUT_MS = 8000;
 
 export const LIBRARY_CARDS_CHUNK = 'library-cards';
@@ -40,7 +40,7 @@ export const IMAGE_TRANSFER_CHUNK_CEILING = 16 * 1024; // 16,384 B
 /** The one import() site of the image-transfer chunk. */
 export const IMAGE_TRANSFER_LOADER = 'src/transfer/image-transfer-loader.ts';
 /** ImageTransfer.revision the loader accepts. */
-export const IMAGE_TRANSFER_REVISION = 2;
+export const IMAGE_TRANSFER_REVISION = 3;
 
 /** A file is checked by File.size, pasted text by its length in UTF-16 units, both before it is read or parsed. */
 export const MAX_IMPORT_BYTES = 1024 * 1024;
@@ -355,7 +355,8 @@ export type TransferNoteCode =
   | 'local_path'
   | 'missing_step_ref'
   | 'not_stored'
-  | 'over_cap';
+  | 'over_cap'
+  | 'slow_to_draw';
 
 export interface TransferNote {
   code: TransferNoteCode;
@@ -399,7 +400,7 @@ export type ImageKindResult = { ok: true; data: ImageData; notes: TransferNote[]
 export interface ImageReader {
   /**
    * `index` is the item's place in the file (for notes); `data` is the bounded copy's `data` value, or { svg } for an
-   * SVG text read as an image. `options` goes to api.sanitizeImage unchanged: { file: true, css } only for that SVG
+   * SVG text read as an image. `options` goes to api.sanitizeImage with `save` added: { file: true, css } only for that SVG
    * item (`css` is parseTransfer's opts.css, absent when it has none), never for envelope items. Pure, synchronous.
    */
   readImage(index: number, data: unknown, options?: SanitizeOptions): ImageKindResult;
@@ -463,9 +464,9 @@ export interface ImageTransferHass {
 /**
  * Image-only words of the library view, in the image-transfer namespace: export_all "Export all images", new "New
  * image", view "View {name}", duplicate "Duplicate {name}", copy_label "Name for the copy of {name}", copy_name
- * "{name} copy", create_copy "Create copy", delete_confirm "Delete {name}?
+ * "{name} copy", create_copy "Create copy", delete_confirm "Delete {name}?", and why an image that would freeze the page is refused.
  */
-export const IMAGE_TRANSFER_TEXT = ['export_all', 'new', 'view', 'duplicate', 'copy_label', 'copy_name', 'create_copy', 'delete_confirm', 'duplicated'] as const;
+export const IMAGE_TRANSFER_TEXT = ['export_all', 'new', 'view', 'duplicate', 'copy_label', 'copy_name', 'create_copy', 'delete_confirm', 'duplicated', 'too_many_dashes', 'masks_too_heavy', 'drawn_too_large'] as const;
 export type ImageTransferText = (typeof IMAGE_TRANSFER_TEXT)[number];
 
 /** What createImageTransfer returns: the image side of <mc-transfer-panel> and <mc-library-view>. */

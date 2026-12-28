@@ -1,16 +1,57 @@
-import type { MagicCardConfig, CardModule } from '../../types';
+import type { MagicCardConfig, CardModule, DesignConfig } from '../../types';
 import { deepClone } from '../../utils/deep-merge';
-import { childSlots } from '../../utils/module-path';
 import { HA_INSTANCE_KEYS, SLIDER_OWN_KEYS } from '../../services/template-merge';
 import { animationDocList } from '../../utils/custom-animations';
 import { t } from '../i18n';
 
-/** Remove not_synced from a module and every nested layout child (mutates: callers pass a clone). */
-function deleteModuleNotSynced(mod: CardModule): void {
-  if (!mod || typeof mod !== 'object') return;
-  delete (mod as Record<string, unknown>).not_synced;
-  for (const slot of childSlots(mod) ?? []) for (const child of slot) deleteModuleNotSynced(child);
+type Rec = Record<string, unknown>;
+
+/** Keys that hold a colour as text, of a module, a design or the card. */
+const COLOUR_KEY = /(^|_)(color|background)$/;
+/** Settings made of colours: without any they are an empty list or object. */
+const COLOUR_SETS: Readonly<Record<string, () => unknown>> = {
+  severity: () => [], colors: () => ({}), hover: () => ({}), tab_active: () => ({}), tab_disabled: () => ({}),
+};
+
+/**
+ * `to` with an empty value for every colour of `from` it left out (mutates `to`). On a linked card a colour
+ * without a value is the template's; an empty one is no colour.
+ */
+export function keepCleared(from: object | undefined, to: object): string[] {
+  const keys: string[] = [];
+  const next = to as Rec;
+  for (const [key, old] of Object.entries(from ?? {})) {
+    if (old === undefined || next[key] !== undefined) continue;
+    if (COLOUR_SETS[key]) next[key] = COLOUR_SETS[key]();
+    else if (typeof old === 'string' && COLOUR_KEY.test(key)) next[key] = '';
+    else continue;
+    keys.push(key);
+  }
+  return keys;
 }
+
+/** Remove the empty colours of a linked card (mutates): a template and a card of its own have no key instead. */
+function dropCleared(item: object | undefined): void {
+  for (const [key, v] of Object.entries(item ?? {})) {
+    const empty = COLOUR_SETS[key] ? !!v && !Object.keys(v as object).length : v === '' && COLOUR_KEY.test(key);
+    if (empty) delete (item as Rec)[key];
+  }
+}
+
+/** Remove not_synced and the empty colours from a card, row, column, module or tab and all that is inside it (mutates: callers pass a clone). */
+export function dropNotSynced<T>(item: T): T {
+  if (!item || typeof item !== 'object') return item;
+  const rec = item as Rec;
+  delete rec.not_synced;
+  dropCleared(rec);
+  dropCleared(rec.design as object | undefined);
+  for (const key of ['rows', 'columns', 'tabs', 'modules']) if (Array.isArray(rec[key])) rec[key].forEach(dropNotSynced);
+  return item;
+}
+
+/** The design to copy from an item: from a linked card without the empty colours, which would clear those of another item. */
+export const designToCopy = (design: DesignConfig | undefined, linked: boolean): DesignConfig | undefined =>
+  linked ? dropNotSynced(deepClone({ design })).design : design;
 
 export interface NotSyncedEntry { location: string; paths: string[] }
 
@@ -49,18 +90,10 @@ export function countNotSynced(config: MagicCardConfig): number {
   return collectNotSynced(config).reduce((sum, e) => sum + e.paths.length, 0);
 }
 
-/** Deep copy of the config with every not_synced array (and the hidden template animations) removed. */
+/** Deep copy of the config with every not_synced array, the empty colours and the hidden template animations removed. */
 export function clearNotSynced(config: MagicCardConfig): MagicCardConfig {
-  const copy = deepClone(config);
-  delete copy.not_synced;
+  const copy = dropNotSynced(deepClone(config));
   delete copy.hidden_animations;
-  for (const row of copy.rows || []) {
-    delete row.not_synced;
-    for (const col of row.columns || []) {
-      delete col.not_synced;
-      for (const mod of col.modules || []) deleteModuleNotSynced(mod);
-    }
-  }
   return copy;
 }
 
@@ -85,10 +118,9 @@ export function toggleNotSynced(list: string[] | undefined, path: string, curren
 }
 
 /**
- * Wraps onChange to auto-detect changed top-level properties and add them to
- * not_synced (structural keys are ignored). Like the original, it sets
- * not_synced on the `updated` object it receives. An `updated` with fewer marks
- * than `current` is an earlier state (Undo): it keeps its own marks.
+ * Wraps onChange to add changed top-level properties to not_synced on the `updated` object it receives (structural keys
+ * are ignored). A colour that was taken out is stored as an empty one. An `updated` with fewer marks than `current` is
+ * an earlier state (Undo) or a reset: it keeps its own marks.
  */
 export function wrapOnChangeWithSync(
   current: CardModule,
@@ -109,6 +141,9 @@ export function wrapOnChangeWithSync(
     for (const key of current.type === 'slider' ? ['entity', ...SLIDER_OWN_KEYS] : ['entity']) {
       if (oldRec[key] !== undefined && newRec[key] === undefined) notSynced.add(key);
     }
+
+    if (current.type !== 'slider') for (const key of keepCleared(current, updated)) notSynced.add(key);
+    if (updated.design) keepCleared(current.design, updated.design);
 
     newRec.not_synced = Array.from(notSynced);
     onChange(updated);

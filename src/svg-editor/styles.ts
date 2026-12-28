@@ -566,7 +566,9 @@ export const editorStyles: CSSResult[] = [
       padding: 0;
       overflow: hidden;
     }
-    .fstage .stagebox {
+    .fstage .stagebox,
+    [data-layout='stacked'] .fstage .stagebox {
+      flex: 1 1 auto;
       min-height: 0;
     }
     .fstage .stage {
@@ -682,8 +684,58 @@ export const editorStyles: CSSResult[] = [
       clip-path: inset(50%);
       white-space: nowrap;
     }
+    .ftop .topbar .title:not(.sr) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ftop .topbar h1.title {
+      flex: none;
+    }
     .ftop .topbar .nm-field {
       min-width: auto;
+    }
+    [data-layout='stacked'] .ftop .topbar,
+    [data-layout='compact'] .ftop .topbar {
+      flex-wrap: wrap;
+      gap: var(--bp-s-3, 4px);
+      padding-block: var(--bp-s-3, 4px);
+    }
+    /* the name field gives way to the buttons beside it before the bar takes another row or scrolls */
+    .layer:not([data-layout='wide']) .ftop .nm-field {
+      flex: 0 1 340px;
+    }
+    .layer:not([data-layout='wide']) .ftop .nm-field .name {
+      flex: 1 1 96px;
+      inline-size: auto;
+    }
+    .layer:not([data-layout='wide']) .ftop .name .input {
+      inline-size: 0;
+      min-inline-size: 100%;
+    }
+    /* in the smallest windows the label sits above the field */
+    .layer[data-layout='compact'] .ftop .nm-field {
+      flex: 1 1 152px;
+    }
+    .layer[data-layout='stacked'] .ftop .nm-field {
+      flex: 1 1 calc(100% - 48px);
+    }
+    .layer[data-layout='compact'] .ftop .nm-field .name,
+    .layer[data-layout='stacked'] .ftop .nm-field .name {
+      max-width: none;
+    }
+    .layer[data-layout='compact'] .ftop .nm-field,
+    .layer[data-layout='stacked'] .ftop .nm-field {
+      flex-wrap: wrap;
+      gap: 0 8px;
+    }
+    .layer[data-layout='compact'] .ftop .nm-label,
+    .layer[data-layout='stacked'] .ftop .nm-label {
+      flex: 1 0 100%;
+    }
+    [data-layout='stacked'] .ftop .topbar .spacer,
+    [data-layout='compact'] .ftop .topbar .spacer {
+      display: none;
     }
     .ftop .topbar .spacer {
       margin-inline-start: calc(-1 * var(--bp-s-4, 8px));

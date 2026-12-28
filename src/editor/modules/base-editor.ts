@@ -139,6 +139,8 @@ export const renderDefaultDesignTab: ModuleTabRender = (config, hass, onChange, 
   const design = (config.design as DesignConfig) || {};
   const hasTemplate = !!template;
   const notSynced = (config.not_synced || []) as string[];
+  // a child of a layout gets no template, but keeps the marks it had as a module of the card itself
+  const linked = hasTemplate || notSynced.length > 0;
 
   const updateDesign = (updates: Record<string, unknown>) => {
     const newDesign = { ...design } as Record<string, unknown>;
@@ -173,6 +175,7 @@ export const renderDefaultDesignTab: ModuleTabRender = (config, hass, onChange, 
     .design=${design}
     .hass=${hass}
     .hasTemplate=${hasTemplate}
+    .linked=${linked}
     .notSynced=${notSynced}
     .moduleEntity=${entityFor(config, scope) || ''}
     .moduleType=${config.type || ''}

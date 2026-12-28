@@ -4,7 +4,7 @@ import { IMAGE_TRANSFER_REVISION } from '../contracts/preset-transfer';
 import type { CreateImageTransfer, ImageTransfer } from '../contracts/preset-transfer';
 import { imageCommands } from './commands';
 import { t } from './i18n';
-import { readImage } from './reader';
+import { drawLimitText, readImage } from './reader';
 
 // Chunk entry of dist/magic-card-image-transfer.js (preset-transfer 1.2.0): the image side of the transfer panel and the library view.
 
@@ -28,6 +28,10 @@ const text: ImageTransfer['text'] = (key, args) => {
       return t('image-transfer.chunk.create-copy');
     case 'delete_confirm':
       return t('image-transfer.chunk.delete-name-cards-that-use-it-show-that', args as NameArgs);
+    case 'too_many_dashes':
+    case 'masks_too_heavy':
+    case 'drawn_too_large':
+      return drawLimitText(key) ?? '';
     default:
       return t('image-transfer.chunk.duplicated-as-name', args as NameArgs);
   }

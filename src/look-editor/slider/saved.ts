@@ -1,5 +1,6 @@
 import type { CustomShapeOptions } from '../../contracts/custom-shape';
 import { SLIDER_VALUE_KEYS, type MagicCardUtilsWindow, type SavedSlider, type SavedSliderInput } from '../../contracts/mcu-library';
+import type { DrawingPart } from '../../contracts/slider-drawings';
 import { usableDrawings } from '../../slider-look/drawings';
 import type { ShapeOptions, SliderModuleConfig } from '../../types';
 import { sliderValues, type LeftOut } from './saved-values';
@@ -64,6 +65,13 @@ export function applySaved(c: SliderModuleConfig, s: SavedSlider): SliderModuleC
   if (c.track_color) delete values.track_color;
   const drawings = usableDrawings(s?.drawings);
   return { ...next, ...values, ...(drawings ? { drawings } : {}) } as unknown as SliderModuleConfig;
+}
+
+/** The parts of a saved slider whose drawing cannot be used, so applySaved leaves it out. */
+export function refusedDrawings(s: SavedSlider | undefined): DrawingPart[] {
+  const all = s?.drawings as Bag | null | undefined;
+  const usable = usableDrawings(all);
+  return (['track', 'fill', 'handle'] as const).filter((p) => all?.[p] != null && !usable?.[p]);
 }
 
 /** Whether `next`, a slider with a saved look applied, has other colours than the saved slider brought. */

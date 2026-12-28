@@ -21,7 +21,7 @@ import { t as look } from '../look-editor/i18n';
 import { applyPreset, changedCount, patchTo, withKeys } from '../look-editor/slider/logic';
 import { lookListStyles, renderLookList, type LookListFold, type LookListSection, type LookListState } from '../look-editor/slider/look-list';
 import { SLIDER_PRESETS } from '../look-editor/slider/presets';
-import { applySaved, toSaved } from '../look-editor/slider/saved';
+import { applySaved, refusedDrawings, toSaved } from '../look-editor/slider/saved';
 import type { SliderModuleConfig } from '../types';
 import { kitButtonExtras, kitNotice, kitTopbar } from '../ui-kit/css';
 import { loadStudioFonts } from '../ui-kit/fonts/load-lazy';
@@ -29,7 +29,8 @@ import { glyph as kitGlyph } from '../ui-kit/glyphs';
 import { seg } from '../ui-kit/templates/choice';
 import { field } from '../ui-kit/templates/field';
 import { notice } from '../ui-kit/templates/status';
-import { DrawingFields, drawingFieldStyles } from './drawing-field';
+import { isOlderUtils } from '../utils/older-utils';
+import { DRAWING_NAMES, DrawingFields, drawingFieldStyles } from './drawing-field';
 import { locale, t } from './i18n';
 import { TEST_ENTITY, testHass } from './preview';
 import { sliderBuilderStyles } from './styles';
@@ -59,6 +60,17 @@ const print = (w: Work): string =>
 /** A number, an icon, a colour of one's own and the opacity of the entity's colour are typed or dragged; every other value is one choice from a few. */
 const isContinuous = (key: string, v: unknown): boolean => typeof v === 'number' || (typeof v === 'string' && /color|icon$/.test(key) && !/^entity(?:\.\w+)?$/.test(v));
 
+/** The one field that differs between two lists of animations when it is typed or dragged, as a name for the history. */
+function typedField(before: unknown, after: unknown): string {
+  if (!Array.isArray(before) || !Array.isArray(after) || before.length !== after.length) return '';
+  const changed = after.flatMap((a: Bag, i) => {
+    const b = before[i] as Bag;
+    return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).map((k) => ({ name: `slider_animations.${i}.${k}`, key: k, value: a[k] }));
+  });
+  const [one] = changed;
+  return changed.length === 1 && (isContinuous(one.key, one.value) || /^(?:duration|delay|state)$/.test(one.key)) ? one.name : '';
+}
+
 const TOGGLE_ICONS = { drawer: kitGlyph('tuneVariant', 18) };
 
 /** The settings and drawings in each section, for Modified only. */
@@ -68,11 +80,13 @@ const KEYS: Record<Exclude<LookListSection, 'stops' | 'presets'> | 'colours', re
   handle: ['thumb', 'thumb_size', 'thumb_border', 'thumb_border_color', 'thumb_glow', 'thumb_icon'],
   value: ['value_position', 'show_value', 'ticks', 'show_limits'],
   shape: ['track_shape', 'track_shape_options'],
+  animations: ['slider_animations'],
 };
 const PARTS: Partial<Record<string, readonly DrawingPart[]>> = { fill: ['track', 'fill'], handle: ['handle'] };
 
 /** The names of the settings that can be left out of a saved slider. */
 function settingName(path: string): string {
+  if (path.endsWith('.trigger_entity')) return t('slider-builder.slider-builder.play-entity');
   switch (path.split('.')[0]) {
     case 'slider_color':
       return look('look-editor.mc-slider-look-editor.slider-colour');
@@ -89,6 +103,8 @@ function settingName(path: string): string {
     case 'track_shape':
     case 'track_shape_options':
       return look('look-editor.mc-slider-look-editor.shape');
+    case 'slider_animations':
+      return look('look-editor.mc-slider-look-editor.background-animations');
     default:
       return path;
   }
@@ -103,7 +119,7 @@ interface Problem {
 /** Why a save failed, from the code of the library or the problem the card's own library calls report. */
 function problemOf(e: unknown): Problem {
   const { code, problem } = (e ?? {}) as { code?: unknown; problem?: unknown };
-  switch (code ?? problem) {
+  switch (isOlderUtils(e) ? 'unsupported' : (code ?? problem)) {
     case 'conflict':
       return { text: t('slider-builder.slider-builder.conflict'), copy: true };
     case 'not_found':
@@ -166,6 +182,8 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
   private _undoOffered = false;
   /** The stored slider this work goes on from. */
   private _base?: SavedSlider;
+  /** The parts whose stored drawing cannot be used: a save goes without it. */
+  private _refused: DrawingPart[] = [];
   private _stored = print(EMPTY);
   private _open = new Set<LookListFold>(['fill']);
   private readonly _shell = new FrameShell(this);
@@ -251,6 +269,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
     if (s?.id === this._base?.id && s?.updated_at === this._base?.updated_at) return;
     this._closeUndoMessage();
     this._base = s;
+    this._refused = refusedDrawings(s);
     this._work = s ? { name: typeof s.name === 'string' ? s.name.slice(0, NAME_MAX_CHARS) : '', config: applySaved(EMPTY.config, s) } : EMPTY;
     this._stored = print(this._work);
     this._past = [];
@@ -276,7 +295,9 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
 
   private _change(patch: Bag): void {
     const keys = Object.keys(patch);
-    const field = keys.length === 1 && isContinuous(keys[0], patch[keys[0]]) ? keys[0] : '';
+    const [key] = keys;
+    const field =
+      keys.length !== 1 ? '' : key === 'slider_animations' ? typedField(this._work.config.slider_animations, patch[key]) : isContinuous(key, patch[key]) ? key : '';
     this._step({ ...this._work, config: withKeys(this._work.config, patch) }, field);
   }
 
@@ -378,6 +399,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
     }
     this._saving = false;
     this._base = slider;
+    this._refused = refusedDrawings(slider);
     this._stored = print({ ...sent, name });
     if (copy) this._nameCopy(name, oldNames);
     // the question was about these changes
@@ -475,12 +497,20 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
   private _notices(): TemplateResult {
     const own = Object.values(this._work.config.drawings ?? {}).some((d) => d.colour !== 'slider');
     const p = this._problem;
+    const refused = this._refused.filter((part) => !this._work.config.drawings?.[part]);
     return html`<div class="notices">
       ${this._nameMissing ? html`<div id="sb-name-error">${notice({ tone: 'error', text: t('slider-builder.slider-builder.needs-a-name') })}</div>` : nothing}
       ${p
         ? html`<div data-role="problem">
             ${notice({ tone: 'error', text: p.text })}
             ${p.copy ? html`<button type="button" class="btn btn-secondary btn-sm as-copy" data-role="copy" @click=${() => void this._save(true)}>${t('slider-builder.slider-builder.save-as-a-copy')}</button>` : nothing}
+          </div>`
+        : nothing}
+      ${refused.length
+        ? html`<div data-role="refused">
+            ${refused.map((part) =>
+              notice({ tone: 'warn', text: [DRAWING_NAMES[part](), `${look('look-editor.own-drawings.this-drawing-cannot-be-shown')} ${t('slider-builder.slider-builder.saving-removes-this-drawing')}`] }),
+            )}
           </div>`
         : nothing}
       ${this._leftOut.length
@@ -561,7 +591,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
 
   private _drawer(): TemplateResult {
     const all = !this._shell.modifiedOnly;
-    const sections = (['fill', 'handle', 'value', 'shape'] as const).filter((s) => this._shows(s));
+    const sections = (['fill', 'handle', 'value', 'shape', 'animations'] as const).filter((s) => this._shows(s));
     const colours = this._shows('colours');
     return html`<div slot="drawer" class="drawer">
       ${colours
@@ -579,7 +609,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
           drawing: (part) => this._drawings.render(part),
           hass: testHass(this.hass, 60),
           entity: TEST_ENTITY,
-          leaveOut: ['live', 'tick_every'],
+          leaveOut: ['live', 'tick_every', 'trigger_entity'],
           pickPreset: (id) => this._pickPreset(id),
           notices: all
             ? html`<div>

@@ -60,6 +60,10 @@ function bindingsOf(kit: ImageTransferKit, index: number, raw: unknown, ids: Rea
   return out;
 }
 
+/** The reason an image that would freeze the page is refused; undefined for any other error. */
+export const drawLimitText = (error: string | undefined): string | undefined =>
+  error === 'too_many_dashes' ? t('image-transfer.reader.too-many-dashes') : error === 'masks_too_heavy' ? t('image-transfer.reader.masks-too-heavy') : error === 'drawn_too_large' ? t('image-transfer.reader.drawn-too-large') : undefined;
+
 /** An image item: the drawing is sanitised by the svg-image api (what it removes is listed), connections are checked. */
 export function readImage(api: Pick<SvgImageApi, 'sanitizeImage'>, kit: ImageTransferKit, index: number, data: unknown, options?: SanitizeOptions): ImageKindResult {
   const bad = (message: string): ImageKindResult => ({ ok: false, notes: [kit.note('invalid_item', index, 'data.svg', message)] });
@@ -67,14 +71,17 @@ export function readImage(api: Pick<SvgImageApi, 'sanitizeImage'>, kit: ImageTra
   const notes: TransferNote[] = [];
   for (const k of Object.keys(data)) if (!DATA_KEYS.includes(k)) notes.push(kit.droppedKey(index, `data.${k}`));
 
-  const s = api.sanitizeImage(data.svg, options);
-  if (s.error || !s.markup) return bad(s.error === 'too_large' ? t('image-transfer.reader.the-image-is-larger-than-kb-kb', { kb: IMAGE_MAX_BYTES / 1024 }) : s.error === 'unsafe_markup' ? t('image-transfer.reader.the-image-holds-markup-that-is-not') : t('image-transfer.reader.the-image-could-not-be-read'));
+  const s = api.sanitizeImage(data.svg, { ...options, save: true });
+  if (s.error || !s.markup) return bad(s.error === 'too_large' ? t('image-transfer.reader.the-image-is-larger-than-kb-kb', { kb: IMAGE_MAX_BYTES / 1024 }) : s.error === 'unsafe_markup' ? t('image-transfer.reader.the-image-holds-markup-that-is-not') : drawLimitText(s.error) ?? t('image-transfer.reader.the-image-could-not-be-read'));
   const gone = new Map<string, number>();
   for (const x of s.stripped) gone.set(x, (gone.get(x) ?? 0) + 1);
   for (const [name, count] of gone) {
     const [el, attr] = name.split('@');
     notes.push(kit.removedNote(index, count, attr ? kit.attributeWhat(attr) : kit.elementWhat(el)));
   }
+
+  // imported all the same
+  if (s.slow) notes.push(kit.note('slow_to_draw', index, 'data.svg', t('image-transfer.reader.slow-to-draw')));
 
   const out: ImageData = { svg: s.markup, view_box: s.viewBox };
   if (data.bindings !== undefined) {

@@ -40,7 +40,7 @@
       },
       {
         "id": "stage-4",
-        "cap": 77510,
+        "cap": 77766,
         "target": 61440,
         "landed_commit": "774abb6",
         "measured": 75499
@@ -48,7 +48,7 @@
     ],
     "br": {
       "quality": 11,
-      "cap": 66101,
+      "cap": 66357,
       "measured": 64507
     }
   },
@@ -59,9 +59,9 @@
       "note": "Animation studio the magic-card-utils panel loads. 987 KiB; measured 1,010,596, so the margin is tight."
     },
     "magic-card-editor.js": {
-      "raw": 1126400,
-      "ceiling": 1126400,
-      "note": "Card editor, carrying the studio font faces, the setup copy block and the gauge Look group. 1,100 KiB, measured 1,125,247 (Windows build, node 24); the cap is rounded up to the next KiB."
+      "raw": 1127424,
+      "ceiling": 1127424,
+      "note": "Card editor, carrying the studio font faces, the setup copy block and the gauge Look group. 1,101 KiB, measured 1,127,088 (Linux build, docker node 24.22.0), rounded up to the next KiB."
     },
     "magic-card-icon-animator.js": {
       "raw": 235520,
@@ -92,9 +92,9 @@
     },
     "magic-card-slider-builder.js": {
       "set": "utils",
-      "raw": 296960,
-      "ceiling": 296960,
-      "note": "290 KiB, measured 295,374 (Linux build, docker node 24.22.0) plus a small margin, rounded up to 1 KiB. It holds the studio frame, the slider renderer with the drawings part, and the settings list of the slider look."
+      "raw": 394240,
+      "ceiling": 394240,
+      "note": "385 KiB, measured 393,289 (Linux build, docker node 24.22.0), rounded up to 1 KiB. It holds the studio frame, the slider renderer with the drawings part, the settings list of the slider look, and the styles of the background animations, which its preview plays."
     },
     "magic-card-theme-editor.js": {
       "set": "utils",
@@ -164,9 +164,9 @@
       "note": "Manifest of the hashed chunk file names, imported only after a chunk failed to load; 3,106 B measured with 34 chunks (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB, cap 4 KiB."
     },
     "magic-card-transfer.js": {
-      "raw": 94208,
-      "ceiling": 94208,
-      "note": "Preset transfer with the import allow-list and legal text, and the library view with its host toolbar API (contract preset-transfer 2.2.0). 92 KiB, measured 92,976 (Windows build, node 26), rounded up to 1 KiB."
+      "raw": 99328,
+      "ceiling": 99328,
+      "note": "Preset transfer with the import allow-list and legal text, and the library view with its host toolbar API (contract preset-transfer 2.2.0). 97 KiB, measured 98,357 (Linux build, docker node 24.22.0), rounded up to the next KiB."
     },
     "magic-card-share-kit.js": {
       "raw": 45056,
@@ -184,19 +184,19 @@
       "note": "Icon sanitiser. 46 KiB, measured 46,566 (Linux build, docker node 24.22.0)."
     },
     "magic-card-image-editor.js": {
-      "raw": 95232,
+      "raw": 97280,
       "ceiling": 98304,
-      "note": "Image editor: canvas size, save path, size meter, view-only workspace, paints and gradients. A child of the SVG editor chunk. 93 KiB, measured 89,785 with text layers, the reference picture, SVG import, imported parts and the save checks (Linux build, docker node 24.22.0). The contract ceiling is 98,304 B (IMAGE_EDITOR_CHUNK_CEILING), room for text, the reference picture and the bindings panel."
+      "note": "Image editor: canvas size, save path, size meter, view-only workspace, paints and gradients. A child of the SVG editor chunk. 95 KiB, measured 96,549 (Linux build, docker node 24.22.0), rounded up to the next KiB. The contract ceiling is 98,304 B (IMAGE_EDITOR_CHUNK_CEILING), room for text, the reference picture and the bindings panel."
     },
     "magic-card-svg-image.js": {
-      "raw": 33792,
-      "ceiling": 40960,
-      "note": "Library images: the image sanitiser and image tools, with the morph rule for animated records. 33 KiB, measured 31,721 (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB."
+      "raw": 48128,
+      "ceiling": 48128,
+      "note": "Library images: the image sanitiser and image tools, with the morph rule for animated records. 47 KiB, measured 47,405 (Linux build, docker node 24.22.0), rounded up to the next KiB."
     },
     "magic-card-image-transfer.js": {
-      "raw": 7168,
+      "raw": 8192,
       "ceiling": 16384,
-      "note": "Image side of the transfer panel and the library view: the image reader, the images_* calls, the row text and the image-only words. A child of the transfer chunk, no SVG sink. 7 KiB, measured 6,513 (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB. The contract ceiling is 16,384 B (IMAGE_TRANSFER_CHUNK_CEILING)."
+      "note": "Image side of the transfer panel and the library view: the image reader, the images_* calls, the row text and the image-only words. A child of the transfer chunk, no SVG sink. 8 KiB, measured 7,697 (Linux build, docker node 24.22.0), rounded up to the next KiB. The contract ceiling is 16,384 B (IMAGE_TRANSFER_CHUNK_CEILING)."
     },
     "magic-card-library-cards.js": {
       "raw": 8192,
@@ -244,14 +244,14 @@
       "note": "32 KiB: measured 30,728 plus a margin. Equals the contract ceiling 32,768."
     },
     "magic-card-slider-look.js": {
-      "raw": 27685,
-      "ceiling": 27685,
-      "note": "Measured 27,685 with the places for a slider's own drawings. The contract ceiling is 28,672 B; the ceiling here is the current cap."
+      "raw": 31744,
+      "ceiling": 31744,
+      "note": "Look views of a slider, with the places for its own drawings and the background animations. 31 KiB, measured 31,139 (Linux build, docker node 24.22.0), rounded up to the next KiB."
     },
     "magic-card-slider-drawings.js": {
-      "raw": 6144,
-      "ceiling": 8192,
-      "note": "A slider's own SVG drawings for track, fill and handle: the check of the drawings and the parts drawn from them, loaded quietly by a slider that has drawings. 6 KiB, measured 5,694 (Windows build) + 5 %, rounded up to 1 KiB. The contract ceiling is 8,192 B (SLIDER_DRAWINGS_CHUNK_CEILING)."
+      "raw": 9216,
+      "ceiling": 9216,
+      "note": "A slider's own SVG drawings for track, fill and handle: the check of the drawings and the parts drawn from them, loaded quietly by a slider that has drawings. 9 KiB, measured 8,256 (Linux build, docker node 24.22.0), rounded up to the next KiB. The contract ceiling is 9,216 B (SLIDER_DRAWINGS_CHUNK_CEILING)."
     },
     "magic-card-templates.js": {
       "raw": 10240,
@@ -259,9 +259,9 @@
       "note": "10 KiB, measured 9,497 (clean archive, docker node 24.22.0) + 5 %, rounded up to 1 KiB. The template source and the template merge. The contract ceiling is 12,288 B (lazy-module LAZY_CHUNK_CEILINGS)."
     },
     "magic-card-look-editor.js": {
-      "raw": 77824,
-      "ceiling": 77824,
-      "note": "Look editors with the saved sliders and their checks (editor-only chunk, contract look-editor 1.1.0). 76 KiB, measured 76,872 (Windows build, node 26), rounded up to 1 KiB."
+      "raw": 86016,
+      "ceiling": 86016,
+      "note": "Look editors with the saved sliders and their checks (editor-only chunk, contract look-editor 1.1.0). 84 KiB, measured 85,473 (Linux build, docker node 24.22.0), rounded up to the next KiB."
     },
     "magic-card-controls.js": {
       "raw": 27648,
@@ -269,9 +269,9 @@
       "note": "27 KiB, measured 26,087 + 5 %, rounded up to 1 KiB (it carries the rules only its views render, and the gauge look options). The views of the slider, spinbox, dropdown, light and gauge modules. The contract ceiling is 61,440 B (lazy-module LAZY_CHUNK_CEILINGS)."
     },
     "magic-card-modules-extra.js": {
-      "raw": 52224,
+      "raw": 53248,
       "ceiling": 57344,
-      "note": "Video background with placement keys (background layers), weather icon CSS, clock, image (picture files and library drawings) and tabs views with the tab bar design styles and the tab border parsers, plus the card helpers of the camera and custom-card views. 51 KiB, measured 51,920 (Linux build, docker node 24.22.0) rounded up to 1 KiB; ceiling 57,344 (lazy-module chunk ceilings)."
+      "note": "Video background with placement keys (background layers), weather icon CSS, clock, image (picture files and library drawings) and tabs views with the tab bar design styles and the tab border parsers, plus the card helpers of the camera and custom-card views. 52 KiB, measured 52,435 (Linux build, docker node 24.22.0), rounded up to the next KiB; ceiling 57,344 (lazy-module chunk ceilings)."
     },
     "magic-card-svg-booleans.js": {
       "raw": 8192,
@@ -1685,6 +1685,120 @@
       "field": "/files/magic-card-look-editor.js/ceiling",
       "from": 73728,
       "to": 77824
+    },
+    {
+      "id": "entry-stage4-77510-to-77766",
+      "field": "/entry/stages/3/cap",
+      "from": 77510,
+      "to": 77766
+    },
+    {
+      "id": "entry-br-cap-66101-to-66357",
+      "field": "/entry/br/cap",
+      "from": 66101,
+      "to": 66357
+    },
+    {
+      "id": "editor-raw-1126400-to-1127424",
+      "field": "/files/magic-card-editor.js/raw",
+      "from": 1126400,
+      "to": 1127424
+    },
+    {
+      "id": "editor-ceiling-1126400-to-1127424",
+      "field": "/files/magic-card-editor.js/ceiling",
+      "from": 1126400,
+      "to": 1127424
+    },
+    {
+      "id": "image-editor-raw-95232-to-97280",
+      "field": "/files/magic-card-image-editor.js/raw",
+      "from": 95232,
+      "to": 97280
+    },
+    {
+      "id": "image-transfer-raw-7168-to-8192",
+      "field": "/files/magic-card-image-transfer.js/raw",
+      "from": 7168,
+      "to": 8192
+    },
+    {
+      "id": "look-editor-raw-77824-to-86016",
+      "field": "/files/magic-card-look-editor.js/raw",
+      "from": 77824,
+      "to": 86016
+    },
+    {
+      "id": "look-editor-ceiling-77824-to-86016",
+      "field": "/files/magic-card-look-editor.js/ceiling",
+      "from": 77824,
+      "to": 86016
+    },
+    {
+      "id": "modules-extra-raw-52224-to-53248",
+      "field": "/files/magic-card-modules-extra.js/raw",
+      "from": 52224,
+      "to": 53248
+    },
+    {
+      "id": "slider-drawings-raw-6144-to-9216",
+      "field": "/files/magic-card-slider-drawings.js/raw",
+      "from": 6144,
+      "to": 9216
+    },
+    {
+      "id": "slider-drawings-ceiling-8192-to-9216",
+      "field": "/files/magic-card-slider-drawings.js/ceiling",
+      "from": 8192,
+      "to": 9216
+    },
+    {
+      "id": "slider-look-raw-27685-to-31744",
+      "field": "/files/magic-card-slider-look.js/raw",
+      "from": 27685,
+      "to": 31744
+    },
+    {
+      "id": "slider-look-ceiling-27685-to-31744",
+      "field": "/files/magic-card-slider-look.js/ceiling",
+      "from": 27685,
+      "to": 31744
+    },
+    {
+      "id": "svg-image-raw-33792-to-48128",
+      "field": "/files/magic-card-svg-image.js/raw",
+      "from": 33792,
+      "to": 48128
+    },
+    {
+      "id": "svg-image-ceiling-40960-to-48128",
+      "field": "/files/magic-card-svg-image.js/ceiling",
+      "from": 40960,
+      "to": 48128
+    },
+    {
+      "id": "transfer-raw-94208-to-99328",
+      "field": "/files/magic-card-transfer.js/raw",
+      "from": 94208,
+      "to": 99328
+    },
+    {
+      "id": "transfer-ceiling-94208-to-99328",
+      "field": "/files/magic-card-transfer.js/ceiling",
+      "from": 94208,
+      "to": 99328
+    },
+    {
+      "id": "slider-builder-raw-296960-to-394240",
+      "field": "/files/magic-card-slider-builder.js/raw",
+      "from": 296960,
+      "to": 394240
+    },
+    {
+      "id": "slider-builder-ceiling-296960-to-394240",
+      "field": "/files/magic-card-slider-builder.js/ceiling",
+      "from": 296960,
+      "to": 394240
     }
   ]
 }

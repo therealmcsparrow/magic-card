@@ -1,6 +1,7 @@
 import { THUMB_SIDE_PX } from '../contracts/image-editor';
 import type { ImageAnimation } from '../contracts/image-animation';
 import { IMAGE_CMD, THUMB_MAX_BYTES, type ImageBinding, type ImageSummary, type SavedImageInput } from '../contracts/mcu-library-images';
+import { refusedDrawLimit } from '../contracts/image-draw-limit';
 import { saveNewImage } from '../services/image-save-new';
 import { loadImageTools } from './image-loader';
 import { freeId, reasonOf, recordBytes, readCaps, type Failed, type LibraryHass } from './source';
@@ -21,8 +22,8 @@ export interface SaveInput {
   isNew?: boolean;
 }
 
-/** `id` is the library id the image was saved under. */
-export type Saved = { ok: true; id: string; summary: ImageSummary } | Failed;
+/** `id` is the library id the image was saved under; `slow` says that the saved image may take seconds to draw. */
+export type Saved = { ok: true; id: string; summary: ImageSummary; slow?: boolean } | Failed;
 
 const hasClips = (a: unknown): boolean => {
   const clips = (a as { clips?: unknown } | null | undefined)?.clips;
@@ -41,7 +42,7 @@ export async function saveAnimation(hass: LibraryHass, input: SaveInput): Promis
   if (recordBytes(input.svg, input.bindings, wanted as ImageAnimation | undefined) > caps.maxBytes) return { ok: false, reason: 'too_large' };
   const tools = await loadImageTools();
   if (!tools) return { ok: false, reason: 'failed' };
-  const clean = tools.api.sanitizeImage(input.svg, { animation: wanted });
+  const clean = tools.api.sanitizeImage(input.svg, { animation: wanted, save: true });
   if (clean.error) return { ok: false, reason: reasonOf(clean.error) };
   let animation: ImageAnimation | undefined;
   if (wanted) {
@@ -68,8 +69,8 @@ export async function saveAnimation(hass: LibraryHass, input: SaveInput): Promis
       ? await saveNewImage(hass, image, { taken, createOnly: fresh.createOnly })
       : (await hass.callWS<{ image: ImageSummary }>({ type: IMAGE_CMD.save, image, ...(input.baseUpdatedAt ? { base_updated_at: input.baseUpdatedAt } : {}) })).image;
     tools.api.invalidate([summary.id ?? id]);
-    return { ok: true, id: summary.id ?? id, summary };
+    return { ok: true, id: summary.id ?? id, summary, slow: clean.slow };
   } catch (err) {
-    return { ok: false, reason: (err as { code?: unknown } | null)?.code === 'conflict' ? 'conflict' : 'failed' };
+    return { ok: false, reason: (err as { code?: unknown } | null)?.code === 'conflict' ? 'conflict' : (refusedDrawLimit(err) ?? 'failed') };
   }
 }

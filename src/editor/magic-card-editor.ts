@@ -106,6 +106,8 @@ export class MagicCardEditor extends LitElement {
   private _initialTemplateFetched = false;
   /** Every template's custom_animations by template name (from get_templates; undefined: none). */
   private _tpl = new Map<string, Docs | undefined>();
+  /** Every template's config by template name. */
+  private _tplConfig = new Map<string, TemplateEntry['config']>();
   private _tplAsk?: Promise<{ templates?: Record<string, TemplateEntry> }>;
   /** The last template _sync fetched for (a failed fetch is not retried on every edit). */
   private _asked?: string;
@@ -245,13 +247,14 @@ export class MagicCardEditor extends LitElement {
 
   /**
    * The card config keeps only its own custom_animations; the linked template's are editor state
-   * (templateAnimations) that follows config.template however it changes (setConfig, undo / redo,
+   * (templateAnimations, with the template itself in templateConfig) that follows config.template however it changes (setConfig, undo / redo,
    * YAML, Unlink): from the cache, else fetched.
    */
   private _sync = (s: EditorState): void => {
     const name = s.config.template;
     const docs = name ? this._tpl.get(name) : undefined;
-    if (s.templateAnimations !== docs) this._stateManager.setTemplateAnimations(docs);
+    const config = name ? this._tplConfig.get(name) : undefined;
+    if (s.templateAnimations !== docs || s.templateConfig !== config) this._stateManager.setTemplateAnimations(docs, config);
     else if (name && this.hass && !this._tpl.has(name) && name !== this._asked) {
       this._asked = name;
       this._docs(name).catch(() => {});
@@ -273,6 +276,7 @@ export class MagicCardEditor extends LitElement {
     for (const [n, e] of Object.entries(all)) {
       const docs = animationDocList(e.config.custom_animations);
       this._tpl.set(n, docs.length ? docs : undefined);
+      this._tplConfig.set(n, e.config);
     }
     this._sync(this._stateManager.getState());
     return all;
@@ -404,6 +408,7 @@ ${this._showSyncDialog ? this._renderSyncDialog() : nothing}`;
       await this.hass.callWS({ type: 'magic_card_utils/save_template', name, template: { config: entry } });
       const saved = animationDocList(entry.custom_animations);
       this._tpl.set(name, saved.length ? saved : undefined);
+      this._tplConfig.set(name, entry as TemplateEntry['config']);
       this._sync(m.getState());
       // the card's copies now equal to the template's go (a hidden id keeps its copy: the template's
       // is not played here)
@@ -423,17 +428,16 @@ ${this._showSyncDialog ? this._renderSyncDialog() : nothing}`;
     }
   };
 
-  /** The card keeps the animations it played (the template's included) as its own. */
+  /** The card keeps the animations it played (the template's included) as its own; a colour it had cleared is no longer stored. */
   private _unlinkTemplate = async (): Promise<void> => {
     const m = this._stateManager;
     const name = m.getConfig().template;
     try {
       // the template's documents first: an Unlink before the fetch finished (or after it failed) copies them too
       const docs = name && (await this._docs(name));
-      const config = { ...withTemplateAnimations(m.getConfig(), docs) };
+      const config = clearNotSynced(withTemplateAnimations(m.getConfig(), docs));
       if (!name || config.template !== name) return;
       delete config.template;
-      delete config.hidden_animations;
       m.updateConfig(config);
     } catch (err) {
       console.warn('Magic Card Editor: Failed to fetch template', name, err);
@@ -521,7 +525,7 @@ ${this._showSyncDialog ? this._renderSyncDialog() : nothing}`;
     editorSystem,
     // compact: Lit keeps a template's whitespace in the bundle
     css`
-:host { display: block; }
+:host { display: block; position: relative; }
 .loading { min-height: 240px; }
 .mc-sync-dialog { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; box-sizing: border-box; width: auto; height: auto; max-width: none; max-height: none; margin: 0; border: 0; padding: 16px; overflow: hidden; color: inherit; background: rgba(0, 0, 0, 0.4); overscroll-behavior: contain; }
 .mc-sync-dialog:not([open]) { display: none; }

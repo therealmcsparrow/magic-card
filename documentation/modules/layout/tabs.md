@@ -37,6 +37,8 @@ A conditional design rule can set any of these keys, and the rule's value replac
 
 In the editor, the Tab bar section of the Design tab groups these keys into five collapsible groups: Bar, Text, Border, Icon and Effects. A group shows how many of its keys are set, and its Reset button clears them in the view you are editing (the base design, Active tab, Disabled tab or Hover). Reset Active tab and Reset Disabled tab clear a whole state. A state field that is not set shows the Default value as a hint.
 
+The colours of the text, icon, background and borders of the tabs, and of the bar itself, can also be an entity colour: write `entity` or `entity 50%`, or choose the palette button of the field. The entity is the module's own, or the card's. See [Entity colours](../../design/entity-colours.md).
+
 | Key | Values | Default | Effect |
 | --- | --- | --- | --- |
 | `tab_bar_background` | colour | not set | Background of the bar. |
@@ -135,7 +137,7 @@ The bar keeps its own line under the tabs (1px by default, 2px in Underline, non
 
 ### Border section of the Design tab
 
-On a tabs module the Border width, Border style and Border colour of the Design tab (and of the Hover view) draw on the tab buttons, not round the tabs box. A `tab_border_` key wins over them. Border radius and Box shadow stay on the box. The `border` shorthand and the `border_top`, `border_right`, `border_bottom` and `border_left` keys set in YAML stay on the tabs box, in the base and in the Hover view, like on other modules. An entity colour in Border colour is not used on a tabs module; the editor does not offer it, and a YAML value of `entity` is ignored. Typography on the Underline style gives the active tab the same weight as the others; only the Active tab fields change it.
+On a tabs module the Border width, Border style and Border colour of the Design tab (and of the Hover view) draw on the tab buttons, not round the tabs box. A `tab_border_` key wins over them. Border radius and Box shadow stay on the box. The `border` shorthand and the `border_top`, `border_right`, `border_bottom` and `border_left` keys set in YAML stay on the tabs box, in the base and in the Hover view, like on other modules. Border colour and the colours of the tabs also take an [entity colour](../../design/entity-colours.md), such as `entity` or `entity 40%`, from the entity of the module or else of the card. Without an entity, or with one that has no state colour, they keep their normal look; in the Hover view Border colour then counts as empty too. Typography on the Underline style gives the active tab the same weight as the others; only the Active tab fields change it.
 
 ### Disabled tabs
 

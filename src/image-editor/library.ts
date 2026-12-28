@@ -1,4 +1,6 @@
 import { K } from './kit';
+import { t } from './i18n';
+import { refusedDrawLimit } from '../contracts/image-draw-limit';
 import type { LibraryProblem } from '../svg-editor/library';
 import { IMAGE_CMD, type ImageListResult, type ImageSummary, type SavedImage, type SavedImageInput } from '../contracts/mcu-library-images';
 import { saveNewImage, type NewImageOptions } from '../services/image-save-new';
@@ -26,6 +28,10 @@ export class ImageError extends Error {
 
 const obj = (v: unknown): Record<string, unknown> => (typeof v === 'object' && v ? (v as Record<string, unknown>) : {});
 
+/** The reason a drawing that would freeze the page is refused; undefined for any other error. */
+export const drawLimitText = (error: string | undefined): string | undefined =>
+  error === 'too_many_dashes' ? t('image-editor.library.too-many-dashes') : error === 'masks_too_heavy' ? t('image-editor.library.masks-too-heavy') : error === 'drawn_too_large' ? t('image-editor.library.drawn-too-large') : undefined;
+
 /** The image library's reading of a failure: the size when too large, its reason or the denied word when it refused the markup, `failed` for any other server error. */
 function fault(problem: LibraryProblem, raw?: unknown): ImageError {
   const err = obj(raw);
@@ -35,7 +41,7 @@ function fault(problem: LibraryProblem, raw?: unknown): ImageError {
     if (big) return new ImageError('too_large', big.bytes as number, big.limit as number);
     const first = list.find((x) => x.message === 'forbidden_text') ?? list[0];
     const word = first?.message === 'forbidden_text';
-    return new ImageError('invalid', undefined, undefined, word ? undefined : (first?.message as string), word ? (first.word as string) : undefined);
+    return new ImageError('invalid', undefined, undefined, word ? undefined : (drawLimitText(refusedDrawLimit(err)) ?? (first?.message as string)), word ? (first.word as string) : undefined);
   }
   return new ImageError(problem === 'unreachable' && err.code ? 'failed' : problem);
 }

@@ -10,12 +10,14 @@ import { CMD, LIBRARY_CHANGED_EVENT, SLIDERS_MIN_CONTRACT_REVISION } from '../co
 import type { ItemMeta, SavedIcon, SavedShape, SavedSlider, SavedSliderInput, SavedThemePreset, SliderSummary } from '../contracts/mcu-library';
 import { IMAGES_MIN_CONTRACT_REVISION } from '../contracts/mcu-library-images';
 import type { ImageSummary } from '../contracts/mcu-library-images';
+import { refusedDrawLimit } from '../contracts/image-draw-limit';
 import type { ThemePresetStore } from '../contracts/theme-editor';
 import { HOST_KINDS, LIBRARY_OPEN_EVENT, LIBRARY_STATE_EVENT } from '../contracts/preset-transfer';
 import type { ImageTransfer, ImageTransferText, LibraryCard, LibraryCardMenuItem, LibraryCards, LibraryLayout, LibraryListing, LibraryOpenDetail, LibrarySource, LibraryStateDetail, LibraryViewApi, LibraryViewContext, TransferItem, TransferKind } from '../contracts/preset-transfer';
 import type { UiMenuElement } from '../contracts/ui-kit';
 import { SVG_EDITOR_CONTRACT_REVISION } from '../contracts/svg-editor';
 import { setI18nLocale } from '../i18n/runtime';
+import { isOlderUtils } from '../utils/older-utils';
 import { count } from './count';
 import { loadImageTransfer } from './image-transfer-loader';
 import { loadLibraryCards } from './library-cards-loader';
@@ -199,7 +201,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
   @state() private _sel = new Set<string>();
   @state() private _edit?: { id: string; kind: 'rename' | 'delete' | 'duplicate' };
   /** The saved image whose placeholders are being mapped, with its data as read back from storage. */
-  @state() private _mapping?: { id: string; item: TransferItem<'image'>; data: unknown };
+  @state() private _mapping?: { id: string; item: TransferItem<'image'>; data: unknown; slow: boolean };
   @state() private _msg = '';
   @state() private _bad = false;
   private _opener?: HTMLElement;
@@ -520,22 +522,30 @@ export class LibraryView extends LitElement implements LibraryViewApi {
 
   private _fail(e: unknown): void {
     const c = String((e as { code?: string })?.code ?? '');
+    const limit = refusedDrawLimit(e);
+    const errors = (e as { errors?: unknown })?.errors;
+    const drawing = Array.isArray(errors) && errors.some((x: { path?: unknown } | null) => String(x?.path).startsWith('drawings'));
     this._bad = true;
-    this._msg =
-      c === 'unauthorized'
-        ? t('transfer.library-view.your-account-can-use-the-library-but-not')
-        : c === 'conflict'
-          ? t('transfer.library-view.it-changed-while-you-were-looking-the')
-          : c === 'library_full'
-            ? t('transfer.library-view.the-library-is-full')
-            : t('transfer.library-view.could-not-reach-magic-card-utils-nothing');
+    this._msg = limit
+      ? this._word(limit)
+      : drawing
+        ? t('transfer.library-view.a-drawing-can-no-longer-be-used')
+        : c === 'unauthorized'
+          ? t('transfer.library-view.your-account-can-use-the-library-but-not')
+          : c === 'conflict'
+            ? t('transfer.library-view.it-changed-while-you-were-looking-the')
+            : c === 'library_full'
+              ? t('transfer.library-view.the-library-is-full')
+              : isOlderUtils(e)
+                ? t('transfer.library-view.saving-these-sliders-needs-newer-utils')
+                : t('transfer.library-view.could-not-reach-magic-card-utils-nothing');
   }
 
-  private async _after(done: string): Promise<void> {
+  private async _after(done: string, bad = false): Promise<void> {
     this._src.reset();
     this._edit = undefined;
     await this._load();
-    this._bad = false;
+    this._bad = bad;
     this._msg = done;
   }
 
@@ -600,19 +610,25 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     try {
       const [item] = await this._ix!.exportItems(this.hass as never, [r.id]);
       const read = this._ix!.readImage(0, item?.data);
-      if (!read.ok || !(await loadMapStep())) throw new Error('map');
-      this._mapping = { id: r.id, item, data: read.data };
+      if (!read.ok) {
+        this._bad = true;
+        this._msg = read.notes[0]?.message ?? '';
+        return;
+      }
+      if (!(await loadMapStep())) throw new Error('map');
+      this._mapping = { id: r.id, item, data: read.data, slow: read.notes.some((n) => n.code === 'slow_to_draw') };
     } catch (e) {
       this._fail(e);
     }
   }
 
-  private async _mapSave(r: Row, item: TransferItem<'image'>, data: unknown): Promise<void> {
+  private async _mapSave(r: Row, item: TransferItem<'image'>, data: unknown, slow: boolean): Promise<void> {
     try {
       await this._ix!.save(this.hass as never, { ...item, data } as TransferItem<'image'>, (r.src as ImageSummary).updated_at);
       this._ix!.invalidate([r.id]);
       this._mapping = undefined;
-      await this._after(t('transfer.library-view.mapped-the-entities-in-name', { name: r.name }));
+      const done = t('transfer.library-view.mapped-the-entities-in-name', { name: r.name });
+      await this._after(slow ? `${done} ${t('transfer.library-view.slow-to-draw')}` : done);
     } catch (e) {
       this._fail(e);
     }
@@ -682,6 +698,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     let ok = 0;
     let full = 0;
     let bad = 0;
+    let older = false;
     for (const it of items) {
       try {
         const m = { id: it.id, name: it.name, ...meta(it) };
@@ -699,11 +716,12 @@ export class LibraryView extends LitElement implements LibraryViewApi {
       } catch (err) {
         if ((err as { code?: string })?.code === 'library_full') full++;
         else bad++;
+        older ||= isOlderUtils(err);
       }
     }
     this._panel = undefined;
     if (kind === 'image') this._ix?.invalidate(items.map((i) => i.id));
-    await this._after([t('transfer.library-view.imported-ok-of-total', { ok, total: items.length }), full ? t('transfer.library-view.n-did-not-fit-the-library-is-full', { n: full }) : '', bad ? t('transfer.library-view.n-could-not-be-saved', { n: bad }) : ''].filter(Boolean).join(' '));
+    await this._after([t('transfer.library-view.imported-ok-of-total', { ok, total: items.length }), full ? t('transfer.library-view.n-did-not-fit-the-library-is-full', { n: full }) : '', bad ? t('transfer.library-view.n-could-not-be-saved', { n: bad }) : '', older ? t('transfer.library-view.saving-these-sliders-needs-newer-utils') : ''].filter(Boolean).join(' '), !ok || older);
   }
 
   /** The entity ids of hass, offered by the mapping step. */
@@ -840,7 +858,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     const input = (aria: string, value: string, run: (v: string) => void) => html`<input class="input" aria-label=${aria} .value=${value} maxlength="80" @keydown=${keyed(run)} />`;
     const field =
       this._mapping?.id === r.id
-        ? html`<mc-map-entities .value=${this._mapping.data} .entities=${this._entityIds()} @mc-map-apply=${(ev: CustomEvent<{ data: unknown }>) => void this._mapSave(r, this._mapping!.item, ev.detail.data)} @mc-map-cancel=${() => (this._mapping = undefined)}></mc-map-entities>`
+        ? html`<mc-map-entities .value=${this._mapping.data} .entities=${this._entityIds()} @mc-map-apply=${(ev: CustomEvent<{ data: unknown }>) => void this._mapSave(r, this._mapping!.item, ev.detail.data, this._mapping!.slow)} @mc-map-cancel=${() => (this._mapping = undefined)}></mc-map-entities>`
         : e === 'rename'
           ? input(t('transfer.library-view.new-name-for-name', { name: r.name }), r.name, (v) => void this._rename(r, v))
           : e === 'duplicate'

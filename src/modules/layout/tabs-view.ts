@@ -8,6 +8,7 @@ import { currentRenderContext } from '../../services/render-context';
 import { t } from '../i18n';
 import { displayText } from '../../utils/display-text';
 import { tabTypeStyle } from '../../utils/css-utils';
+import { moduleEntityId } from '../../utils/entity-color';
 import { tabAnims, tabIconFx } from './tabs-anim';
 import { tabLook } from './tabs-look';
 import { MAX_DISABLED_TABS, resolveTabsDesign } from './tabs-resolve';
@@ -64,7 +65,7 @@ export class TabsView implements ModuleView {
       queueMicrotask(() => header?.querySelectorAll<HTMLElement>('[role="tab"]')[shown.indexOf(target)]?.focus());
     };
 
-    const look = tabLook(design, flips?.get() ?? 0, c.tab_style);
+    const look = tabLook(design, flips?.get() ?? 0, c.tab_style, hass?.states[moduleEntityId(c) ?? '']);
     // animations of the tabs (undefined until the animation chunk is ready); the hover list rides on the tab bar element only, so the panels and nested tabs never inherit it
     const anims = tabAnims(design, hass, c.entity);
     const vars = look.vars;

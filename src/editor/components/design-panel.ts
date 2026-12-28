@@ -30,8 +30,10 @@ import { rovingTarget } from '../../ui-kit/controllers/roving-focus';
 import { DirectionController, readDirection } from '../../ui-kit/controllers/direction';
 import { inlineSides } from '../../ui-kit/css/rtl';
 import { entityStateColor } from '../../utils/entity-color';
+import { designToCopy } from '../state/template-sync';
 import { PasteMode, copyDesign, designUpdates, pastedDesign, readDesignClipboard } from '../../utils/design-clipboard';
 
+import type { EntityOffer } from './color-picker';
 import './color-picker';
 import './unit-field';
 import './box-field';
@@ -312,6 +314,8 @@ export class DesignPanel extends LitElement {
   @property({ attribute: false }) hass?: HomeAssistant;
   @property({ attribute: false }) onChange!: (updates: Record<string, unknown>) => void;
   @property({ type: Boolean }) hasTemplate = false;
+  /** The item is on a card linked to a template: also set where there are no sync marks per field (hasTemplate). */
+  @property({ type: Boolean }) linked = false;
   @property({ attribute: false }) notSynced: string[] = [];
   @property({ type: String }) moduleEntity = '';
   /** What this design applies to, for the Custom CSS hint ("Applied to this module only"). */
@@ -350,14 +354,14 @@ export class DesignPanel extends LitElement {
   @state() private _clipStatus = '';
   private _clipTimer?: number;
 
-  /** Colour fields offer the entity's state colour only for a module with an entity. */
-  private get _allowEntityColor(): boolean {
-    return this.target === 'module' && !!this.moduleEntity;
+  /** Colour fields offer the entity's state colour for a module, when it has an entity. */
+  private get _allowEntityColor(): EntityOffer {
+    return this.target === 'module' && (!!this.moduleEntity || 'none');
   }
 
   /** The module entity's live state colour, for the swatch of an `entity` colour value. */
   private get _entityColor(): string {
-    if (!this._allowEntityColor) return '';
+    if (this._allowEntityColor !== true) return '';
     return entityStateColor(this.hass?.states?.[this.moduleEntity]) ?? 'currentColor';
   }
 
@@ -753,7 +757,7 @@ export class DesignPanel extends LitElement {
   }
 
   private _copyDesign(): void {
-    copyDesign(this.design);
+    copyDesign(designToCopy(this.design, this.linked));
     this._announce(t('card-editor.design-panel.design-copied'));
   }
 
@@ -993,7 +997,7 @@ export class DesignPanel extends LitElement {
               .label=${lt(p.label)}
               .cell=${p.sides?.cell ?? 'length'}
               .corners=${!!p.sides?.corners}
-              .entity=${p.key === 'border_color' && this._allowEntityColor && this.moduleType !== 'tabs'}
+              .entity=${p.sides?.cell === 'color' && this._allowEntityColor}
               .entityColor=${this._entityColor}
               .units=${p.units ?? ['px', 'em', 'rem', '%']}
               .options=${(p.options ?? []).map((o) => ({ value: o.value, label: lt(o.label) }))}
@@ -1114,7 +1118,7 @@ export class DesignPanel extends LitElement {
               data-key=${p.key}
               .value=${value}
               .label=${lt(p.label)}
-              .allowEntity=${this._allowEntityColor && !p.baseOnly && !p.key.startsWith('tab_')}
+              .allowEntity=${!p.baseOnly && this._allowEntityColor}
               .entityColor=${this._entityColor}
               .gradient=${(p.key === 'background_color' && !bgBlock) || (p.key === 'color' && this.target === 'module' && TEXT_GRADIENT_MODULES.includes(this.moduleType)) ? 'css' : ''}
               .gradientNote=${p.key === 'color' ? t('card-editor.design-panel.text-uses-this-gradient-as-its-fill') : ''}

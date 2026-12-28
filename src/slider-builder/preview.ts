@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { ENTITY_PAINT_KEYS } from '../contracts/entity-colour';
 import { hasSliderLook } from '../contracts/slider-look.needs';
+import { animationStyles } from '../css/animations';
 import { controlsViewStyles } from '../css/controls-styles';
 import { mcVariables } from '../css/tokens';
 import { withRenderContext, type RenderContext } from '../services/render-context';
@@ -50,6 +51,7 @@ export class SliderBuilderPreview extends LitElement {
   static styles = [
     mcVariables,
     controlsViewStyles,
+    animationStyles,
     css`
       /* the colours a Home Assistant without a theme of its own gives a card */
       :host {

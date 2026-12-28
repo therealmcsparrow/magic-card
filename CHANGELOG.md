@@ -4,6 +4,51 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
+## 2026.12.06-beta.2 (2026-12-28)
+
+A pre-release. Saving a slider with background animations needs Magic Card Utils 2026.12.5-beta.2. Everything else works with Magic Card Utils 2026.12.5-beta.1 too.
+
+Some existing cards can look different after this update: linked cards with colours of their own, cards in masonry views, tabs with `entity` in a colour, and sliders with a very large drawing. The entries under Changed say how.
+
+### Added
+-   **Background animations in a slider.** The track and the fill of a slider can each show animations, such as an aurora, falling stars or smoke. A slider plays up to four of them, always, while the entity is on or while it has a state you choose. Find them under Background animations in the slider's Look, or write `slider_animations` in YAML. A slider you save in the slider builder keeps them. See [Background animations](documentation/modules/controls/slider.md#background-animations).
+-   **The entity colour on tabs.** The text, icon, background and border colours of a Tabs module, its tab bar and its states now have the palette button. The colour follows the entity of the module, or the card's when the module has none. In YAML, write `entity` or `entity 50%`. See [Entity colours](documentation/design/entity-colours.md).
+-   The Idle colour of a flow, and the colours by value of a flow look, have the palette button for the entity colour too.
+-   **Reset to template for one slider setting.** On a card linked to a template, each setting in a slider's Look that differs from the template has a button that puts only that setting back. It is there for a slider that stands directly in a column that takes its modules from the template.
+-   **An Undo for each change to a slider's look.** Every preset, saved slider, reset and removed drawing can be undone on its own, up to 20 steps back. Before, only the last one could.
+-   **A warning for images that may be slow to draw.** The image editor, the image animator and the Images import now warn when an SVG image has so many long lines or outlines that a browser may need seconds to draw it. The warning never blocks: you can still save, import and use the image. See [Images that may be slow to draw](documentation/images/README.md#images-that-may-be-slow-to-draw).
+-   Saved looks keep the icon colour of a button and the content position of the card.
+
+### Changed
+-   **Your own colours on linked cards now show.** On a card linked to a template, colours you set for a bar, graph, gauge, separator or image were stored, but the template's colours were shown. The card now shows yours, so a linked card where you once set such a colour can look different. To go back to the template's colour, use the sync indicator of the field. See [Overrides](documentation/editor/templates.md#overrides).
+-   **`entity` in the colours of a Tabs module is now drawn.** If you typed `entity` in a tab colour or in the Border colour of a Tabs module in YAML, it was ignored before. It now shows the colour of the entity.
+-   **Applying a look also clears the icon colour and the content position.** A button look without an icon colour removes the icon colour of the button, and a look with card settings but without a content position removes that one. All other settings of a look already worked this way.
+-   **Masonry views get a better estimate of the height.** Cards with a weather forecast, a light, a vertical slider or a video background now report a height closer to their real one, so the columns come out more even. Cards can move to another column or change order after this update.
+-   **Slider drawings that would freeze the page are no longer used.** This is a drawing with lines or curved shapes more than 300 times larger than its `viewBox`, with an `<svg>` inside it, or with the unit `objectBoundingBox` on a mask's content or a clip path. A browser can need up to a minute to draw one. The slider shows its normal part instead. A saved slider with such a drawing stays in your library and can be exported, but not renamed or duplicated until you replace the drawing. See [Drawings](documentation/modules/controls/slider.md#drawings).
+-   **Images that could freeze your dashboard are refused.** You can no longer save, open or import an SVG image with far too many dashes, with masks and clip paths that take too long to draw, or with shapes drawn far larger than the image. The message says which of the three it is. Ordinary dashed lines are fine. An image that is already in your library stays there and your cards keep showing it, and you can export it, but you cannot save, rename or duplicate it until you make it lighter. See [Images that are too heavy to draw](documentation/images/README.md#images-that-are-too-heavy-to-draw).
+-   When you remove the entity of a card, a colour that followed it now shows "Entity colour (no entity)" instead of the word `entity`. The colour comes back when the card has an entity with a state colour again. Rows, columns and the card itself never take an entity colour, so their fields show the value as text you can change.
+
+### Fixed
+-   On a card linked to a template, clearing a colour really clears it. Before, the template's colour came back. The colour also stays cleared after you unlink the card.
+-   The card picker shows Magic Card's suggestions for the first entity you pick. Before, they were missing until you picked another one.
+-   When a saved slider has a drawing that can no longer be used, the slider builder and My sliders name it in a warning. The warning in the Look goes away when you undo the pick.
+-   A slider preset is kept when you change another setting right after it.
+-   Applying a look with an icon colour or slider colour shows that colour, also on older modules that still have `use_entity_color`.
+-   The hover Border colour of a Tabs module with `entity` keeps the normal border when there is no entity colour.
+-   Flow lines and hovered tab borders with a see-through entity colour now also show in older browsers.
+-   The swatch of a flow's colour by value shows the colour that is drawn.
+-   Animations written in YAML with the same `id`, or without one, can be edited and deleted one by one in the editor.
+-   An animation with an unquoted number as `state` in YAML, such as `state: 20`, now works. Before, the card showed an error.
+-   A module you copy from a card without a template keeps the fields you left empty on purpose.
+-   Importing or duplicating a slider that needs a newer Magic Card Utils now says so.
+-   When the image editor or the icon editor cannot open a file, the reason now shows right below the start tiles, in sight. Before, you had to scroll down to find it.
+-   The title in the top bar of the image editor and the icon editor no longer shows one letter per line in windows around 1,400 pixels wide. It is on one line, or hidden when the bar has no room for it.
+-   The image editor and the icon editor can be used on a phone: Save is always in view, the drawing fills the space there is, and texts no longer overlap.
+-   When you delete an animation with the keyboard, the focus goes to the next animation, or to the one before it, or to Add animation.
+-   Warnings show a warning sign instead of a question mark.
+-   An animation or a pop-up that waits for a number as state, such as `30`, also works when the entity reports it as `30.0`.
+-   The dialog of a card no longer has a large empty area below the settings.
+
 ## 2026.12.06-beta.1 (2026-12-26)
 
 A pre-release. The slider builder comes with Magic Card Utils 2026.12.5-beta.1. Everything else works with Magic Card Utils 2026.12.04 too.
