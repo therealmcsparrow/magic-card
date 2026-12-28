@@ -359,16 +359,29 @@ export class PartSelection implements ReactiveController {
     this.measure();
     const p = this._point(e);
     const current = this._current;
-    let item = this._items.find((i) => i.pickable && contains(i.rect, p, HIT));
-    // on the frame the selected one stays, unless something lies on top of it
-    const onFrame = (e.currentTarget as HTMLElement).classList.contains('sel-frame');
-    if (onFrame && current && (!item || this._items.indexOf(item) > this._items.indexOf(current))) item = current;
-    this._select(item?.target);
-    if (!item) return;
-    // arrow keys work at once on what was clicked
-    void this._host.updateComplete.then(() => this._host.shadowRoot?.querySelector<HTMLElement>('.sel-frame')?.focus({ preventScroll: true }));
-    if (item.editable) this._start(e, 'move', item);
+    const hit = this._items.find((i) => i.pickable && contains(i.rect, p, HIT));
+    if (current && (e.currentTarget as HTMLElement).classList.contains('sel-frame')) {
+      const above = hit && this._items.indexOf(hit) < this._items.indexOf(current) ? hit : undefined;
+      // a drag on the frame moves the selected one, also under another; a click picks the one on top
+      if (current.editable || !above) {
+        this._focus();
+        if (current.editable) this._start(e, 'move', current, above && (() => this._pick(above)));
+        return;
+      }
+    }
+    this._pick(hit);
+    if (hit?.editable) this._start(e, 'move', hit);
   };
+
+  private _pick(item: Item | undefined): void {
+    this._select(item?.target);
+    if (item) this._focus();
+  }
+
+  /** Arrow keys work at once on what was clicked. */
+  private _focus(): void {
+    void this._host.updateComplete.then(() => this._host.shadowRoot?.querySelector<HTMLElement>('.sel-frame')?.focus({ preventScroll: true }));
+  }
 
   private _handle(e: PointerEvent, mode: Mode): void {
     e.stopPropagation();
@@ -380,8 +393,8 @@ export class PartSelection implements ReactiveController {
     if (item?.editable) this._start(e, mode, item);
   }
 
-  /** A drag from press to release is one change; Escape, a lost pointer or a second finger gives it up. */
-  private _start(e: PointerEvent, mode: Mode, item: Item): void {
+  /** A drag from press to release is one change; Escape, a lost pointer or a second finger gives it up. `click`: released in place. */
+  private _start(e: PointerEvent, mode: Mode, item: Item, click?: () => void): void {
     const box = this._box!;
     const from = this._point(e);
     const surface = this._host.shadowRoot?.querySelector<HTMLElement>('.sel-surface');
@@ -399,6 +412,7 @@ export class PartSelection implements ReactiveController {
       if (ev.pointerId !== e.pointerId) return;
       stop();
       if (patch) this._send(item.target, patch, true);
+      else click?.();
     };
     const cancel = (): void => {
       stop();
