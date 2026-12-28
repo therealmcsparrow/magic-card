@@ -3,6 +3,7 @@ import { GAUGE_VALUE_KEYS, type SavedDesign } from '../../contracts/mcu-library'
 import { applySavedDesign, toSavedDesign } from '../../look-editor/designs/saved';
 import { lookListStyles } from '../../look-editor/slider/look-list';
 import type { DesignConfig as ModuleDesign, GaugeModuleConfig } from '../../types';
+import { kitSlider } from '../../ui-kit/css/slider';
 import { seg } from '../../ui-kit/templates/choice';
 import { switchRow } from '../../ui-kit/templates/field';
 import { slider } from '../../ui-kit/templates/slider';
@@ -300,7 +301,7 @@ class GaugePart implements StudioPart {
   }
 }
 
-export const styles = [lookListStyles];
+export const styles = [kitSlider, lookListStyles];
 export const create = (host: StudioHost): StudioPart => new GaugePart(host);
 
 declare global {

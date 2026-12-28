@@ -35,6 +35,13 @@ export class CardPreview extends LitElement {
         --ha-card-border-width: 0;
         --ha-card-box-shadow: none;
       }
+      /* a small tile among others: the room is for the module */
+      :host([inert]) {
+        padding-inline: 4px;
+      }
+      :host([inert]) magic-card {
+        --mc-padding: 4px;
+      }
     `,
   ];
 

@@ -405,7 +405,7 @@ export const styles = [
     .states {
       inline-size: 100%;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(180px, 45%), 1fr));
       gap: 12px;
     }
     .state {
