@@ -285,22 +285,33 @@ function add(shape: Shape, points: number[], length: number, room = 0, knot = -1
  * A browser counts an arc in 32 bits and draws an angle that is nearly a quarter turn as that quarter turn. On a flat arc this changes
  * the size many times over, so an arc is measured closely only where it cannot: the angle within one turn, no radius below 1 / HUGE and
  * no end point beyond HUGE, the larger radius at most ORDINARY times the smaller one, half the chord at least SHORT of the radii, and
- * the end points no further from the origin than ORDINARY times the smaller radius for each radius in half the chord. SPARE covers what
- * rounding moves there. From a radius of 1 a browser may also put the points of an arc on whole numbers, which moves each side at most
- * WHOLE and makes the arc at most 10 times WHOLE longer.
+ * the end points no further from the origin than DISTANT times the smaller radius for each radius in half the chord. An arc that takes
+ * the long way round on a chord over STRETCHED times its radii bulges by what a browser rounds, so its end points stay within ORDINARY
+ * times instead. SPARE covers what rounding moves there. From a radius of 1 a browser may also put the points of an arc on whole
+ * numbers, which moves each side at most WHOLE and makes the arc at most 10 times WHOLE longer.
  */
 const ORDINARY = 512;
+const DISTANT = 8192;
+const STRETCHED = 1.5;
 const HUGE = 2 ** 32;
 const SHORT = 1 / 64;
 const SPARE = 1 + 1 / 32;
 const WHOLE = 0.5;
 
 /**
- * The outline of a path: never shorter than the drawn one, because a curve is no longer than the line through its points.
- * `morphs` says that the path changes between frames that hold an arc: between two frames an arc can be larger than in both, so none
- * is measured closely then.
+ * One arc of a path in all its frames: the longest chord, the lowest and the highest of both radii as they are written, and whether a
+ * frame takes the long way round.
  */
-function pathShape(d: string, morphs = false): Shape {
+type Spread = [chord: number, rxLow: number, rxHigh: number, ryLow: number, ryHigh: number, long: number];
+
+/**
+ * The outline of a path: never shorter than the drawn one, because a curve is no longer than the line through its points.
+ * `spreads` says that the path is a frame of a change between frames that hold an arc. Between two frames a browser draws an arc with
+ * a chord and radii between theirs, which can be far larger than the arc of both. So each arc is noted there and measured roughly,
+ * with the longest chord, the largest radius and the smallest radius of all frames; a radius that changes its sign or is zero in only
+ * some frames counts as the smallest radius there is.
+ */
+function pathShape(d: string, spreads?: Spread[]): Shape {
   const shape: Shape = { length: 0, segments: 0, boxes: [] };
   let command = '';
   let args: number[] = [];
@@ -312,6 +323,7 @@ function pathShape(d: string, morphs = false): Shape {
   let cx = 0;
   let cy = 0;
   let last = '';
+  let arcs = 0;
   const through = (points: number[], knot?: number): void => {
     let length = 0;
     for (let i = 2; i < points.length; i += 2) length += hypot(points[i] - points[i - 2], points[i + 1] - points[i - 1]);
@@ -335,28 +347,43 @@ function pathShape(d: string, morphs = false): Shape {
       startY = nextY;
       command = relative ? 'l' : 'L';
     } else if (kind === 'a') {
-      const rx = Math.abs(a[0]);
-      const ry = Math.abs(a[1]);
-      const small = Math.min(rx, ry);
+      let chord = hypot(nextX - x, nextY - y);
+      let rx = Math.abs(a[0]);
+      let ry = Math.abs(a[1]);
+      let small = Math.min(rx, ry);
+      let long = a[3];
+      if (spreads) {
+        const all = (spreads[arcs++] ??= [chord, a[0], a[0], a[1], a[1], long]);
+        all[0] = chord = Math.max(all[0], chord);
+        all[1] = Math.min(all[1], a[0]);
+        all[2] = Math.max(all[2], a[0]);
+        all[3] = Math.min(all[3], a[1]);
+        all[4] = Math.max(all[4], a[1]);
+        all[5] = long = Math.max(all[5], long);
+        rx = Math.max(-all[1], all[2]);
+        ry = Math.max(-all[3], all[4]);
+        // a radius of zero in every frame leaves a line
+        small = Math.min(rx, ry) < ZERO ? 0 : Math.max(ZERO, Math.min(Math.max(all[1], -all[2]), Math.max(all[3], -all[4])));
+      }
       if (small < ZERO) through([x, y, nextX, nextY]);
       else {
         const big = Math.max(rx, ry);
         const hx = (nextX - x) / 2;
         const hy = (nextY - y) / 2;
         // never too short, whatever the angle: the chord enlarged by the ratio of the radii
-        const chord = hypot(nextX - x, nextY - y);
         const ratio = big / small;
         const around = 2 * PI * Math.max(rx, ry, (chord * ratio) / 2);
-        const rough = a[3] ? around : Math.min((PI / 2) * chord * ratio, around);
+        const rough = long ? around : Math.min((PI / 2) * chord * ratio, around);
         const [s, c] = turn(a[2]);
         // half the chord measured in radii; from 1 the radii grow with it, and the arc is half an ellipse on the chord
         const half = hypot((c * hx + s * hy) / rx, (c * hy - s * hx) / ry);
         const most = ORDINARY * small;
         const far = Math.max(Math.abs(x), Math.abs(y), Math.abs(nextX), Math.abs(nextY));
         const out = rough / 2;
-        if (!morphs && Math.abs(a[2]) <= 360 && small * HUGE >= 1 && far <= HUGE && big <= most && half >= SHORT && far <= most * half) {
+        const furthest = (long && half > STRETCHED ? most : DISTANT * small) * half;
+        if (!spreads && Math.abs(a[2]) <= 360 && small * HUGE >= 1 && far <= HUGE && big <= most && half >= SHORT && far <= furthest) {
           // a short arc stays in the ellipse on its chord, a long one within twice its own ellipse from the middle of the chord
-          const reach = (a[3] ? Math.max(2, half) : half) * SPARE;
+          const reach = (long ? Math.max(2, half) : half) * SPARE;
           const lip = small * Math.max(1, half) * SPARE < 1 ? 0 : WHOLE;
           const wide = reach * hypot(rx * c, ry * s) + lip;
           const high = reach * hypot(rx * s, ry * c) + lip;
@@ -434,10 +461,14 @@ function shapeOf(el: Element, view: State['view'], font: number): Shape | undefi
       // an arc changes only into the arc of another frame, so frames without one leave the arcs of the path as they are
       let morphs = false;
       for (let c = el.firstElementChild; c; c = c.nextElementSibling) morphs ||= /[aA]/.test(c.getAttribute('values') ?? '');
-      const shape = pathShape(el.getAttribute('d') ?? '', morphs);
+      const shape = pathShape(el.getAttribute('d') ?? '', morphs ? [] : undefined);
       for (let c = el.firstElementChild; c; c = c.nextElementSibling) {
-        for (const frame of (c.getAttribute('values') ?? '').split(';')) {
-          const other = pathShape(frame, true);
+        const frames = (c.getAttribute('values') ?? '').split(';');
+        const spreads: Spread[] = [];
+        // the frames are read once for what every arc is in all of them, and then measured with that
+        if (morphs) for (const frame of frames) pathShape(frame, spreads);
+        for (const frame of frames) {
+          const other = pathShape(frame, spreads);
           shape.length = Math.max(shape.length, other.length);
           shape.segments = Math.max(shape.segments, other.segments);
           shape.curved ||= other.curved;
