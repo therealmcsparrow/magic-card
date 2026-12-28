@@ -11,29 +11,34 @@ import { childSlots } from '../utils/module-path';
  * behind the other modules. Modules that a display condition hides count: the config does not tell.
  */
 const moduleHeight = (m: CardModule, shared?: unknown): number => {
-  if (/^[bo]/.test(m?.placement as string)) return 0;
   const slots = childSlots(m)?.map((modules) => modules.filter((child) => !child?.hidden));
+  if (/^[bo]/.test(m?.placement as string)) return 0;
   if (slots) {
-    const slotHeight = (modules: CardModule[], i: number): number => {
-      if ((m as Partial<RowConfig>).columns?.[i]?.hidden) return 0;
-      if (/^[hs]/.test(m.type)) return Math.max(0, ...modules.map((child) => moduleHeight(child, /^h/.test(m.type) && modules[1])));
-      return modules.reduce((sum, child) => sum + moduleHeight(child, modules[1]), 0);
-    };
-    return Math.max(0, ...slots.map(slotHeight));
+    return Math.max(
+      0,
+      ...slots.map((modules, i) => {
+        if ((m as Partial<RowConfig>).columns?.[i]?.hidden) return 0;
+        if (/^[hs]/.test(m.type)) return Math.max(0, ...modules.map((child) => moduleHeight(child, /^h/.test(m.type) && modules[1])));
+        return modules.reduce((sum, child) => sum + moduleHeight(child, modules[1]), 0);
+      }),
+    );
   }
-  const heights = m && {
-    text: 30,
-    graphs: 96,
-    camera: 214,
-    image: 214,
-    gauge: 138,
-    forecast: 138,
-    slider: m.direction === 'vertical' ? 138 : 48,
-    weather: m.show_forecast ? 214 : 48,
-    'video-bg': m.url || m.poster ? (m.placement || !shared ? 214 : 0) : 138,
-    light: controlReserve('light', m)! + 8 || 48, // no reserve when the design sets the height
-  };
-  return (heights as Record<string, number> | undefined)?.[m.type] ?? 48;
+  return (
+    (m &&
+      ({
+        text: 30,
+        graphs: 96,
+        camera: 214,
+        image: 214,
+        gauge: 138,
+        forecast: 138,
+        slider: m.direction === 'vertical' ? 138 : 48,
+        weather: m.show_forecast ? 214 : 48,
+        'video-bg': m.url || m.poster ? (m.placement || !shared ? 214 : 0) : 138,
+        light: controlReserve('light', m)! + 8 || 48, // no reserve when the design sets the height
+      } as Record<string, number>)[m.type]) ??
+    48
+  );
 };
 
 /**
