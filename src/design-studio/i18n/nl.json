@@ -663,6 +663,10 @@
     "text": "Voor het opslaan van ontwerpen is een nieuwere versie van Magic Card Utils nodig.",
     "hash": "aebdd7f4"
   },
+  "design-studio.studio.new": {
+    "text": "Nieuw",
+    "hash": "18fdd549"
+  },
   "design-studio.studio.not-accepted": {
     "text": "Magic Card Utils heeft dit ontwerp niet geaccepteerd. Je werk staat hier nog.",
     "hash": "b713c2c7"
@@ -722,6 +726,10 @@
   "design-studio.studio.unknown-kind": {
     "text": "Deze versie van Magic Card kan dit soort ontwerp niet bewerken. Werk Magic Card en Magic Card Utils bij.",
     "hash": "5907e3a6"
+  },
+  "design-studio.studio.unsaved-changes": {
+    "text": "Niet-opgeslagen wijzigingen",
+    "hash": "a710c2b9"
   },
   "design-studio.studio.your-changes-are-not-saved": {
     "text": "Je wijzigingen aan dit ontwerp zijn nog niet opgeslagen.",

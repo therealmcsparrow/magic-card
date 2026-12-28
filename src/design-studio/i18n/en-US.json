@@ -663,6 +663,10 @@
     "text": "Saving designs needs a newer version of Magic Card Utils.",
     "hash": "aebdd7f4"
   },
+  "design-studio.studio.new": {
+    "text": "New",
+    "hash": "18fdd549"
+  },
   "design-studio.studio.not-accepted": {
     "text": "Magic Card Utils did not accept this design. Your work is still here.",
     "hash": "b713c2c7"
@@ -722,6 +726,10 @@
   "design-studio.studio.unknown-kind": {
     "text": "This version of Magic Card cannot edit this kind of design. Update Magic Card and Magic Card Utils.",
     "hash": "5907e3a6"
+  },
+  "design-studio.studio.unsaved-changes": {
+    "text": "Unsaved changes",
+    "hash": "a710c2b9"
   },
   "design-studio.studio.your-changes-are-not-saved": {
     "text": "Your changes to this design are not saved yet.",

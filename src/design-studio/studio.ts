@@ -471,7 +471,9 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
   private _bar(): TemplateResult {
     const { name } = this._work;
     return html`<header class="fr-bar" slot="top" aria-label=${t('design-studio.studio.design-studio')}>
-      <h1 class="studio-title" tabindex="-1">${t('design-studio.studio.design-studio')}${this._part ? html` <span class="studio-kind">${this._part.name}</span>` : nothing}</h1>
+      <button type="button" class="bar-btn back" data-role="close" @click=${() => this._close()}>${kitGlyph('arrowLeft')}<span class="back-label">${look('look-editor.my-designs.my-designs')}</span></button>
+      <span class="vr" aria-hidden="true"></span>
+      <h1 class="studio-title" tabindex="-1">${t('design-studio.studio.design-studio')}</h1>
       <div class="tname">
         <input
           class="input"
@@ -487,6 +489,10 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
           @input=${(e: Event) => this._rename((e.target as HTMLInputElement).value)}
         />
       </div>
+      <div class="chips">
+        ${this._part ? html`<span class="chip studio-kind">${this._part.name}</span>` : nothing}
+        ${this._part && !this._base ? html`<span class="chip is-accent" data-role="new">${t('design-studio.studio.new')}</span>` : this._dirty ? html`<span class="chip is-warn" data-role="unsaved">${t('design-studio.studio.unsaved-changes')}</span>` : nothing}
+      </div>
       <div class="spacer"></div>
       <div class="grp">
         ${this._barButton('undo', look('look-editor.mc-slider-look-editor.undo'), 'undo', 'Control+Z', this._past.length > 0, () => this._go(true))}
@@ -494,7 +500,6 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
         <button type="button" class="bar-btn is-primary" data-role="save" aria-disabled=${this._saving || !this._part ? 'true' : nothing} @click=${() => void this._save()}>
           ${kitGlyph('save')}<span>${this._saving ? t('design-studio.studio.saving') : t('design-studio.studio.save')}</span>
         </button>
-        ${this._barButton('close', look('look-editor.mc-slider-look-editor.close'), 'close', '', true, () => this._close())}
       </div>
     </header>`;
   }

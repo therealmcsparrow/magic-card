@@ -58,8 +58,21 @@ export const designStudioStyles = css`
     block-size: 100%;
   }
   .studio-title {
+    flex: none;
     margin: 0;
     font-size: var(--bp-t-bar);
+    white-space: nowrap;
+  }
+  .vr {
+    flex: none;
+    inline-size: 1px;
+    block-size: 24px;
+    background: var(--bp-line);
+  }
+  .chips {
+    display: flex;
+    flex: none;
+    gap: var(--bp-s-3);
   }
   .studio-title:focus-visible {
     outline: 2px solid var(--bp-acc);
@@ -146,6 +159,20 @@ export const designStudioStyles = css`
     gap: 8px;
   }
 
+  @media (max-width: 1023px) {
+    .vr,
+    .studio-kind {
+      display: none;
+    }
+    /* out of sight, still the heading of the page */
+    .studio-title:not(:focus-visible) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
   @media (max-width: 679px) {
     .fr-bar {
       flex-wrap: wrap;

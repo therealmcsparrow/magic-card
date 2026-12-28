@@ -874,6 +874,11 @@
     "note": "Error after Save when the installed integration cannot store designs.",
     "max": 120
   },
+  "design-studio.studio.new": {
+    "text": "New",
+    "note": "Mark in the top bar: this design has not been saved yet.",
+    "max": 14
+  },
   "design-studio.studio.not-accepted": {
     "text": "Magic Card Utils did not accept this design. Your work is still here.",
     "note": "Error after Save when the stored form was refused as not valid.",
@@ -954,6 +959,11 @@
     "text": "This version of Magic Card cannot edit this kind of design. Update Magic Card and Magic Card Utils.",
     "note": "Shown instead of the settings when the design is of a kind this version does not know.",
     "max": 150
+  },
+  "design-studio.studio.unsaved-changes": {
+    "text": "Unsaved changes",
+    "note": "Mark in the top bar: the design was changed after it was last saved.",
+    "max": 28
   },
   "design-studio.studio.your-changes-are-not-saved": {
     "text": "Your changes to this design are not saved yet.",
