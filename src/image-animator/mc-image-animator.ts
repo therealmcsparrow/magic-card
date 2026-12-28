@@ -205,7 +205,8 @@ export class McImageAnimator extends LitElement {
     else if (r.reason !== 'cancelled') this._reason = r.reason;
     if (this._closeAfterSave) {
       this._closeAfterSave = false;
-      this._close();
+      // a warning that this save brings up is read first; the next Close closes
+      if (!(r.ok && r.slow && !o.slow)) this._close();
     }
   }
 
@@ -726,7 +727,9 @@ export class McImageAnimator extends LitElement {
             <ul>${heavy.map((r) => html`<li>${this._heavyLine(r)}</li>`)}</ul>`
         : nothing}
       ${this._libraryBytes ? html`<p role="status">${t('image-animator.mc-image-animator.your-image-library-is-over-50-mib-a-large')}</p>` : nothing}
-      ${o.slow ? html`<p role="status">${t('image-animator.mc-image-animator.slow-to-draw')}</p>` : nothing}
+      ${o.slow
+        ? html`<p role="status">${this._note === 'saved' ? t('image-animator.mc-image-animator.saved-slow-to-draw') : t('image-animator.mc-image-animator.slow-to-draw')}</p>`
+        : nothing}
     </div>`;
   }
 

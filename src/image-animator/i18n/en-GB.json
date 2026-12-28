@@ -506,6 +506,11 @@
     "note": "Status after a save when no dashboard could be read to count the cards.",
     "max": 84
   },
+  "image-animator.mc-image-animator.saved-slow-to-draw": {
+    "text": "Saved. This image may be slow to draw, because it has very many long lines or outlines.",
+    "note": "Warning shown right after an SVG image was saved. The image is in the library, but its lines and filled outlines are so long that drawing it can take seconds.",
+    "max": 140
+  },
   "image-animator.mc-image-animator.saving": {
     "text": "Saving…",
     "note": "Status line in the image animator while the save is running.",

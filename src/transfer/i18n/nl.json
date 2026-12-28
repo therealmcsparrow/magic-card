@@ -451,6 +451,10 @@
     "text": "Schuifregelaars",
     "hash": "87f9787a"
   },
+  "transfer.library-view.slow-to-draw": {
+    "text": "Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten.",
+    "hash": "123ef8d0"
+  },
   "transfer.library-view.source": {
     "text": "Bron",
     "hash": "0e570ca6"

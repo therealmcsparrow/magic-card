@@ -706,6 +706,11 @@
     "note": "Tab name in the library window. Lists saved sliders (plural noun): the looks of a slider module that a user kept under a name.",
     "max": 20
   },
+  "transfer.library-view.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines.",
+    "note": "Follows the message that the entities in a saved SVG image are mapped. The image is in the library, but its lines and filled outlines are so long that drawing it can take seconds.",
+    "max": 140
+  },
   "transfer.library-view.source": {
     "text": "Source",
     "note": "Label for the choice of where items are stored: this card or Magic Card Utils. Noun, not source code.",

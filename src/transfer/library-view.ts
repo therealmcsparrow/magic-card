@@ -201,7 +201,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
   @state() private _sel = new Set<string>();
   @state() private _edit?: { id: string; kind: 'rename' | 'delete' | 'duplicate' };
   /** The saved image whose placeholders are being mapped, with its data as read back from storage. */
-  @state() private _mapping?: { id: string; item: TransferItem<'image'>; data: unknown };
+  @state() private _mapping?: { id: string; item: TransferItem<'image'>; data: unknown; slow: boolean };
   @state() private _msg = '';
   @state() private _bad = false;
   private _opener?: HTMLElement;
@@ -616,18 +616,19 @@ export class LibraryView extends LitElement implements LibraryViewApi {
         return;
       }
       if (!(await loadMapStep())) throw new Error('map');
-      this._mapping = { id: r.id, item, data: read.data };
+      this._mapping = { id: r.id, item, data: read.data, slow: read.notes.some((n) => n.code === 'slow_to_draw') };
     } catch (e) {
       this._fail(e);
     }
   }
 
-  private async _mapSave(r: Row, item: TransferItem<'image'>, data: unknown): Promise<void> {
+  private async _mapSave(r: Row, item: TransferItem<'image'>, data: unknown, slow: boolean): Promise<void> {
     try {
       await this._ix!.save(this.hass as never, { ...item, data } as TransferItem<'image'>, (r.src as ImageSummary).updated_at);
       this._ix!.invalidate([r.id]);
       this._mapping = undefined;
-      await this._after(t('transfer.library-view.mapped-the-entities-in-name', { name: r.name }));
+      const done = t('transfer.library-view.mapped-the-entities-in-name', { name: r.name });
+      await this._after(slow ? `${done} ${t('transfer.library-view.slow-to-draw')}` : done);
     } catch (e) {
       this._fail(e);
     }
@@ -857,7 +858,7 @@ export class LibraryView extends LitElement implements LibraryViewApi {
     const input = (aria: string, value: string, run: (v: string) => void) => html`<input class="input" aria-label=${aria} .value=${value} maxlength="80" @keydown=${keyed(run)} />`;
     const field =
       this._mapping?.id === r.id
-        ? html`<mc-map-entities .value=${this._mapping.data} .entities=${this._entityIds()} @mc-map-apply=${(ev: CustomEvent<{ data: unknown }>) => void this._mapSave(r, this._mapping!.item, ev.detail.data)} @mc-map-cancel=${() => (this._mapping = undefined)}></mc-map-entities>`
+        ? html`<mc-map-entities .value=${this._mapping.data} .entities=${this._entityIds()} @mc-map-apply=${(ev: CustomEvent<{ data: unknown }>) => void this._mapSave(r, this._mapping!.item, ev.detail.data, this._mapping!.slow)} @mc-map-cancel=${() => (this._mapping = undefined)}></mc-map-entities>`
         : e === 'rename'
           ? input(t('transfer.library-view.new-name-for-name', { name: r.name }), r.name, (v) => void this._rename(r, v))
           : e === 'duplicate'

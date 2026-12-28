@@ -367,6 +367,10 @@
     "text": "Saved. Magic Card could not check where this image is used.",
     "hash": "e1319538"
   },
+  "image-animator.mc-image-animator.saved-slow-to-draw": {
+    "text": "Saved. This image may be slow to draw, because it has very many long lines or outlines.",
+    "hash": "16a46946"
+  },
   "image-animator.mc-image-animator.saving": {
     "text": "Saving…",
     "hash": "23e39291"

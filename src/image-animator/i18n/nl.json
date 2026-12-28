@@ -367,6 +367,10 @@
     "text": "Opgeslagen. Magic Card kon niet controleren waar deze afbeelding wordt gebruikt.",
     "hash": "e1319538"
   },
+  "image-animator.mc-image-animator.saved-slow-to-draw": {
+    "text": "Opgeslagen. Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten.",
+    "hash": "16a46946"
+  },
   "image-animator.mc-image-animator.saving": {
     "text": "Bezig met opslaan…",
     "hash": "23e39291"

@@ -29075,6 +29075,13 @@
     "x-max-length": 84,
     "x-source-hash": "e1319538"
   },
+  "image-animator.mc-image-animator.saved-slow-to-draw": "Opgeslagen. Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten.",
+  "@image-animator.mc-image-animator.saved-slow-to-draw": {
+    "description": "Warning shown right after an SVG image was saved. The image is in the library, but its lines and filled outlines are so long that drawing it can take seconds. Max 140 characters.",
+    "source_text": "Saved. This image may be slow to draw, because it has very many long lines or outlines.",
+    "x-max-length": 140,
+    "x-source-hash": "16a46946"
+  },
   "image-animator.mc-image-animator.saving": "Bezig met opslaan…",
   "@image-animator.mc-image-animator.saving": {
     "description": "Status line in the image animator while the save is running. Max 24 characters.",
@@ -57633,6 +57640,13 @@
     "source_text": "Sliders",
     "x-max-length": 20,
     "x-source-hash": "87f9787a"
+  },
+  "transfer.library-view.slow-to-draw": "Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten.",
+  "@transfer.library-view.slow-to-draw": {
+    "description": "Follows the message that the entities in a saved SVG image are mapped. The image is in the library, but its lines and filled outlines are so long that drawing it can take seconds. Max 140 characters.",
+    "source_text": "This image may be slow to draw, because it has very many long lines or outlines.",
+    "x-max-length": 140,
+    "x-source-hash": "123ef8d0"
   },
   "transfer.library-view.source": "Bron",
   "@transfer.library-view.source": {

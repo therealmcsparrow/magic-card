@@ -451,6 +451,10 @@
     "text": "Sliders",
     "hash": "87f9787a"
   },
+  "transfer.library-view.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines.",
+    "hash": "123ef8d0"
+  },
   "transfer.library-view.source": {
     "text": "Source",
     "hash": "0e570ca6"
