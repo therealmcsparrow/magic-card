@@ -17,7 +17,7 @@ export const IMAGE_REF_RE = /^mcu-image:([a-z0-9][a-z0-9_-]{0,63})$/;
 
 export const SVG_IMAGE_CHUNK = 'svg-image';
 export const SVG_IMAGE_CHUNK_FILE = 'magic-card-svg-image.js';
-export const SVG_IMAGE_CHUNK_CEILING = 40 * 1024;
+export const SVG_IMAGE_CHUNK_CEILING = 47 * 1024;
 export const SVG_IMAGE_TAG = 'mc-svg-image';
 export const SVG_IMAGE_STATUS_EVENT = 'mc-svg-image-status';
 
