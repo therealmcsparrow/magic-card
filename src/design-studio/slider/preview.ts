@@ -59,6 +59,10 @@ export class SliderPreview extends LitElement {
     previewTheme,
     selectionStyles,
     css`
+      /* room for the handles below the frame */
+      :host {
+        margin-block-end: 16px;
+      }
       .slot {
         position: relative;
         box-sizing: border-box;
