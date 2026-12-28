@@ -66,6 +66,8 @@ export const lazyChunks: Record<LazyChunkName, LazyChunkControl> = {
   anim: lazyChunk('anim', () => import(/* webpackChunkName: "anim" */ '../anim-studio/anim-chunk')),
   // the template source and the template merge; the card reads it through src/card/templates-seam.ts
   templates: lazyChunk('templates', () => import(/* webpackChunkName: "templates" */ '../services/templates-chunk')),
+  // a button's look per state and its busy, done and failed signs; the card reads it through src/card/button-states-seam.ts
+  'button-states': lazyChunk('button-states', () => import(/* webpackChunkName: "button-states" */ '../button-states')),
 };
 
 /**

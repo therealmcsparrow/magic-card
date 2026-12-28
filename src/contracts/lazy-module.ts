@@ -2,14 +2,14 @@ import type { CSSResultGroup, TemplateResult } from 'lit';
 import type { CardModule, HomeAssistant } from '../types';
 import type { LazyStubMetadata, MagicModule } from '../modules/module-types';
 
-/** Contract: lazy modules and lazy card chunks. Version 1.16.0 (LAZY_MODULE_CONTRACT). Swiper, seasonal decor, markdown
+/** Contract: lazy modules and lazy card chunks. Version 1.17.0 (LAZY_MODULE_CONTRACT). Swiper, seasonal decor, markdown
  * and the rarely used modules leave magic-card.js. A quiet chunk (lazyChunk option `silent`) shows no failure notice. */
 
-export const LAZY_MODULE_CONTRACT = '1.16.0';
-export const LAZY_MODULE_CONTRACT_REVISION = 32;
+export const LAZY_MODULE_CONTRACT = '1.17.0';
+export const LAZY_MODULE_CONTRACT_REVISION = 33;
 
 /** webpackChunkName of each chunk; the file is dist/magic-card-<name>.js. */
-export type LazyChunkName = 'slider' | 'seasonal' | 'markdown' | 'modules-extra' | 'controls' | 'flows' | 'pause' | 'popup' | 'decor' | 'flow-look' | 'slider-look' | 'layers' | 'svg-icon' | 'anim' | 'templates';
+export type LazyChunkName = 'button-states' | 'slider' | 'seasonal' | 'markdown' | 'modules-extra' | 'controls' | 'flows' | 'pause' | 'popup' | 'decor' | 'flow-look' | 'slider-look' | 'layers' | 'svg-icon' | 'anim' | 'templates';
 
 export const LAZY_CHUNK_FILES: Record<LazyChunkName, string> = {
   slider: 'magic-card-slider.js',
@@ -27,6 +27,7 @@ export const LAZY_CHUNK_FILES: Record<LazyChunkName, string> = {
   'svg-icon': 'magic-card-svg-icon.js',
   anim: 'magic-card-anim.js',
   templates: 'magic-card-templates.js',
+  'button-states': 'magic-card-button-states.js',
 };
 
 /**
@@ -59,6 +60,8 @@ export const LAZY_CHUNK_CEILINGS: Record<LazyChunkName, number> = {
   anim: 94_208,
   /** The template source (one subscription per connection and name) and the template merge. */
   templates: 12_288,
+  /** The looks per state of a button, its busy, done and failed signs and their words. */
+  'button-states': 12_288,
 };
 
 /** Chunks that only hold shared source: no install, no BUILD, no notice. */
@@ -80,8 +83,8 @@ export const LAZY_SHARED_CHUNK_CEILINGS: Record<LazySharedChunkName, number> = {
   'shape-path': 20_480,
 };
 
-/** Which module types each chunk serves (seasonal, flows, pause, popup, decor, flow-look, slider-look, layers, svg-icon, anim and templates serve no module type). */
-export const LAZY_MODULE_TYPES: Record<Exclude<LazyChunkName, 'seasonal' | 'flows' | 'pause' | 'popup' | 'decor' | 'flow-look' | 'slider-look' | 'layers' | 'svg-icon' | 'anim' | 'templates'>, readonly string[]> = {
+/** Which module types each chunk serves (seasonal, flows, pause, popup, decor, flow-look, slider-look, layers, svg-icon, anim, templates and button-states serve no module type). */
+export const LAZY_MODULE_TYPES: Record<Exclude<LazyChunkName, 'seasonal' | 'flows' | 'pause' | 'popup' | 'decor' | 'flow-look' | 'slider-look' | 'layers' | 'svg-icon' | 'anim' | 'templates' | 'button-states'>, readonly string[]> = {
   slider: ['slider-layout'],
   markdown: ['markdown'],
   'modules-extra': ['camera', 'video-bg', 'weather', 'forecast', 'graphs', 'custom-card', 'tabs', 'clock', 'image'],

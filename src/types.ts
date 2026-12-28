@@ -1008,6 +1008,26 @@ export interface CameraModuleConfig extends CardModule {
   show_controls?: boolean;
 }
 
+/** The states a button can look different in: from its entity, while pressed, and after a tap. */
+export type ButtonState = 'off' | 'on' | 'unavailable' | 'pressed' | 'busy' | 'done' | 'failed';
+
+/** What a button shows in one state; what is left out stays as the button has it. */
+export interface ButtonStateLook {
+  design?: DesignConfig;
+  icon?: string;
+  icon_color?: string;
+  label?: string;
+}
+
+/** Busy, done and failed after a tap that asks Home Assistant to do something. */
+export interface ButtonFeedback {
+  enabled?: boolean;
+  /** Seconds before a tap without a result counts as failed (1-60, default 10). */
+  wait?: number;
+  /** Seconds done and failed stay visible (0.5-10, default 2). */
+  show?: number;
+}
+
 export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat {
   type: 'button';
   label?: string;
@@ -1021,6 +1041,8 @@ export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat
   /** Colour the icon like HA does for the entity's state (beats icon_color). */
   use_entity_color?: boolean;
   button_style?: 'default' | 'outline' | 'flat' | 'icon-only';
+  states?: Partial<Record<ButtonState, ButtonStateLook>>;
+  feedback?: ButtonFeedback;
 }
 
 export interface SliderModuleConfig extends CardModule, SliderLookConfig, NumberFormat {

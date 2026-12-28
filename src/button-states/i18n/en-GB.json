@@ -1,0 +1,31 @@
+{
+  "button-states.run.button": {
+    "text": "Button",
+    "note": "Name of a button without a label, read by a screen reader before its result.",
+    "max": 20
+  },
+  "button-states.run.done": {
+    "text": "{name}: done",
+    "note": "Read by a screen reader when the action of a button succeeded.",
+    "max": 40,
+    "vars": {
+      "name": "the label of the button"
+    }
+  },
+  "button-states.run.failed": {
+    "text": "{name}: failed",
+    "note": "Read by a screen reader when the action of a button failed or got no answer.",
+    "max": 40,
+    "vars": {
+      "name": "the label of the button"
+    }
+  },
+  "button-states.run.working": {
+    "text": "{name}: working",
+    "note": "Read by a screen reader after a tap, while Home Assistant carries out the action.",
+    "max": 40,
+    "vars": {
+      "name": "the label of the button"
+    }
+  }
+}

@@ -57,6 +57,8 @@ export const LAZY_FEATURES: Record<LazyChunkName, LazyFeature> = {
   'svg-icon': row('svg-icon', wantsSvgIcon),
   // a design with animations, at any depth, in `hover` or in a `conditional` design (src/utils/animation.needs.ts)
   anim: row('anim', (c) => configHas(c, hasAnimations)),
+  // a button with a look per state or feedback after a tap
+  'button-states': row('button-states', (c) => configHas(c, (n) => n.type === 'button' && (n.states || n.feedback))),
   // the card is linked to a template (card level only)
   templates: row('templates', (c) => {
     try {
