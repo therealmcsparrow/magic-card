@@ -179,6 +179,39 @@ function pivots(at: string, mod: CardModule): string {
   return rule('.mc-sl-k', 3) + rule('.mc-sl-l', vertical ? 14 : 12);
 }
 
+/** Half of itself back along an axis, undone by the growth `--sc` of a handle that is held. */
+const HELD = 'calc(50% - 50% / var(--sc,1))';
+/**
+ * Elements of a slider that a `transform` of their own puts in place: the middle that is seen, on a horizontal, a vertical
+ * and a right-to-left slider. About any other point a turn or a size would also move them.
+ */
+const MIDDLES: Partial<Record<PartName, [sels: string[], horizontal: string, vertical: string, rtl: string][]>> = {
+  fill: [
+    [
+      ['.mc-tile-slider-bar'],
+      'calc(var(--slider-value,0) * 50%) 50%',
+      '50% calc(100% - var(--slider-value,0) * 50%)',
+      'calc(100% - var(--slider-value,0) * 50%) 50%',
+    ],
+  ],
+  handle: [[['.mc-sl-th', '.mc-sl-dh'], `${HELD} ${HELD}`, `${HELD} ${HELD}`, `calc(50% + 50% / var(--sc,1)) ${HELD}`]],
+  value: [
+    [['.mc-sl-v'], '50% 0', '0 50%', '50% 0'],
+    [['.mc-sl-b'], '0 50%', '50% 0', '100% 50%'],
+  ],
+};
+
+function middles(at: string, name: PartName): string {
+  const rule = (track: string, sels: string[], origin: string): string =>
+    `${sels.map((s) => `${at} ${track} ${s}`).join(',')}{transform-origin:${origin}!important}`;
+  return (MIDDLES[name] ?? [])
+    .map(
+      ([sels, horizontal, vertical, rtl]) =>
+        rule('.mc-tile-slider', sels, horizontal) + rule('.mc-tile-slider--vertical', sels, vertical) + rule('.mc-tile-slider[data-mc-rtl]', sels, rtl),
+    )
+    .join('');
+}
+
 /** The rules of all parts of one module; `at` is its mark selector. */
 export function partCss(
   type: PartsModule,
@@ -206,7 +239,7 @@ export function partCss(
         if (value !== undefined) add([`.mc-gauge svg ${elements}`], [`${how === 'fill' ? 'fill' : 'stroke'}:${value}`]);
       }
     }
-    if (name === 'ticks' && type === 'slider' && (look.scale !== undefined || look.rotate !== undefined)) css += pivots(at, mod);
+    if (type === 'slider' && (look.scale !== undefined || look.rotate !== undefined)) css += name === 'ticks' ? pivots(at, mod) : middles(at, name);
   }
   return css;
 }
