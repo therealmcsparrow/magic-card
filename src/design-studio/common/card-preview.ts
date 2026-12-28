@@ -1,7 +1,9 @@
 import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import type { HomeAssistant } from '../../types';
+import type { PartsModule } from '../../contracts/parts';
 import { previewTheme } from './preview-theme';
+import { PartSelection, selectionStyles, type PartTarget } from './selection';
 
 // One module on a real magic-card, with a Home Assistant that holds only a made-up entity.
 
@@ -25,6 +27,7 @@ export function previewHass(real: unknown, id: string, entity: State, call: (ser
 export class CardPreview extends LitElement {
   static styles = [
     previewTheme,
+    selectionStyles,
     css`
       .slot {
         position: relative;
@@ -49,6 +52,11 @@ export class CardPreview extends LitElement {
   @property({ attribute: false, hasChanged: (a, b) => JSON.stringify(a) !== JSON.stringify(b) }) module: Record<string, unknown> = {};
   @property({ attribute: false }) hass?: HomeAssistant;
   @property({ type: Boolean, reflect: true }) dark = false;
+  /** Parts and own layers can be picked, moved, sized and turned; the card then takes no pointer. */
+  @property({ type: Boolean, reflect: true }) edit = false;
+  @property({ attribute: false }) selected?: PartTarget;
+
+  protected _selection?: PartSelection;
 
   @state() protected _card?: CardElement;
 
@@ -56,6 +64,22 @@ export class CardPreview extends LitElement {
     super();
     // what the card would open or run belongs to a real dashboard, not to the page of the studio
     for (const type of ['hass-more-info', 'hass-action', 'll-custom', 'location-changed']) this.addEventListener(type, (e) => e.stopPropagation());
+  }
+
+  /** Gives this preview the selection overlay. */
+  protected selectable(type: PartsModule): PartSelection {
+    return (this._selection = new PartSelection(this, {
+      type,
+      slot: () => this.renderRoot?.querySelector<HTMLElement>('.slot') ?? null,
+      root: () => this._card?.shadowRoot,
+      module: () => this.module,
+      hass: () => this.hass,
+    }));
+  }
+
+  /** The module as the card gets it. */
+  protected drawn(): Record<string, unknown> {
+    return this.module;
   }
 
   connectedCallback(): void {
@@ -67,7 +91,7 @@ export class CardPreview extends LitElement {
     if (!customElements.get('magic-card')) return;
     const fresh = !this._card;
     if (fresh) this._card = document.createElement('magic-card') as CardElement;
-    if (fresh || changed.has('module')) this._card!.setConfig({ type: 'custom:magic-card', rows: [{ id: 'r', layout: '1', columns: [{ id: 'c', modules: [this.module] }] }] });
+    if (fresh || changed.has('module') || changed.has('edit')) this._card!.setConfig({ type: 'custom:magic-card', rows: [{ id: 'r', layout: '1', columns: [{ id: 'c', modules: [this.drawn()] }] }] });
     if (this.hass && (fresh || changed.has('hass') || changed.has('dark'))) {
       this._card!.hass = { ...this.hass, themes: { ...this.hass.themes, darkMode: this.dark } };
     }
@@ -79,6 +103,6 @@ export class CardPreview extends LitElement {
   }
 
   protected render(): TemplateResult {
-    return html`<div class="slot">${this._card ?? nothing}${this.overlay()}</div>`;
+    return html`<div class="slot">${this._card ?? nothing}${this._selection?.render() ?? nothing}${this.overlay()}</div>`;
   }
 }

@@ -347,6 +347,7 @@ design-studio	design-studio.gauge.needle-colour	Needle color
 design-studio	design-studio.gauge.one-colour	One color
 design-studio	design-studio.gauge.track-colour	Track color
 design-studio	design-studio.gauge.value-in-range-colour	Value in range color
+design-studio	design-studio.selection.part-ranges	Color ranges
 design-studio	design-studio.slider.about-the-preview	This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colors.
 design-studio	design-studio.slider.contrast-is-not-checked	Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.
 design-studio	design-studio.slider.track-colour	Track color

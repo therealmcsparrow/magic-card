@@ -21,7 +21,7 @@ type Kind =
   /** The copy of that text which shows only the piece: it takes the move and the shadow, the piece takes the rest. */
   | 'copy';
 
-interface Target {
+export interface Target {
   kind: Kind;
   /** Under the mark. */
   sel: string;
@@ -88,6 +88,9 @@ const SLIDER_PARTS: Partial<Record<PartName, Target[]>> = {
   icon: boxes(SLIDER('.mc-sl-i')),
   ticks: boxes(SLIDER('.mc-sl-k'), SLIDER('.mc-sl-l')),
 };
+
+/** The elements of each part, under the wrapper of the module. */
+export const PART_TARGETS: Record<PartsModule, Partial<Record<PartName, Target[]>>> = { button: BUTTON_PARTS, gauge: GAUGE_PARTS, slider: SLIDER_PARTS };
 
 const SHADOWS: Record<string, string> = {
   none: 'none',
@@ -220,7 +223,7 @@ export function partCss(
   mod: CardModule,
   stateObj: HassEntity | undefined,
 ): string {
-  const table = type === 'button' ? BUTTON_PARTS : type === 'gauge' ? GAUGE_PARTS : SLIDER_PARTS;
+  const table = PART_TARGETS[type];
   let css = '';
   const add = (sels: string[], decls: string[]): void => {
     if (decls.length) css += `${sels.map((s) => `${at} ${s}`).join(',')}{${decls.map((d) => `${d}!important;`).join('')}}`;

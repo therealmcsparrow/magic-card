@@ -20,7 +20,7 @@ export interface PartsView {
 }
 
 /** The element of each module the places and sizes are measured on. */
-const BOXES: Record<PartsModule, string> = {
+export const BOXES: Record<PartsModule, string> = {
   button: '.mc-button-inner',
   gauge: '.mc-gauge > svg',
   slider: '.mc-tile-slider',

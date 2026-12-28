@@ -12,6 +12,11 @@ export class ButtonPreview extends CardPreview {
   /** The state to stay in; without one the button follows its entity and taps. */
   @property({ attribute: false }) buttonState?: ButtonState;
 
+  constructor() {
+    super();
+    this.selectable('button');
+  }
+
   protected willUpdate(changed: PropertyValues): void {
     super.willUpdate(changed);
     const card = this._card as (CardElement & { buttonState?: ButtonState; requestUpdate(): void }) | undefined;

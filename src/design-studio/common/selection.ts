@@ -1,0 +1,693 @@
+import { css, html, nothing, type ReactiveController, type ReactiveControllerHost, type TemplateResult } from 'lit';
+import { LAYER_BOX, LAYER_LIMITS, PART_LIMITS, PART_NAMES, type OwnLayer, type PartLook, type PartName, type PartsModule } from '../../contracts/parts';
+import { ARCS } from '../../modules/controls/gauge-arc';
+import { BOXES } from '../../parts';
+import { shown } from '../../parts/layers';
+import { PART_TARGETS } from '../../parts/style';
+import { layerValues, partValues } from '../../parts/values';
+import type { CardModule, GaugeModuleConfig, HomeAssistant } from '../../types';
+import { t } from '../i18n';
+import {
+  boundsOf, contains, cornerOf, limited, rectOf, resizeRect, rotatePoint, roundTo, scaleFactor, snapMove, snapPoint, turned, unionBounds, wrapDegrees,
+  type Bounds, type Corner, type Guide, type Point, type Rect,
+} from './geometry';
+
+// The selection over a preview: pick a part or own layer, then move, size and turn it. The preview never changes a
+// setting itself: it says what should change and draws whatever it is given back.
+
+export type PartTarget = { kind: 'part'; name: PartName } | { kind: 'layer'; id: string };
+
+export type PartPatch = Partial<Pick<PartLook, 'x' | 'y' | 'scale' | 'rotate'>> & Partial<Pick<OwnLayer, 'w' | 'h'>>;
+
+/** detail of `mc-part-select`; no target: nothing is selected. */
+export interface PartSelect {
+  target?: PartTarget;
+}
+
+/** detail of `mc-part-edit`: `done` is false while the drag goes on. Without a patch the drag was given up. */
+export interface PartEdit {
+  target: PartTarget;
+  patch?: PartPatch;
+  done: boolean;
+}
+
+/** A layer's id; one without takes its place in the list. */
+export const layerKey = (layer: Pick<OwnLayer, 'id'>, index: number): string => layer.id ?? `#${index}`;
+
+const keyOf = (target: PartTarget | undefined): string => (!target ? '' : target.kind === 'part' ? `part:${target.name}` : `layer:${target.id}`);
+
+/** A setting that says what a part or layer does anyway is left out. */
+const STANDARD: Record<string, number> = { x: 0, y: 0, scale: 1, rotate: 0 };
+
+/** The settings of a module with an edit applied: the `parts` or `layers` to write, undefined when none is left. */
+export function applyPartEdit(
+  config: { parts?: Partial<Record<PartName, PartLook>>; layers?: OwnLayer[] },
+  target: PartTarget,
+  patch: PartPatch,
+): { parts?: Partial<Record<PartName, PartLook>> } | { layers?: OwnLayer[] } {
+  if (target.kind === 'layer') {
+    return {
+      layers: config.layers?.map((layer, i) => {
+        if (layerKey(layer, i) !== target.id) return layer;
+        const next = { ...layer, ...patch } as OwnLayer;
+        if (next.rotate === 0) delete next.rotate;
+        return next;
+      }),
+    };
+  }
+  const look = { ...config.parts?.[target.name], ...patch } as Record<string, unknown>;
+  for (const [key, standard] of Object.entries(STANDARD)) if (key in patch && look[key] === standard) delete look[key];
+  const parts: Record<string, unknown> = { ...config.parts, [target.name]: look };
+  if (!Object.keys(look).length) delete parts[target.name];
+  return { parts: Object.keys(parts).length ? (parts as Partial<Record<PartName, PartLook>>) : undefined };
+}
+
+const PART_LABELS: Record<PartName, () => string> = {
+  icon: () => t('design-studio.selection.part-icon'),
+  label: () => t('design-studio.selection.part-label'),
+  state: () => t('design-studio.selection.part-state'),
+  arc: () => t('design-studio.selection.part-arc'),
+  ranges: () => t('design-studio.selection.part-ranges'),
+  ticks: () => t('design-studio.selection.part-ticks'),
+  needle: () => t('design-studio.selection.part-needle'),
+  value: () => t('design-studio.selection.part-value'),
+  unit: () => t('design-studio.selection.part-unit'),
+  name: () => t('design-studio.selection.part-name'),
+  limits: () => t('design-studio.selection.part-limits'),
+  track: () => t('design-studio.selection.part-track'),
+  fill: () => t('design-studio.selection.part-fill'),
+  handle: () => t('design-studio.selection.part-handle'),
+};
+const LAYER_LABELS: Record<OwnLayer['kind'], () => string> = {
+  text: () => t('design-studio.selection.layer-text'),
+  icon: () => t('design-studio.selection.layer-icon'),
+  shape: () => t('design-studio.selection.layer-shape'),
+  svg: () => t('design-studio.selection.layer-svg'),
+};
+
+/** What a part or layer is called. */
+export function targetName(target: PartTarget, layers: OwnLayer[] = []): string {
+  if (target.kind === 'part') return PART_LABELS[target.name]();
+  const layer = layers.find((l, i) => layerKey(l, i) === target.id);
+  return layer ? layer.name || LAYER_LABELS[layer.kind]() : target.id;
+}
+
+const CORNER_LABELS: Record<Corner, (name: string) => string> = {
+  nw: (name) => t('design-studio.selection.size-top-left', { name }),
+  ne: (name) => t('design-studio.selection.size-top-right', { name }),
+  se: (name) => t('design-studio.selection.size-bottom-right', { name }),
+  sw: (name) => t('design-studio.selection.size-bottom-left', { name }),
+};
+
+/** One thing that can be selected, where it is drawn now. */
+interface Item {
+  key: string;
+  target: PartTarget;
+  rect: Rect;
+  /** What it turns and grows about. */
+  pivot: Point;
+  /** A click or tap on the preview finds it. */
+  pickable: boolean;
+  /** Its frame has handles. */
+  editable: boolean;
+  /** x, y, rotate and scale of a part; x, y, w, h and rotate of a layer, with their standards. */
+  now: Required<Pick<PartPatch, 'x' | 'y' | 'rotate'>> & PartPatch;
+}
+
+type Mode = 'move' | 'turn' | Corner;
+
+interface SelectionHost extends ReactiveControllerHost, HTMLElement {
+  edit: boolean;
+  selected?: PartTarget;
+}
+
+export interface SelectionSource {
+  type: PartsModule;
+  /** The positioned element the overlay lies in. */
+  slot: () => HTMLElement | null;
+  /** Where the wrapper of the module is drawn. */
+  root: () => ParentNode | null | undefined;
+  /** The settings as drawn, a drag that goes on included. */
+  module: () => Record<string, unknown>;
+  hass: () => HomeAssistant | undefined;
+}
+
+const SNAP = 5;
+/** Movement in px before a press becomes a drag. */
+const SLOP = 3;
+/** Smallest hit area of a thing, and smallest frame, so the handles stay apart. */
+const HIT = 16;
+const FRAME = 40;
+const SCALE_STEP = 0.01;
+const TURN_STEP = 15;
+const ARROWS: Record<string, readonly [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+
+export class PartSelection implements ReactiveController {
+  private _items: Item[] = [];
+  private _box?: Bounds;
+  private _guides: Guide[] = [];
+  private _drag?: { key: string; cancel: () => void };
+  private _mutations?: MutationObserver;
+  private _sizes?: ResizeObserver;
+  private _watched?: Node;
+
+  constructor(
+    private readonly _host: SelectionHost,
+    private readonly _source: SelectionSource,
+  ) {
+    _host.addController(this);
+  }
+
+  private get _on(): boolean {
+    // a small tile among others is only looked at
+    return this._host.edit && !this._host.inert && !this._host.hasAttribute('inert');
+  }
+
+  hostConnected(): void {
+    // watching starts again with the next render
+    this._host.requestUpdate();
+  }
+
+  hostUpdate(): void {
+    if (this._drag && (!this._on || keyOf(this._host.selected) !== this._drag.key)) this._drag.cancel();
+  }
+
+  hostUpdated(): void {
+    if (!this._on) {
+      this._unwatch();
+      return;
+    }
+    this._watch();
+    this.measure();
+  }
+
+  hostDisconnected(): void {
+    this._drag?.cancel();
+    this._unwatch();
+  }
+
+  /** The card draws later than the preview, and its files come on demand. */
+  private _watch(): void {
+    const root = this._source.root() as Node | null | undefined;
+    if (!root || root === this._watched) return;
+    this._unwatch();
+    this._watched = root;
+    this._mutations = new MutationObserver(() => this.measure());
+    this._mutations.observe(root, { childList: true, subtree: true, attributes: true, characterData: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      this._sizes = new ResizeObserver(() => this.measure());
+      this._sizes.observe(this._host);
+      if (root instanceof Element) this._sizes.observe(root);
+    }
+  }
+
+  private _unwatch(): void {
+    this._mutations?.disconnect();
+    this._sizes?.disconnect();
+    this._watched = undefined;
+  }
+
+  /** Reads where everything is drawn now. */
+  measure(): void {
+    const before = JSON.stringify([this._items, this._box]);
+    this._read();
+    if (JSON.stringify([this._items, this._box]) !== before) this._host.requestUpdate();
+  }
+
+  private _read(): void {
+    this._items = [];
+    this._box = undefined;
+    const slot = this._source.slot();
+    const wrapper = this._source.root()?.querySelector<HTMLElement>('.mc-module-wrapper');
+    const boxElement = wrapper?.querySelector(BOXES[this._source.type]);
+    if (!slot || !wrapper || !boxElement) return;
+    const origin = slot.getBoundingClientRect();
+    // a preview that is shown enlarged or reduced: back to its own pixels
+    const zoom = slot.offsetWidth ? origin.width / slot.offsetWidth || 1 : 1;
+    const local = (r: Bounds): Bounds => ({ left: (r.left - origin.left) / zoom, top: (r.top - origin.top) / zoom, width: r.width / zoom, height: r.height / zoom });
+    const box = local(boxElement.getBoundingClientRect());
+    if (!box.width || !box.height) return;
+    this._box = box;
+    const layers = this._layers(box, wrapper);
+    const parts = this._parts(box, wrapper, boxElement, local);
+    // the topmost first: layers over the control, the parts with the smallest first, layers behind
+    const area = (i: Item): number => i.rect.w * i.rect.h;
+    this._items = [...layers.front, ...parts.sort((a, b) => area(a) - area(b)), ...layers.behind];
+  }
+
+  private _layers(box: Bounds, wrapper: Element): { front: Item[]; behind: Item[] } {
+    const module = this._source.module();
+    const hass = this._source.hass();
+    const stateObj = hass?.states[module.entity as string];
+    const front: Item[] = [];
+    const behind: Item[] = [];
+    this._drawnLayers().forEach((layer, i) => {
+      const { x = LAYER_BOX.x, y = LAYER_BOX.y, w = LAYER_BOX.w, h = LAYER_BOX.h, rotate = 0 } = layer;
+      const rect = rectOf({ left: box.left + (x / 100) * box.width, top: box.top + (y / 100) * box.height, width: (w / 100) * box.width, height: (h / 100) * box.height }, rotate);
+      const id = layerKey(layer, i);
+      const free = !layer.locked && !layer.hidden;
+      (layer.behind ? behind : front).unshift({
+        key: `layer:${id}`,
+        target: { kind: 'layer', id },
+        rect,
+        pivot: { x: rect.cx, y: rect.cy },
+        pickable: free && !!wrapper.querySelector('.mc-parts-layer') && shown(layer, { hass, mod: module as unknown as CardModule, stateObj }),
+        editable: free,
+        now: { x, y, w, h, rotate },
+      });
+    });
+    return { front, behind };
+  }
+
+  private _drawnLayers(): OwnLayer[] {
+    return layerValues(this._source.module().layers) ?? [];
+  }
+
+  private _parts(box: Bounds, wrapper: Element, boxElement: Element, local: (r: Bounds) => Bounds): Item[] {
+    const { type } = this._source;
+    const module = this._source.module();
+    const looks = partValues(type, module.parts) ?? {};
+    const items: Item[] = [];
+    for (const name of PART_NAMES[type] as readonly PartName[]) {
+      const targets = (PART_TARGETS[type][name] ?? []).filter((x) => x.kind !== 'copy' && !x.faded);
+      let elements = [...new Set(targets.flatMap((x) => [...wrapper.querySelectorAll(x.sel)]))];
+      // a unit with a place of its own is drawn as a second text
+      const own = name === 'unit' ? wrapper.querySelector('.mc-gauge-unit-own .mc-gauge-unit') : null;
+      if (own) elements = [own];
+      if (!elements.length) continue;
+      const look: PartLook = looks[name] ?? {};
+      const { x = 0, y = 0, scale = 1, rotate = 0 } = look;
+      const kind = targets[0].kind;
+      const placed = kind === 'dial' || kind === 'text' ? this._inDrawing(kind, elements, boxElement as SVGSVGElement, look, local) : undefined;
+      let rect = placed?.rect;
+      let pivot = placed?.pivot;
+      if (!rect) {
+        const drawn = elements.map((el) => local(el.getBoundingClientRect())).filter((r) => r.width > 0 || r.height > 0);
+        let bounds = unionBounds(drawn);
+        if (!bounds) continue;
+        // the fill of a plain slider is as long as its track and clipped by it
+        if (kind === 'surface' && look.x === undefined && look.y === undefined && look.scale === undefined && look.rotate === undefined) bounds = clip(bounds, box);
+        rect = rectOf(bounds);
+        const [one] = elements as HTMLElement[];
+        // the box around a turned element is larger than the element itself
+        if (rotate && elements.length === 1 && one.offsetWidth) rect = { ...rect, w: one.offsetWidth * scale, h: one.offsetHeight * scale, rotate };
+      }
+      pivot ??= name === 'ticks' && type === 'slider' ? { x: box.left + box.width * (0.5 + x / 100), y: box.top + box.height * (0.5 + y / 100) } : { x: rect.cx, y: rect.cy };
+      items.push({ key: `part:${name}`, target: { kind: 'part', name }, rect, pivot, pickable: !look.hidden, editable: !look.hidden, now: { x, y, scale, rotate } });
+    }
+    return items;
+  }
+
+  /** A part of the gauge's drawing, from its own measures: exact also when it is turned. */
+  private _inDrawing(kind: 'dial' | 'text', elements: Element[], svg: SVGSVGElement, look: PartLook, local: (r: Bounds) => Bounds): { rect?: Rect; pivot?: Point } {
+    const style = (this._source.module() as unknown as GaugeModuleConfig).gauge_style;
+    const arc = ARCS[style && ARCS[style] ? style : 'half'];
+    const height = Number(svg.getAttribute('viewBox')?.split(/\s+/)[3]) || 100;
+    const drawing = local(svg.getBoundingClientRect());
+    const unit = Math.min(drawing.width / 100, drawing.height / height);
+    const left = drawing.left + (drawing.width - 100 * unit) / 2;
+    const top = drawing.top + (drawing.height - height * unit) / 2;
+    const toSlot = (p: Point): Point => ({ x: left + p.x * unit, y: top + p.y * unit });
+    const shift = { x: look.x ?? 0, y: ((look.y ?? 0) / 100) * height };
+    const dial = { x: arc.cx, y: arc.cy };
+    const boxes = elements.flatMap((el) => {
+      const b = (el as SVGGraphicsElement).getBBox?.();
+      if (!b || !(b.width || b.height)) return [];
+      const stroke = Number(el.getAttribute('stroke-width')) / 2 || 0;
+      return [{ left: b.x - stroke, top: b.y - stroke, width: b.width + 2 * stroke, height: b.height + 2 * stroke }];
+    });
+    const union = unionBounds(boxes);
+    if (!union) return kind === 'dial' ? { pivot: toSlot({ x: dial.x + shift.x, y: dial.y + shift.y }) } : {};
+    const middle = { x: union.left + union.width / 2, y: union.top + union.height / 2 };
+    const about = kind === 'dial' ? dial : middle;
+    const scale = look.scale ?? 1;
+    const grown = { x: about.x + (middle.x - about.x) * scale, y: about.y + (middle.y - about.y) * scale };
+    const at = rotatePoint(grown, look.rotate ?? 0, about);
+    const centre = toSlot({ x: at.x + shift.x, y: at.y + shift.y });
+    return {
+      rect: { cx: centre.x, cy: centre.y, w: union.width * scale * unit, h: union.height * scale * unit, rotate: look.rotate ?? 0 },
+      pivot: toSlot({ x: about.x + shift.x, y: about.y + shift.y }),
+    };
+  }
+
+  private get _current(): Item | undefined {
+    const key = keyOf(this._host.selected);
+    return key ? this._items.find((i) => i.key === key) : undefined;
+  }
+
+  private _select(target: PartTarget | undefined): void {
+    if (keyOf(target) === keyOf(this._host.selected)) return;
+    this._host.selected = target;
+    this._host.dispatchEvent(new CustomEvent<PartSelect>('mc-part-select', { detail: { target } }));
+  }
+
+  private _send(target: PartTarget, patch: PartPatch | undefined, done: boolean): void {
+    this._host.dispatchEvent(new CustomEvent<PartEdit>('mc-part-edit', { detail: { target, patch, done } }));
+  }
+
+  /** A pointer position in the pixels of the slot. */
+  private _point(e: PointerEvent): Point {
+    const slot = this._source.slot()!;
+    const r = slot.getBoundingClientRect();
+    const zoom = slot.offsetWidth ? r.width / slot.offsetWidth || 1 : 1;
+    return { x: (e.clientX - r.left) / zoom, y: (e.clientY - r.top) / zoom };
+  }
+
+  private readonly _down = (e: PointerEvent): void => {
+    if (e.button !== 0 || this._drag) return;
+    e.preventDefault();
+    this.measure();
+    const p = this._point(e);
+    const current = this._current;
+    let item = this._items.find((i) => i.pickable && contains(i.rect, p, HIT));
+    // on the frame the selected one stays, unless something lies on top of it
+    const onFrame = (e.currentTarget as HTMLElement).classList.contains('sel-frame');
+    if (onFrame && current && (!item || this._items.indexOf(item) > this._items.indexOf(current))) item = current;
+    this._select(item?.target);
+    if (!item) return;
+    // arrow keys work at once on what was clicked
+    void this._host.updateComplete.then(() => this._host.shadowRoot?.querySelector<HTMLElement>('.sel-frame')?.focus({ preventScroll: true }));
+    if (item.editable) this._start(e, 'move', item);
+  };
+
+  private _handle(e: PointerEvent, mode: Mode): void {
+    e.stopPropagation();
+    if (e.button !== 0 || this._drag) return;
+    e.preventDefault();
+    (e.currentTarget as HTMLElement).focus({ preventScroll: true });
+    this.measure();
+    const item = this._current;
+    if (item?.editable) this._start(e, mode, item);
+  }
+
+  /** A drag from press to release is one change; Escape, a lost pointer or a second finger gives it up. */
+  private _start(e: PointerEvent, mode: Mode, item: Item): void {
+    const box = this._box!;
+    const from = this._point(e);
+    const surface = this._host.shadowRoot?.querySelector<HTMLElement>('.sel-surface');
+    const targets = [box, ...this._items.filter((i) => i.key !== item.key && i.pickable).map((i) => boundsOf(i.rect))];
+    let patch: PartPatch | undefined;
+    const move = (ev: PointerEvent): void => {
+      if (ev.pointerId !== e.pointerId) return;
+      const to = this._point(ev);
+      if (!patch && Math.hypot(to.x - from.x, to.y - from.y) < SLOP) return;
+      patch = this._dragged(item, mode, box, targets, from, to, ev);
+      this._send(item.target, patch, false);
+      this._host.requestUpdate();
+    };
+    const up = (ev: PointerEvent): void => {
+      if (ev.pointerId !== e.pointerId) return;
+      stop();
+      if (patch) this._send(item.target, patch, true);
+    };
+    const cancel = (): void => {
+      stop();
+      if (patch) this._send(item.target, undefined, true);
+    };
+    const lost = (ev: PointerEvent): void => {
+      if (ev.pointerId === e.pointerId) cancel();
+    };
+    const second = (ev: PointerEvent): void => {
+      if (ev.pointerId !== e.pointerId) cancel();
+    };
+    const key = (ev: KeyboardEvent): void => {
+      if (ev.key !== 'Escape') return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      cancel();
+    };
+    const stop = (): void => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', lost);
+      window.removeEventListener('pointerdown', second, true);
+      window.removeEventListener('keydown', key, true);
+      surface?.removeEventListener('lostpointercapture', lost);
+      this._drag = undefined;
+      this._guides = [];
+      this._host.requestUpdate();
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', lost);
+    window.addEventListener('pointerdown', second, true);
+    window.addEventListener('keydown', key, true);
+    surface?.addEventListener('lostpointercapture', lost);
+    try {
+      surface?.setPointerCapture?.(e.pointerId);
+    } catch {
+      // the pointer is already gone; the drag ends with its release
+    }
+    this._drag = { key: item.key, cancel };
+  }
+
+  private _dragged(item: Item, mode: Mode, box: Bounds, targets: Bounds[], from: Point, to: Point, e: PointerEvent): PartPatch {
+    const d = { x: to.x - from.x, y: to.y - from.y };
+    this._guides = [];
+    if (mode === 'turn') return { rotate: turned(item.now.rotate, item.pivot, from, to, e.shiftKey ? TURN_STEP : 0) };
+    if (mode === 'move') {
+      if (!e.altKey) {
+        const b = boundsOf(item.rect);
+        const s = snapMove({ ...b, left: b.left + d.x, top: b.top + d.y }, targets, SNAP);
+        d.x += s.dx;
+        d.y += s.dy;
+        this._guides = s.guides;
+      }
+      return this._moved(item, (d.x / box.width) * 100, (d.y / box.height) * 100);
+    }
+    if (item.target.kind === 'part') return { scale: limited((item.now.scale ?? 1) * scaleFactor(item.pivot, from, to), PART_LIMITS.scale, 2) };
+    // the sides of a turned layer are not parallel to the guides
+    if (!e.altKey && !item.rect.rotate) {
+      const corner = cornerOf(item.rect, mode);
+      const s = snapPoint({ x: corner.x + d.x, y: corner.y + d.y }, targets, SNAP);
+      d.x += s.dx;
+      d.y += s.dy;
+      this._guides = s.guides;
+    }
+    return this._sized(item, mode, box, d);
+  }
+
+  private _moved(item: Item, dx: number, dy: number): PartPatch {
+    const limits = item.target.kind === 'part' ? PART_LIMITS : LAYER_LIMITS;
+    return { x: limited(item.now.x + dx, limits.x, 1), y: limited(item.now.y + dy, limits.y, 1) };
+  }
+
+  /** A layer with one corner moved by `d` px. */
+  private _sized(item: Item, corner: Corner, box: Bounds, d: Point): PartPatch {
+    const size = (i: 0 | 1): { w: number; h: number } => ({ w: (LAYER_LIMITS.w[i] / 100) * box.width, h: (LAYER_LIMITS.h[i] / 100) * box.height });
+    const r = resizeRect(item.rect, corner, d, size(0), size(1));
+    return {
+      x: limited(((r.cx - r.w / 2 - box.left) / box.width) * 100, LAYER_LIMITS.x, 1),
+      y: limited(((r.cy - r.h / 2 - box.top) / box.height) * 100, LAYER_LIMITS.y, 1),
+      w: limited((r.w / box.width) * 100, LAYER_LIMITS.w, 1),
+      h: limited((r.h / box.height) * 100, LAYER_LIMITS.h, 1),
+    };
+  }
+
+  private _key(e: KeyboardEvent, mode: Mode): void {
+    const arrow = ARROWS[e.key];
+    const item = this._current;
+    const box = this._box;
+    if (!arrow || e.ctrlKey || e.metaKey || e.altKey || !item?.editable || !box || this._drag) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const [ax, ay] = arrow;
+    const steps = e.shiftKey ? 10 : 1;
+    // right and up: more
+    const more = ax || -ay;
+    let patch: PartPatch;
+    if (mode === 'move') patch = this._moved(item, ax * steps, ay * steps);
+    else if (mode === 'turn') patch = { rotate: Math.round(wrapDegrees(item.now.rotate + more * (e.shiftKey ? TURN_STEP : 1))) };
+    else if (item.target.kind === 'part') patch = { scale: limited((item.now.scale ?? 1) + more * steps * SCALE_STEP, PART_LIMITS.scale, 2) };
+    else patch = this._sized(item, mode, box, rotatePoint({ x: (ax * steps * box.width) / 100, y: (ay * steps * box.height) / 100 }, item.rect.rotate));
+    if (Object.entries(patch).some(([k, v]) => item.now[k as keyof PartPatch] !== v)) this._send(item.target, patch, true);
+  }
+
+  private _corner(item: Item, corner: Corner, name: string): TemplateResult {
+    const part = item.target.kind === 'part';
+    const scale = Math.round((item.now.scale ?? 1) * 100);
+    const size = part ? `${scale}%` : t('design-studio.selection.size-value', { width: roundTo(item.now.w!, 1), height: roundTo(item.now.h!, 1) });
+    return html`<div
+      class="sel-handle sel-corner"
+      data-corner=${corner}
+      role="slider"
+      tabindex="0"
+      aria-label=${CORNER_LABELS[corner](name)}
+      aria-valuemin=${part ? PART_LIMITS.scale[0] * 100 : LAYER_LIMITS.w[0]}
+      aria-valuemax=${part ? PART_LIMITS.scale[1] * 100 : LAYER_LIMITS.w[1]}
+      aria-valuenow=${part ? scale : item.now.w!}
+      aria-valuetext=${size}
+      @pointerdown=${(e: PointerEvent) => this._handle(e, corner)}
+      @keydown=${(e: KeyboardEvent) => this._key(e, corner)}
+    ></div>`;
+  }
+
+  private _frame(item: Item): TemplateResult {
+    const { cx, cy, w, h, rotate } = item.rect;
+    const width = Math.max(w, FRAME);
+    const height = Math.max(h, FRAME);
+    const name = targetName(item.target, this._drawnLayers());
+    return html`<div
+      class="sel-frame${item.editable ? '' : ' sel-fixed'}"
+      data-target=${item.key}
+      role=${item.editable ? 'button' : 'img'}
+      tabindex="0"
+      aria-label=${item.editable ? t('design-studio.selection.move', { name }) : name}
+      style="left: ${cx - width / 2}px; top: ${cy - height / 2}px; width: ${width}px; height: ${height}px; transform: rotate(${rotate}deg);"
+      @pointerdown=${this._down}
+      @keydown=${(e: KeyboardEvent) => this._key(e, 'move')}
+    >
+      ${item.editable
+        ? html`${(['nw', 'ne', 'se', 'sw'] as const).map((c) => this._corner(item, c, name))}<div
+              class="sel-handle sel-turn"
+              role="slider"
+              tabindex="0"
+              aria-label=${t('design-studio.selection.turn', { name })}
+              aria-valuemin=${PART_LIMITS.rotate[0]}
+              aria-valuemax=${PART_LIMITS.rotate[1]}
+              aria-valuenow=${item.now.rotate}
+              aria-valuetext=${t('design-studio.selection.degrees', { value: item.now.rotate })}
+              @pointerdown=${(e: PointerEvent) => this._handle(e, 'turn')}
+              @keydown=${(e: KeyboardEvent) => this._key(e, 'turn')}
+            ></div>`
+        : nothing}
+    </div>`;
+  }
+
+  /** The overlay, to be put in the slot after the drawing. */
+  render(): TemplateResult | typeof nothing {
+    if (!this._on) return nothing;
+    const item = this._current;
+    // the places of a card are left and top, also in a language written from right to left
+    return html`<div class="sel" dir="ltr">
+      <div class="sel-surface" @pointerdown=${this._down}></div>
+      ${this._guides.map((g) => html`<div class="sel-guide sel-guide-${g.axis}" style="${g.axis === 'x' ? 'left' : 'top'}: ${g.at}px"></div>`)}
+      ${item ? this._frame(item) : nothing}
+    </div>`;
+  }
+}
+
+function clip(b: Bounds, to: Bounds): Bounds {
+  const left = Math.max(b.left, to.left);
+  const top = Math.max(b.top, to.top);
+  const width = Math.min(b.left + b.width, to.left + to.width) - left;
+  const height = Math.min(b.top + b.height, to.top + to.height) - top;
+  return width > 0 && height > 0 ? { left, top, width, height } : b;
+}
+
+export const selectionStyles = css`
+  .sel {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .sel-surface {
+    position: absolute;
+    /* the padding round a preview counts as beside the control */
+    inset: -24px -16px;
+    pointer-events: auto;
+  }
+  .sel-frame {
+    position: absolute;
+    box-sizing: border-box;
+    outline: 2px solid var(--primary-color);
+    box-shadow: 0 0 0 3px var(--card-background-color);
+    pointer-events: auto;
+    touch-action: none;
+    cursor: move;
+  }
+  .sel-fixed {
+    outline-style: dashed;
+    cursor: default;
+  }
+  .sel-frame:focus-visible {
+    outline-width: 3px;
+    outline-color: var(--primary-text-color);
+  }
+  .sel-handle {
+    position: absolute;
+    inline-size: 28px;
+    block-size: 28px;
+    margin: -14px 0 0 -14px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    touch-action: none;
+  }
+  .sel-handle::before {
+    content: '';
+    box-sizing: border-box;
+    inline-size: 12px;
+    block-size: 12px;
+    background: var(--card-background-color);
+    border: 2px solid var(--primary-text-color);
+  }
+  .sel-handle:focus-visible {
+    outline: 2px solid var(--primary-color);
+  }
+  .sel-corner[data-corner='nw'] {
+    left: 0;
+    top: 0;
+    cursor: nwse-resize;
+  }
+  .sel-corner[data-corner='ne'] {
+    left: 100%;
+    top: 0;
+    cursor: nesw-resize;
+  }
+  .sel-corner[data-corner='se'] {
+    left: 100%;
+    top: 100%;
+    cursor: nwse-resize;
+  }
+  .sel-corner[data-corner='sw'] {
+    left: 0;
+    top: 100%;
+    cursor: nesw-resize;
+  }
+  .sel-turn {
+    left: 50%;
+    top: -28px;
+    cursor: grab;
+  }
+  .sel-turn::before {
+    border-radius: 50%;
+  }
+  .sel-guide {
+    position: absolute;
+    border: 0 dashed var(--error-color);
+  }
+  .sel-guide-x {
+    top: -24px;
+    bottom: -24px;
+    border-inline-start-width: 1px;
+  }
+  .sel-guide-y {
+    left: -16px;
+    right: -16px;
+    border-block-start-width: 1px;
+  }
+  @media (pointer: coarse) {
+    .sel-handle {
+      inline-size: 40px;
+      block-size: 40px;
+      margin: -20px 0 0 -20px;
+    }
+    .sel-turn {
+      top: -36px;
+    }
+  }
+  @media (forced-colors: active) {
+    .sel-frame {
+      outline-color: Highlight;
+    }
+    .sel-handle::before {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+    .sel-guide {
+      border-color: Highlight;
+    }
+  }
+`;

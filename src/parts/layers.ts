@@ -35,7 +35,8 @@ function controlOf({ hass, mod, stateObj }: Reading): NumericControl | undefined
   return ctrl.readOnly && type !== 'slider' ? undefined : { ...ctrl, value: pendingValue(controlKey(entity, attribute, type), ctrl.value) ?? ctrl.value };
 }
 
-function shown(l: OwnLayer, r: Reading): boolean {
+/** False for a hidden layer and one whose `when` does not hold. */
+export function shown(l: OwnLayer, r: Reading): boolean {
   const { mod, stateObj } = r;
   if (l.hidden) return false;
   const { states, above, below } = l.when ?? {};

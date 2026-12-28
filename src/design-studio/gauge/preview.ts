@@ -26,6 +26,8 @@ export class GaugePreview extends CardPreview {
     css`
       .handles {
         position: absolute;
+        /* over the selection */
+        z-index: 3;
         pointer-events: none;
       }
       .handle {
@@ -69,6 +71,16 @@ export class GaugePreview extends CardPreview {
 
   /** Where the drawing lies in the slot, in px. */
   @state() private _box?: { left: number; top: number; width: number; height: number };
+
+  constructor() {
+    super();
+    this.selectable('gauge');
+  }
+
+  /** The drawing names its parts only when the module has the key, so it gets an empty one to pick them by. */
+  protected drawn(): Record<string, unknown> {
+    return this.edit && !this.module.parts ? { ...this.module, parts: {} } : this.module;
+  }
 
   private _drag?: { stop: () => void };
   private _seen?: MutationObserver;
@@ -213,6 +225,9 @@ export class GaugePreview extends CardPreview {
   protected overlay(): TemplateResult | typeof nothing {
     const box = this._box;
     if (!this.handles || !box?.width) return nothing;
+    // while something else is selected its own handles have the room
+    const picked = this.edit ? this.selected : undefined;
+    if (picked && !(picked.kind === 'part' && (picked.name === 'arc' || picked.name === 'ranges'))) return nothing;
     const ranges = readRanges(this.config.severity);
     const thick = this._thickness;
     const { cx, cy, r } = this._arc;

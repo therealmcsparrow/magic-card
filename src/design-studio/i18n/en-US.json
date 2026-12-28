@@ -547,6 +547,110 @@
     "text": "Test light",
     "hash": "dc35b341"
   },
+  "design-studio.selection.degrees": {
+    "text": "{value} degrees",
+    "hash": "92bcd198"
+  },
+  "design-studio.selection.layer-icon": {
+    "text": "Icon layer",
+    "hash": "29a9b77e"
+  },
+  "design-studio.selection.layer-shape": {
+    "text": "Shape layer",
+    "hash": "b4fb7dec"
+  },
+  "design-studio.selection.layer-svg": {
+    "text": "Drawing layer",
+    "hash": "e623958b"
+  },
+  "design-studio.selection.layer-text": {
+    "text": "Text layer",
+    "hash": "2dc22e78"
+  },
+  "design-studio.selection.move": {
+    "text": "Move {name}. Use the arrow keys, with Shift for steps of 10.",
+    "hash": "3cc8d23a"
+  },
+  "design-studio.selection.part-arc": {
+    "text": "Arc",
+    "hash": "7291b1b6"
+  },
+  "design-studio.selection.part-fill": {
+    "text": "Fill",
+    "hash": "033955d4"
+  },
+  "design-studio.selection.part-handle": {
+    "text": "Handle",
+    "hash": "fa04ae3d"
+  },
+  "design-studio.selection.part-icon": {
+    "text": "Icon",
+    "hash": "a35abcd6"
+  },
+  "design-studio.selection.part-label": {
+    "text": "Label",
+    "hash": "0e66373f"
+  },
+  "design-studio.selection.part-limits": {
+    "text": "Lowest and highest value",
+    "hash": "72f637ca"
+  },
+  "design-studio.selection.part-name": {
+    "text": "Name",
+    "hash": "dcd1d522"
+  },
+  "design-studio.selection.part-needle": {
+    "text": "Needle",
+    "hash": "8f1913f5"
+  },
+  "design-studio.selection.part-ranges": {
+    "text": "Color ranges",
+    "hash": "8de38687"
+  },
+  "design-studio.selection.part-state": {
+    "text": "State text",
+    "hash": "f03cf551"
+  },
+  "design-studio.selection.part-ticks": {
+    "text": "Tick marks",
+    "hash": "ac870439"
+  },
+  "design-studio.selection.part-track": {
+    "text": "Track",
+    "hash": "051f01f0"
+  },
+  "design-studio.selection.part-unit": {
+    "text": "Unit",
+    "hash": "4e545960"
+  },
+  "design-studio.selection.part-value": {
+    "text": "Value",
+    "hash": "8e37953d"
+  },
+  "design-studio.selection.size-bottom-left": {
+    "text": "Size of {name}, bottom left",
+    "hash": "1465ad18"
+  },
+  "design-studio.selection.size-bottom-right": {
+    "text": "Size of {name}, bottom right",
+    "hash": "36dfad2b"
+  },
+  "design-studio.selection.size-top-left": {
+    "text": "Size of {name}, top left",
+    "hash": "740b4da6"
+  },
+  "design-studio.selection.size-top-right": {
+    "text": "Size of {name}, top right",
+    "hash": "fc9a33d4"
+  },
+  "design-studio.selection.size-value": {
+    "text": "{width} by {height}",
+    "hash": "c236502c"
+  },
+  "design-studio.selection.turn": {
+    "text": "Turn {name}",
+    "hash": "89069cde"
+  },
   "design-studio.slider.about-the-preview": {
     "text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colors.",
     "hash": "e8031434"

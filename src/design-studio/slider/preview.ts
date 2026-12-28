@@ -14,6 +14,7 @@ import { formatControlValue, numericControl } from '../../utils/entity-control';
 import { safeColor } from '../../utils/safe-css';
 import { renderTrack } from '../../utils/slider-track';
 import { previewTheme } from '../common/preview-theme';
+import { PartSelection, selectionStyles, type PartTarget } from '../common/selection';
 import { t } from '../i18n';
 
 // The slider as a card draws it, on a light that does not exist: moving it only changes the test value kept here.
@@ -56,8 +57,10 @@ export class SliderPreview extends LitElement {
     animationStyles,
     partsStyles,
     previewTheme,
+    selectionStyles,
     css`
       .slot {
+        position: relative;
         box-sizing: border-box;
         inline-size: 100%;
         max-inline-size: 420px;
@@ -101,6 +104,9 @@ export class SliderPreview extends LitElement {
   @property({ attribute: false }) hass?: unknown;
   @property({ type: Boolean, reflect: true }) dark = false;
   @property({ type: Boolean }) vertical = false;
+  /** Parts and own layers can be picked, moved, sized and turned; the slider then takes no pointer. */
+  @property({ type: Boolean, reflect: true }) edit = false;
+  @property({ attribute: false }) selected?: PartTarget;
 
   @state() private _pct = START_PCT;
   private readonly _parts = new Parts();
@@ -109,6 +115,13 @@ export class SliderPreview extends LitElement {
     requestUpdate: () => this.requestUpdate(),
     instance: 'design-studio',
   } as RenderContext;
+  private readonly _selection = new PartSelection(this, {
+    type: 'slider',
+    slot: () => this.renderRoot?.querySelector<HTMLElement>('.slot') ?? null,
+    root: () => this.renderRoot?.querySelector<HTMLElement>('.slot'),
+    module: () => this.config as unknown as Record<string, unknown>,
+    hass: () => testHass(this.hass, this._pct),
+  });
 
   /** The plain slider, for a config without a look. */
   private _plain(c: SliderModuleConfig, hass: HomeAssistant): TemplateResult {
@@ -141,6 +154,7 @@ export class SliderPreview extends LitElement {
       <div class="mc-module-wrapper" data-mc-parts=${parts?.mark ?? nothing}>
         ${withRenderContext(this._context, () => (hasSliderLook(config) ? sliderLookView.renderPreview(c, hass) : this._plain(c, hass)))}${parts?.content ?? nothing}
       </div>
+      ${this._selection.render()}
     </div>`;
   }
 }

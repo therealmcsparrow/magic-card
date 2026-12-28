@@ -723,6 +723,161 @@
     "note": "Name of the made-up light that the slider in the preview controls. Read out by a screen reader as the name of the slider.",
     "max": 20
   },
+  "design-studio.selection.degrees": {
+    "text": "{value} degrees",
+    "note": "Read out as the value of the turn handle.",
+    "max": 30,
+    "vars": {
+      "value": "the turn in degrees"
+    }
+  },
+  "design-studio.selection.layer-icon": {
+    "text": "Icon layer",
+    "note": "Name of an own icon layer without a name of its own.",
+    "max": 30
+  },
+  "design-studio.selection.layer-shape": {
+    "text": "Shape layer",
+    "note": "Name of an own shape layer without a name of its own.",
+    "max": 30
+  },
+  "design-studio.selection.layer-svg": {
+    "text": "Drawing layer",
+    "note": "Name of an own drawing layer without a name of its own.",
+    "max": 30
+  },
+  "design-studio.selection.layer-text": {
+    "text": "Text layer",
+    "note": "Name of an own text layer without a name of its own.",
+    "max": 30
+  },
+  "design-studio.selection.move": {
+    "text": "Move {name}. Use the arrow keys, with Shift for steps of 10.",
+    "note": "Name of the frame round the selected part on the preview.",
+    "max": 90,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.part-arc": {
+    "text": "Arc",
+    "note": "Part of a gauge.",
+    "max": 24
+  },
+  "design-studio.selection.part-fill": {
+    "text": "Fill",
+    "note": "Part of a slider: the filled piece of the track.",
+    "max": 24
+  },
+  "design-studio.selection.part-handle": {
+    "text": "Handle",
+    "note": "Part of a slider: the knob that is dragged.",
+    "max": 24
+  },
+  "design-studio.selection.part-icon": {
+    "text": "Icon",
+    "note": "Part of a button or slider.",
+    "max": 24
+  },
+  "design-studio.selection.part-label": {
+    "text": "Label",
+    "note": "Part of a button: its text.",
+    "max": 24
+  },
+  "design-studio.selection.part-limits": {
+    "text": "Lowest and highest value",
+    "note": "Part of a gauge: the numbers at the ends of the arc.",
+    "max": 40
+  },
+  "design-studio.selection.part-name": {
+    "text": "Name",
+    "note": "Part of a gauge: the name of the entity.",
+    "max": 24
+  },
+  "design-studio.selection.part-needle": {
+    "text": "Needle",
+    "note": "Part of a gauge.",
+    "max": 24
+  },
+  "design-studio.selection.part-ranges": {
+    "text": "Colour ranges",
+    "note": "Part of a gauge.",
+    "max": 30
+  },
+  "design-studio.selection.part-state": {
+    "text": "State text",
+    "note": "Part of a button: the text of the state.",
+    "max": 24
+  },
+  "design-studio.selection.part-ticks": {
+    "text": "Tick marks",
+    "note": "Part of a gauge or slider.",
+    "max": 24
+  },
+  "design-studio.selection.part-track": {
+    "text": "Track",
+    "note": "Part of a slider: the bar the handle moves along.",
+    "max": 24
+  },
+  "design-studio.selection.part-unit": {
+    "text": "Unit",
+    "note": "Part of a gauge: the unit of measurement.",
+    "max": 24
+  },
+  "design-studio.selection.part-value": {
+    "text": "Value",
+    "note": "Part of a gauge or slider: the value shown.",
+    "max": 24
+  },
+  "design-studio.selection.size-bottom-left": {
+    "text": "Size of {name}, bottom left",
+    "note": "Name of a corner handle of the selected part.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.size-bottom-right": {
+    "text": "Size of {name}, bottom right",
+    "note": "Name of a corner handle of the selected part.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.size-top-left": {
+    "text": "Size of {name}, top left",
+    "note": "Name of a corner handle of the selected part.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.size-top-right": {
+    "text": "Size of {name}, top right",
+    "note": "Name of a corner handle of the selected part.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.size-value": {
+    "text": "{width} by {height}",
+    "note": "Read out as the size of a layer, both in percent of the control.",
+    "max": 30,
+    "vars": {
+      "height": "the height in percent",
+      "width": "the width in percent"
+    }
+  },
+  "design-studio.selection.turn": {
+    "text": "Turn {name}",
+    "note": "Name of the handle that turns the selected part.",
+    "max": 50,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
   "design-studio.slider.about-the-preview": {
     "text": "This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colours.",
     "note": "Explanation under the preview.",
