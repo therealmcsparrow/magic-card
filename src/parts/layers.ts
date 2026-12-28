@@ -3,8 +3,10 @@ import { LAYER_BOX, type OwnLayer } from '../contracts/parts';
 import { renderIcon } from '../icons/render-icon';
 import { pauseOffscreen } from '../icons/offscreen';
 import { drawingUrl } from '../slider-look/drawings';
-import type { CardModule, HassEntity, HomeAssistant, NumberFormat } from '../types';
+import type { CardModule, HassEntity, HomeAssistant, NumberFormat, SliderModuleConfig } from '../types';
+import { formatControlValue, numericControl, type NumericControl } from '../utils/entity-control';
 import { entityDisplayName, entityNumber, formatEntityValue, isUnavailable } from '../utils/entity-value';
+import { controlKey, pendingValue } from '../utils/pending-value';
 import { paintOf } from './style';
 
 // Own layers as templates, placed in % of the box of the control. Text is bound as text and a drawing is only a CSS
@@ -25,22 +27,34 @@ interface Reading {
   stateObj?: HassEntity;
 }
 
-function shown(l: OwnLayer, { mod, stateObj }: Reading): boolean {
+/** What a slider or an adjustable gauge sets, with the value it shows: the brightness of a light, whose state is only "on". */
+function controlOf({ hass, mod, stateObj }: Reading): NumericControl | undefined {
+  const { type, entity, attribute, min, max, step, interactive } = mod as SliderModuleConfig & { interactive?: boolean };
+  if (!stateObj || (type !== 'slider' && interactive !== true)) return undefined;
+  const ctrl = numericControl(hass, stateObj, attribute || undefined, { min, max, step });
+  return ctrl.readOnly && type !== 'slider' ? undefined : { ...ctrl, value: pendingValue(controlKey(entity, attribute, type), ctrl.value) ?? ctrl.value };
+}
+
+function shown(l: OwnLayer, r: Reading): boolean {
+  const { mod, stateObj } = r;
   if (l.hidden) return false;
   const { states, above, below } = l.when ?? {};
   if (states && !(stateObj && states.includes(stateObj.state))) return false;
   if (above === undefined && below === undefined) return true;
   const attribute = (mod as { attribute?: string }).attribute || undefined;
-  const n = isUnavailable(stateObj) ? undefined : entityNumber(stateObj, attribute);
+  const n = isUnavailable(stateObj) ? undefined : (controlOf(r)?.value ?? entityNumber(stateObj, attribute));
   return n !== undefined && (above === undefined || n > above) && (below === undefined || n < below);
 }
 
-function textOf(l: OwnLayer, { hass, mod, stateObj }: Reading): string {
+function textOf(l: OwnLayer, r: Reading): string {
+  const { hass, mod, stateObj } = r;
   const show = l.show ?? 'text';
   if (show === 'text') return l.text ?? '';
   if (!stateObj) return '';
   if (show === 'name') return entityDisplayName(hass, stateObj);
   if (show === 'state') return hass?.formatEntityState?.(stateObj) || stateObj.state;
+  const ctrl = controlOf(r);
+  if (ctrl?.value !== undefined) return formatControlValue(hass, ctrl, ctrl.value, mod as NumberFormat);
   return formatEntityValue(hass, stateObj, (mod as { attribute?: string }).attribute || undefined, mod as NumberFormat).text;
 }
 

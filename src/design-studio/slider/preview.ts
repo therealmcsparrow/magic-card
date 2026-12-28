@@ -5,6 +5,7 @@ import { hasSliderLook } from '../../contracts/slider-look.needs';
 import { animationStyles } from '../../css/animations';
 import { controlsViewStyles } from '../../css/controls-styles';
 import { mcVariables } from '../../css/tokens';
+import { Parts, styles as partsStyles } from '../../parts';
 import { withRenderContext, type RenderContext } from '../../services/render-context';
 import { sliderLookView } from '../../slider-look/view';
 import type { HomeAssistant, SliderModuleConfig } from '../../types';
@@ -53,12 +54,19 @@ export class SliderPreview extends LitElement {
     mcVariables,
     controlsViewStyles,
     animationStyles,
+    partsStyles,
     previewTheme,
     css`
       .slot {
         box-sizing: border-box;
         inline-size: 100%;
         max-inline-size: 420px;
+        min-inline-size: 0;
+        display: grid;
+        justify-items: center;
+      }
+      .mc-module-wrapper {
+        inline-size: 100%;
         min-inline-size: 0;
         display: grid;
         justify-items: center;
@@ -95,6 +103,7 @@ export class SliderPreview extends LitElement {
   @property({ type: Boolean }) vertical = false;
 
   @state() private _pct = START_PCT;
+  private readonly _parts = new Parts();
   private readonly _context: RenderContext = {
     template: () => ({}) as ReturnType<RenderContext['template']>,
     requestUpdate: () => this.requestUpdate(),
@@ -127,6 +136,11 @@ export class SliderPreview extends LitElement {
     const hass = testHass(this.hass, this._pct, (pct) => (this._pct = pct));
     const config = { ...this.config, id: 'design-studio', type: 'slider', entity: TEST_ENTITY, direction: this.vertical ? 'vertical' : 'horizontal' } as SliderModuleConfig;
     const c = paintKeys(config, ENTITY_PAINT_KEYS, (v) => entityPaint(v, hass.states[TEST_ENTITY]));
-    return html`<div class="slot">${withRenderContext(this._context, () => (hasSliderLook(config) ? sliderLookView.renderPreview(c, hass) : this._plain(c, hass)))}</div>`;
+    const parts = withRenderContext(this._context, () => this._parts.view(c, 'r', hass));
+    return html`<div class="slot">
+      <div class="mc-module-wrapper" data-mc-parts=${parts?.mark ?? nothing}>
+        ${withRenderContext(this._context, () => (hasSliderLook(config) ? sliderLookView.renderPreview(c, hass) : this._plain(c, hass)))}${parts?.content ?? nothing}
+      </div>
+    </div>`;
   }
 }
