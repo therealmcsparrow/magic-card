@@ -8,6 +8,8 @@ import { flattenPath, travelFrames } from '../utils/flow-motion';
 import { pauseOffscreen } from '../icons/offscreen';
 import { motionState, onMotionChange } from '../utils/motion-gate';
 import { reducedMotion } from '../utils/reduced-motion';
+import { canMix } from '../utils/entity-color';
+import { unmix } from '../flow-look/paint';
 import { flowLookSlot } from './flow-look-slot';
 import { flowsOverlayStyles } from './flows-css';
 
@@ -54,6 +56,12 @@ function sameFlows(a?: ResolvedFlow[], b?: ResolvedFlow[]): boolean {
 /** Label size cache: entries kept, and the key (digits are equal width: tabular-nums). */
 const MAX_LABEL_SIZES = 200;
 const labelKey = (text: string) => text.replace(/\d/g, '0');
+/** A flow colour as the browser can draw it. Without color-mix() a known colour keeps its opacity as rgba() and any other colour is solid. */
+const drawable = (c: string): string => {
+  if (canMix()) return c;
+  const { paint, opacity } = unmix(c);
+  return opacity < 1 ? paint.replace(/^rgb\((.+)\)$/, `rgba($1, ${opacity})`) : paint;
+};
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /** Events (captured on the content) after which modules may have moved without a resize. */
@@ -539,7 +547,7 @@ export class McFlows extends LitElement {
       }
       const text = f.label;
       if (!text || f.labelPosition === 'hidden') return;
-      const color = f.active ? f.color : f.idleColor;
+      const color = drawable(f.active ? f.color : f.idleColor);
       const size = this._labelSizes.get(labelKey(text));
       if (!size) {
         // first render of this text: measured (invisible) in updated(), then placed
@@ -562,7 +570,7 @@ export class McFlows extends LitElement {
   }
 
   private _flow(f: ResolvedFlow, geo: FlowGeometry, i: number, reduced: boolean, count: number): SVGTemplateResult {
-    const color = f.color;
+    const color = drawable(f.color);
     const moving = f.active && f.direction !== 0;
     const dir = f.direction < 0 ? 'reverse' : 'normal';
     const dots = moving && !reduced && f.dots > 0;
@@ -574,7 +582,7 @@ export class McFlows extends LitElement {
     const keyframes = dots ? svg`<style .textContent=${travelFrames(frames, flattenPath(geo.d))}></style>` : nothing;
     const size = arrowSize(f.width);
     // dots: 0: the line is the faint track, the dashes move over it in colour
-    const lineColor = moving && !dash ? color : f.idleColor;
+    const lineColor = moving && !dash ? color : drawable(f.idleColor);
     const dashLen = Math.max(4, f.width * 2);
     const period = dashLen * 2.5;
     const dashDur = geo.length > 0 ? (f.speedS * period) / geo.length : f.speedS;

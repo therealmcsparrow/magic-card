@@ -8,6 +8,7 @@ import { FLOW_LOOK_EDITOR_TAG, LOOK_UNDO_TOAST_MS, type FlowLookEditorElement, t
 import type { StudioFrameStrings, UiChoice, UiChoicePick, UiToastElement } from '../../contracts/ui-kit';
 import { editorSystem } from '../../css/editor-stack';
 import { kitNotice, kitTopbar } from '../../ui-kit/css';
+import { FLOW_DEFAULTS } from '../../utils/flow-keys';
 import { lazyChunks } from '../../utils/lazy-chunks';
 import { notice } from '../../ui-kit/templates';
 import { fieldReset } from '../../editor/components/field-reset';
@@ -451,7 +452,7 @@ export class FlowLookEditor extends LitElement implements FlowLookEditorElement 
                 min: 0,
                 max: 100,
                 help: t('look-editor.element.the-line-takes-the-colour-of-the-range'),
-                entity: { color: this.entityColor === undefined ? undefined : this.entityColor || 'currentColor' },
+                entity: { color: this.entityColor === undefined ? undefined : this.entityColor || FLOW_DEFAULTS.color },
               })}
             </div>
             ${this.flow.entity ? nothing : html`<p class="help">${t('look-editor.element.pick-a-sensor-or-device-first-the-colour')}</p>`}`

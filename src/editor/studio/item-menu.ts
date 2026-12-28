@@ -384,7 +384,7 @@ export class ItemMenu implements ReactiveController {
   private async _copyYaml(sel: Selection, name: string): Promise<void> {
     const config = this._sm?.getConfig();
     if (!config) return;
-    const item = sel.kind === 'card' ? orderedYamlConfig(config) : copyItem(itemAt(config, sel));
+    const item = sel.kind === 'card' ? orderedYamlConfig(config) : copyItem(itemAt(config, sel), !!config.template);
     // undefined keys (no name / template) are left out like the YAML editor does
     const text = toYaml(JSON.parse(JSON.stringify(item ?? {})));
     const label = t('card-editor.item-menu.name-yaml', { name });

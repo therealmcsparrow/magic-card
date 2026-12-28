@@ -196,20 +196,20 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
 
   const animated = sliderAnimationEntries(c.slider_animations).length > 0;
   // white on the fill, black only where white would be lost (contrast under 2); a see-through fill counts with the card behind it
-  const seen = (s = ''): RGB | undefined => {
-    const c = readColour(s);
-    return c && mix(surface, c, alphaOf(s) * (style === 'glass' ? 0.7 : 1));
+  const overCard = (s = ''): RGB | undefined => {
+    const rgb = readColour(s);
+    return rgb && mix(surface, rgb, alphaOf(s) * (style === 'glass' ? 0.7 : 1));
   };
-  const onFill = (read = seen) =>
-    css(fillSamples(read(fill), sampleMode, read(look.fillTo)).some((c) => ratio(SURFACE_LIGHT, c) < 2) ? [0, 0, 0] : SURFACE_LIGHT);
+  const onFill = (read = overCard) =>
+    css(fillSamples(read(fill), sampleMode, read(look.fillTo)).some((sample) => ratio(SURFACE_LIGHT, sample) < 2) ? [0, 0, 0] : SURFACE_LIGHT);
   // a variable or a named colour: only the page knows it, so the layer asks there once the render is done
   const tune = [fill, look.fillTo].every((s) => !s || parseColour(s)) ? undefined : (el?: Element) => el && queueMicrotask(() => {
-    const css = (el as HTMLElement).style;
-    css.setProperty('--mc-anim-color', onFill((s) => {
-      if (s) css.color = s;
-      return s ? seen(getComputedStyle(el).color) : undefined;
+    const layer = (el as HTMLElement).style;
+    layer.setProperty('--mc-anim-color', onFill((s) => {
+      if (s) layer.color = s;
+      return s ? overCard(getComputedStyle(el).color) : undefined;
     }));
-    css.color = '';
+    layer.color = '';
   });
   const fx = animated ? sliderFx(c.slider_animations, hass, c.entity, fill, onFill(), tune) : {};
   /** The place of the fill layer's clip among the segments. */

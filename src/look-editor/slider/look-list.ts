@@ -9,6 +9,7 @@ import { seg } from '../../ui-kit/templates/choice';
 import { notice } from '../../ui-kit/templates/status';
 import { numericControl } from '../../utils/entity-control';
 import { entityStateColor, isEntityColor, moduleEntityId } from '../../utils/entity-color';
+import { withEntryIds } from '../../utils/entry-ids';
 import { t } from '../i18n';
 import { MAX_TEXT_CHARS } from './saved-values';
 import { usableDrawings } from '../../slider-look/drawings';
@@ -566,9 +567,7 @@ function stopsSection(h: LookListHost): TemplateResult {
 
 /** The entries the list can show, each with an id. An entry the slider cannot play stays, so it can be changed or deleted. */
 const animationsOf = (c: SliderModuleConfig): SliderAnimation[] =>
-  (Array.isArray(c.slider_animations) ? c.slider_animations : [])
-    .filter((x) => typeof (x as SliderAnimation | null)?.preset === 'string')
-    .map((x, i) => (x.id ? x : { ...x, id: `anim-${i}` }));
+  withEntryIds((Array.isArray(c.slider_animations) ? c.slider_animations : []).filter((x) => typeof (x as SliderAnimation | null)?.preset === 'string'));
 
 function animationsSection(h: LookListHost): TemplateResult {
   const list = animationsOf(h.config);

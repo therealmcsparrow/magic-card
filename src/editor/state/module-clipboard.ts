@@ -38,8 +38,8 @@ export function cleanItem<T>(value: T): T {
   return out as T;
 }
 
-/** `cleanItem` of a row, column, module or tab that leaves its card: also without the empty colours that only a linked card needs. */
-export const copyItem = <T>(item: T): T => dropNotSynced(cleanItem(item));
+/** `cleanItem` of a row, column, module or tab that leaves its card: from a linked card without the empty colours, which only clear the template's. */
+export const copyItem = <T>(item: T, linked: boolean): T => (linked ? dropNotSynced(cleanItem(item)) : cleanItem(item));
 
 /**
  * A module the editor can paste: a plain object of a known type that passes that module's own
@@ -86,10 +86,10 @@ export function docPool(...sources: unknown[]): Map<string, Doc> {
 }
 
 /** Store a module and the documents it uses on the editor clipboard (the module also as YAML); returns the stored module. */
-export function copyModuleToClipboard(mod: CardModule, docs: Doc[] = []): CardModule {
-  const copy = copyItem(mod);
+export function copyModuleToClipboard(mod: CardModule, docs: Doc[], linked: boolean): CardModule {
+  const copy = copyItem(mod, linked);
   try {
-    localStorage.setItem(MODULE_CLIPBOARD_KEY, JSON.stringify({ module: copy, custom_animations: cleanItem(docs) }));
+    localStorage.setItem(MODULE_CLIPBOARD_KEY, JSON.stringify({ module: copy, custom_animations: cleanItem(docs), empties: 'own' }));
   } catch {
     // storage full / disabled: the system clipboard below still has it
   }
@@ -109,7 +109,8 @@ export function readModuleClip(): ModuleClip | undefined {
     const v = JSON.parse(raw) as Record<string, unknown>;
     if (!v || typeof v !== 'object') return undefined;
     // an entry from before the documents came along is the module itself
-    const module = copyItem((v.module && typeof v.module === 'object' ? v.module : v) as CardModule);
+    // without the mark it is an older entry, which may hold the empty colours of a linked card
+    const module = copyItem((v.module && typeof v.module === 'object' ? v.module : v) as CardModule, v.empties !== 'own');
     if (!isPasteableModule(module)) return undefined;
     const docs = animationDocList(cleanItem(v.module ? v.custom_animations : undefined)).filter((d) => typeof d.id === 'string');
     return { module, docs };

@@ -98,6 +98,8 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   @state() private _trackClosed = false;
   /** What the Undo button says, per config it brings back; without an entry it has a general text. */
   private _undoLabels = new WeakMap<SliderModuleConfig, string>();
+  /** The last config sent, until the host hands one back: the Undo of a change that follows at once goes back to it. */
+  private _sent?: SliderModuleConfig;
   @state() private _rm = false;
   /** The drawings that the last saved slider had and this slider did not get, until the next step. */
   @state() private _refused?: { module?: string; parts: DrawingPart[] };
@@ -115,6 +117,10 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     this._undone = false;
     this._refused = undefined;
     return ++this._picking;
+  }
+
+  protected willUpdate(changed: PropertyValues): void {
+    if (changed.has('config')) this._sent = undefined;
   }
 
   protected updated(changed: PropertyValues): void {
@@ -165,14 +171,19 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     this._step();
     this._rm = false;
     if (this.undo) this.onUndoChange?.(undefined);
+    this._send(next);
+  }
+
+  private _send(next: SliderModuleConfig): void {
+    this._sent = next;
     this.onChange?.(next);
   }
 
   /** One change that can be undone on its own; `label` is what the Undo button says. */
   private _change(prev: SliderModuleConfig, next: SliderModuleConfig, label = ''): void {
-    this._undoLabels.set(prev, label);
+    this._undoLabels.set(this._sent ?? prev, label);
     this.onUndoChange?.(prev);
-    this.onChange?.(next);
+    this._send(next);
   }
 
   private _toast(text: string, undoable: boolean): void {
@@ -282,7 +293,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     this._rm = false;
     this._undone = true;
     this.onUndoChange?.(undefined);
-    this.onChange?.(snap);
+    this._send(snap);
     this._toast(t('look-editor.mc-slider-look-editor.look-change-undone'), false);
   }
 
@@ -308,7 +319,8 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
 
   private _notices(): TemplateResult | typeof nothing {
     const failed = lazyChunks['slider-look'].failed();
-    const refused = this._refused?.module === this._c.id ? (this._refused?.parts ?? []) : [];
+    const { drawings } = this._c;
+    const refused = this._refused?.module === this._c.id ? (this._refused?.parts ?? []).filter((p) => !drawings?.[p]) : [];
     if (!failed && !this._rm && !refused.length) return nothing;
     return html`<div class="notices" data-section="notices">
       ${failed ? notice({ tone: 'warn', text: t('look-editor.mc-slider-look-editor.the-slider-look-could-not-be-loaded-so') }) : nothing}

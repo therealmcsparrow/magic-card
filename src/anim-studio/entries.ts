@@ -2,6 +2,7 @@ import type { AnimationConfig, AnimationDirection, DesignConfig } from '../types
 import { ANIMATION_PRESETS, DEFAULT_STRENGTH, EASINGS, getAnimationPreset, hasStrength, type AnimationPreset } from '../utils/animation-presets';
 import { str } from '../utils/safe-css';
 import { isCustomRef } from '../utils/custom-ref';
+import { withEntryIds } from '../utils/entry-ids';
 
 // The entries of a design's `animations` list: reading them (with the legacy single keys), the preset values an entry
 // starts from, and the small value readers the resolve shares. Lives in the lazy `anim` chunk with src/anim-studio/resolve.ts.
@@ -115,9 +116,7 @@ export const resetToPreset = (entry: AnimationConfig): AnimationConfig => applyP
 export function readAnimations(design: DesignConfig | undefined): AnimationConfig[] {
   if (!design) return [];
   if (Array.isArray(design.animations)) {
-    return design.animations
-      .filter((x): x is AnimationConfig => !!x && typeof x === 'object' && !!str((x as AnimationConfig).preset))
-      .map((x, i) => (str(x.id) ? x : { ...x, id: `anim-${i}` }));
+    return withEntryIds(design.animations.filter((x): x is AnimationConfig => !!x && typeof x === 'object' && !!str((x as AnimationConfig).preset)));
   }
   const presetId = str(design.animation_preset);
   if (!presetId) return [];

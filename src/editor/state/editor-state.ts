@@ -801,7 +801,7 @@ export class EditorStateManager {
     const mod = moduleAt(this.state.config, sel);
     if (!mod) return undefined;
     const pool = docPool(this._playedDocs(this.state.config));
-    return copyModuleToClipboard(mod, referencedDocs(mod, pool));
+    return copyModuleToClipboard(mod, referencedDocs(mod, pool), !!this.state.config.template);
   }
 
   /**
