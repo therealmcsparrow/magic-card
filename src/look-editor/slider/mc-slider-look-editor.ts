@@ -15,8 +15,8 @@ import { SLIDER_PRESETS } from './presets';
 import { getSlider } from './library';
 import { applyPreset, changedCount, hasLookKeys, lookStatus, resetLook, resetToTemplate, withKeys } from './logic';
 import { MySliders, mySlidersStyles } from './my-sliders';
-import { ownDrawing, ownDrawingStyles, withoutDrawing } from './own-drawings';
-import { applySaved, keptColours } from './saved';
+import { LABELS, ownDrawing, ownDrawingStyles, withoutDrawing } from './own-drawings';
+import { applySaved, keptColours, refusedDrawings } from './saved';
 
 // <mc-slider-look-editor> (contract look-editor 1.0.0): the Look block of the slider editor.
 // Every change is one `onChange` with the whole next config. The settings are the shared list of look-list.ts; this
@@ -99,6 +99,8 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   /** What the Undo button says, per config it brings back; without an entry it has a general text. */
   private _undoLabels = new WeakMap<SliderModuleConfig, string>();
   @state() private _rm = false;
+  /** The drawings that the last saved slider had and this slider did not get, until the next step. */
+  @state() private _refused?: { module?: string; parts: DrawingPart[] };
   private _list: LookListState = { update: () => this.requestUpdate() };
   private _mine = new MySliders(this, (id, name) => void this._applySaved(id, name));
   /** Goes up with every change here: a saved slider that arrives after a later one is dropped. */
@@ -111,6 +113,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
   private _step(): number {
     this._toUndo = false;
     this._undone = false;
+    this._refused = undefined;
     return ++this._picking;
   }
 
@@ -221,6 +224,7 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
     const prev = this._c;
     const next = applySaved(prev, s);
     this._list.refused = false;
+    this._refused = { module, parts: refusedDrawings(s) };
     this._rm = motionState().reduced;
     if (!changedCount(prev, next) && (prev.show_value ?? true) === (next.show_value ?? true) && !!prev.use_entity_color === !!next.use_entity_color) {
       this._toast(t('look-editor.my-sliders.name-is-already-applied', { name }), false);
@@ -304,9 +308,13 @@ export class SliderLookEditor extends LitElement implements SliderLookEditorElem
 
   private _notices(): TemplateResult | typeof nothing {
     const failed = lazyChunks['slider-look'].failed();
-    if (!failed && !this._rm) return nothing;
+    const refused = this._refused?.module === this._c.id ? (this._refused?.parts ?? []) : [];
+    if (!failed && !this._rm && !refused.length) return nothing;
     return html`<div class="notices" data-section="notices">
       ${failed ? notice({ tone: 'warn', text: t('look-editor.mc-slider-look-editor.the-slider-look-could-not-be-loaded-so') }) : nothing}
+      ${refused.length
+        ? html`<div class="notices" data-role="refused">${refused.map((p) => notice({ tone: 'warn', text: [LABELS[p](), t('look-editor.own-drawings.this-drawing-cannot-be-shown')] }))}</div>`
+        : nothing}
       ${this._rm ? notice({ tone: 'info', text: this._rmText() }) : nothing}
     </div>`;
   }

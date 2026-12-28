@@ -21,7 +21,7 @@ import { t as look } from '../look-editor/i18n';
 import { applyPreset, changedCount, patchTo, withKeys } from '../look-editor/slider/logic';
 import { lookListStyles, renderLookList, type LookListFold, type LookListSection, type LookListState } from '../look-editor/slider/look-list';
 import { SLIDER_PRESETS } from '../look-editor/slider/presets';
-import { applySaved, toSaved } from '../look-editor/slider/saved';
+import { applySaved, refusedDrawings, toSaved } from '../look-editor/slider/saved';
 import type { SliderModuleConfig } from '../types';
 import { kitButtonExtras, kitNotice, kitTopbar } from '../ui-kit/css';
 import { loadStudioFonts } from '../ui-kit/fonts/load-lazy';
@@ -30,7 +30,7 @@ import { seg } from '../ui-kit/templates/choice';
 import { field } from '../ui-kit/templates/field';
 import { notice } from '../ui-kit/templates/status';
 import { isOlderUtils } from '../utils/older-utils';
-import { DrawingFields, drawingFieldStyles } from './drawing-field';
+import { DRAWING_NAMES, DrawingFields, drawingFieldStyles } from './drawing-field';
 import { locale, t } from './i18n';
 import { TEST_ENTITY, testHass } from './preview';
 import { sliderBuilderStyles } from './styles';
@@ -182,6 +182,8 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
   private _undoOffered = false;
   /** The stored slider this work goes on from. */
   private _base?: SavedSlider;
+  /** The parts whose stored drawing cannot be used: a save goes without it. */
+  private _refused: DrawingPart[] = [];
   private _stored = print(EMPTY);
   private _open = new Set<LookListFold>(['fill']);
   private readonly _shell = new FrameShell(this);
@@ -267,6 +269,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
     if (s?.id === this._base?.id && s?.updated_at === this._base?.updated_at) return;
     this._closeUndoMessage();
     this._base = s;
+    this._refused = refusedDrawings(s);
     this._work = s ? { name: typeof s.name === 'string' ? s.name.slice(0, NAME_MAX_CHARS) : '', config: applySaved(EMPTY.config, s) } : EMPTY;
     this._stored = print(this._work);
     this._past = [];
@@ -396,6 +399,7 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
     }
     this._saving = false;
     this._base = slider;
+    this._refused = refusedDrawings(slider);
     this._stored = print({ ...sent, name });
     if (copy) this._nameCopy(name, oldNames);
     // the question was about these changes
@@ -493,12 +497,20 @@ export class MagicCardSliderBuilder extends LitElement implements SliderBuilderE
   private _notices(): TemplateResult {
     const own = Object.values(this._work.config.drawings ?? {}).some((d) => d.colour !== 'slider');
     const p = this._problem;
+    const refused = this._refused.filter((part) => !this._work.config.drawings?.[part]);
     return html`<div class="notices">
       ${this._nameMissing ? html`<div id="sb-name-error">${notice({ tone: 'error', text: t('slider-builder.slider-builder.needs-a-name') })}</div>` : nothing}
       ${p
         ? html`<div data-role="problem">
             ${notice({ tone: 'error', text: p.text })}
             ${p.copy ? html`<button type="button" class="btn btn-secondary btn-sm as-copy" data-role="copy" @click=${() => void this._save(true)}>${t('slider-builder.slider-builder.save-as-a-copy')}</button>` : nothing}
+          </div>`
+        : nothing}
+      ${refused.length
+        ? html`<div data-role="refused">
+            ${refused.map((part) =>
+              notice({ tone: 'warn', text: [DRAWING_NAMES[part](), `${look('look-editor.own-drawings.this-drawing-cannot-be-shown')} ${t('slider-builder.slider-builder.saving-removes-this-drawing')}`] }),
+            )}
           </div>`
         : nothing}
       ${this._leftOut.length

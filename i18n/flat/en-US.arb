@@ -46397,6 +46397,13 @@
     "x-max-length": 20,
     "x-source-hash": "23e39291"
   },
+  "slider-builder.slider-builder.saving-removes-this-drawing": "Saving removes this drawing from the slider.",
+  "@slider-builder.slider-builder.saving-removes-this-drawing": {
+    "description": "Second sentence of a warning about a stored drawing that can no longer be used, after \"This drawing cannot be shown, so the slider uses its normal part.\" The user can keep the stored drawing by closing without saving. Max 85 characters.",
+    "source_text": "Saving removes this drawing from the slider.",
+    "x-max-length": 85,
+    "x-source-hash": "6872e8ad"
+  },
   "slider-builder.slider-builder.slider": "Slider",
   "@slider-builder.slider-builder.slider": {
     "description": "Name of the thing being edited, shown in the title of the settings panel. Max 25 characters.",
@@ -57206,6 +57213,13 @@
     "source_text": "This file is compressed. Magic Card reads only plain JSON or YAML; unpack it first.",
     "x-max-length": 110,
     "x-source-hash": "77e1407c"
+  },
+  "transfer.library-view.a-drawing-can-no-longer-be-used": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the slider builder first.",
+  "@transfer.library-view.a-drawing-can-no-longer-be-used": {
+    "description": "Error when a saved slider is renamed or duplicated while one of its own SVG drawings breaks a limit that was added later. Max 140 characters.",
+    "source_text": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the slider builder first.",
+    "x-max-length": 140,
+    "x-source-hash": "c205be50"
   },
   "transfer.library-view.added-n-to-this-card": "Added {n} to this card.",
   "@transfer.library-view.added-n-to-this-card": {

@@ -345,6 +345,11 @@
     "note": "Text of the Save button while the slider is being stored.",
     "max": 20
   },
+  "slider-builder.slider-builder.saving-removes-this-drawing": {
+    "text": "Saving removes this drawing from the slider.",
+    "note": "Second sentence of a warning about a stored drawing that can no longer be used, after \"This drawing cannot be shown, so the slider uses its normal part.\" The user can keep the stored drawing by closing without saving.",
+    "max": 85
+  },
   "slider-builder.slider-builder.slider": {
     "text": "Slider",
     "note": "Name of the thing being edited, shown in the title of the settings panel.",

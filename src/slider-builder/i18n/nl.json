@@ -255,6 +255,10 @@
     "text": "Opslaan…",
     "hash": "23e39291"
   },
+  "slider-builder.slider-builder.saving-removes-this-drawing": {
+    "text": "Bij opslaan wordt deze tekening uit de schuifregelaar verwijderd.",
+    "hash": "6872e8ad"
+  },
   "slider-builder.slider-builder.slider": {
     "text": "Schuifregelaar",
     "hash": "14f34284"

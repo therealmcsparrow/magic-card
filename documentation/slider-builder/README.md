@@ -30,6 +30,8 @@ The track, the fill and the handle can each be an SVG drawing.
 
 Text in an SVG has to be converted to paths first. All drawings of one slider together can be 32 KiB. See [Drawings](../modules/controls/slider.md#drawings) for how a card shows them.
 
+A saved slider can have a drawing that is no longer allowed. The builder then opens the slider without that drawing and shows a warning that names it. Saving removes the drawing from the slider. To keep it, close without saving. The warning goes away when you add another drawing in its place or save.
+
 ## Pick a saved slider on a card
 
 1.  Open a slider module in the card editor and go to **Look** in the General tab.

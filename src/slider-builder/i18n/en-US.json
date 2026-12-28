@@ -255,6 +255,10 @@
     "text": "Saving…",
     "hash": "23e39291"
   },
+  "slider-builder.slider-builder.saving-removes-this-drawing": {
+    "text": "Saving removes this drawing from the slider.",
+    "hash": "6872e8ad"
+  },
   "slider-builder.slider-builder.slider": {
     "text": "Slider",
     "hash": "14f34284"
