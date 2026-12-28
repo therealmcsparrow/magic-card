@@ -525,7 +525,7 @@ ${this._showSyncDialog ? this._renderSyncDialog() : nothing}`;
     editorSystem,
     // compact: Lit keeps a template's whitespace in the bundle
     css`
-:host { display: block; }
+:host { display: block; position: relative; }
 .loading { min-height: 240px; }
 .mc-sync-dialog { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; box-sizing: border-box; width: auto; height: auto; max-width: none; max-height: none; margin: 0; border: 0; padding: 16px; overflow: hidden; color: inherit; background: rgba(0, 0, 0, 0.4); overscroll-behavior: contain; }
 .mc-sync-dialog:not([open]) { display: none; }
