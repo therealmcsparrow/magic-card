@@ -298,11 +298,12 @@ function add(shape: Shape, points: number[], length: number, room = 0, knot = -1
  * the size many times over, so an arc is measured closely only where it cannot: the angle within one turn, no radius below 1 / HUGE and
  * no end point beyond HUGE, the larger radius at most ORDINARY times the smaller one, half the chord at least SHORT of the radii, and
  * the end points no further from the origin than DISTANT times the smaller radius for each radius in half the chord. An arc that takes
- * the long way round on a chord over STRETCHED times its radii bulges by what a browser rounds, so its end points stay within ORDINARY
- * times instead. SPARE covers what rounding moves there. From a radius of 1 a browser may also put the points of an arc on whole
- * numbers, which moves each side at most WHOLE and makes the arc at most 10 times WHOLE longer.
+ * the long way round on a chord over STRETCHED times its radii bulges by what a browser rounds, so its end points stay within NEARBY
+ * times instead. SPARE covers what rounding moves there, to a thousandth of the size of the arc. From a radius of 1 a browser may also
+ * put the points of an arc on whole numbers, which moves each side at most WHOLE and makes the arc at most 10 times WHOLE longer.
  */
-const ORDINARY = 512;
+const ORDINARY = 4096;
+const NEARBY = 512;
 const DISTANT = 8192;
 const STRETCHED = 1.5;
 const HUGE = 2 ** 32;
@@ -359,7 +360,8 @@ function pathShape(d: string, spreads?: Spread[]): Shape {
       startY = nextY;
       command = relative ? 'l' : 'L';
     } else if (kind === 'a') {
-      let chord = hypot(nextX - x, nextY - y);
+      // in 32 bits the end points may lie a step further apart than they are written, and an arc grows with that
+      let chord = hypot(nextX - x, nextY - y) + 2 ** -22 * (Math.abs(x) + Math.abs(y) + Math.abs(nextX) + Math.abs(nextY));
       let rx = Math.abs(a[0]);
       let ry = Math.abs(a[1]);
       let small = Math.min(rx, ry);
@@ -389,11 +391,10 @@ function pathShape(d: string, spreads?: Spread[]): Shape {
         const [s, c] = turn(a[2]);
         // half the chord measured in radii; from 1 the radii grow with it, and the arc is half an ellipse on the chord
         const half = hypot((c * hx + s * hy) / rx, (c * hy - s * hx) / ry);
-        const most = ORDINARY * small;
         const far = Math.max(Math.abs(x), Math.abs(y), Math.abs(nextX), Math.abs(nextY));
         const out = rough / 2;
-        const furthest = (long && half > STRETCHED ? most : DISTANT * small) * half;
-        if (!spreads && Math.abs(a[2]) <= 360 && small * HUGE >= 1 && far <= HUGE && big <= most && half >= SHORT && far <= furthest) {
+        const furthest = (long && half > STRETCHED ? NEARBY : DISTANT) * small * half;
+        if (!spreads && Math.abs(a[2]) <= 360 && small * HUGE >= 1 && far <= HUGE && big <= ORDINARY * small && half >= SHORT && far <= furthest) {
           // a short arc stays in the ellipse on its chord, a long one within twice its own ellipse from the middle of the chord
           const reach = (long ? Math.max(2, half) : half) * SPARE;
           const lip = small * Math.max(1, half) * SPARE < 1 ? 0 : WHOLE;
