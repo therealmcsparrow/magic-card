@@ -521,6 +521,11 @@
     "note": "Name of the settings drawer and of the bar button that opens it on a narrow screen.",
     "max": 16
   },
+  "image-animator.mc-image-animator.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines. You can still save it.",
+    "note": "Warning when an SVG image is opened from a file or saved. The image is accepted, but its lines and filled outlines are so long that drawing it can take seconds. It informs and never blocks saving.",
+    "max": 160
+  },
   "image-animator.mc-image-animator.the-saved-animation-of-this-image-is-not": {
     "text": "The saved animation of this image is not valid, so the image cannot be animated here.",
     "note": "Error in the image animator when the animation stored with the image fails its checks.",

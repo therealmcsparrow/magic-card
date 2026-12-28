@@ -6,7 +6,8 @@ import type { ImageDrawLimit } from '../contracts/image-draw-limit';
  * masks and clip paths, and shapes drawn far larger than the image. A value the browser ignores is ignored here too.
  * Magic Card Utils image_limits.py does the same sums in the same order and must refuse the same images, so a change
  * here is a change there. What is not known costs the most it can: NaN stands for a scale that is lost, and an image
- * whose work is NaN is refused.
+ * whose work is NaN is refused. An image that is accepted can still take seconds to draw: that is estimated only here,
+ * gives a warning and refuses nothing.
  */
 
 /** The most work of an image that may be saved. One unit is about a millisecond of drawing on a desktop computer. */
@@ -58,6 +59,14 @@ const MAX_DASH = 33554400;
 const MAX_FONT = 10000;
 const ZERO = 1e-45;
 const PI = 3.141592653589793;
+/**
+ * A solid drawing takes about two seconds from this many times the longer side of the image: the lines that are drawn,
+ * SLOW_FILL of the outlines that are filled, and the outlines in the masks and clip paths. One line crosses itself more often
+ * the longer it is, and costs twice as much at SLOW_ONE times the longer side. No more of a segment counts than fits in the image.
+ */
+const SLOW = 15000;
+const SLOW_ONE = 30000;
+const SLOW_FILL = 0.5;
 
 /** The last number names the shape of a cubic curve, and is -1 for any other segment. */
 type Box = [x0: number, y0: number, x1: number, y1: number, knot: number];
@@ -71,8 +80,8 @@ interface Shape {
 }
 /** What an element covers; the last number is 1 when that is not known. */
 type Bounds = [x0: number, y0: number, x1: number, y1: number, unknown: number];
-/** Work, drawn length, dashes, dashes by width, dashes of strokes that do not scale, and work by area. */
-type Work = [number, number, number, number, number, number];
+/** Work, drawn length, dashes, dashes by width, dashes of strokes that do not scale, work by area, and segments. */
+type Work = [number, number, number, number, number, number, number];
 interface Use {
   kind: string;
   id: string;
@@ -117,6 +126,9 @@ interface State {
   /** Dashes in one unit of length. */
   dash: number;
   painted: boolean;
+  /** It has a line and a fill of its own, whatever a binding or an animation could add. */
+  inked: boolean;
+  filled: boolean;
   visible: boolean;
   /** Strokes keep their width whatever the scale. */
   still: boolean;
@@ -565,30 +577,33 @@ function targetsOf(animation: unknown): Set<string> {
 }
 
 /**
- * The work of the dashes and of the masks and clip paths in a cleaned tree, and whether shapes are too large. With an
- * animation parts may move, grow and get a stroke.
+ * The work of the dashes and of the masks and clip paths in a cleaned tree, whether shapes are too large, and how much
+ * there is to draw of solid lines, fills, masks and clip paths. With an animation parts may move, grow and get a stroke.
  */
-export function drawWork(root: Element, animation?: unknown): { dashes: number; masks: number; large: boolean } {
+export function drawWork(root: Element, animation?: unknown): { dashes: number; masks: number; large: boolean; slow: number } {
   const animated = !!animation;
   const targets = targetsOf(animation);
   const box = plain(root.getAttribute('viewBox'));
   // an image can be shown stretched, cropped or at its own size, so the shortest side may fill the screen
-  const whole = Math.min(box[2] ?? 1, box[3] ?? 1, PIXELS);
+  const [w, h] = [box[2] ?? 1, box[3] ?? 1];
+  const whole = Math.min(w, h, PIXELS);
+  const longer = Math.max(w, h);
   const scopes = new Map<string, Scope>();
   const scopeOf = (kind: string): Scope => ({
-    kind, own: [0, 0, 0, 0, 0, 0], uses: [], fitted: false, region: [false, 1], boxes: [], shapes: 0, sure: 0, straight: false,
+    kind, own: [0, 0, 0, 0, 0, 0, 0], uses: [], fitted: false, region: [false, 1], boxes: [], shapes: 0, sure: 0, straight: false,
     moving: new Set(), moved: 0, apart: 0,
   });
   const page = scopeOf('page');
   let largest = 0;
   let larger = 0;
+  let slow = 0;
   const viewOf = (w: number, h: number): State['view'] => [w, h, hypot(w, h) / hypot(1, 1)];
 
   /** Counts an element and adds what it covers to `outer`. */
   const visit = (el: Element, parent: State, outer: Bounds): void => {
     const name = el.localName;
     const get = (attribute: string): string | null => el.getAttribute(attribute);
-    let { scope, matrix, uneven, view, font, width, miter, dash, painted, visible, used, moving } = parent;
+    let { scope, matrix, uneven, view, font, width, miter, dash, painted, inked, filled, visible, used, moving } = parent;
     const id = get('id');
     if (NO_CONTENT.has(name)) scope = undefined;
     else if (name === 'mask' || name === 'clipPath') {
@@ -644,7 +659,11 @@ export function drawWork(root: Element, animation?: unknown): { dashes: number; 
       dash = period < ZERO ? 0 : parts.length / 2 / period;
     }
     // a binding or an animation can set the stroke of anything with an id
-    painted = !!id || (get('stroke') === null ? painted : !NONE_RE.test(get('stroke')!));
+    const ink = get('stroke');
+    if (ink !== null) inked = !NONE_RE.test(ink);
+    painted = !!id || (ink === null ? painted : inked);
+    const fill = get('fill');
+    if (fill !== null) filled = !/^none$/i.test(fill);
     const shown = get('visibility')?.toLowerCase() ?? '';
     if (/^(visible|initial|hidden|collapse)$/.test(shown)) visible = /^[vi]/.test(shown);
     const effect = get('vector-effect')?.toLowerCase();
@@ -679,6 +698,12 @@ export function drawWork(root: Element, animation?: unknown): { dashes: number; 
           const size = (straight ? atMost(side, 1) : side) + wide;
           if (!(size <= largest)) largest = size;
           if (!(size <= 1)) larger += size - 1 + (straight && side > 1 ? atMost(wide, 1) * (side - 1) : 0);
+          if (visible) {
+            // no more of a segment is drawn than fits in the image
+            const seen = Math.min(shape.length * scale, shape.segments * (w + h)) / longer;
+            if (inked && width > 0) slow += seen * (1 + seen / SLOW_ONE);
+            if (filled && shape.segments > 1) slow += SLOW_FILL * seen;
+          }
         }
         if (used) {
           // the corners of a stroke reach this far; a stroke that does not scale has no size in these units
@@ -689,6 +714,7 @@ export function drawWork(root: Element, animation?: unknown): { dashes: number; 
         if (scope !== page) {
           work[0] += SHAPE + (animated ? GROWN_SEGMENT : SEGMENT) * shape.segments;
           work[1] += (shape.length * scale) / whole;
+          work[6] += shape.segments;
           if (scope.kind === 'clipPath') {
             scope.straight = !scope.shapes && isStraight(matrix) && plainRect(el, shape);
             scope.shapes++;
@@ -714,7 +740,7 @@ export function drawWork(root: Element, animation?: unknown): { dashes: number; 
         }
       }
     }
-    for (let c = el.firstElementChild; c; c = c.nextElementSibling) visit(c, { scope, matrix, uneven, view, font, width, miter, dash, painted, visible, still, used, moving }, bounds);
+    for (let c = el.firstElementChild; c; c = c.nextElementSibling) visit(c, { scope, matrix, uneven, view, font, width, miter, dash, painted, inked, filled, visible, still, used, moving }, bounds);
     if (!used) return;
     const wide = Math.max(0, bounds[2] - bounds[0]);
     const high = Math.max(0, bounds[3] - bounds[1]);
@@ -732,15 +758,17 @@ export function drawWork(root: Element, animation?: unknown): { dashes: number; 
     if (scope) outer[4] = Math.max(outer[4], bounds[4]);
   };
   const none: Bounds = [FAR, FAR, -FAR, -FAR, 0];
-  const [w, h] = [box[2] ?? 1, box[3] ?? 1];
-  visit(root, { scope: page, matrix: SAME, uneven: ratio(w * w + h * h, w * h), view: viewOf(w, h), font: 16, width: 1, miter: 4, dash: 0, painted: animated, visible: true, still: false, used: false, moving: false }, none);
+  visit(root, { scope: page, matrix: SAME, uneven: ratio(w * w + h * h, w * h), view: viewOf(w, h), font: 16, width: 1, miter: 4, dash: 0, painted: animated, inked: false, filled: true, visible: true, still: false, used: false, moving: false }, none);
 
   const checks = { left: MAX_CHECKS };
   let joins = 0;
+  // no more of a segment is drawn than fits in the image
+  const room = (w + h) / whole;
+  let masked = 0;
   const totalOf = (scope: Scope, deep: number): Work => {
     if (scope.total) return scope.total;
     const sum: Work = [...scope.own];
-    if (scope.busy || deep > MAX_REFERENCES_DEEP) return [NaN, 0, 0, 0, 0, 0];
+    if (scope.busy || deep > MAX_REFERENCES_DEEP) return [NaN, 0, 0, 0, 0, 0, 0];
     scope.busy = true;
     if (scope.kind === 'clipPath' && scope.shapes > 1 && scope.sure <= JOINED_SHAPES) joins += joining(scope, checks);
     for (const use of scope.uses) {
@@ -760,6 +788,8 @@ export function drawWork(root: Element, animation?: unknown): { dashes: number; 
       sum[3] += inner[3] * scale;
       sum[4] += inner[4] * scale;
       sum[5] += (most * (scope === page && !animated ? atMost(SPREAD * covered, 1) : 1) + inner[5]) * (use.kind === 'mask' ? use.layer : 1);
+      sum[6] += inner[6];
+      if (scope === page) masked += Math.min(inner[1] * scale, inner[6] * room);
     }
     scope.busy = false;
     scope.total = sum;
@@ -767,16 +797,31 @@ export function drawWork(root: Element, animation?: unknown): { dashes: number; 
   };
   const all = [...totalOf(page, 0)];
   // a browser also follows the references of what nothing uses
-  for (const scope of scopes.values()) if (!scope.total) totalOf(scope, 0).forEach((x, i) => (all[i] += x));
+  for (const scope of scopes.values()) {
+    if (scope.total) continue;
+    const rest = totalOf(scope, 0);
+    rest.forEach((x, i) => (all[i] += x));
+    masked += Math.min(rest[1], rest[6] * room);
+  }
   const grown = animated ? GROWN : 1;
   const count = all[2] + all[4] * grown;
   const wider = (all[3] * grown) / 1000 + (animated ? DASH_WIDE * all[2] : 0);
-  return { dashes: DASH * count + atMost(wider, DASH_WIDE * count), masks: all[0] + all[5] + LENGTH * all[1] + joins, large: !(largest <= MAX_LARGER && larger <= MAX_LARGER_SUM) };
+  return {
+    dashes: DASH * count + atMost(wider, DASH_WIDE * count),
+    masks: all[0] + all[5] + LENGTH * all[1] + joins,
+    large: !(largest <= MAX_LARGER && larger <= MAX_LARGER_SUM),
+    slow: slow + (masked * whole) / longer,
+  };
+}
+
+/** What makes an image too heavy to save, and whether an image that can be saved may take seconds to draw. */
+export function drawCheck(root: Element, animation?: unknown): { limit: ImageDrawLimit | undefined; slow: boolean } {
+  const { dashes, masks, large, slow } = drawWork(root, animation);
+  const limit = dashes + masks <= MAX_WORK ? (large ? 'drawn_too_large' : undefined) : dashes > masks ? 'too_many_dashes' : 'masks_too_heavy';
+  return { limit, slow: !limit && slow > SLOW };
 }
 
 /** What makes an image too heavy to save, or undefined when it draws in time. */
 export function drawLimit(root: Element, animation?: unknown): ImageDrawLimit | undefined {
-  const { dashes, masks, large } = drawWork(root, animation);
-  if (dashes + masks <= MAX_WORK) return large ? 'drawn_too_large' : undefined;
-  return dashes > masks ? 'too_many_dashes' : 'masks_too_heavy';
+  return drawCheck(root, animation).limit;
 }

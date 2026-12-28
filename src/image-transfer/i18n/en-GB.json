@@ -112,6 +112,11 @@
       "max": "The most connections an image keeps."
     }
   },
+  "image-transfer.reader.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines. You can still import it.",
+    "note": "Import note for an SVG image, shown after the name of the image and a colon. The image is imported, but its lines and filled outlines are so long that drawing it can take seconds. It informs and never blocks the import.",
+    "max": 160
+  },
   "image-transfer.reader.the-image-could-not-be-read": {
     "text": "The image could not be read.",
     "note": "Error in the import report for an image entry that has no readable drawing. It tells the user that image could not be imported.",

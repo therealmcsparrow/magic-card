@@ -80,6 +80,9 @@ export function readImage(api: Pick<SvgImageApi, 'sanitizeImage'>, kit: ImageTra
     notes.push(kit.removedNote(index, count, attr ? kit.attributeWhat(attr) : kit.elementWhat(el)));
   }
 
+  // imported all the same
+  if (s.slow) notes.push(kit.note('slow_to_draw', index, 'data.svg', t('image-transfer.reader.slow-to-draw')));
+
   const out: ImageData = { svg: s.markup, view_box: s.viewBox };
   if (data.bindings !== undefined) {
     const list = bindingsOf(kit, index, data.bindings, new Set(s.ids), notes);

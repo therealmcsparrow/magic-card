@@ -379,6 +379,10 @@
     "text": "Settings",
     "hash": "74a883a0"
   },
+  "image-animator.mc-image-animator.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines. You can still save it.",
+    "hash": "297aa286"
+  },
   "image-animator.mc-image-animator.the-saved-animation-of-this-image-is-not": {
     "text": "The saved animation of this image is not valid, so the image cannot be animated here.",
     "hash": "f59f0a7f"

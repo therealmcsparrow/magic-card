@@ -1,7 +1,7 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import { IMAGE_SVG_INTAKE } from '../contracts/svg-intake';
 import { readFile } from '../svg-io/intake';
-import { button } from '../ui-kit/templates';
+import { button, notice } from '../ui-kit/templates';
 import { t } from './i18n';
 import type { Doc } from '../svg-editor/model';
 import type { ImageExt } from './chunk';
@@ -17,6 +17,8 @@ export interface Imported {
   kept: boolean;
   /** A file that gave nothing to draw: the reason, with no Continue. */
   error?: string;
+  /** The drawing may take seconds to draw: a warning, and the file is used all the same. */
+  slow?: boolean;
 }
 
 /** Plain words for the parts the sanitiser listed (`element` or `element@attribute`). */
@@ -29,8 +31,8 @@ export function removedKinds(stripped: readonly string[]): string[] {
   return [...kinds];
 }
 
-export function summary(name: string | undefined, stripped: readonly string[], doc: Doc): Imported {
-  return { name, kinds: removedKinds(stripped), kept: doc.shapes.some((s) => s.look?.part) };
+export function summary(name: string | undefined, stripped: readonly string[], doc: Doc, slow?: boolean): Imported {
+  return { name, kinds: removedKinds(stripped), kept: doc.shapes.some((s) => s.look?.part), slow };
 }
 
 /** Reads a chosen file after the type and size checks: the text, or the reason it is refused. */
@@ -68,6 +70,7 @@ export function importWin(x: ImageExt): TemplateResult {
     <div class="dlg">
       ${i.error ? html`<p role="alert">${i.error}</p>` : html`<p>${i.kinds.length ? t('image-editor.importer.removed-list', { list: i.kinds.join(', ') }) : t('image-editor.importer.nothing-was-removed')}</p>`}
       ${i.kept ? html`<p class="help">${t('image-editor.importer.some-parts-cannot-be-edited-such-as')}</p>` : nothing}
+      ${i.slow && !i.error ? notice({ tone: 'warn', text: t('image-editor.library.slow-to-draw') }) : nothing}
     </div>
     <div slot="footer" class="foot">
       ${i.error ? html`${button({ label: t('image-editor.importer.close'), variant: 'text', size: 'md', onClick: done })}${button({ label: t('image-editor.importer.choose-another-file'), variant: 'primary', size: 'md', onClick: more })}` : button({ label: t('image-editor.importer.continue'), variant: 'primary', size: 'md', onClick: done })}

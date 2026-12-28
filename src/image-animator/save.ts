@@ -22,8 +22,8 @@ export interface SaveInput {
   isNew?: boolean;
 }
 
-/** `id` is the library id the image was saved under. */
-export type Saved = { ok: true; id: string; summary: ImageSummary } | Failed;
+/** `id` is the library id the image was saved under; `slow` says that the saved image may take seconds to draw. */
+export type Saved = { ok: true; id: string; summary: ImageSummary; slow?: boolean } | Failed;
 
 const hasClips = (a: unknown): boolean => {
   const clips = (a as { clips?: unknown } | null | undefined)?.clips;
@@ -69,7 +69,7 @@ export async function saveAnimation(hass: LibraryHass, input: SaveInput): Promis
       ? await saveNewImage(hass, image, { taken, createOnly: fresh.createOnly })
       : (await hass.callWS<{ image: ImageSummary }>({ type: IMAGE_CMD.save, image, ...(input.baseUpdatedAt ? { base_updated_at: input.baseUpdatedAt } : {}) })).image;
     tools.api.invalidate([summary.id ?? id]);
-    return { ok: true, id: summary.id ?? id, summary };
+    return { ok: true, id: summary.id ?? id, summary, slow: clean.slow };
   } catch (err) {
     return { ok: false, reason: (err as { code?: unknown } | null)?.code === 'conflict' ? 'conflict' : (refusedDrawLimit(err) ?? 'failed') };
   }

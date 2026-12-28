@@ -63,6 +63,10 @@
     "text": "{max, plural, one {Only the first # connection was kept.} other {Only the first # connections were kept.}}",
     "hash": "3c8c85e8"
   },
+  "image-transfer.reader.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines. You can still import it.",
+    "hash": "31e04c17"
+  },
   "image-transfer.reader.the-image-could-not-be-read": {
     "text": "The image could not be read.",
     "hash": "da2bff33"

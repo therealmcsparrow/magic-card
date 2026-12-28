@@ -24997,6 +24997,12 @@
     "x-max-length": 16,
     "x-source-hash": "74a883a0"
   },
+  "image-animator.mc-image-animator.slow-to-draw": "This image may be slow to draw, because it has very many long lines or outlines. You can still save it.",
+  "@image-animator.mc-image-animator.slow-to-draw": {
+    "description": "Warning when an SVG image is opened from a file or saved. The image is accepted, but its lines and filled outlines are so long that drawing it can take seconds. It informs and never blocks saving. Max 160 characters.",
+    "x-max-length": 160,
+    "x-source-hash": "297aa286"
+  },
   "image-animator.mc-image-animator.the-saved-animation-of-this-image-is-not": "The saved animation of this image is not valid, so the image cannot be animated here.",
   "@image-animator.mc-image-animator.the-saved-animation-of-this-image-is-not": {
     "description": "Error in the image animator when the animation stored with the image fails its checks. Max 123 characters.",
@@ -25658,6 +25664,18 @@
     "description": "Error when an SVG image is saved, opened or imported. Masks and clip paths are SVG elements that hide parts of a shape; this image has so many that drawing it would make the browser hang. Nothing is saved. Max 150 characters.",
     "x-max-length": 150,
     "x-source-hash": "4f4ef2d5"
+  },
+  "image-editor.library.saved-slow-to-draw": "Saved. This image may be slow to draw, because it has very many long lines or outlines.",
+  "@image-editor.library.saved-slow-to-draw": {
+    "description": "Warning shown right after an SVG image was saved. The image is in the library, but its lines and filled outlines are so long that drawing it can take seconds. Max 140 characters.",
+    "x-max-length": 140,
+    "x-source-hash": "16a46946"
+  },
+  "image-editor.library.slow-to-draw": "This image may be slow to draw, because it has very many long lines or outlines. You can still save it.",
+  "@image-editor.library.slow-to-draw": {
+    "description": "Warning when an SVG image is saved, opened or imported. The image is accepted, but its lines and filled outlines are so long that drawing it can take seconds. It informs and never blocks saving. Max 160 characters.",
+    "x-max-length": 160,
+    "x-source-hash": "297aa286"
   },
   "image-editor.library.too-many-dashes": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
   "@image-editor.library.too-many-dashes": {
@@ -27362,6 +27380,12 @@
       "one",
       "other"
     ]
+  },
+  "image-transfer.reader.slow-to-draw": "This image may be slow to draw, because it has very many long lines or outlines. You can still import it.",
+  "@image-transfer.reader.slow-to-draw": {
+    "description": "Import note for an SVG image, shown after the name of the image and a colon. The image is imported, but its lines and filled outlines are so long that drawing it can take seconds. It informs and never blocks the import. Max 160 characters.",
+    "x-max-length": 160,
+    "x-source-hash": "31e04c17"
   },
   "image-transfer.reader.the-image-could-not-be-read": "The image could not be read.",
   "@image-transfer.reader.the-image-could-not-be-read": {

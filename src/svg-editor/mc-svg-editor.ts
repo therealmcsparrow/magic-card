@@ -97,6 +97,8 @@ export interface Out {
   bytes: number;
   error?: 'empty' | 'invalid' | 'over';
   message?: string;
+  /** The drawing can be saved, and may take seconds to draw. */
+  slow?: boolean;
   points: number;
   viewBox: string;
 }

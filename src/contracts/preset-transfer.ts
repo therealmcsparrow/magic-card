@@ -355,7 +355,8 @@ export type TransferNoteCode =
   | 'local_path'
   | 'missing_step_ref'
   | 'not_stored'
-  | 'over_cap';
+  | 'over_cap'
+  | 'slow_to_draw';
 
 export interface TransferNote {
   code: TransferNoteCode;

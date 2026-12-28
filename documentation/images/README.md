@@ -22,6 +22,7 @@ Library images need two parts:
 - An image can be up to 1 MiB with Magic Card Utils 2026.11.02 or newer, and 256 KiB with an older version.
 - The library has no limit on the number of images. The editor warns when the library passes 50 MiB.
 - An image that could freeze your dashboard is refused when you save, open or import it. See [Images that are too heavy to draw](#images-that-are-too-heavy-to-draw).
+- An image that may take seconds to draw gives a warning, and you can still save it. See [Images that may be slow to draw](#images-that-may-be-slow-to-draw).
 
 The editor shows a size meter while you draw. See [The size meter](editor.md#the-size-meter).
 
@@ -40,7 +41,25 @@ Magic Card counts the most work an image can give, because it does not know wher
 
 An image that is already in your library stays there and your cards keep showing it, even when it is over the limit. When you save it again, also under a new name, the editor says why it is refused. You can still export it.
 
-The limit does not cover everything that is slow to draw. A solid line or filled shape that crosses itself thousands of times can also take seconds, and so can thousands of shapes that fill the image.
+## Images that may be slow to draw
+
+The limit does not cover everything that is slow to draw. Solid lines and filled shapes can also take seconds when there are very many of them and they are long: one line that crosses the image thousands of times, thousands of curves that each span the image, or a clip path of thousands of large shapes. Magic Card does not refuse such an image. It shows a warning:
+
+**This image may be slow to draw, because it has very many long lines or outlines. You can still save it.**
+
+You see the warning in these places:
+
+- **The image editor.** In the summary after you open, paste or import an SVG file, in the window of a first save, and in a note after each save.
+- **The image animator.** With the other warnings, after you open a file and after you save.
+- **The Images tab of the Magic Card Utils panel.** In the list of notes when you import images, once for each slow image.
+
+The warning never blocks anything. You can save, import and use the image, and Magic Card Utils stores it. An image that is refused shows the reason for the refusal and not this warning. An image that is already in your library gives the warning the next time you save it.
+
+The warning is an estimate. Magic Card adds up the length of every line and outline that is drawn, in times the longer side of the image. Lines count in full, and so do the outlines in masks and clip paths. Filled outlines count for half. One very long line counts for more, because it crosses itself more often. A line or outline that reaches far outside the image counts only for the part that fits in it. The warning starts at about 15,000: for example 10,000 curved lines that each cross the image one and a half times, or one line of 11,000 times the longer side. Ordinary drawings, traced artwork, maps and floor plans stay far below that.
+
+The estimate can be wrong in both directions. Lines of a pixel or thinner draw quickly on a fast computer and still count in full, because they are slower on a wall tablet and when the image is shown larger. A shape that crosses itself thousands of times and is filled with the even-odd rule can take seconds without a warning.
+
+To make an image lighter, use fewer or shorter lines, or simplify the paths in the program that made the file.
 
 ## Who can do what
 

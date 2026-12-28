@@ -331,6 +331,14 @@
     "text": "Het tekenen van de maskers en clippaden duurt te lang en kan je dashboard laten vastlopen. Gebruik er minder of maak ze eenvoudiger.",
     "hash": "4f4ef2d5"
   },
+  "image-editor.library.saved-slow-to-draw": {
+    "text": "Opgeslagen. Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten.",
+    "hash": "16a46946"
+  },
+  "image-editor.library.slow-to-draw": {
+    "text": "Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten. Je kunt de afbeelding nog steeds opslaan.",
+    "hash": "297aa286"
+  },
   "image-editor.library.too-many-dashes": {
     "text": "De stippellijnen hebben te veel streepjes en kunnen je dashboard laten vastlopen. Maak de streepjes langer of de lijnen korter.",
     "hash": "6c81cfa7"

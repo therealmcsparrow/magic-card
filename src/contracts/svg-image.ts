@@ -6,11 +6,11 @@ import type { ImageBinding, SavedImage } from './mcu-library-images';
 import type { SvgCssOption, SvgMorphOption } from './svg-safety';
 import type { SanitisedImageMarkup } from './svg-reader';
 
-/** Contract: library images on cards. Version 1.4.0. A library image is a full drawing saved in Magic Card Utils
+/** Contract: library images on cards. Version 1.5.0. A library image is a full drawing saved in Magic Card Utils
  * (mcu-library 1.2.0, kind `images`). */
 
-export const SVG_IMAGE_CONTRACT = '1.4.0';
-export const SVG_IMAGE_CONTRACT_REVISION = 11;
+export const SVG_IMAGE_CONTRACT = '1.5.0';
+export const SVG_IMAGE_CONTRACT_REVISION = 12;
 
 export const IMAGE_REF_PREFIX = 'mcu-image:';
 export const IMAGE_REF_RE = /^mcu-image:([a-z0-9][a-z0-9_-]{0,63})$/;
@@ -96,7 +96,10 @@ export const MAX_IMAGE_OVERLAYS = 32;
 export interface SanitizeOptions extends SvgCssOption, SvgMorphOption {
   /** A .svg file the user opened or imported: a leading prolog may be removed first, and `animation` and `morphIds` are ignored. */
   file?: boolean;
-  /** The drawing is about to be saved or imported: one that would freeze the page is refused. Never set to draw a stored image. */
+  /**
+   * The drawing is about to be saved or imported: one that would freeze the page is refused, and one that may take
+   * seconds to draw is marked `slow`. Never set to draw a stored image.
+   */
   save?: boolean;
 }
 
@@ -114,6 +117,8 @@ export interface SanitizedImage {
   error?: 'too_large' | 'unsafe_markup' | 'not_svg' | 'too_complex' | 'empty' | 'bad_viewbox' | ImageDrawLimit;
   /** UTF-8 size of the input, for the message. */
   bytes: number;
+  /** With `save`: the drawing may take seconds to draw. A warning only: the drawing is not refused, and never has an error. */
+  slow?: true;
 }
 
 export interface ImagePoint {

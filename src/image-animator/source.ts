@@ -43,6 +43,8 @@ export interface Opened {
   maxBytes: number;
   /** An upload that is not in the library yet; the first save adds it. */
   isNew?: boolean;
+  /** The image may take seconds to draw: a warning, and it can be saved all the same. Known for an upload and after a save. */
+  slow?: boolean;
 }
 
 export interface Caps {
@@ -135,7 +137,7 @@ async function openUpload(hass: LibraryHass, file: File): Promise<Opened | Faile
   if (clean.error) return { ok: false, reason: reasonOf(clean.error) };
   if (recordBytes(clean.markup, undefined, undefined) > caps.maxBytes) return { ok: false, reason: 'too_large' };
   const name = file.name.replace(/\.svg$/i, '').replace(/[-_]+/g, ' ').trim().slice(0, 64) || t('image-animator.source.image');
-  return { ok: true, id: freeId(name, caps.ids), name, svg: clean.markup, viewBox: clean.viewBox, bindings: [], canSave: true, maxBytes: caps.maxBytes, isNew: true };
+  return { ok: true, id: freeId(name, caps.ids), name, svg: clean.markup, viewBox: clean.viewBox, bindings: [], canSave: true, maxBytes: caps.maxBytes, isNew: true, slow: clean.slow };
 }
 
 /** Opens a library image, or a sanitised upload as a new image that is written to the library on its first save. */

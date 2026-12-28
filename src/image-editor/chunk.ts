@@ -231,7 +231,7 @@ export class ImageExt implements ImageUi {
   /** The import summary window. */
   imp?: Imported;
   /** A file ready to replace a drawing that has content: waits for the answer. */
-  replacing?: { doc: Doc; stripped: string[]; name: string };
+  replacing?: { doc: Doc; stripped: string[]; slow?: boolean; name: string };
   private back?: HTMLElement;
   private colours = false;
   /** The text layer whose font field has the Google option chosen before a family is picked. */
@@ -356,7 +356,7 @@ export class ImageExt implements ImageUi {
   private openSvg(text: string, name?: string): Doc | string {
     const r = this.fromFile(text, name?.replace(/\.svg$/i, '') || t('image-editor.chunk.my-image'));
     if (typeof r === 'string') return r;
-    this.next = summary(name, r.stripped, r.doc);
+    this.next = summary(name, r.stripped, r.doc, r.slow);
     return r.doc;
   }
 
@@ -394,14 +394,14 @@ export class ImageExt implements ImageUi {
   }
 
   /** A file's markup through the sanitiser and the reader: the document, or the reason it gave nothing. */
-  private fromFile(text: string, name: string): { doc: Doc; stripped: string[] } | string {
+  private fromFile(text: string, name: string): { doc: Doc; stripped: string[]; slow?: boolean } | string {
     const s = this.api.sanitizeImage(text, { file: true, css: this.css, save: true });
     if (s.error) return this.sanitiseText(s.error);
     const r = readImage(s.markup, s.viewBox, name);
     if (!r.doc.shapes.length) return t('image-editor.chunk.that-file-has-no-shapes-an-image-can-use');
     if (!r.all) return t('image-editor.chunk.that-file-cannot-be-used-as-an-image');
     K.reserveIds([...r.doc.shapes.map((x) => x.id), ...r.doc.groups.map((x) => x.id)]);
-    return { doc: r.doc, stripped: s.stripped };
+    return { doc: r.doc, stripped: s.stripped, slow: s.slow };
   }
 
   /** An imported file replaces the drawing as one undoable step. */
@@ -434,11 +434,11 @@ export class ImageExt implements ImageUi {
     this.restoreFocus();
   }
 
-  private useFile(r: { doc: Doc; stripped: string[] }, name: string): void {
+  private useFile(r: { doc: Doc; stripped: string[]; slow?: boolean }, name: string): void {
     const sh = this.shell;
     sh.apply(r.doc, 'Import SVG file');
     sh.grid = gridFor(r.doc.vb.w, r.doc.vb.h);
-    this.imp = summary(name, r.stripped, r.doc);
+    this.imp = summary(name, r.stripped, r.doc, r.slow);
     sh.showToast(t("image-editor.chunk.imported-name", { name }), { label: t('image-editor.chunk.undo'), run: () => sh.undo() });
     sh.requestUpdate();
     sh.fitView();
@@ -618,7 +618,7 @@ export class ImageExt implements ImageUi {
     if (s.error) return { bytes: s.bytes, error: s.error === 'too_large' ? 'over' : 'invalid', message: s.error, points, viewBox: vb };
     this.kept = m && keepAnimation(this.anim, new Set(s.ids), animateIds(s.markup));
     const bytes = savedBytes(s.markup, this.stored, this.kept);
-    return { svg: s.markup, bytes, error: bytes > this.cap ? 'over' : limit && 'invalid', message: limit, points, viewBox: s.viewBox };
+    return { svg: s.markup, bytes, error: bytes > this.cap ? 'over' : limit && 'invalid', message: limit, slow: s.slow, points, viewBox: s.viewBox };
   }
 
   /** The same change to every selected layer, each judged on its own (locked layers stay as they are). */
@@ -901,11 +901,11 @@ export class ImageExt implements ImageUi {
   }
 
   /** Builds the payload from the committed drawing. */
-  async buildSave(meta: { id: string; name: string }): Promise<{ ok: true; input: SavedImageInput } | { ok: false; reason: 'too_large' | 'full' | 'invalid'; bytes?: number }> {
+  async buildSave(meta: { id: string; name: string }): Promise<{ ok: true; input: SavedImageInput; slow?: boolean } | { ok: false; reason: 'too_large' | 'full' | 'invalid'; bytes?: number }> {
     const out = this.shell.out;
     if (!out.svg) return { ok: false, reason: 'invalid' };
     const r: Built = await buildSave(this.api, out.svg, this.stored, { ...this.meta, ...meta }, this.cap, this.kept);
-    return r.ok ? { ok: true, input: r.input } : { ok: false, reason: r.reason === 'too_large' ? 'too_large' : 'invalid', bytes: r.bytes };
+    return r.ok ? { ok: true, input: r.input, slow: r.slow } : { ok: false, reason: r.reason === 'too_large' ? 'too_large' : 'invalid', bytes: r.bytes };
   }
 
   /** Save under `meta.id`: an existing id with its stored version (conflict check), `copy` a new id and the editor goes on with it. */
@@ -942,6 +942,8 @@ export class ImageExt implements ImageUi {
         sh.showToast(t("image-editor.chunk.saved-name", { name: meta.name }) + this.refNote(), undefined, 6000);
         sh.say(t('image-editor.chunk.saved'));
       }
+      // saved all the same: the note stays until the next edit
+      if (built.slow) sh.note = { tone: 'warn', lines: [t('image-editor.library.saved-slow-to-draw')] };
       this.restoreFocus();
     } catch (e) {
       this.fail(e);

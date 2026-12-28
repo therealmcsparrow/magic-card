@@ -12,13 +12,14 @@ export interface SaveMeta {
   description?: string;
 }
 
-export type Built = { ok: true; input: SavedImageInput; bytes: number } | { ok: false; reason: 'too_large' | 'invalid' | 'empty'; bytes: number };
+export type Built = { ok: true; input: SavedImageInput; bytes: number; slow?: boolean } | { ok: false; reason: 'too_large' | 'invalid' | 'empty'; bytes: number };
 
 /**
  * The save payload: the markup goes through the image sanitiser last (keeping the `<animate>` copies of `animation`'s
  * morphs), the view box comes from its result, the size counts the markup and the compact JSON of the connections
  * (the `bindings` key is left out when there are none) and of the animation, against `cap` (the effective cap of the
  * library), and the thumbnail is the browser's drawing of the sanitised markup (left out when it cannot be made).
+ * `slow` says that the drawing may take seconds to draw: it is saved all the same.
  */
 export async function buildSave(
   api: SvgImageApi,
@@ -45,5 +46,5 @@ export async function buildSave(
     ...(animation ? { animation } : {}),
     ...(thumb ? { thumb } : {}),
   };
-  return { ok: true, input, bytes };
+  return { ok: true, input, bytes, slow: s.slow };
 }

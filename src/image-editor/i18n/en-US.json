@@ -331,6 +331,14 @@
     "text": "The masks and clip paths take too long to draw and could freeze your dashboard. Use fewer or simpler ones.",
     "hash": "4f4ef2d5"
   },
+  "image-editor.library.saved-slow-to-draw": {
+    "text": "Saved. This image may be slow to draw, because it has very many long lines or outlines.",
+    "hash": "16a46946"
+  },
+  "image-editor.library.slow-to-draw": {
+    "text": "This image may be slow to draw, because it has very many long lines or outlines. You can still save it.",
+    "hash": "297aa286"
+  },
   "image-editor.library.too-many-dashes": {
     "text": "The dashed lines have too many dashes and could freeze your dashboard. Make the dashes longer or the lines shorter.",
     "hash": "6c81cfa7"

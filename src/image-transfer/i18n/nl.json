@@ -63,6 +63,10 @@
     "text": "{max, plural, one {Alleen de eerste # koppeling is bewaard.} other {Alleen de eerste # koppelingen zijn bewaard.}}",
     "hash": "3c8c85e8"
   },
+  "image-transfer.reader.slow-to-draw": {
+    "text": "Het tekenen van deze afbeelding kan lang duren, omdat er heel veel lange lijnen of omtrekken in zitten. Je kunt de afbeelding nog steeds importeren.",
+    "hash": "31e04c17"
+  },
   "image-transfer.reader.the-image-could-not-be-read": {
     "text": "De afbeelding kon niet worden gelezen.",
     "hash": "da2bff33"
