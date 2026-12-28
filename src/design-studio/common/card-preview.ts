@@ -1,0 +1,77 @@
+import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
+import { property, state } from 'lit/decorators.js';
+import type { HomeAssistant } from '../../types';
+import { previewTheme } from './preview-theme';
+
+// One module on a real magic-card, with a Home Assistant that holds only a made-up entity.
+
+export type CardElement = HTMLElement & { setConfig(c: unknown): void; hass?: unknown; updateComplete?: Promise<unknown> };
+type State = { state: string; attributes: Record<string, unknown> };
+
+/** A Home Assistant with one entity and the language of the real one. Nothing is ever sent; `call` hears of a service call. */
+export function previewHass(real: unknown, id: string, entity: State, call: (service: string) => Promise<void> = async () => undefined): HomeAssistant {
+  const { language, locale } = (real ?? {}) as { language?: string; locale?: { language?: string } };
+  return {
+    language: language ?? 'en',
+    locale: locale ?? { language: language ?? 'en', number_format: 'language', time_format: 'language' },
+    entities: {},
+    themes: { themes: {}, darkMode: false },
+    states: { [id]: { entity_id: id, last_changed: '', last_updated: '', ...entity } },
+    callWS: async () => ({}),
+    callService: async (_domain: string, service: string) => call(service),
+  } as unknown as HomeAssistant;
+}
+
+export class CardPreview extends LitElement {
+  static styles = [
+    previewTheme,
+    css`
+      .slot {
+        position: relative;
+        box-sizing: border-box;
+        inline-size: 100%;
+        max-inline-size: 420px;
+        min-inline-size: 0;
+        --ha-card-border-width: 0;
+        --ha-card-box-shadow: none;
+      }
+    `,
+  ];
+
+  /** The module to draw, with an id. */
+  @property({ attribute: false }) module: Record<string, unknown> = {};
+  @property({ attribute: false }) hass?: HomeAssistant;
+  @property({ type: Boolean, reflect: true }) dark = false;
+
+  @state() protected _card?: CardElement;
+
+  constructor() {
+    super();
+    // what the card would open or run belongs to a real dashboard, not to the page of the studio
+    for (const type of ['hass-more-info', 'hass-action', 'll-custom', 'location-changed']) this.addEventListener(type, (e) => e.stopPropagation());
+  }
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    if (!customElements.get('magic-card')) void customElements.whenDefined('magic-card').then(() => this.requestUpdate());
+  }
+
+  protected willUpdate(changed: PropertyValues): void {
+    if (!customElements.get('magic-card')) return;
+    const fresh = !this._card;
+    if (fresh) this._card = document.createElement('magic-card') as CardElement;
+    if (fresh || changed.has('module')) this._card!.setConfig({ type: 'custom:magic-card', rows: [{ id: 'r', layout: '1', columns: [{ id: 'c', modules: [this.module] }] }] });
+    if (this.hass && (fresh || changed.has('hass') || changed.has('dark'))) {
+      this._card!.hass = { ...this.hass, themes: { ...this.hass.themes, darkMode: this.dark } };
+    }
+  }
+
+  /** What lies over the card. */
+  protected overlay(): TemplateResult | typeof nothing {
+    return nothing;
+  }
+
+  protected render(): TemplateResult {
+    return html`<div class="slot">${this._card ?? nothing}${this.overlay()}</div>`;
+  }
+}

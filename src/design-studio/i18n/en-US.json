@@ -1,4 +1,16 @@
 {
+  "design-studio.common.design": {
+    "text": "Design",
+    "hash": "0072e6b9"
+  },
+  "design-studio.common.design-setting": {
+    "text": "Design: {name}",
+    "hash": "8d19905f"
+  },
+  "design-studio.common.unavailable": {
+    "text": "Unavailable",
+    "hash": "ca184496"
+  },
   "design-studio.drawing-field.bad-size": {
     "text": "The width and height of the drawing must be between 1 and 4096 units.",
     "hash": "39a97db8"
@@ -118,6 +130,214 @@
   "design-studio.drawing-field.width-px": {
     "text": "Width (px)",
     "hash": "bad5f0ee"
+  },
+  "design-studio.gauge.about-the-preview": {
+    "text": "This is a test gauge: drag the handles on the arc to change its color ranges and thickness. A theme of your own can give other colors.",
+    "hash": "adeceb52"
+  },
+  "design-studio.gauge.add-range": {
+    "text": "Add range",
+    "hash": "55fb64b6"
+  },
+  "design-studio.gauge.arc": {
+    "text": "Arc",
+    "hash": "7291b1b6"
+  },
+  "design-studio.gauge.arc-thickness": {
+    "text": "Arc thickness",
+    "hash": "3d383425"
+  },
+  "design-studio.gauge.colour-of-range-n": {
+    "text": "Color of range {n}",
+    "hash": "23d8a699"
+  },
+  "design-studio.gauge.colour-ranges": {
+    "text": "Color ranges",
+    "hash": "8de38687"
+  },
+  "design-studio.gauge.colour-ranges-help": {
+    "text": "Ranges run from 0 to 100% of the gauge, so they fit any minimum and maximum.",
+    "hash": "1b7f96ac"
+  },
+  "design-studio.gauge.delete-range-n": {
+    "text": "Delete range {n}",
+    "hash": "235e9085"
+  },
+  "design-studio.gauge.dot": {
+    "text": "Dot",
+    "hash": "599079bc"
+  },
+  "design-studio.gauge.end-of-colour-range": {
+    "text": "Boundary {n} of the color ranges",
+    "hash": "6dfa5250"
+  },
+  "design-studio.gauge.enlarged": {
+    "text": "Enlarged",
+    "hash": "525016e8"
+  },
+  "design-studio.gauge.from-percent": {
+    "text": "From (%)",
+    "hash": "d9134ad8"
+  },
+  "design-studio.gauge.full": {
+    "text": "Full circle",
+    "hash": "2fc85e9a"
+  },
+  "design-studio.gauge.gradient": {
+    "text": "Gradient",
+    "hash": "2523561c"
+  },
+  "design-studio.gauge.half": {
+    "text": "Half",
+    "hash": "8082c15c"
+  },
+  "design-studio.gauge.line": {
+    "text": "Line",
+    "hash": "d7852cd0"
+  },
+  "design-studio.gauge.name": {
+    "text": "Gauge",
+    "hash": "f6d8f4c8"
+  },
+  "design-studio.gauge.needle": {
+    "text": "Needle",
+    "hash": "8f1913f5"
+  },
+  "design-studio.gauge.needle-colour": {
+    "text": "Needle color",
+    "hash": "7d462013"
+  },
+  "design-studio.gauge.needle-style": {
+    "text": "Needle style",
+    "hash": "5ff805cc"
+  },
+  "design-studio.gauge.one-colour": {
+    "text": "One color",
+    "hash": "95230b16"
+  },
+  "design-studio.gauge.pointer": {
+    "text": "Pointer",
+    "hash": "d00f1e4d"
+  },
+  "design-studio.gauge.preset-classic": {
+    "text": "Classic",
+    "hash": "ae25d648"
+  },
+  "design-studio.gauge.preset-classic-help": {
+    "text": "Half circle with a needle",
+    "hash": "6ace8270"
+  },
+  "design-studio.gauge.preset-cold-to-warm": {
+    "text": "Cold to warm",
+    "hash": "6eb8c511"
+  },
+  "design-studio.gauge.preset-cold-to-warm-help": {
+    "text": "Blue to red, blended",
+    "hash": "f067ed85"
+  },
+  "design-studio.gauge.preset-dial": {
+    "text": "Dial",
+    "hash": "9f2c3557"
+  },
+  "design-studio.gauge.preset-dial-help": {
+    "text": "Thin arc with a dot and tick marks",
+    "hash": "dbe8dc80"
+  },
+  "design-studio.gauge.preset-ring": {
+    "text": "Ring",
+    "hash": "b3f952e8"
+  },
+  "design-studio.gauge.preset-ring-help": {
+    "text": "Full circle with a large value",
+    "hash": "895cdf17"
+  },
+  "design-studio.gauge.preset-traffic-light": {
+    "text": "Traffic light",
+    "hash": "fcf40410"
+  },
+  "design-studio.gauge.preset-traffic-light-help": {
+    "text": "Green, orange and red along the arc",
+    "hash": "c3451057"
+  },
+  "design-studio.gauge.range-n": {
+    "text": "Range {n}",
+    "hash": "b67c65db"
+  },
+  "design-studio.gauge.real-size": {
+    "text": "Real size",
+    "hash": "ce3fc857"
+  },
+  "design-studio.gauge.segments": {
+    "text": "Segments",
+    "hash": "48c64fe0"
+  },
+  "design-studio.gauge.shape": {
+    "text": "Shape",
+    "hash": "e0e49270"
+  },
+  "design-studio.gauge.show-as": {
+    "text": "Show as",
+    "hash": "e6565cb8"
+  },
+  "design-studio.gauge.show-min-and-max": {
+    "text": "Show minimum and maximum",
+    "hash": "0280f438"
+  },
+  "design-studio.gauge.show-name": {
+    "text": "Show name",
+    "hash": "0e222b6a"
+  },
+  "design-studio.gauge.show-needle": {
+    "text": "Show needle",
+    "hash": "7ac5bcf8"
+  },
+  "design-studio.gauge.show-unit": {
+    "text": "Show unit",
+    "hash": "eaef0003"
+  },
+  "design-studio.gauge.size-of-the-preview": {
+    "text": "Size of the preview",
+    "hash": "653aebe0"
+  },
+  "design-studio.gauge.size-px": {
+    "text": "Size (px)",
+    "hash": "2c1cb5c6"
+  },
+  "design-studio.gauge.test-value": {
+    "text": "Test value",
+    "hash": "58a80d5d"
+  },
+  "design-studio.gauge.three-quarter": {
+    "text": "Three-quarter",
+    "hash": "2d0a83e7"
+  },
+  "design-studio.gauge.tick-marks": {
+    "text": "Tick marks",
+    "hash": "ac870439"
+  },
+  "design-studio.gauge.tick-marks-help": {
+    "text": "The number of equal steps along the arc. 0 shows none.",
+    "hash": "12d0e0b7"
+  },
+  "design-studio.gauge.to-percent": {
+    "text": "To (%)",
+    "hash": "8ad4c55f"
+  },
+  "design-studio.gauge.track-colour": {
+    "text": "Track color",
+    "hash": "35fa3b90"
+  },
+  "design-studio.gauge.value-and-text": {
+    "text": "Value and text",
+    "hash": "a4b55202"
+  },
+  "design-studio.gauge.value-in-range-colour": {
+    "text": "Value in range color",
+    "hash": "7b4f06b3"
+  },
+  "design-studio.gauge.value-size": {
+    "text": "Value size",
+    "hash": "6487036b"
   },
   "design-studio.preview.test-light": {
     "text": "Test light",

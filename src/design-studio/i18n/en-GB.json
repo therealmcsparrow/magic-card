@@ -1,4 +1,22 @@
 {
+  "design-studio.common.design": {
+    "text": "Design",
+    "note": "Heading of the general design settings: background, border, shadow.",
+    "max": 24
+  },
+  "design-studio.common.design-setting": {
+    "text": "Design: {name}",
+    "note": "A general design setting that was left out of the saved design; {name} is its name in the configuration.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the setting in the configuration."
+    }
+  },
+  "design-studio.common.unavailable": {
+    "text": "Unavailable",
+    "note": "State of the made-up entity in the preview.",
+    "max": 24
+  },
   "design-studio.drawing-field.bad-size": {
     "text": "The width and height of the drawing must be between 1 and 4096 units.",
     "note": "Refusal of an SVG file whose viewBox is too small or too large.",
@@ -165,6 +183,278 @@
     "text": "Width (px)",
     "note": "Number field: width of the drawn handle in pixels.",
     "max": 25
+  },
+  "design-studio.gauge.about-the-preview": {
+    "text": "This is a test gauge: drag the handles on the arc to change its colour ranges and thickness. A theme of your own can give other colours.",
+    "note": "Under the preview.",
+    "max": 240
+  },
+  "design-studio.gauge.add-range": {
+    "text": "Add range",
+    "note": "Button in the section Colour ranges.",
+    "max": 24
+  },
+  "design-studio.gauge.arc": {
+    "text": "Arc",
+    "note": "Section heading: shape, size and thickness of the arc.",
+    "max": 24
+  },
+  "design-studio.gauge.arc-thickness": {
+    "text": "Arc thickness",
+    "note": "Number field and handle on the preview.",
+    "max": 30
+  },
+  "design-studio.gauge.colour-of-range-n": {
+    "text": "Colour of range {n}",
+    "note": "Colour field.",
+    "max": 36,
+    "vars": {
+      "n": "The number of the range, counted from 1."
+    }
+  },
+  "design-studio.gauge.colour-ranges": {
+    "text": "Colour ranges",
+    "note": "Section heading.",
+    "max": 30
+  },
+  "design-studio.gauge.colour-ranges-help": {
+    "text": "Ranges run from 0 to 100% of the gauge, so they fit any minimum and maximum.",
+    "note": "Help in the section Colour ranges.",
+    "max": 140
+  },
+  "design-studio.gauge.delete-range-n": {
+    "text": "Delete range {n}",
+    "note": "Button in the section Colour ranges.",
+    "max": 30,
+    "vars": {
+      "n": "The number of the range, counted from 1."
+    }
+  },
+  "design-studio.gauge.dot": {
+    "text": "Dot",
+    "note": "Needle style: a dot on the arc.",
+    "max": 14
+  },
+  "design-studio.gauge.end-of-colour-range": {
+    "text": "Boundary {n} of the colour ranges",
+    "note": "Handle on the preview, read by screen readers.",
+    "max": 50,
+    "vars": {
+      "n": "The number of the range, counted from 1."
+    }
+  },
+  "design-studio.gauge.enlarged": {
+    "text": "Enlarged",
+    "note": "The preview is larger than on a card.",
+    "max": 16
+  },
+  "design-studio.gauge.from-percent": {
+    "text": "From (%)",
+    "note": "Start of a colour range.",
+    "max": 20
+  },
+  "design-studio.gauge.full": {
+    "text": "Full circle",
+    "note": "A whole circle.",
+    "max": 18
+  },
+  "design-studio.gauge.gradient": {
+    "text": "Gradient",
+    "note": "The ranges blend into each other.",
+    "max": 18
+  },
+  "design-studio.gauge.half": {
+    "text": "Half",
+    "note": "Half a circle.",
+    "max": 16
+  },
+  "design-studio.gauge.line": {
+    "text": "Line",
+    "note": "Needle style.",
+    "max": 14
+  },
+  "design-studio.gauge.name": {
+    "text": "Gauge",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
+  "design-studio.gauge.needle": {
+    "text": "Needle",
+    "note": "Section heading.",
+    "max": 20
+  },
+  "design-studio.gauge.needle-colour": {
+    "text": "Needle colour",
+    "note": "Colour field.",
+    "max": 30
+  },
+  "design-studio.gauge.needle-style": {
+    "text": "Needle style",
+    "note": "Choice of line, pointer or dot.",
+    "max": 24
+  },
+  "design-studio.gauge.one-colour": {
+    "text": "One colour",
+    "note": "The whole arc takes the colour of the range the value is in.",
+    "max": 18
+  },
+  "design-studio.gauge.pointer": {
+    "text": "Pointer",
+    "note": "Needle style: a tapered hand.",
+    "max": 14
+  },
+  "design-studio.gauge.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 18
+  },
+  "design-studio.gauge.preset-classic-help": {
+    "text": "Half circle with a needle",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 60
+  },
+  "design-studio.gauge.preset-cold-to-warm": {
+    "text": "Cold to warm",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 18
+  },
+  "design-studio.gauge.preset-cold-to-warm-help": {
+    "text": "Blue to red, blended",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 60
+  },
+  "design-studio.gauge.preset-dial": {
+    "text": "Dial",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 18
+  },
+  "design-studio.gauge.preset-dial-help": {
+    "text": "Thin arc with a dot and tick marks",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 60
+  },
+  "design-studio.gauge.preset-ring": {
+    "text": "Ring",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 18
+  },
+  "design-studio.gauge.preset-ring-help": {
+    "text": "Full circle with a large value",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 60
+  },
+  "design-studio.gauge.preset-traffic-light": {
+    "text": "Traffic light",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 18
+  },
+  "design-studio.gauge.preset-traffic-light-help": {
+    "text": "Green, orange and red along the arc",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 60
+  },
+  "design-studio.gauge.range-n": {
+    "text": "Range {n}",
+    "note": "Heading of one colour range.",
+    "max": 20,
+    "vars": {
+      "n": "The number of the range, counted from 1."
+    }
+  },
+  "design-studio.gauge.real-size": {
+    "text": "Real size",
+    "note": "The preview is as large as on a card.",
+    "max": 16
+  },
+  "design-studio.gauge.segments": {
+    "text": "Segments",
+    "note": "Every range shows along the arc.",
+    "max": 18
+  },
+  "design-studio.gauge.shape": {
+    "text": "Shape",
+    "note": "Choice of half, three-quarter or full circle.",
+    "max": 24
+  },
+  "design-studio.gauge.show-as": {
+    "text": "Show as",
+    "note": "How the colour ranges show on the arc.",
+    "max": 24
+  },
+  "design-studio.gauge.show-min-and-max": {
+    "text": "Show minimum and maximum",
+    "note": "Switch: the numbers at the ends of the arc.",
+    "max": 40
+  },
+  "design-studio.gauge.show-name": {
+    "text": "Show name",
+    "note": "Switch that shows or hides this part of the gauge.",
+    "max": 30
+  },
+  "design-studio.gauge.show-needle": {
+    "text": "Show needle",
+    "note": "Switch that shows or hides this part of the gauge.",
+    "max": 30
+  },
+  "design-studio.gauge.show-unit": {
+    "text": "Show unit",
+    "note": "Switch: the unit of the value, such as %.",
+    "max": 30
+  },
+  "design-studio.gauge.size-of-the-preview": {
+    "text": "Size of the preview",
+    "note": "Name of the choice between enlarged and real size.",
+    "max": 40
+  },
+  "design-studio.gauge.size-px": {
+    "text": "Size (px)",
+    "note": "Width of the gauge in pixels.",
+    "max": 24
+  },
+  "design-studio.gauge.test-value": {
+    "text": "Test value",
+    "note": "Name of the made-up sensor and label of the slider that sets it.",
+    "max": 30
+  },
+  "design-studio.gauge.three-quarter": {
+    "text": "Three-quarter",
+    "note": "Three quarters of a circle.",
+    "max": 18
+  },
+  "design-studio.gauge.tick-marks": {
+    "text": "Tick marks",
+    "note": "Number of equal steps marked along the arc.",
+    "max": 30
+  },
+  "design-studio.gauge.tick-marks-help": {
+    "text": "The number of equal steps along the arc. 0 shows none.",
+    "note": "Help under Tick marks.",
+    "max": 90
+  },
+  "design-studio.gauge.to-percent": {
+    "text": "To (%)",
+    "note": "End of a colour range.",
+    "max": 20
+  },
+  "design-studio.gauge.track-colour": {
+    "text": "Track colour",
+    "note": "Colour of the empty part of the arc.",
+    "max": 30
+  },
+  "design-studio.gauge.value-and-text": {
+    "text": "Value and text",
+    "note": "Section heading.",
+    "max": 30
+  },
+  "design-studio.gauge.value-in-range-colour": {
+    "text": "Value in range colour",
+    "note": "Switch: the number takes the colour of its range.",
+    "max": 40
+  },
+  "design-studio.gauge.value-size": {
+    "text": "Value size",
+    "note": "Text size of the value, where the gauge is 100 wide.",
+    "max": 24
   },
   "design-studio.preview.test-light": {
     "text": "Test light",

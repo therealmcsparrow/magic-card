@@ -1,4 +1,16 @@
 {
+  "design-studio.common.design": {
+    "text": "Vormgeving",
+    "hash": "0072e6b9"
+  },
+  "design-studio.common.design-setting": {
+    "text": "Vormgeving: {name}",
+    "hash": "8d19905f"
+  },
+  "design-studio.common.unavailable": {
+    "text": "Niet beschikbaar",
+    "hash": "ca184496"
+  },
   "design-studio.drawing-field.bad-size": {
     "text": "De breedte en hoogte van de tekening moeten tussen 1 en 4096 eenheden liggen.",
     "hash": "39a97db8"
@@ -118,6 +130,214 @@
   "design-studio.drawing-field.width-px": {
     "text": "Breedte (px)",
     "hash": "bad5f0ee"
+  },
+  "design-studio.gauge.about-the-preview": {
+    "text": "Dit is een testmeter: sleep de handvatten op de boog om de kleurbereiken en de dikte te wijzigen. Een eigen thema kan andere kleuren geven.",
+    "hash": "adeceb52"
+  },
+  "design-studio.gauge.add-range": {
+    "text": "Bereik toevoegen",
+    "hash": "55fb64b6"
+  },
+  "design-studio.gauge.arc": {
+    "text": "Boog",
+    "hash": "7291b1b6"
+  },
+  "design-studio.gauge.arc-thickness": {
+    "text": "Dikte van de boog",
+    "hash": "3d383425"
+  },
+  "design-studio.gauge.colour-of-range-n": {
+    "text": "Kleur van bereik {n}",
+    "hash": "23d8a699"
+  },
+  "design-studio.gauge.colour-ranges": {
+    "text": "Kleurbereiken",
+    "hash": "8de38687"
+  },
+  "design-studio.gauge.colour-ranges-help": {
+    "text": "Bereiken lopen van 0 tot 100% van de meter en passen dus bij elk minimum en maximum.",
+    "hash": "1b7f96ac"
+  },
+  "design-studio.gauge.delete-range-n": {
+    "text": "Bereik {n} verwijderen",
+    "hash": "235e9085"
+  },
+  "design-studio.gauge.dot": {
+    "text": "Punt",
+    "hash": "599079bc"
+  },
+  "design-studio.gauge.end-of-colour-range": {
+    "text": "Grens {n} van de kleurbereiken",
+    "hash": "6dfa5250"
+  },
+  "design-studio.gauge.enlarged": {
+    "text": "Vergroot",
+    "hash": "525016e8"
+  },
+  "design-studio.gauge.from-percent": {
+    "text": "Van (%)",
+    "hash": "d9134ad8"
+  },
+  "design-studio.gauge.full": {
+    "text": "Hele cirkel",
+    "hash": "2fc85e9a"
+  },
+  "design-studio.gauge.gradient": {
+    "text": "Verloop",
+    "hash": "2523561c"
+  },
+  "design-studio.gauge.half": {
+    "text": "Half",
+    "hash": "8082c15c"
+  },
+  "design-studio.gauge.line": {
+    "text": "Lijn",
+    "hash": "d7852cd0"
+  },
+  "design-studio.gauge.name": {
+    "text": "Meter",
+    "hash": "f6d8f4c8"
+  },
+  "design-studio.gauge.needle": {
+    "text": "Naald",
+    "hash": "8f1913f5"
+  },
+  "design-studio.gauge.needle-colour": {
+    "text": "Kleur van de naald",
+    "hash": "7d462013"
+  },
+  "design-studio.gauge.needle-style": {
+    "text": "Stijl van de naald",
+    "hash": "5ff805cc"
+  },
+  "design-studio.gauge.one-colour": {
+    "text": "Eén kleur",
+    "hash": "95230b16"
+  },
+  "design-studio.gauge.pointer": {
+    "text": "Wijzer",
+    "hash": "d00f1e4d"
+  },
+  "design-studio.gauge.preset-classic": {
+    "text": "Klassiek",
+    "hash": "ae25d648"
+  },
+  "design-studio.gauge.preset-classic-help": {
+    "text": "Halve cirkel met een naald",
+    "hash": "6ace8270"
+  },
+  "design-studio.gauge.preset-cold-to-warm": {
+    "text": "Koud naar warm",
+    "hash": "6eb8c511"
+  },
+  "design-studio.gauge.preset-cold-to-warm-help": {
+    "text": "Van blauw naar rood, in elkaar overlopend",
+    "hash": "f067ed85"
+  },
+  "design-studio.gauge.preset-dial": {
+    "text": "Draaiknop",
+    "hash": "9f2c3557"
+  },
+  "design-studio.gauge.preset-dial-help": {
+    "text": "Dunne boog met een punt en maatstreepjes",
+    "hash": "dbe8dc80"
+  },
+  "design-studio.gauge.preset-ring": {
+    "text": "Ring",
+    "hash": "b3f952e8"
+  },
+  "design-studio.gauge.preset-ring-help": {
+    "text": "Hele cirkel met een grote waarde",
+    "hash": "895cdf17"
+  },
+  "design-studio.gauge.preset-traffic-light": {
+    "text": "Stoplicht",
+    "hash": "fcf40410"
+  },
+  "design-studio.gauge.preset-traffic-light-help": {
+    "text": "Groen, oranje en rood langs de boog",
+    "hash": "c3451057"
+  },
+  "design-studio.gauge.range-n": {
+    "text": "Bereik {n}",
+    "hash": "b67c65db"
+  },
+  "design-studio.gauge.real-size": {
+    "text": "Ware grootte",
+    "hash": "ce3fc857"
+  },
+  "design-studio.gauge.segments": {
+    "text": "Segmenten",
+    "hash": "48c64fe0"
+  },
+  "design-studio.gauge.shape": {
+    "text": "Vorm",
+    "hash": "e0e49270"
+  },
+  "design-studio.gauge.show-as": {
+    "text": "Tonen als",
+    "hash": "e6565cb8"
+  },
+  "design-studio.gauge.show-min-and-max": {
+    "text": "Minimum en maximum tonen",
+    "hash": "0280f438"
+  },
+  "design-studio.gauge.show-name": {
+    "text": "Naam tonen",
+    "hash": "0e222b6a"
+  },
+  "design-studio.gauge.show-needle": {
+    "text": "Naald tonen",
+    "hash": "7ac5bcf8"
+  },
+  "design-studio.gauge.show-unit": {
+    "text": "Eenheid tonen",
+    "hash": "eaef0003"
+  },
+  "design-studio.gauge.size-of-the-preview": {
+    "text": "Grootte van het voorbeeld",
+    "hash": "653aebe0"
+  },
+  "design-studio.gauge.size-px": {
+    "text": "Grootte (px)",
+    "hash": "2c1cb5c6"
+  },
+  "design-studio.gauge.test-value": {
+    "text": "Testwaarde",
+    "hash": "58a80d5d"
+  },
+  "design-studio.gauge.three-quarter": {
+    "text": "Driekwart",
+    "hash": "2d0a83e7"
+  },
+  "design-studio.gauge.tick-marks": {
+    "text": "Maatstreepjes",
+    "hash": "ac870439"
+  },
+  "design-studio.gauge.tick-marks-help": {
+    "text": "Het aantal gelijke stappen langs de boog. 0 toont er geen.",
+    "hash": "12d0e0b7"
+  },
+  "design-studio.gauge.to-percent": {
+    "text": "Tot (%)",
+    "hash": "8ad4c55f"
+  },
+  "design-studio.gauge.track-colour": {
+    "text": "Kleur van de baan",
+    "hash": "35fa3b90"
+  },
+  "design-studio.gauge.value-and-text": {
+    "text": "Waarde en tekst",
+    "hash": "a4b55202"
+  },
+  "design-studio.gauge.value-in-range-colour": {
+    "text": "Waarde in kleur van het bereik",
+    "hash": "7b4f06b3"
+  },
+  "design-studio.gauge.value-size": {
+    "text": "Grootte van de waarde",
+    "hash": "6487036b"
   },
   "design-studio.preview.test-light": {
     "text": "Testlamp",

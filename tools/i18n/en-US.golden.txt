@@ -337,6 +337,14 @@ look-editor	look-editor.my-sliders.name-applied-own-colours-kept	{name} applied.
 forum-shot	forum-shot.element.modes-legend	Colors
 design-studio	design-studio.drawing-field.keeps-its-own-colours	The drawing keeps its own colors.
 design-studio	design-studio.drawing-field.use-slider-colour	Use slider color
+design-studio	design-studio.gauge.about-the-preview	This is a test gauge: drag the handles on the arc to change its color ranges and thickness. A theme of your own can give other colors.
+design-studio	design-studio.gauge.colour-of-range-n	Color of range {n}
+design-studio	design-studio.gauge.colour-ranges	Color ranges
+design-studio	design-studio.gauge.end-of-colour-range	Boundary {n} of the color ranges
+design-studio	design-studio.gauge.needle-colour	Needle color
+design-studio	design-studio.gauge.one-colour	One color
+design-studio	design-studio.gauge.track-colour	Track color
+design-studio	design-studio.gauge.value-in-range-colour	Value in range color
 design-studio	design-studio.slider.about-the-preview	This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colors.
 design-studio	design-studio.slider.contrast-is-not-checked	Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.
 design-studio	design-studio.slider.track-colour	Track color
