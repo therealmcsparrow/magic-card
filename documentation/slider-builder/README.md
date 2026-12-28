@@ -13,6 +13,8 @@ Only administrators can make, change and delete sliders. The library holds up to
 
 Start from a preset or start empty, then change the settings. Most of them are the ones in the [Look](../modules/controls/slider.md#look) of a slider module, and Slider colour and Track colour are there too. Stops, Update while dragging and Tick every are not in the builder: they depend on what the slider controls, so you set them on the card.
 
+**Background animations** adds up to four animations to the track and the fill, and the preview plays them. A play condition always looks at the entity of the slider on the card, so there is no entity to choose here. Saving a slider with animations needs Magic Card Utils 2026.12.5-beta.2 or newer. With an older version, the builder asks you to update and your work stays open. See [Background animations](../modules/controls/slider.md#background-animations).
+
 The preview shows a test slider in light or dark, horizontal or vertical. You can move it: nothing in your home changes.
 
 Undo and Redo go through your changes. Give the slider a name and choose **Save**. When the slider was changed or deleted somewhere else in the meantime, Save as a copy keeps both.
@@ -43,4 +45,4 @@ My sliders is not there when nothing is saved or Magic Card Utils is not install
 
 ## Rename, copy, share and delete
 
-The Sliders list in the Library also has Rename, Duplicate, Export and Delete, and imports slider files.
+The Sliders list in the Library also has Rename, Duplicate, Export and Delete, and imports slider files. A slider with a drawing that is no longer allowed can be exported and deleted, but not renamed or duplicated until you replace the drawing.

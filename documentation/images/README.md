@@ -39,7 +39,7 @@ Magic Card counts the most work an image can give, because it does not know wher
 - **Wide or tall images.** An image can be stretched or cropped to fit a card, so the size of a line or shape is compared with the shorter side of the image. When a mask is on a group and the image is very long and narrow, or the group is stretched much more in one direction, only a few such masks fit.
 - **Images with an animation.** An animation can make a part much larger. Every shape with a mask or clip path counts as if it fills the image, and every dashed line counts as a wide one. The limits are then about 330 masks, 800 clip paths or 5,000 dashes, also on small shapes, and about 80 masks on groups. In a clip path, a shape that the animation moves or changes counts as crossing every other shape. A shape that changes from one frame into another can pass through a form that is far larger than every frame when the frames hold arcs. Each arc then counts with the longest distance between its end points and the largest and smallest radius of all frames, and an arc whose radius turns from positive to negative, or is zero in only some of the frames, counts as too large.
 
-An image that is already in your library stays there and your cards keep showing it, even when it is over the limit. When you save it again, also under a new name, the editor says why it is refused. You can still export it.
+An image that is already in your library stays there and your cards keep showing it, even when it is over the limit. When you save it again, the editor says why it is refused. Renaming and duplicating save the image too, so they are refused for the same reason. You can still export it.
 
 ## Images that may be slow to draw
 

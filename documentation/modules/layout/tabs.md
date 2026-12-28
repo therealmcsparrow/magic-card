@@ -37,6 +37,8 @@ A conditional design rule can set any of these keys, and the rule's value replac
 
 In the editor, the Tab bar section of the Design tab groups these keys into five collapsible groups: Bar, Text, Border, Icon and Effects. A group shows how many of its keys are set, and its Reset button clears them in the view you are editing (the base design, Active tab, Disabled tab or Hover). Reset Active tab and Reset Disabled tab clear a whole state. A state field that is not set shows the Default value as a hint.
 
+The colours of the text, icon, background and borders of the tabs, and of the bar itself, can also be an entity colour: write `entity` or `entity 50%`, or choose the palette button of the field. The entity is the module's own, or the card's. See [Entity colours](../../design/entity-colours.md).
+
 | Key | Values | Default | Effect |
 | --- | --- | --- | --- |
 | `tab_bar_background` | colour | not set | Background of the bar. |
