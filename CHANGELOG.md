@@ -41,6 +41,13 @@ Some existing cards can look different after this update: linked cards with colo
 -   An animation with an unquoted number as `state` in YAML, such as `state: 20`, now works. Before, the card showed an error.
 -   A module you copy from a card without a template keeps the fields you left empty on purpose.
 -   Importing or duplicating a slider that needs a newer Magic Card Utils now says so.
+-   When the image editor or the icon editor cannot open a file, the reason now shows right below the start tiles, in sight. Before, you had to scroll down to find it.
+-   The title in the top bar of the image editor and the icon editor stays on one line. In windows around 1,400 pixels wide it could show one letter per line.
+-   The image editor and the icon editor can be used on a phone: Save is always in view, the drawing fills the space there is, and texts no longer overlap.
+-   When you delete an animation with the keyboard, the focus goes to the next animation, or to the one before it, or to Add animation.
+-   Warnings show a warning sign instead of a question mark.
+-   An animation or a pop-up that waits for a number as state, such as `30`, also works when the entity reports it as `30.0`.
+-   The dialog of a card no longer has a large empty area below the settings.
 
 ## 2026.12.06-beta.1 (2026-12-26)
 
