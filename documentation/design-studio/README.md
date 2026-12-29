@@ -43,6 +43,7 @@ Click a part in the preview, or choose it in the list of parts and layers. It ge
 | --- | --- | --- |
 | Move | Drag inside the frame | Arrow keys on the frame: 1% of the control, 10% with Shift |
 | Size | Drag a corner | Arrow keys on a corner: 1%, 10% with Shift |
+| Width or height alone | Drag the handle in the middle of the right or bottom side | Arrow keys on the handle: 1%, 10% with Shift |
 | Turn | Drag the round handle. Hold Shift for steps of 15 degrees | Arrow keys on the handle: 1 degree, 15 with Shift |
 | Round the corners | Drag the rounded handle below the frame sideways | Arrow keys on the handle: 1 px, 10 with Shift |
 | Change the thickness | Drag the flat handle below the frame | Arrow keys on the handle: 1 px, 10 with Shift |
@@ -56,6 +57,23 @@ While you move a part, it snaps to the middle and the edges of the control and o
 Each part has its own colour, opacity and shadow. The parts of a button and of a slider, the boxes and texts of the other modules, and the name of a gauge, can also have a background, border, corner radius and padding. Parts with text can have a font, and the arc of a gauge a background colour. A part that the settings of the module leave out, such as the needle when it is switched off, is marked in the list, and **Show this part** switches it on.
 
 Moving a part changes only where it is drawn. The reading order, the keyboard order and the area you can tap stay as they are.
+
+## Settings of a part or layer
+
+The panel of a selected part or layer shows only the settings it can use, in groups. A group is closed until one of its settings is used. **Modified only** hides what you have not set, and each setting has its own reset.
+
+| Group | Settings |
+| --- | --- |
+| Size and place | Position, size, width and height, rotation and slant |
+| Text | Font, size, weight, letter spacing and an outline |
+| Colour | Colour, background, opacity and a gradient: linear, radial or conic with 2 to 6 colours |
+| Border and corners | Border width, colour and style, also for each side, and the corner radius, also for each corner |
+| Shadow and effects | A preset shadow or up to 3 shadows of your own, blur, brightness, saturation, hue and animations |
+| Looks per state | Up to 8 rules that change the look while the entity is in a certain state |
+
+The corners are linked until you choose to set each one. Width and height stretch what the part draws, so text and icons stretch with it. Borders and corners that you set here keep their size.
+
+**Add rule** under **Looks per state** makes a rule: on, off, above, below or between two values, or one of the states you list. The groups under a rule change only what that rule changes, and the preview shows the control in that state while the rule is open. Rules are applied from top to bottom, so where two rules set the same thing, the lower one wins. Move a rule up or down to change that. Dragging in the preview also changes the open rule.
 
 ## Own layers
 
@@ -99,7 +117,7 @@ Right-click a part or a layer, in the preview or in the list, to get its actions
 
 Every menu also has undo and redo, and each action is one step. An entry that cannot be used says why.
 
-**Copy style** takes the colour, background, border, corner radius, padding, font, letter spacing, shadow, opacity and animations that you set yourself. **Paste style** puts on what the target can use and leaves its other settings alone. A copied layer or style can be used in any other design and module, as long as the browser tab stays open. A background cannot be hidden, moved, sized or turned. It covers the whole module, so its menu also offers to add text, an icon or a drawing, and to paste a layer.
+**Copy style** takes the colour, gradient, background, border, corners, padding, font, letter spacing, text outline, shadows, effects, width, height, slant, opacity, animations and looks per state that you set yourself. **Paste style** puts on what the target can use and leaves its other settings alone. A copied layer or style can be used in any other design and module, as long as the browser tab stays open. A background cannot be hidden, moved, sized or turned. It covers the whole module, so its menu also offers to add text, an icon or a drawing, and to paste a layer.
 
 With the list or the preview in focus:
 
