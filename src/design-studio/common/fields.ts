@@ -1,3 +1,4 @@
+import type { SavedDesignModule } from '../../contracts/mcu-library';
 import { html, nothing, type TemplateResult } from 'lit';
 import type { DesignConfig as ModuleDesign } from '../../types';
 import { t as look } from '../../look-editor/i18n';
@@ -200,7 +201,7 @@ export function designFields(o: {
   hass: unknown;
   design: ModuleDesign | undefined;
   entity: string;
-  moduleType: 'button' | 'gauge';
+  moduleType: SavedDesignModule;
   variant?: string;
   /** Only what changes while the mouse is over it. */
   hoverOnly?: boolean;

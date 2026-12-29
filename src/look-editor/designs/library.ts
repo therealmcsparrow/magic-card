@@ -22,7 +22,15 @@ export async function listDesigns(h: Hass | undefined, module: SavedDesignModule
 
 /** Saves a new design; the answer is the design as it was stored. */
 export async function saveDesign(h: Hass | undefined, design: SavedDesignInput): Promise<SavedDesign> {
-  const saved = (await call(h, { type: CMD.designsSave, design }))?.design as SavedDesign | undefined;
+  let answer: Record<string, unknown> | undefined;
+  try {
+    answer = await call(h, { type: CMD.designsSave, design });
+  } catch (err) {
+    // what is sent has passed the checks here, so an older Magic Card Utils does not know the module
+    const older = design.module !== 'button' && design.module !== 'gauge' && (err as { problem?: string }).problem === 'invalid';
+    throw older ? new LibraryError('unsupported') : err;
+  }
+  const saved = answer?.design as SavedDesign | undefined;
   if (typeof saved?.id !== 'string') throw new LibraryError('unreachable');
   return saved;
 }

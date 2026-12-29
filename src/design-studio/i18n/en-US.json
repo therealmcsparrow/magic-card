@@ -1,4 +1,8 @@
 {
+  "design-studio.bar.name": {
+    "text": "Bar",
+    "hash": "95d64cac"
+  },
   "design-studio.button.about-the-preview": {
     "text": "Pick a state to change only that one. Nothing you try here is sent to your home.",
     "hash": "e4035e1e"
@@ -198,6 +202,10 @@
   "design-studio.button.what-happens": {
     "text": "What happens after a tap",
     "hash": "26d1b411"
+  },
+  "design-studio.clock.name": {
+    "text": "Clock",
+    "hash": "93ff9273"
   },
   "design-studio.common.design": {
     "text": "Design",
@@ -427,6 +435,10 @@
     "text": "When it is on",
     "hash": "acefcd73"
   },
+  "design-studio.forecast.name": {
+    "text": "Forecast",
+    "hash": "75205de8"
+  },
   "design-studio.gauge.about-the-preview": {
     "text": "This is a test gauge: drag the handles on the arc to change its color ranges and thickness. A theme of your own can give other colors.",
     "hash": "adeceb52"
@@ -634,6 +646,10 @@
   "design-studio.gauge.value-size": {
     "text": "Value size",
     "hash": "6487036b"
+  },
+  "design-studio.graphs.name": {
+    "text": "Graph",
+    "hash": "32ab018f"
   },
   "design-studio.menu.actions": {
     "text": "Actions",
@@ -1211,13 +1227,33 @@
     "text": "Arc",
     "hash": "7291b1b6"
   },
+  "design-studio.selection.part-area": {
+    "text": "Area",
+    "hash": "024dc204"
+  },
   "design-studio.selection.part-background": {
     "text": "Background",
     "hash": "ea2b8a87"
   },
+  "design-studio.selection.part-condition": {
+    "text": "Condition",
+    "hash": "39b36d38"
+  },
+  "design-studio.selection.part-date": {
+    "text": "Date",
+    "hash": "99c40ab4"
+  },
+  "design-studio.selection.part-day": {
+    "text": "Day",
+    "hash": "8f2364e1"
+  },
   "design-studio.selection.part-fill": {
     "text": "Fill",
     "hash": "033955d4"
+  },
+  "design-studio.selection.part-forecast": {
+    "text": "Forecast",
+    "hash": "75205de8"
   },
   "design-studio.selection.part-handle": {
     "text": "Handle",
@@ -1235,6 +1271,18 @@
     "text": "Lowest and highest value",
     "hash": "72f637ca"
   },
+  "design-studio.selection.part-line": {
+    "text": "Line",
+    "hash": "d7852cd0"
+  },
+  "design-studio.selection.part-low": {
+    "text": "Low temperature",
+    "hash": "8710a4be"
+  },
+  "design-studio.selection.part-meta": {
+    "text": "Details",
+    "hash": "45989de4"
+  },
   "design-studio.selection.part-name": {
     "text": "Name",
     "hash": "dcd1d522"
@@ -1242,6 +1290,14 @@
   "design-studio.selection.part-needle": {
     "text": "Needle",
     "hash": "8f1913f5"
+  },
+  "design-studio.selection.part-points": {
+    "text": "Points",
+    "hash": "77deabe2"
+  },
+  "design-studio.selection.part-rain": {
+    "text": "Rain",
+    "hash": "a6d20aa6"
   },
   "design-studio.selection.part-ranges": {
     "text": "Color ranges",
@@ -1251,9 +1307,17 @@
     "text": "State text",
     "hash": "f03cf551"
   },
+  "design-studio.selection.part-temperature": {
+    "text": "Temperature",
+    "hash": "b958ce8b"
+  },
   "design-studio.selection.part-ticks": {
     "text": "Tick marks",
     "hash": "ac870439"
+  },
+  "design-studio.selection.part-time": {
+    "text": "Time",
+    "hash": "33b93476"
   },
   "design-studio.selection.part-track": {
     "text": "Track",
@@ -1266,6 +1330,10 @@
   "design-studio.selection.part-value": {
     "text": "Value",
     "hash": "8e37953d"
+  },
+  "design-studio.selection.part-wind": {
+    "text": "Wind",
+    "hash": "d151346f"
   },
   "design-studio.selection.size-bottom-left": {
     "text": "Size of {name}, bottom left",
@@ -1294,6 +1362,10 @@
   "design-studio.selection.turn": {
     "text": "Turn {name}",
     "hash": "89069cde"
+  },
+  "design-studio.separator.name": {
+    "text": "Separator",
+    "hash": "be237eda"
   },
   "design-studio.slider.about-the-preview": {
     "text": "This is a test slider, so nothing in your home changes. A theme of your own can give other colors.",
@@ -1490,5 +1562,9 @@
   "design-studio.studio.your-changes-are-not-saved": {
     "text": "Your changes to this design are not saved yet.",
     "hash": "26515236"
+  },
+  "design-studio.weather.name": {
+    "text": "Weather",
+    "hash": "a0bba638"
   }
 }

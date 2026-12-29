@@ -1,15 +1,15 @@
 import type { SavedDesign, SavedDesignInput, SavedSlider, SavedSliderInput } from './mcu-library';
 
-/** Contract: design studio. Version 1.0.0. The full-screen editor for a saved slider, button or gauge, shipped with Magic Card
+/** Contract: design studio. Version 1.1.0. The full-screen editor for a saved design of one module, shipped with Magic Card
  * Utils. It needs magic-card.js on the page, for the fields (window.MagicCard.loadEditor()) and to draw the preview.
  * The element covers the page while it is connected and removes nothing itself: the host takes it away on `mc-design-close`. */
 
-export const DESIGN_STUDIO_CONTRACT = '1.0.0';
+export const DESIGN_STUDIO_CONTRACT = '1.1.0';
 export const DESIGN_STUDIO_CONTRACT_REVISION = 1;
 export const DESIGN_STUDIO_FILE = 'magic-card-design-studio.js';
 export const DESIGN_STUDIO_TAG = 'magic-card-design-studio';
 
-export const DESIGN_MODULES = ['slider', 'button', 'gauge'] as const;
+export const DESIGN_MODULES = ['slider', 'button', 'gauge', 'bar', 'graphs', 'clock', 'weather', 'forecast', 'separator'] as const;
 export type DesignModule = (typeof DESIGN_MODULES)[number];
 
 export type StudioItem = SavedSlider | SavedDesign;

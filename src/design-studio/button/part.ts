@@ -8,7 +8,7 @@ import { seg } from '../../ui-kit/templates/choice';
 import { field, switchRow } from '../../ui-kit/templates/field';
 import { shownValue } from '../../ui-kit/templates/shown-value';
 import { previewHass } from '../common/card-preview';
-import { PartPanel, partPanelStyles, type Undrawn } from '../common/part-panel';
+import { PartPanel, partPanelStyles, type Undrawn, type PartGroups, BOX, SURFACE } from '../common/part-panel';
 import { colourField, designField, designFields, iconField, numberField, PartSections } from '../common/fields';
 import { t } from '../i18n';
 import type { PartName } from '../../contracts/parts';
@@ -61,6 +61,8 @@ function statesField(before: Config['states'], after: Config['states']): string 
   return name && `states.${state}.${name}`;
 }
 
+const GROUPS: PartGroups = { icon: BOX, label: BOX, state: BOX, background: SURFACE };
+
 /** The parts that the style and switches of a button leave out. */
 function undrawn(name: PartName, c: Bag): Undrawn | undefined {
   if (name === 'icon') return undefined;
@@ -82,7 +84,7 @@ class ButtonPart implements StudioPart {
 
   constructor(private readonly _host: StudioHost) {
     this._sections = new PartSections(_host, EMPTY, KEYS, ['look', 'state', 'feedback']);
-    this._panel = new PartPanel(_host, 'button', undrawn);
+    this._panel = new PartPanel(_host, 'button', undrawn, GROUPS);
   }
 
   private get _config(): Config {

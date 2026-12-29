@@ -1,6 +1,6 @@
 import { ENTITY_PAINT_RE } from '../contracts/entity-colour';
 import {
-  BACKGROUND_KEYS, EFFECTS_MAX, FILL_EFFECTS, PART_BACKGROUNDS, PART_MOVES, PLAY_MODES, LAYER_ANIMATIONS, LAYER_ID_RE, LAYER_KINDS, LAYER_LIMITS, LAYER_SHOWS, LAYER_STATES_MAX, LAYER_STATE_MAX_CHARS, LAYER_SVG_MAX_BYTES,
+  BACKGROUND_EFFECT_PARTS, BACKGROUND_KEYS, EFFECTS_MAX, FILL_EFFECT_PARTS, FILL_EFFECTS, PART_BACKGROUNDS, PART_MOVES, PLAY_MODES, LAYER_ANIMATIONS, LAYER_ID_RE, LAYER_KINDS, LAYER_LIMITS, LAYER_SHOWS, LAYER_STATES_MAX, LAYER_STATE_MAX_CHARS, LAYER_SVG_MAX_BYTES,
   LAYER_TEXT_MAX_CHARS, LAYERS_SVG_MAX_BYTES, MAX_LAYERS, PART_FONT_MAX_CHARS, PART_LIMITS, PART_NAMES, PART_SHADOWS,
   type OwnLayer, type PartEffect, type PartLook, type PartName, type PartsModule,
 } from '../contracts/parts';
@@ -44,14 +44,12 @@ export const isPlayWhen: Check = (v) =>
   (!/^(above|below)$/.test(v.mode as string) || num(v.value));
 
 /** The effects a part can have. */
-export const effectTypes = (module: PartsModule, part: string): string[] => {
-  const arc = module === 'gauge' && part === 'arc';
-  return [
-    ...PART_MOVES,
-    ...(arc || (module === 'slider' && part === 'fill') ? FILL_EFFECTS : []),
-    ...(arc || part === 'background' ? PART_BACKGROUNDS : []),
-  ];
-};
+export const effectTypes = (module: PartsModule, part: string): string[] => [
+  // of the backgrounds, only the button's moves
+  ...(part === 'background' && module !== 'button' ? [] : PART_MOVES),
+  ...(FILL_EFFECT_PARTS[module]?.includes(part) ? FILL_EFFECTS : []),
+  ...(BACKGROUND_EFFECT_PARTS[module]?.includes(part) ? PART_BACKGROUNDS : []),
+];
 
 const limits = (all: Record<string, readonly [number, number]>): Record<string, Check> =>
   Object.fromEntries(Object.entries(all).map(([key, [lo, hi]]) => [key, (v: unknown) => num(v) && (v as number) >= lo && (v as number) <= hi]));

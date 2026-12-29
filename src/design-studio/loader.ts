@@ -12,6 +12,12 @@ const REAL: Files = {
   slider: async (get) => get((await shared(get)).slider),
   button: async (get) => get((await shared(get)).button),
   gauge: async (get) => get((await shared(get)).gauge),
+  bar: async (get) => get((await shared(get)).bar),
+  graphs: async (get) => get((await shared(get)).graphs),
+  clock: async (get) => get((await shared(get)).clock),
+  weather: async (get) => get((await shared(get)).weather),
+  forecast: async (get) => get((await shared(get)).forecast),
+  separator: async (get) => get((await shared(get)).separator),
 };
 let files = REAL;
 

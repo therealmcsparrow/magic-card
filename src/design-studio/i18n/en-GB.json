@@ -1,4 +1,9 @@
 {
+  "design-studio.bar.name": {
+    "text": "Bar",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
   "design-studio.button.about-the-preview": {
     "text": "Pick a state to change only that one. Nothing you try here is sent to your home.",
     "note": "Sentence under the preview of the button.",
@@ -255,6 +260,11 @@
     "text": "What happens after a tap",
     "note": "Choice of what the sample button gets as an answer.",
     "max": 40
+  },
+  "design-studio.clock.name": {
+    "text": "Clock",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
   },
   "design-studio.common.design": {
     "text": "Design",
@@ -570,6 +580,11 @@
     "note": "The animation runs while the entity is on.",
     "max": 40
   },
+  "design-studio.forecast.name": {
+    "text": "Forecast",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
   "design-studio.gauge.about-the-preview": {
     "text": "This is a test gauge: drag the handles on the arc to change its colour ranges and thickness. A theme of your own can give other colours.",
     "note": "Under the preview.",
@@ -841,6 +856,11 @@
     "text": "Value size",
     "note": "Text size of the value, where the gauge is 100 wide.",
     "max": 24
+  },
+  "design-studio.graphs.name": {
+    "text": "Graph",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
   },
   "design-studio.menu.actions": {
     "text": "Actions",
@@ -1668,15 +1688,40 @@
     "note": "Part of a gauge.",
     "max": 24
   },
+  "design-studio.selection.part-area": {
+    "text": "Area",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
   "design-studio.selection.part-background": {
     "text": "Background",
     "note": "The button's own surface.",
     "max": 24
   },
+  "design-studio.selection.part-condition": {
+    "text": "Condition",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-date": {
+    "text": "Date",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-day": {
+    "text": "Day",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
   "design-studio.selection.part-fill": {
     "text": "Fill",
     "note": "Part of a slider: the filled piece of the track.",
     "max": 24
+  },
+  "design-studio.selection.part-forecast": {
+    "text": "Forecast",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
   },
   "design-studio.selection.part-handle": {
     "text": "Handle",
@@ -1698,6 +1743,21 @@
     "note": "Part of a gauge: the numbers at the ends of the arc.",
     "max": 40
   },
+  "design-studio.selection.part-line": {
+    "text": "Line",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-low": {
+    "text": "Low temperature",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-meta": {
+    "text": "Details",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
   "design-studio.selection.part-name": {
     "text": "Name",
     "note": "Part of a gauge: the name of the entity.",
@@ -1707,6 +1767,16 @@
     "text": "Needle",
     "note": "Part of a gauge.",
     "max": 24
+  },
+  "design-studio.selection.part-points": {
+    "text": "Points",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-rain": {
+    "text": "Rain",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
   },
   "design-studio.selection.part-ranges": {
     "text": "Colour ranges",
@@ -1718,10 +1788,20 @@
     "note": "Part of a button: the text of the state.",
     "max": 24
   },
+  "design-studio.selection.part-temperature": {
+    "text": "Temperature",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
   "design-studio.selection.part-ticks": {
     "text": "Tick marks",
     "note": "Part of a gauge or slider.",
     "max": 24
+  },
+  "design-studio.selection.part-time": {
+    "text": "Time",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
   },
   "design-studio.selection.part-track": {
     "text": "Track",
@@ -1737,6 +1817,11 @@
     "text": "Value",
     "note": "Part of a gauge or slider: the value shown.",
     "max": 24
+  },
+  "design-studio.selection.part-wind": {
+    "text": "Wind",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
   },
   "design-studio.selection.size-bottom-left": {
     "text": "Size of {name}, bottom left",
@@ -1794,6 +1879,11 @@
     "vars": {
       "name": "the name of the part or layer"
     }
+  },
+  "design-studio.separator.name": {
+    "text": "Separator",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
   },
   "design-studio.slider.about-the-preview": {
     "text": "This is a test slider, so nothing in your home changes. A theme of your own can give other colours.",
@@ -2051,5 +2141,10 @@
     "text": "Your changes to this design are not saved yet.",
     "note": "Text of the question about closing with unsaved changes.",
     "max": 90
+  },
+  "design-studio.weather.name": {
+    "text": "Weather",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
   }
 }

@@ -7,7 +7,7 @@ import type { CardModule, HassEntity, HomeAssistant, NumberFormat, SliderModuleC
 import { formatControlValue, numericControl, type NumericControl } from '../utils/entity-control';
 import { entityDisplayName, entityNumber, formatEntityValue, isUnavailable } from '../utils/entity-value';
 import { controlKey, pendingValue } from '../utils/pending-value';
-import { paintOf } from './style';
+import { paintOf } from './targets/shared';
 
 // Own layers as templates, placed in % of the box of the control. Text is bound as text and a drawing is only a CSS
 // picture or mask, never markup of the page.
@@ -25,6 +25,8 @@ export interface Reading {
   hass?: HomeAssistant;
   mod: CardModule;
   stateObj?: HassEntity;
+  /** The number of a module that reads another one. */
+  value?: (r: Reading) => number | undefined;
 }
 
 /** What a slider or an adjustable gauge sets, with the value it shows: the brightness of a light, whose state is only "on". */
@@ -37,6 +39,7 @@ export function controlOf({ hass, mod, stateObj }: Reading): NumericControl | un
 
 /** The value a layer or effect reads: what the control sets, else the number of the entity. */
 export function numberOf(r: Reading): number | undefined {
+  if (r.value) return isUnavailable(r.stateObj) ? undefined : r.value(r);
   const attribute = (r.mod as { attribute?: string }).attribute || undefined;
   return isUnavailable(r.stateObj) ? undefined : (controlOf(r)?.value ?? entityNumber(r.stateObj, attribute));
 }

@@ -1,5 +1,5 @@
 /**
- * Contract: the parts and own layers of a slider, button or gauge. Magic Card Utils checks saved designs by the same rules (library.py).
+ * Contract: the parts and own layers of the modules that can be designed. Magic Card Utils checks saved designs by the same rules (library.py).
  */
 export { hasParts } from './parts.needs';
 
@@ -11,15 +11,22 @@ import { SLIDER_ANIMATION_PRESETS } from './slider-look';
  * Reading order, focus order and touch areas stay; a layer never catches a tap and is hidden from screen readers.
  * A value outside its limits, an unknown part or an unknown kind of layer is left out; the rest is drawn.
  */
-export const PARTS_CONTRACT_VERSION = '1.1.0';
+export const PARTS_CONTRACT_VERSION = '1.2.0';
 
-export type PartsModule = 'button' | 'gauge' | 'slider';
+export type PartsModule = 'button' | 'gauge' | 'slider' | 'bar' | 'graphs' | 'clock' | 'weather' | 'forecast' | 'separator';
 
 /** The parts of each module that can be changed. */
 export const PART_NAMES = {
   button: ['icon', 'label', 'state', 'background'],
   gauge: ['arc', 'ranges', 'ticks', 'needle', 'value', 'unit', 'name', 'limits'],
   slider: ['track', 'fill', 'handle', 'value', 'icon', 'ticks'],
+  bar: ['track', 'fill', 'value'],
+  graphs: ['line', 'area', 'points', 'name', 'meta'],
+  clock: ['time', 'date', 'background'],
+  weather: ['icon', 'temperature', 'condition', 'forecast', 'background'],
+  // every part stands for that piece in all days alike; `day` is the box of one day
+  forecast: ['day', 'label', 'icon', 'temperature', 'low', 'rain', 'wind', 'background'],
+  separator: ['line'],
 } as const satisfies Record<PartsModule, readonly string[]>;
 
 export type PartName = (typeof PART_NAMES)[PartsModule][number];
@@ -31,13 +38,22 @@ export const LAYER_ANIMATIONS = ['pulse', 'spin', 'blink', 'float'] as const;
 
 /** Effects that move a part; any part takes one. */
 export const PART_MOVES = LAYER_ANIMATIONS;
-/** Effects drawn over the filled part: the slider's `fill` and the gauge's `arc`. */
+/** Effects drawn over a filled part or a drawn line. */
 export const FILL_EFFECTS = ['stripes', 'shine', 'wave', 'glow'] as const;
-/** Animated backgrounds: the gauge's `arc` and the button's `background` (a slider has `slider_animations`). */
+/** Animated backgrounds (a slider has `slider_animations` for its track and fill). */
 export const PART_BACKGROUNDS = SLIDER_ANIMATION_PRESETS;
+/** The parts of each module that take a fill effect. */
+export const FILL_EFFECT_PARTS: Partial<Record<PartsModule, readonly string[]>> = {
+  slider: ['fill'], gauge: ['arc'], bar: ['fill'], graphs: ['line', 'area'], separator: ['line'],
+};
+/** The parts of each module that take an animated background. */
+export const BACKGROUND_EFFECT_PARTS: Partial<Record<PartsModule, readonly string[]>> = {
+  button: ['background'], gauge: ['arc'], bar: ['track', 'fill'], graphs: ['area'],
+  clock: ['background'], weather: ['background'], forecast: ['background'],
+};
 /** Effects of one part, at most one move among them. */
 export const EFFECTS_MAX = 3;
-/** The settings the button's `background` takes: its own surface has no place, size, turn or text. */
+/** The settings a `background` part takes: the surface has no place, size, turn or text. Only the button's also takes a move. */
 export const BACKGROUND_KEYS = ['color', 'background', 'border_width', 'border_color', 'radius', 'shadow', 'opacity', 'effects'] as const;
 export const PLAY_MODES = ['always', 'on', 'above', 'below', 'change'] as const;
 

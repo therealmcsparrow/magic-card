@@ -1,5 +1,5 @@
 import { ENTITY_PAINT_RE } from '../../contracts/entity-colour';
-import { BUTTON_VALUE_KEYS, GAUGE_VALUE_KEYS, type SavedDesignModule } from '../../contracts/mcu-library';
+import { DESIGN_VALUE_KEYS, type SavedDesignModule } from '../../contracts/mcu-library';
 import { layerValues, partValues } from '../../parts/values';
 import { parseLook } from '../../look-kit/parse-look';
 import { safeColor } from '../../utils/safe-css';
@@ -38,6 +38,10 @@ export const BUTTON_STATE_NAMES = ['off', 'on', 'unavailable', 'pressed', 'busy'
 const STATE: Record<string, Check> = { icon, icon_color: colour, label: text };
 const FEEDBACK: Record<string, Check> = { enabled: bool, wait: within(1, 60), show: within(0.5, 10) };
 
+/** A height or width as CSS. */
+const length: Check = (v) => typeof v === 'string' && /^\d{1,4}(\.\d{1,2})?(px|em|rem|%)?$/.test(v);
+const direction = oneOf('horizontal vertical');
+
 const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
   button: { button_style: oneOf('default outline flat icon-only'), icon, icon_color: colour, use_entity_color: bool, show_state: bool },
   gauge: {
@@ -56,8 +60,13 @@ const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
     value_size: within(6, 40),
     value_range_color: bool,
   },
+  bar: { bar_height: length, bar_color: colour, bar_background: colour, show_value: bool, direction },
+  graphs: { line_color: colour, line_width: within(0, 20), fill: bool, fill_color: colour, show_points: bool, show_labels: bool },
+  clock: { show_seconds: bool, show_date: bool, date_format: text },
+  weather: { animated_icons: bool, show_temperature: bool, show_condition: bool, show_forecast: bool, forecast_days: within(1, 14) },
+  forecast: { animated_icons: bool, num_forecasts: within(1, 48), show_temperature: bool, show_precipitation: bool, show_wind: bool },
+  separator: { separator_style: oneOf('solid dashed dotted none'), separator_color: colour, separator_width: length, direction },
 };
-const KEYS: Record<SavedDesignModule, readonly string[]> = { button: BUTTON_VALUE_KEYS, gauge: GAUGE_VALUE_KEYS };
 
 /** The design settings that may be shared, judged by the rules of the looks in the card picker; undefined when none is left. */
 export function sharedDesign(module: SavedDesignModule, raw: Raw, path: string, left: LeftOut[]): Raw | undefined {
@@ -137,7 +146,7 @@ function ranges(raw: unknown[], left: LeftOut[]): Raw[] {
 export function designValues(module: SavedDesignModule, raw: unknown, left: LeftOut[] = []): Raw {
   const out: Raw = {};
   for (const [key, v] of isObj(raw) ? defined(raw) : []) {
-    if (!KEYS[module].includes(key)) left.push({ path: key, key, unknown: true });
+    if (!(DESIGN_VALUE_KEYS[module] as readonly string[]).includes(key)) left.push({ path: key, key, unknown: true });
     else if (key === 'design' && isObj(v)) {
       const d = sharedDesign(module, v, 'design', left);
       if (d) out.design = d;

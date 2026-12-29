@@ -8,9 +8,10 @@ import type { CardModule, HomeAssistant } from '../types';
 import { layerBoxes, numberOf, prepareLayers, type Layer, type Plays } from './layers';
 import { boxSize } from './size';
 import { partCss, partsNeedSize } from './style';
+import { MODULE_PARTS } from './targets';
 import { layerValues, partValues } from './values';
 
-/** The moved and styled parts of a button, gauge or slider, and their own layers. */
+/** The moved and styled parts of a module, and their own layers. */
 
 export { partsStyles as styles } from './css';
 export { provideAnimChunk } from './effects';
@@ -22,11 +23,7 @@ export interface PartsView {
 }
 
 /** The element of each module the places and sizes are measured on. */
-export const BOXES: Record<PartsModule, string> = {
-  button: '.mc-button-inner',
-  gauge: '.mc-gauge > svg',
-  slider: '.mc-tile-slider',
-};
+export const BOXES = Object.fromEntries(Object.entries(MODULE_PARTS).map(([m, p]) => [m, p.box])) as Record<PartsModule, string>;
 
 // a config is checked and its drawings are encoded once, not at every render
 const partsOf = new WeakMap<object, Partial<Record<PartName, PartLook>> | undefined>();
@@ -60,7 +57,7 @@ export class Parts {
     const at = `[data-mc-parts='${mark}']`;
     const stateObj = mod.entity ? hass?.states[mod.entity] : undefined;
     let css = parts ? partCss(type, parts, at, mod, stateObj) : '';
-    const reading = { hass, mod, stateObj };
+    const reading = { hass, mod, stateObj, value: MODULE_PARTS[type].value };
     const redraw = currentRenderContext()?.requestUpdate ?? this._redraw;
     const plays: Plays = (play, id, seconds) =>
       playing(play, stateObj, () => numberOf(reading), this._memos, `${key}|${id}`, seconds, redraw);

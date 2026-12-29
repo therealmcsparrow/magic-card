@@ -1,4 +1,8 @@
 {
+  "design-studio.bar.name": {
+    "text": "Balk",
+    "hash": "95d64cac"
+  },
   "design-studio.button.about-the-preview": {
     "text": "Kies een toestand om alleen die te wijzigen. Wat je hier probeert, wordt niet naar je huis gestuurd.",
     "hash": "e4035e1e"
@@ -198,6 +202,10 @@
   "design-studio.button.what-happens": {
     "text": "Wat er na een tik gebeurt",
     "hash": "26d1b411"
+  },
+  "design-studio.clock.name": {
+    "text": "Klok",
+    "hash": "93ff9273"
   },
   "design-studio.common.design": {
     "text": "Vormgeving",
@@ -427,6 +435,10 @@
     "text": "Als het aan staat",
     "hash": "acefcd73"
   },
+  "design-studio.forecast.name": {
+    "text": "Verwachting",
+    "hash": "75205de8"
+  },
   "design-studio.gauge.about-the-preview": {
     "text": "Dit is een testmeter: sleep de handvatten op de boog om de kleurbereiken en de dikte te wijzigen. Een eigen thema kan andere kleuren geven.",
     "hash": "adeceb52"
@@ -634,6 +646,10 @@
   "design-studio.gauge.value-size": {
     "text": "Grootte van de waarde",
     "hash": "6487036b"
+  },
+  "design-studio.graphs.name": {
+    "text": "Grafiek",
+    "hash": "32ab018f"
   },
   "design-studio.menu.actions": {
     "text": "Acties",
@@ -1211,13 +1227,33 @@
     "text": "Boog",
     "hash": "7291b1b6"
   },
+  "design-studio.selection.part-area": {
+    "text": "Vlak",
+    "hash": "024dc204"
+  },
   "design-studio.selection.part-background": {
     "text": "Achtergrond",
     "hash": "ea2b8a87"
   },
+  "design-studio.selection.part-condition": {
+    "text": "Weerbeeld",
+    "hash": "39b36d38"
+  },
+  "design-studio.selection.part-date": {
+    "text": "Datum",
+    "hash": "99c40ab4"
+  },
+  "design-studio.selection.part-day": {
+    "text": "Dag",
+    "hash": "8f2364e1"
+  },
   "design-studio.selection.part-fill": {
     "text": "Vulling",
     "hash": "033955d4"
+  },
+  "design-studio.selection.part-forecast": {
+    "text": "Verwachting",
+    "hash": "75205de8"
   },
   "design-studio.selection.part-handle": {
     "text": "Schuifknop",
@@ -1235,6 +1271,18 @@
     "text": "Laagste en hoogste waarde",
     "hash": "72f637ca"
   },
+  "design-studio.selection.part-line": {
+    "text": "Lijn",
+    "hash": "d7852cd0"
+  },
+  "design-studio.selection.part-low": {
+    "text": "Minimumtemperatuur",
+    "hash": "8710a4be"
+  },
+  "design-studio.selection.part-meta": {
+    "text": "Details",
+    "hash": "45989de4"
+  },
   "design-studio.selection.part-name": {
     "text": "Naam",
     "hash": "dcd1d522"
@@ -1242,6 +1290,14 @@
   "design-studio.selection.part-needle": {
     "text": "Wijzer",
     "hash": "8f1913f5"
+  },
+  "design-studio.selection.part-points": {
+    "text": "Punten",
+    "hash": "77deabe2"
+  },
+  "design-studio.selection.part-rain": {
+    "text": "Regen",
+    "hash": "a6d20aa6"
   },
   "design-studio.selection.part-ranges": {
     "text": "Kleurbereiken",
@@ -1251,9 +1307,17 @@
     "text": "Statustekst",
     "hash": "f03cf551"
   },
+  "design-studio.selection.part-temperature": {
+    "text": "Temperatuur",
+    "hash": "b958ce8b"
+  },
   "design-studio.selection.part-ticks": {
     "text": "Schaalstreepjes",
     "hash": "ac870439"
+  },
+  "design-studio.selection.part-time": {
+    "text": "Tijd",
+    "hash": "33b93476"
   },
   "design-studio.selection.part-track": {
     "text": "Baan",
@@ -1266,6 +1330,10 @@
   "design-studio.selection.part-value": {
     "text": "Waarde",
     "hash": "8e37953d"
+  },
+  "design-studio.selection.part-wind": {
+    "text": "Wind",
+    "hash": "d151346f"
   },
   "design-studio.selection.size-bottom-left": {
     "text": "Grootte van {name}, linksonder",
@@ -1294,6 +1362,10 @@
   "design-studio.selection.turn": {
     "text": "{name} draaien",
     "hash": "89069cde"
+  },
+  "design-studio.separator.name": {
+    "text": "Scheidingslijn",
+    "hash": "be237eda"
   },
   "design-studio.slider.about-the-preview": {
     "text": "Dit is een testschuifregelaar, dus er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
@@ -1490,5 +1562,9 @@
   "design-studio.studio.your-changes-are-not-saved": {
     "text": "Je wijzigingen aan dit ontwerp zijn nog niet opgeslagen.",
     "hash": "26515236"
+  },
+  "design-studio.weather.name": {
+    "text": "Weer",
+    "hash": "a0bba638"
   }
 }

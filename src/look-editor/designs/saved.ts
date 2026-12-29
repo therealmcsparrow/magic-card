@@ -1,13 +1,13 @@
-import { BUTTON_VALUE_KEYS, GAUGE_VALUE_KEYS, type SavedDesign, type SavedDesignInput, type SavedDesignModule } from '../../contracts/mcu-library';
+import { DESIGN_VALUE_KEYS, type SavedDesign, type SavedDesignInput, type SavedDesignModule } from '../../contracts/mcu-library';
 import { designValues, isObj, sharedDesign, type LeftOut } from './values';
 
-// A button or gauge as a saved design, and back on a card. Both return new objects that share nothing with their input.
+// A module as a saved design, and back on a card. Both return new objects that share nothing with their input.
 
 type Bag = Record<string, unknown>;
 type Range = { from: number; to: number; color: string };
 
 export const NAME_MAX_CHARS = 80;
-const KEYS: Record<SavedDesignModule, readonly string[]> = { button: BUTTON_VALUE_KEYS, gauge: GAUGE_VALUE_KEYS };
+const KEYS: Record<SavedDesignModule, readonly string[]> = DESIGN_VALUE_KEYS;
 const copy = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
 /** The ends of a gauge; a text that is no number counts as not set, as on the card. */
@@ -42,7 +42,7 @@ export function toSavedDesign(module: SavedDesignModule, c: object, name: string
   const look: Bag = {};
   for (const k of KEYS[module]) look[k] = from[k];
   const range = limits(from);
-  if (module === 'gauge') look.severity = ended(look.severity, range[1]);
+  if (module === 'gauge' || module === 'bar') look.severity = ended(look.severity, range[1]);
   const left: LeftOut[] = [];
   const values = copy(designValues(module, look, left));
   if (values.severity) values.severity = scale(values.severity as Range[], range, [0, 100]);
@@ -57,6 +57,8 @@ export function toSavedDesign(module: SavedDesignModule, c: object, name: string
  */
 export function applySavedDesign<T extends object>(c: T, s: SavedDesign | SavedDesignInput, dropped?: string[]): T {
   const next = copy(c) as Bag;
+  // a design of one module is never put on another
+  if (next.type !== undefined && next.type !== s.module) return next as T;
   const own = isObj(next.design) ? next.design : {};
   const shared = sharedDesign(s.module, own, '', []) ?? {};
   const kept = Object.fromEntries(Object.entries(own).filter(([k]) => !(k in shared)));

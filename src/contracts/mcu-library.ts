@@ -3,11 +3,11 @@ import type { DrawingPart, SliderDrawings } from './slider-drawings';
 import type { SliderLookConfig } from './slider-look';
 import type { ThemeDoc } from './theme-editor';
 
-/** Contract: Magic Card Utils library of saved icons, shapes, theme presets, sliders and designs. Version 1.7.0. Mirrors magic-card-utils
+/** Contract: Magic Card Utils library of saved icons, shapes, theme presets, sliders and designs. Version 1.8.0. Mirrors magic-card-utils
  * custom_components/magic_card_utils/library_contract.py (same version). */
 
-export const MCU_LIBRARY_CONTRACT_VERSION = '1.7.0';
-export const MCU_LIBRARY_CONTRACT_REVISION = 6;
+export const MCU_LIBRARY_CONTRACT_VERSION = '1.8.0';
+export const MCU_LIBRARY_CONTRACT_REVISION = 7;
 /** Lowest contractRevision of <mc-library-view> that lists saved sliders. The Magic Card Utils panel compares it before it shows its Sliders list. */
 export const SLIDERS_MIN_CONTRACT_REVISION = 9;
 /** Lowest contractRevision of <mc-library-view> that lists saved designs of buttons and gauges. */
@@ -195,10 +195,27 @@ export const GAUGE_VALUE_KEYS = [
   'show_min_max', 'ticks', 'thickness', 'size', 'value_size', 'value_range_color', 'severity', 'design', 'parts', 'layers',
 ] as const;
 
-/** The modules whose look is saved as a design. A slider has a store of its own. */
-export type SavedDesignModule = 'button' | 'gauge';
+export const BAR_VALUE_KEYS = ['bar_height', 'bar_color', 'bar_background', 'show_value', 'direction', 'severity', 'design', 'parts', 'layers'] as const;
+export const GRAPHS_VALUE_KEYS = ['line_color', 'line_width', 'fill', 'fill_color', 'show_points', 'show_labels', 'design', 'parts', 'layers'] as const;
+export const CLOCK_VALUE_KEYS = ['show_seconds', 'show_date', 'date_format', 'design', 'parts', 'layers'] as const;
+export const WEATHER_VALUE_KEYS = ['animated_icons', 'show_temperature', 'show_condition', 'show_forecast', 'forecast_days', 'design', 'parts', 'layers'] as const;
+export const FORECAST_VALUE_KEYS = ['animated_icons', 'num_forecasts', 'show_temperature', 'show_precipitation', 'show_wind', 'design', 'parts', 'layers'] as const;
+export const SEPARATOR_VALUE_KEYS = ['separator_style', 'separator_color', 'separator_width', 'direction', 'design', 'parts', 'layers'] as const;
 
-/** A saved look of a button or gauge: only settings of BUTTON_VALUE_KEYS or GAUGE_VALUE_KEYS, without the entity, actions or range of a card. */
+/** The modules whose look is saved as a design, with the settings each saves. A slider has a store of its own. */
+export const DESIGN_VALUE_KEYS = {
+  button: BUTTON_VALUE_KEYS,
+  gauge: GAUGE_VALUE_KEYS,
+  bar: BAR_VALUE_KEYS,
+  graphs: GRAPHS_VALUE_KEYS,
+  clock: CLOCK_VALUE_KEYS,
+  weather: WEATHER_VALUE_KEYS,
+  forecast: FORECAST_VALUE_KEYS,
+  separator: SEPARATOR_VALUE_KEYS,
+} as const satisfies Record<string, readonly string[]>;
+export type SavedDesignModule = keyof typeof DESIGN_VALUE_KEYS;
+
+/** A saved look: only settings of DESIGN_VALUE_KEYS of its module, without the entity, actions or range of a card. */
 export interface SavedDesignInput {
   id?: string;
   name: string;

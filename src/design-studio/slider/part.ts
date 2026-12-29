@@ -14,7 +14,7 @@ import { provideAnimChunk } from '../../slider-look/animations';
 import { resolveLook } from '../../slider-look/resolve';
 import { hasSliderLook } from '../../contracts/slider-look.needs';
 import type { PartName } from '../../contracts/parts';
-import { PartPanel, partPanelStyles, type Undrawn } from '../common/part-panel';
+import { PartPanel, partPanelStyles, type Undrawn, type PartGroups, BOX, SURFACE } from '../common/part-panel';
 import type { SliderModuleConfig } from '../../types';
 import { seg } from '../../ui-kit/templates/choice';
 import { field } from '../../ui-kit/templates/field';
@@ -86,6 +86,8 @@ function settingName(path: string): string {
   }
 }
 
+const GROUPS: PartGroups = { track: SURFACE, fill: SURFACE, handle: SURFACE, value: BOX, icon: BOX, ticks: BOX };
+
 /** The parts that the look of a slider leaves out. */
 function undrawn(name: PartName, c: Bag): Undrawn | undefined {
   const config = c as unknown as SliderModuleConfig;
@@ -116,7 +118,7 @@ class SliderPart implements StudioPart {
   private readonly _panel: PartPanel;
 
   constructor(private readonly _host: StudioHost) {
-    this._panel = new PartPanel(_host, 'slider', undrawn);
+    this._panel = new PartPanel(_host, 'slider', undrawn, GROUPS);
     this._drawings = new DrawingFields(_host.element, {
       drawings: () => this._config.drawings,
       setDrawings: (drawings) => _host.change({ drawings }),

@@ -23,6 +23,8 @@ export interface Undrawn {
   patch?: Bag;
 }
 
+export type PartGroups = Partial<Record<PartName, readonly Group[]>>;
+
 type Config = DesignConfig & { parts?: Partial<Record<PartName, PartLook>>; layers?: OwnLayer[] };
 
 const keyOf = (target: PartTarget): string => (target.kind === 'part' ? `part:${target.name}` : `layer:${target.id}`);
@@ -32,15 +34,9 @@ const KIND_LABELS = { text: () => t('design-studio.parts.add-text'), icon: () =>
 const BASE_LABELS = { text: 'layer-text', icon: 'layer-icon', svg: 'layer-svg' } as const;
 
 /** Which groups of settings change how a part is drawn. */
-type Group = 'font' | 'background' | 'frame';
-const BOX: readonly Group[] = ['font', 'background', 'frame'];
-const SURFACE: readonly Group[] = ['background', 'frame'];
-const GROUPS: Record<PartsModule, Partial<Record<PartName, readonly Group[]>>> = {
-  button: { icon: BOX, label: BOX, state: BOX, background: SURFACE },
-  gauge: { arc: ['background'], value: ['font'], unit: ['font'], name: BOX, limits: ['font'] },
-  slider: { track: SURFACE, fill: SURFACE, handle: SURFACE, value: BOX, icon: BOX, ticks: BOX },
-};
-
+export type Group = 'font' | 'background' | 'frame';
+export const BOX: readonly Group[] = ['font', 'background', 'frame'];
+export const SURFACE: readonly Group[] = ['background', 'frame'];
 /** `name.setting` for every setting of the parts, or `id.setting` for every one of the layers. */
 function flat(key: string, v: unknown): Map<string, unknown> {
   const entries: [string, unknown][] = key === 'parts' ? Object.entries((v ?? {}) as Bag) : ((v ?? []) as OwnLayer[]).map((l, i) => [layerKey(l, i), l]);
@@ -68,6 +64,7 @@ export class PartPanel {
     readonly host: StudioHost,
     readonly type: PartsModule,
     private readonly _undrawn: (name: PartName, config: Bag) => Undrawn | undefined,
+    private readonly _groups: PartGroups,
   ) {
     this.menu = new PartMenu(this);
     this._fields = new LayerFields({
@@ -112,7 +109,7 @@ export class PartPanel {
 
   /** Which groups of settings change how the part is drawn. */
   groups(name: PartName): readonly string[] {
-    return GROUPS[this.type][name] ?? [];
+    return this._groups[name] ?? [];
   }
 
   /** The button's own surface has no place, size, turn or text. */
@@ -424,7 +421,7 @@ export class PartPanel {
 
   private _partFields(name: PartName): TemplateResult {
     const look = this._config.parts?.[name] ?? {};
-    const groups = GROUPS[this.type][name] ?? [];
+    const groups = this._groups[name] ?? [];
     const undrawn = this._undrawn(name, this._config);
     const number = (key: keyof typeof PART_LIMITS, label: string, standard?: number, step?: number): TemplateResult | typeof nothing => {
       if (!this.takes(name, key)) return nothing;

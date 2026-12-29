@@ -11,7 +11,7 @@ import { previewHass } from '../common/card-preview';
 import { colourField, designField, designFields, numberField, PartSections } from '../common/fields';
 import { t } from '../i18n';
 import type { PartName } from '../../contracts/parts';
-import { PartPanel, partPanelStyles, type Undrawn } from '../common/part-panel';
+import { PartPanel, partPanelStyles, type Undrawn, type PartGroups, BOX } from '../common/part-panel';
 import { isContinuous, withKeys, type Bag, type DesignConfig, type StudioHost, type StudioPart } from '../plugin';
 import { gaugePresets } from './presets';
 import { GAUGE_ENTITY, GAUGE_PREVIEW_TAG, GaugePreview, THICKNESS, type GaugeEdit } from './preview';
@@ -44,6 +44,8 @@ function rangeField(before: Range[], after: Range[]): string {
   const [i] = colours;
   return colours.length === 1 && after.every((r, n) => r.from === before[n].from && r.to === before[n].to) && isContinuous('color', after[i].color) ? `severity.${i}.color` : '';
 }
+
+const GROUPS: PartGroups = { arc: ['background'], value: ['font'], unit: ['font'], name: BOX, limits: ['font'] };
 
 /** The parts that the settings of a gauge leave out. */
 function undrawn(name: PartName, c: Bag): Undrawn | undefined {
@@ -78,7 +80,7 @@ class GaugePart implements StudioPart {
 
   constructor(private readonly _host: StudioHost) {
     this._sections = new PartSections(_host, EMPTY, KEYS, ['arc', 'ranges']);
-    this._panel = new PartPanel(_host, 'gauge', undrawn);
+    this._panel = new PartPanel(_host, 'gauge', undrawn, GROUPS);
   }
 
   private get _config(): Config {
