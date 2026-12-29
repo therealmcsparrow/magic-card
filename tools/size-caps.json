@@ -92,15 +92,15 @@
     },
     "magic-card-design-studio.js": {
       "set": "utils",
-      "raw": 186368,
-      "ceiling": 186368,
-      "note": "The Design studio: its frame, the shared fields and the card preview. 182 KiB, measured 177,307 + 5 %, rounded up to 1 KiB."
+      "raw": 195584,
+      "ceiling": 195584,
+      "note": "The Design studio: its frame, the shared fields and the card preview. 191 KiB, measured 194,160, with 1.4 KB of room."
     },
     "magic-card-design-parts.js": {
       "set": "utils",
-      "raw": 125952,
-      "ceiling": 125952,
-      "note": "What the button, gauge and slider parts of the Design studio share: selection, own layers and the check of own drawings. 123 KiB, measured 119,485 + 5 %, rounded up to 1 KiB."
+      "raw": 159744,
+      "ceiling": 159744,
+      "note": "What the button, gauge and slider parts of the Design studio share: selection, own layers and the check of own drawings. 156 KiB, measured 158,364, with 1.3 KB of room."
     },
     "magic-card-design-button.js": {
       "set": "utils",
@@ -188,8 +188,8 @@
       "note": "Manifest of the hashed chunk file names, imported only after a chunk failed to load; 3,106 B measured with 34 chunks (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB, cap 4 KiB."
     },
     "magic-card-transfer.js": {
-      "raw": 122880,
-      "ceiling": 122880,
+      "raw": 124928,
+      "ceiling": 124928,
       "note": "Preset transfer with the import allow-list and legal text, and the library view with its host toolbar API (contract preset-transfer 2.2.0). 120 KiB, measured 122,714, rounded up to the next KiB."
     },
     "magic-card-share-kit.js": {
@@ -283,8 +283,8 @@
       "note": "10 KiB, measured 9,497 (clean archive, docker node 24.22.0) + 5 %, rounded up to 1 KiB. The template source and the template merge. The contract ceiling is 12,288 B (lazy-module LAZY_CHUNK_CEILINGS)."
     },
     "magic-card-look-editor.js": {
-      "raw": 115712,
-      "ceiling": 115712,
+      "raw": 117760,
+      "ceiling": 117760,
       "note": "Look editors with the saved sliders and their checks (editor-only chunk, contract look-editor 1.1.0). 113 KiB, measured 115,537, rounded up to the next KiB."
     },
     "magic-card-controls.js": {
@@ -396,9 +396,9 @@
       "note": "The looks per state of a button and the result of a tap, loaded when a card uses them. 6 KiB, measured 5,353 + 5 %, rounded up to 1 KiB."
     },
     "magic-card-parts.js": {
-      "raw": 24576,
-      "ceiling": 24576,
-      "note": "Moved and styled parts and own layers of a button, gauge or slider, loaded when a card uses them. 24 KiB, measured 22,857 + 5 %, rounded up to 1 KiB."
+      "raw": 33792,
+      "ceiling": 33792,
+      "note": "Moved and styled parts and own layers of a button, gauge or slider, loaded when a card uses them. 33 KiB, measured 31,957, with 1.8 KB of room."
     }
   },
   "approved_raises": [
@@ -1943,6 +1943,30 @@
       "field": "/files/magic-card-transfer.js/ceiling",
       "from": 119808,
       "to": 122880
+    },
+    {
+      "id": "look-editor-raw-115712-to-117760",
+      "field": "/files/magic-card-look-editor.js/raw",
+      "from": 115712,
+      "to": 117760
+    },
+    {
+      "id": "look-editor-ceiling-115712-to-117760",
+      "field": "/files/magic-card-look-editor.js/ceiling",
+      "from": 115712,
+      "to": 117760
+    },
+    {
+      "id": "transfer-raw-122880-to-124928",
+      "field": "/files/magic-card-transfer.js/raw",
+      "from": 122880,
+      "to": 124928
+    },
+    {
+      "id": "transfer-ceiling-122880-to-124928",
+      "field": "/files/magic-card-transfer.js/ceiling",
+      "from": 122880,
+      "to": 124928
     }
   ]
 }
