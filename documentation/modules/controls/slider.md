@@ -31,7 +31,7 @@ Empty Min, Max and Step use the entity's own range and step. The editor shows th
 
 Slider color and Track color are checked the same way as the slider look colours. A value that is not a colour falls back to the next choice in the table. A gradient in design `background` does not fill the track: set Track color to a colour instead.
 
-The look options (track, fill, handle, value display, shape, stops and live updates) are in [Look](#look) below.
+The look options (track, fill, handle, value display, shape, stops and live updates) are in [Look](#look) below. See also [Two handles](#two-handles) and [Colour ranges](#colour-ranges).
 
 -   Min and max only narrow the entity's range. Values outside what the entity accepts fall back to the entity's own limits, so the slider never sends a value the entity refuses.
 -   A step is used when it is a multiple of the entity's step. Otherwise the entity's step applies.
@@ -81,11 +81,61 @@ Reset look removes the look keys, moved parts and own layers. Slider colour and 
 
 On a card linked to a template, a setting that differs from the template has a **Reset to template** button under it. See [Overrides](../../editor/templates.md#overrides).
 
+### Two handles
+
+A slider with two handles sets a low and a high value, such as the two temperatures of a thermostat.
+
+| Label | Key | Values | Default | Effect |
+| --- | --- | --- | --- | --- |
+| Two handles | `range` | `true`, `false` | `false` | Shows a second handle. |
+| Upper value entity | `entity_high` | a `number` or `input_number` entity | none | The entity behind the upper handle. `entity` is the lower one, and must be a number entity too. |
+| Least distance | `range_gap` | 0 or more | 0 | How close the two handles may come, in the unit of the slider. |
+
+For a thermostat, set `entity` to the climate entity and leave `entity_high` out. The slider then sets `target_temp_low` and `target_temp_high` in one call. The thermostat must report both, which it only does in a mode with a temperature range.
+
+The low handle never passes the high one. Drag the fill between the handles to move both and keep the distance. Each handle is reachable with the keyboard and has its own label and value. With Update while dragging on, at most 4 updates a second are sent. A slider whose second entity is missing or unavailable shows as unavailable.
+
+```yaml
+type: slider
+range: true
+entity: input_number.night_temperature
+entity_high: input_number.day_temperature
+range_gap: 2
+min: 10
+max: 30
+```
+
+The upper handle and value are parts of their own, `handle_high` and `value_high`. They look like `handle` and `value` unless you change them.
+
+### Colour ranges
+
+`severity` gives the slider colours that depend on the value, as on the [gauge](gauge.md). Each range has a `from` and a `color`, and may have a `to`. The numbers are values of the slider, not percentages.
+
+| Label | Key | Values | Default | Effect |
+| --- | --- | --- | --- | --- |
+| Colour ranges | `severity` | list of `from`, `color` and optionally `to` | none | A range without `to` runs up to the next one. Up to 12 are drawn. |
+| Show ranges as | `range_style` | `solid`, `segments`, `gradient` | `solid` | `solid` colours the fill after the value. `segments` and `gradient` lay the ranges along the track, as blocks or blended. |
+
+A range colour takes the place of the slider colour. With two handles and `solid`, the fill takes the colour of the upper value.
+
+```yaml
+type: slider
+entity: input_number.load
+range_style: segments
+severity:
+  - from: 0
+    color: '#4caf50'
+  - from: 50
+    color: '#ff9800'
+  - from: 80
+    color: '#f44336'
+```
+
 ### My sliders
 
 My sliders lists the sliders you saved in the [Design studio](../../design-studio/README.md) of Magic Card Utils. The list follows the library: a slider that you save there appears here, and one that you delete there disappears. It is not there when nothing is saved, or without a Magic Card Utils version with saved sliders.
 
-Picking one replaces the look keys with a copy of the saved ones, including its drawings, so the card does not need Magic Card Utils to show them. Slider colour, Track colour and the entity colour of the card stay. Where the card has none, it takes the saved colour. The notice says when the card kept colours that differ from the saved ones. A saved drawing that cannot be used is left out, and a warning names it.
+Picking one replaces the look keys with a copy of the saved ones, including its drawings, so the card does not need Magic Card Utils to show them. Slider colour, Track colour and the entity colour of the card stay. Where the card has none, it takes the saved colour. The notice says when the card kept colours that differ from the saved ones. A saved slider with its own minimum, maximum or step sets them on the card, and Undo takes them back. Entities, including `entity_high`, are never saved. A saved drawing that cannot be used is left out, and a warning names it.
 
 ### Track and fill
 
@@ -299,7 +349,7 @@ The slider follows the direction of the page and of its own container, and updat
 
 `parts` moves, sizes, turns, hides or restyles a part of the slider. `layers` adds your own text, icons and drawings over or behind it. You make them in the [Design studio](../../design-studio/README.md#move-size-and-turn-parts), or write them in YAML. Without these keys the slider draws as usual. The card editor shows **Moved parts and own layers**, where you can remove both.
 
-Parts of a slider: Track (`track`), fill (`fill`), handle (`handle`), value (`value`), icon (`icon`) and ticks (`ticks`).
+Parts of a slider: Track (`track`), fill (`fill`), handle (`handle`), value (`value`), icon (`icon`) and ticks (`ticks`), and with two handles the upper handle (`handle_high`) and upper value (`value_high`).
 
 ```yaml
 type: slider

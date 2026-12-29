@@ -25,7 +25,7 @@ The settings of a module still say what a control is made of. On top of that, th
 
 | Module | Parts |
 | --- | --- |
-| Slider | Track, fill, handle, value, icon, ticks |
+| Slider | Track, fill, handle, upper handle, value, upper value, icon, ticks |
 | Button | Icon, text, state, background |
 | Gauge | Arc, colour ranges, ticks, needle, value, unit, name, limits |
 | Bar | Track, fill, value |
@@ -119,7 +119,9 @@ Most settings are the ones in the [Look](../modules/controls/slider.md#look) of 
 
 **Background animations** adds up to four animations to the track and the fill, and the preview plays them. A play condition always looks at the entity of the slider on the card, so there is no entity to choose here. Saving a slider with animations needs Magic Card Utils 2026.12.5-beta.2 or newer. With an older version, the studio asks you to update and your work stays open. See [Background animations](../modules/controls/slider.md#background-animations).
 
-The preview shows the slider horizontal or vertical.
+**Values and ranges** sets two handles with their least distance, the minimum, maximum and step, and [colour ranges](../modules/controls/slider.md#colour-ranges). Minimum, maximum and step are saved only when you fill them in, and applying such a design sets them on the card. The entities are never saved. **Starting designs** gives you a temperature range, a traffic light or a slider with two handles to start from.
+
+The preview shows the slider horizontal or vertical. With two handles, or a minimum, maximum or step, you test it on made-up numbers.
 
 ### Use your own drawings
 
