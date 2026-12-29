@@ -407,6 +407,9 @@ export class PartSelection implements ReactiveController {
         const [one] = elements as HTMLElement[];
         // the box around a turned element is larger than the element itself
         if ((rotate || skewed(look)) && elements.length === 1 && one.offsetWidth) rect = { ...rect, w: one.offsetWidth * sx, h: one.offsetHeight * sy, rotate };
+        // it grows and turns about the middle of its element, not of its arc
+        if (one.dataset?.arc) pivot = { x: rect.cx, y: rect.cy };
+        rect = arcIn(rect, one.dataset?.arc);
       }
       pivot ??= name === 'ticks' && type === 'slider' ? { x: box.left + box.width * (0.5 + x / 100), y: box.top + box.height * (0.5 + y / 100) } : { x: rect.cx, y: rect.cy };
       const editable = !look.hidden && name !== 'background';
@@ -430,10 +433,11 @@ export class PartSelection implements ReactiveController {
 
   private _partGrips(name: PartName, kind: string, look: PartLook, element: Element): Grip[] {
     if (kind !== 'box' && kind !== 'surface') return [];
-    if (name === 'track') return this._trackGrips(element);
+    if (name === 'track' && this._source.type === 'slider') return this._trackGrips(element);
     const grips: Grip[] = [];
     // corners show only on something with a surface or a border
-    if (kind === 'surface' || look.background !== undefined || look.border_width || look.border_color !== undefined) grips.push(radiusGrip(look.radius ?? cornersOf(element as HTMLElement)));
+    // an arc has ends, not corners
+    if (!element.hasAttribute('data-arc') && (kind === 'surface' || look.background !== undefined || look.border_width || look.border_color !== undefined)) grips.push(radiusGrip(look.radius ?? cornersOf(element as HTMLElement)));
     grips.push(borderGrip(look.border_width ?? 0));
     return grips;
   }
@@ -824,6 +828,14 @@ export class PartSelection implements ReactiveController {
 
 const tan = (deg: number): number => Math.tan((deg * Math.PI) / 180);
 const atan = (n: number): number => roundTo((Math.atan(n) * 180) / Math.PI, 2);
+
+/** The part of a surface's rectangle that its arc takes: left, top, width and height as shares of it. */
+function arcIn(rect: Rect, share: string | undefined): Rect {
+  if (!share) return rect;
+  const [x, y, w, h] = share.split(' ').map(Number);
+  const middle = rotatePoint({ x: rect.cx + (x + w / 2 - 0.5) * rect.w, y: rect.cy + (y + h / 2 - 0.5) * rect.h }, rect.rotate ?? 0, { x: rect.cx, y: rect.cy });
+  return { ...rect, cx: middle.x, cy: middle.y, w: w * rect.w, h: h * rect.h };
+}
 
 /** The slant a frame can show; none when it would fold the frame to a line. `ratio`: how much wider than high the part is scaled. */
 function slant(x: number, y: number, ratio = 1): Point | undefined {

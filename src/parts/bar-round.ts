@@ -82,6 +82,20 @@ export function barRound(c: BarModuleConfig, hass: HomeAssistant | undefined, d:
   const trackD = blocks.map(([a, b]) => band(a, b)).join('');
   const fillD = to > from ? blocks.map(([a, b]) => band(Math.max(a, from), Math.min(b, to))).join('') : '';
 
+  /** Where the stretch lies in the drawing, as shares of it, for a frame round the arc and not round its whole box. */
+  const frame = (a: number, b: number): string => {
+    if (!(b > a)) return '';
+    const degs = [a, b];
+    for (let deg = a + ((((-(a0 + a)) % 90) + 90) % 90); deg < b; deg += 90) degs.push(deg);
+    const points = degs.map((deg) => at(r, deg));
+    const span = (i: 0 | 1): [number, number] => {
+      const all = points.map((p) => p[i]);
+      return [Math.min(...all) - t / 2, Math.max(...all) + t / 2];
+    };
+    const [left, right] = span(0);
+    const [top, bottom] = span(1);
+    return [left / 100, top / height, (right - left) / 100, (bottom - top) / height].map((v) => Math.round(v * 10000) / 10000).join(' ');
+  };
   const box = `0 0 100 ${height}`;
   const cut = (path: string): string => {
     const image = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" preserveAspectRatio="none"><path d="${path}" fill-rule="evenodd"/></svg>`)}") 0 0/100% 100% no-repeat`;
@@ -127,10 +141,10 @@ export function barRound(c: BarModuleConfig, hass: HomeAssistant | undefined, d:
   >
     <div class="mc-bar-ring" style="aspect-ratio:100 / ${height}">
       <div class="mc-bar-cast" data-of="track">
-        <div class="mc-bar-track" data-mc-part="background" style="background:${d.barBg};${cut(trackD)}">${edge(trackD)}</div>
+        <div class="mc-bar-track" data-mc-part="background" data-arc=${frame(0, sweep)} style="background:${d.barBg};${cut(trackD)}">${edge(trackD)}</div>
       </div>
       <div class="mc-bar-cast" data-of="fill">
-        <div class="mc-bar-fill" style="background:${paint};${cut(fillD)}">${edge(fillD)}</div>
+        <div class="mc-bar-fill" data-arc=${frame(from, to)} style="background:${paint};${cut(fillD)}">${edge(fillD)}</div>
       </div>
       ${marks.length ? html`<svg class="mc-bar-dial" viewBox=${box} aria-hidden="true">${marks}</svg>` : nothing}
     </div>
