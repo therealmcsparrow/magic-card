@@ -1979,6 +1979,11 @@
     "note": "Error when the file with the settings and preview of a slider, button or gauge could not be loaded. A button Try again follows.",
     "max": 90
   },
+  "design-studio.studio.part-still-did-not-load": {
+    "text": "The settings of this design still did not load. Reload the page.",
+    "note": "Error after Try again did not help either, often because the integration was updated while the page was open. A button Reload page follows.",
+    "max": 110
+  },
   "design-studio.studio.redo": {
     "text": "Redo",
     "note": "Button in the top bar that brings back the change that was undone.",
@@ -1988,6 +1993,11 @@
     "text": "Change made again.",
     "note": "Read out by a screen reader after Redo.",
     "max": 45
+  },
+  "design-studio.studio.reload-page": {
+    "text": "Reload page",
+    "note": "Button that reloads the browser page. A verb phrase.",
+    "max": 30
   },
   "design-studio.studio.save": {
     "text": "Save",

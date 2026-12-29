@@ -26423,6 +26423,13 @@
     "x-max-length": 90,
     "x-source-hash": "40e9157e"
   },
+  "design-studio.studio.part-still-did-not-load": "De instellingen van dit ontwerp zijn nog steeds niet geladen. Laad de pagina opnieuw.",
+  "@design-studio.studio.part-still-did-not-load": {
+    "description": "Error after Try again did not help either, often because the integration was updated while the page was open. A button Reload page follows. Max 110 characters.",
+    "source_text": "The settings of this design still did not load. Reload the page.",
+    "x-max-length": 110,
+    "x-source-hash": "307b76cc"
+  },
   "design-studio.studio.redo": "Opnieuw",
   "@design-studio.studio.redo": {
     "description": "Button in the top bar that brings back the change that was undone. Max 15 characters.",
@@ -26442,6 +26449,13 @@
     "x-aliases": [
       "slider-builder.slider-builder.redone"
     ]
+  },
+  "design-studio.studio.reload-page": "Pagina opnieuw laden",
+  "@design-studio.studio.reload-page": {
+    "description": "Button that reloads the browser page. A verb phrase. Max 30 characters.",
+    "source_text": "Reload page",
+    "x-max-length": 30,
+    "x-source-hash": "437d0d63"
   },
   "design-studio.studio.save": "Opslaan",
   "@design-studio.studio.save": {

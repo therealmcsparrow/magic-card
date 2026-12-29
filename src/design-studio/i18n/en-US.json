@@ -1435,6 +1435,10 @@
     "text": "The settings of this design did not load.",
     "hash": "40e9157e"
   },
+  "design-studio.studio.part-still-did-not-load": {
+    "text": "The settings of this design still did not load. Reload the page.",
+    "hash": "307b76cc"
+  },
   "design-studio.studio.redo": {
     "text": "Redo",
     "hash": "74273989"
@@ -1442,6 +1446,10 @@
   "design-studio.studio.redone": {
     "text": "Change made again.",
     "hash": "8d4fee79"
+  },
+  "design-studio.studio.reload-page": {
+    "text": "Reload page",
+    "hash": "437d0d63"
   },
   "design-studio.studio.save": {
     "text": "Save",

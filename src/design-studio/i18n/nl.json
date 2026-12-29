@@ -1435,6 +1435,10 @@
     "text": "De instellingen van dit ontwerp zijn niet geladen.",
     "hash": "40e9157e"
   },
+  "design-studio.studio.part-still-did-not-load": {
+    "text": "De instellingen van dit ontwerp zijn nog steeds niet geladen. Laad de pagina opnieuw.",
+    "hash": "307b76cc"
+  },
   "design-studio.studio.redo": {
     "text": "Opnieuw",
     "hash": "74273989"
@@ -1442,6 +1446,10 @@
   "design-studio.studio.redone": {
     "text": "Wijziging opnieuw uitgevoerd.",
     "hash": "8d4fee79"
+  },
+  "design-studio.studio.reload-page": {
+    "text": "Pagina opnieuw laden",
+    "hash": "437d0d63"
   },
   "design-studio.studio.save": {
     "text": "Opslaan",

@@ -122,6 +122,8 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
   /** Settings of the opened design that this version cannot use; saving takes them out. */
   @state() private _lost: string[] = [];
   @state() private _nameMissing = false;
+  /** Failed loads in a row. After an update the file of an open page is gone, so from the second one only a reload helps. */
+  private _partTries = 0;
   @state() private _fields: 'loading' | 'ready' | 'failed' = 'loading';
   @state() private _announce = '';
 
@@ -220,6 +222,7 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
     this._work = EMPTY;
     this._stored = print(EMPTY);
     this._forget();
+    this._partTries = 0;
     if (hasPart(module)) void this._loadPart(module);
     else this._partState = 'unknown';
   }
@@ -239,6 +242,7 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
       this._openItem();
     } catch {
       if (this.module !== module) return;
+      this._partTries++;
       this._partState = 'failed';
       if (!again) return;
       await this.updateComplete;
@@ -547,7 +551,9 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
         : nothing}
       ${this._partState === 'failed'
         ? html`<div data-role="part-failed">
-            ${notice({ tone: 'error', text: t('design-studio.studio.part-did-not-load'), action: { label: t('design-studio.studio.try-again'), onClick: () => void this._loadPart(this.module) } })}
+            ${this._partTries > 1
+              ? notice({ tone: 'error', text: t('design-studio.studio.part-still-did-not-load'), action: { label: t('design-studio.studio.reload-page'), onClick: () => location.reload() } })
+              : notice({ tone: 'error', text: t('design-studio.studio.part-did-not-load'), action: { label: t('design-studio.studio.try-again'), onClick: () => void this._loadPart(this.module) } })}
           </div>`
         : nothing}
       ${this._partState === 'unknown' ? html`<div data-role="unknown">${notice({ tone: 'error', text: t('design-studio.studio.unknown-kind') })}</div>` : nothing}
