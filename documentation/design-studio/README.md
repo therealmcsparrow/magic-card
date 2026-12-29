@@ -26,7 +26,7 @@ The settings of a module still say what a control is made of. On top of that, th
 | Module | Parts |
 | --- | --- |
 | Slider | Track, fill, handle, value, icon, ticks |
-| Button | Icon, text, state |
+| Button | Icon, text, state, background |
 | Gauge | Arc, colour ranges, ticks, needle, value, unit, name, limits |
 
 Click a part in the preview, or choose it in the list of parts and layers. It gets a frame and the panel shows only its settings. **All settings**, or a click beside the parts, brings the other settings back. A click where parts overlap picks the one on top. A drag that starts inside the frame moves the selected part, also when another part lies over it.
@@ -64,6 +64,32 @@ A layer never takes a tap: you tap the control under it. Screen readers skip lay
 One design can have 20 layers. A text is at most 80 characters, one drawing at most 8 KiB and all drawings together 12 KiB.
 
 On a card, the module editor shows **Moved parts and own layers** with a **Remove** button. The keys are described for [buttons](../modules/controls/button.md#parts-and-own-layers), [gauges](../modules/controls/gauge.md#parts-and-own-layers) and [sliders](../modules/controls/slider.md#parts-and-own-layers).
+
+## The right-click menu
+
+Right-click a part or a layer, in the preview or in the list, to get its actions. On a touch screen, press and hold for half a second. With the keyboard, use the Menu key or Shift+F10. A right-click selects what is under it first. With **Try** the preview keeps the browser's own menu.
+
+| On | What the menu offers |
+| --- | --- |
+| A part | Hide or show, copy style, paste style, reset |
+| A layer | Hide or show, lock or unlock, copy style, paste style, reset, copy, duplicate, order, rename, delete |
+| Empty ground | Add text, icon or drawing, paste layer, all settings |
+
+Every menu also has undo and redo, and each action is one step. An entry that cannot be used says why.
+
+**Copy style** takes the colour, background, border, corner radius, padding, font, letter spacing, shadow and opacity that you set yourself. **Paste style** puts on what the target can use and leaves its other settings alone. A copied layer or style can be used in any other design and module, as long as the browser tab stays open. The background of a button cannot be hidden, moved, sized or turned.
+
+With the list or the preview in focus:
+
+| Keys | Action |
+| --- | --- |
+| Ctrl+C | Copy the layer, or the style of a part |
+| Ctrl+V | Paste the layer, or the style when a part is selected |
+| Ctrl+D | Duplicate the layer |
+| Delete | Delete the layer |
+| Ctrl+Z, Ctrl+Shift+Z | Undo, redo |
+
+On a Mac, use Command instead of Ctrl.
 
 ## Sliders
 

@@ -1,8 +1,8 @@
 import { ENTITY_PAINT_RE } from '../contracts/entity-colour';
 import {
-  LAYER_ANIMATIONS, LAYER_ID_RE, LAYER_KINDS, LAYER_LIMITS, LAYER_SHOWS, LAYER_STATES_MAX, LAYER_STATE_MAX_CHARS, LAYER_SVG_MAX_BYTES,
+  BACKGROUND_KEYS, EFFECTS_MAX, FILL_EFFECTS, PART_BACKGROUNDS, PART_MOVES, PLAY_MODES, LAYER_ANIMATIONS, LAYER_ID_RE, LAYER_KINDS, LAYER_LIMITS, LAYER_SHOWS, LAYER_STATES_MAX, LAYER_STATE_MAX_CHARS, LAYER_SVG_MAX_BYTES,
   LAYER_TEXT_MAX_CHARS, LAYERS_SVG_MAX_BYTES, MAX_LAYERS, PART_FONT_MAX_CHARS, PART_LIMITS, PART_NAMES, PART_SHADOWS,
-  type OwnLayer, type PartLook, type PartName, type PartsModule,
+  type OwnLayer, type PartEffect, type PartLook, type PartName, type PartsModule,
 } from '../contracts/parts';
 import { usableDrawings } from '../slider-look/drawings';
 import { safeColor } from '../utils/safe-css';
@@ -37,6 +37,22 @@ const colour: Check = (v) => {
 const text = (max: number): Check => (v) => typeof v === 'string' && v.length <= max && !/\{[{%#]|\p{Cs}/u.test(v);
 const font: Check = (v) => typeof v === 'string' && v.length <= PART_FONT_MAX_CHARS && /^(?:[A-Za-z0-9 _-]+|"[A-Za-z0-9 _-]+"|'[A-Za-z0-9 _-]+')(?:, *(?:[A-Za-z0-9 _-]+|"[A-Za-z0-9 _-]+"|'[A-Za-z0-9 _-]+')){0,3}$/.test(v);
 
+export const isPlayWhen: Check = (v) =>
+  isObj(v) &&
+  oneOf(PLAY_MODES)(v.mode) &&
+  Object.entries(v).every(([k, x]) => k === 'mode' || (k === 'value' && num(x))) &&
+  (!/^(above|below)$/.test(v.mode as string) || num(v.value));
+
+/** The effects a part can have. */
+export const effectTypes = (module: PartsModule, part: string): string[] => {
+  const arc = module === 'gauge' && part === 'arc';
+  return [
+    ...PART_MOVES,
+    ...(arc || (module === 'slider' && part === 'fill') ? FILL_EFFECTS : []),
+    ...(arc || part === 'background' ? PART_BACKGROUNDS : []),
+  ];
+};
+
 const limits = (all: Record<string, readonly [number, number]>): Record<string, Check> =>
   Object.fromEntries(Object.entries(all).map(([key, [lo, hi]]) => [key, (v: unknown) => num(v) && (v as number) >= lo && (v as number) <= hi]));
 
@@ -55,7 +71,7 @@ const svg: Check = (v) =>
   typeof v === 'string' && v.length <= LAYER_SVG_MAX_BYTES && new TextEncoder().encode(v).length <= LAYER_SVG_MAX_BYTES && !!usableDrawings({ track: { svg: v } });
 const LAYER: Record<string, Check> = {
   ...box, id: (v) => typeof v === 'string' && LAYER_ID_RE.test(v), kind: oneOf(LAYER_KINDS), name: text(LAYER_TEXT_MAX_CHARS), color: colour, hidden: bool, locked: bool,
-  behind: bool, when, animate: oneOf(LAYER_ANIMATIONS),
+  behind: bool, when, animate: oneOf(LAYER_ANIMATIONS), play: isPlayWhen,
 };
 const KIND: Record<OwnLayer['kind'], Record<string, Check>> = {
   text: { text: text(LAYER_TEXT_MAX_CHARS), show: oneOf(LAYER_SHOWS), font_size, font_weight, font_family: font },
@@ -74,6 +90,34 @@ function pick(raw: Raw, checks: Record<string, Check>, path: string, left: PartL
   return out;
 }
 
+const EFFECT: Record<string, Check> = {
+  type: (v) => typeof v === 'string', duration: (v) => num(v) && (v as number) >= 0.2 && (v as number) <= 20, color: colour, play: isPlayWhen,
+};
+
+/** The usable effects of one part; an entry with anything unusable is left out whole. */
+function effects(module: PartsModule, part: string, raw: unknown, path: string, left: PartLeftOut[]): PartEffect[] {
+  const out: PartEffect[] = [];
+  const leave = (at: string, unknown: boolean): void => void left.push({ path: at, key: 'effects', unknown });
+  if (!Array.isArray(raw)) {
+    leave(path, false);
+    return out;
+  }
+  const types = effectTypes(module, part);
+  const moves = PART_MOVES as readonly string[];
+  const known = [...moves, ...FILL_EFFECTS, ...PART_BACKGROUNDS] as string[];
+  raw.forEach((e: unknown, i) => {
+    const at = `${path}.${i}`;
+    const inner: PartLeftOut[] = [];
+    if (!isObj(e) || typeof e.type !== 'string') return leave(at, false);
+    if (!types.includes(e.type)) return leave(at, !known.includes(e.type));
+    const entry = pick(e, EFFECT, `${at}.`, inner) as unknown as PartEffect;
+    if (inner.length) return leave(at, inner.some((l) => l.unknown));
+    if (out.length >= EFFECTS_MAX || (moves.includes(entry.type) && out.some((o) => moves.includes(o.type)))) return leave(at, false);
+    out.push(entry);
+  });
+  return out;
+}
+
 /** The usable part settings of `raw`, or undefined when none is left. Never throws. */
 export function partValues(module: PartsModule, raw: unknown, left: PartLeftOut[] = []): Partial<Record<PartName, PartLook>> | undefined {
   const out: Raw = {};
@@ -87,7 +131,11 @@ export function partValues(module: PartsModule, raw: unknown, left: PartLeftOut[
     const known = (PART_NAMES[module] as readonly string[]).includes(name);
     if (!known || !isObj(v)) left.push({ path, key: name, unknown: !known });
     else {
-      const look = pick(v, PART, `${path}.`, left);
+      const { effects: fx, ...rest } = v;
+      const checks = name === 'background' ? Object.fromEntries(BACKGROUND_KEYS.filter((k) => k !== 'effects').map((k) => [k, PART[k]])) : PART;
+      const look = pick(rest, checks, `${path}.`, left);
+      const list = fx === undefined ? [] : effects(module, name, fx, `${path}.effects`, left);
+      if (list.length) look.effects = list;
       if (Object.keys(look).length) out[name] = look;
     }
   }

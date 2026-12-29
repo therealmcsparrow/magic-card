@@ -21287,6 +21287,240 @@
     "x-max-length": 24,
     "x-source-hash": "6487036b"
   },
+  "design-studio.menu.actions": "Actions",
+  "@design-studio.menu.actions": {
+    "description": "Name of the right-click menu on empty ground. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "ff8059dc"
+  },
+  "design-studio.menu.actions-for": "Actions for {name}",
+  "@design-studio.menu.actions-for": {
+    "description": "Name of the right-click menu of a part or layer. {name}: The name of the part or layer. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "aac6defa"
+  },
+  "design-studio.menu.all-shown": "All settings are shown",
+  "@design-studio.menu.all-shown": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "b9aed90e"
+  },
+  "design-studio.menu.already-there": "It is already there",
+  "@design-studio.menu.already-there": {
+    "description": "Why the order entry cannot be used. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "41e8a212"
+  },
+  "design-studio.menu.back": "Send to back",
+  "@design-studio.menu.back": {
+    "description": "Menu entry: puts the layer behind all others. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "e3daa79e"
+  },
+  "design-studio.menu.backward": "Send backward",
+  "@design-studio.menu.backward": {
+    "description": "Menu entry: puts the layer one place back. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "f6cfe26a"
+  },
+  "design-studio.menu.cannot-hide": "This part cannot be hidden",
+  "@design-studio.menu.cannot-hide": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "99facb09"
+  },
+  "design-studio.menu.copy": "Copy",
+  "@design-studio.menu.copy": {
+    "description": "Menu entry: copy a layer. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "e21f935f"
+  },
+  "design-studio.menu.copy-style": "Copy style",
+  "@design-studio.menu.copy-style": {
+    "description": "Menu entry: copy colours, font and frame. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "c589316e"
+  },
+  "design-studio.menu.delete": "Delete",
+  "@design-studio.menu.delete": {
+    "description": "Menu entry: removes the layer. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "e2d0a549"
+  },
+  "design-studio.menu.duplicate": "Duplicate",
+  "@design-studio.menu.duplicate": {
+    "description": "Menu entry: adds a copy of the layer. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "02cdaabf"
+  },
+  "design-studio.menu.forward": "Bring forward",
+  "@design-studio.menu.forward": {
+    "description": "Menu entry: puts the layer one place forward. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "2a3d681d"
+  },
+  "design-studio.menu.front": "Bring to front",
+  "@design-studio.menu.front": {
+    "description": "Menu entry: puts the layer in front of all others. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "520cdb7e"
+  },
+  "design-studio.menu.hidden": "{name} is hidden",
+  "@design-studio.menu.hidden": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "b3357aea"
+  },
+  "design-studio.menu.hide": "Hide",
+  "@design-studio.menu.hide": {
+    "description": "Menu entry: hides the part or layer. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "ac20a57b"
+  },
+  "design-studio.menu.layer-copied": "{name} copied",
+  "@design-studio.menu.layer-copied": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "ce848b4a"
+  },
+  "design-studio.menu.layer-unusable": "The copied layer cannot be used",
+  "@design-studio.menu.layer-unusable": {
+    "description": "Why pasting is refused. Max 70 characters.",
+    "x-max-length": 70,
+    "x-source-hash": "7c290b2e"
+  },
+  "design-studio.menu.lock": "Lock",
+  "@design-studio.menu.lock": {
+    "description": "Menu entry: the layer cannot be dragged. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "db44b8db"
+  },
+  "design-studio.menu.locked": "{name} is locked",
+  "@design-studio.menu.locked": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "8b274afe"
+  },
+  "design-studio.menu.no-layer-copied": "No layer has been copied",
+  "@design-studio.menu.no-layer-copied": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "9edfe8ef"
+  },
+  "design-studio.menu.no-style-copied": "No style has been copied",
+  "@design-studio.menu.no-style-copied": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "12ed8145"
+  },
+  "design-studio.menu.no-style-set": "No style of its own to copy",
+  "@design-studio.menu.no-style-set": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "6ef96f2f"
+  },
+  "design-studio.menu.nothing-to-redo": "There is nothing to redo",
+  "@design-studio.menu.nothing-to-redo": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "55c3f0d5"
+  },
+  "design-studio.menu.nothing-to-reset": "Nothing has been changed",
+  "@design-studio.menu.nothing-to-reset": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "b447c617"
+  },
+  "design-studio.menu.nothing-to-undo": "There is nothing to undo",
+  "@design-studio.menu.nothing-to-undo": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "1e11588a"
+  },
+  "design-studio.menu.order": "Order",
+  "@design-studio.menu.order": {
+    "description": "Menu entry that opens the choices for front and back. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "6be09082"
+  },
+  "design-studio.menu.order-changed": "{name} moved",
+  "@design-studio.menu.order-changed": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "e03fcae4"
+  },
+  "design-studio.menu.paste": "Paste layer",
+  "@design-studio.menu.paste": {
+    "description": "Menu entry: adds the copied layer. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "43af2666"
+  },
+  "design-studio.menu.paste-style": "Paste style",
+  "@design-studio.menu.paste-style": {
+    "description": "Menu entry: puts the copied style on this part or layer. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "c8d99f8f"
+  },
+  "design-studio.menu.rename": "Rename",
+  "@design-studio.menu.rename": {
+    "description": "Menu entry: goes to the name field of the layer. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "3064d79a"
+  },
+  "design-studio.menu.reset": "Reset",
+  "@design-studio.menu.reset": {
+    "description": "Menu entry: back to the standard look and place. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "daee7606"
+  },
+  "design-studio.menu.show": "Show",
+  "@design-studio.menu.show": {
+    "description": "Menu entry: shows a hidden part or layer. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "0df6f1ca"
+  },
+  "design-studio.menu.shown": "{name} is shown",
+  "@design-studio.menu.shown": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "15cc2ec9"
+  },
+  "design-studio.menu.style-copied": "Style of {name} copied",
+  "@design-studio.menu.style-copied": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "f5fea1c4"
+  },
+  "design-studio.menu.style-does-not-fit": "Nothing of the copied style fits here",
+  "@design-studio.menu.style-does-not-fit": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "69f0e002"
+  },
+  "design-studio.menu.style-pasted": "Style pasted on {name}",
+  "@design-studio.menu.style-pasted": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "79d4a6f7"
+  },
+  "design-studio.menu.unlock": "Unlock",
+  "@design-studio.menu.unlock": {
+    "description": "Menu entry: the layer can be dragged again. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "4ac709aa"
+  },
+  "design-studio.menu.unlocked": "{name} is unlocked",
+  "@design-studio.menu.unlocked": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "4310c623"
+  },
+  "design-studio.menu.was-reset": "{name} is reset",
+  "@design-studio.menu.was-reset": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "x-max-length": 80,
+    "x-source-hash": "81c25b1a"
+  },
   "design-studio.parts.add-drawing": "Add drawing",
   "@design-studio.parts.add-drawing": {
     "description": "Button that adds an own SVG layer. Max 24 characters.",
@@ -21919,6 +22153,12 @@
     "description": "Part of a gauge. Max 24 characters.",
     "x-max-length": 24,
     "x-source-hash": "7291b1b6"
+  },
+  "design-studio.selection.part-background": "Background",
+  "@design-studio.selection.part-background": {
+    "description": "The button's own surface. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "ea2b8a87"
   },
   "design-studio.selection.part-fill": "Fill",
   "@design-studio.selection.part-fill": {

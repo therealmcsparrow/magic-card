@@ -3,19 +3,21 @@
  */
 export { hasParts } from './parts.needs';
 
+import { SLIDER_ANIMATION_PRESETS } from './slider-look';
+
 /**
  * `parts` changes a part the module draws itself; `layers` adds drawings of its own. A module without them loads nothing.
  * Places and sizes are a percentage of the box of the control, so a design keeps its proportions at another size.
  * Reading order, focus order and touch areas stay; a layer never catches a tap and is hidden from screen readers.
  * A value outside its limits, an unknown part or an unknown kind of layer is left out; the rest is drawn.
  */
-export const PARTS_CONTRACT_VERSION = '1.0.0';
+export const PARTS_CONTRACT_VERSION = '1.1.0';
 
 export type PartsModule = 'button' | 'gauge' | 'slider';
 
 /** The parts of each module that can be changed. */
 export const PART_NAMES = {
-  button: ['icon', 'label', 'state'],
+  button: ['icon', 'label', 'state', 'background'],
   gauge: ['arc', 'ranges', 'ticks', 'needle', 'value', 'unit', 'name', 'limits'],
   slider: ['track', 'fill', 'handle', 'value', 'icon', 'ticks'],
 } as const satisfies Record<PartsModule, readonly string[]>;
@@ -26,6 +28,18 @@ export const PART_SHADOWS = ['none', 'soft', 'strong', 'glow'] as const;
 export const LAYER_KINDS = ['text', 'icon', 'svg'] as const;
 export const LAYER_SHOWS = ['text', 'value', 'name', 'state'] as const;
 export const LAYER_ANIMATIONS = ['pulse', 'spin', 'blink', 'float'] as const;
+
+/** Effects that move a part; any part takes one. */
+export const PART_MOVES = LAYER_ANIMATIONS;
+/** Effects drawn over the filled part: the slider's `fill` and the gauge's `arc`. */
+export const FILL_EFFECTS = ['stripes', 'shine', 'wave', 'glow'] as const;
+/** Animated backgrounds: the gauge's `arc` and the button's `background` (a slider has `slider_animations`). */
+export const PART_BACKGROUNDS = SLIDER_ANIMATION_PRESETS;
+/** Effects of one part, at most one move among them. */
+export const EFFECTS_MAX = 3;
+/** The settings the button's `background` takes: its own surface has no place, size, turn or text. */
+export const BACKGROUND_KEYS = ['color', 'background', 'border_width', 'border_color', 'radius', 'shadow', 'opacity', 'effects'] as const;
+export const PLAY_MODES = ['always', 'on', 'above', 'below', 'change'] as const;
 
 /** Smallest and largest value of every number. */
 export const PART_LIMITS = {
@@ -66,7 +80,28 @@ export const PART_FONT_MAX_CHARS = 200;
 /** A layer's own id, unique in the module. */
 export const LAYER_ID_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/;
 
+/**
+ * When an animation plays; absent is always. `on`: the entity is active. `above` / `below`: the value is a number
+ * past `value`. `change`: one round, at least a second, after the value changes; not at the first draw.
+ */
+export interface PlayWhen {
+  mode: (typeof PLAY_MODES)[number];
+  /** Needed for above and below. */
+  value?: number;
+}
+
+export interface PartEffect {
+  /** One of PART_MOVES, FILL_EFFECTS or PART_BACKGROUNDS. */
+  type: string;
+  /** Seconds one round takes (default 2; a background has its own). */
+  duration?: number;
+  /** A colour, or `entity`; a move has none. */
+  color?: string;
+  play?: PlayWhen;
+}
+
 export interface PartLook {
+  effects?: PartEffect[];
   /** Moved from its own place, in % of the width and height of the box. */
   x?: number;
   y?: number;
@@ -117,6 +152,8 @@ export interface OwnLayer {
   behind?: boolean;
   when?: LayerWhen;
   animate?: (typeof LAYER_ANIMATIONS)[number];
+  /** When `animate` plays. */
+  play?: PlayWhen;
   /** Seconds one round of the animation takes (default 2). */
   duration?: number;
   /** kind text: the text, and what is shown in its place. */

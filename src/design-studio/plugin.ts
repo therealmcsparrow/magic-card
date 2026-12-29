@@ -19,6 +19,10 @@ export interface StudioHost {
   readonly modifiedOnly: boolean;
   /** One step of the history. An undefined value removes the setting. */
   change(patch: Bag): void;
+  readonly canUndo: boolean;
+  readonly canRedo: boolean;
+  undo(): void;
+  redo(): void;
   /** Replaces the whole look as one step, with Undo in the message. */
   replace(config: DesignConfig, text: string): void;
   /** Says it to a screen reader. */
@@ -49,6 +53,8 @@ export interface StudioPart {
   /** One or two sentences under the preview. */
   readonly about: string;
   drawer(): TemplateResult;
+  /** The menu on the list and the preview: the studio hands it what is pressed, clicked and typed. */
+  readonly menu: { handle(e: Event): void; close(): void };
 }
 
 export interface StudioPartFile {

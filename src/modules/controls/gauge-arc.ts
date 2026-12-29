@@ -28,3 +28,10 @@ export function angleToFraction(arc: Pick<Arc, 'cx' | 'cy' | 'a0' | 'sweep'>, x:
   if (along <= arc.sweep) return along / arc.sweep;
   return along - arc.sweep < 360 - along ? 1 : 0;
 }
+
+/** The height of the drawing, which is 100 wide: the half gauge is as tall as its arc, needle text and labels need. */
+export function drawingHeight(c: GaugeModuleConfig, unavailable: boolean): number {
+  if (c.gauge_style && c.gauge_style !== 'half' && ARCS[c.gauge_style]) return 100;
+  const hand = c.needle !== false && !unavailable && c.needle_style !== 'dot';
+  return (hand ? 76 : 70) + Math.max(0, (Math.max(2, Math.min(20, Number(c.thickness) || 8)) - 8) / 2);
+}

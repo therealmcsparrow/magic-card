@@ -244,6 +244,10 @@ class SliderPart implements StudioPart {
     return !this._host.modifiedOnly || KEYS[section].some((k) => c[k] !== undefined) || !!PARTS[section]?.some((p) => this._config.drawings?.[p]);
   }
 
+  get menu(): PartPanel['menu'] {
+    return this._panel.menu;
+  }
+
   drawer(): TemplateResult {
     return this._panel.drawer(() => this._settings());
   }

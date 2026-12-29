@@ -50,7 +50,73 @@ export const partsStyles = css`
       forced-color-adjust: none;
     }
   }
+  .mc-parts-fx {
+    pointer-events: none;
+  }
+  i.mc-parts-fx,
+  i.mc-parts-fx > i,
+  .mc-parts-bg,
+  .mc-parts-bg > .mc-anim-fx {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .mc-button-inner > .mc-parts-fx {
+    z-index: -1;
+  }
   @media (prefers-reduced-motion: no-preference) {
+    i[data-mc-fill] {
+      animation: 2s linear infinite;
+    }
+    i[data-mc-fill='stripes'] {
+      background: linear-gradient(45deg, var(--c, #fff) 25%, #0000 0 50%, var(--c, #fff) 0 75%, #0000 0) 0 0 / 16px 16px;
+      animation-name: mc-parts-stripes;
+      opacity: 0.35;
+    }
+    i[data-mc-fill='shine'] {
+      background: linear-gradient(105deg, #0000 40%, var(--c, #fff) 50%, #0000 60%) 0 0 / 300% 100%;
+      animation-name: mc-parts-shine;
+      opacity: 0.7;
+    }
+    i[data-mc-fill='wave'] {
+      background: linear-gradient(90deg, #0000, var(--c, #fff), #0000) 0 0 / 60px 100%;
+      animation-name: mc-parts-wave;
+      opacity: 0.45;
+    }
+    i[data-mc-fill='glow'] {
+      box-shadow: inset 0 0 8px 3px var(--c, #fff);
+      animation-name: mc-parts-glow;
+      animation-timing-function: ease-in-out;
+    }
+    path[data-mc-fill] {
+      fill: none;
+      stroke: var(--c, #fff);
+      animation: mc-parts-dash 2s linear infinite;
+    }
+    path[data-mc-fill='stripes'] {
+      stroke-dasharray: 3 3;
+      --o: -6;
+      opacity: 0.5;
+    }
+    path[data-mc-fill='wave'] {
+      stroke-dasharray: 12 12;
+      --o: -24;
+      opacity: 0.45;
+    }
+    path[data-mc-fill='shine'] {
+      stroke-dasharray: 15 115;
+      --o: -130;
+      opacity: 0.7;
+    }
+    path[data-mc-fill='glow'] {
+      filter: drop-shadow(0 0 4px var(--c, #fff));
+      animation: mc-parts-glow 2s ease-in-out infinite;
+    }
     [data-mc-move='pulse'] {
       animation: mc-parts-pulse 2s ease-in-out infinite;
     }
@@ -79,7 +145,32 @@ export const partsStyles = css`
   }
   @keyframes mc-parts-blink {
     50% {
-      opacity: 0;
+      clip-path: inset(50%);
+    }
+  }
+  @keyframes mc-parts-stripes {
+    to {
+      background-position: 16px 0;
+    }
+  }
+  @keyframes mc-parts-shine {
+    from {
+      background-position: 100% 0;
+    }
+  }
+  @keyframes mc-parts-wave {
+    to {
+      background-position: 60px 0;
+    }
+  }
+  @keyframes mc-parts-dash {
+    to {
+      stroke-dashoffset: var(--o);
+    }
+  }
+  @keyframes mc-parts-glow {
+    50% {
+      opacity: 0.15;
     }
   }
   @keyframes mc-parts-float {

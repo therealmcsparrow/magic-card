@@ -1,4 +1,4 @@
-import { nothing } from 'lit';
+import { nothing, render, type TemplateResult } from 'lit';
 import { AsyncDirective } from 'lit/async-directive.js';
 import { directive, type ElementPart } from 'lit/directive.js';
 
@@ -9,6 +9,12 @@ function unitMiddle(wrapper: Element): string {
   const { x, y, height } = unit.getExtentOfChar(0);
   const n = (v: number): number => Math.round(v * 100) / 100;
   return `--mc-ux:${n(x + unit.getComputedTextLength() / 2)}px;--mc-uy:${n(y + height / 2)}px;`;
+}
+
+/** What is drawn into elements of the control: the effects that need markup of their own there. */
+export interface Inside {
+  sel: string;
+  content: TemplateResult;
 }
 
 /**
@@ -23,11 +29,15 @@ class BoxSize extends AsyncDirective {
   private _observer?: ResizeObserver;
   private _box?: Element;
 
-  render(_at: string, _selector: string): typeof nothing {
+  private _inside?: Inside[];
+  private _hosts = new Map<Element, Element>();
+
+  render(_at: string, _selector: string, _inside?: Inside[]): typeof nothing {
     return nothing;
   }
 
-  update(part: ElementPart, [at, selector]: [string, string]): typeof nothing {
+  update(part: ElementPart, [at, selector, inside]: [string, string, Inside[]?]): typeof nothing {
+    this._inside = inside;
     this._style = part.element;
     this._at = at;
     this._selector = selector;
@@ -40,9 +50,32 @@ class BoxSize extends AsyncDirective {
     queueMicrotask(() => this.isConnected && this._measure());
   }
 
+  private _draw(wrapper: Element): void {
+    const hosts = new Map<Element, TemplateResult>();
+    for (const { sel, content } of this._inside ?? []) for (const host of wrapper.querySelectorAll(sel)) hosts.set(host, content);
+    for (const [host, el] of this._hosts) if (!hosts.has(host)) {
+      el.remove();
+      this._hosts.delete(host);
+    }
+    for (const [host, content] of hosts) {
+      let el = this._hosts.get(host);
+      if (!el) {
+        const ns = host.namespaceURI!;
+        el = document.createElementNS(ns, ns.endsWith('svg') ? 'g' : 'i');
+        el.setAttribute('class', 'mc-parts-fx');
+        el.setAttribute('aria-hidden', 'true');
+        // in a gauge under the needle and the value
+        host.insertBefore(el, host.querySelector(':scope>[data-mc-look=needle],:scope>.mc-gauge-text'));
+        this._hosts.set(host, el);
+      }
+      render(content, el as HTMLElement);
+    }
+  }
+
   private _measure = (): void => {
     const style = this._style;
     const wrapper = style?.parentElement;
+    if (wrapper) this._draw(wrapper);
     const box = wrapper?.querySelector(this._selector);
     if (!style || !wrapper || !box) return;
     if (box !== this._box && typeof ResizeObserver !== 'undefined') {
@@ -64,6 +97,8 @@ class BoxSize extends AsyncDirective {
   protected disconnected(): void {
     this._observer?.disconnect();
     this._box = undefined;
+    this._hosts.forEach((el) => el.remove());
+    this._hosts.clear();
   }
 
   protected reconnected(): void {

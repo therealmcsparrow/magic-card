@@ -2,6 +2,7 @@ import { CORNER_TYPES, MAX_SHAPE_POINTS } from '../../contracts/custom-shape';
 import { ENTITY_PAINT_RE } from '../../contracts/entity-colour';
 import type { SliderValueKey } from '../../contracts/mcu-library';
 import { SLIDER_ANIMATIONS_MAX, SLIDER_ANIMATION_PRESETS, type SliderAnimation } from '../../contracts/slider-look';
+import { isPlayWhen } from '../../parts/values';
 import { layerValues, partValues } from '../../parts/values';
 import { cssTime, safeColor } from '../../utils/safe-css';
 
@@ -78,6 +79,8 @@ const ANIMATION: Partial<Record<Exclude<keyof SliderAnimation, (typeof ENTITY_KE
   direction: oneOf('normal reverse alternate alternate-reverse'),
   intensity: amount,
   strength: amount,
+  // trigger says always and on; `play` only what it cannot
+  play: (v) => isPlayWhen(v) && /^(above|below|change)$/.test((v as { mode: string }).mode),
 };
 /** The longest text in a background animation. */
 export const MAX_TEXT_CHARS = 64;

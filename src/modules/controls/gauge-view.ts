@@ -7,7 +7,7 @@ import { safeColor } from '../../utils/safe-css';
 import { numericControl } from '../../utils/entity-control';
 import { stopControlEvent } from '../../utils/slider-track';
 import { currentRenderContext } from '../../services/render-context';
-import { ARCS, type Arc } from './gauge-arc';
+import { ARCS, drawingHeight } from './gauge-arc';
 import { gaugeDial } from './gauge-dial';
 import { t } from '../../card/i18n';
 
@@ -84,13 +84,6 @@ export interface GaugeControls {
   key: (e: KeyboardEvent) => void;
 }
 
-/** The height of the drawing, which is 100 wide: the half gauge is as tall as its arc, needle text and labels need. */
-export function drawingHeight(c: GaugeModuleConfig, unavailable: boolean): number {
-  if (c.gauge_style && c.gauge_style !== 'half' && ARCS[c.gauge_style]) return 100;
-  const hand = c.needle !== false && !unavailable && c.needle_style !== 'dot';
-  return (hand ? 76 : 70) + Math.max(0, (clamp(c.thickness, 2, 20, 8) - 8) / 2);
-}
-
 export class GaugeView implements ModuleView {
   renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult {
     const c = config as GaugeModuleConfig;
@@ -131,7 +124,7 @@ export class GaugeView implements ModuleView {
 /** True when the unit is moved, sized, turned or given a shadow apart from the value. */
 const hasOwnPlace = (parts: unknown): boolean => {
   const u = (parts as { unit?: Record<string, unknown> } | undefined)?.unit;
-  return !!u && ['x', 'y', 'scale', 'rotate', 'shadow'].some((k) => u[k] !== undefined);
+  return !!u && ['x', 'y', 'scale', 'rotate', 'shadow', 'effects'].some((k) => u[k] !== undefined);
 };
 
 /** The drawing of a gauge; with `controls` it is a dial the user can turn. */

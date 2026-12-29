@@ -24756,6 +24756,279 @@
     "x-max-length": 24,
     "x-source-hash": "6487036b"
   },
+  "design-studio.menu.actions": "Acties",
+  "@design-studio.menu.actions": {
+    "description": "Name of the right-click menu on empty ground. Max 40 characters.",
+    "source_text": "Actions",
+    "x-max-length": 40,
+    "x-source-hash": "ff8059dc"
+  },
+  "design-studio.menu.actions-for": "Acties voor {name}",
+  "@design-studio.menu.actions-for": {
+    "description": "Name of the right-click menu of a part or layer. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "Actions for {name}",
+    "x-max-length": 80,
+    "x-source-hash": "aac6defa"
+  },
+  "design-studio.menu.all-shown": "Alle instellingen worden getoond",
+  "@design-studio.menu.all-shown": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "source_text": "All settings are shown",
+    "x-max-length": 60,
+    "x-source-hash": "b9aed90e"
+  },
+  "design-studio.menu.already-there": "Het staat daar al",
+  "@design-studio.menu.already-there": {
+    "description": "Why the order entry cannot be used. Max 60 characters.",
+    "source_text": "It is already there",
+    "x-max-length": 60,
+    "x-source-hash": "41e8a212"
+  },
+  "design-studio.menu.back": "Naar achtergrond",
+  "@design-studio.menu.back": {
+    "description": "Menu entry: puts the layer behind all others. Max 40 characters.",
+    "source_text": "Send to back",
+    "x-max-length": 40,
+    "x-source-hash": "e3daa79e"
+  },
+  "design-studio.menu.backward": "Eén naar achteren",
+  "@design-studio.menu.backward": {
+    "description": "Menu entry: puts the layer one place back. Max 40 characters.",
+    "source_text": "Send backward",
+    "x-max-length": 40,
+    "x-source-hash": "f6cfe26a"
+  },
+  "design-studio.menu.cannot-hide": "Dit onderdeel kan niet worden verborgen",
+  "@design-studio.menu.cannot-hide": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "source_text": "This part cannot be hidden",
+    "x-max-length": 60,
+    "x-source-hash": "99facb09"
+  },
+  "design-studio.menu.copy": "Kopiëren",
+  "@design-studio.menu.copy": {
+    "description": "Menu entry: copy a layer. Max 30 characters.",
+    "source_text": "Copy",
+    "x-max-length": 30,
+    "x-source-hash": "e21f935f"
+  },
+  "design-studio.menu.copy-style": "Stijl kopiëren",
+  "@design-studio.menu.copy-style": {
+    "description": "Menu entry: copy colours, font and frame. Max 40 characters.",
+    "source_text": "Copy style",
+    "x-max-length": 40,
+    "x-source-hash": "c589316e"
+  },
+  "design-studio.menu.delete": "Verwijderen",
+  "@design-studio.menu.delete": {
+    "description": "Menu entry: removes the layer. Max 30 characters.",
+    "source_text": "Delete",
+    "x-max-length": 30,
+    "x-source-hash": "e2d0a549"
+  },
+  "design-studio.menu.duplicate": "Dupliceren",
+  "@design-studio.menu.duplicate": {
+    "description": "Menu entry: adds a copy of the layer. Max 30 characters.",
+    "source_text": "Duplicate",
+    "x-max-length": 30,
+    "x-source-hash": "02cdaabf"
+  },
+  "design-studio.menu.forward": "Eén naar voren",
+  "@design-studio.menu.forward": {
+    "description": "Menu entry: puts the layer one place forward. Max 40 characters.",
+    "source_text": "Bring forward",
+    "x-max-length": 40,
+    "x-source-hash": "2a3d681d"
+  },
+  "design-studio.menu.front": "Naar voorgrond",
+  "@design-studio.menu.front": {
+    "description": "Menu entry: puts the layer in front of all others. Max 40 characters.",
+    "source_text": "Bring to front",
+    "x-max-length": 40,
+    "x-source-hash": "520cdb7e"
+  },
+  "design-studio.menu.hidden": "{name} is verborgen",
+  "@design-studio.menu.hidden": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "{name} is hidden",
+    "x-max-length": 80,
+    "x-source-hash": "b3357aea"
+  },
+  "design-studio.menu.hide": "Verbergen",
+  "@design-studio.menu.hide": {
+    "description": "Menu entry: hides the part or layer. Max 30 characters.",
+    "source_text": "Hide",
+    "x-max-length": 30,
+    "x-source-hash": "ac20a57b"
+  },
+  "design-studio.menu.layer-copied": "{name} gekopieerd",
+  "@design-studio.menu.layer-copied": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "{name} copied",
+    "x-max-length": 80,
+    "x-source-hash": "ce848b4a"
+  },
+  "design-studio.menu.layer-unusable": "De gekopieerde laag kan niet worden gebruikt",
+  "@design-studio.menu.layer-unusable": {
+    "description": "Why pasting is refused. Max 70 characters.",
+    "source_text": "The copied layer cannot be used",
+    "x-max-length": 70,
+    "x-source-hash": "7c290b2e"
+  },
+  "design-studio.menu.lock": "Vergrendelen",
+  "@design-studio.menu.lock": {
+    "description": "Menu entry: the layer cannot be dragged. Max 30 characters.",
+    "source_text": "Lock",
+    "x-max-length": 30,
+    "x-source-hash": "db44b8db"
+  },
+  "design-studio.menu.locked": "{name} is vergrendeld",
+  "@design-studio.menu.locked": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "{name} is locked",
+    "x-max-length": 80,
+    "x-source-hash": "8b274afe"
+  },
+  "design-studio.menu.no-layer-copied": "Er is geen laag gekopieerd",
+  "@design-studio.menu.no-layer-copied": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "source_text": "No layer has been copied",
+    "x-max-length": 60,
+    "x-source-hash": "9edfe8ef"
+  },
+  "design-studio.menu.no-style-copied": "Er is geen stijl gekopieerd",
+  "@design-studio.menu.no-style-copied": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "source_text": "No style has been copied",
+    "x-max-length": 60,
+    "x-source-hash": "12ed8145"
+  },
+  "design-studio.menu.no-style-set": "Geen eigen stijl om te kopiëren",
+  "@design-studio.menu.no-style-set": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "source_text": "No style of its own to copy",
+    "x-max-length": 60,
+    "x-source-hash": "6ef96f2f"
+  },
+  "design-studio.menu.nothing-to-redo": "Er is niets om opnieuw te doen",
+  "@design-studio.menu.nothing-to-redo": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "source_text": "There is nothing to redo",
+    "x-max-length": 60,
+    "x-source-hash": "55c3f0d5"
+  },
+  "design-studio.menu.nothing-to-reset": "Er is niets gewijzigd",
+  "@design-studio.menu.nothing-to-reset": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "source_text": "Nothing has been changed",
+    "x-max-length": 60,
+    "x-source-hash": "b447c617"
+  },
+  "design-studio.menu.nothing-to-undo": "Er is niets om ongedaan te maken",
+  "@design-studio.menu.nothing-to-undo": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "source_text": "There is nothing to undo",
+    "x-max-length": 60,
+    "x-source-hash": "1e11588a"
+  },
+  "design-studio.menu.order": "Volgorde",
+  "@design-studio.menu.order": {
+    "description": "Menu entry that opens the choices for front and back. Max 30 characters.",
+    "source_text": "Order",
+    "x-max-length": 30,
+    "x-source-hash": "6be09082"
+  },
+  "design-studio.menu.order-changed": "{name} verplaatst",
+  "@design-studio.menu.order-changed": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "{name} moved",
+    "x-max-length": 80,
+    "x-source-hash": "e03fcae4"
+  },
+  "design-studio.menu.paste": "Laag plakken",
+  "@design-studio.menu.paste": {
+    "description": "Menu entry: adds the copied layer. Max 40 characters.",
+    "source_text": "Paste layer",
+    "x-max-length": 40,
+    "x-source-hash": "43af2666"
+  },
+  "design-studio.menu.paste-style": "Stijl plakken",
+  "@design-studio.menu.paste-style": {
+    "description": "Menu entry: puts the copied style on this part or layer. Max 40 characters.",
+    "source_text": "Paste style",
+    "x-max-length": 40,
+    "x-source-hash": "c8d99f8f"
+  },
+  "design-studio.menu.rename": "Naam wijzigen",
+  "@design-studio.menu.rename": {
+    "description": "Menu entry: goes to the name field of the layer. Max 30 characters.",
+    "source_text": "Rename",
+    "x-max-length": 30,
+    "x-source-hash": "3064d79a"
+  },
+  "design-studio.menu.reset": "Herstellen",
+  "@design-studio.menu.reset": {
+    "description": "Menu entry: back to the standard look and place. Max 30 characters.",
+    "source_text": "Reset",
+    "x-max-length": 30,
+    "x-source-hash": "daee7606"
+  },
+  "design-studio.menu.show": "Tonen",
+  "@design-studio.menu.show": {
+    "description": "Menu entry: shows a hidden part or layer. Max 30 characters.",
+    "source_text": "Show",
+    "x-max-length": 30,
+    "x-source-hash": "0df6f1ca"
+  },
+  "design-studio.menu.shown": "{name} wordt getoond",
+  "@design-studio.menu.shown": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "{name} is shown",
+    "x-max-length": 80,
+    "x-source-hash": "15cc2ec9"
+  },
+  "design-studio.menu.style-copied": "Stijl van {name} gekopieerd",
+  "@design-studio.menu.style-copied": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "Style of {name} copied",
+    "x-max-length": 80,
+    "x-source-hash": "f5fea1c4"
+  },
+  "design-studio.menu.style-does-not-fit": "Niets van de gekopieerde stijl past hier",
+  "@design-studio.menu.style-does-not-fit": {
+    "description": "Why the menu entry cannot be used. Max 60 characters.",
+    "source_text": "Nothing of the copied style fits here",
+    "x-max-length": 60,
+    "x-source-hash": "69f0e002"
+  },
+  "design-studio.menu.style-pasted": "Stijl geplakt op {name}",
+  "@design-studio.menu.style-pasted": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "Style pasted on {name}",
+    "x-max-length": 80,
+    "x-source-hash": "79d4a6f7"
+  },
+  "design-studio.menu.unlock": "Ontgrendelen",
+  "@design-studio.menu.unlock": {
+    "description": "Menu entry: the layer can be dragged again. Max 30 characters.",
+    "source_text": "Unlock",
+    "x-max-length": 30,
+    "x-source-hash": "4ac709aa"
+  },
+  "design-studio.menu.unlocked": "{name} is ontgrendeld",
+  "@design-studio.menu.unlocked": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "{name} is unlocked",
+    "x-max-length": 80,
+    "x-source-hash": "4310c623"
+  },
+  "design-studio.menu.was-reset": "{name} is hersteld",
+  "@design-studio.menu.was-reset": {
+    "description": "Read out by a screen reader. {name}: The name of the part or layer. Max 80 characters.",
+    "source_text": "{name} is reset",
+    "x-max-length": 80,
+    "x-source-hash": "81c25b1a"
+  },
   "design-studio.parts.add-drawing": "Tekening toevoegen",
   "@design-studio.parts.add-drawing": {
     "description": "Button that adds an own SVG layer. Max 24 characters.",
@@ -25493,6 +25766,13 @@
     "source_text": "Arc",
     "x-max-length": 24,
     "x-source-hash": "7291b1b6"
+  },
+  "design-studio.selection.part-background": "Achtergrond",
+  "@design-studio.selection.part-background": {
+    "description": "The button's own surface. Max 24 characters.",
+    "source_text": "Background",
+    "x-max-length": 24,
+    "x-source-hash": "ea2b8a87"
   },
   "design-studio.selection.part-fill": "Vulling",
   "@design-studio.selection.part-fill": {

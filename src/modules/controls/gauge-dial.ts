@@ -6,7 +6,8 @@ import { formatEntityValue } from '../../utils/entity-value';
 import { clearPendingValue, controlKey, pendingValue, setPendingValue } from '../../utils/pending-value';
 import { createLive, type Live } from '../../slider-look/live';
 import { ARCS, angleToFraction, type Arc } from './gauge-arc';
-import { drawGauge, drawingHeight } from './gauge-view';
+import { drawingHeight } from './gauge-arc';
+import { drawGauge } from './gauge-view';
 
 /** Pause after the last change before the value is sent (ms), so a few key presses are one call. */
 const SEND_MS = 300;

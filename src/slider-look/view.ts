@@ -211,7 +211,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     }));
     layer.color = '';
   });
-  const fx = animated ? sliderFx(c.slider_animations, hass, c.entity, fill, onFill(), tune) : {};
+  const fx = animated ? sliderFx(c.slider_animations, hass, c.entity, fill, onFill(), tune, value) : {};
   /** The place of the fill layer's clip among the segments. */
   const shift = (f: number) => segmentShift(f, segs, look.gap);
 

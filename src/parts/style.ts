@@ -50,6 +50,8 @@ const BUTTON_PARTS: Partial<Record<PartName, Target[]>> = {
   state: boxes(BUTTON('.mc-button-state')),
 };
 
+BUTTON_PARTS.background = [target('surface', '.mc-button-inner', { color: (c) => [`background-color:${c}`] })];
+
 const GAUGE_PARTS: Partial<Record<PartName, Target[]>> = {
   arc: [
     target('dial', DIAL('arc'), {
@@ -104,7 +106,7 @@ const round = (n: number): number => Math.round(n * 10000) / 10000;
 export const paintOf = (value: string | undefined, stateObj: HassEntity | undefined): string | undefined =>
   value === undefined ? undefined : /^\s*entity\b/.test(value) ? entityPaint(value, stateObj) : value;
 
-function move(look: PartLook, t: Target, mod: CardModule): string[] {
+export function move(look: PartLook, t: Target, mod: CardModule): string[] {
   const { x, y, scale, rotate } = look;
   if (t.kind === 'piece') return [];
   const out: string[] = [];
@@ -121,7 +123,7 @@ function move(look: PartLook, t: Target, mod: CardModule): string[] {
   }
   if (scale !== undefined) out.push(`scale:${scale}`);
   if (rotate !== undefined) out.push(`rotate:${rotate}deg`);
-  if (!out.length) return out;
+  if (!out.length && !look.effects) return out;
   if (t.kind === 'dial') {
     const style = (mod as GaugeModuleConfig).gauge_style;
     const arc = ARCS[style && ARCS[style] ? style : 'half'];
@@ -242,7 +244,7 @@ export function partCss(
         if (value !== undefined) add([`.mc-gauge svg ${elements}`], [`${how === 'fill' ? 'fill' : 'stroke'}:${value}`]);
       }
     }
-    if (type === 'slider' && (look.scale !== undefined || look.rotate !== undefined)) css += name === 'ticks' ? pivots(at, mod) : middles(at, name);
+    if (type === 'slider' && (look.scale !== undefined || look.rotate !== undefined || look.effects)) css += name === 'ticks' ? pivots(at, mod) : middles(at, name);
   }
   return css;
 }

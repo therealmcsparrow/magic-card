@@ -539,6 +539,162 @@
     "text": "Value size",
     "hash": "6487036b"
   },
+  "design-studio.menu.actions": {
+    "text": "Actions",
+    "hash": "ff8059dc"
+  },
+  "design-studio.menu.actions-for": {
+    "text": "Actions for {name}",
+    "hash": "aac6defa"
+  },
+  "design-studio.menu.all-shown": {
+    "text": "All settings are shown",
+    "hash": "b9aed90e"
+  },
+  "design-studio.menu.already-there": {
+    "text": "It is already there",
+    "hash": "41e8a212"
+  },
+  "design-studio.menu.back": {
+    "text": "Send to back",
+    "hash": "e3daa79e"
+  },
+  "design-studio.menu.backward": {
+    "text": "Send backward",
+    "hash": "f6cfe26a"
+  },
+  "design-studio.menu.cannot-hide": {
+    "text": "This part cannot be hidden",
+    "hash": "99facb09"
+  },
+  "design-studio.menu.copy": {
+    "text": "Copy",
+    "hash": "e21f935f"
+  },
+  "design-studio.menu.copy-style": {
+    "text": "Copy style",
+    "hash": "c589316e"
+  },
+  "design-studio.menu.delete": {
+    "text": "Delete",
+    "hash": "e2d0a549"
+  },
+  "design-studio.menu.duplicate": {
+    "text": "Duplicate",
+    "hash": "02cdaabf"
+  },
+  "design-studio.menu.forward": {
+    "text": "Bring forward",
+    "hash": "2a3d681d"
+  },
+  "design-studio.menu.front": {
+    "text": "Bring to front",
+    "hash": "520cdb7e"
+  },
+  "design-studio.menu.hidden": {
+    "text": "{name} is hidden",
+    "hash": "b3357aea"
+  },
+  "design-studio.menu.hide": {
+    "text": "Hide",
+    "hash": "ac20a57b"
+  },
+  "design-studio.menu.layer-copied": {
+    "text": "{name} copied",
+    "hash": "ce848b4a"
+  },
+  "design-studio.menu.layer-unusable": {
+    "text": "The copied layer cannot be used",
+    "hash": "7c290b2e"
+  },
+  "design-studio.menu.lock": {
+    "text": "Lock",
+    "hash": "db44b8db"
+  },
+  "design-studio.menu.locked": {
+    "text": "{name} is locked",
+    "hash": "8b274afe"
+  },
+  "design-studio.menu.no-layer-copied": {
+    "text": "No layer has been copied",
+    "hash": "9edfe8ef"
+  },
+  "design-studio.menu.no-style-copied": {
+    "text": "No style has been copied",
+    "hash": "12ed8145"
+  },
+  "design-studio.menu.no-style-set": {
+    "text": "No style of its own to copy",
+    "hash": "6ef96f2f"
+  },
+  "design-studio.menu.nothing-to-redo": {
+    "text": "There is nothing to redo",
+    "hash": "55c3f0d5"
+  },
+  "design-studio.menu.nothing-to-reset": {
+    "text": "Nothing has been changed",
+    "hash": "b447c617"
+  },
+  "design-studio.menu.nothing-to-undo": {
+    "text": "There is nothing to undo",
+    "hash": "1e11588a"
+  },
+  "design-studio.menu.order": {
+    "text": "Order",
+    "hash": "6be09082"
+  },
+  "design-studio.menu.order-changed": {
+    "text": "{name} moved",
+    "hash": "e03fcae4"
+  },
+  "design-studio.menu.paste": {
+    "text": "Paste layer",
+    "hash": "43af2666"
+  },
+  "design-studio.menu.paste-style": {
+    "text": "Paste style",
+    "hash": "c8d99f8f"
+  },
+  "design-studio.menu.rename": {
+    "text": "Rename",
+    "hash": "3064d79a"
+  },
+  "design-studio.menu.reset": {
+    "text": "Reset",
+    "hash": "daee7606"
+  },
+  "design-studio.menu.show": {
+    "text": "Show",
+    "hash": "0df6f1ca"
+  },
+  "design-studio.menu.shown": {
+    "text": "{name} is shown",
+    "hash": "15cc2ec9"
+  },
+  "design-studio.menu.style-copied": {
+    "text": "Style of {name} copied",
+    "hash": "f5fea1c4"
+  },
+  "design-studio.menu.style-does-not-fit": {
+    "text": "Nothing of the copied style fits here",
+    "hash": "69f0e002"
+  },
+  "design-studio.menu.style-pasted": {
+    "text": "Style pasted on {name}",
+    "hash": "79d4a6f7"
+  },
+  "design-studio.menu.unlock": {
+    "text": "Unlock",
+    "hash": "4ac709aa"
+  },
+  "design-studio.menu.unlocked": {
+    "text": "{name} is unlocked",
+    "hash": "4310c623"
+  },
+  "design-studio.menu.was-reset": {
+    "text": "{name} is reset",
+    "hash": "81c25b1a"
+  },
   "design-studio.parts.add-drawing": {
     "text": "Add drawing",
     "hash": "05ea464a"
@@ -958,6 +1114,10 @@
   "design-studio.selection.part-arc": {
     "text": "Arc",
     "hash": "7291b1b6"
+  },
+  "design-studio.selection.part-background": {
+    "text": "Background",
+    "hash": "ea2b8a87"
   },
   "design-studio.selection.part-fill": {
     "text": "Fill",

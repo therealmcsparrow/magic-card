@@ -255,6 +255,10 @@ class GaugePart implements StudioPart {
     </div>`;
   }
 
+  get menu(): PartPanel['menu'] {
+    return this._panel.menu;
+  }
+
   drawer(): TemplateResult {
     return this._panel.drawer(() => this._settings());
   }

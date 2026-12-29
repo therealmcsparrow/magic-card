@@ -713,6 +713,231 @@
     "note": "Text size of the value, where the gauge is 100 wide.",
     "max": 24
   },
+  "design-studio.menu.actions": {
+    "text": "Actions",
+    "note": "Name of the right-click menu on empty ground.",
+    "max": 40
+  },
+  "design-studio.menu.actions-for": {
+    "text": "Actions for {name}",
+    "note": "Name of the right-click menu of a part or layer.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.all-shown": {
+    "text": "All settings are shown",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.already-there": {
+    "text": "It is already there",
+    "note": "Why the order entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.back": {
+    "text": "Send to back",
+    "note": "Menu entry: puts the layer behind all others.",
+    "max": 40
+  },
+  "design-studio.menu.backward": {
+    "text": "Send backward",
+    "note": "Menu entry: puts the layer one place back.",
+    "max": 40
+  },
+  "design-studio.menu.cannot-hide": {
+    "text": "This part cannot be hidden",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.copy": {
+    "text": "Copy",
+    "note": "Menu entry: copy a layer.",
+    "max": 30
+  },
+  "design-studio.menu.copy-style": {
+    "text": "Copy style",
+    "note": "Menu entry: copy colours, font and frame.",
+    "max": 40
+  },
+  "design-studio.menu.delete": {
+    "text": "Delete",
+    "note": "Menu entry: removes the layer.",
+    "max": 30
+  },
+  "design-studio.menu.duplicate": {
+    "text": "Duplicate",
+    "note": "Menu entry: adds a copy of the layer.",
+    "max": 30
+  },
+  "design-studio.menu.forward": {
+    "text": "Bring forward",
+    "note": "Menu entry: puts the layer one place forward.",
+    "max": 40
+  },
+  "design-studio.menu.front": {
+    "text": "Bring to front",
+    "note": "Menu entry: puts the layer in front of all others.",
+    "max": 40
+  },
+  "design-studio.menu.hidden": {
+    "text": "{name} is hidden",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.hide": {
+    "text": "Hide",
+    "note": "Menu entry: hides the part or layer.",
+    "max": 30
+  },
+  "design-studio.menu.layer-copied": {
+    "text": "{name} copied",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.layer-unusable": {
+    "text": "The copied layer cannot be used",
+    "note": "Why pasting is refused.",
+    "max": 70
+  },
+  "design-studio.menu.lock": {
+    "text": "Lock",
+    "note": "Menu entry: the layer cannot be dragged.",
+    "max": 30
+  },
+  "design-studio.menu.locked": {
+    "text": "{name} is locked",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.no-layer-copied": {
+    "text": "No layer has been copied",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.no-style-copied": {
+    "text": "No style has been copied",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.no-style-set": {
+    "text": "No style of its own to copy",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.nothing-to-redo": {
+    "text": "There is nothing to redo",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.nothing-to-reset": {
+    "text": "Nothing has been changed",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.nothing-to-undo": {
+    "text": "There is nothing to undo",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.order": {
+    "text": "Order",
+    "note": "Menu entry that opens the choices for front and back.",
+    "max": 30
+  },
+  "design-studio.menu.order-changed": {
+    "text": "{name} moved",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.paste": {
+    "text": "Paste layer",
+    "note": "Menu entry: adds the copied layer.",
+    "max": 40
+  },
+  "design-studio.menu.paste-style": {
+    "text": "Paste style",
+    "note": "Menu entry: puts the copied style on this part or layer.",
+    "max": 40
+  },
+  "design-studio.menu.rename": {
+    "text": "Rename",
+    "note": "Menu entry: goes to the name field of the layer.",
+    "max": 30
+  },
+  "design-studio.menu.reset": {
+    "text": "Reset",
+    "note": "Menu entry: back to the standard look and place.",
+    "max": 30
+  },
+  "design-studio.menu.show": {
+    "text": "Show",
+    "note": "Menu entry: shows a hidden part or layer.",
+    "max": 30
+  },
+  "design-studio.menu.shown": {
+    "text": "{name} is shown",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.style-copied": {
+    "text": "Style of {name} copied",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.style-does-not-fit": {
+    "text": "Nothing of the copied style fits here",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.style-pasted": {
+    "text": "Style pasted on {name}",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.unlock": {
+    "text": "Unlock",
+    "note": "Menu entry: the layer can be dragged again.",
+    "max": 30
+  },
+  "design-studio.menu.unlocked": {
+    "text": "{name} is unlocked",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.was-reset": {
+    "text": "{name} is reset",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
   "design-studio.parts.add-drawing": {
     "text": "Add drawing",
     "note": "Button that adds an own SVG layer.",
@@ -1312,6 +1537,11 @@
   "design-studio.selection.part-arc": {
     "text": "Arc",
     "note": "Part of a gauge.",
+    "max": 24
+  },
+  "design-studio.selection.part-background": {
+    "text": "Background",
+    "note": "The button's own surface.",
     "max": 24
   },
   "design-studio.selection.part-fill": {

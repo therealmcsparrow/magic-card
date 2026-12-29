@@ -34,6 +34,10 @@ export interface PartEdit {
   done: boolean;
 }
 
+const selections = new WeakMap<HTMLElement, PartSelection>();
+/** The selection of a preview. */
+export const selectionOf = (preview: HTMLElement): PartSelection | undefined => selections.get(preview);
+
 /** A layer's id; one without takes its place in the list. */
 export const layerKey = (layer: Pick<OwnLayer, 'id'>, index: number): string => layer.id ?? `#${index}`;
 
@@ -81,6 +85,7 @@ const PART_LABELS: Record<PartName, () => string> = {
   track: () => t('design-studio.selection.part-track'),
   fill: () => t('design-studio.selection.part-fill'),
   handle: () => t('design-studio.selection.part-handle'),
+  background: () => t('design-studio.selection.part-background'),
 };
 const LAYER_LABELS: Record<OwnLayer['kind'], () => string> = {
   text: () => t('design-studio.selection.layer-text'),
@@ -123,6 +128,8 @@ interface Item {
   pivot: Point;
   /** A click or tap on the preview finds it. */
   pickable: boolean;
+  /** A locked layer: a right-click still finds it, to unlock it. */
+  locked?: boolean;
   /** Its frame has handles. */
   editable: boolean;
   /** x, y, rotate and scale of a part; x, y, w, h and rotate of a layer, with their standards. */
@@ -178,6 +185,7 @@ export class PartSelection implements ReactiveController {
     private readonly _source: SelectionSource,
   ) {
     _host.addController(this);
+    selections.set(_host, this);
   }
 
   private get _on(): boolean {
@@ -252,9 +260,11 @@ export class PartSelection implements ReactiveController {
     this._box = box;
     const layers = this._layers(box, wrapper);
     const parts = this._parts(box, wrapper, boxElement, local);
-    // the topmost first: layers over the control, the parts with the smallest first, layers behind
+    // the topmost first: layers over the control, the parts with the smallest first, layers behind, the button's surface
     const area = (i: Item): number => i.rect.w * i.rect.h;
-    this._items = [...layers.front, ...parts.sort((a, b) => area(a) - area(b)), ...layers.behind];
+    const surface = (i: Item): boolean => i.target.kind === 'part' && i.target.name === 'background';
+    parts.sort((a, b) => area(a) - area(b));
+    this._items = [...layers.front, ...parts.filter((i) => !surface(i)), ...layers.behind, ...parts.filter(surface)];
   }
 
   private _layers(box: Bounds, wrapper: Element): { front: Item[]; behind: Item[] } {
@@ -274,6 +284,7 @@ export class PartSelection implements ReactiveController {
         rect,
         pivot: { x: rect.cx, y: rect.cy },
         pickable: free && !!wrapper.querySelector('.mc-parts-layer') && shown(layer, { hass, mod: module as unknown as CardModule, stateObj }),
+        locked: layer.locked && !layer.hidden,
         editable: free,
         now: { x, y, w, h, rotate },
         grips: [],
@@ -316,7 +327,7 @@ export class PartSelection implements ReactiveController {
         if (rotate && elements.length === 1 && one.offsetWidth) rect = { ...rect, w: one.offsetWidth * scale, h: one.offsetHeight * scale, rotate };
       }
       pivot ??= name === 'ticks' && type === 'slider' ? { x: box.left + box.width * (0.5 + x / 100), y: box.top + box.height * (0.5 + y / 100) } : { x: rect.cx, y: rect.cy };
-      items.push({ key: `part:${name}`, target: { kind: 'part', name }, rect, pivot, pickable: !look.hidden, editable: !look.hidden, now: { x, y, scale, rotate }, grips: this._partGrips(name, kind, look, elements[0]) });
+      items.push({ key: `part:${name}`, target: { kind: 'part', name }, rect, pivot, pickable: !look.hidden, editable: !look.hidden && name !== 'background', now: { x, y, scale, rotate }, grips: name === 'background' ? [] : this._partGrips(name, kind, look, elements[0]) });
     }
     return items;
   }
@@ -382,6 +393,25 @@ export class PartSelection implements ReactiveController {
     return key ? this._items.find((i) => i.key === key) : undefined;
   }
 
+  /** What a right-click or long press is on; `onFrame`: it is on the frame of the selection. */
+  targetAt(at: Pick<MouseEvent, 'clientX' | 'clientY'>, onFrame: boolean): PartTarget | undefined {
+    if (!this._on) return undefined;
+    this.measure();
+    if (!this._source.slot()) return undefined;
+    const p = this._point(at);
+    const under = (i: Item): boolean => contains(i.rect, p, HIT);
+    const hit = this._items.find((i) => i.pickable && under(i)) ?? this._items.find((i) => i.locked && under(i));
+    const current = this._current;
+    // as with a click: the selected one stays, unless what is found lies over it
+    if (onFrame && current && !(hit && this._items.indexOf(hit) < this._items.indexOf(current))) return current.target;
+    return hit?.target;
+  }
+
+  /** Gives up the drag that goes on. */
+  cancel(): void {
+    this._drag?.cancel();
+  }
+
   private _select(target: PartTarget | undefined): void {
     if (keyOf(target) === keyOf(this._host.selected)) return;
     this._host.selected = target;
@@ -393,7 +423,7 @@ export class PartSelection implements ReactiveController {
   }
 
   /** A pointer position in the pixels of the slot. */
-  private _point(e: PointerEvent): Point {
+  private _point(e: Pick<MouseEvent, 'clientX' | 'clientY'>): Point {
     const slot = this._source.slot()!;
     const r = slot.getBoundingClientRect();
     const zoom = slot.offsetWidth ? r.width / slot.offsetWidth || 1 : 1;

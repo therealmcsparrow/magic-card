@@ -1,7 +1,7 @@
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
 import { repeat } from 'lit/directives/repeat.js';
-import { LAYER_KINDS, MAX_LAYERS, PART_LIMITS, PART_NAMES, PART_SHADOWS, type OwnLayer, type PartLook, type PartName, type PartsModule } from '../../contracts/parts';
+import { BACKGROUND_KEYS, LAYER_KINDS, MAX_LAYERS, PART_LIMITS, PART_NAMES, PART_SHADOWS, type OwnLayer, type PartLook, type PartName, type PartsModule } from '../../contracts/parts';
 import { partValues, type PartLeftOut } from '../../parts/values';
 import { seg } from '../../ui-kit/templates/choice';
 import { t } from '../i18n';
@@ -10,6 +10,7 @@ import { colourField, numberField } from './fields';
 import {
   canAdd, canCopy, copyLayer, ENTITY_COLOUR, fontField, LayerFields, moveLayer, newLayer, patched, selectField, usable, withIds, type LayerKind, type LayerPatch,
 } from './layer-panel';
+import { PartMenu } from './part-menu';
 import { applyPartEdit, layerKey, targetName, type PartEdit, type PartSelect, type PartTarget } from './selection';
 
 // The parts and own layers of one module in the drawer: the list, the settings of what is selected, and what the preview
@@ -34,7 +35,7 @@ type Group = 'font' | 'background' | 'frame';
 const BOX: readonly Group[] = ['font', 'background', 'frame'];
 const SURFACE: readonly Group[] = ['background', 'frame'];
 const GROUPS: Record<PartsModule, Partial<Record<PartName, readonly Group[]>>> = {
-  button: { icon: BOX, label: BOX, state: BOX },
+  button: { icon: BOX, label: BOX, state: BOX, background: SURFACE },
   gauge: { arc: ['background'], value: ['font'], unit: ['font'], name: BOX, limits: ['font'] },
   slider: { track: SURFACE, fill: SURFACE, handle: SURFACE, value: BOX, icon: BOX, ticks: BOX },
 };
@@ -54,18 +55,20 @@ export class PartPanel {
   private _dragged = false;
   private _refusal = '';
   private readonly _fields: LayerFields;
+  readonly menu: PartMenu;
 
   constructor(
-    private readonly _host: StudioHost,
-    private readonly _type: PartsModule,
+    readonly host: StudioHost,
+    readonly type: PartsModule,
     private readonly _undrawn: (name: PartName, config: Bag) => Undrawn | undefined,
   ) {
+    this.menu = new PartMenu(this);
     this._fields = new LayerFields({
-      hass: () => _host.hass,
-      layer: (id) => this._layer(id),
-      write: (id, patch) => this._writeLayer(id, patch),
-      refuse: (text) => this._refuse(text),
-      otherSvgBytes: (id) => this._layers.reduce((n, l, i) => n + (layerKey(l, i) !== id && l.svg ? new TextEncoder().encode(l.svg).length : 0), 0),
+      hass: () => host.hass,
+      layer: (id) => this.layer(id),
+      write: (id, patch) => this.writeLayer(id, patch),
+      refuse: (text) => this.refuse(text),
+      otherSvgBytes: (id) => this.layers.reduce((n, l, i) => n + (layerKey(l, i) !== id && l.svg ? new TextEncoder().encode(l.svg).length : 0), 0),
     });
   }
 
@@ -84,7 +87,7 @@ export class PartPanel {
   }
 
   /** The settings as drawn, a drag that goes on included. */
-  config(base: DesignConfig = this._host.config): DesignConfig {
+  config(base: DesignConfig = this.host.config): DesignConfig {
     return this._draft ? withKeys(base, this._draft) : base;
   }
 
@@ -92,17 +95,31 @@ export class PartPanel {
     return this.config() as Config;
   }
 
-  private get _layers(): OwnLayer[] {
+  get layers(): OwnLayer[] {
     return this._config.layers ?? [];
   }
 
-  private _layer(id: string): OwnLayer | undefined {
-    return this._layers.find((l, i) => layerKey(l, i) === id);
+  look(name: PartName): PartLook | undefined {
+    return this._config.parts?.[name];
+  }
+
+  /** Which groups of settings change how the part is drawn. */
+  groups(name: PartName): readonly string[] {
+    return GROUPS[this.type][name] ?? [];
+  }
+
+  /** The button's own surface has no place, size, turn or text. */
+  takes(name: PartName, key: string): boolean {
+    return name !== 'background' || (BACKGROUND_KEYS as readonly string[]).includes(key);
+  }
+
+  layer(id: string): OwnLayer | undefined {
+    return this.layers.find((l, i) => layerKey(l, i) === id);
   }
 
   /** Parts or own layers are set. */
   get used(): boolean {
-    return this._host.config.parts !== undefined || this._host.config.layers !== undefined;
+    return this.host.config.parts !== undefined || this.host.config.layers !== undefined;
   }
 
   /** A design that is opened: nothing is selected, and every layer gets an id. */
@@ -115,17 +132,25 @@ export class PartPanel {
 
   /** The settings were replaced: a layer that is no longer there is not selected. */
   reset(): void {
+    this.menu.close();
     this._draft = undefined;
     this._refusal = '';
     this._fields.reset();
-    if (this._selected?.kind === 'layer' && !this._layer(this._selected.id)) this._selected = undefined;
+    if (this._selected?.kind === 'layer' && !this.layer(this._selected.id)) this._selected = undefined;
+  }
+
+  /** A change that is a step of its own in the history, however soon it follows another one. */
+  own(write: () => void): void {
+    this._dragged = true;
+    write();
+    this._dragged = false;
   }
 
   select(target: PartTarget | undefined): void {
     this._selected = target;
     this._refusal = '';
     this._fields.reset();
-    this._host.update();
+    this.host.update();
   }
 
   readonly onSelect = (e: CustomEvent<PartSelect>): void => this.select(e.detail.target);
@@ -134,16 +159,16 @@ export class PartPanel {
     const { target, patch, done } = e.detail;
     const dragged = !!this._draft;
     this._draft = undefined;
-    if (!patch) return this._host.update();
-    const change = applyPartEdit(this._host.config as Config, target, patch) as Bag;
+    if (!patch) return this.host.update();
+    const change = applyPartEdit(this.host.config as Config, target, patch) as Bag;
     if (!done) this._draft = change;
     else {
       // a drag is one step of its own; key presses on one setting count as one
       this._dragged = dragged;
-      this._host.change(change);
+      this.host.change(change);
       this._dragged = false;
     }
-    this._host.update();
+    this.host.update();
   };
 
   /** The name of a change of `parts` or `layers` in the history. */
@@ -164,101 +189,108 @@ export class PartPanel {
     const [key, name] = path.split('.');
     if (key === 'layers') return t('design-studio.parts.own-layers');
     if (key !== 'parts') return undefined;
-    return (PART_NAMES[this._type] as readonly string[]).includes(name) ? targetName({ kind: 'part', name: name as PartName }) : t('design-studio.parts.parts-and-layers');
+    return (PART_NAMES[this.type] as readonly string[]).includes(name) ? targetName({ kind: 'part', name: name as PartName }) : t('design-studio.parts.parts-and-layers');
   }
 
   // ── writing ──
 
-  private _refuse(text: string): void {
+  refuse(text: string): void {
     this._refusal = text;
-    this._host.update();
+    this.host.update();
   }
 
-  private _writeLayers(layers: OwnLayer[]): void {
+  writeLayers(layers: OwnLayer[]): void {
     this._refusal = '';
-    this._host.change({ layers: layers.length ? layers : undefined });
-    this._host.update();
+    this.host.change({ layers: layers.length ? layers : undefined });
+    this.host.update();
   }
 
-  private _writeLayer(id: string, patch: LayerPatch): boolean {
-    const layer = this._layer(id);
+  writeLayer(id: string, patch: LayerPatch): boolean {
+    const layer = this.layer(id);
     if (!layer) return false;
     const next = patched(layer, patch);
     if (!usable(next)) {
-      this._refuse(t('design-studio.parts.value-refused'));
+      this.refuse(t('design-studio.parts.value-refused'));
       return false;
     }
-    this._writeLayers(this._layers.map((l) => (l === layer ? next : l)));
+    this.writeLayers(this.layers.map((l) => (l === layer ? next : l)));
     return true;
   }
 
-  private _writePart(name: PartName, patch: Bag): void {
+  writePart(name: PartName, patch: Bag): void {
     const look = { ...this._config.parts?.[name], ...patch } as Bag;
     for (const [k, v] of Object.entries(patch)) {
       if (v === undefined || v === '' || v === false || ((k === 'x' || k === 'y' || k === 'rotate') && v === 0) || (k === 'scale' && v === 1)) delete look[k];
     }
     const left: PartLeftOut[] = [];
-    partValues(this._type, { [name]: look }, left);
-    if (left.length) return this._refuse(t('design-studio.parts.value-refused'));
+    partValues(this.type, { [name]: look }, left);
+    if (left.length) return this.refuse(t('design-studio.parts.value-refused'));
     const parts: Bag = { ...this._config.parts, [name]: look };
     if (!Object.keys(look).length) delete parts[name];
     this._refusal = '';
-    this._host.change({ parts: Object.keys(parts).length ? parts : undefined });
-    this._host.update();
+    this.host.change({ parts: Object.keys(parts).length ? parts : undefined });
+    this.host.update();
   }
 
   // ── what is done from the list ──
 
   private async _focus(selector: string): Promise<void> {
-    this._host.update();
-    await this._host.element.updateComplete;
-    this._host.element.renderRoot.querySelector<HTMLElement>(selector)?.focus();
+    this.host.update();
+    await this.host.element.updateComplete;
+    this.host.element.renderRoot.querySelector<HTMLElement>(selector)?.focus();
   }
 
   private _act(key: string, act: string): string {
     return `[data-row="${key}"] [data-act="${act}"]`;
   }
 
-  private _add(kind: LayerKind): void {
-    if (!canAdd(this._layers)) return;
-    const layer = newLayer(this._layers, kind);
+  add(kind: LayerKind): void {
+    if (!canAdd(this.layers)) return;
+    const layer = newLayer(this.layers, kind);
     this.editing = true;
-    this._writeLayers([...this._layers, layer]);
+    this.writeLayers([...this.layers, layer]);
     this.select({ kind: 'layer', id: layer.id! });
-    this._host.say(t('design-studio.parts.added', { name: this._name(layer) }));
+    this.host.say(t('design-studio.parts.added', { name: this.name(layer) }));
   }
 
-  private _copy(layer: OwnLayer): void {
-    const copy = copyLayer(this._layers, layer.id!);
-    if (!copy) return;
-    this._writeLayers(copy.layers);
+  /** A second one of the layer; its id, or undefined when there is no room for it. */
+  duplicate(layer: OwnLayer): string | undefined {
+    const copy = copyLayer(this.layers, layer.id!);
+    if (!copy) return undefined;
+    this.writeLayers(copy.layers);
     this.select({ kind: 'layer', id: copy.id });
-    this._host.say(t('design-studio.parts.copied', { name: this._name(layer) }));
-    void this._focus(this._act(`layer:${copy.id}`, 'select'));
+    this.host.say(t('design-studio.parts.copied', { name: this.name(layer) }));
+    return copy.id;
   }
 
-  private _delete(layer: OwnLayer): void {
+  /** Removes the layer and returns what takes the focus instead of it. */
+  remove(layer: OwnLayer): string {
     const rows = this._order().map((l) => l.id!);
     const at = rows.indexOf(layer.id!);
     const next = rows[at + 1] ?? rows[at - 1];
-    const name = this._name(layer);
+    const name = this.name(layer);
     if (this._selected?.kind === 'layer' && this._selected.id === layer.id) this.select(undefined);
-    this._writeLayers(this._layers.filter((l) => l !== layer));
-    this._host.say(t('design-studio.parts.deleted', { name }));
-    void this._focus(next ? this._act(`layer:${next}`, 'select') : '[data-add]');
+    this.writeLayers(this.layers.filter((l) => l !== layer));
+    this.host.say(t('design-studio.parts.deleted', { name }));
+    return next ? this._act(`layer:${next}`, 'select') : '[data-add]';
+  }
+
+  private async _copy(layer: OwnLayer): Promise<void> {
+    const id = this.duplicate(layer);
+    if (id) await this._focus(this._act(`layer:${id}`, 'select'));
   }
 
   private _move(layer: OwnLayer, up: boolean): void {
-    const next = moveLayer(this._layers, layer.id!, up);
+    const next = moveLayer(this.layers, layer.id!, up);
     if (!next) return;
-    this._writeLayers(next);
+    this.writeLayers(next);
     const behind = next.find((l) => l.id === layer.id)!.behind;
-    const name = this._name(layer);
-    this._host.say(behind ? t('design-studio.parts.moved-behind', { name }) : up ? t('design-studio.parts.moved-up', { name }) : t('design-studio.parts.moved-down', { name }));
+    const name = this.name(layer);
+    this.host.say(behind ? t('design-studio.parts.moved-behind', { name }) : up ? t('design-studio.parts.moved-up', { name }) : t('design-studio.parts.moved-down', { name }));
     void this._focus(this._act(`layer:${layer.id}`, up ? 'up' : 'down'));
   }
 
-  private _rename(layer: OwnLayer): void {
+  rename(layer: OwnLayer): void {
     this.select({ kind: 'layer', id: layer.id! });
     void this._focus('#pp-name');
   }
@@ -273,14 +305,14 @@ export class PartPanel {
 
   /** The layers as listed: the one on top first, those behind the control last. */
   private _order(): OwnLayer[] {
-    const top = [...this._layers].reverse();
+    const top = [...this.layers].reverse();
     return [...top.filter((l) => !l.behind), ...top.filter((l) => l.behind)];
   }
 
   /** The name of a layer; two without one of their own are told apart by a number. */
-  private _name(layer: OwnLayer): string {
+  name(layer: OwnLayer): string {
     if (layer.name) return layer.name;
-    const alike = this._layers.filter((l) => l.kind === layer.kind && !l.name);
+    const alike = this.layers.filter((l) => l.kind === layer.kind && !l.name);
     const base = targetName({ kind: 'layer', id: layer.id ?? '' }, [{ ...layer, id: layer.id ?? '' }]);
     const n = alike.findIndex((l) => l.id === layer.id);
     return alike.length > 1 && n >= 0 && BASE_LABELS[layer.kind] ? t('design-studio.parts.numbered', { name: base, n: n + 1 }) : base;
@@ -315,32 +347,34 @@ export class PartPanel {
     const hidden = look?.hidden === true;
     return html`<li class="pp-row ${undrawn || hidden ? 'pp-muted' : ''}" data-row="part:${name}">
       ${this._choose({ kind: 'part', name }, label, undrawn?.why)}
-      ${this._button({ act: 'hide', label: t('design-studio.parts.hide', { name: label }), icon: hidden ? 'mdi:eye-off-outline' : 'mdi:eye-outline', pressed: hidden, click: () => this._writePart(name, { hidden: !hidden }) })}
-      ${this._button({ act: 'reset', label: t('design-studio.parts.reset-part', { name: label }), icon: 'mdi:restore', off: !look, click: () => this._resetPart(name) })}
+      ${this.takes(name, 'hidden')
+        ? this._button({ act: 'hide', label: t('design-studio.parts.hide', { name: label }), icon: hidden ? 'mdi:eye-off-outline' : 'mdi:eye-outline', pressed: hidden, click: () => this.writePart(name, { hidden: !hidden }) })
+        : nothing}
+      ${this._button({ act: 'reset', label: t('design-studio.parts.reset-part', { name: label }), icon: 'mdi:restore', off: !look, click: () => this.resetPart(name) })}
     </li>`;
   }
 
-  private _resetPart(name: PartName): void {
-    this._writePart(name, Object.fromEntries(Object.keys(this._config.parts?.[name] ?? {}).map((k) => [k, undefined])));
+  resetPart(name: PartName): void {
+    this.writePart(name, Object.fromEntries(Object.keys(this._config.parts?.[name] ?? {}).map((k) => [k, undefined])));
   }
 
   private _layerRow(layer: OwnLayer): TemplateResult {
     const id = layer.id!;
-    const name = this._name(layer);
+    const name = this.name(layer);
     const on = this._selected?.kind === 'layer' && this._selected.id === id;
     const hidden = layer.hidden === true;
     const locked = layer.locked === true;
     return html`<li class="pp-row ${hidden ? 'pp-muted' : ''}" data-row="layer:${id}">
       ${this._choose({ kind: 'layer', id }, name)}
-      ${this._button({ act: 'hide', label: t('design-studio.parts.hide', { name }), icon: hidden ? 'mdi:eye-off-outline' : 'mdi:eye-outline', pressed: hidden, click: () => void this._writeLayer(id, { hidden: !hidden }) })}
-      ${this._button({ act: 'lock', label: t('design-studio.parts.lock', { name }), icon: locked ? 'mdi:lock-outline' : 'mdi:lock-open-variant-outline', pressed: locked, click: () => void this._writeLayer(id, { locked: !locked }) })}
+      ${this._button({ act: 'hide', label: t('design-studio.parts.hide', { name }), icon: hidden ? 'mdi:eye-off-outline' : 'mdi:eye-outline', pressed: hidden, click: () => void this.writeLayer(id, { hidden: !hidden }) })}
+      ${this._button({ act: 'lock', label: t('design-studio.parts.lock', { name }), icon: locked ? 'mdi:lock-outline' : 'mdi:lock-open-variant-outline', pressed: locked, click: () => void this.writeLayer(id, { locked: !locked }) })}
       ${on
         ? html`<div class="pp-actions">
-            ${this._button({ act: 'up', label: t('design-studio.parts.up', { name }), icon: 'mdi:arrow-up', off: !moveLayer(this._layers, id, true), click: () => this._move(layer, true) })}
-            ${this._button({ act: 'down', label: t('design-studio.parts.down', { name }), icon: 'mdi:arrow-down', off: !moveLayer(this._layers, id, false), click: () => this._move(layer, false) })}
-            ${this._button({ act: 'copy', label: t('design-studio.parts.copy', { name }), icon: 'mdi:content-copy', off: !canCopy(this._layers, layer), click: () => this._copy(layer) })}
-            ${this._button({ act: 'rename', label: t('design-studio.parts.rename', { name }), icon: 'mdi:rename-outline', click: () => this._rename(layer) })}
-            ${this._button({ act: 'delete', label: t('design-studio.parts.delete', { name }), icon: 'mdi:delete-outline', click: () => this._delete(layer) })}
+            ${this._button({ act: 'up', label: t('design-studio.parts.up', { name }), icon: 'mdi:arrow-up', off: !moveLayer(this.layers, id, true), click: () => this._move(layer, true) })}
+            ${this._button({ act: 'down', label: t('design-studio.parts.down', { name }), icon: 'mdi:arrow-down', off: !moveLayer(this.layers, id, false), click: () => this._move(layer, false) })}
+            ${this._button({ act: 'copy', label: t('design-studio.parts.copy', { name }), icon: 'mdi:content-copy', off: !canCopy(this.layers, layer), click: () => void this._copy(layer) })}
+            ${this._button({ act: 'rename', label: t('design-studio.parts.rename', { name }), icon: 'mdi:rename-outline', click: () => this.rename(layer) })}
+            ${this._button({ act: 'delete', label: t('design-studio.parts.delete', { name }), icon: 'mdi:delete-outline', click: () => void this._focus(this.remove(layer)) })}
           </div>`
         : nothing}
     </li>`;
@@ -353,16 +387,17 @@ export class PartPanel {
         ? html`<h3 class="pp-group">${heading}</h3>
             <ul>${repeat(list, (l) => l.id, (l) => this._layerRow(l))}</ul>`
         : nothing;
-    const full = !canAdd(this._layers);
+    const full = !canAdd(this.layers);
     return html`
       <h2 class="pp-title">${t('design-studio.parts.parts-and-layers')}</h2>
+      ${this._refusal && !this._selected ? html`<p class="pp-refusal" role="alert" data-role="refusal">${this._refusal}</p>` : nothing}
       ${group(t('design-studio.parts.over-control'), layers.filter((l) => !l.behind))}
       <h3 class="pp-group">${t('design-studio.parts.control')}</h3>
-      <ul>${(PART_NAMES[this._type] as readonly PartName[]).map((n) => this._partRow(n))}</ul>
+      <ul>${(PART_NAMES[this.type] as readonly PartName[]).map((n) => this._partRow(n))}</ul>
       ${group(t('design-studio.parts.behind'), layers.filter((l) => l.behind))}
       <div class="pp-add">
         ${LAYER_KINDS.map(
-          (kind) => html`<button type="button" class="btn btn-secondary btn-sm" data-add=${kind} aria-disabled=${full ? 'true' : nothing} @click=${() => this._add(kind)}>${KIND_LABELS[kind]()}</button>`,
+          (kind) => html`<button type="button" class="btn btn-secondary btn-sm" data-add=${kind} aria-disabled=${full ? 'true' : nothing} @click=${() => this.add(kind)}>${KIND_LABELS[kind]()}</button>`,
         )}
       </div>
       ${full ? html`<p class="help" data-role="layers-full">${t('design-studio.parts.layers-full', { max: MAX_LAYERS })}</p>` : nothing}
@@ -371,14 +406,15 @@ export class PartPanel {
 
   private _partFields(name: PartName): TemplateResult {
     const look = this._config.parts?.[name] ?? {};
-    const groups = GROUPS[this._type][name] ?? [];
+    const groups = GROUPS[this.type][name] ?? [];
     const undrawn = this._undrawn(name, this._config);
-    const number = (key: keyof typeof PART_LIMITS, label: string, standard?: number, step?: number): TemplateResult => {
+    const number = (key: keyof typeof PART_LIMITS, label: string, standard?: number, step?: number): TemplateResult | typeof nothing => {
+      if (!this.takes(name, key)) return nothing;
       const [min, max] = PART_LIMITS[key];
-      return numberField({ id: `pp-${key}`, label, min, max, step, standard, value: look[key], write: (v) => this._writePart(name, { [key]: v }) });
+      return numberField({ id: `pp-${key}`, label, min, max, step, standard, value: look[key], write: (v) => this.writePart(name, { [key]: v }) });
     };
     const colour = (key: 'color' | 'background' | 'border_color', label: string): TemplateResult =>
-      colourField({ id: `pp-${key}`, label, value: look[key], entityColour: ENTITY_COLOUR, write: (v) => this._writePart(name, { [key]: v }) });
+      colourField({ id: `pp-${key}`, label, value: look[key], entityColour: ENTITY_COLOUR, write: (v) => this.writePart(name, { [key]: v }) });
     // the size is shown as a percentage, so 100 is the size of its own
     const [low, high] = PART_LIMITS.scale;
     return html`
@@ -392,13 +428,15 @@ export class PartPanel {
         : nothing}
       <div class="two">
         ${number('x', t('design-studio.parts.move-x'), 0)} ${number('y', t('design-studio.parts.move-y'), 0)}
-        ${numberField({ id: 'pp-scale', label: t('design-studio.parts.size'), min: low * 100, max: high * 100, standard: 100, value: look.scale === undefined ? undefined : Math.round(look.scale * 100), write: (v) => this._writePart(name, { scale: v === undefined ? undefined : v / 100 }) })}
+        ${this.takes(name, 'scale')
+          ? numberField({ id: 'pp-scale', label: t('design-studio.parts.size'), min: low * 100, max: high * 100, standard: 100, value: look.scale === undefined ? undefined : Math.round(look.scale * 100), write: (v) => this.writePart(name, { scale: v === undefined ? undefined : v / 100 }) })
+          : nothing}
         ${number('rotate', t('design-studio.parts.turn'), 0)} ${number('opacity', t('design-studio.parts.opacity'), 1, 0.05)}
       </div>
       ${colour('color', t('design-studio.parts.colour'))}
       ${groups.includes('background') ? colour('background', t('design-studio.parts.background')) : nothing}
       ${groups.includes('font')
-        ? html`${fontField({ id: 'pp-font_family', label: t('design-studio.parts.font'), hass: this._host.hass, value: look.font_family, write: (font_family) => this._writePart(name, { font_family }) })}
+        ? html`${fontField({ id: 'pp-font_family', label: t('design-studio.parts.font'), hass: this.host.hass, value: look.font_family, write: (font_family) => this.writePart(name, { font_family }) })}
             <div class="two">
               ${number('font_size', t('design-studio.parts.font-size'))} ${number('font_weight', t('design-studio.parts.font-weight'), undefined, 100)}
               ${number('letter_spacing', t('design-studio.parts.letter-spacing'), undefined, 0.5)}
@@ -416,20 +454,20 @@ export class PartPanel {
         label: t('design-studio.parts.shadow'),
         value: look.shadow ?? '',
         options: [['', t('design-studio.parts.shadow-standard')] as const, ...PART_SHADOWS.map((s) => [s, SHADOW_LABELS[s]()] as const)],
-        write: (v) => this._writePart(name, { shadow: v || undefined }),
+        write: (v) => this.writePart(name, { shadow: v || undefined }),
       })}
     `;
   }
 
   private _turnOn(patch: Bag): void {
-    this._host.change(patch);
-    this._host.update();
+    this.host.change(patch);
+    this.host.update();
   }
 
   private _settings(target: PartTarget): TemplateResult | typeof nothing {
-    const layer = target.kind === 'layer' ? this._layer(target.id) : undefined;
+    const layer = target.kind === 'layer' ? this.layer(target.id) : undefined;
     if (target.kind === 'layer' && !layer) return nothing;
-    const name = layer ? this._name(layer) : targetName(target);
+    const name = layer ? this.name(layer) : targetName(target);
     return html`<section class="pp-settings" aria-label=${t('design-studio.parts.settings-of', { name })}>
       <h3>${name}</h3>
       ${this._refusal ? html`<p class="pp-refusal" role="alert" data-role="refusal">${this._refusal}</p>` : nothing}
@@ -462,7 +500,7 @@ export class PartPanel {
         value: this.editing ? 'edit' : 'try',
         onChange: (v) => {
           this.editing = v === 'edit';
-          this._host.update();
+          this.host.update();
         },
       })}
     </div>`;
@@ -486,6 +524,8 @@ export const partPanelStyles = css`
     font-weight: 400;
   }
   .pp-row {
+    -webkit-touch-callout: none;
+    user-select: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;

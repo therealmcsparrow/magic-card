@@ -43,7 +43,9 @@ export function withIds(layers: readonly OwnLayer[]): OwnLayer[] {
 }
 
 export const canAdd = (layers: readonly OwnLayer[]): boolean => layers.length < MAX_LAYERS;
-export const canCopy = (layers: readonly OwnLayer[], l: OwnLayer): boolean => canAdd(layers) && layers.reduce((n, x) => n + svgBytes(x), 0) + svgBytes(l) <= LAYERS_SVG_MAX_BYTES;
+/** Whether there is room for the drawing of this layer beside the others. */
+export const drawingFits = (layers: readonly OwnLayer[], l: OwnLayer): boolean => layers.reduce((n, x) => n + svgBytes(x), 0) + svgBytes(l) <= LAYERS_SVG_MAX_BYTES;
+export const canCopy = (layers: readonly OwnLayer[], l: OwnLayer): boolean => canAdd(layers) && drawingFits(layers, l);
 
 /** A new layer on top, over the middle of the control. */
 export function newLayer(layers: readonly OwnLayer[], kind: LayerKind): OwnLayer {
@@ -63,6 +65,17 @@ export function copyLayer(layers: readonly OwnLayer[], id: string): { layers: Ow
   const aside = (v: number): number => Math.min(LAYER_LIMITS.x[1], v + 5);
   const copy: OwnLayer = { ...rest, id: newId(layers), x: aside(rest.x ?? LAYER_BOX.x), y: aside(rest.y ?? LAYER_BOX.y) };
   return { layers: [...layers.slice(0, i + 1), copy, ...layers.slice(i + 1)], id: copy.id! };
+}
+
+/** A copied layer on top, under an id of its own, a little aside when one already sits in its place. */
+export function addCopy(layers: readonly OwnLayer[], copy: OwnLayer): { layers: OwnLayer[]; id: string } {
+  const rest = { ...copy };
+  delete rest.locked;
+  const id = newId(layers);
+  const taken = (l: OwnLayer): boolean => (l.x ?? LAYER_BOX.x) === (rest.x ?? LAYER_BOX.x) && (l.y ?? LAYER_BOX.y) === (rest.y ?? LAYER_BOX.y);
+  const aside = (v: number): number => Math.min(LAYER_LIMITS.x[1], v + 5);
+  const place = layers.some(taken) ? { x: aside(rest.x ?? LAYER_BOX.x), y: aside(rest.y ?? LAYER_BOX.y) } : {};
+  return { layers: [...layers, { ...rest, ...place, id }], id };
 }
 
 /** One place up (towards the front) or down, past the control when the layer is the last on its side. */

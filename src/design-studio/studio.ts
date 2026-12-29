@@ -42,6 +42,9 @@ const HISTORY_MAX = 100;
 /** Edits of the same field this close together are one step back. */
 const SAME_EDIT_MS = 1000;
 
+/** What the menu of the part listens to. */
+const MENU_EVENTS = ['contextmenu', 'keydown', 'pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click'];
+
 const EMPTY: Work = { name: '', config: {} };
 /** What counts as a difference: the settings, not the order they were made in. The order of a list does count. */
 const print = (w: Work): string =>
@@ -138,11 +141,14 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
     void loadStudioFonts();
     void this._loadFields();
     this.addEventListener('keydown', this._onKey);
+    for (const type of MENU_EVENTS) this.renderRoot.addEventListener(type, this._onMenu, true);
     window.addEventListener('beforeunload', this._beforeUnload);
   }
 
   disconnectedCallback(): void {
     this.removeEventListener('keydown', this._onKey);
+    for (const type of MENU_EVENTS) this.renderRoot.removeEventListener(type, this._onMenu, true);
+    this._part?.menu.close();
     window.removeEventListener('beforeunload', this._beforeUnload);
     super.disconnectedCallback();
   }
@@ -207,6 +213,7 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
     if (this._saving || this._dirty) return;
     const module = this.module;
     if (this._part && this._partModule === module) return this._openItem();
+    this._part?.menu.close();
     this._part = undefined;
     this._partModule = undefined;
     this._base = undefined;
@@ -289,6 +296,14 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
       return studio._shell.modifiedOnly;
     },
     change: (patch) => studio._change(patch),
+    get canUndo() {
+      return studio._past.length > 0;
+    },
+    get canRedo() {
+      return studio._future.length > 0;
+    },
+    undo: () => studio._go(true),
+    redo: () => studio._go(false),
     replace: (config, text) => studio._replaceLook(config, text),
     say: (text) => studio._say(text),
     update: () => studio.requestUpdate(),
@@ -439,6 +454,10 @@ export class MagicCardDesignStudio extends LitElement implements DesignStudioEle
   private _leave(): void {
     this.dispatchEvent(new CustomEvent(DESIGN_CLOSE_EVENT, { bubbles: true, composed: true }));
   }
+
+  private readonly _onMenu = (e: Event): void => {
+    if (!this._window()?.open) this._part?.menu.handle(e);
+  };
 
   private readonly _onKey = (e: KeyboardEvent): void => {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.defaultPrevented || this._window()?.open || inTextField(e)) return;

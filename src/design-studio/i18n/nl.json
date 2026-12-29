@@ -539,6 +539,162 @@
     "text": "Grootte van de waarde",
     "hash": "6487036b"
   },
+  "design-studio.menu.actions": {
+    "text": "Acties",
+    "hash": "ff8059dc"
+  },
+  "design-studio.menu.actions-for": {
+    "text": "Acties voor {name}",
+    "hash": "aac6defa"
+  },
+  "design-studio.menu.all-shown": {
+    "text": "Alle instellingen worden getoond",
+    "hash": "b9aed90e"
+  },
+  "design-studio.menu.already-there": {
+    "text": "Het staat daar al",
+    "hash": "41e8a212"
+  },
+  "design-studio.menu.back": {
+    "text": "Naar achtergrond",
+    "hash": "e3daa79e"
+  },
+  "design-studio.menu.backward": {
+    "text": "Eén naar achteren",
+    "hash": "f6cfe26a"
+  },
+  "design-studio.menu.cannot-hide": {
+    "text": "Dit onderdeel kan niet worden verborgen",
+    "hash": "99facb09"
+  },
+  "design-studio.menu.copy": {
+    "text": "Kopiëren",
+    "hash": "e21f935f"
+  },
+  "design-studio.menu.copy-style": {
+    "text": "Stijl kopiëren",
+    "hash": "c589316e"
+  },
+  "design-studio.menu.delete": {
+    "text": "Verwijderen",
+    "hash": "e2d0a549"
+  },
+  "design-studio.menu.duplicate": {
+    "text": "Dupliceren",
+    "hash": "02cdaabf"
+  },
+  "design-studio.menu.forward": {
+    "text": "Eén naar voren",
+    "hash": "2a3d681d"
+  },
+  "design-studio.menu.front": {
+    "text": "Naar voorgrond",
+    "hash": "520cdb7e"
+  },
+  "design-studio.menu.hidden": {
+    "text": "{name} is verborgen",
+    "hash": "b3357aea"
+  },
+  "design-studio.menu.hide": {
+    "text": "Verbergen",
+    "hash": "ac20a57b"
+  },
+  "design-studio.menu.layer-copied": {
+    "text": "{name} gekopieerd",
+    "hash": "ce848b4a"
+  },
+  "design-studio.menu.layer-unusable": {
+    "text": "De gekopieerde laag kan niet worden gebruikt",
+    "hash": "7c290b2e"
+  },
+  "design-studio.menu.lock": {
+    "text": "Vergrendelen",
+    "hash": "db44b8db"
+  },
+  "design-studio.menu.locked": {
+    "text": "{name} is vergrendeld",
+    "hash": "8b274afe"
+  },
+  "design-studio.menu.no-layer-copied": {
+    "text": "Er is geen laag gekopieerd",
+    "hash": "9edfe8ef"
+  },
+  "design-studio.menu.no-style-copied": {
+    "text": "Er is geen stijl gekopieerd",
+    "hash": "12ed8145"
+  },
+  "design-studio.menu.no-style-set": {
+    "text": "Geen eigen stijl om te kopiëren",
+    "hash": "6ef96f2f"
+  },
+  "design-studio.menu.nothing-to-redo": {
+    "text": "Er is niets om opnieuw te doen",
+    "hash": "55c3f0d5"
+  },
+  "design-studio.menu.nothing-to-reset": {
+    "text": "Er is niets gewijzigd",
+    "hash": "b447c617"
+  },
+  "design-studio.menu.nothing-to-undo": {
+    "text": "Er is niets om ongedaan te maken",
+    "hash": "1e11588a"
+  },
+  "design-studio.menu.order": {
+    "text": "Volgorde",
+    "hash": "6be09082"
+  },
+  "design-studio.menu.order-changed": {
+    "text": "{name} verplaatst",
+    "hash": "e03fcae4"
+  },
+  "design-studio.menu.paste": {
+    "text": "Laag plakken",
+    "hash": "43af2666"
+  },
+  "design-studio.menu.paste-style": {
+    "text": "Stijl plakken",
+    "hash": "c8d99f8f"
+  },
+  "design-studio.menu.rename": {
+    "text": "Naam wijzigen",
+    "hash": "3064d79a"
+  },
+  "design-studio.menu.reset": {
+    "text": "Herstellen",
+    "hash": "daee7606"
+  },
+  "design-studio.menu.show": {
+    "text": "Tonen",
+    "hash": "0df6f1ca"
+  },
+  "design-studio.menu.shown": {
+    "text": "{name} wordt getoond",
+    "hash": "15cc2ec9"
+  },
+  "design-studio.menu.style-copied": {
+    "text": "Stijl van {name} gekopieerd",
+    "hash": "f5fea1c4"
+  },
+  "design-studio.menu.style-does-not-fit": {
+    "text": "Niets van de gekopieerde stijl past hier",
+    "hash": "69f0e002"
+  },
+  "design-studio.menu.style-pasted": {
+    "text": "Stijl geplakt op {name}",
+    "hash": "79d4a6f7"
+  },
+  "design-studio.menu.unlock": {
+    "text": "Ontgrendelen",
+    "hash": "4ac709aa"
+  },
+  "design-studio.menu.unlocked": {
+    "text": "{name} is ontgrendeld",
+    "hash": "4310c623"
+  },
+  "design-studio.menu.was-reset": {
+    "text": "{name} is hersteld",
+    "hash": "81c25b1a"
+  },
   "design-studio.parts.add-drawing": {
     "text": "Tekening toevoegen",
     "hash": "05ea464a"
@@ -958,6 +1114,10 @@
   "design-studio.selection.part-arc": {
     "text": "Boog",
     "hash": "7291b1b6"
+  },
+  "design-studio.selection.part-background": {
+    "text": "Achtergrond",
+    "hash": "ea2b8a87"
   },
   "design-studio.selection.part-fill": {
     "text": "Vulling",
