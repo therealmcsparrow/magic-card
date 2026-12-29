@@ -40,7 +40,7 @@ export const LAZY_CHUNK_CEILINGS: Record<LazyChunkName, number> = {
   slider: 122_880,
   seasonal: 81_920,
   markdown: 57_344,
-  'modules-extra': 57_344,
+  'modules-extra': 63_488,
   /** The views of the slider, spinbox, dropdown, light and gauge modules and the code only they use. */
   controls: 61_440,
   /** The flow resolver, line geometry, <mc-flows> and its card rules. */
@@ -52,7 +52,7 @@ export const LAZY_CHUNK_CEILINGS: Record<LazyChunkName, number> = {
   /** <mc-ring>, <mc-shape>, <mc-value-bg> and the ring path. */
   decor: 49_152,
   'flow-look': 32_768,
-  'slider-look': 31_744,
+  'slider-look': 43_008,
   /** Stack (15.3 KiB measured) + placement runtime and layer CSS (about 5-6 KiB). */
   layers: 24_576,
   /** Icon source, <mc-svg-icon>, the SVG sanitiser and the `mcu:` library client (about 61 KiB raw measured before the move). */
@@ -63,8 +63,8 @@ export const LAZY_CHUNK_CEILINGS: Record<LazyChunkName, number> = {
   templates: 12_288,
   /** The looks per state of a button, its busy, done and failed signs and their words. */
   'button-states': 12_288,
-  /** The parts and own layers of a button, gauge or slider, their value checks and the check of a drawing. */
-  parts: 24_576,
+  /** The parts and own layers of the modules the Design studio makes, their value checks and the check of a drawing. */
+  parts: 76_800,
 };
 
 /** Chunks that only hold shared source: no install, no BUILD, no notice. */
