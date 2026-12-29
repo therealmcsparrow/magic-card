@@ -3,7 +3,7 @@ import { hasParts } from '../../contracts/parts.needs';
 import { renderFieldHead, renderFieldHint } from '../../utils/form-utils';
 import { t } from '../i18n';
 
-/** Tells that a button, gauge or slider has moved parts or own layers, and removes them. The Design studio edits them. */
+/** Tells that a module has moved parts or own layers, and removes them. The Design studio edits them. */
 export function renderPartsField<T extends object>(config: T, onChange: (next: T) => void): TemplateResult | typeof nothing {
   if (!hasParts(config)) return nothing;
   const remove = () => {

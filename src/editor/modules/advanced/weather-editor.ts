@@ -7,6 +7,8 @@ import { animatedIconsNote, renderIconFxEditor } from '../../components/icon-fx-
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
 import { renderEntitySourceField } from '../../components/entity-source';
+import { renderPartsField } from '../../components/parts-field';
+import '../../components/design-look-host';
 
 export const weatherEditor: ModuleEditor = {
   type: 'weather',
@@ -31,6 +33,8 @@ export const weatherEditor: ModuleEditor = {
         ${c.show_forecast && entity && types.length && !types.includes('daily')
           ? renderFieldHint(t('card-editor.weather-editor.this-entity-has-no-daily-forecast-its'))
           : nothing}
+        ${renderPartsField(c, onChange)}
+        <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: typeof c) => onChange(next)}></mc-design-look-host>
       </div>
     `;
   },

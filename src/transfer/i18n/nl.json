@@ -40,8 +40,8 @@
     "hash": "87a77461"
   },
   "transfer.design.module-is-not-known": {
-    "text": "Een ontwerp moet voor een knop of een meter zijn.",
-    "hash": "8b4af7a9"
+    "text": "Een ontwerp moet aangeven voor welke module het is.",
+    "hash": "4021c8da"
   },
   "transfer.design.no-usable-settings": {
     "text": "Het ontwerp heeft geen bruikbare instellingen.",
@@ -68,8 +68,8 @@
     "hash": "51852ea0"
   },
   "transfer.envelope.design-files-are-imported-in-magic-card": {
-    "text": "Ontwerpen van knoppen en meters importeer je in Magic Card Utils > Bibliotheek.",
-    "hash": "fadbf1ff"
+    "text": "Ontwerpen van modules importeer je in Magic Card Utils > Bibliotheek.",
+    "hash": "73b55f08"
   },
   "transfer.envelope.icon-files-are-imported-in-the-card": {
     "text": "Pictogrambestanden importeer je in de kaarteditor (Mijn pictogrammen) of in de SVG-editor.",

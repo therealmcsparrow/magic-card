@@ -5,6 +5,8 @@ import { renderUnitField, renderSelectField, renderColorField } from '../../../u
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
 import { entityOption } from '../../entity-colour-field';
+import { renderPartsField } from '../../components/parts-field';
+import '../../components/design-look-host';
 
 export const separatorEditor: ModuleEditor = {
   type: 'separator',
@@ -26,6 +28,8 @@ export const separatorEditor: ModuleEditor = {
         ], (v) => onChange({ ...c, separator_style: v as SeparatorModuleConfig['separator_style'] }), 'separator_style', syncCtx)}
         ${renderColorField(t('card-editor.separator-editor.colour'), c.separator_color, (v) => onChange({ ...c, separator_color: v }), 'separator_color', syncCtx, '', '', entityOption({ ...c, entity: entityFor(c, scope) }, hass))}
         ${renderUnitField(t('card-editor.separator-editor.width'), c.separator_width, (v) => onChange({ ...c, separator_width: v || undefined }), 'separator_width', syncCtx, '1')}
+        ${renderPartsField(c, onChange)}
+        <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${entityFor(c, scope)} .onChange=${(next: typeof c) => onChange(next)}></mc-design-look-host>
       </div>
     `;
   },

@@ -1,12 +1,12 @@
 import { html, type TemplateResult } from 'lit';
-import type { ButtonModuleConfig, GaugeModuleConfig } from '../../types';
+import type { CardModule } from '../../types';
 import { DESIGN_LOOK_EDITOR_TAG } from '../../contracts/look-editor';
 import { t } from '../i18n';
 import { LookHost, type LookProps } from './look-host';
 
-// The saved designs in the button and gauge editors: pick one, or save the look of this module.
+// The saved designs in a module editor: pick one, or save the look of this module.
 
-type Config = ButtonModuleConfig | GaugeModuleConfig;
+type Config = CardModule;
 
 export class DesignLookHost extends LookHost<Config> {
   protected readonly tag = DESIGN_LOOK_EDITOR_TAG;

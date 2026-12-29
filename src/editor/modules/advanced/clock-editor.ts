@@ -6,6 +6,8 @@ import { uses12h } from '../../../utils/locale-format';
 import { ISO, dateFormatOf, formatClockDate, isPreset } from '../../../modules/advanced/clock-format';
 import { buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { renderPartsField } from '../../components/parts-field';
+import '../../components/design-look-host';
 
 const CUSTOM_DEFAULT = 'ddd D MMM YYYY';
 
@@ -65,6 +67,8 @@ export const clockEditor: ModuleEditor = {
               : nothing}
           `
           : nothing}
+        ${renderPartsField(c, onChange)}
+        <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${c.entity} .onChange=${(next: typeof c) => onChange(next)}></mc-design-look-host>
       </div>
     `;
   },

@@ -7,6 +7,8 @@ import { t } from '../../i18n';
 import { entityOption } from '../../entity-colour-field';
 import { renderNumberFormatFields } from '../../components/number-format-fields';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
+import { renderPartsField } from '../../components/parts-field';
+import '../../components/design-look-host';
 
 export const graphsEditor: ModuleEditor = {
   type: 'graphs',
@@ -35,6 +37,8 @@ export const graphsEditor: ModuleEditor = {
         ${renderToggleField(t('card-editor.graphs-editor.show-points'), c.show_points, (v) => onChange({ ...c, show_points: v }), 'show_points', syncCtx)}
         ${renderToggleField(t('card-editor.graphs-editor.show-labels'), c.show_labels !== false, (v) => onChange({ ...c, show_labels: v }), 'show_labels', syncCtx,
           t('card-editor.graphs-editor.name-current-value-and-time-span-under'))}
+        ${renderPartsField(c, onChange)}
+        <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: typeof c) => onChange(next)}></mc-design-look-host>
       </div>
     `;
   },

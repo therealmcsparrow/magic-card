@@ -15,6 +15,8 @@ import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
 import { entityOption } from '../../entity-colour-field';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
+import { renderPartsField } from '../../components/parts-field';
+import '../../components/design-look-host';
 
 export const barEditor: ModuleEditor = {
   type: 'bar',
@@ -50,6 +52,8 @@ export const barEditor: ModuleEditor = {
             { label: t('card-editor.bar-editor.vertical'), value: 'vertical' },
           ],
           (v) => onChange({ ...c, direction: v as BarModuleConfig['direction'] }), 'direction', syncCtx)}
+        ${renderPartsField(c, onChange)}
+        <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: typeof c) => onChange(next)}></mc-design-look-host>
       </div>
     `;
   },

@@ -77,7 +77,7 @@
     }
   },
   "transfer.design.module-is-not-known": {
-    "text": "A design must be for a button or a gauge.",
+    "text": "A design must say which module it is for.",
     "note": "Import error: a design entry does not say which kind of module it is for, or names another one.",
     "max": 80
   },
@@ -115,8 +115,8 @@
     "max": 70
   },
   "transfer.envelope.design-files-are-imported-in-magic-card": {
-    "text": "Button and gauge designs are imported in Magic Card Utils > Library.",
-    "note": "Hint in the import report when a file with saved designs of buttons or gauges is opened in the wrong place. It tells the user where such files are imported.",
+    "text": "Module designs are imported in Magic Card Utils > Library.",
+    "note": "Hint in the import report when a file with saved module designs is opened in the wrong place. It tells the user where such files are imported.",
     "max": 95
   },
   "transfer.envelope.icon-files-are-imported-in-the-card": {

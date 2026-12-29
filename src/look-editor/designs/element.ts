@@ -1,10 +1,10 @@
 import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { DESIGN_LOOK_EDITOR_TAG, LOOK_UNDO_TOAST_MS, type DesignLookEditorElement } from '../../contracts/look-editor';
-import { BUTTON_VALUE_KEYS, GAUGE_VALUE_KEYS, type SavedDesign } from '../../contracts/mcu-library';
+import { DESIGN_VALUE_KEYS, type SavedDesign, type SavedDesignModule } from '../../contracts/mcu-library';
 import { editorSystem } from '../../css/editor-stack';
 import { OWN_DESIGN } from '../../services/template-merge';
-import type { ButtonModuleConfig, GaugeModuleConfig, HomeAssistant } from '../../types';
+import type { CardModule, HomeAssistant } from '../../types';
 import { field } from '../../ui-kit/templates/field';
 import { t } from '../i18n';
 import { mySlidersStyles } from '../slider/my-sliders';
@@ -12,9 +12,9 @@ import { LibraryError, saveDesign } from './library';
 import { MyDesigns } from './my-designs';
 import { NAME_MAX_CHARS, applySavedDesign, toSavedDesign } from './saved';
 
-// <mc-design-look-editor>: the saved designs for a button or gauge on a card, and saving the look of that module as one.
+// <mc-design-look-editor>: the saved designs for a module on a card, and saving the look of that module as one.
 
-type Config = ButtonModuleConfig | GaugeModuleConfig;
+type Config = CardModule;
 
 /** A config as text, the same for any order of its settings. */
 const print = (c: unknown): string =>
@@ -24,7 +24,7 @@ const print = (c: unknown): string =>
 
 /** On a linked card the whole look is the card's own now: the template must not fill in what the design leaves out. The icon stayed as it was. */
 function ownLook(c: Config): Config {
-  const keys = (c.type === 'gauge' ? GAUGE_VALUE_KEYS : BUTTON_VALUE_KEYS).filter((k) => k !== 'icon' && k !== 'design');
+  const keys = (DESIGN_VALUE_KEYS[c.type as SavedDesignModule] as readonly string[]).filter((k) => k !== 'icon' && k !== 'design');
   return { ...c, not_synced: [...new Set([...((c.not_synced ?? []) as string[]), ...keys, OWN_DESIGN])] };
 }
 
@@ -86,7 +86,7 @@ export class DesignLookEditor extends LitElement implements DesignLookEditorElem
 
   protected willUpdate(): void {
     // the list belongs to one kind of module, which the first config tells
-    this._mine ??= new MyDesigns(this, this.config.type === 'gauge' ? 'gauge' : 'button', (d) => this._apply(d));
+    this._mine ??= new MyDesigns(this, this.config.type as SavedDesignModule, (d) => this._apply(d));
   }
 
   protected updated(changed: PropertyValues): void {
@@ -131,7 +131,7 @@ export class DesignLookEditor extends LitElement implements DesignLookEditorElem
     const dropped: string[] = [];
     this._saving = true;
     try {
-      await saveDesign(this.hass, toSavedDesign(this.config.type === 'gauge' ? 'gauge' : 'button', this.config, name, dropped));
+      await saveDesign(this.hass, toSavedDesign(this.config.type as SavedDesignModule, this.config, name, dropped));
       this._name = '';
       this._mine?.load();
       this._toast(dropped.length ? t('look-editor.designs.name-saved-partly', { name }) : t('look-editor.designs.name-saved', { name }));

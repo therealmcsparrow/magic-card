@@ -1,4 +1,4 @@
-import type { ButtonModuleConfig, FlowConfig, GaugeModuleConfig, HomeAssistant, SliderModuleConfig } from '../types';
+import type { CardModule, FlowConfig, HomeAssistant, SliderModuleConfig } from '../types';
 import type { FlowBudget, FlowLookConfig } from './flow-look';
 import type { SliderLookConfig } from './slider-look';
 import type { MessageIndex } from './i18n';
@@ -79,14 +79,14 @@ export interface SliderLookEditorElement extends HTMLElement {
   onChange?: (next: SliderModuleConfig) => void;
 }
 
-/** <mc-design-look-editor> properties: the saved designs for a button or gauge, and saving its look as one. */
+/** <mc-design-look-editor> properties: the saved designs for a module of a saved design kind, and saving its look as one. */
 export interface DesignLookEditorElement extends HTMLElement {
-  config: ButtonModuleConfig | GaugeModuleConfig;
+  config: CardModule;
   /** The card is linked to this template: a picked design marks what is the card's own. */
   template?: string;
   hass?: HomeAssistant;
   /** The object before the last saved design that was picked (inspector-owned); shows Undo. */
-  undo?: ButtonModuleConfig | GaugeModuleConfig;
-  onUndoChange?: (snapshot: ButtonModuleConfig | GaugeModuleConfig | undefined) => void;
-  onChange?: (next: ButtonModuleConfig | GaugeModuleConfig) => void;
+  undo?: CardModule;
+  onUndoChange?: (snapshot: CardModule | undefined) => void;
+  onChange?: (next: CardModule) => void;
 }

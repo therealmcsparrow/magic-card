@@ -7,6 +7,8 @@ import { animatedIconsNote, renderIconFxEditor } from '../../components/icon-fx-
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t, m, type MessageIndex } from '../../i18n';
 import { renderEntitySourceField } from '../../components/entity-source';
+import { renderPartsField } from '../../components/parts-field';
+import '../../components/design-look-host';
 
 const TYPE_LABELS: Record<ForecastType, MessageIndex> = { daily: m('card-editor.forecast-editor.daily'), hourly: m('card-editor.forecast-editor.hourly'), twice_daily: m('card-editor.forecast-editor.twice-daily') };
 
@@ -37,6 +39,8 @@ export const forecastEditor: ModuleEditor = {
         ${renderToggleField(t('card-editor.forecast-editor.show-temperature'), c.show_temperature !== false, (v) => onChange({ ...c, show_temperature: v }), 'show_temperature', syncCtx)}
         ${renderToggleField(t('card-editor.forecast-editor.show-precipitation'), c.show_precipitation !== false, (v) => onChange({ ...c, show_precipitation: v }), 'show_precipitation', syncCtx)}
         ${renderToggleField(t('card-editor.forecast-editor.show-wind'), c.show_wind, (v) => onChange({ ...c, show_wind: v }), 'show_wind', syncCtx)}
+        ${renderPartsField(c, onChange)}
+        <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: typeof c) => onChange(next)}></mc-design-look-host>
       </div>
     `;
   },

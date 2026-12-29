@@ -25,7 +25,7 @@ function keepLocal(item: object, local: object, marks: Set<string>, keys: readon
   }
 }
 
-/** Mark of a button or gauge with a saved design: its whole `design` is the card's own, also what is not in it. */
+/** Mark of a module with a saved design: its whole `design` is the card's own, also what is not in it. */
 export const OWN_DESIGN = 'design.*';
 
 /**
@@ -275,7 +275,7 @@ export function mergeTemplateWithOverrides(
             }
           }
           if (mod.type === 'slider') keepLocal(mod, localMod, modNotSynced, SLIDER_OWN_KEYS);
-          if (mod.type === 'button' || mod.type === 'gauge') keepLocal(mod, localMod, modNotSynced, ownSettings(localMod, modNotSynced));
+          if (mod.type === 'button' || mod.type === 'gauge' || (mod.type !== 'slider' && modNotSynced.has(OWN_DESIGN))) keepLocal(mod, localMod, modNotSynced, ownSettings(localMod, modNotSynced));
           // Layout children: the whole child list is one override (edits of any child mark it)
           const listKey = childListKey(mod);
           if (listKey && modNotSynced.has(listKey) && (localMod as Record<string, unknown>)[listKey] !== undefined) {

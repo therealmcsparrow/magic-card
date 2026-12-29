@@ -40,8 +40,8 @@
     "hash": "87a77461"
   },
   "transfer.design.module-is-not-known": {
-    "text": "A design must be for a button or a gauge.",
-    "hash": "8b4af7a9"
+    "text": "A design must say which module it is for.",
+    "hash": "4021c8da"
   },
   "transfer.design.no-usable-settings": {
     "text": "The design has no usable settings.",
@@ -68,8 +68,8 @@
     "hash": "51852ea0"
   },
   "transfer.envelope.design-files-are-imported-in-magic-card": {
-    "text": "Button and gauge designs are imported in Magic Card Utils > Library.",
-    "hash": "fadbf1ff"
+    "text": "Module designs are imported in Magic Card Utils > Library.",
+    "hash": "73b55f08"
   },
   "transfer.envelope.icon-files-are-imported-in-the-card": {
     "text": "Icon files are imported in the card editor (My icons) or the SVG editor.",
