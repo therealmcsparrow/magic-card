@@ -9,11 +9,12 @@ import { selectionOf, type PartTarget } from './selection';
 const LONG_PRESS_MS = 500;
 const MOVE_PX = 8;
 const PREVIEW = /^mc-design-\w+-preview$/;
+const CONTROL = 'button, a, input, select, textarea, [role=radio], [role=button]';
 const TEXT_FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea, select, [contenteditable]';
 
-/** Where something was pressed: a row of the list, the preview, or the buttons that add a layer. */
+/** Where something was pressed: a row of the list, the preview, the empty stage around it, or the buttons that add a layer. */
 interface Place {
-  kind: 'row' | 'preview' | 'add';
+  kind: 'row' | 'preview' | 'ground' | 'add';
   element: HTMLElement;
   /** The preview's frame of the selection, or one of its handles. */
   onFrame: boolean;
@@ -76,11 +77,15 @@ export class PartMenu {
     if (path[0]?.matches(TEXT_FIELD)) return undefined;
     const onFrame = path.some((n) => n.classList.contains('sel-frame'));
     const onHandle = path.some((n) => n.classList.contains('sel-handle') || n.classList.contains('handle'));
+    let onControl = false;
     for (const element of path) {
       const at = { element, onFrame, onHandle };
       if (element.dataset.row) return { kind: 'row', ...at };
       if (PREVIEW.test(element.localName)) return this._panel.editing && !element.inert && !element.hasAttribute('inert') ? { kind: 'preview', ...at } : undefined;
       if (element.classList.contains('pp-add')) return { kind: 'add', ...at };
+      if (element.matches(CONTROL)) onControl = true;
+      // a control on the stage keeps the browser's own menu
+      if (element.classList.contains('stage') || element.dataset.bp === 'stage') return this._panel.editing && !onControl ? { kind: 'ground', ...at } : undefined;
     }
     return undefined;
   }
@@ -193,7 +198,7 @@ export class PartMenu {
   private _key(e: KeyboardEvent): void {
     if (e.defaultPrevented || this._inMenu(e)) return;
     const place = this._place(e);
-    if (!place) return;
+    if (!place || place.kind === 'ground') return;
     const opens = e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey);
     if (opens) {
       e.preventDefault();

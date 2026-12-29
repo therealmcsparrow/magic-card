@@ -53,6 +53,10 @@ export const partsStyles = css`
   .mc-parts-fx {
     pointer-events: none;
   }
+  /* colour cycle turns the hue, which white, black and grey do not have */
+  .mc-parts-bg {
+    --mca-color-cycle-bg-c: #f44;
+  }
   i.mc-parts-fx,
   i.mc-parts-fx > i,
   .mc-parts-bg,
