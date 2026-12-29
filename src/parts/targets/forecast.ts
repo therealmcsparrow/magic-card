@@ -1,5 +1,5 @@
 import { entityNumber } from '../../utils/entity-value';
-import { boxes, surfaceBacks, target, type ModuleParts } from './shared';
+import { backPadding, boxes, moved, surfaceBacks, target, type ModuleParts } from './shared';
 
 const ITEM = (part: string): string => `.mc-forecast-item>${part}`;
 
@@ -18,6 +18,13 @@ export const forecast: ModuleParts = {
     wind: boxes(ITEM('.mc-forecast-wind')),
     background: [target('surface', '.mc-forecast', { color: (c) => [`background-color:${c}`] })],
   },
-  draw: (fx) => surfaceBacks(fx, '.mc-forecast'),
+  draw: (fx) => {
+    const { css, inside } = surfaceBacks(fx, '.mc-forecast');
+    // behind the days that are scrolled out of view too
+    return css ? { css: `${css}${fx.at} .mc-forecast>.mc-parts-fx{right:auto;left:auto;inset-inline-start:0;width:max(100%,var(--mc-row,0px))}`, inside } : {};
+  },
+  // a row that scrolls cuts off what sticks out; days that all fit need no scrolling
+  extra: (at, name, look) => (name === 'background' ? backPadding(at, '.mc-forecast', look) : `${at} .mc-forecast{overflow:var(--mc-fit,auto)}`),
+  needSize: (name, look) => name !== 'background' || moved(look),
   value: (r) => entityNumber(r.stateObj, 'temperature'),
 };

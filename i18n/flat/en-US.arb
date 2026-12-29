@@ -24945,6 +24945,13 @@
     "x-max-length": 30,
     "x-source-hash": "8598988c"
   },
+  "design-studio.forecast.low-is-daily": "The hourly forecast has no low temperature. Set the preview to daily to see it.",
+  "@design-studio.forecast.low-is-daily": {
+    "description": "Shown when a part cannot be seen because the preview shows hours. Max 130 characters.",
+    "source_text": "The hourly forecast has no low temperature. Set the preview to daily to see it.",
+    "x-max-length": 130,
+    "x-source-hash": "9f2a6313"
+  },
   "design-studio.forecast.name": "Forecast",
   "@design-studio.forecast.name": {
     "description": "Name of the module, after the title of the studio. Max 20 characters.",

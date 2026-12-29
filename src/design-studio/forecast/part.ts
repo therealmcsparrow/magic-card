@@ -37,6 +37,7 @@ class ForecastPart extends LookPart {
 
   protected undrawn(name: string, c: Bag): Undrawn | undefined {
     if ((name === 'temperature' || name === 'low') && c.show_temperature === false) return { why: t('design-studio.forecast.temperature-is-off'), patch: { show_temperature: undefined } };
+    if (name === 'low' && this._sample.type === 'hourly') return { why: t('design-studio.forecast.low-is-daily') };
     if (name === 'rain' && c.show_precipitation === false) return { why: t('design-studio.forecast.rain-is-off'), patch: { show_precipitation: undefined } };
     if (name === 'wind' && !c.show_wind) return { why: t('design-studio.forecast.wind-is-off'), patch: { show_wind: true } };
     return undefined;

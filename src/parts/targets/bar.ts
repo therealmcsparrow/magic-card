@@ -23,4 +23,6 @@ export const bar: ModuleParts = {
     value: boxes('.mc-bar>.mc-bar-value'),
   },
   draw,
+  // a moved, larger or turned fill is not cut off by its track
+  extra: (at, name, look) => (name === 'fill' && (look.x ?? look.y ?? look.scale ?? look.rotate) !== undefined ? `${at} .mc-bar>${TRACK}{overflow:visible}` : ''),
 };

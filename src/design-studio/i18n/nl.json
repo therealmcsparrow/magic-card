@@ -647,6 +647,10 @@
     "text": "Soort verwachting",
     "hash": "8598988c"
   },
+  "design-studio.forecast.low-is-daily": {
+    "text": "De verwachting per uur heeft geen laagste temperatuur. Zet het voorbeeld op per dag om die te zien.",
+    "hash": "9f2a6313"
+  },
   "design-studio.forecast.name": {
     "text": "Verwachting",
     "hash": "75205de8"

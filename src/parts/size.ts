@@ -17,6 +17,15 @@ export interface Inside {
   content: TemplateResult;
 }
 
+/** The length of a row of days, and whether it fits its box. Moved days count where they were. */
+function rowFit(box: Element): string {
+  const days = [...box.querySelectorAll<HTMLElement>(':scope>.mc-forecast-item')];
+  if (!days.length || !box.matches('.mc-forecast')) return '';
+  const { paddingLeft, paddingRight } = getComputedStyle(box);
+  const length = Math.max(...days.map((d) => d.offsetLeft + d.offsetWidth)) - Math.min(...days.map((d) => d.offsetLeft)) + (parseFloat(paddingLeft) || 0) + (parseFloat(paddingRight) || 0);
+  return `--mc-row:${length}px;${length <= box.clientWidth + 1 ? '--mc-fit:visible;' : ''}`;
+}
+
 /** A box of at least `min` px each way, about the same middle. */
 export function minBox<T extends { left: number; top: number; width: number; height: number }>(r: T, min = 0): { left: number; top: number; width: number; height: number } {
   const width = Math.max(r.width, min);
@@ -100,7 +109,7 @@ class BoxSize extends AsyncDirective {
     const zoom = wrapper.offsetWidth ? outer.width / wrapper.offsetWidth || 1 : 1;
     const inner = minBox(measured, (this._min ?? 0) * zoom);
     const px = (n: number): string => `${Math.round((n / zoom) * 100) / 100}px`;
-    const text = `${this._at}{${unitMiddle(wrapper)}--mc-pw:${px(inner.width)};--mc-ph:${px(inner.height)};--mc-px:${px(inner.left - outer.left - wrapper.clientLeft * zoom)};--mc-py:${px(inner.top - outer.top - wrapper.clientTop * zoom)}}`;
+    const text = `${this._at}{${unitMiddle(wrapper)}${rowFit(box)}--mc-pw:${px(inner.width)};--mc-ph:${px(inner.height)};--mc-px:${px(inner.left - outer.left - wrapper.clientLeft * zoom)};--mc-py:${px(inner.top - outer.top - wrapper.clientTop * zoom)}}`;
     if (style.textContent !== text) style.textContent = text;
   };
 

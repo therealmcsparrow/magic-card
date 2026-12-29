@@ -86,6 +86,10 @@ export const moved = (l: PartLook): boolean => l.x !== undefined || l.y !== unde
 export const surfaceBacks = ({ at, backs }: PartFx, sel: string): PartDrawing =>
   backs.length ? { css: `${at} ${sel}{position:relative;isolation:isolate}`, inside: [{ sel, content: html`${backs}` }] } : {};
 
+/** A background you can see keeps the text off its edges, unless the look says how far itself. */
+export const backPadding = (at: string, sel: string, { color, border_width, border_color, effects }: PartLook): string =>
+  (color ?? border_width ?? border_color ?? effects) === undefined ? '' : `${at} ${sel}{padding:10px 14px;box-sizing:border-box}`;
+
 export const own = (prop: string) => (c: string): string[] => [`${prop}:${c}`];
 export const surface = (name: string) => (c: string): string[] => [`${name}:${c}`, `background-color:${c}`];
 export const target = (kind: Kind, sel: string, extra: Partial<Target> = {}): Target => ({ kind, sel, ...extra });
