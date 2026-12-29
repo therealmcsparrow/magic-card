@@ -15,6 +15,25 @@ export const buttonPresets = (): PartPreset[] => [
     values: {},
   },
   {
+    id: 'two-lines',
+    label: t('design-studio.button.preset-two-lines'),
+    description: t('design-studio.button.preset-two-lines-help'),
+    preview: still(GREY, GREY, 8, '<path d="M7 18h14M9 23h10M35 18h14M37 23h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    values: { button_options: { press: 'shrink', second_line: true }, design: { border_radius: '14px' } },
+  },
+  {
+    id: 'keycap',
+    label: t('design-studio.button.preset-keycap'),
+    description: t('design-studio.button.preset-keycap-help'),
+    preview: still('fill="#455a64"', 'fill="#455a64"', 7, '<path d="M2 32h24M30 32h24" stroke="#1c2733" stroke-width="3"/>'),
+    values: {
+      button_options: { press: 'sink' },
+      design: { background: '#455a64', color: '#eceff1', border_radius: '8px', box_shadow: '0 3px 0 #1c2733' },
+      icon_color: '#eceff1',
+      states: { on: { icon_color: '#ffca28' } },
+    },
+  },
+  {
     id: 'lit',
     label: t('design-studio.button.preset-lit'),
     description: t('design-studio.button.preset-lit-help'),

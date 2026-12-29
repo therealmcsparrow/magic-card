@@ -1072,6 +1072,17 @@ export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat
   button_style?: 'default' | 'outline' | 'flat' | 'icon-only';
   states?: Partial<Record<ButtonState, ButtonStateLook>>;
   feedback?: ButtonFeedback;
+  button_options?: ButtonOptions;
+  /** The entity of the second line (default: the module's own). Never saved in a design. */
+  second_entity?: string;
+}
+
+export interface ButtonOptions {
+  press?: 'shrink' | 'sink' | 'glow';
+  /** A second line under the label: `second_text`, else `second_attribute` or the state of the second entity. */
+  second_line?: boolean;
+  second_attribute?: string;
+  second_text?: string;
 }
 
 export interface SliderModuleConfig extends CardModule, SliderLookConfig, NumberFormat, PartsConfig {
@@ -1293,6 +1304,12 @@ export interface WeatherModuleConfig extends CardModule, IconFxKeys {
   show_condition?: boolean;
   show_forecast?: boolean;
   forecast_days?: number;
+  /** The current weather beside its icon (default) or under it. */
+  weather_layout?: 'row' | 'column';
+  /** Space between the days of the forecast in px, 0 to 40. */
+  item_gap?: number;
+  /** Length of the weekday name in the forecast (default short). */
+  day_names?: 'narrow' | 'short' | 'long';
 }
 
 export interface ForecastModuleConfig extends CardModule, IconFxKeys {

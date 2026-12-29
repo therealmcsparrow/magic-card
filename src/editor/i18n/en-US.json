@@ -623,6 +623,46 @@
     "text": "Outline",
     "hash": "eabbf3ab"
   },
+  "card-editor.button-editor.press": {
+    "text": "Press effect",
+    "hash": "0e6a9765"
+  },
+  "card-editor.button-editor.press-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "card-editor.button-editor.press-none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "card-editor.button-editor.press-shrink": {
+    "text": "Shrink",
+    "hash": "33435b97"
+  },
+  "card-editor.button-editor.press-sink": {
+    "text": "Sink",
+    "hash": "35d86691"
+  },
+  "card-editor.button-editor.second-attribute": {
+    "text": "Attribute on the second line",
+    "hash": "7acff465"
+  },
+  "card-editor.button-editor.second-entity": {
+    "text": "Entity of the second line",
+    "hash": "ca970689"
+  },
+  "card-editor.button-editor.second-line": {
+    "text": "Second line",
+    "hash": "c8b588f7"
+  },
+  "card-editor.button-editor.second-line-help": {
+    "text": "A smaller line under the label.",
+    "hash": "bfd4e22f"
+  },
+  "card-editor.button-editor.second-text": {
+    "text": "Text of the second line",
+    "hash": "a5161ceb"
+  },
   "card-editor.button-editor.show-state": {
     "text": "Show state",
     "hash": "5a29045c"
@@ -7351,9 +7391,41 @@
     "text": "Animated weather icons instead of static ones",
     "hash": "fe50f52d"
   },
+  "card-editor.weather-editor.column": {
+    "text": "Under each other",
+    "hash": "7527199d"
+  },
+  "card-editor.weather-editor.day-names": {
+    "text": "Day names",
+    "hash": "ef24a65b"
+  },
   "card-editor.weather-editor.forecast-days": {
     "text": "Forecast days",
     "hash": "0e4d802d"
+  },
+  "card-editor.weather-editor.item-gap": {
+    "text": "Space between days (px)",
+    "hash": "6c4b6998"
+  },
+  "card-editor.weather-editor.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "card-editor.weather-editor.long": {
+    "text": "Full",
+    "hash": "008dacb6"
+  },
+  "card-editor.weather-editor.narrow": {
+    "text": "One letter",
+    "hash": "6a8be84f"
+  },
+  "card-editor.weather-editor.row": {
+    "text": "Side by side",
+    "hash": "a3d7b387"
+  },
+  "card-editor.weather-editor.short": {
+    "text": "Short",
+    "hash": "f5d61ead"
   },
   "card-editor.weather-editor.show-condition": {
     "text": "Show condition",

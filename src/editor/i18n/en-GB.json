@@ -828,6 +828,56 @@
     "note": "Button style option: a border with no fill.",
     "max": 15
   },
+  "card-editor.button-editor.press": {
+    "text": "Press effect",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.press-glow": {
+    "text": "Glow",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.press-none": {
+    "text": "None",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.press-shrink": {
+    "text": "Shrink",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.press-sink": {
+    "text": "Sink",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.second-attribute": {
+    "text": "Attribute on the second line",
+    "note": "Label or help text of a button setting.",
+    "max": 51
+  },
+  "card-editor.button-editor.second-entity": {
+    "text": "Entity of the second line",
+    "note": "Label or help text of a button setting.",
+    "max": 45
+  },
+  "card-editor.button-editor.second-line": {
+    "text": "Second line",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.second-line-help": {
+    "text": "A smaller line under the label.",
+    "note": "Label or help text of a button setting.",
+    "max": 56
+  },
+  "card-editor.button-editor.second-text": {
+    "text": "Text of the second line",
+    "note": "Label or help text of a button setting.",
+    "max": 42
+  },
   "card-editor.button-editor.show-state": {
     "text": "Show state",
     "note": "Toggle that shows the entity state, such as on or off, on the button.",
@@ -9967,10 +10017,50 @@
     "note": "Help under the animated icons switch of the Weather module; the forecast editor has the same help for the Forecast module.",
     "max": 75
   },
+  "card-editor.weather-editor.column": {
+    "text": "Under each other",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 24
+  },
+  "card-editor.weather-editor.day-names": {
+    "text": "Day names",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
   "card-editor.weather-editor.forecast-days": {
     "text": "Forecast days",
     "note": "Field label for how many days of forecast the weather module lists. Number input.",
     "max": 25
+  },
+  "card-editor.weather-editor.item-gap": {
+    "text": "Space between days (px)",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 30
+  },
+  "card-editor.weather-editor.layout": {
+    "text": "Layout",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.weather-editor.long": {
+    "text": "Full",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.weather-editor.narrow": {
+    "text": "One letter",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.weather-editor.row": {
+    "text": "Side by side",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.weather-editor.short": {
+    "text": "Short",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
   },
   "card-editor.weather-editor.show-condition": {
     "text": "Show condition",

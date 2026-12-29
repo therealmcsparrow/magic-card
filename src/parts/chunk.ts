@@ -8,10 +8,12 @@ export const BUILD: string = BUILD_VERSION;
 
 import { styles as partsStyles } from './index';
 import { barLookStyles } from './bar-look';
+import { buttonLookStyles } from './button-look';
 
 export { api } from './index';
 export { barLook } from './bar-look';
-export const styles = [partsStyles, barLookStyles];
+export { buttonLook } from './button-look';
+export const styles = [partsStyles, barLookStyles, buttonLookStyles];
 
 export function install(): void {
   provideAnimChunk(lazyChunks.anim);

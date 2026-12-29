@@ -13,6 +13,8 @@ import { t } from '../../card/i18n';
 import { lm } from '../../i18n/labels/mark';
 import { truncates } from '../../utils/button-parts';
 import { safeColor } from '../../utils/safe-css';
+import { lazyChunks } from '../../utils/lazy-chunks';
+import type { PartsModule } from '../../card/parts-seam';
 
 class ButtonModule extends BaseMagicModule {
   readonly metadata: MagicModuleMetadata = {
@@ -52,6 +54,8 @@ class ButtonModule extends BaseMagicModule {
     // use_entity_color > icon_color > the button's own colour (inherited)
     const iconColor = (c.use_entity_color && entityStateColor(entity)) || safeColor(c.icon_color);
 
+    const more = c.button_options && (lazyChunks.parts.module() as PartsModule | undefined)?.buttonLook(c, hass);
+
     // The wrapper is the interactive element (role button, actions, focus); the inner button is its look.
     return html`
       <div class="mc-module mc-button mc-button--${c.button_style || 'default'}">
@@ -59,10 +63,11 @@ class ButtonModule extends BaseMagicModule {
           type="button"
           tabindex="-1"
           class="mc-button-inner mc-button-inner--${c.button_style || 'default'} ${isIconOnly ? 'mc-button-inner--icon-only' : ''}"
+          data-press=${more?.press ?? nothing}
           title=${isIconOnly || truncates(c.design) ? displayString(raw, c.entity) : nothing}
         >
           ${iconColor && iconEl !== nothing ? html`<span class="mc-button-icon" style="color: ${iconColor}">${iconEl}</span>` : iconEl}
-          ${!isIconOnly ? html`<span data-mc-part="name">${displayText(raw, c.entity)}</span>` : nothing}
+          ${!isIconOnly ? html`<span data-mc-part="name">${displayText(raw, c.entity)}${more?.line ?? nothing}</span>` : nothing}
           ${state
             ? html`<span class="mc-button-state" data-mc-part="state">${state}</span>`
             : nothing}

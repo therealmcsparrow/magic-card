@@ -1,6 +1,6 @@
 import { html, nothing } from 'lit';
 import type { ModuleEditor } from '../../../contracts/module-editor';
-import type { ButtonModuleConfig, CardModule } from '../../../types';
+import type { ButtonModuleConfig, CardModule, HomeAssistant } from '../../../types';
 import {
   renderTextField,
   renderToggleField,
@@ -8,6 +8,8 @@ import {
   renderSegField,
   renderIconField,
   renderColorField,
+  renderSelectField,
+  renderEntityField,
 } from '../../../utils/form-utils';
 import { defaultButtonActions } from '../../../utils/entity-control';
 import { entityIcon } from '../../../utils/entity-icon';
@@ -21,6 +23,7 @@ import { jinjaHelp } from '../../components/jinja-hint';
 import { skipField } from '../../../utils/modified-only';
 import '../../components/button-states-editor';
 import '../../components/design-look-host';
+import type { ButtonOptions } from '../../../types';
 import { attributeCaption, renderEntitySourceField, withEntityKey } from '../../components/entity-source';
 
 /**
@@ -31,6 +34,43 @@ function withEntity(config: CardModule, entity: string | undefined, current: str
   const c = config as ButtonModuleConfig;
   const isNew = !current && c.actions === undefined;
   return isNew && entity && entity !== 'none' ? { ...c, entity, actions: defaultButtonActions(entity) } : withEntityKey(c, entity);
+}
+
+/** Press effect and the second line under the label. */
+function renderOptions(c: ButtonModuleConfig, onChange: (next: ButtonModuleConfig) => void, hass: HomeAssistant | undefined, syncCtx: ReturnType<typeof buildSyncContext>) {
+  const o = c.button_options ?? {};
+  const set = (patch: Partial<ButtonOptions>): void => {
+    const next = Object.fromEntries(Object.entries({ ...o, ...patch }).filter(([, v]) => v !== undefined && v !== ''));
+    onChange({ ...c, button_options: Object.keys(next).length ? next : undefined });
+  };
+  const entity = c.second_entity || c.entity;
+  return html`
+    ${renderSelectField(
+      t('card-editor.button-editor.press'),
+      o.press ?? '',
+      [
+        { label: t('card-editor.button-editor.press-none'), value: '' },
+        { label: t('card-editor.button-editor.press-shrink'), value: 'shrink' },
+        { label: t('card-editor.button-editor.press-sink'), value: 'sink' },
+        { label: t('card-editor.button-editor.press-glow'), value: 'glow' },
+      ],
+      (v) => set({ press: (v || undefined) as ButtonOptions['press'] }),
+      'button_options',
+      syncCtx,
+    )}
+    ${c.button_style === 'icon-only'
+      ? nothing
+      : html`
+          ${renderToggleField(t('card-editor.button-editor.second-line'), o.second_line === true, (v) => set({ second_line: v || undefined }), 'button_options', syncCtx, t('card-editor.button-editor.second-line-help'))}
+          ${o.second_line
+            ? html`
+                ${renderEntityField(t('card-editor.button-editor.second-entity'), c.second_entity, (v) => onChange({ ...c, second_entity: v || undefined }), hass, undefined, 'second_entity', syncCtx)}
+                ${renderTextField(t('card-editor.button-editor.second-text'), o.second_text, (v) => set({ second_text: v || undefined }), 'button_options', syncCtx, { help: jinjaHelp() })}
+                ${renderAttributeField(t('card-editor.button-editor.second-attribute'), o.second_attribute, (v) => set({ second_attribute: v || undefined }), hass, entity, 'button_options', syncCtx)}
+              `
+            : nothing}
+        `}
+  `;
 }
 
 export const buttonEditor: ModuleEditor = {
@@ -86,6 +126,7 @@ export const buttonEditor: ModuleEditor = {
         ${c.show_state
           ? renderNumberFormatFields(c, (p) => onChange(Object.fromEntries(Object.entries({ ...c, ...p }).filter(([, v]) => v !== undefined)) as ButtonModuleConfig), syncCtx)
           : nothing}
+        ${renderOptions(c, onChange, hass, syncCtx)}
         ${skipField(t('card-editor.button-states.look-per-state'), c.states ?? c.feedback)
           ? nothing
           : html`<mc-button-states-editor .config=${c} .hass=${hass} .entity=${eid} .syncCtx=${syncCtx} .onChange=${(next: ButtonModuleConfig) => onChange(next)}></mc-button-states-editor>`}

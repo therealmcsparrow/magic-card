@@ -176,6 +176,28 @@ The first time you pick an entity for a new button (no entity and no `actions` y
 
 After that the actions are yours to change. A button without actions does nothing on tap.
 
+## Press effect and second line
+
+| Key | Values | Meaning |
+| --- | --- | --- |
+| `button_options.press` | `shrink`, `sink`, `glow` | What the button does while you press it. With reduced motion switched on in your system, `shrink` and `sink` darken the button instead of moving it. |
+| `button_options.second_line` | boolean | Adds a smaller line under the label. Not on the icon-only style. |
+| `button_options.second_text` | text | The words of that line. In the card you can use a Jinja template. A saved design takes plain text only. |
+| `button_options.second_attribute` | attribute name | Without a text: shows this attribute instead of the state. |
+| `second_entity` | entity id | The entity of the second line. Default: the entity of the button. It belongs to the card and is not saved in a design. |
+
+The layout of icon and label (position of the icon, gap, alignment, icon size) is set in the design settings of the module.
+
+```yaml
+type: button
+entity: light.hallway
+label: Hallway
+second_entity: sensor.hallway_temperature
+button_options:
+  press: shrink
+  second_line: true
+```
+
 ## Example
 
 ```yaml

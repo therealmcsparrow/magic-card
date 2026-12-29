@@ -295,6 +295,14 @@
     "text": "Een donkere knop die blauw gloeit als hij aan is.",
     "hash": "1e3f558b"
   },
+  "design-studio.button.preset-keycap": {
+    "text": "Toets",
+    "hash": "58e91b8e"
+  },
+  "design-studio.button.preset-keycap-help": {
+    "text": "Een verhoogde toets die zakt bij indrukken",
+    "hash": "12504b55"
+  },
   "design-studio.button.preset-lit": {
     "text": "Verlicht",
     "hash": "d587e23e"
@@ -319,6 +327,34 @@
     "text": "Een knop zonder extra instellingen.",
     "hash": "393b2079"
   },
+  "design-studio.button.preset-two-lines": {
+    "text": "Twee regels",
+    "hash": "efcf3eaf"
+  },
+  "design-studio.button.preset-two-lines-help": {
+    "text": "Label met de status eronder",
+    "hash": "6bf22bc0"
+  },
+  "design-studio.button.press": {
+    "text": "Effect bij indrukken",
+    "hash": "0e6a9765"
+  },
+  "design-studio.button.press-glow": {
+    "text": "Gloed",
+    "hash": "f534ed97"
+  },
+  "design-studio.button.press-none": {
+    "text": "Geen",
+    "hash": "dc937b59"
+  },
+  "design-studio.button.press-shrink": {
+    "text": "Krimpen",
+    "hash": "33435b97"
+  },
+  "design-studio.button.press-sink": {
+    "text": "Zakken",
+    "hash": "35d86691"
+  },
   "design-studio.button.pressed": {
     "text": "Ingedrukt",
     "hash": "57997acc"
@@ -334,6 +370,30 @@
   "design-studio.button.sample-label": {
     "text": "Woonkamer",
     "hash": "268d40ee"
+  },
+  "design-studio.button.second-attribute": {
+    "text": "Attribuut op de tweede regel",
+    "hash": "7acff465"
+  },
+  "design-studio.button.second-attribute-help": {
+    "text": "Wordt in plaats van de status getoond.",
+    "hash": "28a969a1"
+  },
+  "design-studio.button.second-line": {
+    "text": "Tweede regel",
+    "hash": "c8b588f7"
+  },
+  "design-studio.button.second-line-help": {
+    "text": "Een kleinere regel onder het label.",
+    "hash": "bfd4e22f"
+  },
+  "design-studio.button.second-text": {
+    "text": "Tekst van de tweede regel",
+    "hash": "a5161ceb"
+  },
+  "design-studio.button.second-text-help": {
+    "text": "Laat leeg om de status te tonen.",
+    "hash": "9e9c0845"
   },
   "design-studio.button.setting-of-state": {
     "text": "{state}: {setting}",
@@ -2907,6 +2967,10 @@
     "text": "Bewegende pictogrammen",
     "hash": "d06305ed"
   },
+  "design-studio.weather.column": {
+    "text": "Onder elkaar",
+    "hash": "7527199d"
+  },
   "design-studio.weather.condition": {
     "text": "Weertype",
     "hash": "39b36d38"
@@ -2914,6 +2978,10 @@
   "design-studio.weather.condition-is-off": {
     "text": "Het weertype staat uit.",
     "hash": "2cfb190b"
+  },
+  "design-studio.weather.day-names": {
+    "text": "Dagnamen",
+    "hash": "ef24a65b"
   },
   "design-studio.weather.days": {
     "text": "Dagen in de verwachting",
@@ -2923,9 +2991,25 @@
     "text": "De verwachting staat uit.",
     "hash": "542372eb"
   },
+  "design-studio.weather.item-gap": {
+    "text": "Ruimte tussen dagen",
+    "hash": "06b35bd3"
+  },
+  "design-studio.weather.layout": {
+    "text": "Indeling",
+    "hash": "a5119091"
+  },
+  "design-studio.weather.long": {
+    "text": "Voluit",
+    "hash": "008dacb6"
+  },
   "design-studio.weather.name": {
     "text": "Weer",
     "hash": "a0bba638"
+  },
+  "design-studio.weather.narrow": {
+    "text": "Eén letter",
+    "hash": "6a8be84f"
   },
   "design-studio.weather.night": {
     "text": "Nacht",
@@ -2954,6 +3038,14 @@
   "design-studio.weather.preset-classic-help": {
     "text": "Pictogram, temperatuur en weertype",
     "hash": "2e5b73d3"
+  },
+  "design-studio.weather.preset-column": {
+    "text": "Kolom",
+    "hash": "3fdc9a58"
+  },
+  "design-studio.weather.preset-column-help": {
+    "text": "Temperatuur en weerbeeld onder een groot pictogram",
+    "hash": "18f4482b"
   },
   "design-studio.weather.preset-compact": {
     "text": "Compact",
@@ -2986,6 +3078,22 @@
   "design-studio.weather.preset-large-help": {
     "text": "Een groot pictogram en een groot dun getal",
     "hash": "d3a5c4cd"
+  },
+  "design-studio.weather.preset-week": {
+    "text": "Week",
+    "hash": "e78041ab"
+  },
+  "design-studio.weather.preset-week-help": {
+    "text": "Nu, met daaronder een compacte week",
+    "hash": "69aec95c"
+  },
+  "design-studio.weather.row": {
+    "text": "Naast elkaar",
+    "hash": "a3d7b387"
+  },
+  "design-studio.weather.short": {
+    "text": "Kort",
+    "hash": "f5d61ead"
   },
   "design-studio.weather.show-condition": {
     "text": "Weertype tonen",

@@ -24,7 +24,7 @@ export interface DependencyContext {
   editMode: boolean;
 }
 
-const ENTITY_KEYS = new Set(['entity', 'entity_id', 'entities', 'entity_high', 'trigger_entity']);
+const ENTITY_KEYS = new Set(['entity', 'entity_id', 'entities', 'entity_high', 'second_entity', 'trigger_entity']);
 const ENTITY_ID = /^[a-z0-9_]+\.[a-z0-9_]+$/;
 /** Time conditions are re-checked every minute. */
 const TIME_CONDITION_INTERVAL = 60_000;

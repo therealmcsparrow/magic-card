@@ -3,11 +3,12 @@ import { BUTTON_VALUE_KEYS, type SavedDesign } from '../../contracts/mcu-library
 import { applySavedDesign, toSavedDesign } from '../../look-editor/designs/saved';
 import { BUTTON_STATE_NAMES, MAX_LABEL_CHARS } from '../../look-editor/designs/values';
 import { lookListStyles } from '../../look-editor/slider/look-list';
-import type { ButtonFeedback, ButtonModuleConfig, ButtonState, ButtonStateLook, DesignConfig as ModuleDesign, HomeAssistant } from '../../types';
+import type { ButtonFeedback, ButtonModuleConfig, ButtonOptions, ButtonState, ButtonStateLook, DesignConfig as ModuleDesign, HomeAssistant } from '../../types';
 import { seg } from '../../ui-kit/templates/choice';
 import { field, switchRow } from '../../ui-kit/templates/field';
 import { shownValue } from '../../ui-kit/templates/shown-value';
 import { previewHass } from '../common/card-preview';
+import { selectField } from '../common/layer-panel';
 import { PartPanel, partPanelStyles, type Undrawn, type PartGroups, BOX, SURFACE } from '../common/part-panel';
 import { colourField, designField, designFields, iconField, numberField, PartSections } from '../common/fields';
 import { t } from '../i18n';
@@ -22,7 +23,7 @@ if (!customElements.get(BUTTON_PREVIEW_TAG)) customElements.define(BUTTON_PREVIE
 
 const EMPTY: DesignConfig = { type: 'button' };
 const KEYS = {
-  look: ['button_style', 'icon', 'icon_color', 'use_entity_color', 'show_state'],
+  look: ['button_style', 'icon', 'icon_color', 'use_entity_color', 'show_state', 'button_options'],
   design: ['design'],
   feedback: ['feedback'],
 };
@@ -137,6 +138,8 @@ class ButtonPart implements StudioPart {
     if (path === 'icon') return t('design-studio.button.icon');
     if (path === 'icon_color') return t('design-studio.button.icon-colour');
     if (path === 'label') return t('design-studio.button.label');
+    if (path === 'button_options.press') return t('design-studio.button.press');
+    if (path.startsWith('button_options')) return t('design-studio.button.second-line');
     return path.startsWith('design') ? t('design-studio.common.design-setting', { name: path.replace(/^design\.?/, '').replace(/_/g, ' ') }) : path;
   }
 
@@ -276,6 +279,47 @@ class ButtonPart implements StudioPart {
     return switchRow({ id: `db-${key}`, label, help, checked: this._config[key] === true, onChange: (v) => this._host.change({ [key]: v || undefined }) });
   }
 
+  private _option(patch: Partial<ButtonOptions>): void {
+    const next = Object.fromEntries(Object.entries({ ...this._config.button_options, ...patch }).filter(([, v]) => v !== undefined));
+    this._host.change({ button_options: Object.keys(next).length ? next : undefined });
+  }
+
+  private _words(key: 'second_text' | 'second_attribute', label: string, help: string): TemplateResult {
+    const id = `db-${key}`;
+    return field({
+      id,
+      label,
+      help,
+      control: html`<input id=${id} class="input" type="text" maxlength=${MAX_LABEL_CHARS} aria-describedby=${`${id}-help`}
+        .value=${this._config.button_options?.[key] ?? ''} @change=${(e: Event) => this._option({ [key]: (e.target as HTMLInputElement).value.trim() || undefined })} />`,
+    });
+  }
+
+  private _options(): TemplateResult {
+    const o = this._config.button_options ?? {};
+    return html`
+      ${selectField({
+        id: 'db-press',
+        label: t('design-studio.button.press'),
+        value: o.press ?? '',
+        options: [
+          ['', t('design-studio.button.press-none')],
+          ['shrink', t('design-studio.button.press-shrink')],
+          ['sink', t('design-studio.button.press-sink')],
+          ['glow', t('design-studio.button.press-glow')],
+        ],
+        write: (v) => this._option({ press: (v || undefined) as ButtonOptions['press'] }),
+      })}
+      ${this._config.button_style === 'icon-only'
+        ? nothing
+        : html`${switchRow({ id: 'db-second-line', label: t('design-studio.button.second-line'), help: t('design-studio.button.second-line-help'), checked: o.second_line === true, onChange: (v) => this._option({ second_line: v || undefined }) })}
+          ${o.second_line
+            ? html`${this._words('second_text', t('design-studio.button.second-text'), t('design-studio.button.second-text-help'))}
+                ${this._words('second_attribute', t('design-studio.button.second-attribute'), t('design-studio.button.second-attribute-help'))}`
+            : nothing}`}
+    `;
+  }
+
   private _writeState(state: ButtonState, patch: Partial<ButtonStateLook>): void {
     const c = this._config;
     this._host.change({ states: filled({ ...c.states, [state]: filled({ ...c.states?.[state], ...patch }) }) });
@@ -392,6 +436,7 @@ class ButtonPart implements StudioPart {
               ${this._switch('use_entity_color', t('design-studio.button.icon-follows-entity'))}
               ${c.use_entity_color ? nothing : colourField({ id: 'db-icon-color', label: t('design-studio.button.icon-colour'), value: c.icon_color, write: (icon_color) => this._host.change({ icon_color }) })}
               ${c.button_style === 'icon-only' ? nothing : this._switch('show_state', t('design-studio.button.show-state'))}
+              ${this._options()}
             `,
           })
         : nothing}

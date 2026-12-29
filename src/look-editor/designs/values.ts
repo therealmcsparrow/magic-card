@@ -67,7 +67,7 @@ const LINE_SHAPE = object({
 });
 
 const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
-  button: { button_style: oneOf('default outline flat icon-only'), icon, icon_color: colour, use_entity_color: bool, show_state: bool },
+  button: { button_options: object({ press: oneOf('shrink sink glow'), second_line: bool, second_attribute: text, second_text: text }), button_style: oneOf('default outline flat icon-only'), icon, icon_color: colour, use_entity_color: bool, show_state: bool },
   gauge: {
     gauge_style: oneOf('half full three-quarter'),
     start_angle: within(-360, 360),
@@ -97,7 +97,9 @@ const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
   },
   clock: { show_seconds: bool, show_date: bool, date_format: text, format_12h: bool, clock_face: oneOf('digital analogue'), marks: oneOf('none quarters hours minutes'),
     numerals: oneOf('none quarters all'), second_hand: oneOf('smooth tick'), leading_zero: bool, date_place: oneOf('above below start end') },
-  weather: { animated_icons: bool, show_temperature: bool, show_condition: bool, show_forecast: bool, forecast_days: within(1, 14) },
+  weather: { animated_icons: bool, show_temperature: bool, show_condition: bool, show_forecast: bool, forecast_days: within(1, 14),
+    weather_layout: oneOf('row column'), item_gap: within(0, 40), day_names: oneOf('narrow short long'),
+  },
   forecast: { animated_icons: bool, num_forecasts: within(1, 48), show_temperature: bool, show_precipitation: bool, show_wind: bool,
     forecast_layout: oneOf('row list'), item_gap: within(0, 40), day_names: oneOf('narrow short long'), temp_bar: bool,
   },

@@ -295,6 +295,14 @@
     "text": "A dark button that glows blue when it is on.",
     "hash": "1e3f558b"
   },
+  "design-studio.button.preset-keycap": {
+    "text": "Keycap",
+    "hash": "58e91b8e"
+  },
+  "design-studio.button.preset-keycap-help": {
+    "text": "A raised key that sinks when pressed",
+    "hash": "12504b55"
+  },
   "design-studio.button.preset-lit": {
     "text": "Lit",
     "hash": "d587e23e"
@@ -319,6 +327,34 @@
     "text": "A button without extra settings.",
     "hash": "393b2079"
   },
+  "design-studio.button.preset-two-lines": {
+    "text": "Two lines",
+    "hash": "efcf3eaf"
+  },
+  "design-studio.button.preset-two-lines-help": {
+    "text": "Label with the state below it",
+    "hash": "6bf22bc0"
+  },
+  "design-studio.button.press": {
+    "text": "Press effect",
+    "hash": "0e6a9765"
+  },
+  "design-studio.button.press-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.button.press-none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "design-studio.button.press-shrink": {
+    "text": "Shrink",
+    "hash": "33435b97"
+  },
+  "design-studio.button.press-sink": {
+    "text": "Sink",
+    "hash": "35d86691"
+  },
   "design-studio.button.pressed": {
     "text": "Pressed",
     "hash": "57997acc"
@@ -334,6 +370,30 @@
   "design-studio.button.sample-label": {
     "text": "Living room",
     "hash": "268d40ee"
+  },
+  "design-studio.button.second-attribute": {
+    "text": "Attribute on the second line",
+    "hash": "7acff465"
+  },
+  "design-studio.button.second-attribute-help": {
+    "text": "Shown instead of the state.",
+    "hash": "28a969a1"
+  },
+  "design-studio.button.second-line": {
+    "text": "Second line",
+    "hash": "c8b588f7"
+  },
+  "design-studio.button.second-line-help": {
+    "text": "A smaller line under the label.",
+    "hash": "bfd4e22f"
+  },
+  "design-studio.button.second-text": {
+    "text": "Text of the second line",
+    "hash": "a5161ceb"
+  },
+  "design-studio.button.second-text-help": {
+    "text": "Leave empty to show the state.",
+    "hash": "9e9c0845"
   },
   "design-studio.button.setting-of-state": {
     "text": "{state}: {setting}",
@@ -2907,6 +2967,10 @@
     "text": "Animated icons",
     "hash": "d06305ed"
   },
+  "design-studio.weather.column": {
+    "text": "Under each other",
+    "hash": "7527199d"
+  },
   "design-studio.weather.condition": {
     "text": "Condition",
     "hash": "39b36d38"
@@ -2914,6 +2978,10 @@
   "design-studio.weather.condition-is-off": {
     "text": "The condition is switched off.",
     "hash": "2cfb190b"
+  },
+  "design-studio.weather.day-names": {
+    "text": "Day names",
+    "hash": "ef24a65b"
   },
   "design-studio.weather.days": {
     "text": "Days in the forecast",
@@ -2923,9 +2991,25 @@
     "text": "The forecast is switched off.",
     "hash": "542372eb"
   },
+  "design-studio.weather.item-gap": {
+    "text": "Space between days",
+    "hash": "06b35bd3"
+  },
+  "design-studio.weather.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "design-studio.weather.long": {
+    "text": "Full",
+    "hash": "008dacb6"
+  },
   "design-studio.weather.name": {
     "text": "Weather",
     "hash": "a0bba638"
+  },
+  "design-studio.weather.narrow": {
+    "text": "One letter",
+    "hash": "6a8be84f"
   },
   "design-studio.weather.night": {
     "text": "Night",
@@ -2954,6 +3038,14 @@
   "design-studio.weather.preset-classic-help": {
     "text": "Icon, temperature and condition",
     "hash": "2e5b73d3"
+  },
+  "design-studio.weather.preset-column": {
+    "text": "Column",
+    "hash": "3fdc9a58"
+  },
+  "design-studio.weather.preset-column-help": {
+    "text": "Temperature and condition under a big icon",
+    "hash": "18f4482b"
   },
   "design-studio.weather.preset-compact": {
     "text": "Compact",
@@ -2986,6 +3078,22 @@
   "design-studio.weather.preset-large-help": {
     "text": "A big icon and a big thin number",
     "hash": "d3a5c4cd"
+  },
+  "design-studio.weather.preset-week": {
+    "text": "Week",
+    "hash": "e78041ab"
+  },
+  "design-studio.weather.preset-week-help": {
+    "text": "Now, with a tight week of days below",
+    "hash": "69aec95c"
+  },
+  "design-studio.weather.row": {
+    "text": "Side by side",
+    "hash": "a3d7b387"
+  },
+  "design-studio.weather.short": {
+    "text": "Short",
+    "hash": "f5d61ead"
   },
   "design-studio.weather.show-condition": {
     "text": "Show condition",

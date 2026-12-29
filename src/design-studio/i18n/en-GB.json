@@ -369,6 +369,16 @@
     "note": "Describes the ready-made look Glow.",
     "max": 90
   },
+  "design-studio.button.preset-keycap": {
+    "text": "Keycap",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.preset-keycap-help": {
+    "text": "A raised key that sinks when pressed",
+    "note": "Label or help text of a button setting.",
+    "max": 65
+  },
   "design-studio.button.preset-lit": {
     "text": "Lit",
     "note": "Name of a ready-made button look.",
@@ -399,6 +409,41 @@
     "note": "Describes the ready-made look Plain.",
     "max": 90
   },
+  "design-studio.button.preset-two-lines": {
+    "text": "Two lines",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.preset-two-lines-help": {
+    "text": "Label with the state below it",
+    "note": "Label or help text of a button setting.",
+    "max": 53
+  },
+  "design-studio.button.press": {
+    "text": "Press effect",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.press-glow": {
+    "text": "Glow",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.press-none": {
+    "text": "None",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.press-shrink": {
+    "text": "Shrink",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.press-sink": {
+    "text": "Sink",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
   "design-studio.button.pressed": {
     "text": "Pressed",
     "note": "State of a button while it is held down.",
@@ -418,6 +463,36 @@
     "text": "Living room",
     "note": "Label of the sample button in the preview.",
     "max": 24
+  },
+  "design-studio.button.second-attribute": {
+    "text": "Attribute on the second line",
+    "note": "Label or help text of a button setting.",
+    "max": 51
+  },
+  "design-studio.button.second-attribute-help": {
+    "text": "Shown instead of the state.",
+    "note": "Label or help text of a button setting.",
+    "max": 49
+  },
+  "design-studio.button.second-line": {
+    "text": "Second line",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.second-line-help": {
+    "text": "A smaller line under the label.",
+    "note": "Label or help text of a button setting.",
+    "max": 56
+  },
+  "design-studio.button.second-text": {
+    "text": "Text of the second line",
+    "note": "Label or help text of a button setting.",
+    "max": 42
+  },
+  "design-studio.button.second-text-help": {
+    "text": "Leave empty to show the state.",
+    "note": "Label or help text of a button setting.",
+    "max": 54
   },
   "design-studio.button.setting-of-state": {
     "text": "{state}: {setting}",
@@ -3860,6 +3935,11 @@
     "note": "Setting in the design studio.",
     "max": 30
   },
+  "design-studio.weather.column": {
+    "text": "Under each other",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 24
+  },
   "design-studio.weather.condition": {
     "text": "Condition",
     "note": "Test value under the preview.",
@@ -3869,6 +3949,11 @@
     "text": "The condition is switched off.",
     "note": "Shown when a part cannot be seen because a setting leaves it out.",
     "max": 80
+  },
+  "design-studio.weather.day-names": {
+    "text": "Day names",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
   },
   "design-studio.weather.days": {
     "text": "Days in the forecast",
@@ -3880,9 +3965,29 @@
     "note": "Shown when a part cannot be seen because a setting leaves it out.",
     "max": 80
   },
+  "design-studio.weather.item-gap": {
+    "text": "Space between days",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 30
+  },
+  "design-studio.weather.layout": {
+    "text": "Layout",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.weather.long": {
+    "text": "Full",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
   "design-studio.weather.name": {
     "text": "Weather",
     "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
+  "design-studio.weather.narrow": {
+    "text": "One letter",
+    "note": "Setting of the forecast or weather, or one of its choices.",
     "max": 20
   },
   "design-studio.weather.night": {
@@ -3919,6 +4024,16 @@
     "text": "Icon, temperature and condition",
     "note": "Name or description of a ready-made weather design in the list of presets.",
     "max": 60
+  },
+  "design-studio.weather.preset-column": {
+    "text": "Column",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.weather.preset-column-help": {
+    "text": "Temperature and condition under a big icon",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 73
   },
   "design-studio.weather.preset-compact": {
     "text": "Compact",
@@ -3959,6 +4074,26 @@
     "text": "A big icon and a big thin number",
     "note": "Name or description of a ready-made weather design in the list of presets.",
     "max": 60
+  },
+  "design-studio.weather.preset-week": {
+    "text": "Week",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.weather.preset-week-help": {
+    "text": "Now, with a tight week of days below",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 73
+  },
+  "design-studio.weather.row": {
+    "text": "Side by side",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.weather.short": {
+    "text": "Short",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
   },
   "design-studio.weather.show-condition": {
     "text": "Show condition",
