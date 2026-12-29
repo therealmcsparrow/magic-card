@@ -4,9 +4,9 @@ All notable changes to Magic Card. Dates are release dates (UTC). Detailed docum
 
 Magic Card uses calendar versions: year, month and a release number within the month.
 
-## Unreleased
+## 2026.12.06-beta.3 (2026-12-29)
 
-The Design studio needs the Magic Card Utils version that is released together with this one. Everything else works without it.
+A pre-release. The Design studio needs Magic Card Utils 2026.12.5-beta.3. Everything else works without it.
 
 ### Added
 -   **Parts and own layers.** In the Design studio you can move, size, turn, hide and restyle the parts of a slider, button, gauge, bar, graph, clock, weather, forecast, separator or light, and put your own text, icons and images from the Library over or behind it. See [Own layers](documentation/design-studio/README.md#own-layers).
