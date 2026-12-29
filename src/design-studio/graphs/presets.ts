@@ -50,6 +50,20 @@ export const graphPresets = (): PartPreset[] => [
     values: { line_color: '#ff9800', fill_color: '#ff9800', parts: { area: { opacity: 0.35 }, meta: { font_size: 16, font_weight: 600 } } },
   },
   {
+    id: 'smooth',
+    label: t('design-studio.graphs.preset-smooth'),
+    description: t('design-studio.graphs.preset-smooth-help'),
+    preview: still('#7e57c2', 2.5, { fill: true }),
+    values: { line_color: '#7e57c2', fill_color: '#7e57c2', curve: 'smooth', line_width: 2.5, show_last: true },
+  },
+  {
+    id: 'steps',
+    label: t('design-studio.graphs.preset-steps'),
+    description: t('design-studio.graphs.preset-steps-help'),
+    preview: still('#546e7a', 2),
+    values: { line_color: '#546e7a', curve: 'step', grid_lines: 3, fill: false, show_extremes: true },
+  },
+  {
     id: 'neon',
     label: t('design-studio.graphs.preset-neon'),
     description: t('design-studio.graphs.preset-neon-help'),

@@ -1804,8 +1804,8 @@
     "note": "Text of the settings of a part or layer in the design studio.",
     "max": 32,
     "vars": {
-      "value": "the value of the rule",
-      "to": "the second value of the rule"
+      "to": "the second value of the rule",
+      "value": "the value of the rule"
     }
   },
   "design-studio.look.rule-deleted": {

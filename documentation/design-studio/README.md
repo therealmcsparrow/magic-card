@@ -159,6 +159,8 @@ The preview shows the bar, horizontal or vertical. Move **Test value** to see th
 
 The history in the preview is made up, and nothing is asked from your home. Move **Test value** to change the current value, or look at the graph without history. The entity, the hours shown and the points per hour are set on the card.
 
+A graph line can be straight, smooth or stepped, and solid, dashed or dotted. A smooth line never goes past the values it joins. You can add up to 10 grid lines, mark the lowest and highest value, put a dot at the last value, fix the lowest and highest value of the scale, and colour the line by ranges. The card editor has the same settings (`curve`, `line_style`, `grid_lines`, `show_extremes`, `show_last`, `lower_bound`, `upper_bound` and `severity`).
+
 ## Clocks
 
 The preview shows the time of your own device and keeps ticking. 12 or 24 hours is set on the card. Layers stay where you put them while the seconds change.

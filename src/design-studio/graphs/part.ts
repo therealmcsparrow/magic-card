@@ -57,6 +57,14 @@ class GraphsPart extends LookPart {
       fill_color: t('design-studio.graphs.fill-colour'),
       show_points: t('design-studio.graphs.show-points'),
       show_labels: t('design-studio.graphs.show-labels'),
+      curve: t('design-studio.graphs.curve'),
+      line_style: t('design-studio.graphs.line-style'),
+      grid_lines: t('design-studio.graphs.grid-lines'),
+      show_extremes: t('design-studio.graphs.show-extremes'),
+      show_last: t('design-studio.graphs.show-last'),
+      lower_bound: t('design-studio.graphs.lower-bound'),
+      upper_bound: t('design-studio.graphs.upper-bound'),
+      severity: t('design-studio.graphs.colour-ranges'),
     };
   }
 
@@ -105,6 +113,22 @@ class GraphsPart extends LookPart {
       ${c.fill === false ? '' : colour('fill_color', t('design-studio.graphs.fill-colour'))}
       ${this.toggle('show_points', t('design-studio.graphs.show-points'), false)}
       ${this.toggle('show_labels', t('design-studio.graphs.show-labels'), true)}
+      ${this.choice('curve', t('design-studio.graphs.curve'), 'straight', [
+        ['straight', t('design-studio.graphs.straight')],
+        ['smooth', t('design-studio.graphs.smooth')],
+        ['step', t('design-studio.graphs.step')],
+      ])}
+      ${this.choice('line_style', t('design-studio.graphs.line-style'), 'solid', [
+        ['solid', t('design-studio.graphs.solid')],
+        ['dashed', t('design-studio.graphs.dashed')],
+        ['dotted', t('design-studio.graphs.dotted')],
+      ])}
+      ${numberField({ id: 'dm-grid_lines', label: t('design-studio.graphs.grid-lines'), min: 0, max: 10, standard: 0, value: c.grid_lines as number | undefined, write: (v) => this.host.change({ grid_lines: v || undefined }) })}
+      ${this.toggle('show_extremes', t('design-studio.graphs.show-extremes'), false)}
+      ${this.toggle('show_last', t('design-studio.graphs.show-last'), false)}
+      ${(['lower_bound', 'upper_bound'] as const).map((key) =>
+        numberField({ id: `dm-${key}`, label: key === 'lower_bound' ? t('design-studio.graphs.lower-bound') : t('design-studio.graphs.upper-bound'), min: -1e9, max: 1e9, value: c[key] as number | undefined, write: (v) => this.host.change({ [key]: v }) }),
+      )}
     `;
   }
 }
