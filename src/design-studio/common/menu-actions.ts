@@ -20,6 +20,9 @@ const entry = (id: string, label: string, run: () => string | void, o: Partial<A
 /** Keys of `style` that a part or a layer draws and accepts. */
 function fitting(panel: PartPanel, target: PartTarget, style: Bag): Bag {
   if (target.kind === 'part') {
+    // of the effects, those the part takes
+    const { effects, ...look } = style;
+    const kept = effects === undefined ? undefined : partValues(panel.type, { [target.name]: { effects } })?.[target.name]?.effects;
     const groups = panel.groups(target.name);
     const takes = (k: string): boolean => {
       if (k === 'color' || k === 'opacity' || k === 'shadow') return true;
@@ -27,7 +30,7 @@ function fitting(panel: PartPanel, target: PartTarget, style: Bag): Bag {
       return groups.includes(k.startsWith('font') || k === 'letter_spacing' ? 'font' : 'frame');
     };
     const one = ([k, v]: [string, unknown]): boolean => takes(k) && !!partValues(panel.type, { [target.name]: { [k]: v } });
-    return Object.fromEntries(Object.entries(style).filter(one));
+    return { ...Object.fromEntries(Object.entries(look).filter(one)), ...(kept ? { effects: kept } : {}) };
   }
   const layer = panel.layer(target.id)!;
   const one = ([k, v]: [string, unknown]): boolean => {
@@ -100,7 +103,7 @@ function shared(panel: PartPanel, target: PartTarget, name: string): Action[] {
 
 /** A layer as it was added: what it shows stays, how it looks and where it is go back. */
 function reset(layer: OwnLayer): OwnLayer {
-  const cleared = Object.fromEntries(['color', 'font_size', 'font_weight', 'font_family', 'opacity', 'rotate', 'animate', 'duration'].map((k) => [k, undefined]));
+  const cleared = Object.fromEntries(['color', 'font_size', 'font_weight', 'font_family', 'opacity', 'rotate', 'animate', 'duration', 'play'].map((k) => [k, undefined]));
   const next = patched(layer, cleared);
   for (const k of ['x', 'y', 'w', 'h'] as const) delete next[k];
   return next;
@@ -209,7 +212,10 @@ export function actions(panel: PartPanel, target: PartTarget | undefined): Actio
     return layer ? [...layerActions(panel, layer), ...history(panel)] : [];
   }
   if (!(PART_NAMES[panel.type] as readonly string[]).includes(target.name)) return [];
-  return [...shared(panel, target, targetName(target)), ...history(panel)];
+  // the button's background is the whole surface, so it is also the empty ground
+  const ground = target.name === 'background' ? groundActions(panel).map((a) => (a.id === 'paste' ? { ...a, keys: undefined } : a)) : [];
+  if (ground.length) ground[0] = { ...ground[0], separatorBefore: true };
+  return [...shared(panel, target, targetName(target)), ...ground, ...history(panel)];
 }
 
 /** What the menu is called. */

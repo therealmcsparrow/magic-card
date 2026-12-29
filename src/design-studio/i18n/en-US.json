@@ -331,6 +331,102 @@
     "text": "Width (px)",
     "hash": "bad5f0ee"
   },
+  "design-studio.effects.add": {
+    "text": "Add effect",
+    "hash": "8fce42d6"
+  },
+  "design-studio.effects.added": {
+    "text": "Effect added",
+    "hash": "31069889"
+  },
+  "design-studio.effects.backgrounds": {
+    "text": "Backgrounds",
+    "hash": "16a0b5fa"
+  },
+  "design-studio.effects.effect": {
+    "text": "Effect {n}",
+    "hash": "9cdd7a74"
+  },
+  "design-studio.effects.fill-effects": {
+    "text": "Fill effects",
+    "hash": "c5963e21"
+  },
+  "design-studio.effects.full": {
+    "text": "This part takes no more effects. The most is {max}, with one movement.",
+    "hash": "361adc3b"
+  },
+  "design-studio.effects.glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.effects.movement": {
+    "text": "Movement",
+    "hash": "49ba63e8"
+  },
+  "design-studio.effects.remove": {
+    "text": "Remove effect {n}",
+    "hash": "8a2f89da"
+  },
+  "design-studio.effects.removed": {
+    "text": "Effect removed",
+    "hash": "292df709"
+  },
+  "design-studio.effects.shine": {
+    "text": "Shine",
+    "hash": "fcdb859f"
+  },
+  "design-studio.effects.speed": {
+    "text": "Speed (seconds per round)",
+    "hash": "5ec53361"
+  },
+  "design-studio.effects.stripes": {
+    "text": "Stripes",
+    "hash": "a0102468"
+  },
+  "design-studio.effects.title": {
+    "text": "Animations",
+    "hash": "7f7c3306"
+  },
+  "design-studio.effects.type": {
+    "text": "Type",
+    "hash": "baaddf70"
+  },
+  "design-studio.effects.value": {
+    "text": "Value",
+    "hash": "8e37953d"
+  },
+  "design-studio.effects.wave": {
+    "text": "Wave",
+    "hash": "43eb1b14"
+  },
+  "design-studio.effects.when": {
+    "text": "When it plays",
+    "hash": "47d72411"
+  },
+  "design-studio.effects.when-above": {
+    "text": "Above a value",
+    "hash": "a870ce21"
+  },
+  "design-studio.effects.when-always": {
+    "text": "Always",
+    "hash": "de9f057a"
+  },
+  "design-studio.effects.when-below": {
+    "text": "Below a value",
+    "hash": "f9df2c64"
+  },
+  "design-studio.effects.when-change": {
+    "text": "Briefly when the value changes",
+    "hash": "399e07a6"
+  },
+  "design-studio.effects.when-kept": {
+    "text": "As set in the card editor",
+    "hash": "8e73a8d8"
+  },
+  "design-studio.effects.when-on": {
+    "text": "When it is on",
+    "hash": "acefcd73"
+  },
   "design-studio.gauge.about-the-preview": {
     "text": "This is a test gauge: drag the handles on the arc to change its color ranges and thickness. A theme of your own can give other colors.",
     "hash": "adeceb52"

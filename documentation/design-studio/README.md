@@ -65,6 +65,20 @@ One design can have 20 layers. A text is at most 80 characters, one drawing at m
 
 On a card, the module editor shows **Moved parts and own layers** with a **Remove** button. The keys are described for [buttons](../modules/controls/button.md#parts-and-own-layers), [gauges](../modules/controls/gauge.md#parts-and-own-layers) and [sliders](../modules/controls/slider.md#parts-and-own-layers).
 
+## Animations
+
+Every part has an **Animations** list in its settings. Select a part and press **Add effect**. A part can have up to three, and only one of them can be a movement. What is offered depends on the part:
+
+| Kind | Choices | Parts |
+| --- | --- | --- |
+| Movement | Pulse, spin, blink, float | Every part |
+| Fill effects | Stripes, shine, wave, glow | The fill of a slider and the arc of a gauge |
+| Backgrounds | The 13 background scenes, such as aurora or bokeh | The arc of a gauge and the background of a button |
+
+Each one has a speed in seconds. Fill effects and backgrounds also have a colour: your own, or the colour of the entity. **When it plays** is always, when the entity is on, when the value is above or below a number, or briefly when the value changes. A layer of your own with an animation has the same choice. In the preview, move the test value to see it; to try a change on a button, switch to **Try** and tap it. All of these stay still when the device asks for reduced motion.
+
+The background animations of a slider (see [Sliders](#sliders)) are in the same list when you select the track or the fill. **As set in the card editor** keeps a condition that was set on the card.
+
 ## The right-click menu
 
 Right-click a part or a layer, in the preview or in the list, to get its actions. On a touch screen, press and hold for half a second. With the keyboard, use the Menu key or Shift+F10. A right-click selects what is under it first. With **Try** the preview keeps the browser's own menu.
@@ -77,7 +91,7 @@ Right-click a part or a layer, in the preview or in the list, to get its actions
 
 Every menu also has undo and redo, and each action is one step. An entry that cannot be used says why.
 
-**Copy style** takes the colour, background, border, corner radius, padding, font, letter spacing, shadow and opacity that you set yourself. **Paste style** puts on what the target can use and leaves its other settings alone. A copied layer or style can be used in any other design and module, as long as the browser tab stays open. The background of a button cannot be hidden, moved, sized or turned.
+**Copy style** takes the colour, background, border, corner radius, padding, font, letter spacing, shadow, opacity and animations that you set yourself. **Paste style** puts on what the target can use and leaves its other settings alone. A copied layer or style can be used in any other design and module, as long as the browser tab stays open. The background of a button cannot be hidden, moved, sized or turned. It covers the whole button, so its menu also offers to add text, an icon or a drawing, and to paste a layer.
 
 With the list or the preview in focus:
 

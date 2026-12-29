@@ -9,6 +9,7 @@ import { applyPreset, changedCount, patchTo } from '../../look-editor/slider/log
 import { lookListStyles, renderLookList, type LookListFold, type LookListSection, type LookListState } from '../../look-editor/slider/look-list';
 import { SLIDER_PRESETS } from '../../look-editor/slider/presets';
 import { applySaved, refusedDrawings, toSaved } from '../../look-editor/slider/saved';
+import { provideAnimChunk as provideToParts } from '../../parts/effects';
 import { provideAnimChunk } from '../../slider-look/animations';
 import { resolveLook } from '../../slider-look/resolve';
 import { hasSliderLook } from '../../contracts/slider-look.needs';
@@ -30,7 +31,9 @@ import { SLIDER_PREVIEW_TAG, SliderPreview, TEST_ENTITY, testHass } from './prev
 // the preview draws a custom track shape at once: the builder of those outlines is part of this file
 useCustomBuilder(buildCustom);
 // and so are the animations in the track and the fill, whose keyframes are in the styles of the preview
-provideAnimChunk({ module: () => ({ resolveAnimations }), load: async () => true, whenReady: (cb) => cb() });
+const animChunk = { module: () => ({ resolveAnimations }), load: async () => true, whenReady: (cb: () => void) => cb() };
+provideAnimChunk(animChunk);
+provideToParts(animChunk);
 if (!customElements.get(SLIDER_PREVIEW_TAG)) customElements.define(SLIDER_PREVIEW_TAG, SliderPreview);
 
 const EMPTY = { type: 'slider' } as SliderModuleConfig;

@@ -10,6 +10,7 @@ import { field, switchRow } from '../../ui-kit/templates/field';
 import { shownValue } from '../../ui-kit/templates/shown-value';
 import { t } from '../i18n';
 import { drawingError } from './drawing-error';
+import { playFields, playOf } from './effects-fields';
 import { colourField, iconField, numberField } from './fields';
 import { layerKey } from './selection';
 
@@ -309,7 +310,15 @@ export class LayerFields {
         options: [['', t('design-studio.parts.animate-none')] as const, ...LAYER_ANIMATIONS.map((a) => [a, ANIMATION_LABELS[a]()] as const)],
         write: (v) => void write({ animate: (v || undefined) as OwnLayer['animate'] }),
       })}
-      ${l.animate ? this._number(l, 'duration', t('design-studio.parts.duration'), 2, 0.1) : nothing}
+      ${l.animate
+        ? html`${this._number(l, 'duration', t('design-studio.parts.duration'), 2, 0.1)}
+            ${playFields({
+              id: 'pp-play',
+              mode: l.play?.mode ?? 'always',
+              value: l.play?.value,
+              write: (mode, value) => void write({ play: mode === 'always' || mode === 'kept' ? undefined : playOf(mode, value) }),
+            })}`
+        : nothing}
       ${this._when(l)}`;
   }
 }

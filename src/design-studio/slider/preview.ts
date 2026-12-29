@@ -113,7 +113,7 @@ export class SliderPreview extends LitElement {
   @property({ attribute: false }) selected?: PartTarget;
 
   @state() private _pct = START_PCT;
-  private readonly _parts = new Parts();
+  private readonly _parts = new Parts(() => this.requestUpdate());
   private readonly _context: RenderContext = {
     template: () => ({}) as ReturnType<RenderContext['template']>,
     requestUpdate: () => this.requestUpdate(),

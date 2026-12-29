@@ -331,6 +331,102 @@
     "text": "Breedte (px)",
     "hash": "bad5f0ee"
   },
+  "design-studio.effects.add": {
+    "text": "Effect toevoegen",
+    "hash": "8fce42d6"
+  },
+  "design-studio.effects.added": {
+    "text": "Effect toegevoegd",
+    "hash": "31069889"
+  },
+  "design-studio.effects.backgrounds": {
+    "text": "Achtergronden",
+    "hash": "16a0b5fa"
+  },
+  "design-studio.effects.effect": {
+    "text": "Effect {n}",
+    "hash": "9cdd7a74"
+  },
+  "design-studio.effects.fill-effects": {
+    "text": "Vuleffecten",
+    "hash": "c5963e21"
+  },
+  "design-studio.effects.full": {
+    "text": "Dit onderdeel kan geen effect meer krijgen. Het maximum is {max}, waarvan één beweging.",
+    "hash": "361adc3b"
+  },
+  "design-studio.effects.glow": {
+    "text": "Gloed",
+    "hash": "f534ed97"
+  },
+  "design-studio.effects.movement": {
+    "text": "Beweging",
+    "hash": "49ba63e8"
+  },
+  "design-studio.effects.remove": {
+    "text": "Effect {n} verwijderen",
+    "hash": "8a2f89da"
+  },
+  "design-studio.effects.removed": {
+    "text": "Effect verwijderd",
+    "hash": "292df709"
+  },
+  "design-studio.effects.shine": {
+    "text": "Glans",
+    "hash": "fcdb859f"
+  },
+  "design-studio.effects.speed": {
+    "text": "Snelheid (seconden per ronde)",
+    "hash": "5ec53361"
+  },
+  "design-studio.effects.stripes": {
+    "text": "Strepen",
+    "hash": "a0102468"
+  },
+  "design-studio.effects.title": {
+    "text": "Animaties",
+    "hash": "7f7c3306"
+  },
+  "design-studio.effects.type": {
+    "text": "Soort",
+    "hash": "baaddf70"
+  },
+  "design-studio.effects.value": {
+    "text": "Waarde",
+    "hash": "8e37953d"
+  },
+  "design-studio.effects.wave": {
+    "text": "Golf",
+    "hash": "43eb1b14"
+  },
+  "design-studio.effects.when": {
+    "text": "Wanneer het speelt",
+    "hash": "47d72411"
+  },
+  "design-studio.effects.when-above": {
+    "text": "Boven een waarde",
+    "hash": "a870ce21"
+  },
+  "design-studio.effects.when-always": {
+    "text": "Altijd",
+    "hash": "de9f057a"
+  },
+  "design-studio.effects.when-below": {
+    "text": "Onder een waarde",
+    "hash": "f9df2c64"
+  },
+  "design-studio.effects.when-change": {
+    "text": "Kort als de waarde verandert",
+    "hash": "399e07a6"
+  },
+  "design-studio.effects.when-kept": {
+    "text": "Zoals in de kaarteditor ingesteld",
+    "hash": "8e73a8d8"
+  },
+  "design-studio.effects.when-on": {
+    "text": "Als het aan staat",
+    "hash": "acefcd73"
+  },
   "design-studio.gauge.about-the-preview": {
     "text": "Dit is een testmeter: sleep de handvatten op de boog om de kleurbereiken en de dikte te wijzigen. Een eigen thema kan andere kleuren geven.",
     "hash": "adeceb52"

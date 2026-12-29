@@ -6,6 +6,7 @@ import { partValues, type PartLeftOut } from '../../parts/values';
 import { seg } from '../../ui-kit/templates/choice';
 import { t } from '../i18n';
 import { isContinuous, withKeys, type Bag, type DesignConfig, type StudioHost } from '../plugin';
+import { effectFields } from './effects-fields';
 import { colourField, numberField } from './fields';
 import {
   canAdd, canCopy, copyLayer, ENTITY_COLOUR, fontField, LayerFields, moveLayer, newLayer, patched, selectField, usable, withIds, type LayerKind, type LayerPatch,
@@ -43,7 +44,13 @@ const GROUPS: Record<PartsModule, Partial<Record<PartName, readonly Group[]>>> =
 /** `name.setting` for every setting of the parts, or `id.setting` for every one of the layers. */
 function flat(key: string, v: unknown): Map<string, unknown> {
   const entries: [string, unknown][] = key === 'parts' ? Object.entries((v ?? {}) as Bag) : ((v ?? []) as OwnLayer[]).map((l, i) => [layerKey(l, i), l]);
-  return new Map(entries.flatMap(([target, look]) => Object.entries(look as Bag).map(([k, x]) => [`${target}.${k}`, x] as [string, unknown])));
+  return new Map(entries.flatMap(([target, look]) => Object.entries(look as Bag).flatMap(([k, x]) => settings(`${target}.${k}`, k, x))));
+}
+
+/** A part's effects count setting by setting, so that a colour that is dragged stays one step. */
+function settings(path: string, key: string, v: unknown): [string, unknown][] {
+  if (key !== 'effects' || !Array.isArray(v)) return [[path, v]];
+  return v.flatMap((e: object, i) => Object.entries(e).map(([k, x]) => [`${path}.${i}.${k}`, x] as [string, unknown]));
 }
 
 export class PartPanel {
@@ -180,7 +187,7 @@ export class PartPanel {
     const before = flat(key, config[key]);
     const after = flat(key, patch[key]);
     const changed = [...new Set([...before.keys(), ...after.keys()])].filter((k) => JSON.stringify(before.get(k)) !== JSON.stringify(after.get(k))).sort();
-    const one = changed.every((k) => k.split('.')[0] === changed[0].split('.')[0] && isContinuous(k.split('.')[1], after.get(k) ?? before.get(k)));
+    const one = changed.every((k) => k.split('.')[0] === changed[0].split('.')[0] && isContinuous(k.split('.').pop()!, after.get(k) ?? before.get(k)));
     return changed.length && one ? `${key}.${changed.join()}` : '';
   }
 
@@ -217,24 +224,35 @@ export class PartPanel {
     return true;
   }
 
+  /** A change that was checked before. */
+  write(change: Bag): void {
+    this._refusal = '';
+    this.host.change(change);
+    this.host.update();
+  }
+
   writePart(name: PartName, patch: Bag): void {
+    const change = this.partsWith(name, patch);
+    if (change) this.write(change);
+  }
+
+  /** The change of `parts` for a patch over one part; undefined, with the refusal shown, when a value cannot be used. */
+  partsWith(name: PartName, patch: Bag): Bag | undefined {
     const look = { ...this._config.parts?.[name], ...patch } as Bag;
     for (const [k, v] of Object.entries(patch)) {
       if (v === undefined || v === '' || v === false || ((k === 'x' || k === 'y' || k === 'rotate') && v === 0) || (k === 'scale' && v === 1)) delete look[k];
     }
     const left: PartLeftOut[] = [];
     partValues(this.type, { [name]: look }, left);
-    if (left.length) return this.refuse(t('design-studio.parts.value-refused'));
+    if (left.length) return void this.refuse(t('design-studio.parts.value-refused'));
     const parts: Bag = { ...this._config.parts, [name]: look };
     if (!Object.keys(look).length) delete parts[name];
-    this._refusal = '';
-    this.host.change({ parts: Object.keys(parts).length ? parts : undefined });
-    this.host.update();
+    return { parts: Object.keys(parts).length ? parts : undefined };
   }
 
   // ── what is done from the list ──
 
-  private async _focus(selector: string): Promise<void> {
+  async focus(selector: string): Promise<void> {
     this.host.update();
     await this.host.element.updateComplete;
     this.host.element.renderRoot.querySelector<HTMLElement>(selector)?.focus();
@@ -277,7 +295,7 @@ export class PartPanel {
 
   private async _copy(layer: OwnLayer): Promise<void> {
     const id = this.duplicate(layer);
-    if (id) await this._focus(this._act(`layer:${id}`, 'select'));
+    if (id) await this.focus(this._act(`layer:${id}`, 'select'));
   }
 
   private _move(layer: OwnLayer, up: boolean): void {
@@ -287,18 +305,18 @@ export class PartPanel {
     const behind = next.find((l) => l.id === layer.id)!.behind;
     const name = this.name(layer);
     this.host.say(behind ? t('design-studio.parts.moved-behind', { name }) : up ? t('design-studio.parts.moved-up', { name }) : t('design-studio.parts.moved-down', { name }));
-    void this._focus(this._act(`layer:${layer.id}`, up ? 'up' : 'down'));
+    void this.focus(this._act(`layer:${layer.id}`, up ? 'up' : 'down'));
   }
 
   rename(layer: OwnLayer): void {
     this.select({ kind: 'layer', id: layer.id! });
-    void this._focus('#pp-name');
+    void this.focus('#pp-name');
   }
 
   private _back(): void {
     const key = keyOf(this._selected!);
     this.select(undefined);
-    void this._focus(this._act(key, 'select'));
+    void this.focus(this._act(key, 'select'));
   }
 
   // ── render ──
@@ -374,7 +392,7 @@ export class PartPanel {
             ${this._button({ act: 'down', label: t('design-studio.parts.down', { name }), icon: 'mdi:arrow-down', off: !moveLayer(this.layers, id, false), click: () => this._move(layer, false) })}
             ${this._button({ act: 'copy', label: t('design-studio.parts.copy', { name }), icon: 'mdi:content-copy', off: !canCopy(this.layers, layer), click: () => void this._copy(layer) })}
             ${this._button({ act: 'rename', label: t('design-studio.parts.rename', { name }), icon: 'mdi:rename-outline', click: () => this.rename(layer) })}
-            ${this._button({ act: 'delete', label: t('design-studio.parts.delete', { name }), icon: 'mdi:delete-outline', click: () => void this._focus(this.remove(layer)) })}
+            ${this._button({ act: 'delete', label: t('design-studio.parts.delete', { name }), icon: 'mdi:delete-outline', click: () => void this.focus(this.remove(layer)) })}
           </div>`
         : nothing}
     </li>`;
@@ -456,6 +474,7 @@ export class PartPanel {
         options: [['', t('design-studio.parts.shadow-standard')] as const, ...PART_SHADOWS.map((s) => [s, SHADOW_LABELS[s]()] as const)],
         write: (v) => this.writePart(name, { shadow: v || undefined }),
       })}
+      ${effectFields(this, name)}
     `;
   }
 
@@ -596,6 +615,16 @@ export const partPanelStyles = css`
     border: 1px solid var(--divider-color);
     border-radius: 8px;
     min-inline-size: 0;
+  }
+  .pp-remove {
+    align-self: start;
+    min-block-size: 32px;
+  }
+  @media (pointer: coarse) {
+    .pp-when .btn,
+    .pp-when .input {
+      min-block-size: 44px;
+    }
   }
   .pp-code {
     inline-size: 100%;

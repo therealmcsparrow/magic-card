@@ -24392,6 +24392,174 @@
       "slider-builder.drawing-field.width-px"
     ]
   },
+  "design-studio.effects.add": "Add effect",
+  "@design-studio.effects.add": {
+    "description": "Button that adds an animation effect to a part. Max 30 characters.",
+    "source_text": "Add effect",
+    "x-max-length": 30,
+    "x-source-hash": "8fce42d6"
+  },
+  "design-studio.effects.added": "Effect added",
+  "@design-studio.effects.added": {
+    "description": "Read out after an effect was added. Max 40 characters.",
+    "source_text": "Effect added",
+    "x-max-length": 40,
+    "x-source-hash": "31069889"
+  },
+  "design-studio.effects.backgrounds": "Backgrounds",
+  "@design-studio.effects.backgrounds": {
+    "description": "Group of moving backgrounds. Max 30 characters.",
+    "source_text": "Backgrounds",
+    "x-max-length": 30,
+    "x-source-hash": "16a0b5fa"
+  },
+  "design-studio.effects.effect": "Effect {n}",
+  "@design-studio.effects.effect": {
+    "description": "Heading of one effect of a part; n is its number. {n}: Number of the effect. Max 24 characters.",
+    "source_text": "Effect {n}",
+    "x-max-length": 24,
+    "x-source-hash": "9cdd7a74"
+  },
+  "design-studio.effects.fill-effects": "Fill effects",
+  "@design-studio.effects.fill-effects": {
+    "description": "Group of effects drawn inside a fill or arc. Max 30 characters.",
+    "source_text": "Fill effects",
+    "x-max-length": 30,
+    "x-source-hash": "c5963e21"
+  },
+  "design-studio.effects.full": "This part takes no more effects. The most is {max}, with one movement.",
+  "@design-studio.effects.full": {
+    "description": "Shown when no effect can be added; max is the highest number. {max}: Highest number of effects. Max 120 characters.",
+    "source_text": "This part takes no more effects. The most is {max}, with one movement.",
+    "x-max-length": 120,
+    "x-source-hash": "361adc3b"
+  },
+  "design-studio.effects.glow": "Glow",
+  "@design-studio.effects.glow": {
+    "description": "Fill effect: a soft light that comes and goes. Max 24 characters.",
+    "source_text": "Glow",
+    "x-max-length": 24,
+    "x-source-hash": "f534ed97"
+  },
+  "design-studio.effects.movement": "Movement",
+  "@design-studio.effects.movement": {
+    "description": "Group of effects that move the part. Max 30 characters.",
+    "source_text": "Movement",
+    "x-max-length": 30,
+    "x-source-hash": "49ba63e8"
+  },
+  "design-studio.effects.remove": "Remove effect {n}",
+  "@design-studio.effects.remove": {
+    "description": "Button that takes one effect away; n is its number. {n}: Number of the effect. Max 36 characters.",
+    "source_text": "Remove effect {n}",
+    "x-max-length": 36,
+    "x-source-hash": "8a2f89da"
+  },
+  "design-studio.effects.removed": "Effect removed",
+  "@design-studio.effects.removed": {
+    "description": "Read out after an effect was removed. Max 40 characters.",
+    "source_text": "Effect removed",
+    "x-max-length": 40,
+    "x-source-hash": "292df709"
+  },
+  "design-studio.effects.shine": "Shine",
+  "@design-studio.effects.shine": {
+    "description": "Fill effect: a band of light that passes. Max 24 characters.",
+    "source_text": "Shine",
+    "x-max-length": 24,
+    "x-source-hash": "fcdb859f"
+  },
+  "design-studio.effects.speed": "Speed (seconds per round)",
+  "@design-studio.effects.speed": {
+    "description": "How long one round of an effect takes. Max 40 characters.",
+    "source_text": "Speed (seconds per round)",
+    "x-max-length": 40,
+    "x-source-hash": "5ec53361"
+  },
+  "design-studio.effects.stripes": "Stripes",
+  "@design-studio.effects.stripes": {
+    "description": "Fill effect: moving stripes. Max 24 characters.",
+    "source_text": "Stripes",
+    "x-max-length": 24,
+    "x-source-hash": "a0102468"
+  },
+  "design-studio.effects.title": "Animations",
+  "@design-studio.effects.title": {
+    "description": "Heading of the animation settings of a part. Max 30 characters.",
+    "source_text": "Animations",
+    "x-max-length": 30,
+    "x-source-hash": "7f7c3306"
+  },
+  "design-studio.effects.type": "Type",
+  "@design-studio.effects.type": {
+    "description": "Label of the list to choose which effect it is. Max 20 characters.",
+    "source_text": "Type",
+    "x-max-length": 20,
+    "x-source-hash": "baaddf70"
+  },
+  "design-studio.effects.value": "Value",
+  "@design-studio.effects.value": {
+    "description": "The number that above and below compare with. Max 20 characters.",
+    "source_text": "Value",
+    "x-max-length": 20,
+    "x-source-hash": "8e37953d"
+  },
+  "design-studio.effects.wave": "Wave",
+  "@design-studio.effects.wave": {
+    "description": "Fill effect: a moving wave. Max 24 characters.",
+    "source_text": "Wave",
+    "x-max-length": 24,
+    "x-source-hash": "43eb1b14"
+  },
+  "design-studio.effects.when": "When it plays",
+  "@design-studio.effects.when": {
+    "description": "Label of the choice of when an animation runs. Max 30 characters.",
+    "source_text": "When it plays",
+    "x-max-length": 30,
+    "x-source-hash": "47d72411"
+  },
+  "design-studio.effects.when-above": "Above a value",
+  "@design-studio.effects.when-above": {
+    "description": "The animation runs above a number. Max 40 characters.",
+    "source_text": "Above a value",
+    "x-max-length": 40,
+    "x-source-hash": "a870ce21"
+  },
+  "design-studio.effects.when-always": "Always",
+  "@design-studio.effects.when-always": {
+    "description": "The animation runs all the time. Max 40 characters.",
+    "source_text": "Always",
+    "x-max-length": 40,
+    "x-source-hash": "de9f057a"
+  },
+  "design-studio.effects.when-below": "Below a value",
+  "@design-studio.effects.when-below": {
+    "description": "The animation runs below a number. Max 40 characters.",
+    "source_text": "Below a value",
+    "x-max-length": 40,
+    "x-source-hash": "f9df2c64"
+  },
+  "design-studio.effects.when-change": "Briefly when the value changes",
+  "@design-studio.effects.when-change": {
+    "description": "The animation runs once after a change. Max 48 characters.",
+    "source_text": "Briefly when the value changes",
+    "x-max-length": 48,
+    "x-source-hash": "399e07a6"
+  },
+  "design-studio.effects.when-kept": "As set in the card editor",
+  "@design-studio.effects.when-kept": {
+    "description": "A condition made in the card editor that stays as it is. Max 48 characters.",
+    "source_text": "As set in the card editor",
+    "x-max-length": 48,
+    "x-source-hash": "8e73a8d8"
+  },
+  "design-studio.effects.when-on": "When it is on",
+  "@design-studio.effects.when-on": {
+    "description": "The animation runs while the entity is on. Max 40 characters.",
+    "source_text": "When it is on",
+    "x-max-length": 40,
+    "x-source-hash": "acefcd73"
+  },
   "design-studio.gauge.about-the-preview": "This is a test gauge: drag the handles on the arc to change its color ranges and thickness. A theme of your own can give other colors.",
   "@design-studio.gauge.about-the-preview": {
     "description": "Under the preview. Max 240 characters.",

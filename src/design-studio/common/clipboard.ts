@@ -6,7 +6,7 @@ import type { Bag } from '../plugin';
 // what is read back is checked again.
 
 /** What "copy style" takes of a part or layer. */
-export const STYLE_KEYS = ['color', 'background', 'border_color', 'border_width', 'radius', 'padding', 'font_family', 'font_size', 'font_weight', 'letter_spacing', 'shadow', 'opacity'] as const;
+export const STYLE_KEYS = ['color', 'background', 'border_color', 'border_width', 'radius', 'padding', 'font_family', 'font_size', 'font_weight', 'letter_spacing', 'shadow', 'opacity', 'effects'] as const;
 
 const LAYER = 'magic-card-design-layer';
 const STYLE = 'magic-card-design-style';

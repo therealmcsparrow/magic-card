@@ -441,6 +441,135 @@
     "note": "Number field: width of the drawn handle in pixels.",
     "max": 25
   },
+  "design-studio.effects.add": {
+    "text": "Add effect",
+    "note": "Button that adds an animation effect to a part.",
+    "max": 30
+  },
+  "design-studio.effects.added": {
+    "text": "Effect added",
+    "note": "Read out after an effect was added.",
+    "max": 40
+  },
+  "design-studio.effects.backgrounds": {
+    "text": "Backgrounds",
+    "note": "Group of moving backgrounds.",
+    "max": 30
+  },
+  "design-studio.effects.effect": {
+    "text": "Effect {n}",
+    "note": "Heading of one effect of a part; n is its number.",
+    "max": 24,
+    "vars": {
+      "n": "Number of the effect."
+    }
+  },
+  "design-studio.effects.fill-effects": {
+    "text": "Fill effects",
+    "note": "Group of effects drawn inside a fill or arc.",
+    "max": 30
+  },
+  "design-studio.effects.full": {
+    "text": "This part takes no more effects. The most is {max}, with one movement.",
+    "note": "Shown when no effect can be added; max is the highest number.",
+    "max": 120,
+    "vars": {
+      "max": "Highest number of effects."
+    }
+  },
+  "design-studio.effects.glow": {
+    "text": "Glow",
+    "note": "Fill effect: a soft light that comes and goes.",
+    "max": 24
+  },
+  "design-studio.effects.movement": {
+    "text": "Movement",
+    "note": "Group of effects that move the part.",
+    "max": 30
+  },
+  "design-studio.effects.remove": {
+    "text": "Remove effect {n}",
+    "note": "Button that takes one effect away; n is its number.",
+    "max": 36,
+    "vars": {
+      "n": "Number of the effect."
+    }
+  },
+  "design-studio.effects.removed": {
+    "text": "Effect removed",
+    "note": "Read out after an effect was removed.",
+    "max": 40
+  },
+  "design-studio.effects.shine": {
+    "text": "Shine",
+    "note": "Fill effect: a band of light that passes.",
+    "max": 24
+  },
+  "design-studio.effects.speed": {
+    "text": "Speed (seconds per round)",
+    "note": "How long one round of an effect takes.",
+    "max": 40
+  },
+  "design-studio.effects.stripes": {
+    "text": "Stripes",
+    "note": "Fill effect: moving stripes.",
+    "max": 24
+  },
+  "design-studio.effects.title": {
+    "text": "Animations",
+    "note": "Heading of the animation settings of a part.",
+    "max": 30
+  },
+  "design-studio.effects.type": {
+    "text": "Type",
+    "note": "Label of the list to choose which effect it is.",
+    "max": 20
+  },
+  "design-studio.effects.value": {
+    "text": "Value",
+    "note": "The number that above and below compare with.",
+    "max": 20
+  },
+  "design-studio.effects.wave": {
+    "text": "Wave",
+    "note": "Fill effect: a moving wave.",
+    "max": 24
+  },
+  "design-studio.effects.when": {
+    "text": "When it plays",
+    "note": "Label of the choice of when an animation runs.",
+    "max": 30
+  },
+  "design-studio.effects.when-above": {
+    "text": "Above a value",
+    "note": "The animation runs above a number.",
+    "max": 40
+  },
+  "design-studio.effects.when-always": {
+    "text": "Always",
+    "note": "The animation runs all the time.",
+    "max": 40
+  },
+  "design-studio.effects.when-below": {
+    "text": "Below a value",
+    "note": "The animation runs below a number.",
+    "max": 40
+  },
+  "design-studio.effects.when-change": {
+    "text": "Briefly when the value changes",
+    "note": "The animation runs once after a change.",
+    "max": 48
+  },
+  "design-studio.effects.when-kept": {
+    "text": "As set in the card editor",
+    "note": "A condition made in the card editor that stays as it is.",
+    "max": 48
+  },
+  "design-studio.effects.when-on": {
+    "text": "When it is on",
+    "note": "The animation runs while the entity is on.",
+    "max": 40
+  },
   "design-studio.gauge.about-the-preview": {
     "text": "This is a test gauge: drag the handles on the arc to change its colour ranges and thickness. A theme of your own can give other colours.",
     "note": "Under the preview.",
