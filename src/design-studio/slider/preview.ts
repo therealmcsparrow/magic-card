@@ -14,6 +14,7 @@ import { formatControlValue, numericControl } from '../../utils/entity-control';
 import { safeColor } from '../../utils/safe-css';
 import { renderTrack } from '../../utils/slider-track';
 import { previewTheme } from '../common/preview-theme';
+import { forced } from '../common/state-preview';
 import { PartSelection, selectionStyles, type PartTarget } from '../common/selection';
 import { t } from '../i18n';
 
@@ -149,7 +150,7 @@ export class SliderPreview extends LitElement {
     slot: () => this.renderRoot?.querySelector<HTMLElement>('.slot') ?? null,
     root: () => this.renderRoot?.querySelector<HTMLElement>('.slot'),
     module: () => ({ ...this.config, direction: this.vertical ? 'vertical' : 'horizontal' }),
-    hass: () => this._testHass(),
+    hass: () => this._shownHass(),
   });
 
   /** A design with its own scale or two handles is tested on numbers, any other on a light. */
@@ -169,6 +170,11 @@ export class SliderPreview extends LitElement {
       next[i] = max > min ? (v - min) / (max - min) : 0;
       this._at = next;
     });
+  }
+
+  /** The test values, in the state of the rule that is being edited. */
+  private _shownHass(): HomeAssistant {
+    return forced(this._testHass(), this._numbers ? TEST_NUMBERS[0] : TEST_ENTITY, this.selected?.show);
   }
 
   /** The plain slider, for a config without a look. */
@@ -194,7 +200,7 @@ export class SliderPreview extends LitElement {
   }
 
   protected render(): TemplateResult {
-    const hass = this._testHass();
+    const hass = this._shownHass();
     const entity = this._numbers ? TEST_NUMBERS[0] : TEST_ENTITY;
     const config = { ...this.config, id: 'design-studio', type: 'slider', entity, entity_high: this.config.range ? TEST_NUMBERS[1] : undefined, direction: this.vertical ? 'vertical' : 'horizontal' } as SliderModuleConfig;
     const c = paintKeys(config, ENTITY_PAINT_KEYS, (v) => entityPaint(v, hass.states[entity]));
