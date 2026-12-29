@@ -1,15 +1,15 @@
 # Design studio
 
-The Design studio makes a look of your own for a slider, a button or a gauge, and saves it under a name in **My designs**. You can then pick it on any module of that kind. It is part of the [Magic Card Utils](../magic-card-utils/README.md) integration.
+The Design studio makes a look of your own for a slider, button, gauge, bar, graph, clock, weather, forecast or separator, and saves it under a name in **My designs**. You can then pick it on any module of that kind. It is part of the [Magic Card Utils](../magic-card-utils/README.md) integration.
 
 It replaces the slider builder. The sliders you saved are in My designs, with the same names, and cards that use them do not change.
 
 ## Open the studio
 
 1.  Open Magic Card Utils in the sidebar and go to the Library tab.
-2.  Choose **My designs**, pick Sliders, Buttons or Gauges, then **New slider**, **New button** or **New gauge**. Or choose Edit on a saved design.
+2.  Choose **My designs**, pick a type, then the New button of that type, such as **New bar** or **New clock**. Or choose Edit on a saved design.
 
-Only administrators can make, change and delete designs. The library holds up to 100 sliders, and up to 100 buttons and gauges together.
+Only administrators can make, change and delete designs. The library holds up to 100 sliders, and up to 100 designs of all other types together.
 
 ## What works the same for every design
 
@@ -21,13 +21,21 @@ A saved design holds no templates and no entity of one card. The studio tells yo
 
 ## Move, size and turn parts
 
-The settings of a module still say what a control is made of. On top of that, the studio lets you change each part by itself: where it is, how large it is, how far it is turned and how it looks. It works the same for all three.
+The settings of a module still say what a control is made of. On top of that, the studio lets you change each part by itself: where it is, how large it is, how far it is turned and how it looks. It works the same for every type.
 
 | Module | Parts |
 | --- | --- |
 | Slider | Track, fill, handle, value, icon, ticks |
 | Button | Icon, text, state, background |
 | Gauge | Arc, colour ranges, ticks, needle, value, unit, name, limits |
+| Bar | Track, fill, value |
+| Graph | Line, area, points, name, the current value and time span |
+| Clock | Time, date, background |
+| Weather | Icon, temperature, condition, forecast row, background |
+| Forecast | Day, day name, icon, temperature, low temperature, rain, wind, background |
+| Separator | Line |
+
+In a forecast, a part stands for that piece in every day at once: **Day** is the box of one day. In weather, **Forecast** is the whole row under the current weather.
 
 Click a part in the preview, or choose it in the list of parts and layers. It gets a frame and the panel shows only its settings. **All settings**, or a click beside the parts, brings the other settings back. A click where parts overlap picks the one on top. A drag that starts inside the frame moves the selected part, also when another part lies over it.
 
@@ -45,7 +53,7 @@ While you move a part, it snaps to the middle and the edges of the control and o
 
 **Edit** and **Try** say what the pointer does in the preview: with Edit it selects and drags, with Try you use the control.
 
-Each part has its own colour, opacity and shadow. The parts of a button and of a slider, and the name of a gauge, can also have a background, border, corner radius and padding. Parts with text can have a font, and the arc of a gauge a background colour. A part that the settings of the module leave out, such as the needle when it is switched off, is marked in the list, and **Show this part** switches it on.
+Each part has its own colour, opacity and shadow. The parts of a button and of a slider, the boxes and texts of the other modules, and the name of a gauge, can also have a background, border, corner radius and padding. Parts with text can have a font, and the arc of a gauge a background colour. A part that the settings of the module leave out, such as the needle when it is switched off, is marked in the list, and **Show this part** switches it on.
 
 Moving a part changes only where it is drawn. The reading order, the keyboard order and the area you can tap stay as they are.
 
@@ -63,7 +71,7 @@ A layer never takes a tap: you tap the control under it. Screen readers skip lay
 
 One design can have 20 layers. A text is at most 80 characters, one drawing at most 8 KiB and all drawings together 12 KiB.
 
-On a card, the module editor shows **Moved parts and own layers** with a **Remove** button. The keys are described for [buttons](../modules/controls/button.md#parts-and-own-layers), [gauges](../modules/controls/gauge.md#parts-and-own-layers) and [sliders](../modules/controls/slider.md#parts-and-own-layers).
+On a card, the module editor shows **Moved parts and own layers** with a **Remove** button. The keys are described for [buttons](../modules/controls/button.md#parts-and-own-layers), [gauges](../modules/controls/gauge.md#parts-and-own-layers), and likewise for the other modules, and [sliders](../modules/controls/slider.md#parts-and-own-layers).
 
 ## Animations
 
@@ -72,10 +80,10 @@ Every part has an **Animations** list in its settings. Select a part and press *
 | Kind | Choices | Parts |
 | --- | --- | --- |
 | Movement | Pulse, spin, blink, float | Every part |
-| Fill effects | Stripes, shine, wave, glow | The fill of a slider and the arc of a gauge |
-| Backgrounds | The 13 background scenes, such as aurora or bokeh | The arc of a gauge and the background of a button |
+| Fill effects | Stripes, shine, wave, glow | The fill of a slider and of a bar, the arc of a gauge, the line and area of a graph, the line of a separator |
+| Backgrounds | The 13 background scenes, such as aurora or bokeh | The arc of a gauge, the track and fill of a bar, the area of a graph, and the background of a button, clock, weather or forecast |
 
-Each one has a speed in seconds. Fill effects and backgrounds also have a colour: your own, or the colour of the entity. **When it plays** is always, when the entity is on, when the value is above or below a number, or briefly when the value changes. A layer of your own with an animation has the same choice. In the preview, move the test value to see it; to try a change on a button, switch to **Try** and tap it. All of these stay still when the device asks for reduced motion.
+Each one has a speed in seconds. Fill effects and backgrounds also have a colour: your own, or the colour of the entity. **When it plays** is always, when the entity is on, when the value is above or below a number, or briefly when the value changes. A layer of your own with an animation has the same choice. The value is that of the entity for a bar or graph, and the temperature for weather and forecast. A clock and a separator have no value: without an entity on the module, their animations always play. In the preview, move the test value to see it; to try a change on a button, switch to **Try** and tap it. All of these stay still when the device asks for reduced motion.
 
 The background animations of a slider (see [Sliders](#sliders)) are in the same list when you select the track or the fill. **As set in the card editor** keeps a condition that was set on the card.
 
@@ -91,7 +99,7 @@ Right-click a part or a layer, in the preview or in the list, to get its actions
 
 Every menu also has undo and redo, and each action is one step. An entry that cannot be used says why.
 
-**Copy style** takes the colour, background, border, corner radius, padding, font, letter spacing, shadow, opacity and animations that you set yourself. **Paste style** puts on what the target can use and leaves its other settings alone. A copied layer or style can be used in any other design and module, as long as the browser tab stays open. The background of a button cannot be hidden, moved, sized or turned. It covers the whole button, so its menu also offers to add text, an icon or a drawing, and to paste a layer.
+**Copy style** takes the colour, background, border, corner radius, padding, font, letter spacing, shadow, opacity and animations that you set yourself. **Paste style** puts on what the target can use and leaves its other settings alone. A copied layer or style can be used in any other design and module, as long as the browser tab stays open. A background cannot be hidden, moved, sized or turned. It covers the whole module, so its menu also offers to add text, an icon or a drawing, and to paste a layer.
 
 With the list or the preview in focus:
 
@@ -143,16 +151,36 @@ Colour ranges run from 0 to 100% of the gauge, so one design fits a temperature 
 
 Min, Max and the [dial](../modules/controls/gauge.md#the-gauge-as-a-dial) settings are not in the studio, because they depend on the entity. You set them on the card.
 
+## Bars
+
+The preview shows the bar, horizontal or vertical. Move **Test value** to see the fill and the colour ranges. Colour ranges run from 0 to 100% of the bar and are fitted to the Min and Max of the bar on a card.
+
+## Graphs
+
+The history in the preview is made up, and nothing is asked from your home. Move **Test value** to change the current value, or look at the graph without history. The entity, the hours shown and the points per hour are set on the card.
+
+## Clocks
+
+The preview shows the time of your own device and keeps ticking. 12 or 24 hours is set on the card. Layers stay where you put them while the seconds change.
+
+## Weather and forecasts
+
+The weather in the preview is made up. Choose the condition and day or night, and for a forecast also daily or hourly, to see how your design holds up. The weather entity, and daily or hourly on a forecast card, are set on the card.
+
+## Separators
+
+A separator is one line high. A text layer can sit in the middle of it as a heading. It can be horizontal or vertical.
+
 ## Pick a saved design on a card
 
-1.  Open a slider, button or gauge module in the card editor.
-2.  For a slider, choose the design under **My sliders**, in **Look** in the General tab. For a button or a gauge, choose it under **Saved looks** in the General tab.
+1.  Open a module of one of these types in the card editor.
+2.  For a slider, choose the design under **My sliders**, in **Look** in the General tab. For every other type, choose it under **Saved looks** in the General tab. Only designs of that type are offered.
 
 The card gets a copy. Changing or deleting the saved design later does not change the card. Pick it again to get the new version.
 
-A slider keeps the colours it already has and takes the saved ones only where it has none. A button or gauge takes the whole look and keeps its own entity, text, icon and actions. Undo takes it back.
+A slider keeps the colours it already has and takes the saved ones only where it has none. Every other module takes the whole look and keeps what belongs to the card: its entity, text, icon and actions, the Min and Max of a gauge or bar, the hours of a graph, 12 or 24 hours on a clock, and daily or hourly on a forecast. Undo takes it back.
 
-Under Saved looks you can also save the look of the button or gauge you are editing, without opening the studio.
+Under Saved looks you can also save the look of the module you are editing, without opening the studio.
 
 The list is not there when Magic Card Utils is not installed.
 

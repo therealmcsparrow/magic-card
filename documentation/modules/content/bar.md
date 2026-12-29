@@ -61,3 +61,7 @@ With an entity, Bar color, Bar background and the range colours also take its st
     - from: 50
       color: "#4caf50"
 ```
+
+## Saved looks
+
+**Saved looks** lists the bar designs in [My designs](../../design-studio/README.md). Pick one to give this module its look, or save the look of this module under a name. This needs Magic Card Utils. A design can also move parts and add layers of your own: see [Design studio](../../design-studio/README.md#move-size-and-turn-parts).

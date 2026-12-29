@@ -35,3 +35,7 @@ A vertical separator is as tall as the space its container gives it, so it suits
     - type: info
       entity: sensor.outdoor_temperature
 ```
+
+## Saved looks
+
+**Saved looks** lists the separator designs in [My designs](../../design-studio/README.md). Pick one to give this module its look, or save the look of this module under a name. This needs Magic Card Utils. A design can also move parts and add layers of your own: see [Design studio](../../design-studio/README.md#move-size-and-turn-parts).

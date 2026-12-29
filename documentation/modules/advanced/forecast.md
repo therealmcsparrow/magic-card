@@ -45,3 +45,7 @@ Animated icons are on unless `animated_icons` is `false`. That includes older ca
   show_precipitation: true
   show_wind: true
 ```
+
+## Saved looks
+
+**Saved looks** lists the forecast designs in [My designs](../../design-studio/README.md). Pick one to give this module its look, or save the look of this module under a name. This needs Magic Card Utils. A design can also move parts and add layers of your own: see [Design studio](../../design-studio/README.md#move-size-and-turn-parts).

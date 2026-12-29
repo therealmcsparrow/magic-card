@@ -59,3 +59,7 @@ The time updates on the minute, or every second with seconds shown. Only the tex
   design:
     font_size: 32px
 ```
+
+## Saved looks
+
+**Saved looks** lists the clock designs in [My designs](../../design-studio/README.md). Pick one to give this module its look, or save the look of this module under a name. This needs Magic Card Utils. A design can also move parts and add layers of your own: see [Design studio](../../design-studio/README.md#move-size-and-turn-parts).
