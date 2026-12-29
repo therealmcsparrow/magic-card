@@ -22,7 +22,9 @@ type Kind =
   /** A piece of a text in the drawing: it cannot be moved on its own. */
   | 'piece'
   /** The copy of that text which shows only the piece: it takes the move and the shadow, the piece takes the rest. */
-  | 'copy';
+  | 'copy'
+  /** What a part is drawn in: it takes the place, and nothing else. */
+  | 'carrier';
 
 export interface Target {
   kind: Kind;

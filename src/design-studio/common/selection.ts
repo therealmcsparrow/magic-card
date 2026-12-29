@@ -373,7 +373,7 @@ export class PartSelection implements ReactiveController {
     const looks = partValues(type, module.parts) ?? {};
     const items: Item[] = [];
     for (const name of PART_NAMES[type] as readonly PartName[]) {
-      const targets = (PART_TARGETS[type][name] ?? []).filter((x) => x.kind !== 'copy' && !x.faded);
+      const targets = (PART_TARGETS[type][name] ?? []).filter((x) => x.kind !== 'copy' && x.kind !== 'carrier' && !x.faded);
       let elements = [...new Set(targets.flatMap((x) => [...wrapper.querySelectorAll(x.sel)]))];
       // a unit with a place of its own is drawn as a second text
       const own = name === 'unit' ? wrapper.querySelector('.mc-gauge-unit-own .mc-gauge-unit') : null;

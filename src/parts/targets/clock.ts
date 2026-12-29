@@ -1,14 +1,20 @@
 import type { PartLook } from '../../contracts/parts';
 import { scaleOf, skew } from '../shape';
-import { backPadding, boxes, moved, surfaceBacks, target, type ModuleParts, type Target } from './shared';
+import { backPadding, boxes, moved, round, surfaceBacks, target, type ModuleParts, type Target } from './shared';
 
 const DIAL = '.mc-clock>.mc-clock-dial';
 
-/** The dial is 100 by 100 and everything on it moves about its middle, which is where the hands turn. */
-function onDial(look: PartLook): string[] {
-  const { x, y, rotate, effects } = look;
+/** A place is a share of the clock's box; the dial is drawn in units of its own, `--mc-du` of them to a px. */
+function place({ x, y }: PartLook): string[] {
+  if (x === undefined && y === undefined) return [];
+  const by = (size: string, n = 0): string => `calc(var(${size},0px)*var(--mc-du,1)*${round(n / 100)})`;
+  return [`translate:${by('--mc-pw', x)} ${by('--mc-ph', y)}`];
+}
+
+/** The dial is 100 by 100 and everything on it is sized and turned about its middle, which is where the hands turn. */
+function turned(look: PartLook): string[] {
+  const { rotate, effects } = look;
   const out: string[] = [];
-  if (x !== undefined || y !== undefined) out.push(`translate:${x ?? 0}px ${y ?? 0}px`);
   const size = scaleOf(look);
   if (size !== undefined) out.push(`scale:${size}`);
   if (rotate !== undefined) out.push(`rotate:${rotate}deg`);
@@ -17,8 +23,12 @@ function onDial(look: PartLook): string[] {
   return out;
 }
 
-const drawn = (sel: string, paint: Target['paint']): Target[] => [target('box', sel, { move: onDial, paint })];
-const hand = (name: string): Target[] => drawn(`${DIAL} .mc-clock-${name}`, [[`${DIAL} .mc-clock-${name}`, 'stroke']]);
+const drawn = (sel: string, paint: Target['paint']): Target[] => [target('box', sel, { move: (look) => [...place(look), ...turned(look)], paint })];
+/** The group of a hand is turned to the time, so the hand is placed by its group and sized and turned inside it. */
+const hand = (name: string): Target[] => [
+  target('box', `${DIAL} .mc-clock-${name}`, { move: turned, paint: [[`${DIAL} .mc-clock-${name}`, 'stroke']] }),
+  target('carrier', `${DIAL}>[data-hand='${name}']`, { move: place, paint: [] }),
+];
 
 export const clock: ModuleParts = {
   box: '.mc-clock',
@@ -34,6 +44,5 @@ export const clock: ModuleParts = {
   },
   draw: (fx) => surfaceBacks(fx, '.mc-clock'),
   extra: (at, name, look) => (name === 'background' ? backPadding(at, '.mc-clock', look) : ''),
-  // the parts of the dial are placed in its own units
-  needSize: (name, look) => (name === 'time' || name === 'date') && moved(look),
+  needSize: (_name, look) => moved(look),
 };

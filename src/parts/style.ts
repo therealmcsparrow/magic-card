@@ -40,6 +40,7 @@ function against({ w = 100, h = 100 }: PartLook) {
 /** The declarations of one part apart from its colours. */
 function declare(look: PartLook, t: Target, mod: CardModule, kind: PartKind, stateObj: HassEntity | undefined): string[] {
   const out = move(look, t, mod);
+  if (t.kind === 'carrier') return out;
   const { hidden, opacity, font_size, font_weight, font_family, letter_spacing, border_width, border_color, radius, padding, shadow } = look;
   const filters: string[] = [];
   const { widthOf, cornersOf, sideOf } = against(look);
@@ -152,7 +153,7 @@ export function partCss(
       const decls = declare(look, t, mod, kinds[name], stateObj);
       if (colour !== undefined && !t.paint) decls.push(...(t.color?.(colour) ?? [`color:${colour}`, `-webkit-text-fill-color:${colour}`]));
       if (back !== undefined && (t.kind === 'box' || t.kind === 'surface')) decls.push(`background-color:${back}`);
-      const image = look.gradient && gradientDecls(kinds[name], look, stateObj);
+      const image = look.gradient && t.kind !== 'carrier' && gradientDecls(kinds[name], look, stateObj);
       if (image) decls.push(...image);
       add([t.sel], decls);
       for (const [elements, how] of t.paint ?? []) {

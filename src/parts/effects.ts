@@ -79,7 +79,7 @@ export function partEffects(
       const seconds = e.type === 'blink' ? Math.max(0.5, e.duration ?? 2) : (e.duration ?? 2);
       if (!plays(e.play, `${name}${i}`, seconds)) return;
       if (moving) {
-        const sels = (PART_TARGETS[type][name] ?? []).map((t) => `${at} ${t.sel}`).join(',');
+        const sels = (PART_TARGETS[type][name] ?? []).filter((t) => t.kind !== 'carrier').map((t) => `${at} ${t.sel}`).join(',');
         // added to the transform the element has; its own place, size and turn are other properties
         const held = skewed(look) ? `${SKEW_ANIMATION},` : '';
         css += `${REDUCED}{${sels}{animation:${held}mc-parts-${e.type} ${seconds}s ${MOVE_EASING[e.type] ?? 'ease-in-out'} infinite!important;animation-composition:${held ? 'add,add' : 'add'}!important}}`;

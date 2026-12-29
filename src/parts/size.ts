@@ -11,6 +11,12 @@ function unitMiddle(wrapper: Element): string {
   return `--mc-ux:${n(x + unit.getComputedTextLength() / 2)}px;--mc-uy:${n(y + height / 2)}px;`;
 }
 
+/** How many units of a clock's dial go in a px. */
+function dialUnits(box: Element, zoom: number): string {
+  const width = box.querySelector(':scope>.mc-clock-dial')?.getBoundingClientRect().width;
+  return width ? `--mc-du:${Math.round((1e6 * zoom) / width) / 1e4};` : '';
+}
+
 /** What is drawn into elements of the control: the effects that need markup of their own there. */
 export interface Inside {
   sel: string;
@@ -109,7 +115,7 @@ class BoxSize extends AsyncDirective {
     const zoom = wrapper.offsetWidth ? outer.width / wrapper.offsetWidth || 1 : 1;
     const inner = minBox(measured, (this._min ?? 0) * zoom);
     const px = (n: number): string => `${Math.round((n / zoom) * 100) / 100}px`;
-    const text = `${this._at}{${unitMiddle(wrapper)}${rowFit(box)}--mc-pw:${px(inner.width)};--mc-ph:${px(inner.height)};--mc-px:${px(inner.left - outer.left - wrapper.clientLeft * zoom)};--mc-py:${px(inner.top - outer.top - wrapper.clientTop * zoom)}}`;
+    const text = `${this._at}{${unitMiddle(wrapper)}${rowFit(box)}${dialUnits(box, zoom)}--mc-pw:${px(inner.width)};--mc-ph:${px(inner.height)};--mc-px:${px(inner.left - outer.left - wrapper.clientLeft * zoom)};--mc-py:${px(inner.top - outer.top - wrapper.clientTop * zoom)}}`;
     if (style.textContent !== text) style.textContent = text;
   };
 
