@@ -68,6 +68,8 @@ export const partsStyles = css`
   }
   .mc-button-inner > .mc-parts-fx > .mc-parts-bg {
     --p: currentColor;
+    /* clouds are large and solid: the label has to stay readable in front of them */
+    --mca-clouds-drift-c: color-mix(in srgb, currentColor 40%, transparent);
   }
   /* twice the class: the card's own rule for animated modules would put the box in the flow, without a height */
   i.mc-parts-fx,
