@@ -1,6 +1,6 @@
 import type { ModuleParts } from './shared';
 
 export const separator: ModuleParts = {
-  box: '.mc-separator',
+  box: ':is(.mc-separator,.mc-separator-vertical)',
   targets: {},
 };
