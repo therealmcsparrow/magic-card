@@ -85,7 +85,6 @@ const PART_LABELS: Record<PartName, () => string> = {
 const LAYER_LABELS: Record<OwnLayer['kind'], () => string> = {
   text: () => t('design-studio.selection.layer-text'),
   icon: () => t('design-studio.selection.layer-icon'),
-  shape: () => t('design-studio.selection.layer-shape'),
   svg: () => t('design-studio.selection.layer-svg'),
 };
 
@@ -277,7 +276,7 @@ export class PartSelection implements ReactiveController {
         pickable: free && !!wrapper.querySelector('.mc-parts-layer') && shown(layer, { hass, mod: module as unknown as CardModule, stateObj }),
         editable: free,
         now: { x, y, w, h, rotate },
-        grips: layer.kind !== 'shape' ? [] : [...(layer.shape === 'line' || layer.shape === 'circle' ? [] : [radiusGrip(layer.radius ?? 0)]), borderGrip(layer.border_width || (layer.shape === 'line' ? 2 : 0))],
+        grips: [],
       });
     });
     return { front, behind };

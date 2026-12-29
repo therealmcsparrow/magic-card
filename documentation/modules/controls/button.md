@@ -63,7 +63,7 @@ It works for actions that ask Home Assistant to do something, such as `toggle` a
 
 ## Parts and own layers
 
-`parts` moves, sizes, turns, hides or restyles a part of the button. `layers` adds your own text, icons, shapes and drawings over or behind it. You make them in the [Design studio](../../design-studio/README.md#move-size-and-turn-parts), or write them in YAML. Without these keys the button draws as usual. The card editor shows **Moved parts and own layers**, where you can remove both.
+`parts` moves, sizes, turns, hides or restyles a part of the button. `layers` adds your own text, icons and drawings over or behind it. You make them in the [Design studio](../../design-studio/README.md#move-size-and-turn-parts), or write them in YAML. Without these keys the button draws as usual. The card editor shows **Moved parts and own layers**, where you can remove both.
 
 Parts of a button: Icon (`icon`), text (`label`) and state (`state`).
 
@@ -77,8 +77,8 @@ parts:
   label:
     font_size: 18
 layers:
-  - kind: shape
-    shape: circle
+  - kind: icon
+    icon: mdi:circle
     x: 80
     y: 8
     w: 12
@@ -108,7 +108,7 @@ Which style keys have an effect depends on the part.
 
 | Key in a layer | Values |
 | --- | --- |
-| `kind` | `text`, `icon`, `shape` or `svg` (required) |
+| `kind` | `text`, `icon` or `svg` (required) |
 | `id`, `name` | An id of lower-case letters, digits, `-` and `_` (40 at most), and the name in the studio's list |
 | `x`, `y` | Left and top edge, -100 to 200 (default 35) |
 | `w`, `h` | Width and height, 1 to 300 (default 30) |
@@ -120,7 +120,6 @@ Which style keys have an effect depends on the part.
 | `text`, `show` | `text` layers: your text (80 characters), and `text`, `value`, `name` or `state` |
 | `font_size`, `font_weight`, `font_family` | `text` layers, as for a part |
 | `icon` | `icon` layers |
-| `shape`, `radius`, `border_width`, `border_color` | `shape` layers: `rect`, `circle` or `line` |
 | `svg` | `svg` layers: the drawing, at most 8 KiB, and 12 KiB for all drawings together |
 
 A module can have 20 layers. A value outside these limits, an unknown part and an unknown kind of layer are left out, and the rest is drawn.

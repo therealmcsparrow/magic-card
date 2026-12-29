@@ -723,11 +723,6 @@
     "note": "Button that adds an own icon layer.",
     "max": 24
   },
-  "design-studio.parts.add-shape": {
-    "text": "Add shape",
-    "note": "Button that adds an own shape layer.",
-    "max": 24
-  },
   "design-studio.parts.add-text": {
     "text": "Add text",
     "note": "Button that adds an own text layer.",
@@ -1154,26 +1149,6 @@
     "note": "Choice of shadow.",
     "max": 20
   },
-  "design-studio.parts.shape": {
-    "text": "Shape",
-    "note": "Label of the shape of a layer.",
-    "max": 30
-  },
-  "design-studio.parts.shape-circle": {
-    "text": "Circle",
-    "note": "Choice of shape.",
-    "max": 20
-  },
-  "design-studio.parts.shape-line": {
-    "text": "Line",
-    "note": "Choice of shape.",
-    "max": 20
-  },
-  "design-studio.parts.shape-rect": {
-    "text": "Rectangle",
-    "note": "Choice of shape.",
-    "max": 20
-  },
   "design-studio.parts.show": {
     "text": "Shows",
     "note": "Label of what a text layer shows.",
@@ -1314,11 +1289,6 @@
   "design-studio.selection.layer-icon": {
     "text": "Icon layer",
     "note": "Name of an own icon layer without a name of its own.",
-    "max": 30
-  },
-  "design-studio.selection.layer-shape": {
-    "text": "Shape layer",
-    "note": "Name of an own shape layer without a name of its own.",
     "max": 30
   },
   "design-studio.selection.layer-svg": {

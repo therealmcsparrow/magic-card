@@ -26,8 +26,8 @@ type Config = DesignConfig & { parts?: Partial<Record<PartName, PartLook>>; laye
 const keyOf = (target: PartTarget): string => (target.kind === 'part' ? `part:${target.name}` : `layer:${target.id}`);
 
 const SHADOW_LABELS = { none: () => t('design-studio.parts.shadow-none'), soft: () => t('design-studio.parts.shadow-soft'), strong: () => t('design-studio.parts.shadow-strong'), glow: () => t('design-studio.parts.shadow-glow') };
-const KIND_LABELS = { text: () => t('design-studio.parts.add-text'), icon: () => t('design-studio.parts.add-icon'), shape: () => t('design-studio.parts.add-shape'), svg: () => t('design-studio.parts.add-drawing') };
-const BASE_LABELS = { text: 'layer-text', icon: 'layer-icon', shape: 'layer-shape', svg: 'layer-svg' } as const;
+const KIND_LABELS = { text: () => t('design-studio.parts.add-text'), icon: () => t('design-studio.parts.add-icon'), svg: () => t('design-studio.parts.add-drawing') };
+const BASE_LABELS = { text: 'layer-text', icon: 'layer-icon', svg: 'layer-svg' } as const;
 
 /** Which groups of settings change how a part is drawn. */
 type Group = 'font' | 'background' | 'frame';

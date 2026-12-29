@@ -45,11 +45,7 @@ export const partsStyles = css`
     -webkit-mask-size: contain;
     mask-size: contain;
   }
-  .mc-parts-shape {
-    box-sizing: border-box;
-  }
   @media (forced-colors: active) {
-    .mc-parts-shape,
     .mc-parts-svg {
       forced-color-adjust: none;
     }

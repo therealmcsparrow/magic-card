@@ -547,10 +547,6 @@
     "text": "Pictogram toevoegen",
     "hash": "ac9dfbff"
   },
-  "design-studio.parts.add-shape": {
-    "text": "Vorm toevoegen",
-    "hash": "c04644da"
-  },
   "design-studio.parts.add-text": {
     "text": "Tekst toevoegen",
     "hash": "1b4d1003"
@@ -843,22 +839,6 @@
     "text": "Sterk",
     "hash": "30a04fdc"
   },
-  "design-studio.parts.shape": {
-    "text": "Vorm",
-    "hash": "e0e49270"
-  },
-  "design-studio.parts.shape-circle": {
-    "text": "Cirkel",
-    "hash": "b93d3bce"
-  },
-  "design-studio.parts.shape-line": {
-    "text": "Lijn",
-    "hash": "d7852cd0"
-  },
-  "design-studio.parts.shape-rect": {
-    "text": "Rechthoek",
-    "hash": "03069962"
-  },
   "design-studio.parts.show": {
     "text": "Toont",
     "hash": "e714ae21"
@@ -962,10 +942,6 @@
   "design-studio.selection.layer-icon": {
     "text": "Pictogramlaag",
     "hash": "29a9b77e"
-  },
-  "design-studio.selection.layer-shape": {
-    "text": "Vormlaag",
-    "hash": "b4fb7dec"
   },
   "design-studio.selection.layer-svg": {
     "text": "Tekeninglaag",

@@ -39,7 +39,7 @@ Click a part in the preview, or choose it in the list of parts and layers. It ge
 | Round the corners | Drag the rounded handle below the frame sideways | Arrow keys on the handle: 1 px, 10 with Shift |
 | Change the thickness | Drag the flat handle below the frame | Arrow keys on the handle: 1 px, 10 with Shift |
 
-The two handles below the frame show up on parts and shapes where they have an effect. The thickness is that of the track of a slider and of a line. On other parts and shapes it is the thickness of the border.
+The two handles below the frame show up on parts where they have an effect. The thickness is that of the track of a slider. On other parts it is the thickness of the border.
 
 While you move a part, it snaps to the middle and the edges of the control and of other parts, and guide lines show where. Hold Alt to turn snapping off. Escape gives up a drag. Every value also has a number field in the panel.
 
@@ -51,11 +51,10 @@ Moving a part changes only where it is drawn. The reading order, the keyboard or
 
 ## Own layers
 
-**Add text**, **Add icon**, **Add shape** and **Add drawing** put a layer of your own over the control. The list shows the layers over the control, then the parts, then the layers behind it. A layer can be moved up or down in that order (also behind the control), hidden, locked, copied, renamed and deleted. A locked layer cannot be dragged, but its number fields still work. Parts can be hidden and reset.
+**Add text**, **Add icon** and **Add drawing** put a layer of your own over the control. The list shows the layers over the control, then the parts, then the layers behind it. A layer can be moved up or down in that order (also behind the control), hidden, locked, copied, renamed and deleted. A locked layer cannot be dragged, but its number fields still work. Parts can be hidden and reset.
 
 -   **Text** shows your own text, or the value, name or state of the entity. The value of a slider, or of a gauge that you can set, is the value the control sets.
--   **Icon** is any icon.
--   **Shape** is a rectangle, circle or line, with a border.
+-   **Icon** is any icon. For a status dot, use `mdi:circle`.
 -   **Drawing** is SVG code or a file. Scripts and links are removed, and text has to be converted to paths first. With a colour chosen, the whole drawing takes that colour.
 
 A layer's colour can follow the entity. **Show only when** hides a layer unless the state is one of the ones you list, or the value is above or below a number. A layer can pulse, spin, blink or float. These animations stay still when the device asks for reduced motion.

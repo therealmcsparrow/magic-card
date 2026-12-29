@@ -24770,13 +24770,6 @@
     "x-max-length": 24,
     "x-source-hash": "ac9dfbff"
   },
-  "design-studio.parts.add-shape": "Vorm toevoegen",
-  "@design-studio.parts.add-shape": {
-    "description": "Button that adds an own shape layer. Max 24 characters.",
-    "source_text": "Add shape",
-    "x-max-length": 24,
-    "x-source-hash": "c04644da"
-  },
   "design-studio.parts.add-text": "Tekst toevoegen",
   "@design-studio.parts.add-text": {
     "description": "Button that adds an own text layer. Max 24 characters.",
@@ -25288,34 +25281,6 @@
     "x-max-length": 20,
     "x-source-hash": "30a04fdc"
   },
-  "design-studio.parts.shape": "Vorm",
-  "@design-studio.parts.shape": {
-    "description": "Label of the shape of a layer. Max 30 characters.",
-    "source_text": "Shape",
-    "x-max-length": 30,
-    "x-source-hash": "e0e49270"
-  },
-  "design-studio.parts.shape-circle": "Cirkel",
-  "@design-studio.parts.shape-circle": {
-    "description": "Choice of shape. Max 20 characters.",
-    "source_text": "Circle",
-    "x-max-length": 20,
-    "x-source-hash": "b93d3bce"
-  },
-  "design-studio.parts.shape-line": "Lijn",
-  "@design-studio.parts.shape-line": {
-    "description": "Choice of shape. Max 20 characters.",
-    "source_text": "Line",
-    "x-max-length": 20,
-    "x-source-hash": "d7852cd0"
-  },
-  "design-studio.parts.shape-rect": "Rechthoek",
-  "@design-studio.parts.shape-rect": {
-    "description": "Choice of shape. Max 20 characters.",
-    "source_text": "Rectangle",
-    "x-max-length": 20,
-    "x-source-hash": "03069962"
-  },
   "design-studio.parts.show": "Toont",
   "@design-studio.parts.show": {
     "description": "Label of what a text layer shows. Max 30 characters.",
@@ -25500,13 +25465,6 @@
     "source_text": "Icon layer",
     "x-max-length": 30,
     "x-source-hash": "29a9b77e"
-  },
-  "design-studio.selection.layer-shape": "Vormlaag",
-  "@design-studio.selection.layer-shape": {
-    "description": "Name of an own shape layer without a name of its own. Max 30 characters.",
-    "source_text": "Shape layer",
-    "x-max-length": 30,
-    "x-source-hash": "b4fb7dec"
   },
   "design-studio.selection.layer-svg": "Tekeninglaag",
   "@design-studio.selection.layer-svg": {

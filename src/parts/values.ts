@@ -1,6 +1,6 @@
 import { ENTITY_PAINT_RE } from '../contracts/entity-colour';
 import {
-  LAYER_ANIMATIONS, LAYER_ID_RE, LAYER_KINDS, LAYER_LIMITS, LAYER_SHAPES, LAYER_SHOWS, LAYER_STATES_MAX, LAYER_STATE_MAX_CHARS, LAYER_SVG_MAX_BYTES,
+  LAYER_ANIMATIONS, LAYER_ID_RE, LAYER_KINDS, LAYER_LIMITS, LAYER_SHOWS, LAYER_STATES_MAX, LAYER_STATE_MAX_CHARS, LAYER_SVG_MAX_BYTES,
   LAYER_TEXT_MAX_CHARS, LAYERS_SVG_MAX_BYTES, MAX_LAYERS, PART_FONT_MAX_CHARS, PART_LIMITS, PART_NAMES, PART_SHADOWS,
   type OwnLayer, type PartLook, type PartName, type PartsModule,
 } from '../contracts/parts';
@@ -44,7 +44,7 @@ const PART: Record<string, Check> = {
   ...limits(PART_LIMITS), hidden: bool, color: colour, font_family: font, background: colour, border_color: colour, shadow: oneOf(PART_SHADOWS),
 };
 
-const { font_size, font_weight, radius, border_width, ...box } = limits(LAYER_LIMITS);
+const { font_size, font_weight, ...box } = limits(LAYER_LIMITS);
 const when: Check = (v) =>
   isObj(v) &&
   Object.entries(v).every(([k, x]) =>
@@ -60,7 +60,6 @@ const LAYER: Record<string, Check> = {
 const KIND: Record<OwnLayer['kind'], Record<string, Check>> = {
   text: { text: text(LAYER_TEXT_MAX_CHARS), show: oneOf(LAYER_SHOWS), font_size, font_weight, font_family: font },
   icon: { icon },
-  shape: { shape: oneOf(LAYER_SHAPES), radius, border_width, border_color: colour },
   svg: { svg },
 };
 

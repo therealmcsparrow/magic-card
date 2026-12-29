@@ -1,6 +1,6 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import {
-  LAYER_ANIMATIONS, LAYER_BOX, LAYER_LIMITS, LAYER_SHAPES, LAYER_SHOWS, LAYER_STATES_MAX, LAYER_STATE_MAX_CHARS, LAYER_SVG_MAX_BYTES, LAYER_TEXT_MAX_CHARS,
+  LAYER_ANIMATIONS, LAYER_BOX, LAYER_LIMITS, LAYER_SHOWS, LAYER_STATES_MAX, LAYER_STATE_MAX_CHARS, LAYER_SVG_MAX_BYTES, LAYER_TEXT_MAX_CHARS,
   LAYERS_SVG_MAX_BYTES, MAX_LAYERS, type OwnLayer,
 } from '../../contracts/parts';
 import { layerValues, type PartLeftOut } from '../../parts/values';
@@ -51,7 +51,6 @@ export function newLayer(layers: readonly OwnLayer[], kind: LayerKind): OwnLayer
   const layer: OwnLayer = { id: newId(layers), kind, x: LAYER_BOX.x + step, y: LAYER_BOX.y + step, w: LAYER_BOX.w, h: LAYER_BOX.h };
   if (kind === 'text') layer.text = t('design-studio.parts.sample-text');
   else if (kind === 'icon') layer.icon = 'mdi:star';
-  else if (kind === 'shape') layer.shape = 'rect';
   return layer;
 }
 
@@ -102,7 +101,6 @@ export function usable(layer: OwnLayer): boolean {
 }
 
 const SHOW_LABELS = { text: () => t('design-studio.parts.show-text'), value: () => t('design-studio.parts.show-value'), name: () => t('design-studio.parts.show-name'), state: () => t('design-studio.parts.show-state') };
-const SHAPE_LABELS = { rect: () => t('design-studio.parts.shape-rect'), circle: () => t('design-studio.parts.shape-circle'), line: () => t('design-studio.parts.shape-line') };
 const ANIMATION_LABELS = { pulse: () => t('design-studio.parts.animate-pulse'), spin: () => t('design-studio.parts.animate-spin'), blink: () => t('design-studio.parts.animate-blink'), float: () => t('design-studio.parts.animate-float') };
 
 export function selectField(o: { id: string; label: string; value: string; options: readonly (readonly [string, string])[]; write: (v: string) => void }): TemplateResult {
@@ -197,7 +195,7 @@ export class LayerFields {
     return numberField({ id: `pp-${key}`, label, min, max, step, standard, value: l[key], write: (v) => void this._io.write(l.id!, { [key]: v }) });
   }
 
-  private _colour(l: OwnLayer, key: 'color' | 'border_color', label: string): TemplateResult {
+  private _colour(l: OwnLayer, key: 'color', label: string): TemplateResult {
     return colourField({ id: `pp-${key}`, label, value: l[key], entityColour: ENTITY_COLOUR, write: (v) => void this._io.write(l.id!, { [key]: v }) });
   }
 
@@ -219,16 +217,6 @@ export class LayerFields {
       }
       case 'icon':
         return iconField({ id: 'pp-icon', label: t('design-studio.parts.icon'), hass: this._io.hass(), value: l.icon, write: (icon) => void write({ icon }) });
-      case 'shape':
-        return html`${selectField({
-            id: 'pp-shape',
-            label: t('design-studio.parts.shape'),
-            value: l.shape ?? 'rect',
-            options: LAYER_SHAPES.map((s) => [s, SHAPE_LABELS[s]()] as const),
-            write: (v) => void write({ shape: v as OwnLayer['shape'] }),
-          })}
-          <div class="two">${this._number(l, 'radius', t('design-studio.parts.radius'))} ${this._number(l, 'border_width', t('design-studio.parts.border-width'))}</div>
-          ${this._colour(l, 'border_color', t('design-studio.parts.border-colour'))}`;
       default:
         return html`${field({
           id: 'pp-svg',

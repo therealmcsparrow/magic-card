@@ -23,9 +23,8 @@ export const PART_NAMES = {
 export type PartName = (typeof PART_NAMES)[PartsModule][number];
 
 export const PART_SHADOWS = ['none', 'soft', 'strong', 'glow'] as const;
-export const LAYER_KINDS = ['text', 'icon', 'shape', 'svg'] as const;
+export const LAYER_KINDS = ['text', 'icon', 'svg'] as const;
 export const LAYER_SHOWS = ['text', 'value', 'name', 'state'] as const;
-export const LAYER_SHAPES = ['rect', 'circle', 'line'] as const;
 export const LAYER_ANIMATIONS = ['pulse', 'spin', 'blink', 'float'] as const;
 
 /** Smallest and largest value of every number. */
@@ -52,8 +51,6 @@ export const LAYER_LIMITS = {
   opacity: [0, 1],
   font_size: [6, 96],
   font_weight: [100, 900],
-  radius: [0, 100],
-  border_width: [0, 12],
   duration: [0.2, 20],
 } as const;
 
@@ -130,11 +127,6 @@ export interface OwnLayer {
   font_family?: string;
   /** kind icon */
   icon?: string;
-  /** kind shape */
-  shape?: (typeof LAYER_SHAPES)[number];
-  radius?: number;
-  border_width?: number;
-  border_color?: string;
   /** kind svg: cleaned like the drawings of a slider. */
   svg?: string;
 }

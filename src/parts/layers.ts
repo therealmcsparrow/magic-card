@@ -61,18 +61,6 @@ function textOf(l: OwnLayer, r: Reading): string {
 
 const style = (decls: (string | false | undefined)[]): string => decls.filter(Boolean).join(';');
 
-function shapeStyle(l: OwnLayer, colour: string | undefined, border: string | undefined): string {
-  const width = l.border_width ?? 0;
-  if (l.shape === 'line') return style([`height:${width || 2}px`, 'width:100%', `background-color:${colour ?? border ?? 'currentColor'}`, l.radius !== undefined && `border-radius:${l.radius}px`]);
-  return style([
-    'width:100%',
-    'height:100%',
-    `background-color:${colour ?? (width ? 'transparent' : 'currentColor')}`,
-    width > 0 && `border:${width}px solid ${border ?? 'currentColor'}`,
-    l.shape === 'circle' ? 'border-radius:50%' : l.radius !== undefined && `border-radius:${l.radius}px`,
-  ]);
-}
-
 function content(item: Layer, colour: string | undefined, r: Reading): TemplateResult | typeof nothing {
   const l = item.layer;
   switch (l.kind) {
@@ -80,8 +68,6 @@ function content(item: Layer, colour: string | undefined, r: Reading): TemplateR
       return html`${textOf(l, r)}`;
     case 'icon':
       return l.icon ? renderIcon({ hass: r.hass, icon: l.icon, className: 'mc-parts-icon' }) : nothing;
-    case 'shape':
-      return html`<div class="mc-parts-shape" style=${shapeStyle(l, colour, paintOf(l.border_color, r.stateObj))}></div>`;
     default: {
       if (!item.url) return nothing;
       const image = `url("${item.url}")`;

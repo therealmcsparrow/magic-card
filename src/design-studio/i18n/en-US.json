@@ -547,10 +547,6 @@
     "text": "Add icon",
     "hash": "ac9dfbff"
   },
-  "design-studio.parts.add-shape": {
-    "text": "Add shape",
-    "hash": "c04644da"
-  },
   "design-studio.parts.add-text": {
     "text": "Add text",
     "hash": "1b4d1003"
@@ -843,22 +839,6 @@
     "text": "Strong",
     "hash": "30a04fdc"
   },
-  "design-studio.parts.shape": {
-    "text": "Shape",
-    "hash": "e0e49270"
-  },
-  "design-studio.parts.shape-circle": {
-    "text": "Circle",
-    "hash": "b93d3bce"
-  },
-  "design-studio.parts.shape-line": {
-    "text": "Line",
-    "hash": "d7852cd0"
-  },
-  "design-studio.parts.shape-rect": {
-    "text": "Rectangle",
-    "hash": "03069962"
-  },
   "design-studio.parts.show": {
     "text": "Shows",
     "hash": "e714ae21"
@@ -962,10 +942,6 @@
   "design-studio.selection.layer-icon": {
     "text": "Icon layer",
     "hash": "29a9b77e"
-  },
-  "design-studio.selection.layer-shape": {
-    "text": "Shape layer",
-    "hash": "b4fb7dec"
   },
   "design-studio.selection.layer-svg": {
     "text": "Drawing layer",
