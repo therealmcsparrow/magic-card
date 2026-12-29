@@ -5,17 +5,15 @@ import { partEffects } from './effects';
 import { playing, type Memo } from './play';
 import type { OwnLayer, PartLook, PartName, PartsModule } from '../contracts/parts';
 import type { CardModule, HomeAssistant } from '../types';
-import { BUILD_VERSION } from '../utils/build-version';
 import { layerBoxes, numberOf, prepareLayers, type Layer, type Plays } from './layers';
 import { boxSize } from './size';
 import { partCss, partsNeedSize } from './style';
 import { layerValues, partValues } from './values';
 
-/** Chunk entry of dist/magic-card-parts.js: the moved and styled parts of a button, gauge or slider, and their own layers. */
-
-export const BUILD: string = BUILD_VERSION;
+/** The moved and styled parts of a button, gauge or slider, and their own layers. */
 
 export { partsStyles as styles } from './css';
+export { provideAnimChunk } from './effects';
 
 export interface PartsView {
   /** For data-mc-parts on the wrapper of the module. */
@@ -85,5 +83,3 @@ export class Parts {
 
 /** What the card calls into (a plain object, so the entry never imports this file at run time). */
 export const api = { create: (): Parts => new Parts() } as const;
-
-export function install(): void {}

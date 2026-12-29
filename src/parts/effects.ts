@@ -4,13 +4,18 @@ import { FILL_EFFECTS, PART_MOVES, type PartEffect, type PartLook, type PartName
 import { ARCS, drawingHeight } from '../modules/controls/gauge-arc';
 import { currentRenderContext } from '../services/render-context';
 import type { GaugeModuleConfig } from '../types';
-import { lazyChunks } from '../utils/lazy-chunks';
+import type { LazyChunkControl } from '../utils/lazy-chunk';
 import { controlOf, numberOf, type Plays, type Reading } from './layers';
 import type { Inside } from './size';
 import { move, paintOf, PART_TARGETS } from './style';
 
 // The effects of the parts: moves as rules of the module's style sheet, fill effects and backgrounds as markup drawn into
 // the control (fill, arc, button) or, for the background of an arc, into the box over it.
+
+type AnimChunkControl = Pick<LazyChunkControl, 'load' | 'whenReady'> & { module: () => unknown };
+let animChunk: AnimChunkControl | undefined;
+/** The card's animation chunk, handed over by ./chunk.ts. The studio of Utils has the resolver in its own file. */
+export const provideAnimChunk = (chunk: AnimChunkControl): void => void (animChunk = chunk);
 
 export interface Effects {
   css: string;
@@ -24,7 +29,8 @@ const REDUCED = '@media (prefers-reduced-motion:no-preference)';
 
 /** The layers of an animated background, once the animation chunk has installed. */
 function background(e: PartEffect, r: Reading): TemplateResult | undefined {
-  const chunk = lazyChunks.anim;
+  const chunk = animChunk;
+  if (!chunk) return;
   const mod = chunk.module() as typeof AnimChunk | undefined;
   if (!mod) {
     const ctx = currentRenderContext();

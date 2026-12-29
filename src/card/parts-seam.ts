@@ -1,4 +1,4 @@
-import type * as PartsChunk from '../parts';
+import type * as PartsChunk from '../parts/chunk';
 import { lazyChunks } from '../utils/lazy-chunks';
 
 /** What the installed `parts` chunk gives the card (type only: the chunk is not imported here). */
