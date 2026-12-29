@@ -23717,6 +23717,195 @@
     "x-max-length": 15,
     "x-source-hash": "d539f275"
   },
+  "design-studio.bar.about-the-preview": "Schuif de schuifregelaar om andere waarden te proberen.",
+  "@design-studio.bar.about-the-preview": {
+    "description": "Sentence in the design studio. Max 90 characters.",
+    "source_text": "Move the slider to try other values.",
+    "x-max-length": 90,
+    "x-source-hash": "e58d9d26"
+  },
+  "design-studio.bar.bar": "Balk",
+  "@design-studio.bar.bar": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Bar",
+    "x-max-length": 30,
+    "x-source-hash": "95d64cac"
+  },
+  "design-studio.bar.colour": "Kleur van de balk",
+  "@design-studio.bar.colour": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Bar colour",
+    "x-max-length": 30,
+    "x-source-hash": "bf6ade8c"
+  },
+  "design-studio.bar.colour-ranges-help": "Kleurbereiken passen de kleur van de balk aan de waarde aan.",
+  "@design-studio.bar.colour-ranges-help": {
+    "description": "Sentence in the design studio. Max 100 characters.",
+    "source_text": "Colour ranges change the bar colour with the value.",
+    "x-max-length": 100,
+    "x-source-hash": "204066b9"
+  },
+  "design-studio.bar.direction": "Richting",
+  "@design-studio.bar.direction": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Direction",
+    "x-max-length": 30,
+    "x-source-hash": "9c8a9579"
+  },
+  "design-studio.bar.horizontal": "Horizontaal",
+  "@design-studio.bar.horizontal": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Horizontal",
+    "x-max-length": 30,
+    "x-source-hash": "0abba441"
+  },
+  "design-studio.bar.name": "Balk",
+  "@design-studio.bar.name": {
+    "description": "Name of the module, after the title of the studio. Max 20 characters.",
+    "source_text": "Bar",
+    "x-max-length": 20,
+    "x-source-hash": "95d64cac"
+  },
+  "design-studio.bar.preset-classic": "Klassiek",
+  "@design-studio.bar.preset-classic": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Classic",
+    "x-max-length": 18,
+    "x-source-hash": "ae25d648"
+  },
+  "design-studio.bar.preset-classic-help": "Een dunne, eenvoudige balk",
+  "@design-studio.bar.preset-classic-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A thin, plain bar",
+    "x-max-length": 60,
+    "x-source-hash": "10a4904c"
+  },
+  "design-studio.bar.preset-column": "Kolom",
+  "@design-studio.bar.preset-column": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Column",
+    "x-max-length": 18,
+    "x-source-hash": "3fdc9a58"
+  },
+  "design-studio.bar.preset-column-help": "Een rechtopstaande balk",
+  "@design-studio.bar.preset-column-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "An upright bar",
+    "x-max-length": 60,
+    "x-source-hash": "b504018d"
+  },
+  "design-studio.bar.preset-neon": "Neon",
+  "@design-studio.bar.preset-neon": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Neon",
+    "x-max-length": 18,
+    "x-source-hash": "618484e2"
+  },
+  "design-studio.bar.preset-neon-help": "Een gloeiende lijn op een donkere baan",
+  "@design-studio.bar.preset-neon-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A glowing line on a dark track",
+    "x-max-length": 60,
+    "x-source-hash": "1b0c338c"
+  },
+  "design-studio.bar.preset-outline": "Omlijnd",
+  "@design-studio.bar.preset-outline": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Outline",
+    "x-max-length": 18,
+    "x-source-hash": "eabbf3ab"
+  },
+  "design-studio.bar.preset-outline-help": "Een doorzichtige baan met een rand",
+  "@design-studio.bar.preset-outline-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A bordered, see-through track",
+    "x-max-length": 60,
+    "x-source-hash": "af22661a"
+  },
+  "design-studio.bar.preset-stripes": "Strepen",
+  "@design-studio.bar.preset-stripes": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Stripes",
+    "x-max-length": 18,
+    "x-source-hash": "a0102468"
+  },
+  "design-studio.bar.preset-stripes-help": "Bewegende strepen in de vulling",
+  "@design-studio.bar.preset-stripes-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "Moving stripes in the fill",
+    "x-max-length": 60,
+    "x-source-hash": "b98e0e8e"
+  },
+  "design-studio.bar.preset-thick": "Dik",
+  "@design-studio.bar.preset-thick": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Thick",
+    "x-max-length": 18,
+    "x-source-hash": "b7e275f8"
+  },
+  "design-studio.bar.preset-thick-help": "Een hoge balk met kleine hoeken",
+  "@design-studio.bar.preset-thick-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A tall bar with small corners",
+    "x-max-length": 60,
+    "x-source-hash": "2379d533"
+  },
+  "design-studio.bar.preset-traffic-light": "Stoplicht",
+  "@design-studio.bar.preset-traffic-light": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Traffic light",
+    "x-max-length": 18,
+    "x-source-hash": "fcf40410"
+  },
+  "design-studio.bar.preset-traffic-light-help": "Groen, oranje en dan rood",
+  "@design-studio.bar.preset-traffic-light-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "Green, orange, then red",
+    "x-max-length": 60,
+    "x-source-hash": "c9912d9e"
+  },
+  "design-studio.bar.show-value": "Waarde tonen",
+  "@design-studio.bar.show-value": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Show value",
+    "x-max-length": 30,
+    "x-source-hash": "fad206e2"
+  },
+  "design-studio.bar.test-value": "Testwaarde",
+  "@design-studio.bar.test-value": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Test value",
+    "x-max-length": 30,
+    "x-source-hash": "58a80d5d"
+  },
+  "design-studio.bar.thickness": "Dikte (px)",
+  "@design-studio.bar.thickness": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Thickness (px)",
+    "x-max-length": 30,
+    "x-source-hash": "5a1ef935"
+  },
+  "design-studio.bar.track-colour": "Kleur van de baan",
+  "@design-studio.bar.track-colour": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Track colour",
+    "x-max-length": 30,
+    "x-source-hash": "35fa3b90"
+  },
+  "design-studio.bar.value-is-off": "De waarde wordt niet getoond.",
+  "@design-studio.bar.value-is-off": {
+    "description": "Sentence in the design studio. Max 80 characters.",
+    "source_text": "The value is not shown.",
+    "x-max-length": 80,
+    "x-source-hash": "31b727bc"
+  },
+  "design-studio.bar.vertical": "Verticaal",
+  "@design-studio.bar.vertical": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Vertical",
+    "x-max-length": 30,
+    "x-source-hash": "727cd3a6"
+  },
   "design-studio.button.about-the-preview": "Kies een toestand om alleen die te wijzigen. Wat je hier probeert, wordt niet naar je huis gestuurd.",
   "@design-studio.button.about-the-preview": {
     "description": "Sentence under the preview of the button. Max 140 characters.",
@@ -24066,6 +24255,153 @@
     "source_text": "What happens after a tap",
     "x-max-length": 40,
     "x-source-hash": "26d1b411"
+  },
+  "design-studio.clock.about-the-preview": "De klok toont de tijd van je eigen apparaat.",
+  "@design-studio.clock.about-the-preview": {
+    "description": "Sentence under the preview. Max 140 characters.",
+    "source_text": "The clock shows the time of your own device.",
+    "x-max-length": 140,
+    "x-source-hash": "4159fffd"
+  },
+  "design-studio.clock.date-format": "Datumnotatie",
+  "@design-studio.clock.date-format": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Date format",
+    "x-max-length": 30,
+    "x-source-hash": "43123f5c"
+  },
+  "design-studio.clock.date-is-off": "De datum staat uit.",
+  "@design-studio.clock.date-is-off": {
+    "description": "Shown when a part cannot be seen because a setting leaves it out. Max 80 characters.",
+    "source_text": "The date is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "a303d9a6"
+  },
+  "design-studio.clock.name": "Klok",
+  "@design-studio.clock.name": {
+    "description": "Name of the module, after the title of the studio. Max 20 characters.",
+    "source_text": "Clock",
+    "x-max-length": 20,
+    "x-source-hash": "93ff9273"
+  },
+  "design-studio.clock.preset-aurora": "Noorderlicht",
+  "@design-studio.clock.preset-aurora": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 18 characters.",
+    "source_text": "Aurora",
+    "x-max-length": 18,
+    "x-source-hash": "e9de098c"
+  },
+  "design-studio.clock.preset-aurora-help": "Trage kleuren achter de tijd",
+  "@design-studio.clock.preset-aurora-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 60 characters.",
+    "source_text": "Slow colours behind the time",
+    "x-max-length": 60,
+    "x-source-hash": "330abf96"
+  },
+  "design-studio.clock.preset-calendar": "Kalender",
+  "@design-studio.clock.preset-calendar": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 18 characters.",
+    "source_text": "Calendar",
+    "x-max-length": 18,
+    "x-source-hash": "d5d0a30b"
+  },
+  "design-studio.clock.preset-calendar-help": "De datum valt op",
+  "@design-studio.clock.preset-calendar-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 60 characters.",
+    "source_text": "The date stands out",
+    "x-max-length": 60,
+    "x-source-hash": "547a93d1"
+  },
+  "design-studio.clock.preset-classic": "Klassiek",
+  "@design-studio.clock.preset-classic": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 18 characters.",
+    "source_text": "Classic",
+    "x-max-length": 18,
+    "x-source-hash": "ae25d648"
+  },
+  "design-studio.clock.preset-classic-help": "Tijd met een korte datum",
+  "@design-studio.clock.preset-classic-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 60 characters.",
+    "source_text": "Time with a short date",
+    "x-max-length": 60,
+    "x-source-hash": "1b532c14"
+  },
+  "design-studio.clock.preset-large": "Groot",
+  "@design-studio.clock.preset-large": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 18 characters.",
+    "source_text": "Large",
+    "x-max-length": 18,
+    "x-source-hash": "ab80540d"
+  },
+  "design-studio.clock.preset-large-help": "Een hoge dunne tijd zonder datum",
+  "@design-studio.clock.preset-large-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 60 characters.",
+    "source_text": "A tall thin time and no date",
+    "x-max-length": 60,
+    "x-source-hash": "887834da"
+  },
+  "design-studio.clock.preset-navy": "Marineblauw",
+  "@design-studio.clock.preset-navy": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 18 characters.",
+    "source_text": "Navy card",
+    "x-max-length": 18,
+    "x-source-hash": "099710d6"
+  },
+  "design-studio.clock.preset-navy-help": "Wit op een donkerblauwe kaart",
+  "@design-studio.clock.preset-navy-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 60 characters.",
+    "source_text": "White on a dark blue card",
+    "x-max-length": 60,
+    "x-source-hash": "f05f00e9"
+  },
+  "design-studio.clock.preset-neon": "Neon",
+  "@design-studio.clock.preset-neon": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 18 characters.",
+    "source_text": "Neon",
+    "x-max-length": 18,
+    "x-source-hash": "618484e2"
+  },
+  "design-studio.clock.preset-neon-help": "Gloeiende cijfers in een verlicht kader",
+  "@design-studio.clock.preset-neon-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 60 characters.",
+    "source_text": "Glowing digits in a lit frame",
+    "x-max-length": 60,
+    "x-source-hash": "c0776f72"
+  },
+  "design-studio.clock.preset-seconds": "Seconden",
+  "@design-studio.clock.preset-seconds": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 18 characters.",
+    "source_text": "Seconds",
+    "x-max-length": 18,
+    "x-source-hash": "381a8e96"
+  },
+  "design-studio.clock.preset-seconds-help": "Met seconden en de hele datum",
+  "@design-studio.clock.preset-seconds-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 60 characters.",
+    "source_text": "With seconds and the whole date",
+    "x-max-length": 60,
+    "x-source-hash": "66304cec"
+  },
+  "design-studio.clock.show-date": "Datum tonen",
+  "@design-studio.clock.show-date": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Show date",
+    "x-max-length": 30,
+    "x-source-hash": "d877bdbf"
+  },
+  "design-studio.clock.show-seconds": "Seconden tonen",
+  "@design-studio.clock.show-seconds": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Show seconds",
+    "x-max-length": 30,
+    "x-source-hash": "f516b99a"
+  },
+  "design-studio.clock.time-and-date": "Tijd en datum",
+  "@design-studio.clock.time-and-date": {
+    "description": "Heading of the settings. Max 40 characters.",
+    "source_text": "Time and date",
+    "x-max-length": 40,
+    "x-source-hash": "69516fe4"
   },
   "design-studio.common.design": "Vormgeving",
   "@design-studio.common.design": {
@@ -24560,6 +24896,216 @@
     "x-max-length": 40,
     "x-source-hash": "acefcd73"
   },
+  "design-studio.forecast.about-the-preview": "Deze verwachting is verzonnen. Een onderdeel verandert in alle dagen tegelijk.",
+  "@design-studio.forecast.about-the-preview": {
+    "description": "Sentence under the preview. Max 140 characters.",
+    "source_text": "This forecast is made up. A part changes in all days at once.",
+    "x-max-length": 140,
+    "x-source-hash": "98b1c831"
+  },
+  "design-studio.forecast.animated-icons": "Bewegende pictogrammen",
+  "@design-studio.forecast.animated-icons": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Animated icons",
+    "x-max-length": 30,
+    "x-source-hash": "d06305ed"
+  },
+  "design-studio.forecast.condition": "Weertype",
+  "@design-studio.forecast.condition": {
+    "description": "Test value under the preview. Max 30 characters.",
+    "source_text": "Condition",
+    "x-max-length": 30,
+    "x-source-hash": "39b36d38"
+  },
+  "design-studio.forecast.count": "Dagen of uren",
+  "@design-studio.forecast.count": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Days or hours",
+    "x-max-length": 30,
+    "x-source-hash": "38be1b0b"
+  },
+  "design-studio.forecast.daily": "Per dag",
+  "@design-studio.forecast.daily": {
+    "description": "Test value under the preview. Max 20 characters.",
+    "source_text": "Daily",
+    "x-max-length": 20,
+    "x-source-hash": "b36c2611"
+  },
+  "design-studio.forecast.hourly": "Per uur",
+  "@design-studio.forecast.hourly": {
+    "description": "Test value under the preview. Max 20 characters.",
+    "source_text": "Hourly",
+    "x-max-length": 20,
+    "x-source-hash": "eab0cd8f"
+  },
+  "design-studio.forecast.kind": "Soort verwachting",
+  "@design-studio.forecast.kind": {
+    "description": "Test value under the preview. Max 30 characters.",
+    "source_text": "Kind of forecast",
+    "x-max-length": 30,
+    "x-source-hash": "8598988c"
+  },
+  "design-studio.forecast.name": "Verwachting",
+  "@design-studio.forecast.name": {
+    "description": "Name of the module, after the title of the studio. Max 20 characters.",
+    "source_text": "Forecast",
+    "x-max-length": 20,
+    "x-source-hash": "75205de8"
+  },
+  "design-studio.forecast.night": "Nacht",
+  "@design-studio.forecast.night": {
+    "description": "Test value under the preview. Max 30 characters.",
+    "source_text": "Night",
+    "x-max-length": 30,
+    "x-source-hash": "4e9f8db8"
+  },
+  "design-studio.forecast.preset-bold": "Vet",
+  "@design-studio.forecast.preset-bold": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 18 characters.",
+    "source_text": "Bold",
+    "x-max-length": 18,
+    "x-source-hash": "94fee62e"
+  },
+  "design-studio.forecast.preset-bold-help": "Grote pictogrammen en temperaturen",
+  "@design-studio.forecast.preset-bold-help": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 60 characters.",
+    "source_text": "Large icons and temperatures",
+    "x-max-length": 60,
+    "x-source-hash": "9cf42ade"
+  },
+  "design-studio.forecast.preset-classic": "Klassiek",
+  "@design-studio.forecast.preset-classic": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 18 characters.",
+    "source_text": "Classic",
+    "x-max-length": 18,
+    "x-source-hash": "ae25d648"
+  },
+  "design-studio.forecast.preset-classic-help": "Dagen met pictogram, temperaturen en regen",
+  "@design-studio.forecast.preset-classic-help": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 60 characters.",
+    "source_text": "Days with icon, temperatures and rain",
+    "x-max-length": 60,
+    "x-source-hash": "85a0f942"
+  },
+  "design-studio.forecast.preset-detailed": "Uitgebreid",
+  "@design-studio.forecast.preset-detailed": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 18 characters.",
+    "source_text": "Detailed",
+    "x-max-length": 18,
+    "x-source-hash": "6d46fcd5"
+  },
+  "design-studio.forecast.preset-detailed-help": "Met regen en wind",
+  "@design-studio.forecast.preset-detailed-help": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 60 characters.",
+    "source_text": "With rain and wind",
+    "x-max-length": 60,
+    "x-source-hash": "cc67dabc"
+  },
+  "design-studio.forecast.preset-pills": "Blauwe pillen",
+  "@design-studio.forecast.preset-pills": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 18 characters.",
+    "source_text": "Blue pills",
+    "x-max-length": 18,
+    "x-source-hash": "aea9f163"
+  },
+  "design-studio.forecast.preset-pills-help": "Elke dag een blauwe pil",
+  "@design-studio.forecast.preset-pills-help": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 60 characters.",
+    "source_text": "Each day a blue pill",
+    "x-max-length": 60,
+    "x-source-hash": "20c39ff2"
+  },
+  "design-studio.forecast.preset-rain": "Regen",
+  "@design-studio.forecast.preset-rain": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 18 characters.",
+    "source_text": "Rain",
+    "x-max-length": 18,
+    "x-source-hash": "a6d20aa6"
+  },
+  "design-studio.forecast.preset-rain-help": "Hoeveel regen, zonder temperaturen",
+  "@design-studio.forecast.preset-rain-help": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 60 characters.",
+    "source_text": "How much rain, without temperatures",
+    "x-max-length": 60,
+    "x-source-hash": "32c7b67a"
+  },
+  "design-studio.forecast.preset-tiles": "Tegels",
+  "@design-studio.forecast.preset-tiles": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 18 characters.",
+    "source_text": "Tiles",
+    "x-max-length": 18,
+    "x-source-hash": "4da22a36"
+  },
+  "design-studio.forecast.preset-tiles-help": "Elke dag in een kader",
+  "@design-studio.forecast.preset-tiles-help": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 60 characters.",
+    "source_text": "Each day in a frame",
+    "x-max-length": 60,
+    "x-source-hash": "02bd1c97"
+  },
+  "design-studio.forecast.preset-week": "Week",
+  "@design-studio.forecast.preset-week": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 18 characters.",
+    "source_text": "Week",
+    "x-max-length": 18,
+    "x-source-hash": "e78041ab"
+  },
+  "design-studio.forecast.preset-week-help": "Zeven dagen, alleen temperaturen",
+  "@design-studio.forecast.preset-week-help": {
+    "description": "Name or description of a ready-made forecast design in the list of presets. Max 60 characters.",
+    "source_text": "Seven days, temperatures only",
+    "x-max-length": 60,
+    "x-source-hash": "72cf93af"
+  },
+  "design-studio.forecast.rain-is-off": "Regen staat uit.",
+  "@design-studio.forecast.rain-is-off": {
+    "description": "Shown when a part cannot be seen because a setting leaves it out. Max 80 characters.",
+    "source_text": "Rain is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "38583054"
+  },
+  "design-studio.forecast.show-rain": "Regen tonen",
+  "@design-studio.forecast.show-rain": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Show rain",
+    "x-max-length": 30,
+    "x-source-hash": "c066f4bf"
+  },
+  "design-studio.forecast.show-temperature": "Temperatuur tonen",
+  "@design-studio.forecast.show-temperature": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Show temperature",
+    "x-max-length": 30,
+    "x-source-hash": "45ddc2dc"
+  },
+  "design-studio.forecast.show-wind": "Wind tonen",
+  "@design-studio.forecast.show-wind": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Show wind",
+    "x-max-length": 30,
+    "x-source-hash": "d00b7722"
+  },
+  "design-studio.forecast.temperature-is-off": "De temperatuur staat uit.",
+  "@design-studio.forecast.temperature-is-off": {
+    "description": "Shown when a part cannot be seen because a setting leaves it out. Max 80 characters.",
+    "source_text": "The temperature is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "d1c4add9"
+  },
+  "design-studio.forecast.what-it-shows": "Wat het toont",
+  "@design-studio.forecast.what-it-shows": {
+    "description": "Heading of the settings. Max 40 characters.",
+    "source_text": "What it shows",
+    "x-max-length": 40,
+    "x-source-hash": "8e7ddf93"
+  },
+  "design-studio.forecast.wind-is-off": "Wind staat uit.",
+  "@design-studio.forecast.wind-is-off": {
+    "description": "Shown when a part cannot be seen because a setting leaves it out. Max 80 characters.",
+    "source_text": "Wind is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "268a5b6f"
+  },
   "design-studio.gauge.about-the-preview": "Dit is een testmeter: sleep de handvatten op de boog om de kleurbereiken en de dikte te wijzigen. Een eigen thema kan andere kleuren geven.",
   "@design-studio.gauge.about-the-preview": {
     "description": "Under the preview. Max 240 characters.",
@@ -24923,6 +25469,195 @@
     "source_text": "Value size",
     "x-max-length": 24,
     "x-source-hash": "6487036b"
+  },
+  "design-studio.graphs.about-the-preview": "De getoonde geschiedenis is verzonnen.",
+  "@design-studio.graphs.about-the-preview": {
+    "description": "Sentence in the design studio. Max 90 characters.",
+    "source_text": "The history shown is made up.",
+    "x-max-length": 90,
+    "x-source-hash": "3d34d0b3"
+  },
+  "design-studio.graphs.drawing": "Grafiek",
+  "@design-studio.graphs.drawing": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Graph",
+    "x-max-length": 30,
+    "x-source-hash": "32ab018f"
+  },
+  "design-studio.graphs.fill": "Vlak onder de lijn vullen",
+  "@design-studio.graphs.fill": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Fill under the line",
+    "x-max-length": 30,
+    "x-source-hash": "a1d82c35"
+  },
+  "design-studio.graphs.fill-colour": "Vulkleur",
+  "@design-studio.graphs.fill-colour": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Fill colour",
+    "x-max-length": 30,
+    "x-source-hash": "1c298130"
+  },
+  "design-studio.graphs.fill-is-off": "De vulling staat uit.",
+  "@design-studio.graphs.fill-is-off": {
+    "description": "Sentence in the design studio. Max 80 characters.",
+    "source_text": "The fill is off.",
+    "x-max-length": 80,
+    "x-source-hash": "e3ac736c"
+  },
+  "design-studio.graphs.labels-are-off": "De labels staan uit.",
+  "@design-studio.graphs.labels-are-off": {
+    "description": "Sentence in the design studio. Max 80 characters.",
+    "source_text": "The labels are off.",
+    "x-max-length": 80,
+    "x-source-hash": "bd5cac3a"
+  },
+  "design-studio.graphs.line-colour": "Lijnkleur",
+  "@design-studio.graphs.line-colour": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Line colour",
+    "x-max-length": 30,
+    "x-source-hash": "673561af"
+  },
+  "design-studio.graphs.line-width": "Lijndikte (px)",
+  "@design-studio.graphs.line-width": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Line width (px)",
+    "x-max-length": 30,
+    "x-source-hash": "0152dc1b"
+  },
+  "design-studio.graphs.name": "Grafiek",
+  "@design-studio.graphs.name": {
+    "description": "Name of the module, after the title of the studio. Max 20 characters.",
+    "source_text": "Graph",
+    "x-max-length": 20,
+    "x-source-hash": "32ab018f"
+  },
+  "design-studio.graphs.no-history": "Geen geschiedenis",
+  "@design-studio.graphs.no-history": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "No history",
+    "x-max-length": 30,
+    "x-source-hash": "93ac78a6"
+  },
+  "design-studio.graphs.points-are-off": "De punten staan uit.",
+  "@design-studio.graphs.points-are-off": {
+    "description": "Sentence in the design studio. Max 80 characters.",
+    "source_text": "The points are off.",
+    "x-max-length": 80,
+    "x-source-hash": "d6dbad14"
+  },
+  "design-studio.graphs.preset-bold": "Vet",
+  "@design-studio.graphs.preset-bold": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Bold",
+    "x-max-length": 18,
+    "x-source-hash": "94fee62e"
+  },
+  "design-studio.graphs.preset-bold-help": "Een dikke lijn met een zachte schaduw",
+  "@design-studio.graphs.preset-bold-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A thick line with a soft shadow",
+    "x-max-length": 60,
+    "x-source-hash": "d2c6fb48"
+  },
+  "design-studio.graphs.preset-classic": "Klassiek",
+  "@design-studio.graphs.preset-classic": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Classic",
+    "x-max-length": 18,
+    "x-source-hash": "ae25d648"
+  },
+  "design-studio.graphs.preset-classic-help": "Een lijn met een lichte vulling",
+  "@design-studio.graphs.preset-classic-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A line with a light fill",
+    "x-max-length": 60,
+    "x-source-hash": "8fdb5ad4"
+  },
+  "design-studio.graphs.preset-dots": "Stippen",
+  "@design-studio.graphs.preset-dots": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Dots",
+    "x-max-length": 18,
+    "x-source-hash": "6de335fa"
+  },
+  "design-studio.graphs.preset-dots-help": "Een lijn met een punt per meting",
+  "@design-studio.graphs.preset-dots-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A line with a point per reading",
+    "x-max-length": 60,
+    "x-source-hash": "ed1cae09"
+  },
+  "design-studio.graphs.preset-line-only": "Alleen lijn",
+  "@design-studio.graphs.preset-line-only": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Line only",
+    "x-max-length": 18,
+    "x-source-hash": "dc4c32a6"
+  },
+  "design-studio.graphs.preset-line-only-help": "Een dunne lijn zonder labels",
+  "@design-studio.graphs.preset-line-only-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A thin line, no labels",
+    "x-max-length": 60,
+    "x-source-hash": "512ced94"
+  },
+  "design-studio.graphs.preset-neon": "Neon",
+  "@design-studio.graphs.preset-neon": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Neon",
+    "x-max-length": 18,
+    "x-source-hash": "618484e2"
+  },
+  "design-studio.graphs.preset-neon-help": "Een gloeiende lijn",
+  "@design-studio.graphs.preset-neon-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A glowing line",
+    "x-max-length": 60,
+    "x-source-hash": "d01263e9"
+  },
+  "design-studio.graphs.preset-soft-area": "Zacht vlak",
+  "@design-studio.graphs.preset-soft-area": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Soft area",
+    "x-max-length": 18,
+    "x-source-hash": "0240de1f"
+  },
+  "design-studio.graphs.preset-soft-area-help": "Een sterkere vulling en een grote waarde",
+  "@design-studio.graphs.preset-soft-area-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A stronger fill and a large value",
+    "x-max-length": 60,
+    "x-source-hash": "e2af09c0"
+  },
+  "design-studio.graphs.show-labels": "Naam en waarde tonen",
+  "@design-studio.graphs.show-labels": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Show name and value",
+    "x-max-length": 30,
+    "x-source-hash": "d66fb0e2"
+  },
+  "design-studio.graphs.show-points": "Punten tonen",
+  "@design-studio.graphs.show-points": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Show points",
+    "x-max-length": 30,
+    "x-source-hash": "d70e8290"
+  },
+  "design-studio.graphs.test-sensor": "Testsensor",
+  "@design-studio.graphs.test-sensor": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Test sensor",
+    "x-max-length": 30,
+    "x-source-hash": "235045cc"
+  },
+  "design-studio.graphs.test-value": "Testwaarde",
+  "@design-studio.graphs.test-value": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Test value",
+    "x-max-length": 30,
+    "x-source-hash": "58a80d5d"
   },
   "design-studio.menu.actions": "Acties",
   "@design-studio.menu.actions": {
@@ -25935,6 +26670,13 @@
     "x-max-length": 24,
     "x-source-hash": "7291b1b6"
   },
+  "design-studio.selection.part-area": "Vlak",
+  "@design-studio.selection.part-area": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Area",
+    "x-max-length": 30,
+    "x-source-hash": "024dc204"
+  },
   "design-studio.selection.part-background": "Achtergrond",
   "@design-studio.selection.part-background": {
     "description": "The button's own surface. Max 24 characters.",
@@ -25942,12 +26684,40 @@
     "x-max-length": 24,
     "x-source-hash": "ea2b8a87"
   },
+  "design-studio.selection.part-condition": "Weerbeeld",
+  "@design-studio.selection.part-condition": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Condition",
+    "x-max-length": 30,
+    "x-source-hash": "39b36d38"
+  },
+  "design-studio.selection.part-date": "Datum",
+  "@design-studio.selection.part-date": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Date",
+    "x-max-length": 30,
+    "x-source-hash": "99c40ab4"
+  },
+  "design-studio.selection.part-day": "Dag",
+  "@design-studio.selection.part-day": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Day",
+    "x-max-length": 30,
+    "x-source-hash": "8f2364e1"
+  },
   "design-studio.selection.part-fill": "Vulling",
   "@design-studio.selection.part-fill": {
     "description": "Part of a slider: the filled piece of the track. Max 24 characters.",
     "source_text": "Fill",
     "x-max-length": 24,
     "x-source-hash": "033955d4"
+  },
+  "design-studio.selection.part-forecast": "Verwachting",
+  "@design-studio.selection.part-forecast": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Forecast",
+    "x-max-length": 30,
+    "x-source-hash": "75205de8"
   },
   "design-studio.selection.part-handle": "Schuifknop",
   "@design-studio.selection.part-handle": {
@@ -25977,6 +26747,27 @@
     "x-max-length": 40,
     "x-source-hash": "72f637ca"
   },
+  "design-studio.selection.part-line": "Lijn",
+  "@design-studio.selection.part-line": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Line",
+    "x-max-length": 30,
+    "x-source-hash": "d7852cd0"
+  },
+  "design-studio.selection.part-low": "Minimumtemperatuur",
+  "@design-studio.selection.part-low": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Low temperature",
+    "x-max-length": 30,
+    "x-source-hash": "8710a4be"
+  },
+  "design-studio.selection.part-meta": "Details",
+  "@design-studio.selection.part-meta": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Details",
+    "x-max-length": 30,
+    "x-source-hash": "45989de4"
+  },
   "design-studio.selection.part-name": "Naam",
   "@design-studio.selection.part-name": {
     "description": "Part of a gauge: the name of the entity. Max 24 characters.",
@@ -25990,6 +26781,20 @@
     "source_text": "Needle",
     "x-max-length": 24,
     "x-source-hash": "8f1913f5"
+  },
+  "design-studio.selection.part-points": "Punten",
+  "@design-studio.selection.part-points": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Points",
+    "x-max-length": 30,
+    "x-source-hash": "77deabe2"
+  },
+  "design-studio.selection.part-rain": "Regen",
+  "@design-studio.selection.part-rain": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Rain",
+    "x-max-length": 30,
+    "x-source-hash": "a6d20aa6"
   },
   "design-studio.selection.part-ranges": "Kleurbereiken",
   "@design-studio.selection.part-ranges": {
@@ -26005,12 +26810,26 @@
     "x-max-length": 24,
     "x-source-hash": "f03cf551"
   },
+  "design-studio.selection.part-temperature": "Temperatuur",
+  "@design-studio.selection.part-temperature": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Temperature",
+    "x-max-length": 30,
+    "x-source-hash": "b958ce8b"
+  },
   "design-studio.selection.part-ticks": "Schaalstreepjes",
   "@design-studio.selection.part-ticks": {
     "description": "Part of a gauge or slider. Max 24 characters.",
     "source_text": "Tick marks",
     "x-max-length": 24,
     "x-source-hash": "ac870439"
+  },
+  "design-studio.selection.part-time": "Tijd",
+  "@design-studio.selection.part-time": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Time",
+    "x-max-length": 30,
+    "x-source-hash": "33b93476"
   },
   "design-studio.selection.part-track": "Baan",
   "@design-studio.selection.part-track": {
@@ -26032,6 +26851,13 @@
     "source_text": "Value",
     "x-max-length": 24,
     "x-source-hash": "8e37953d"
+  },
+  "design-studio.selection.part-wind": "Wind",
+  "@design-studio.selection.part-wind": {
+    "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
+    "source_text": "Wind",
+    "x-max-length": 30,
+    "x-source-hash": "d151346f"
   },
   "design-studio.selection.size-bottom-left": "Grootte van {name}, linksonder",
   "@design-studio.selection.size-bottom-left": {
@@ -26081,6 +26907,209 @@
     "source_text": "Turn {name}",
     "x-max-length": 50,
     "x-source-hash": "89069cde"
+  },
+  "design-studio.separator.about-the-preview": "Een tekstlaag kan als kopje op de lijn staan.",
+  "@design-studio.separator.about-the-preview": {
+    "description": "Sentence in the design studio. Max 90 characters.",
+    "source_text": "A text layer can sit on the line as a heading.",
+    "x-max-length": 90,
+    "x-source-hash": "e432d878"
+  },
+  "design-studio.separator.colour": "Lijnkleur",
+  "@design-studio.separator.colour": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Line colour",
+    "x-max-length": 30,
+    "x-source-hash": "673561af"
+  },
+  "design-studio.separator.dashed": "Gestreept",
+  "@design-studio.separator.dashed": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Dashed",
+    "x-max-length": 30,
+    "x-source-hash": "2fe14ade"
+  },
+  "design-studio.separator.direction": "Richting",
+  "@design-studio.separator.direction": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Direction",
+    "x-max-length": 30,
+    "x-source-hash": "9c8a9579"
+  },
+  "design-studio.separator.dotted": "Gestippeld",
+  "@design-studio.separator.dotted": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Dotted",
+    "x-max-length": 30,
+    "x-source-hash": "be454f3c"
+  },
+  "design-studio.separator.horizontal": "Horizontaal",
+  "@design-studio.separator.horizontal": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Horizontal",
+    "x-max-length": 30,
+    "x-source-hash": "0abba441"
+  },
+  "design-studio.separator.line": "Lijn",
+  "@design-studio.separator.line": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Line",
+    "x-max-length": 30,
+    "x-source-hash": "d7852cd0"
+  },
+  "design-studio.separator.line-is-off": "De lijnstijl is “Geen”.",
+  "@design-studio.separator.line-is-off": {
+    "description": "Sentence in the design studio. Max 80 characters.",
+    "source_text": "The line style is “None”.",
+    "x-max-length": 80,
+    "x-source-hash": "c131e1b6"
+  },
+  "design-studio.separator.name": "Scheidingslijn",
+  "@design-studio.separator.name": {
+    "description": "Name of the module, after the title of the studio. Max 20 characters.",
+    "source_text": "Separator",
+    "x-max-length": 20,
+    "x-source-hash": "be237eda"
+  },
+  "design-studio.separator.none": "Geen",
+  "@design-studio.separator.none": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "None",
+    "x-max-length": 30,
+    "x-source-hash": "dc937b59"
+  },
+  "design-studio.separator.preset-bold": "Vet",
+  "@design-studio.separator.preset-bold": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Bold",
+    "x-max-length": 18,
+    "x-source-hash": "94fee62e"
+  },
+  "design-studio.separator.preset-bold-help": "Een dikke lijn",
+  "@design-studio.separator.preset-bold-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A thick line",
+    "x-max-length": 60,
+    "x-source-hash": "35c50dc9"
+  },
+  "design-studio.separator.preset-classic": "Klassiek",
+  "@design-studio.separator.preset-classic": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Classic",
+    "x-max-length": 18,
+    "x-source-hash": "ae25d648"
+  },
+  "design-studio.separator.preset-classic-help": "Een dunne lijn",
+  "@design-studio.separator.preset-classic-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A thin line",
+    "x-max-length": 60,
+    "x-source-hash": "308a8b98"
+  },
+  "design-studio.separator.preset-dashed": "Gestreept",
+  "@design-studio.separator.preset-dashed": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Dashed",
+    "x-max-length": 18,
+    "x-source-hash": "2fe14ade"
+  },
+  "design-studio.separator.preset-dashed-help": "Een gestreepte lijn",
+  "@design-studio.separator.preset-dashed-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A dashed line",
+    "x-max-length": 60,
+    "x-source-hash": "c804462d"
+  },
+  "design-studio.separator.preset-dotted": "Gestippeld",
+  "@design-studio.separator.preset-dotted": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Dotted",
+    "x-max-length": 18,
+    "x-source-hash": "be454f3c"
+  },
+  "design-studio.separator.preset-dotted-help": "Een gestippelde lijn",
+  "@design-studio.separator.preset-dotted-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A dotted line",
+    "x-max-length": 60,
+    "x-source-hash": "4acbe6a8"
+  },
+  "design-studio.separator.preset-glow": "Gloed",
+  "@design-studio.separator.preset-glow": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Glow",
+    "x-max-length": 18,
+    "x-source-hash": "f534ed97"
+  },
+  "design-studio.separator.preset-glow-help": "Een gekleurde lijn met een gloed",
+  "@design-studio.separator.preset-glow-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A coloured line with a glow",
+    "x-max-length": 60,
+    "x-source-hash": "df0914f9"
+  },
+  "design-studio.separator.preset-heading": "Kopje",
+  "@design-studio.separator.preset-heading": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Heading",
+    "x-max-length": 18,
+    "x-source-hash": "b34f17f0"
+  },
+  "design-studio.separator.preset-heading-help": "Een titel op de lijn",
+  "@design-studio.separator.preset-heading-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A title on the line",
+    "x-max-length": 60,
+    "x-source-hash": "59c930ea"
+  },
+  "design-studio.separator.preset-heading-text": "Titel",
+  "@design-studio.separator.preset-heading-text": {
+    "description": "Text of the layer that a ready-made separator adds. Max 18 characters.",
+    "source_text": "Title",
+    "x-max-length": 18,
+    "x-source-hash": "7e8cd205"
+  },
+  "design-studio.separator.preset-shine": "Glans",
+  "@design-studio.separator.preset-shine": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
+    "source_text": "Shine",
+    "x-max-length": 18,
+    "x-source-hash": "fcdb859f"
+  },
+  "design-studio.separator.preset-shine-help": "Een lichtje dat langs de lijn loopt",
+  "@design-studio.separator.preset-shine-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 60 characters.",
+    "source_text": "A light that runs along the line",
+    "x-max-length": 60,
+    "x-source-hash": "01c21912"
+  },
+  "design-studio.separator.solid": "Doorgetrokken",
+  "@design-studio.separator.solid": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Solid",
+    "x-max-length": 30,
+    "x-source-hash": "b8b311b0"
+  },
+  "design-studio.separator.style": "Lijnstijl",
+  "@design-studio.separator.style": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Line style",
+    "x-max-length": 30,
+    "x-source-hash": "2c4a93b5"
+  },
+  "design-studio.separator.thickness": "Dikte (px)",
+  "@design-studio.separator.thickness": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Thickness (px)",
+    "x-max-length": 30,
+    "x-source-hash": "5a1ef935"
+  },
+  "design-studio.separator.vertical": "Verticaal",
+  "@design-studio.separator.vertical": {
+    "description": "Label of a setting in the design studio. Max 30 characters.",
+    "source_text": "Vertical",
+    "x-max-length": 30,
+    "x-source-hash": "727cd3a6"
   },
   "design-studio.slider.about-the-preview": "Dit is een testschuifregelaar, dus er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
   "@design-studio.slider.about-the-preview": {
@@ -26550,6 +27579,195 @@
     "x-aliases": [
       "slider-builder.slider-builder.your-changes-are-not-saved"
     ]
+  },
+  "design-studio.weather.about-the-preview": "Het weer hier is verzonnen. Er wordt niets aan je huis gevraagd.",
+  "@design-studio.weather.about-the-preview": {
+    "description": "Sentence under the preview. Max 140 characters.",
+    "source_text": "The weather here is made up. Nothing is asked from your home.",
+    "x-max-length": 140,
+    "x-source-hash": "32def50c"
+  },
+  "design-studio.weather.animated-icons": "Bewegende pictogrammen",
+  "@design-studio.weather.animated-icons": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Animated icons",
+    "x-max-length": 30,
+    "x-source-hash": "d06305ed"
+  },
+  "design-studio.weather.condition": "Weertype",
+  "@design-studio.weather.condition": {
+    "description": "Test value under the preview. Max 30 characters.",
+    "source_text": "Condition",
+    "x-max-length": 30,
+    "x-source-hash": "39b36d38"
+  },
+  "design-studio.weather.condition-is-off": "Het weertype staat uit.",
+  "@design-studio.weather.condition-is-off": {
+    "description": "Shown when a part cannot be seen because a setting leaves it out. Max 80 characters.",
+    "source_text": "The condition is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "2cfb190b"
+  },
+  "design-studio.weather.days": "Dagen in de verwachting",
+  "@design-studio.weather.days": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Days in the forecast",
+    "x-max-length": 30,
+    "x-source-hash": "efec6b8d"
+  },
+  "design-studio.weather.forecast-is-off": "De verwachting staat uit.",
+  "@design-studio.weather.forecast-is-off": {
+    "description": "Shown when a part cannot be seen because a setting leaves it out. Max 80 characters.",
+    "source_text": "The forecast is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "542372eb"
+  },
+  "design-studio.weather.name": "Weer",
+  "@design-studio.weather.name": {
+    "description": "Name of the module, after the title of the studio. Max 20 characters.",
+    "source_text": "Weather",
+    "x-max-length": 20,
+    "x-source-hash": "a0bba638"
+  },
+  "design-studio.weather.night": "Nacht",
+  "@design-studio.weather.night": {
+    "description": "Test value under the preview. Max 30 characters.",
+    "source_text": "Night",
+    "x-max-length": 30,
+    "x-source-hash": "4e9f8db8"
+  },
+  "design-studio.weather.preset-aurora": "Noorderlicht",
+  "@design-studio.weather.preset-aurora": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 18 characters.",
+    "source_text": "Aurora",
+    "x-max-length": 18,
+    "x-source-hash": "e9de098c"
+  },
+  "design-studio.weather.preset-aurora-help": "Trage kleuren achter het weer",
+  "@design-studio.weather.preset-aurora-help": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 60 characters.",
+    "source_text": "Slow colours behind the weather",
+    "x-max-length": 60,
+    "x-source-hash": "9c0b92e0"
+  },
+  "design-studio.weather.preset-blue": "Blauwe kaart",
+  "@design-studio.weather.preset-blue": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 18 characters.",
+    "source_text": "Blue card",
+    "x-max-length": 18,
+    "x-source-hash": "52ef22fe"
+  },
+  "design-studio.weather.preset-blue-help": "Wit op een blauwe kaart",
+  "@design-studio.weather.preset-blue-help": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 60 characters.",
+    "source_text": "White on a blue card",
+    "x-max-length": 60,
+    "x-source-hash": "12db10a6"
+  },
+  "design-studio.weather.preset-classic": "Klassiek",
+  "@design-studio.weather.preset-classic": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 18 characters.",
+    "source_text": "Classic",
+    "x-max-length": 18,
+    "x-source-hash": "ae25d648"
+  },
+  "design-studio.weather.preset-classic-help": "Pictogram, temperatuur en weertype",
+  "@design-studio.weather.preset-classic-help": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 60 characters.",
+    "source_text": "Icon, temperature and condition",
+    "x-max-length": 60,
+    "x-source-hash": "2e5b73d3"
+  },
+  "design-studio.weather.preset-compact": "Compact",
+  "@design-studio.weather.preset-compact": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 18 characters.",
+    "source_text": "Compact",
+    "x-max-length": 18,
+    "x-source-hash": "99452646"
+  },
+  "design-studio.weather.preset-compact-help": "Alleen pictogram en temperatuur",
+  "@design-studio.weather.preset-compact-help": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 60 characters.",
+    "source_text": "Icon and temperature only",
+    "x-max-length": 60,
+    "x-source-hash": "111946df"
+  },
+  "design-studio.weather.preset-days": "Met dagen",
+  "@design-studio.weather.preset-days": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 18 characters.",
+    "source_text": "With days",
+    "x-max-length": 18,
+    "x-source-hash": "612620fb"
+  },
+  "design-studio.weather.preset-days-help": "De komende vijf dagen eronder",
+  "@design-studio.weather.preset-days-help": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 60 characters.",
+    "source_text": "The next five days under it",
+    "x-max-length": 60,
+    "x-source-hash": "336f89a0"
+  },
+  "design-studio.weather.preset-framed": "Omkaderde dagen",
+  "@design-studio.weather.preset-framed": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 18 characters.",
+    "source_text": "Framed days",
+    "x-max-length": 18,
+    "x-source-hash": "47565a09"
+  },
+  "design-studio.weather.preset-framed-help": "Drie dagen in een eigen kader",
+  "@design-studio.weather.preset-framed-help": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 60 characters.",
+    "source_text": "Three days in a frame of their own",
+    "x-max-length": 60,
+    "x-source-hash": "a6ca9c52"
+  },
+  "design-studio.weather.preset-large": "Groot",
+  "@design-studio.weather.preset-large": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 18 characters.",
+    "source_text": "Large",
+    "x-max-length": 18,
+    "x-source-hash": "ab80540d"
+  },
+  "design-studio.weather.preset-large-help": "Een groot pictogram en een groot dun getal",
+  "@design-studio.weather.preset-large-help": {
+    "description": "Name or description of a ready-made weather design in the list of presets. Max 60 characters.",
+    "source_text": "A big icon and a big thin number",
+    "x-max-length": 60,
+    "x-source-hash": "d3a5c4cd"
+  },
+  "design-studio.weather.show-condition": "Weertype tonen",
+  "@design-studio.weather.show-condition": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Show condition",
+    "x-max-length": 30,
+    "x-source-hash": "91a87fa3"
+  },
+  "design-studio.weather.show-forecast": "Verwachting tonen",
+  "@design-studio.weather.show-forecast": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Show forecast",
+    "x-max-length": 30,
+    "x-source-hash": "e9aa6dda"
+  },
+  "design-studio.weather.show-temperature": "Temperatuur tonen",
+  "@design-studio.weather.show-temperature": {
+    "description": "Setting in the design studio. Max 30 characters.",
+    "source_text": "Show temperature",
+    "x-max-length": 30,
+    "x-source-hash": "45ddc2dc"
+  },
+  "design-studio.weather.temperature-is-off": "De temperatuur staat uit.",
+  "@design-studio.weather.temperature-is-off": {
+    "description": "Shown when a part cannot be seen because a setting leaves it out. Max 80 characters.",
+    "source_text": "The temperature is switched off.",
+    "x-max-length": 80,
+    "x-source-hash": "d1c4add9"
+  },
+  "design-studio.weather.what-it-shows": "Wat het toont",
+  "@design-studio.weather.what-it-shows": {
+    "description": "Heading of the settings. Max 40 characters.",
+    "source_text": "What it shows",
+    "x-max-length": 40,
+    "x-source-hash": "8e7ddf93"
   },
   "forum-shot.card-table.column-card": "Kaart",
   "@forum-shot.card-table.column-card": {
@@ -43873,6 +45091,20 @@
     "x-max-length": 25,
     "x-source-hash": "79b6c5ff"
   },
+  "mcu-panel.panel.bar": "Balk",
+  "@mcu-panel.panel.bar": {
+    "description": "Type line in the inspector for a saved bar. Max 15 characters.",
+    "source_text": "Bar",
+    "x-max-length": 15,
+    "x-source-hash": "95d64cac"
+  },
+  "mcu-panel.panel.bars": "Balken",
+  "@mcu-panel.panel.bars": {
+    "description": "Chip in My designs that shows only the saved bars. Max 24 characters.",
+    "source_text": "Bars",
+    "x-max-length": 24,
+    "x-source-hash": "f2c35269"
+  },
   "mcu-panel.panel.button": "Knop",
   "@mcu-panel.panel.button": {
     "description": "Type line in the inspector for a saved button. Max 20 characters.",
@@ -43950,6 +45182,20 @@
     "source_text": "Choose an image",
     "x-max-length": 30,
     "x-source-hash": "ceed9fd5"
+  },
+  "mcu-panel.panel.clock": "Klok",
+  "@mcu-panel.panel.clock": {
+    "description": "Type line in the inspector for a saved clock. Max 15 characters.",
+    "source_text": "Clock",
+    "x-max-length": 15,
+    "x-source-hash": "93ff9273"
+  },
+  "mcu-panel.panel.clocks": "Klokken",
+  "@mcu-panel.panel.clocks": {
+    "description": "Chip in My designs that shows only the saved clocks. Max 24 characters.",
+    "source_text": "Clocks",
+    "x-max-length": 24,
+    "x-source-hash": "ade6b165"
   },
   "mcu-panel.panel.close": "Sluiten",
   "@mcu-panel.panel.close": {
@@ -44350,6 +45596,20 @@
     "x-max-length": 120,
     "x-source-hash": "9f44f4ca"
   },
+  "mcu-panel.panel.forecast": "Voorspelling",
+  "@mcu-panel.panel.forecast": {
+    "description": "Type line in the inspector for a saved weather forecast. Max 15 characters.",
+    "source_text": "Forecast",
+    "x-max-length": 15,
+    "x-source-hash": "75205de8"
+  },
+  "mcu-panel.panel.forecasts": "Voorspellingen",
+  "@mcu-panel.panel.forecasts": {
+    "description": "Chip in My designs that shows only the saved weather forecasts. Max 24 characters.",
+    "source_text": "Forecasts",
+    "x-max-length": 24,
+    "x-source-hash": "075c7457"
+  },
   "mcu-panel.panel.forum-admin-only": "Alleen het standaarddashboard wordt getoond, omdat het tonen van de andere dashboards een beheerdersaccount vraagt.",
   "@mcu-panel.panel.forum-admin-only": {
     "description": "Note for a user who is not an administrator, shown above the list of cards. Max 120 characters.",
@@ -44384,6 +45644,20 @@
     "source_text": "Gauges",
     "x-max-length": 20,
     "x-source-hash": "8f29ebdc"
+  },
+  "mcu-panel.panel.graph": "Grafiek",
+  "@mcu-panel.panel.graph": {
+    "description": "Type line in the inspector for a saved graph. Max 15 characters.",
+    "source_text": "Graph",
+    "x-max-length": 15,
+    "x-source-hash": "32ab018f"
+  },
+  "mcu-panel.panel.graphs": "Grafieken",
+  "@mcu-panel.panel.graphs": {
+    "description": "Chip in My designs that shows only the saved graphs. Max 24 characters.",
+    "source_text": "Graphs",
+    "x-max-length": 24,
+    "x-source-hash": "49df72d3"
   },
   "mcu-panel.panel.home": "Start",
   "@mcu-panel.panel.home": {
@@ -44789,6 +46063,13 @@
     "x-max-length": 24,
     "x-source-hash": "cd620440"
   },
+  "mcu-panel.panel.new-bar": "Nieuwe balk",
+  "@mcu-panel.panel.new-bar": {
+    "description": "Button in My designs and on the Home view: opens the Design studio on an empty bar. Max 24 characters.",
+    "source_text": "New bar",
+    "x-max-length": 24,
+    "x-source-hash": "9c4e7adc"
+  },
   "mcu-panel.panel.new-button": "Nieuwe knop",
   "@mcu-panel.panel.new-button": {
     "description": "Button in My designs, and quick-create button on the Home view: opens the Design studio on an empty button. Max 24 characters.",
@@ -44796,12 +46077,33 @@
     "x-max-length": 24,
     "x-source-hash": "c499cbe3"
   },
+  "mcu-panel.panel.new-clock": "Nieuwe klok",
+  "@mcu-panel.panel.new-clock": {
+    "description": "Button in My designs and on the Home view: opens the Design studio on an empty clock. Max 24 characters.",
+    "source_text": "New clock",
+    "x-max-length": 24,
+    "x-source-hash": "f4188a1f"
+  },
+  "mcu-panel.panel.new-forecast": "Nieuwe voorspelling",
+  "@mcu-panel.panel.new-forecast": {
+    "description": "Button in My designs and on the Home view: opens the Design studio on an empty weather forecast. Max 24 characters.",
+    "source_text": "New forecast",
+    "x-max-length": 24,
+    "x-source-hash": "20a2bdd4"
+  },
   "mcu-panel.panel.new-gauge": "Nieuwe meter",
   "@mcu-panel.panel.new-gauge": {
     "description": "Button in My designs, and quick-create button on the Home view: opens the Design studio on an empty gauge. Max 24 characters.",
     "source_text": "New gauge",
     "x-max-length": 24,
     "x-source-hash": "c8f11dbe"
+  },
+  "mcu-panel.panel.new-graph": "Nieuwe grafiek",
+  "@mcu-panel.panel.new-graph": {
+    "description": "Button in My designs and on the Home view: opens the Design studio on an empty graph. Max 24 characters.",
+    "source_text": "New graph",
+    "x-max-length": 24,
+    "x-source-hash": "7ed8c091"
   },
   "mcu-panel.panel.new-icon": "Nieuw pictogram",
   "@mcu-panel.panel.new-icon": {
@@ -44816,6 +46118,13 @@
     "source_text": "New image",
     "x-max-length": 24,
     "x-source-hash": "1699c319"
+  },
+  "mcu-panel.panel.new-separator": "Nieuwe scheidingslijn",
+  "@mcu-panel.panel.new-separator": {
+    "description": "Button in My designs and on the Home view: opens the Design studio on an empty separator line. Max 24 characters.",
+    "source_text": "New separator",
+    "x-max-length": 24,
+    "x-source-hash": "abe62951"
   },
   "mcu-panel.panel.new-shape": "Nieuwe vorm",
   "@mcu-panel.panel.new-shape": {
@@ -44851,6 +46160,13 @@
     "source_text": "New theme",
     "x-max-length": 24,
     "x-source-hash": "56ce19dd"
+  },
+  "mcu-panel.panel.new-weather": "Nieuw weerontwerp",
+  "@mcu-panel.panel.new-weather": {
+    "description": "Button in My designs and on the Home view: opens the Design studio on an empty weather module. Max 24 characters.",
+    "source_text": "New weather design",
+    "x-max-length": 24,
+    "x-source-hash": "e165174b"
   },
   "mcu-panel.panel.no-animations-match-search": "Geen animaties komen overeen met je zoekopdracht.",
   "@mcu-panel.panel.no-animations-match-search": {
@@ -45233,6 +46549,20 @@
     "source_text": "Selected",
     "x-max-length": 20,
     "x-source-hash": "57fd7a0c"
+  },
+  "mcu-panel.panel.separator": "Scheidingslijn",
+  "@mcu-panel.panel.separator": {
+    "description": "Type line in the inspector for a saved separator line. Max 15 characters.",
+    "source_text": "Separator",
+    "x-max-length": 15,
+    "x-source-hash": "be237eda"
+  },
+  "mcu-panel.panel.separators": "Scheidingslijnen",
+  "@mcu-panel.panel.separators": {
+    "description": "Chip in My designs that shows only the saved separator lines. Max 24 characters.",
+    "source_text": "Separators",
+    "x-max-length": 24,
+    "x-source-hash": "194465bc"
   },
   "mcu-panel.panel.shape": "Vorm",
   "@mcu-panel.panel.shape": {
@@ -45636,6 +46966,13 @@
     "source_text": "View YAML",
     "x-max-length": 15,
     "x-source-hash": "aaaafeac"
+  },
+  "mcu-panel.panel.weather": "Weer",
+  "@mcu-panel.panel.weather": {
+    "description": "Chip in My designs for the saved weather designs, and the type line of one in the inspector. Max 15 characters.",
+    "source_text": "Weather",
+    "x-max-length": 15,
+    "x-source-hash": "a0bba638"
   },
   "mcu-panel.panel.yaml": "YAML",
   "@mcu-panel.panel.yaml": {
@@ -59626,12 +60963,12 @@
     "x-max-length": 100,
     "x-source-hash": "87a77461"
   },
-  "transfer.design.module-is-not-known": "Een ontwerp moet voor een knop of een meter zijn.",
+  "transfer.design.module-is-not-known": "Een ontwerp moet aangeven voor welke module het is.",
   "@transfer.design.module-is-not-known": {
     "description": "Import error: a design entry does not say which kind of module it is for, or names another one. Max 80 characters.",
-    "source_text": "A design must be for a button or a gauge.",
+    "source_text": "A design must say which module it is for.",
     "x-max-length": 80,
-    "x-source-hash": "8b4af7a9"
+    "x-source-hash": "4021c8da"
   },
   "transfer.design.no-usable-settings": "Het ontwerp heeft geen bruikbare instellingen.",
   "@transfer.design.no-usable-settings": {
@@ -59675,12 +61012,12 @@
     "x-max-length": 70,
     "x-source-hash": "51852ea0"
   },
-  "transfer.envelope.design-files-are-imported-in-magic-card": "Ontwerpen van knoppen en meters importeer je in Magic Card Utils > Bibliotheek.",
+  "transfer.envelope.design-files-are-imported-in-magic-card": "Ontwerpen van modules importeer je in Magic Card Utils > Bibliotheek.",
   "@transfer.envelope.design-files-are-imported-in-magic-card": {
-    "description": "Hint in the import report when a file with saved designs of buttons or gauges is opened in the wrong place. It tells the user where such files are imported. Max 95 characters.",
-    "source_text": "Button and gauge designs are imported in Magic Card Utils > Library.",
+    "description": "Hint in the import report when a file with saved module designs is opened in the wrong place. It tells the user where such files are imported. Max 95 characters.",
+    "source_text": "Module designs are imported in Magic Card Utils > Library.",
     "x-max-length": 95,
-    "x-source-hash": "fadbf1ff"
+    "x-source-hash": "73b55f08"
   },
   "transfer.envelope.icon-files-are-imported-in-the-card": "Pictogrambestanden importeer je in de kaarteditor (Mijn pictogrammen) of in de SVG-editor.",
   "@transfer.envelope.icon-files-are-imported-in-the-card": {
