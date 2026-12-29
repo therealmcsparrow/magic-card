@@ -1,12 +1,13 @@
 import { css, html, nothing, type ReactiveController, type ReactiveControllerHost, type TemplateResult } from 'lit';
-import { LAYER_BOX, LAYER_LIMITS, PART_LIMITS, PART_NAMES, type OwnLayer, type PartLook, type PartName, type PartsModule, type LookCondition } from '../../contracts/parts';
-import { ARCS } from '../../modules/controls/gauge-arc';
+import { LAYER_BOX, LAYER_LIMITS, PART_LIMITS, PART_NAMES, type OwnLayer, type PartLook, type PartName, type PartsModule, type LookCondition, partSettings, type LookRule } from '../../contracts/parts';
+import { gaugeLayout } from '../../modules/controls/gauge-arc';
 import { SLIDER_LOOK_DEFAULTS } from '../../contracts/slider-look.defaults';
 import { BOXES } from '../../parts';
 import { shown } from '../../parts/layers';
 import { minBox } from '../../parts/size';
 import { PART_TARGETS } from '../../parts/style';
 import { MODULE_PARTS } from '../../parts/targets';
+import { skewed } from '../../parts/shape';
 import { layerValues, partValues } from '../../parts/values';
 import type { CardModule, GaugeModuleConfig, HomeAssistant, SliderModuleConfig } from '../../types';
 import { t } from '../i18n';
@@ -23,7 +24,7 @@ export type PartTarget = ({ kind: 'part'; name: PartName } | { kind: 'layer'; id
 
 /** Settings of the slider itself: its track is clipped to a box that these shape. */
 type TrackPatch = { track_thickness?: number; track_radius?: number };
-export type PartPatch = Partial<Pick<PartLook, 'x' | 'y' | 'scale' | 'rotate' | 'radius' | 'border_width'>> & Partial<Pick<OwnLayer, 'w' | 'h'>> & TrackPatch;
+export type PartPatch = Partial<Pick<PartLook, 'x' | 'y' | 'w' | 'h' | 'scale' | 'rotate' | 'radius' | 'border_width'>> & Partial<Pick<OwnLayer, 'w' | 'h'>> & TrackPatch;
 
 /** detail of `mc-part-select`; no target: nothing is selected. */
 export interface PartSelect {
@@ -49,6 +50,9 @@ const keyOf = (target: PartTarget | undefined): string => (!target ? '' : target
 /** A setting that says what a part or layer does anyway is left out. */
 const STANDARD: Record<string, number> = { x: 0, y: 0, scale: 1, rotate: 0 };
 
+/** The rules with a patch over the look of one of them: in a rule a standard value counts, it undoes the base. */
+const ruledBy = <T extends object>(rules: LookRule<T>[], index: number, patch: PartPatch): LookRule<T>[] => rules.map((r, i) => (i === index ? { ...r, look: { ...r.look, ...patch } } : r));
+
 /** What an edit changes in the settings of a module: `parts` or `layers`, undefined when none is left, or the thickness or corners of a slider's track. */
 export function applyPartEdit(
   config: { parts?: Partial<Record<PartName, PartLook>>; layers?: OwnLayer[] },
@@ -60,20 +64,30 @@ export function applyPartEdit(
     return {
       layers: config.layers?.map((layer, i) => {
         if (layerKey(layer, i) !== target.id) return layer;
+        if (target.rule !== undefined && layer.looks?.[target.rule]) return { ...layer, looks: ruledBy(layer.looks, target.rule, patch) };
         const next = { ...layer, ...patch } as OwnLayer;
         if (next.rotate === 0) delete next.rotate;
         return next;
       }),
     };
   }
-  const look = { ...config.parts?.[target.name], ...patch } as Record<string, unknown>;
-  for (const [key, standard] of Object.entries(STANDARD)) if (key in patch && look[key] === standard) delete look[key];
+  const own = config.parts?.[target.name];
+  if (target.rule !== undefined && own?.looks?.[target.rule]) {
+    return { parts: { ...config.parts, [target.name]: { ...own, looks: ruledBy(own.looks, target.rule, patch) } } };
+  }
+  const look = { ...own, ...patch } as Record<string, unknown>;
+  for (const [key, standard] of Object.entries({ ...STANDARD, w: 100, h: 100 })) if (key in patch && look[key] === standard) delete look[key];
   const parts: Record<string, unknown> = { ...config.parts, [target.name]: look };
   if (!Object.keys(look).length) delete parts[target.name];
   return { parts: Object.keys(parts).length ? (parts as Partial<Record<PartName, PartLook>>) : undefined };
 }
 
 const PART_LABELS: Record<PartName, () => string> = {
+  face: () => t('design-studio.selection.part-face'),
+  marks: () => t('design-studio.selection.part-marks'),
+  hour: () => t('design-studio.selection.part-hour'),
+  minute: () => t('design-studio.selection.part-minute'),
+  second: () => t('design-studio.selection.part-second'),
   icon: () => t('design-studio.selection.part-icon'),
   label: () => t('design-studio.selection.part-label'),
   state: () => t('design-studio.selection.part-state'),
@@ -105,11 +119,6 @@ const PART_LABELS: Record<PartName, () => string> = {
   rain: () => t('design-studio.selection.part-rain'),
   wind: () => t('design-studio.selection.part-wind'),
   range: () => t('design-studio.selection.part-range'),
-  face: () => t('design-studio.selection.part-face'),
-  marks: () => t('design-studio.selection.part-marks'),
-  hour: () => t('design-studio.selection.part-hour'),
-  minute: () => t('design-studio.selection.part-minute'),
-  second: () => t('design-studio.selection.part-second'),
 };
 const LAYER_LABELS: Record<OwnLayer['kind'], () => string> = {
   text: () => t('design-studio.selection.layer-text'),
@@ -159,9 +168,14 @@ interface Item {
   /** x, y, rotate and scale of a part; x, y, w, h and rotate of a layer, with their standards. */
   now: Required<Pick<PartPatch, 'x' | 'y' | 'rotate'>> & PartPatch;
   grips: Grip[];
+  /** The width and height can be dragged one at a time. */
+  sides?: boolean;
+  /** The slant of the frame, in degrees. */
+  skew?: Point;
 }
 
-type Mode = 'move' | 'turn' | Grip['mode'] | Corner;
+type Side = 'e' | 's';
+type Mode = 'move' | 'turn' | Grip['mode'] | Corner | Side;
 
 interface SelectionHost extends ReactiveControllerHost, HTMLElement {
   edit: boolean;
@@ -319,8 +333,9 @@ export class PartSelection implements ReactiveController {
     const stateObj = hass?.states[module.entity as string];
     const front: Item[] = [];
     const behind: Item[] = [];
-    this._drawnLayers().forEach((layer, i) => {
-      const { x = LAYER_BOX.x, y = LAYER_BOX.y, w = LAYER_BOX.w, h = LAYER_BOX.h, rotate = 0 } = layer;
+    this._drawnLayers().forEach((drawn, i) => {
+      const layer = this._ruled(drawn, { kind: 'layer', id: layerKey(drawn, i) });
+      const { skew_x = 0, skew_y = 0, x = LAYER_BOX.x, y = LAYER_BOX.y, w = LAYER_BOX.w, h = LAYER_BOX.h, rotate = 0 } = layer;
       const rect = rectOf({ left: box.left + (x / 100) * box.width, top: box.top + (y / 100) * box.height, width: (w / 100) * box.width, height: (h / 100) * box.height }, rotate);
       const id = layerKey(layer, i);
       const free = !layer.locked && !layer.hidden;
@@ -334,9 +349,18 @@ export class PartSelection implements ReactiveController {
         editable: free,
         now: { x, y, w, h, rotate },
         grips: [],
+        sides: free,
+        skew: slant(skew_x, skew_y),
       });
     });
     return { front, behind };
+  }
+
+  /** The settings as a rule that is edited changes them, which is what the preview shows. */
+  private _ruled<T extends { looks?: LookRule<object>[] }>(look: T, target: PartTarget): T {
+    const selected = this._host.selected;
+    const rule = selected?.rule !== undefined && keyOf(selected) === keyOf(target) ? look.looks?.[selected.rule] : undefined;
+    return rule ? { ...look, ...rule.look } : look;
   }
 
   private _drawnLayers(): OwnLayer[] {
@@ -360,8 +384,10 @@ export class PartSelection implements ReactiveController {
         elements = elements.filter((el) => one.contains(el) || !repeats.some((other) => other.contains(el)));
       }
       if (!elements.length) continue;
-      const look: PartLook = looks[name] ?? {};
-      const { x = 0, y = 0, scale = 1, rotate = 0 } = look;
+      const look: PartLook = this._ruled(looks[name] ?? {}, { kind: 'part', name });
+      const { x = 0, y = 0, scale = 1, rotate = 0, w = 100, h = 100, skew_x = 0, skew_y = 0 } = look;
+      const sx = (scale * w) / 100;
+      const sy = (scale * h) / 100;
       const kind = targets[0].kind;
       const placed = kind === 'dial' || kind === 'text' ? this._inDrawing(kind, elements, boxElement as SVGSVGElement, look, local) : undefined;
       let rect = placed?.rect;
@@ -371,15 +397,29 @@ export class PartSelection implements ReactiveController {
         let bounds = unionBounds(drawn);
         if (!bounds) continue;
         // the fill of a plain slider is as long as its track and clipped by it
-        if (kind === 'surface' && look.x === undefined && look.y === undefined && look.scale === undefined && look.rotate === undefined) bounds = clip(bounds, box);
+        if (kind === 'surface' && look.x === undefined && look.y === undefined && look.scale === undefined && look.rotate === undefined && look.w === undefined && look.h === undefined && !skewed(look)) bounds = clip(bounds, box);
         // a line of a pixel cannot be picked
         rect = rectOf(MODULE_PARTS[type].min ? minBox(bounds, 12) : bounds);
         const [one] = elements as HTMLElement[];
         // the box around a turned element is larger than the element itself
-        if (rotate && elements.length === 1 && one.offsetWidth) rect = { ...rect, w: one.offsetWidth * scale, h: one.offsetHeight * scale, rotate };
+        if ((rotate || skewed(look)) && elements.length === 1 && one.offsetWidth) rect = { ...rect, w: one.offsetWidth * sx, h: one.offsetHeight * sy, rotate };
       }
       pivot ??= name === 'ticks' && type === 'slider' ? { x: box.left + box.width * (0.5 + x / 100), y: box.top + box.height * (0.5 + y / 100) } : { x: rect.cx, y: rect.cy };
-      items.push({ key: `part:${name}`, target: { kind: 'part', name }, rect, pivot, pickable: !look.hidden, editable: !look.hidden && name !== 'background', now: { x, y, scale, rotate }, grips: name === 'background' ? [] : this._partGrips(name, kind, look, elements[0]) });
+      const editable = !look.hidden && name !== 'background';
+      const sized = editable && partSettings(type, name).includes('w');
+      items.push({
+        key: `part:${name}`,
+        target: { kind: 'part', name },
+        rect,
+        pivot,
+        pickable: !look.hidden,
+        editable,
+        now: { x, y, scale, rotate, w, h },
+        grips: name === 'background' ? [] : this._partGrips(name, kind, look, elements[0]),
+        sides: sized,
+        // the size is a CSS scale outside the slant, which changes the angles that are seen
+        skew: slant(skew_x, skew_y, sx / sy),
+      });
     }
     return items;
   }
@@ -410,8 +450,7 @@ export class PartSelection implements ReactiveController {
 
   /** A part of the gauge's drawing, from its own measures: exact also when it is turned. */
   private _inDrawing(kind: 'dial' | 'text', elements: Element[], svg: SVGSVGElement, look: PartLook, local: (r: Bounds) => Bounds): { rect?: Rect; pivot?: Point } {
-    const style = (this._source.module() as unknown as GaugeModuleConfig).gauge_style;
-    const arc = ARCS[style && ARCS[style] ? style : 'half'];
+    const arc = gaugeLayout(this._source.module() as unknown as GaugeModuleConfig).arc;
     const height = Number(svg.getAttribute('viewBox')?.split(/\s+/)[3]) || 100;
     const drawing = local(svg.getBoundingClientRect());
     const unit = Math.min(drawing.width / 100, drawing.height / height);
@@ -431,11 +470,13 @@ export class PartSelection implements ReactiveController {
     const middle = { x: union.left + union.width / 2, y: union.top + union.height / 2 };
     const about = kind === 'dial' ? dial : middle;
     const scale = look.scale ?? 1;
-    const grown = { x: about.x + (middle.x - about.x) * scale, y: about.y + (middle.y - about.y) * scale };
+    const wide = (scale * (look.w ?? 100)) / 100;
+    const high = (scale * (look.h ?? 100)) / 100;
+    const grown = { x: about.x + (middle.x - about.x) * wide, y: about.y + (middle.y - about.y) * high };
     const at = rotatePoint(grown, look.rotate ?? 0, about);
     const centre = toSlot({ x: at.x + shift.x, y: at.y + shift.y });
     return {
-      rect: { cx: centre.x, cy: centre.y, w: union.width * scale * unit, h: union.height * scale * unit, rotate: look.rotate ?? 0 },
+      rect: { cx: centre.x, cy: centre.y, w: union.width * wide * unit, h: union.height * high * unit, rotate: look.rotate ?? 0 },
       pivot: toSlot({ x: about.x + shift.x, y: about.y + shift.y }),
     };
   }
@@ -603,9 +644,10 @@ export class PartSelection implements ReactiveController {
       }
       return this._moved(item, (d.x / box.width) * 100, (d.y / box.height) * 100);
     }
+    if (mode === 'e' || mode === 's') return this._stretched(item, mode, box, rotatePoint(d, -item.rect.rotate));
     if (item.target.kind === 'part') return { scale: limited((item.now.scale ?? 1) * scaleFactor(item.pivot, from, to), PART_LIMITS.scale, 2) };
-    // the sides of a turned layer are not parallel to the guides
-    if (!e.altKey && !item.rect.rotate) {
+    // the sides of a turned or slanted layer are not parallel to the guides
+    if (!e.altKey && !item.rect.rotate && !item.skew) {
       const corner = cornerOf(item.rect, mode as Corner);
       const s = snapPoint({ x: corner.x + d.x, y: corner.y + d.y }, targets, SNAP);
       d.x += s.dx;
@@ -632,6 +674,15 @@ export class PartSelection implements ReactiveController {
     };
   }
 
+  /** One side moved by `d` px along the part's own axes: a part grows about its middle, a layer keeps its left and top. */
+  private _stretched(item: Item, side: Side, box: Bounds, d: Point): PartPatch {
+    const along = side === 'e' ? { x: d.x, y: 0 } : { x: 0, y: d.y };
+    if (item.target.kind === 'layer') return this._sized(item, 'se', box, rotatePoint(along, item.rect.rotate));
+    const key = side === 'e' ? 'w' : 'h';
+    const size = side === 'e' ? item.rect.w : item.rect.h;
+    return { [key]: limited(item.now[key]! * (1 + (2 * (along.x || along.y)) / size), PART_LIMITS[key], 0) };
+  }
+
   private _key(e: KeyboardEvent, mode: Mode): void {
     const arrow = ARROWS[e.key];
     const item = this._current;
@@ -648,7 +699,13 @@ export class PartSelection implements ReactiveController {
     if (grip) patch = { [grip.key]: limited(grip.now + more * steps, grip.limits, 0) };
     else if (mode === 'move') patch = this._moved(item, ax * steps, ay * steps);
     else if (mode === 'turn') patch = { rotate: Math.round(wrapDegrees(item.now.rotate + more * (e.shiftKey ? TURN_STEP : 1))) };
-    else if (item.target.kind === 'part') patch = { scale: limited((item.now.scale ?? 1) + more * steps * SCALE_STEP, PART_LIMITS.scale, 2) };
+    else if ((mode === 'e' || mode === 's') && item.target.kind === 'part') {
+      const key = mode === 'e' ? 'w' : 'h';
+      patch = { [key]: limited(item.now[key]! + more * steps, PART_LIMITS[key], 0) };
+    } else if (mode === 'e' || mode === 's') {
+      const d = mode === 'e' ? { x: (more * steps * box.width) / 100, y: 0 } : { x: 0, y: (more * steps * box.height) / 100 };
+      patch = this._stretched(item, mode, box, d);
+    } else if (item.target.kind === 'part') patch = { scale: limited((item.now.scale ?? 1) + more * steps * SCALE_STEP, PART_LIMITS.scale, 2) };
     else patch = this._sized(item, mode as Corner, box, rotatePoint({ x: (ax * steps * box.width) / 100, y: (ay * steps * box.height) / 100 }, item.rect.rotate));
     if (Object.entries(patch).some(([k, v]) => (grip ? grip.now : item.now[k as keyof PartPatch]) !== v)) this._send(item.target, patch, true);
   }
@@ -669,6 +726,28 @@ export class PartSelection implements ReactiveController {
       aria-valuetext=${size}
       @pointerdown=${(e: PointerEvent) => this._handle(e, corner)}
       @keydown=${(e: KeyboardEvent) => this._key(e, corner)}
+    ></div>`;
+  }
+
+  private _side(item: Item, side: Side, name: string): TemplateResult {
+    const key = side === 'e' ? 'w' : 'h';
+    const limits = item.target.kind === 'part' ? PART_LIMITS[key] : LAYER_LIMITS[key];
+    const now = roundTo(item.now[key]!, 1);
+    const label = side === 'e' ? t('design-studio.selection.widen', { name }) : t('design-studio.selection.heighten', { name });
+    return html`<div
+      class="sel-handle sel-side"
+      data-side=${side}
+      role="slider"
+      tabindex="0"
+      title=${label}
+      aria-label=${label}
+      aria-orientation=${side === 's' ? 'vertical' : 'horizontal'}
+      aria-valuemin=${limits[0]}
+      aria-valuemax=${limits[1]}
+      aria-valuenow=${now}
+      aria-valuetext=${`${now}%`}
+      @pointerdown=${(e: PointerEvent) => this._handle(e, side)}
+      @keydown=${(e: KeyboardEvent) => this._key(e, side)}
     ></div>`;
   }
 
@@ -696,18 +775,21 @@ export class PartSelection implements ReactiveController {
     const width = Math.max(w, FRAME);
     const height = Math.max(h, FRAME);
     const name = targetName(item.target, this._drawnLayers());
+    const { skew } = item;
+    // the frame slants with the part; its handles are turned back so they keep their shape
+    const slanted = skew ? ` skew(${skew.x}deg, ${skew.y}deg)` : '';
     return html`<div
       class="sel-frame${item.editable ? '' : ' sel-fixed'}"
       data-target=${item.key}
       role=${item.editable ? 'button' : 'img'}
       tabindex="0"
       aria-label=${item.editable ? t('design-studio.selection.move', { name }) : name}
-      style="left: ${cx - width / 2}px; top: ${cy - height / 2}px; width: ${width}px; height: ${height}px; transform: rotate(${rotate}deg);"
+      style="left: ${cx - width / 2}px; top: ${cy - height / 2}px; width: ${width}px; height: ${height}px; transform: rotate(${rotate}deg)${slanted};${skew ? ` --sel-unskew: ${unskew(skew)};` : ''}"
       @pointerdown=${this._down}
       @keydown=${(e: KeyboardEvent) => this._key(e, 'move')}
     >
       ${item.editable
-        ? html`${(['nw', 'ne', 'se', 'sw'] as const).map((c) => this._corner(item, c, name))}${item.grips.map((g) => this._grip(item, g, name))}<div
+        ? html`${item.sides ? (['e', 's'] as const).map((side) => this._side(item, side, name)) : nothing}${(['nw', 'ne', 'se', 'sw'] as const).map((c) => this._corner(item, c, name))}${item.grips.map((g) => this._grip(item, g, name))}<div
               class="sel-handle sel-turn"
               role="slider"
               tabindex="0"
@@ -734,6 +816,21 @@ export class PartSelection implements ReactiveController {
       ${item ? this._frame(item) : nothing}
     </div>`;
   }
+}
+
+const tan = (deg: number): number => Math.tan((deg * Math.PI) / 180);
+const atan = (n: number): number => roundTo((Math.atan(n) * 180) / Math.PI, 2);
+
+/** The slant a frame can show; none when it would fold the frame to a line. `ratio`: how much wider than high the part is scaled. */
+function slant(x: number, y: number, ratio = 1): Point | undefined {
+  const p = tan(x) * ratio;
+  const q = tan(y) / ratio;
+  return (x || y) && Math.abs(1 - p * q) >= 0.2 ? { x: atan(p), y: atan(q) } : undefined;
+}
+
+function unskew({ x, y }: Point): string {
+  const det = 1 - tan(x) * tan(y);
+  return `matrix(${[1 / det, -tan(y) / det, -tan(x) / det, 1 / det, 0, 0].map((n) => roundTo(n, 4)).join(', ')})`;
 }
 
 /** The corner radius an element has of itself, in px; a round end counts as half its height. */
@@ -799,6 +896,28 @@ export const selectionStyles = css`
     block-size: 12px;
     background: var(--card-background-color);
     border: 2px solid var(--primary-text-color);
+  }
+  .sel-handle {
+    transform: var(--sel-unskew, none);
+  }
+  .sel-side[data-side='e'] {
+    left: 100% /* physical */;
+    top: 50%;
+    cursor: ew-resize;
+  }
+  .sel-side[data-side='s'] {
+    left: 50% /* physical */;
+    top: 100%;
+    cursor: ns-resize;
+  }
+  .sel-side::before {
+    border-radius: 2px;
+    inline-size: 8px;
+    block-size: 16px;
+  }
+  .sel-side[data-side='s']::before {
+    inline-size: 16px;
+    block-size: 8px;
   }
   .sel-handle:focus-visible {
     outline: 2px solid var(--primary-color);

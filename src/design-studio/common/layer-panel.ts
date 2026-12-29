@@ -104,7 +104,7 @@ export function moveLayer(layers: readonly OwnLayer[], id: string, up: boolean):
 /** A layer with a patch over it; an empty value, a switch that is off and no turn remove the setting. */
 export function patched(layer: OwnLayer, patch: LayerPatch): OwnLayer {
   const next = { ...layer, ...patch } as Record<string, unknown>;
-  for (const [k, v] of Object.entries(patch)) if (v === undefined || v === '' || v === false || (k === 'rotate' && v === 0)) delete next[k];
+  for (const [k, v] of Object.entries(patch)) if (v === undefined || v === '' || v === false || (v === 0 && (k === 'rotate' || k === 'skew_x' || k === 'skew_y'))) delete next[k];
   return next as unknown as OwnLayer;
 }
 

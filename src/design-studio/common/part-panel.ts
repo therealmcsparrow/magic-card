@@ -208,7 +208,9 @@ export class PartPanel {
     const dragged = !!this._draft;
     this._draft = undefined;
     if (!patch) return this.host.update();
-    const change = applyPartEdit(this.host.config as Config, target, patch) as Bag;
+    // while a rule is edited, a drag changes its look
+    const ruled = this._selected && keyOf(this._selected) === keyOf(target) ? { ...target, rule: this._rule } : target;
+    const change = applyPartEdit(this.host.config as Config, ruled, patch) as Bag;
     if (!done) this._draft = change;
     else {
       // a drag is one step of its own; key presses on one setting count as one
