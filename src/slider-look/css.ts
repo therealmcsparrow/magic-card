@@ -111,10 +111,14 @@ export const SLIDER_RANGES_CSS = `
 // The animation layers, only on the page of a slider that has them. The clip of the fill layer is the one of .mc-sl-f. With
 // segments a mask (--sl-cut) leaves the gaps free, and --sl-o moves the clip to where the fill of the segments ends (segmentCut
 // and segmentShift in animations.ts). Colour cycle turns the hue, which the white or black of the fill layer does not have, so
-// it gets a red there.
+// it gets a red there. Fireworks burst in three places: a single one in the middle hides behind the fill.
 export const SLIDER_FX_CSS = `
 .mc-sl-box .mc-sl-fx,.mc-sl-fx>.mc-anim-fx{position:absolute;top:0;right:0;bottom:0;left:0}
 .mc-sl-fx{border-radius:var(--sl-r);pointer-events:none}
+.mc-sl-fx [data-fx=fireworks]>:nth-child(3n+1){left:20%}
+.mc-sl-fx [data-fx=fireworks]>:nth-child(3n){left:80%}
+.mc-tile-slider--vertical .mc-sl-fx [data-fx=fireworks]>:nth-child(3n+1){left:50%;top:20%}
+.mc-tile-slider--vertical .mc-sl-fx [data-fx=fireworks]>:nth-child(3n){left:50%;top:80%}
 .mc-sl-fx--f{--mca-color-cycle-bg-c:#f44;clip-path:inset(0 calc((1 - var(--v)) * 100% + var(--sl-o,0px)) 0 0 round var(--sl-r));transition:clip-path 180ms ease-in-out}
 .mc-tile-slider--vertical .mc-sl-fx--f{clip-path:inset(calc((1 - var(--v)) * 100% + var(--sl-o,0px)) 0 0 0 round var(--sl-r))}
 .mc-tile-slider.mc-dragging .mc-sl-fx--f,.mc-sl--segmented .mc-sl-fx--f{transition:none}

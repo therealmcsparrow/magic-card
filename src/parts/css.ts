@@ -73,6 +73,14 @@ export const partsStyles = css`
     --mca-smoke-c: var(--p);
     --mca-clouds-drift-c: var(--p);
     --mca-water-ripple-c: var(--p);
+    --mca-fireworks-c: var(--p);
+  }
+  /* three bursts along a bar: a single one in the middle hides behind the fill */
+  .mc-bar .mc-anim-fx[data-fx='fireworks'] > :nth-child(3n + 1) {
+    left: 20%;
+  }
+  .mc-bar .mc-anim-fx[data-fx='fireworks'] > :nth-child(3n) {
+    left: 80%;
   }
   :is(.mc-button-inner, .mc-clock, .mc-weather, .mc-forecast) > .mc-parts-fx > .mc-parts-bg,
   .mc-parts-bg[data-mc-area] > .mc-parts-bg {
@@ -174,7 +182,7 @@ export const partsStyles = css`
   }
   @keyframes mc-parts-pulse {
     50% {
-      transform: scale(1.15);
+      transform: scale(var(--mc-pulse, 1.15));
     }
   }
   @keyframes mc-parts-spin {

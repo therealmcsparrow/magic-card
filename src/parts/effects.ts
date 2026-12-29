@@ -53,6 +53,8 @@ function background(e: PartEffect, r: Reading): TemplateResult | undefined {
   );
 }
 
+/** Parts at the edge of a control that cuts off what grows over it: these pulse inwards. */
+const CUT_OFF = /^(slider|bar|light):(track|fill|brightness|brightness_fill|temperature)$/;
 const MOVE_EASING: Record<string, string> = { spin: 'linear', blink: 'steps(1,end)' };
 
 /** The effects of all parts that play now; undefined when no part has any. */
@@ -82,7 +84,7 @@ export function partEffects(
         const sels = (PART_TARGETS[type][name] ?? []).filter((t) => t.kind !== 'carrier').map((t) => `${at} ${t.sel}`).join(',');
         // added to the transform the element has; its own place, size and turn are other properties
         const held = skewed(look) ? `${SKEW_ANIMATION},` : '';
-        css += `${REDUCED}{${sels}{animation:${held}mc-parts-${e.type} ${seconds}s ${MOVE_EASING[e.type] ?? 'ease-in-out'} infinite!important;animation-composition:${held ? 'add,add' : 'add'}!important}}`;
+        css += `${REDUCED}{${sels}{${e.type === 'pulse' && CUT_OFF.test(`${type}:${name}`) ? '--mc-pulse:.88;' : ''}animation:${held}mc-parts-${e.type} ${seconds}s ${MOVE_EASING[e.type] ?? 'ease-in-out'} infinite!important;animation-composition:${held ? 'add,add' : 'add'}!important}}`;
       } else if ((FILL_EFFECTS as readonly string[]).includes(e.type)) {
         const colour = paintOf(e.color, r.stateObj);
         fills.push({ type: e.type, style: `${colour ? `--c:${colour};` : ''}${e.duration ? `animation-duration:${seconds}s` : ''}` });
