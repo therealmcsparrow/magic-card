@@ -1,6 +1,7 @@
-import { css, html, nothing, type TemplateResult } from 'lit';
+import { css, html, nothing, unsafeCSS, type TemplateResult } from 'lit';
 import type { BarModuleConfig, HomeAssistant } from '../types';
 import { rangeColor } from '../utils/color-ranges';
+import { barRound, barRoundCss, type RangeStop } from './bar-round';
 
 // A bar with options of its own (`bar_options`): segments, value place, scale, zero line and range style.
 
@@ -23,22 +24,24 @@ const isRtl = (hass: HomeAssistant | undefined): boolean => {
   return !!h?.translationMetadata?.translations?.[h.language ?? '']?.isRTL || document.documentElement.dir === 'rtl';
 };
 
-/** The colour ranges as one gradient over the whole scale. */
-function rangeGradient(c: BarModuleConfig, d: BarDrawing, to: string, blend: boolean): string {
+/** The colour ranges over the whole scale: one stretch each, or one stop each when blended. */
+function rangeStops(c: BarModuleConfig, d: BarDrawing, blend: boolean): RangeStop[] {
   const pct = (v: number): number => round(clamp(((v - d.min) / (d.max - d.min)) * 100, 0, 100, 0));
   const ranges = (c.severity ?? []).filter((r) => r && typeof r.color === 'string' && r.color && Number.isFinite(Number(r.from)));
-  if (!ranges.length) return '';
-  if (blend) {
-    const stops = [...ranges].sort((a, b) => Number(a.from) - Number(b.from)).map((r) => `${r.color} ${pct(Number(r.from))}%`);
-    return `linear-gradient(${to},${stops.length > 1 ? stops.join(',') : `${stops[0]},${stops[0]}`})`;
-  }
+  if (!ranges.length) return [];
+  if (blend) return [...ranges].sort((a, b) => Number(a.from) - Number(b.from)).map((r) => [r.color, pct(Number(r.from))]);
   const at = [...new Set([0, 100, ...ranges.flatMap((r) => [r.from, r.to].filter((v) => v !== undefined && v !== null).map((v) => pct(Number(v))))])].sort((a, b) => a - b);
-  const stops = at.slice(1).map((end, i) => {
+  return at.slice(1).map((end, i) => {
     const start = at[i];
     const mid = d.min + ((start + end) / 200) * (d.max - d.min);
-    return `${rangeColor(mid, ranges) || c.bar_color || 'var(--primary-color, #03a9f4)'} ${start}% ${end}%`;
+    return [rangeColor(mid, ranges) || c.bar_color || 'var(--primary-color, #03a9f4)', start, end];
   });
-  return `linear-gradient(${to},${stops.join(',')})`;
+}
+
+/** Those stops as one linear gradient. */
+function rangeGradient(stops: RangeStop[], to: string): string {
+  const list = stops.map(([color, from, end]) => `${color} ${from}%${end === undefined ? '' : ` ${end}%`}`);
+  return list.length ? `linear-gradient(${to},${list.length > 1 || stops[0][2] !== undefined ? list.join(',') : `${list[0]},${list[0]}`})` : '';
 }
 
 export function barLook(c: BarModuleConfig, hass: HomeAssistant | undefined, d: BarDrawing): TemplateResult {
@@ -47,6 +50,10 @@ export function barLook(c: BarModuleConfig, hass: HomeAssistant | undefined, d: 
   const rtl = isRtl(hass);
   const span = d.max - d.min;
   const pct = (v: number): number => (span > 0 ? round(clamp(((v - d.min) / span) * 100, 0, 100, 0)) : 0);
+  if (o.shape && o.shape !== 'line') {
+    const stops = o.range_style === 'segments' || o.range_style === 'gradient' ? rangeStops(c, d, o.range_style === 'gradient') : [];
+    return barRound(c, hass, d, { rtl, pct, stops });
+  }
   const zero = typeof o.zero === 'number' && Number.isFinite(o.zero) ? pct(o.zero) : undefined;
   const value = d.num === undefined ? undefined : pct(d.num);
   const from = value === undefined ? 0 : Math.min(zero ?? 0, value);
@@ -55,7 +62,7 @@ export function barLook(c: BarModuleConfig, hass: HomeAssistant | undefined, d: 
   let paint = `background: ${d.barColor}`;
   const style = o.range_style;
   if ((style === 'segments' || style === 'gradient') && size > 0) {
-    const gradient = rangeGradient(c, d, vertical ? 'to top' : rtl ? 'to left' : 'to right', style === 'gradient');
+    const gradient = rangeGradient(rangeStops(c, d, style === 'gradient'), vertical ? 'to top' : rtl ? 'to left' : 'to right');
     if (gradient) {
       const whole = round(10000 / size);
       // the gradient lies over the whole track, the fill shows the stretch it covers; percentages of a position count from the left and the top
@@ -239,4 +246,5 @@ export const barLookStyles = css`
       transition: none;
     }
   }
+  ${unsafeCSS(barRoundCss)}
 `;

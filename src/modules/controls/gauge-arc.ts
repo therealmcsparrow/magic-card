@@ -45,7 +45,7 @@ export interface GaugeLayout {
 }
 
 /** Sine of the points that bound the arc from above and below: its ends and the top and bottom of the circle inside it. */
-function reach(a0: number, sweep: number): number[] {
+export function reach(a0: number, sweep: number): number[] {
   const degs = [a0, a0 + sweep, ...[90, 270].filter((d) => (((d - a0) % 360) + 360) % 360 <= sweep)];
   return degs.map((d) => Math.sin((d * Math.PI) / 180));
 }

@@ -57,6 +57,11 @@ const BAR_OPTIONS = object({
   show_min_max: bool,
   zero: within(-1e9, 1e9),
   range_style: oneOf('solid segments gradient'),
+  shape: oneOf('line circle half three_quarter'),
+  size: within(40, 600),
+  thickness: within(2, 30),
+  cap: oneOf('round flat'),
+  start_angle: within(-180, 180),
 });
 
 const swatch: Check = (v) =>

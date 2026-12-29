@@ -76,7 +76,7 @@ export interface ModuleParts {
   /** Before the selectors of `paint`. */
   paintIn?: string;
   /** More rules for one part that has a look. */
-  extra?: (at: string, name: PartName, look: PartLook, mod: CardModule) => string;
+  extra?: (at: string, name: PartName, look: PartLook, mod: CardModule, stateObj?: HassEntity) => string;
   /** True when a rule of this part reads the size of the box; without it, when the part is moved. */
   needSize?: (name: PartName, look: PartLook) => boolean;
   /** The number layers and animations read, when it is not the one of the entity or its attribute. */

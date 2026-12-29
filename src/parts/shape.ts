@@ -30,6 +30,14 @@ export const filtersOf = ({ blur, brightness, saturate, hue }: Effected): string
 
 const colourOf = (value: string, stateObj: HassEntity | undefined): string => paintOf(value, stateObj) ?? 'currentColor';
 
+/** The named shadows as filters. */
+export const SHADOWS: Record<string, string> = {
+  none: 'none',
+  soft: 'drop-shadow(0 1px 3px rgba(0,0,0,.3))',
+  strong: 'drop-shadow(0 3px 8px rgba(0,0,0,.55))',
+  glow: 'drop-shadow(0 0 6px currentColor)',
+};
+
 export const dropShadows = (shadows: PartShadow[], stateObj: HassEntity | undefined): string[] =>
   shadows.map((s) => `drop-shadow(${s.x}px ${s.y}px ${s.blur ?? 0}px ${colourOf(s.color, stateObj)})`);
 

@@ -2,7 +2,7 @@ import { BORDER_SIDES, PART_KINDS, type PartKind, type PartLook, type PartName, 
 import { svg } from 'lit';
 import type { CardModule, GaugeModuleConfig, HassEntity } from '../types';
 import { drawingHeight } from '../modules/controls/gauge-arc';
-import { boxShadow, dropShadows, filtersOf, gradientCss } from './shape';
+import { boxShadow, dropShadows, filtersOf, gradientCss, SHADOWS } from './shape';
 import type { Inside } from './size';
 import { svgGradient } from './svg-gradient';
 import { MODULE_PARTS } from './targets';
@@ -15,13 +15,6 @@ export { move, paintOf, type Target };
 
 /** The elements of each part, under the wrapper of the module. */
 export const PART_TARGETS = Object.fromEntries(Object.entries(MODULE_PARTS).map(([m, p]) => [m, p.targets])) as Record<PartsModule, Partial<Record<PartName, Target[]>>>;
-
-const SHADOWS: Record<string, string> = {
-  none: 'none',
-  soft: 'drop-shadow(0 1px 3px rgba(0,0,0,.3))',
-  strong: 'drop-shadow(0 3px 8px rgba(0,0,0,.55))',
-  glow: 'drop-shadow(0 0 6px currentColor)',
-};
 
 /** `w` and `h` stretch the drawn part, so borders and corners are written the other way round. */
 function against({ w = 100, h = 100 }: PartLook) {
@@ -161,7 +154,7 @@ export function partCss(
         if (value !== undefined) add([`${paintIn ?? ''} ${elements}`.trim()], [`${how === 'fill' ? 'fill' : 'stroke'}:${value}`]);
       }
     }
-    css += extra?.(at, name, look, mod) ?? '';
+    css += extra?.(at, name, look, mod, stateObj) ?? '';
     if (look.gradient && (kinds[name] === 'shape' || kinds[name] === 'label')) css += gradientRules(type, name, at, targets, paintIn);
   }
   return css;
