@@ -17,21 +17,6 @@ export const SLIDER_LOOK_CSS = `
 .mc-sl--segmented .mc-sl-box{overflow:visible;border-radius:0}
 .mc-sl-t,.mc-sl-f,.mc-sl-o,.mc-sl-f::before,.mc-sl-f::after{position:absolute;top:0;right:0;bottom:0;left:0}
 .mc-sl-t{background:var(--mc-slider-background,var(--disabled-color,#9e9e9e));opacity:.2}
-.mc-sl-hi{display:contents;--v:var(--w)}
-.mc-sl-end{display:inline-block}
-.mc-slider-values{display:flex;gap:4px;align-items:center;justify-content:center}
-.mc-sl-key{position:absolute;left:calc(var(--v) * 100%);top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;z-index:1}
-.mc-sl-key:focus-visible{outline:2px solid var(--primary-color,#03a9f4);box-shadow:0 0 0 4px var(--primary-text-color,#212121)}
-.mc-tile-slider--vertical .mc-sl-key{left:50%;top:calc((1 - var(--v)) * 100%)}
-.mc-tile-slider[data-mc-rtl] .mc-sl-key{left:auto;right:calc(var(--v) * 100%);transform:translate(50%,-50%)}
-.mc-sl--two:focus-within .mc-sl-b{opacity:1}
-.mc-sl.mc-sl--two :is(.mc-sl-f,.mc-sl-fx--f,.mc-sl-df){clip-path:inset(0 calc((1 - var(--w)) * 100%) 0 calc(var(--v) * 100%) round var(--sl-r))}
-.mc-sl.mc-sl--two.mc-tile-slider--vertical :is(.mc-sl-f,.mc-sl-fx--f,.mc-sl-df){clip-path:inset(calc((1 - var(--w)) * 100%) 0 calc(var(--v) * 100%) 0 round var(--sl-r))}
-.mc-sl.mc-sl--two .mc-sl-s{--f:clamp(0, calc(var(--w) * var(--n) - var(--i)), 1);--g:clamp(0, calc(var(--v) * var(--n) - var(--i)), 1)}
-.mc-sl.mc-sl--two .mc-sl-s b{clip-path:inset(0 calc((1 - var(--f)) * 100%) 0 calc(var(--g) * 100%))}
-.mc-sl.mc-sl--two.mc-tile-slider--vertical .mc-sl-s b{clip-path:inset(calc((1 - var(--f)) * 100%) 0 calc(var(--g) * 100%) 0)}
-.mc-sl.mc-sl--ranges .mc-sl-t{background:var(--sl-grad);opacity:.35}
-.mc-tile-slider[data-mc-rtl]:not(.mc-tile-slider--vertical).mc-sl--ranges .mc-sl-t{transform:scaleX(-1)}
 .mc-sl-f{background:var(--sl-grad,var(--mc-slider-color));clip-path:inset(0 calc((1 - var(--v)) * 100%) 0 0 round var(--sl-r));transition:clip-path 180ms ease-in-out}
 .mc-tile-slider--vertical .mc-sl-f{clip-path:inset(calc((1 - var(--v)) * 100%) 0 0 0 round var(--sl-r))}
 .mc-tile-slider.mc-dragging .mc-sl-f{transition:none}
@@ -99,6 +84,29 @@ export const SLIDER_LOOK_CSS = `
 .mc-tile-slider[offscreen] .mc-sl-p *{transition:none;animation:none}
 @media (prefers-reduced-motion:reduce){.mc-sl-f,.mc-sl-th,.mc-sl-b{transition:none}.mc-tile-slider.mc-dragging .mc-sl-th{--sc:1}}
 `.replace(/\n/g, '');
+
+/** Rules of the second handle: added only for a slider that has one. */
+export const SLIDER_PAIR_CSS = `
+.mc-sl-hi{display:contents;--v:var(--w)}
+.mc-sl-end{display:inline-block}
+.mc-slider-values{display:flex;gap:4px;align-items:center;justify-content:center}
+.mc-sl-key{position:absolute;left:calc(var(--v) * 100%);top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;z-index:1}
+.mc-sl-key:focus-visible{outline:2px solid var(--primary-color,#03a9f4);box-shadow:0 0 0 4px var(--primary-text-color,#212121)}
+.mc-tile-slider--vertical .mc-sl-key{left:50%;top:calc((1 - var(--v)) * 100%)}
+.mc-tile-slider[data-mc-rtl] .mc-sl-key{left:auto;right:calc(var(--v) * 100%);transform:translate(50%,-50%)}
+.mc-sl--two:focus-within .mc-sl-b{opacity:1}
+.mc-sl.mc-sl--two :is(.mc-sl-f,.mc-sl-fx--f,.mc-sl-df){clip-path:inset(0 calc((1 - var(--w)) * 100%) 0 calc(var(--v) * 100%) round var(--sl-r))}
+.mc-sl.mc-sl--two.mc-tile-slider--vertical :is(.mc-sl-f,.mc-sl-fx--f,.mc-sl-df){clip-path:inset(calc((1 - var(--w)) * 100%) 0 calc(var(--v) * 100%) 0 round var(--sl-r))}
+.mc-sl.mc-sl--two .mc-sl-s{--f:clamp(0, calc(var(--w) * var(--n) - var(--i)), 1);--g:clamp(0, calc(var(--v) * var(--n) - var(--i)), 1)}
+.mc-sl.mc-sl--two .mc-sl-s b{clip-path:inset(0 calc((1 - var(--f)) * 100%) 0 calc(var(--g) * 100%))}
+.mc-sl.mc-sl--two.mc-tile-slider--vertical .mc-sl-s b{clip-path:inset(calc((1 - var(--f)) * 100%) 0 calc(var(--g) * 100%) 0)}
+`;
+
+/** Rules of colour ranges along the track: added only for a slider that has ranges. */
+export const SLIDER_RANGES_CSS = `
+.mc-sl.mc-sl--ranges .mc-sl-t{background:var(--sl-grad);opacity:.35}
+.mc-tile-slider[data-mc-rtl]:not(.mc-tile-slider--vertical).mc-sl--ranges .mc-sl-t{transform:scaleX(-1)}
+`;
 
 // The animation layers, only on the page of a slider that has them. The clip of the fill layer is the one of .mc-sl-f. With
 // segments a mask (--sl-cut) leaves the gaps free, and --sl-o moves the clip to where the fill of the segments ends (segmentCut

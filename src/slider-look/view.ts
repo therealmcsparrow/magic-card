@@ -20,7 +20,7 @@ import { createLive, type Live } from './live';
 import { rangeFill, rangeGradient } from './ranges';
 import { ShapeBox, trackShape } from './shape';
 import { ERROR_MS, HIT_PX, LINGER_MS, nearestStop, resolveLook, segmentCount, stopKey, stopsIn, tickValues } from './resolve';
-import { SLIDER_ANIMATED_CSS, SLIDER_LOOK_CSS } from './css';
+import { SLIDER_ANIMATED_CSS, SLIDER_LOOK_CSS, SLIDER_PAIR_CSS, SLIDER_RANGES_CSS } from './css';
 import { lookRtlSheet } from './rtl-sheet';
 
 // The slider-look view: the whole slider for a module with look keys. Interaction, ARIA and keys stay in renderTrack; this
@@ -470,7 +470,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
         : html`<span class="mc-slider-value" data-val .textContent=${highNow}></span>`
     : nothing;
 
-  return html`<style>${(animated ? SLIDER_ANIMATED_CSS : SLIDER_LOOK_CSS) + (own?.css ?? '')}</style>
+  return html`<style>${(animated ? SLIDER_ANIMATED_CSS : SLIDER_LOOK_CSS) + (pair ? SLIDER_PAIR_CSS : '') + (along ? SLIDER_RANGES_CSS : '') + (own?.css ?? '')}</style>
     <div class="mc-module mc-slider mc-slider-container ${vertical ? 'mc-slider-container--vertical' : 'mc-slider-container--horizontal'} ${vertical && bf ? 'mc-slider-container--bigfill' : ''}" ${lookRtlSheet()}>
       ${track}${beside}
       <span class="mc-sl-sr" role="status" ${ref(st.status)} .textContent=${message}></span>
