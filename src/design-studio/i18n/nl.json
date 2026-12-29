@@ -2851,6 +2851,18 @@
     "text": "Bij opslaan wordt deze tekening uit de schuifregelaar verwijderd.",
     "hash": "6872e8ad"
   },
+  "design-studio.slider.start-temperature": {
+    "text": "Temperatuurbereik",
+    "hash": "a9f239fe"
+  },
+  "design-studio.slider.start-traffic": {
+    "text": "Stoplicht",
+    "hash": "fcf40410"
+  },
+  "design-studio.slider.starting-designs": {
+    "text": "Startontwerpen",
+    "hash": "ccb9c06f"
+  },
   "design-studio.slider.step": {
     "text": "Stapgrootte",
     "hash": "8e6a6cca"

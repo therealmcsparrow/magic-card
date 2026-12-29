@@ -13,6 +13,51 @@ const MAX_RANGES = 12;
 const COLOURS = ['#4caf50', '#ff9800', '#f44336', '#2196f3'];
 const WIDE = 1_000_000;
 
+/** Whole designs to start from: unlike the looks, these also set ranges, limits or the second handle. */
+export const STARTS = [
+  {
+    id: 'temperature',
+    label: () => t('design-studio.slider.start-temperature'),
+    values: {
+      min: 10,
+      max: 30,
+      step: 0.5,
+      severity: [{ from: 10, color: '#2196f3' }, { from: 18, color: '#4caf50' }, { from: 23, color: '#ff9800' }, { from: 27, color: '#f44336' }],
+      range_style: 'gradient',
+      track_thickness: 10,
+      thumb: 'circle',
+      thumb_size: 22,
+      value_position: 'bubble',
+    },
+  },
+  {
+    id: 'traffic',
+    label: () => t('design-studio.slider.start-traffic'),
+    values: {
+      severity: [{ from: 0, color: COLOURS[0] }, { from: 50, color: COLOURS[1] }, { from: 80, color: COLOURS[2] }],
+      range_style: 'segments',
+      track_thickness: 12,
+      thumb: 'circle',
+      thumb_size: 22,
+      thumb_border: 2,
+    },
+  },
+  {
+    id: 'two-handles',
+    label: () => t('design-studio.slider.two-handles'),
+    values: { range: true, range_gap: 5, track_thickness: 8, thumb: 'circle', thumb_size: 22, value_position: 'bubble' },
+  },
+] as const;
+
+export type Start = (typeof STARTS)[number];
+
+export function startFields(pick: (start: Start) => void): TemplateResult {
+  return html`<section class="colours" data-section="starts" aria-labelledby="sb-starts">
+    <h2 id="sb-starts">${t('design-studio.slider.starting-designs')}</h2>
+    <div>${STARTS.map((s) => html`<button type="button" class="btn btn-secondary btn-sm" data-role="start-${s.id}" @click=${() => pick(s)}>${s.label()}</button> `)}</div>
+  </section>`;
+}
+
 type Change = (patch: Record<string, unknown>) => void;
 
 /** One range more, a quarter of the scale above the last one. */

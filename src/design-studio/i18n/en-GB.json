@@ -3787,6 +3787,21 @@
     "note": "Second sentence of a warning about a stored drawing that can no longer be used, after \"This drawing cannot be shown, so the slider uses its normal part.\" The user can keep the stored drawing by closing without saving.",
     "max": 85
   },
+  "design-studio.slider.start-temperature": {
+    "text": "Temperature range",
+    "note": "Button: a ready-made design for a temperature.",
+    "max": 30
+  },
+  "design-studio.slider.start-traffic": {
+    "text": "Traffic light",
+    "note": "Button: a ready-made design with green, orange and red.",
+    "max": 30
+  },
+  "design-studio.slider.starting-designs": {
+    "text": "Starting designs",
+    "note": "Heading above buttons with ready-made slider designs.",
+    "max": 30
+  },
   "design-studio.slider.step": {
     "text": "Step",
     "note": "Field label: how much one step changes the value.",

@@ -5,7 +5,7 @@ import type { DrawingPart } from '../../contracts/slider-drawings';
 import { resolveAnimations } from '../../anim-studio/resolve';
 import { pickColour, shownColour } from '../../editor/entity-colour-field';
 import { t as look } from '../../look-editor/i18n';
-import { applyPreset, changedCount, patchTo } from '../../look-editor/slider/logic';
+import { applyPreset, changedCount, patchTo, resetLook } from '../../look-editor/slider/logic';
 import { lookListStyles, renderLookList, type LookListFold, type LookListSection, type LookListState } from '../../look-editor/slider/look-list';
 import { SLIDER_PRESETS } from '../../look-editor/slider/presets';
 import { applySaved, refusedDrawings, toSaved } from '../../look-editor/slider/saved';
@@ -23,7 +23,7 @@ import { buildCustom } from '../../utils/shape-custom';
 import { useCustomBuilder } from '../../utils/shape-custom-loader';
 import { t } from '../i18n';
 import { isContinuous, type Bag, type DesignConfig, type StudioHost, type StudioPart } from '../plugin';
-import { LIMIT_KEYS, limitFields } from './limits';
+import { LIMIT_KEYS, limitFields, startFields, type Start } from './limits';
 import { DRAWING_NAMES, DrawingFields, drawingFieldStyles } from './drawing-field';
 import { SLIDER_PREVIEW_TAG, SliderPreview, TEST_ENTITY, testHass } from './preview';
 
@@ -186,6 +186,13 @@ class SliderPart implements StudioPart {
     return this._panel.settingName(path) ?? settingName(path);
   }
 
+  /** A starting design takes the place of the look and of the ranges and limits; the colours stay. */
+  private _pickStart(start: Start): void {
+    const next: Bag = { ...resetLook(this._config) };
+    for (const k of LIMIT_KEYS) delete next[k];
+    this._replace(JSON.parse(JSON.stringify({ ...next, ...start.values })) as SliderModuleConfig, look('look-editor.mc-slider-look-editor.name-look-applied-count', { name: start.label(), count: Object.keys(start.values).length }));
+  }
+
   private _replace(config: SliderModuleConfig, text: string): void {
     this._host.replace(config as unknown as DesignConfig, text);
   }
@@ -288,6 +295,7 @@ class SliderPart implements StudioPart {
             ${this._colour('track_color', t('design-studio.slider.track-colour'))}
           </section>`
         : nothing}
+      ${all ? startFields((start) => this._pickStart(start)) : nothing}
       <div class="look">
         ${renderLookList({
           config: this._config,
