@@ -45,6 +45,20 @@ export const forecastPresets = (): PartPreset[] => [
     values: { show_temperature: false, parts: { rain: { color: '#1976d2', font_size: 14, font_weight: 600 } } },
   },
   {
+    id: 'days',
+    label: t('design-studio.forecast.preset-days'),
+    description: t('design-studio.forecast.preset-days-help'),
+    preview: '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><rect x="4" y="10" width="10" height="4" rx="2" fill="currentColor"/><circle cx="20" cy="12" r="3" fill="#ffb300"/><rect x="28" y="10" width="24" height="4" rx="2" fill="currentColor" fill-opacity=".25"/><rect x="32" y="10" width="12" height="4" rx="2" fill="#1976d2"/><rect x="4" y="26" width="10" height="4" rx="2" fill="currentColor"/><circle cx="20" cy="28" r="3" fill="#ffb300"/><rect x="28" y="26" width="24" height="4" rx="2" fill="currentColor" fill-opacity=".25"/><rect x="28" y="26" width="12" height="4" rx="2" fill="#1976d2"/><rect x="4" y="42" width="10" height="4" rx="2" fill="currentColor"/><circle cx="20" cy="44" r="3" fill="#ffb300"/><rect x="28" y="42" width="24" height="4" rx="2" fill="currentColor" fill-opacity=".25"/><rect x="38" y="42" width="12" height="4" rx="2" fill="#1976d2"/></svg>',
+    values: { forecast_layout: 'list', temp_bar: true, day_names: 'long', item_gap: 4, show_precipitation: false },
+  },
+  {
+    id: 'spread',
+    label: t('design-studio.forecast.preset-spread'),
+    description: t('design-studio.forecast.preset-spread-help'),
+    preview: '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="10" cy="12" r="5" fill="#ffb300"/><rect x="4" y="26" width="12" height="5" rx="2" fill="currentColor"/><rect x="4" y="40" width="12" height="4" rx="2" fill="currentColor" fill-opacity=".25"/><rect x="5" y="40" width="7" height="4" rx="2" fill="#ef6c00"/><circle cx="28" cy="12" r="5" fill="#ffb300"/><rect x="22" y="26" width="12" height="5" rx="2" fill="currentColor"/><rect x="22" y="40" width="12" height="4" rx="2" fill="currentColor" fill-opacity=".25"/><rect x="26" y="40" width="7" height="4" rx="2" fill="#ef6c00"/><circle cx="46" cy="12" r="5" fill="#ffb300"/><rect x="40" y="26" width="12" height="5" rx="2" fill="currentColor"/><rect x="40" y="40" width="12" height="4" rx="2" fill="currentColor" fill-opacity=".25"/><rect x="42" y="40" width="7" height="4" rx="2" fill="#ef6c00"/></svg>',
+    values: { temp_bar: true, item_gap: 12, parts: { range: { color: '#ef6c00' } } },
+  },
+  {
     id: 'bold',
     label: t('design-studio.forecast.preset-bold'),
     description: t('design-studio.forecast.preset-bold-help'),

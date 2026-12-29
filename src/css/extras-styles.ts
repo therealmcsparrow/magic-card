@@ -35,6 +35,81 @@ export const extrasViewStyles = css`
     color: var(--mc-design-color, var(--mc-text-secondary));
   }
 
+  .mc-forecast-range {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-width: 32px;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--mc-border);
+    color: var(--mc-primary);
+  }
+
+  .mc-forecast-range-fill {
+    position: absolute;
+    inset-block: 0;
+    min-width: 4px;
+    border-radius: inherit;
+    background: currentColor;
+  }
+
+  /* long day names need more room than a column has; further days scroll */
+  .mc-forecast.mc-forecast--long > .mc-forecast-item {
+    flex: 0 0 auto;
+  }
+
+  /* one day per row; fixed widths keep every temperature bar the same length */
+  .mc-forecast.mc-forecast--list {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+
+  .mc-forecast.mc-forecast--list > .mc-forecast-item {
+    flex: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: var(--mc-gap-sm);
+
+    > .mc-forecast-label:first-child {
+      order: -3;
+      width: 3.5em;
+      text-align: start;
+    }
+
+    > :not(span) {
+      order: -2;
+    }
+
+    > .mc-forecast-templow {
+      order: -1;
+      width: 3.5em;
+      text-align: end;
+    }
+
+    > .mc-forecast-temp {
+      order: 1;
+      width: 3.5em;
+      text-align: end;
+    }
+
+    > .mc-forecast-range {
+      width: 30%;
+    }
+
+    > .mc-forecast-precip,
+    > .mc-forecast-wind {
+      order: 2;
+      margin-inline-start: auto;
+    }
+  }
+
+  .mc-forecast.mc-forecast--list.mc-forecast--long > .mc-forecast-item > .mc-forecast-label:first-child {
+    width: 6.5em;
+  }
+
   .mc-forecast-empty {
     font-size: var(--mc-font-size-sm);
     color: var(--mc-design-color, var(--mc-text-secondary));

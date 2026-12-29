@@ -25,7 +25,7 @@ export const PART_NAMES = {
   clock: ['time', 'date', 'background'],
   weather: ['icon', 'temperature', 'condition', 'forecast', 'background'],
   // every part stands for that piece in all days alike; `day` is the box of one day
-  forecast: ['day', 'label', 'icon', 'temperature', 'low', 'rain', 'wind', 'background'],
+  forecast: ['day', 'label', 'icon', 'temperature', 'low', 'rain', 'wind', 'range', 'background'],
   separator: ['line'],
 } as const satisfies Record<PartsModule, readonly string[]>;
 
@@ -115,7 +115,7 @@ export const PART_KINDS: { [M in PartsModule]: Record<(typeof PART_NAMES)[M][num
   graphs: { line: 'shape', area: 'shape', points: 'shape', name: 'box', meta: 'box' },
   clock: { time: 'box', date: 'box', background: 'background' },
   weather: { icon: 'icon', temperature: 'box', condition: 'box', forecast: 'box', background: 'background' },
-  forecast: { day: 'box', label: 'box', icon: 'icon', temperature: 'box', low: 'box', rain: 'box', wind: 'box', background: 'background' },
+  forecast: { day: 'box', label: 'box', icon: 'icon', temperature: 'box', low: 'box', rain: 'box', wind: 'box', range: 'box', background: 'background' },
   separator: { line: 'line' },
 };
 

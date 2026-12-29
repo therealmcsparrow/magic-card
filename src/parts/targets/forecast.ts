@@ -16,6 +16,7 @@ export const forecast: ModuleParts = {
     low: boxes(ITEM('.mc-forecast-templow')),
     rain: boxes(ITEM('.mc-forecast-precip')),
     wind: boxes(ITEM('.mc-forecast-wind')),
+    range: boxes(ITEM('.mc-forecast-range')),
     background: [target('surface', '.mc-forecast', { color: (c) => [`background-color:${c}`] })],
   },
   draw: (fx) => {

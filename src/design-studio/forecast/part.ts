@@ -1,4 +1,5 @@
 import { html, type TemplateResult } from 'lit';
+import { switchRow } from '../../ui-kit/templates/field';
 import type { ForecastType } from '../../utils/weather';
 import { definePreview, LookPart, lookPartFile } from '../common/look-part';
 import { numberField, type PartPreset } from '../common/fields';
@@ -16,7 +17,7 @@ class ForecastPart extends LookPart {
   private readonly _sample = newSample();
 
   constructor(host: StudioHost) {
-    super(host, 'forecast', { day: BOX, label: BOX, icon: BOX, temperature: BOX, low: BOX, rain: BOX, wind: BOX, background: SURFACE });
+    super(host, 'forecast', { day: BOX, label: BOX, icon: BOX, temperature: BOX, low: BOX, rain: BOX, wind: BOX, range: BOX, background: SURFACE });
   }
 
   get name(): string {
@@ -40,6 +41,8 @@ class ForecastPart extends LookPart {
     if (name === 'low' && this._sample.type === 'hourly') return { why: t('design-studio.forecast.low-is-daily') };
     if (name === 'rain' && c.show_precipitation === false) return { why: t('design-studio.forecast.rain-is-off'), patch: { show_precipitation: undefined } };
     if (name === 'wind' && !c.show_wind) return { why: t('design-studio.forecast.wind-is-off'), patch: { show_wind: true } };
+    if (name === 'range' && this._sample.type === 'hourly') return { why: t('design-studio.forecast.range-is-daily') };
+    if (name === 'range' && !c.temp_bar) return { why: t('design-studio.forecast.range-is-off'), patch: { temp_bar: true } };
     return undefined;
   }
 
@@ -50,6 +53,10 @@ class ForecastPart extends LookPart {
       show_temperature: t('design-studio.forecast.show-temperature'),
       show_precipitation: t('design-studio.forecast.show-rain'),
       show_wind: t('design-studio.forecast.show-wind'),
+      forecast_layout: t('design-studio.forecast.layout'),
+      item_gap: t('design-studio.forecast.item-gap'),
+      day_names: t('design-studio.forecast.day-names'),
+      temp_bar: t('design-studio.forecast.temp-bar'),
     };
   }
 
@@ -58,7 +65,18 @@ class ForecastPart extends LookPart {
       ${this.toggle('animated_icons', t('design-studio.forecast.animated-icons'), true)}
       ${this.toggle('show_temperature', t('design-studio.forecast.show-temperature'), true)}
       ${this.toggle('show_precipitation', t('design-studio.forecast.show-rain'), true)}
-      ${this.toggle('show_wind', t('design-studio.forecast.show-wind'), false)}`;
+      ${this.toggle('show_wind', t('design-studio.forecast.show-wind'), false)}
+      ${this.choice('forecast_layout', t('design-studio.forecast.layout'), 'row', [
+        ['row', t('design-studio.forecast.row')],
+        ['list', t('design-studio.forecast.list')],
+      ])}
+      ${numberField({ id: 'dm-item_gap', label: t('design-studio.forecast.item-gap'), min: 0, max: 40, value: this.config.item_gap as number | undefined, write: (v) => this.host.change({ item_gap: v }) })}
+      ${this.choice('day_names', t('design-studio.forecast.day-names'), 'short', [
+        ['narrow', t('design-studio.forecast.narrow')],
+        ['short', t('design-studio.forecast.short')],
+        ['long', t('design-studio.forecast.long')],
+      ])}
+      ${switchRow({ id: 'dm-temp_bar', label: t('design-studio.forecast.temp-bar'), help: t('design-studio.forecast.temp-bar-help'), checked: this.config.temp_bar === true, onChange: (v) => this.host.change({ temp_bar: v || undefined }) })}`;
   }
 
   preview(): TemplateResult {

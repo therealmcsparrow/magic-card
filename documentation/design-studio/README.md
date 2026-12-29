@@ -32,7 +32,7 @@ The settings of a module still say what a control is made of. On top of that, th
 | Graph | Line, area, points, name, the current value and time span |
 | Clock | Time, date, background |
 | Weather | Icon, temperature, condition, forecast row, background |
-| Forecast | Day, day name, icon, temperature, low temperature, rain, wind, background |
+| Forecast | Day, day name, icon, temperature, low temperature, rain, wind, temperature bar, background |
 | Separator | Line |
 
 In a forecast, a part stands for that piece in every day at once: **Day** is the box of one day. In weather, **Forecast** is the whole row under the current weather.
@@ -166,6 +166,8 @@ A graph line can be straight, smooth or stepped, and solid, dashed or dotted. A 
 The preview shows the time of your own device and keeps ticking. 12 or 24 hours is set on the card. Layers stay where you put them while the seconds change.
 
 ## Weather and forecasts
+
+A forecast design can list the days side by side or under each other, set the space between them and the length of the day names, and add a temperature bar from low to high.
 
 The weather in the preview is made up. Choose the condition and day or night, and for a forecast also daily or hourly, to see how your design holds up. The weather entity, and daily or hourly on a forecast card, are set on the card.
 

@@ -19,6 +19,7 @@ import { forecastSkeleton } from './forecast-module';
 /* Chunk-only (magic-card-modules-extra.js): no effects at evaluation. */
 
 type Localize = (key: string) => string;
+type DayNames = NonNullable<ForecastModuleConfig['day_names']>;
 
 function num(v: unknown): number | undefined {
   return typeof v === 'number' && Number.isFinite(v) ? v : undefined;
@@ -34,14 +35,14 @@ export class ForecastView implements ModuleView {
   }
 
   /** Weekday (daily), hour (hourly) or weekday + day / night (twice daily), in the user's locale. */
-  private _label(item: ForecastItem, type: ForecastType, hass: HomeAssistant | undefined): TemplateResult | string {
+  private _label(item: ForecastItem, type: ForecastType, hass: HomeAssistant | undefined, days: DayNames): TemplateResult | string {
     const date = new Date(item.datetime);
     if (Number.isNaN(date.getTime())) return '';
     if (type === 'hourly') {
       const h12 = uses12h(hass);
       return dateTimeFormat(hass, { hour: 'numeric', ...(h12 ? { hourCycle: 'h12' } : { hourCycle: 'h23', minute: '2-digit' }) }).format(date);
     }
-    const weekday = dateTimeFormat(hass, { weekday: 'short' }).format(date);
+    const weekday = dateTimeFormat(hass, { weekday: days }).format(date);
     if (type !== 'twice_daily' || item.is_daytime === undefined) return weekday;
     const localize = (hass as { localize?: Localize } | undefined)?.localize;
     const part = item.is_daytime
@@ -90,8 +91,35 @@ export class ForecastView implements ModuleView {
     const windUnit = String(a.wind_speed_unit ?? units?.wind_speed ?? '');
     const temp = (v: number) => `${formatNumber(hass, v)}${tempUnit}`;
 
+    const days: DayNames = c.day_names === 'narrow' || c.day_names === 'long' ? c.day_names : 'short';
+    const list = c.forecast_layout === 'list';
+    const gap = num(c.item_gap);
+    // one scale for all shown days, so their bars can be compared
+    const shown = c.temp_bar === true && result.type !== 'hourly'
+      ? items.flatMap((i) => [num(i.temperature), num(i.templow)]).filter((v): v is number => v !== undefined)
+      : [];
+    const coldest = Math.min(...shown);
+    const span = Math.max(...shown) - coldest;
+    const bars = shown.length > 0 && items.some((i) => num(i.temperature) !== undefined && num(i.templow) !== undefined);
+    const percent = (v: number) => Math.round(v * 10000) / 100;
+    const bar = (high: number | undefined, low: number | undefined): TemplateResult => {
+      if (high === undefined || low === undefined) return html`<span class="mc-forecast-range" aria-hidden="true"></span>`;
+      const from = Math.min(low, high);
+      const to = Math.max(low, high);
+      // the temperatures beside it already say this
+      const said = c.show_temperature !== false;
+      return html`<span class="mc-forecast-range" role=${said ? nothing : 'img'} aria-hidden=${said ? 'true' : nothing} aria-label=${said ? nothing : `${temp(from)} – ${temp(to)}`}><span
+          class="mc-forecast-range-fill"
+          style=${`inset-inline-start:${span ? percent((from - coldest) / span) : 0}%;width:${span ? percent((to - from) / span) : 100}%`}
+        ></span></span>`;
+    };
+
     return html`
-      <div class="mc-module mc-forecast" data-forecast-type=${result.type}>
+      <div
+        class="mc-module mc-forecast${list ? ' mc-forecast--list' : ''}${days === 'long' ? ' mc-forecast--long' : ''}"
+        data-forecast-type=${result.type}
+        style=${gap !== undefined && gap >= 0 && gap <= 40 ? `gap:${gap}px` : nothing}
+      >
         ${items.map((item) => {
           // Like HA's forecast card: night icons only for items marked as night (twice daily).
           const night = item.is_daytime === false;
@@ -106,7 +134,7 @@ export class ForecastView implements ModuleView {
             : undefined;
           return html`
             <div class="mc-forecast-item" title=${condition || nothing}>
-              <span class="mc-forecast-label">${this._label(item, result.type, hass)}</span>
+              <span class="mc-forecast-label">${this._label(item, result.type, hass, days)}</span>
               ${animated ?? (hasIconFx(c.icon_fx)
                 ? renderIcon({ icon: weatherIcon(item.condition, night), entity: c.entity, hass, fx: c.icon_fx, svg: c.svg, ariaLabel: condition || undefined })
                 : html`<ha-icon icon=${weatherIcon(item.condition, night)} aria-label=${condition || nothing} role=${condition ? 'img' : nothing}></ha-icon>`)}
@@ -114,6 +142,7 @@ export class ForecastView implements ModuleView {
                 ? html`<span class="mc-forecast-temp">${high !== undefined ? temp(high) : '--°'}</span>
                     ${low !== undefined ? html`<span class="mc-forecast-templow">${temp(low)}</span>` : nothing}`
                 : nothing}
+              ${bars ? bar(high, low) : nothing}
               ${c.show_precipitation !== false && precip !== undefined
                 ? html`<span class="mc-forecast-label mc-forecast-precip">${formatNumber(hass, precip)} ${precipUnit}</span>`
                 : c.show_precipitation !== false && probability !== undefined
