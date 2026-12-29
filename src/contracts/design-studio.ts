@@ -9,7 +9,7 @@ export const DESIGN_STUDIO_CONTRACT_REVISION = 1;
 export const DESIGN_STUDIO_FILE = 'magic-card-design-studio.js';
 export const DESIGN_STUDIO_TAG = 'magic-card-design-studio';
 
-export const DESIGN_MODULES = ['slider', 'button', 'gauge', 'bar', 'graphs', 'clock', 'weather', 'forecast', 'separator'] as const;
+export const DESIGN_MODULES = ['slider', 'button', 'gauge', 'bar', 'graphs', 'clock', 'weather', 'forecast', 'separator', 'light'] as const;
 export type DesignModule = (typeof DESIGN_MODULES)[number];
 
 export type StudioItem = SavedSlider | SavedDesign;

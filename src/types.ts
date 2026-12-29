@@ -1,3 +1,4 @@
+import type { LightOptions } from './contracts/light-look';
 import type { CustomShapeOptions, CustomShapesConfig } from './contracts/custom-shape';
 import type { CustomIconsConfig } from './contracts/mcu-library';
 import type { EntityScopeNode } from './contracts/entity-scope';
@@ -1001,6 +1002,15 @@ export interface BarOptions {
   zero?: number;
   /** How the colour ranges lie on the fill: its one range (solid), each its own stretch, or blended. */
   range_style?: 'solid' | 'segments' | 'gradient';
+  /** A round shape; without one the bar is straight. `direction` and `bar_height` do nothing on a round one. */
+  shape?: 'line' | 'circle' | 'half' | 'three_quarter';
+  /** Width of a round bar in px, 40-600 (160 without one). */
+  size?: number;
+  /** Width of its arc, 2-30 of a drawing 100 wide (8 without one). */
+  thickness?: number;
+  cap?: 'round' | 'flat';
+  /** Where a circle or three quarters starts, -180..180 degrees clockwise from the top (0 and -135 without one). */
+  start_angle?: number;
 }
 
 export interface GraphsModuleConfig extends CardModule, NumberFormat {
@@ -1115,7 +1125,9 @@ export interface DropdownModuleConfig extends CardModule {
   attribute?: string;
 }
 
-export interface LightModuleConfig extends CardModule, IconFxKeys {
+export interface LightModuleConfig extends CardModule, IconFxKeys, PartsConfig {
+  /** Layout, sliders, colour control and the other extras of a light. */
+  light_options?: LightOptions;
   type: 'light';
   /** Own icon; empty shows the light's entity icon (mdi:lightbulb without one). */
   icon?: string;

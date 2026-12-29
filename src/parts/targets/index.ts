@@ -8,6 +8,7 @@ import { clock } from './clock';
 import { weather } from './weather';
 import { forecast } from './forecast';
 import { separator } from './separator';
+import { light } from './light';
 import type { ModuleParts } from './shared';
 
-export const MODULE_PARTS: Record<PartsModule, ModuleParts> = { button, gauge, slider, bar, graphs, clock, weather, forecast, separator };
+export const MODULE_PARTS: Record<PartsModule, ModuleParts> = { button, gauge, slider, bar, graphs, clock, weather, forecast, separator, light };

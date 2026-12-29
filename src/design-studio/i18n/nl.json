@@ -2479,6 +2479,18 @@
     "text": "Achtergrond",
     "hash": "ea2b8a87"
   },
+  "design-studio.selection.part-brightness": {
+    "text": "Helderheidsbaan",
+    "hash": "a6c50275"
+  },
+  "design-studio.selection.part-brightness-fill": {
+    "text": "Helderheidsvulling",
+    "hash": "1bda7437"
+  },
+  "design-studio.selection.part-colour": {
+    "text": "Kleurkeuze",
+    "hash": "297dd0c9"
+  },
   "design-studio.selection.part-condition": {
     "text": "Weerbeeld",
     "hash": "39b36d38"
@@ -2490,6 +2502,10 @@
   "design-studio.selection.part-day": {
     "text": "Dag",
     "hash": "8f2364e1"
+  },
+  "design-studio.selection.part-effect": {
+    "text": "Effectenlijst",
+    "hash": "dddef70d"
   },
   "design-studio.selection.part-face": {
     "text": "Wijzerplaat",

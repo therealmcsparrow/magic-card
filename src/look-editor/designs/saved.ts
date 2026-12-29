@@ -65,6 +65,8 @@ export function applySavedDesign<T extends object>(c: T, s: SavedDesign | SavedD
   const icon = next.icon;
   // 12 or 24 hours stays the card's own when the design says nothing about it
   const format12 = next.format_12h;
+  // the list of effects too
+  const effects = (next.light_options as Bag | undefined)?.effects;
   for (const k of KEYS[s.module]) delete next[k];
   const left: LeftOut[] = [];
   const values = copy(designValues(s.module, s?.values, left));
@@ -72,6 +74,7 @@ export function applySavedDesign<T extends object>(c: T, s: SavedDesign | SavedD
   if (values.severity) values.severity = scale(values.severity as Range[], [0, 100], limits(next));
   if (icon) values.icon = icon;
   if (format12 !== undefined) values.format_12h ??= format12;
+  if (effects !== undefined) values.light_options = { ...(values.light_options as Bag | undefined), effects };
   const design = { ...kept, ...(values.design as Bag | undefined) };
   delete values.design;
   return { ...next, ...values, ...(Object.keys(design).length ? { design } : {}) } as T;

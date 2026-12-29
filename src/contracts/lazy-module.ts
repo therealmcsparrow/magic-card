@@ -164,10 +164,10 @@ export interface SameBuildModule {
  * slider-drawings loads only for a slider with drawings of the user's own.
  * image-anim (contract image-animation) loads only when a shown library image record carries an animation.
  */
-export type OnDemandChunkName = 'anim-runtime' | 'particles' | 'shape-custom' | 'svg-image' | 'image-anim' | 'status' | 'live-glow' | 'slider-drawings';
+export type OnDemandChunkName = 'anim-runtime' | 'particles' | 'shape-custom' | 'svg-image' | 'image-anim' | 'status' | 'live-glow' | 'slider-drawings' | 'light-look';
 
 /** Quiet chunks: each is built with lazyChunk(name, importer, { silent: true }), so a failure shows no notice. */
-export const SILENT_CHUNKS = ['status', 'live-glow', 'slider-drawings'] as const;
+export const SILENT_CHUNKS = ['status', 'live-glow', 'slider-drawings', 'light-look'] as const;
 
 /** The status chunk (contract card-status 1.0.0): the connection and not-updated faces. */
 export const STATUS_CHUNK_FILE = 'magic-card-status.js';

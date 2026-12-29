@@ -376,6 +376,7 @@ design-studio	design-studio.look.stop	Color {n}
 design-studio	design-studio.parts.border-colour	Border color
 design-studio	design-studio.parts.colour	Color
 design-studio	design-studio.parts.no-ranges	There are no colored ranges yet.
+design-studio	design-studio.selection.part-colour	Color control
 design-studio	design-studio.selection.part-ranges	Color ranges
 design-studio	design-studio.separator.center	Center
 design-studio	design-studio.separator.colour	Line color

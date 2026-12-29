@@ -3288,6 +3288,21 @@
     "note": "The button's own surface.",
     "max": 24
   },
+  "design-studio.selection.part-brightness": {
+    "text": "Brightness track",
+    "note": "Part of a light that can be picked: the track of the brightness slider.",
+    "max": 29
+  },
+  "design-studio.selection.part-brightness-fill": {
+    "text": "Brightness fill",
+    "note": "Part of a light that can be picked: the filled part of the brightness slider.",
+    "max": 27
+  },
+  "design-studio.selection.part-colour": {
+    "text": "Colour control",
+    "note": "Part of a light that can be picked: the colour control.",
+    "max": 26
+  },
   "design-studio.selection.part-condition": {
     "text": "Condition",
     "note": "Name of a part of a module, in the list of parts.",
@@ -3302,6 +3317,11 @@
     "text": "Day",
     "note": "Name of a part of a module, in the list of parts.",
     "max": 30
+  },
+  "design-studio.selection.part-effect": {
+    "text": "Effect list",
+    "note": "Part of a light that can be picked: the list of light effects.",
+    "max": 24
   },
   "design-studio.selection.part-face": {
     "text": "Dial",

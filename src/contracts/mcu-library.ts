@@ -211,6 +211,7 @@ export const WEATHER_VALUE_KEYS = ['animated_icons', 'show_temperature', 'show_c
   'design', 'parts', 'layers'] as const;
 export const FORECAST_VALUE_KEYS = ['animated_icons', 'num_forecasts', 'show_temperature', 'show_precipitation', 'show_wind', 'forecast_layout', 'item_gap', 'day_names', 'temp_bar',
   'design', 'parts', 'layers'] as const;
+export const LIGHT_VALUE_KEYS = ['show_brightness', 'show_color_temp', 'show_color', 'show_effect', 'compact', 'light_options', 'design', 'parts', 'layers'] as const;
 export const SEPARATOR_VALUE_KEYS = ['separator_style', 'separator_color', 'separator_width', 'direction', 'line_shape', 'design', 'parts', 'layers'] as const;
 
 /** The modules whose look is saved as a design, with the settings each saves. A slider has a store of its own. */
@@ -223,6 +224,7 @@ export const DESIGN_VALUE_KEYS = {
   weather: WEATHER_VALUE_KEYS,
   forecast: FORECAST_VALUE_KEYS,
   separator: SEPARATOR_VALUE_KEYS,
+  light: LIGHT_VALUE_KEYS,
 } as const satisfies Record<string, readonly string[]>;
 export type SavedDesignModule = keyof typeof DESIGN_VALUE_KEYS;
 

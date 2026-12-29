@@ -13,7 +13,7 @@ import { SLIDER_ANIMATION_PRESETS } from './slider-look';
  */
 export const PARTS_CONTRACT_VERSION = '1.3.0';
 
-export type PartsModule = 'button' | 'gauge' | 'slider' | 'bar' | 'graphs' | 'clock' | 'weather' | 'forecast' | 'separator';
+export type PartsModule = 'button' | 'gauge' | 'slider' | 'bar' | 'graphs' | 'clock' | 'weather' | 'forecast' | 'separator' | 'light';
 
 /** The parts of each module that can be changed. */
 export const PART_NAMES = {
@@ -27,6 +27,8 @@ export const PART_NAMES = {
   // every part stands for that piece in all days alike; `day` is the box of one day
   forecast: ['day', 'label', 'icon', 'temperature', 'low', 'rain', 'wind', 'range', 'background'],
   separator: ['line'],
+  // `brightness` and `temperature` are the tracks; `value` the figures beside the sliders
+  light: ['background', 'icon', 'name', 'state', 'brightness', 'brightness_fill', 'temperature', 'color', 'effect', 'value'],
 } as const satisfies Record<PartsModule, readonly string[]>;
 
 export type PartName = (typeof PART_NAMES)[PartsModule][number];
@@ -44,12 +46,12 @@ export const FILL_EFFECTS = ['stripes', 'shine', 'wave', 'glow'] as const;
 export const PART_BACKGROUNDS = SLIDER_ANIMATION_PRESETS;
 /** The parts of each module that take a fill effect. */
 export const FILL_EFFECT_PARTS: Partial<Record<PartsModule, readonly string[]>> = {
-  slider: ['fill'], gauge: ['arc'], bar: ['fill'], graphs: ['line', 'area'], separator: ['line'],
+  slider: ['fill'], gauge: ['arc'], bar: ['fill'], graphs: ['line', 'area'], separator: ['line'], light: ['brightness_fill'],
 };
 /** The parts of each module that take an animated background. */
 export const BACKGROUND_EFFECT_PARTS: Partial<Record<PartsModule, readonly string[]>> = {
   button: ['background'], gauge: ['arc'], bar: ['track', 'fill'], graphs: ['area'],
-  clock: ['background'], weather: ['background'], forecast: ['background'],
+  clock: ['background'], weather: ['background'], forecast: ['background'], light: ['background'],
 };
 /** Effects of one part, at most one move among them. */
 export const EFFECTS_MAX = 3;
@@ -117,6 +119,7 @@ export const PART_KINDS: { [M in PartsModule]: Record<(typeof PART_NAMES)[M][num
   weather: { icon: 'icon', temperature: 'box', condition: 'box', forecast: 'box', background: 'background' },
   forecast: { day: 'box', label: 'box', icon: 'icon', temperature: 'box', low: 'box', rain: 'box', wind: 'box', range: 'box', background: 'background' },
   separator: { line: 'line' },
+  light: { background: 'background', icon: 'icon', name: 'box', state: 'box', brightness: 'surface', brightness_fill: 'surface', temperature: 'surface', color: 'surface', effect: 'box', value: 'box' },
 };
 
 const BASE = ['x', 'y', 'scale', 'rotate', 'hidden', 'opacity', 'color', 'font_size', 'font_weight', 'font_family', 'letter_spacing', 'background', 'border_width', 'border_color', 'radius', 'padding', 'shadow', 'effects'] as const;

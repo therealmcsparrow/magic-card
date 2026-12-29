@@ -1,6 +1,7 @@
 import { ENTITY_PAINT_RE } from '../../contracts/entity-colour';
 import { DESIGN_VALUE_KEYS, type SavedDesignModule } from '../../contracts/mcu-library';
 import { LINE_SHAPE_LIMITS } from '../../contracts/parts';
+import { LIGHT_COLOR_CONTROLS, LIGHT_CONTROLS, LIGHT_ICON_SHAPES, LIGHT_LAYOUTS, LIGHT_SLIDER_HEIGHT, LIGHT_SLIDER_STYLES, LIGHT_SWATCH_KELVIN, LIGHT_SWATCHES_MAX, LIGHT_TEXTS } from '../../contracts/light-look';
 import { layerValues, partValues } from '../../parts/values';
 import { parseLook } from '../../look-kit/parse-look';
 import { safeColor } from '../../utils/safe-css';
@@ -39,6 +40,7 @@ export const BUTTON_STATE_NAMES = ['off', 'on', 'unavailable', 'pressed', 'busy'
 const STATE: Record<string, Check> = { icon, icon_color: colour, label: text };
 const FEEDBACK: Record<string, Check> = { enabled: bool, wait: within(1, 60), show: within(0.5, 10) };
 
+const among = (all: readonly string[]): Check => (v) => typeof v === 'string' && all.includes(v);
 /** A height or width as CSS. */
 const length: Check = (v) => typeof v === 'string' && /^\d{1,4}(\.\d{1,2})?(px|em|rem|%)?$/.test(v);
 const direction = oneOf('horizontal vertical');
@@ -57,6 +59,27 @@ const BAR_OPTIONS = object({
   range_style: oneOf('solid segments gradient'),
 });
 
+const swatch: Check = (v) =>
+  typeof v === 'string' ? /^#[0-9a-f]{6}$/i.test(v) : whole(...LIGHT_SWATCH_KELVIN)(v);
+/** Without `effects`: that list belongs to a card. */
+const LIGHT_OPTIONS: Record<string, Check> = {
+  layout: among(LIGHT_LAYOUTS),
+  controls: among(LIGHT_CONTROLS),
+  collapse_off: bool,
+  light_color: bool,
+  primary: among(LIGHT_TEXTS),
+  secondary: among(LIGHT_TEXTS),
+  icon_shape: among(LIGHT_ICON_SHAPES),
+  slider_style: among(LIGHT_SLIDER_STYLES),
+  slider_height: within(...LIGHT_SLIDER_HEIGHT),
+  color_control: among(LIGHT_COLOR_CONTROLS),
+  swatches: (v) => Array.isArray(v) && v.length > 0 && v.length <= LIGHT_SWATCHES_MAX && v.every(swatch),
+  temperature_track: bool,
+  show_values: bool,
+  show_icons: bool,
+  power: bool,
+};
+
 const LINE_SHAPE = object({
   length: within(...LINE_SHAPE_LIMITS.length),
   align: oneOf('start center end'),
@@ -67,6 +90,8 @@ const LINE_SHAPE = object({
 });
 
 const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
+  // `light_options` is judged setting by setting in designValues
+  light: { show_brightness: bool, show_color_temp: bool, show_color: bool, show_effect: bool, compact: bool },
   button: { button_options: object({ press: oneOf('shrink sink glow'), second_line: bool, second_attribute: text, second_text: text }), button_style: oneOf('default outline flat icon-only'), icon, icon_color: colour, use_entity_color: bool, show_state: bool },
   gauge: {
     gauge_style: oneOf('half full three-quarter'),
@@ -191,6 +216,9 @@ export function designValues(module: SavedDesignModule, raw: unknown, left: Left
     } else if (key === 'states' && isObj(v)) {
       const s = states(module, v, left);
       if (Object.keys(s).length) out.states = s;
+    } else if (key === 'light_options' && isObj(v)) {
+      const o = pick(v, LIGHT_OPTIONS, 'light_options.', left);
+      if (Object.keys(o).length) out.light_options = o;
     } else if (key === 'feedback' && isObj(v)) {
       const f = pick(v, FEEDBACK, 'feedback.', left);
       if (Object.keys(f).length) out.feedback = f;
