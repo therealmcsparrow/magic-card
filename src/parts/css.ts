@@ -56,6 +56,18 @@ export const partsStyles = css`
   /* colour cycle turns the hue, which white, black and grey do not have */
   .mc-parts-bg {
     --mca-color-cycle-bg-c: #f44;
+    /* small shapes in the theme's accent would be lost on a surface of that same colour */
+    --p: #fff;
+    --mca-starfield-c: var(--p);
+    --mca-meteor-shower-c: var(--p);
+    --mca-bokeh-c: var(--p);
+    --mca-matrix-rain-c: var(--p);
+    --mca-smoke-c: var(--p);
+    --mca-clouds-drift-c: var(--p);
+    --mca-water-ripple-c: var(--p);
+  }
+  .mc-button-inner > .mc-parts-fx > .mc-parts-bg {
+    --p: currentColor;
   }
   /* twice the class: the card's own rule for animated modules would put the box in the flow, without a height */
   i.mc-parts-fx,
