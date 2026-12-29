@@ -139,6 +139,28 @@ A module can have 20 layers. A value outside these limits, an unknown part and a
 
 **Saved looks** lists the gauge designs in [My designs](../../design-studio/README.md). Pick one to give this gauge its look. The colour ranges are fitted to the Min and Max of this gauge, and its entity and dial settings stay. This needs Magic Card Utils.
 
+## Angles, ends and marks
+
+| Key | Values | Meaning |
+| --- | --- | --- |
+| `start_angle`, `end_angle` | -360 to 360 | The ends of the arc in degrees. 0 is the top and the angles run clockwise. One that you leave out follows the gauge style. The arc covers 30 to 360 degrees, and equal ends make a full circle. |
+| `cap` | `round`, `flat` | The ends of the arc. |
+| `range_gap` | 0 to 20 (degrees) | The gap between colour ranges drawn as segments. |
+| `minor_ticks` | 0 to 10 | Small marks between two tick marks. |
+| `value_position` | `center`, `below`, `above`, `hidden` | Where the value stands. Without it, the gauge style decides. |
+
+The drawing fits itself to the arc. Dragging the gauge as a dial follows the same angles.
+
+```yaml
+type: gauge
+entity: sensor.wind_speed
+start_angle: -120
+end_angle: 120
+cap: flat
+ticks: 6
+minor_ticks: 4
+```
+
 ## Example
 
 ```yaml

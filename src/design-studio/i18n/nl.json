@@ -383,9 +383,37 @@
     "text": "Wat er na een tik gebeurt",
     "hash": "26d1b411"
   },
+  "design-studio.clock.12-hour": {
+    "text": "12-uurs",
+    "hash": "c3a5f141"
+  },
+  "design-studio.clock.24-hour": {
+    "text": "24-uurs",
+    "hash": "0a56a0dd"
+  },
   "design-studio.clock.about-the-preview": {
     "text": "De klok toont de tijd van je eigen apparaat.",
     "hash": "4159fffd"
+  },
+  "design-studio.clock.above": {
+    "text": "Boven de tijd",
+    "hash": "7c772905"
+  },
+  "design-studio.clock.analogue": {
+    "text": "Analoog",
+    "hash": "8723a856"
+  },
+  "design-studio.clock.automatic": {
+    "text": "Automatisch",
+    "hash": "d461a493"
+  },
+  "design-studio.clock.below": {
+    "text": "Onder de tijd",
+    "hash": "d7448c81"
+  },
+  "design-studio.clock.clock-face": {
+    "text": "Wijzerplaat of cijfers",
+    "hash": "575d66a4"
   },
   "design-studio.clock.date-format": {
     "text": "Datumnotatie",
@@ -395,9 +423,65 @@
     "text": "De datum staat uit.",
     "hash": "a303d9a6"
   },
+  "design-studio.clock.date-place": {
+    "text": "Plaats van de datum",
+    "hash": "70b4f762"
+  },
+  "design-studio.clock.digital": {
+    "text": "Digitaal",
+    "hash": "42be1f53"
+  },
+  "design-studio.clock.end": {
+    "text": "Na de tijd",
+    "hash": "c997cbc1"
+  },
+  "design-studio.clock.face-is-analogue": {
+    "text": "De klok heeft een wijzerplaat.",
+    "hash": "12fd5b66"
+  },
+  "design-studio.clock.face-is-digital": {
+    "text": "De klok toont cijfers.",
+    "hash": "39679097"
+  },
+  "design-studio.clock.follow-card": {
+    "text": "Zoals op de kaart",
+    "hash": "db05fe94"
+  },
+  "design-studio.clock.hours": {
+    "text": "Elk uur",
+    "hash": "a4bac465"
+  },
+  "design-studio.clock.leading-zero": {
+    "text": "Nul voor het uur",
+    "hash": "52fd6fc2"
+  },
+  "design-studio.clock.marks": {
+    "text": "Streepjes",
+    "hash": "ba0071cd"
+  },
+  "design-studio.clock.marks-are-off": {
+    "text": "De plaat heeft geen streepjes of cijfers.",
+    "hash": "d830b58a"
+  },
+  "design-studio.clock.minutes": {
+    "text": "Elke minuut",
+    "hash": "3c14fb8a"
+  },
   "design-studio.clock.name": {
     "text": "Klok",
     "hash": "93ff9273"
+  },
+  "design-studio.clock.no": {
+    "text": "Nee",
+    "hash": "1ea442a1"
+  },
+  "design-studio.clock.none": {
+    "text": "Geen",
+    "hash": "dc937b59"
+  },
+  "design-studio.clock.numerals": {
+    "text": "Cijfers op de plaat",
+    "hash": "5b4fb66b"
   },
   "design-studio.clock.preset-aurora": {
     "text": "Noorderlicht",
@@ -422,6 +506,14 @@
   "design-studio.clock.preset-classic-help": {
     "text": "Tijd met een korte datum",
     "hash": "1b532c14"
+  },
+  "design-studio.clock.preset-dial": {
+    "text": "Wijzerplaat",
+    "hash": "9f2c3557"
+  },
+  "design-studio.clock.preset-dial-help": {
+    "text": "Wijzers met een streep per uur",
+    "hash": "4e70781c"
   },
   "design-studio.clock.preset-large": {
     "text": "Groot",
@@ -455,6 +547,26 @@
     "text": "Met seconden en de hele datum",
     "hash": "66304cec"
   },
+  "design-studio.clock.preset-station": {
+    "text": "Station",
+    "hash": "115ccf96"
+  },
+  "design-studio.clock.preset-station-help": {
+    "text": "Cijfers, minuutstrepen en vloeiende wijzer",
+    "hash": "753af841"
+  },
+  "design-studio.clock.quarters": {
+    "text": "Kwartieren",
+    "hash": "43aea86d"
+  },
+  "design-studio.clock.second-hand": {
+    "text": "Secondewijzer",
+    "hash": "458b3e46"
+  },
+  "design-studio.clock.seconds-are-off": {
+    "text": "De secondewijzer staat uit.",
+    "hash": "7e574253"
+  },
   "design-studio.clock.show-date": {
     "text": "Datum tonen",
     "hash": "d877bdbf"
@@ -463,9 +575,29 @@
     "text": "Seconden tonen",
     "hash": "f516b99a"
   },
+  "design-studio.clock.smooth": {
+    "text": "Draait vloeiend",
+    "hash": "077dc6f7"
+  },
+  "design-studio.clock.start": {
+    "text": "Voor de tijd",
+    "hash": "9e35e4d4"
+  },
+  "design-studio.clock.tick": {
+    "text": "Tikt",
+    "hash": "5b50f27e"
+  },
   "design-studio.clock.time-and-date": {
     "text": "Tijd en datum",
     "hash": "69516fe4"
+  },
+  "design-studio.clock.time-format": {
+    "text": "Tijdnotatie",
+    "hash": "80d7dcf2"
+  },
+  "design-studio.clock.yes": {
+    "text": "Ja",
+    "hash": "85a39ab3"
   },
   "design-studio.common.design": {
     "text": "Vormgeving",
@@ -715,13 +847,33 @@
     "text": "Per dag",
     "hash": "b36c2611"
   },
+  "design-studio.forecast.day-names": {
+    "text": "Dagnamen",
+    "hash": "ef24a65b"
+  },
   "design-studio.forecast.hourly": {
     "text": "Per uur",
     "hash": "eab0cd8f"
   },
+  "design-studio.forecast.item-gap": {
+    "text": "Ruimte tussen dagen",
+    "hash": "06b35bd3"
+  },
   "design-studio.forecast.kind": {
     "text": "Soort verwachting",
     "hash": "8598988c"
+  },
+  "design-studio.forecast.layout": {
+    "text": "Indeling",
+    "hash": "a5119091"
+  },
+  "design-studio.forecast.list": {
+    "text": "Onder elkaar",
+    "hash": "7527199d"
+  },
+  "design-studio.forecast.long": {
+    "text": "Voluit",
+    "hash": "008dacb6"
   },
   "design-studio.forecast.low-is-daily": {
     "text": "De verwachting per uur heeft geen laagste temperatuur. Zet het voorbeeld op per dag om die te zien.",
@@ -730,6 +882,10 @@
   "design-studio.forecast.name": {
     "text": "Verwachting",
     "hash": "75205de8"
+  },
+  "design-studio.forecast.narrow": {
+    "text": "Eén letter",
+    "hash": "6a8be84f"
   },
   "design-studio.forecast.night": {
     "text": "Nacht",
@@ -750,6 +906,14 @@
   "design-studio.forecast.preset-classic-help": {
     "text": "Dagen met pictogram, temperaturen en regen",
     "hash": "85a0f942"
+  },
+  "design-studio.forecast.preset-days": {
+    "text": "Daglijst",
+    "hash": "cbe357db"
+  },
+  "design-studio.forecast.preset-days-help": {
+    "text": "Eén dag per regel met temperatuurbalken",
+    "hash": "db707ea3"
   },
   "design-studio.forecast.preset-detailed": {
     "text": "Uitgebreid",
@@ -775,6 +939,14 @@
     "text": "Hoeveel regen, zonder temperaturen",
     "hash": "32c7b67a"
   },
+  "design-studio.forecast.preset-spread": {
+    "text": "Bereik",
+    "hash": "5de74a81"
+  },
+  "design-studio.forecast.preset-spread-help": {
+    "text": "Dagen naast elkaar met een warme temperatuurbalk",
+    "hash": "0cd6cb6d"
+  },
   "design-studio.forecast.preset-tiles": {
     "text": "Tegels",
     "hash": "4da22a36"
@@ -795,6 +967,22 @@
     "text": "Regen staat uit.",
     "hash": "38583054"
   },
+  "design-studio.forecast.range-is-daily": {
+    "text": "Een verwachting per uur heeft geen temperatuurbalk",
+    "hash": "895e1fa4"
+  },
+  "design-studio.forecast.range-is-off": {
+    "text": "De temperatuurbalk staat uit",
+    "hash": "921fca44"
+  },
+  "design-studio.forecast.row": {
+    "text": "Naast elkaar",
+    "hash": "a3d7b387"
+  },
+  "design-studio.forecast.short": {
+    "text": "Kort",
+    "hash": "f5d61ead"
+  },
   "design-studio.forecast.show-rain": {
     "text": "Regen tonen",
     "hash": "c066f4bf"
@@ -806,6 +994,14 @@
   "design-studio.forecast.show-wind": {
     "text": "Wind tonen",
     "hash": "d00b7722"
+  },
+  "design-studio.forecast.temp-bar": {
+    "text": "Temperatuurbalk",
+    "hash": "a8762602"
+  },
+  "design-studio.forecast.temp-bar-help": {
+    "text": "Van laag tot hoog, op één schaal voor alle getoonde dagen.",
+    "hash": "fa103211"
   },
   "design-studio.forecast.temperature-is-off": {
     "text": "De temperatuur staat uit.",
@@ -826,6 +1022,10 @@
   "design-studio.gauge.add-range": {
     "text": "Bereik toevoegen",
     "hash": "55fb64b6"
+  },
+  "design-studio.gauge.angles-help": {
+    "text": "In graden: 0 is boven, met de klok mee. Leeg volgt de vorm.",
+    "hash": "a2848686"
   },
   "design-studio.gauge.arc": {
     "text": "Boog",
@@ -855,13 +1055,25 @@
     "text": "Punt",
     "hash": "599079bc"
   },
+  "design-studio.gauge.end-angle": {
+    "text": "Eindhoek",
+    "hash": "2266dc9b"
+  },
   "design-studio.gauge.end-of-colour-range": {
     "text": "Grens {n} van de kleurbereiken",
     "hash": "6dfa5250"
   },
+  "design-studio.gauge.ends": {
+    "text": "Uiteinden",
+    "hash": "e98982c9"
+  },
   "design-studio.gauge.enlarged": {
     "text": "Vergroot",
     "hash": "525016e8"
+  },
+  "design-studio.gauge.flat": {
+    "text": "Recht",
+    "hash": "9285cedc"
   },
   "design-studio.gauge.from-percent": {
     "text": "Van (%)",
@@ -882,6 +1094,10 @@
   "design-studio.gauge.line": {
     "text": "Lijn",
     "hash": "d7852cd0"
+  },
+  "design-studio.gauge.minor-ticks": {
+    "text": "Kleine streepjes",
+    "hash": "27889a0d"
   },
   "design-studio.gauge.name": {
     "text": "Meter",
@@ -931,6 +1147,14 @@
     "text": "Dunne boog met een punt en maatstreepjes",
     "hash": "dbe8dc80"
   },
+  "design-studio.gauge.preset-quarter": {
+    "text": "Kwartboog",
+    "hash": "d3e1183f"
+  },
+  "design-studio.gauge.preset-quarter-help": {
+    "text": "Een kwart cirkel in drie kleuren",
+    "hash": "bf3e759f"
+  },
   "design-studio.gauge.preset-ring": {
     "text": "Ring",
     "hash": "b3f952e8"
@@ -938,6 +1162,14 @@
   "design-studio.gauge.preset-ring-help": {
     "text": "Hele cirkel met een grote waarde",
     "hash": "895cdf17"
+  },
+  "design-studio.gauge.preset-speedometer": {
+    "text": "Snelheidsmeter",
+    "hash": "c5f00470"
+  },
+  "design-studio.gauge.preset-speedometer-help": {
+    "text": "Een brede wijzerplaat met fijne streepjes",
+    "hash": "b7e32e4f"
   },
   "design-studio.gauge.preset-traffic-light": {
     "text": "Stoplicht",
@@ -947,6 +1179,10 @@
     "text": "Groen, oranje en rood langs de boog",
     "hash": "c3451057"
   },
+  "design-studio.gauge.range-gap": {
+    "text": "Ruimte tussen bereiken",
+    "hash": "32404c38"
+  },
   "design-studio.gauge.range-n": {
     "text": "Bereik {n}",
     "hash": "b67c65db"
@@ -954,6 +1190,10 @@
   "design-studio.gauge.real-size": {
     "text": "Ware grootte",
     "hash": "ce3fc857"
+  },
+  "design-studio.gauge.round": {
+    "text": "Rond",
+    "hash": "cd9558ac"
   },
   "design-studio.gauge.segments": {
     "text": "Segmenten",
@@ -991,6 +1231,10 @@
     "text": "Grootte (px)",
     "hash": "2c1cb5c6"
   },
+  "design-studio.gauge.start-angle": {
+    "text": "Beginhoek",
+    "hash": "d7659be0"
+  },
   "design-studio.gauge.test-value": {
     "text": "Testwaarde",
     "hash": "58a80d5d"
@@ -1015,13 +1259,41 @@
     "text": "Kleur van de baan",
     "hash": "35fa3b90"
   },
+  "design-studio.gauge.value-above": {
+    "text": "Boven",
+    "hash": "80792346"
+  },
   "design-studio.gauge.value-and-text": {
     "text": "Waarde en tekst",
     "hash": "a4b55202"
   },
+  "design-studio.gauge.value-below": {
+    "text": "Onder",
+    "hash": "a53dffff"
+  },
+  "design-studio.gauge.value-center": {
+    "text": "Midden",
+    "hash": "45c19322"
+  },
+  "design-studio.gauge.value-default": {
+    "text": "Volgens de vorm",
+    "hash": "239d11c0"
+  },
+  "design-studio.gauge.value-hidden": {
+    "text": "Verborgen",
+    "hash": "7e6fefff"
+  },
   "design-studio.gauge.value-in-range-colour": {
     "text": "Waarde in kleur van het bereik",
     "hash": "7b4f06b3"
+  },
+  "design-studio.gauge.value-is-hidden": {
+    "text": "De waarde is verborgen.",
+    "hash": "566ebceb"
+  },
+  "design-studio.gauge.value-position": {
+    "text": "Plaats van de waarde",
+    "hash": "4570f6fc"
   },
   "design-studio.gauge.value-size": {
     "text": "Grootte van de waarde",
@@ -2083,6 +2355,10 @@
     "text": "Dag",
     "hash": "8f2364e1"
   },
+  "design-studio.selection.part-face": {
+    "text": "Wijzerplaat",
+    "hash": "9f2c3557"
+  },
   "design-studio.selection.part-fill": {
     "text": "Vulling",
     "hash": "033955d4"
@@ -2098,6 +2374,10 @@
   "design-studio.selection.part-handle-high": {
     "text": "Bovenste greep",
     "hash": "322b6a3b"
+  },
+  "design-studio.selection.part-hour": {
+    "text": "Uurwijzer",
+    "hash": "b53f40bf"
   },
   "design-studio.selection.part-icon": {
     "text": "Pictogram",
@@ -2119,9 +2399,17 @@
     "text": "Minimumtemperatuur",
     "hash": "8710a4be"
   },
+  "design-studio.selection.part-marks": {
+    "text": "Streepjes en cijfers",
+    "hash": "0a290530"
+  },
   "design-studio.selection.part-meta": {
     "text": "Details",
     "hash": "45989de4"
+  },
+  "design-studio.selection.part-minute": {
+    "text": "Minutenwijzer",
+    "hash": "54ef0773"
   },
   "design-studio.selection.part-name": {
     "text": "Naam",
@@ -2139,9 +2427,17 @@
     "text": "Regen",
     "hash": "a6d20aa6"
   },
+  "design-studio.selection.part-range": {
+    "text": "Temperatuurbalk",
+    "hash": "a8762602"
+  },
   "design-studio.selection.part-ranges": {
     "text": "Kleurbereiken",
     "hash": "8de38687"
+  },
+  "design-studio.selection.part-second": {
+    "text": "Secondewijzer",
+    "hash": "458b3e46"
   },
   "design-studio.selection.part-state": {
     "text": "Statustekst",

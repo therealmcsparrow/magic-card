@@ -1908,6 +1908,21 @@
     "note": "Time format option showing the clock from 00:00 to 23:59, for example 15:45.",
     "max": 15
   },
+  "card-editor.clock-editor.above": {
+    "text": "Above the time",
+    "note": "Date place option.",
+    "max": 20
+  },
+  "card-editor.clock-editor.analogue": {
+    "text": "Analogue",
+    "note": "Clock face option showing a dial with hands.",
+    "max": 16
+  },
+  "card-editor.clock-editor.automatic": {
+    "text": "Automatic",
+    "note": "Option that follows the usual way of the time format.",
+    "max": 16
+  },
   "card-editor.clock-editor.automatic-format-from-your-profile": {
     "text": "Automatic ({format}, from your profile)",
     "note": "Option for the clock's hour format. {format} is the format taken from the user's Home Assistant profile, for example 24-hour.",
@@ -1915,6 +1930,16 @@
     "vars": {
       "format": "The value that replaces format in the text."
     }
+  },
+  "card-editor.clock-editor.below": {
+    "text": "Below the time",
+    "note": "Date place option.",
+    "max": 20
+  },
+  "card-editor.clock-editor.clock-face": {
+    "text": "Clock face",
+    "note": "Dropdown choosing a digital time or a dial with hands.",
+    "max": 24
   },
   "card-editor.clock-editor.custom-pattern": {
     "text": "Custom pattern",
@@ -1931,6 +1956,26 @@
     "note": "Label of the text field for a custom date pattern, used when the date format is custom.",
     "max": 20
   },
+  "card-editor.clock-editor.date-place": {
+    "text": "Place of the date",
+    "note": "Dropdown choosing where the date is shown next to the time.",
+    "max": 24
+  },
+  "card-editor.clock-editor.digital": {
+    "text": "Digital",
+    "note": "Clock face option showing the time in figures.",
+    "max": 16
+  },
+  "card-editor.clock-editor.end": {
+    "text": "After the time",
+    "note": "Date place option: on the side where reading ends.",
+    "max": 20
+  },
+  "card-editor.clock-editor.hours": {
+    "text": "Every hour",
+    "note": "Option showing a mark or number at every hour.",
+    "max": 16
+  },
   "card-editor.clock-editor.iso-example": {
     "text": "ISO ({example})",
     "note": "Date format option. {example} is a sample date in this format, for example 2026-10-28. ISO is the international standard date format.",
@@ -1938,6 +1983,11 @@
     "vars": {
       "example": "The value that replaces example in the text."
     }
+  },
+  "card-editor.clock-editor.leading-zero": {
+    "text": "Leading zero on the hour",
+    "note": "Dropdown choosing whether 9 o'clock is written as 09.",
+    "max": 32
   },
   "card-editor.clock-editor.long-example": {
     "text": "Long ({example})",
@@ -1947,6 +1997,11 @@
       "example": "The value that replaces example in the text."
     }
   },
+  "card-editor.clock-editor.marks": {
+    "text": "Marks on the dial",
+    "note": "Dropdown choosing the tick marks around an analogue clock.",
+    "max": 24
+  },
   "card-editor.clock-editor.medium-example": {
     "text": "Medium ({example})",
     "note": "Date format option (medium length, between Long and Short). {example} is a sample date written in this format.",
@@ -1955,6 +2010,26 @@
       "example": "The value that replaces example in the text."
     }
   },
+  "card-editor.clock-editor.minutes": {
+    "text": "Every minute",
+    "note": "Option showing a mark at every minute.",
+    "max": 16
+  },
+  "card-editor.clock-editor.no": {
+    "text": "No",
+    "note": "Option that writes the hour without a zero in front.",
+    "max": 8
+  },
+  "card-editor.clock-editor.none": {
+    "text": "None",
+    "note": "Option that leaves the marks or numbers off the dial.",
+    "max": 12
+  },
+  "card-editor.clock-editor.numerals": {
+    "text": "Numbers on the dial",
+    "note": "Dropdown choosing the numbers around an analogue clock.",
+    "max": 24
+  },
   "card-editor.clock-editor.numeric-example": {
     "text": "Numeric ({example})",
     "note": "Date format option (digits only). {example} is a sample date written in this format.",
@@ -1962,6 +2037,16 @@
     "vars": {
       "example": "The value that replaces example in the text."
     }
+  },
+  "card-editor.clock-editor.quarters": {
+    "text": "Quarters",
+    "note": "Option showing marks or numbers at 12, 3, 6 and 9 only.",
+    "max": 16
+  },
+  "card-editor.clock-editor.second-hand": {
+    "text": "Second hand",
+    "note": "Dropdown choosing how the second hand moves.",
+    "max": 24
   },
   "card-editor.clock-editor.short-example": {
     "text": "Short ({example})",
@@ -1981,10 +2066,30 @@
     "note": "Switch that adds a seconds count to the time on the clock card.",
     "max": 20
   },
+  "card-editor.clock-editor.smooth": {
+    "text": "Sweeps smoothly",
+    "note": "Second hand option: it moves without steps.",
+    "max": 20
+  },
+  "card-editor.clock-editor.start": {
+    "text": "Before the time",
+    "note": "Date place option: on the side where reading starts.",
+    "max": 20
+  },
+  "card-editor.clock-editor.tick": {
+    "text": "Ticks",
+    "note": "Second hand option: it jumps once a second.",
+    "max": 16
+  },
   "card-editor.clock-editor.time-format": {
     "text": "Time format",
     "note": "Label of the dropdown choosing 12-hour, 24-hour or a custom pattern for the clock time.",
     "max": 20
+  },
+  "card-editor.clock-editor.yes": {
+    "text": "Yes",
+    "note": "Option that writes the hour with two digits.",
+    "max": 8
   },
   "card-editor.clock-editor.yyyy-year-mmmm-mmm-month-name-mm-m-month": {
     "text": "YYYY year, MMMM / MMM month name, MM / M month, DD / D day, dddd / ddd weekday. Text in [brackets] is kept as is.",
@@ -4033,6 +4138,11 @@
     "note": "Forecast type option showing one forecast entry per day.",
     "max": 10
   },
+  "card-editor.forecast-editor.day-names": {
+    "text": "Day names",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
   "card-editor.forecast-editor.forecast-type": {
     "text": "Forecast type",
     "note": "Label of the dropdown choosing daily, hourly or twice-daily forecast entries.",
@@ -4043,10 +4153,45 @@
     "note": "Forecast type option showing one forecast entry per hour.",
     "max": 10
   },
+  "card-editor.forecast-editor.item-gap": {
+    "text": "Space between days (px)",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 30
+  },
+  "card-editor.forecast-editor.layout": {
+    "text": "Layout",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.forecast-editor.list": {
+    "text": "Under each other",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 24
+  },
+  "card-editor.forecast-editor.long": {
+    "text": "Full",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.forecast-editor.narrow": {
+    "text": "One letter",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
   "card-editor.forecast-editor.number-of-forecasts": {
     "text": "Number of forecasts",
     "note": "Field label in the forecast module editor for how many forecast entries to display.",
     "max": 35
+  },
+  "card-editor.forecast-editor.row": {
+    "text": "Side by side",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.forecast-editor.short": {
+    "text": "Short",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
   },
   "card-editor.forecast-editor.show-precipitation": {
     "text": "Show precipitation",
@@ -4062,6 +4207,16 @@
     "text": "Show wind",
     "note": "Switch that adds the forecast wind speed to each forecast entry.",
     "max": 15
+  },
+  "card-editor.forecast-editor.temperature-bar": {
+    "text": "Temperature bar",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 25
+  },
+  "card-editor.forecast-editor.temperature-bar-help": {
+    "text": "Low to high, on one scale for all days shown.",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 70
   },
   "card-editor.forecast-editor.this-entity-has-no-type-forecast": {
     "text": "This entity has no {type} forecast; {fallback} is shown.",
@@ -4089,6 +4244,11 @@
     "text": "Weather entity",
     "note": "Label of the entity picker for the weather entity that supplies the forecast.",
     "max": 25
+  },
+  "card-editor.gauge-editor.angles-help": {
+    "text": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+    "note": "Label or help text of a gauge setting.",
+    "max": 110
   },
   "card-editor.gauge-editor.arc-thickness": {
     "text": "Arc thickness",
@@ -4120,10 +4280,25 @@
     "note": "Help below the switch 'Set the value with the gauge'.",
     "max": 190
   },
+  "card-editor.gauge-editor.end-angle": {
+    "text": "End angle",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.ends": {
+    "text": "Ends",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "card-editor.gauge-editor.entity": {
     "text": "Entity",
     "note": "Label of the picker for the entity whose value the gauge displays.",
     "max": 10
+  },
+  "card-editor.gauge-editor.flat": {
+    "text": "Flat",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
   },
   "card-editor.gauge-editor.full-circle": {
     "text": "Full (circle)",
@@ -4170,6 +4345,11 @@
     "note": "Label of the number field for the value at the empty end of the gauge scale.",
     "max": 5
   },
+  "card-editor.gauge-editor.minor-ticks": {
+    "text": "Minor tick marks",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "card-editor.gauge-editor.needle-colour": {
     "text": "Needle colour",
     "note": "Label of the colour field for the needle of the gauge.",
@@ -4189,6 +4369,16 @@
     "text": "Pointer",
     "note": "Needle style option: a needle that tapers to a point.",
     "max": 12
+  },
+  "card-editor.gauge-editor.range-gap": {
+    "text": "Gap between ranges",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.round": {
+    "text": "Round",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
   },
   "card-editor.gauge-editor.segments": {
     "text": "Segments",
@@ -4225,6 +4415,11 @@
     "note": "Hint under the Size and Arc thickness fields of the gauge. The names match those field labels.",
     "max": 150
   },
+  "card-editor.gauge-editor.start-angle": {
+    "text": "Start angle",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "card-editor.gauge-editor.step": {
     "text": "Step",
     "note": "Number field: the size of one step of the value.",
@@ -4255,10 +4450,35 @@
     "note": "Switch. When on, the entity gets the new value during the drag instead of only on release.",
     "max": 32
   },
+  "card-editor.gauge-editor.value-above": {
+    "text": "Above",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.value-below": {
+    "text": "Below",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.value-center": {
+    "text": "Centre",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.value-hidden": {
+    "text": "Hidden",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "card-editor.gauge-editor.value-in-range-colour": {
     "text": "Value in range colour",
     "note": "Switch label: the value text takes the colour of the colour range it is in.",
     "max": 35
+  },
+  "card-editor.gauge-editor.value-position": {
+    "text": "Value position",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
   },
   "card-editor.gauge-editor.value-size": {
     "text": "Value size",

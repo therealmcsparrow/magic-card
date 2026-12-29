@@ -1132,6 +1132,18 @@ export interface GaugeModuleConfig extends CardModule, NumberFormat, PartsConfig
   track_color?: string;
   /** How the colour ranges show: the whole arc in the colour of the value's range (default), every range along the arc, or blended. */
   range_style?: 'solid' | 'segments' | 'gradient';
+  /** Ends of the arc in degrees, -360 to 360: 0 is the top, clockwise. One that is absent follows `gauge_style`.
+   * The arc covers 30 to 360 degrees from start to end; equal ends make a full circle. */
+  start_angle?: number;
+  end_angle?: number;
+  /** Ends of the arc (default: as the shape has them). */
+  cap?: 'round' | 'flat';
+  /** Degrees between the colour ranges drawn as segments, 0-20. */
+  range_gap?: number;
+  /** Small marks between two tick marks, 0-10. */
+  minor_ticks?: number;
+  /** Where the value stands (default: as the shape has it). */
+  value_position?: 'center' | 'below' | 'above' | 'hidden';
   needle_style?: 'line' | 'pointer' | 'dot';
   /** Colour of the needle (default: the colour of the value's range). */
   needle_color?: string;
@@ -1260,6 +1272,17 @@ export interface ClockModuleConfig extends CardModule {
   show_seconds?: boolean;
   show_date?: boolean;
   date_format?: string;
+  /** Unset is digital. */
+  clock_face?: 'digital' | 'analogue';
+  /** Marks on the dial; unset is every hour. */
+  marks?: 'none' | 'quarters' | 'hours' | 'minutes';
+  numerals?: 'none' | 'quarters' | 'all';
+  /** Unset is tick. */
+  second_hand?: 'smooth' | 'tick';
+  /** The hour of the digital time with two digits; unset is as the time format writes it. */
+  leading_zero?: boolean;
+  /** Unset is below the time. */
+  date_place?: 'above' | 'below' | 'start' | 'end';
 }
 
 export interface WeatherModuleConfig extends CardModule, IconFxKeys {
@@ -1281,6 +1304,14 @@ export interface ForecastModuleConfig extends CardModule, IconFxKeys {
   show_temperature?: boolean;
   show_precipitation?: boolean;
   show_wind?: boolean;
+  /** Days side by side (default) or under each other. */
+  forecast_layout?: 'row' | 'list';
+  /** Space between the days in px, 0 to 40. */
+  item_gap?: number;
+  /** Length of the weekday name (default short). */
+  day_names?: 'narrow' | 'short' | 'long';
+  /** A bar from the low to the high temperature, on one scale across the shown days; not for hourly. */
+  temp_bar?: boolean;
 }
 
 export interface VideoBgModuleConfig extends CardModule {

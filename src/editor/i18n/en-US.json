@@ -1467,9 +1467,29 @@
     "text": "24-hour",
     "hash": "0a56a0dd"
   },
+  "card-editor.clock-editor.above": {
+    "text": "Above the time",
+    "hash": "7c772905"
+  },
+  "card-editor.clock-editor.analogue": {
+    "text": "Analogue",
+    "hash": "8723a856"
+  },
+  "card-editor.clock-editor.automatic": {
+    "text": "Automatic",
+    "hash": "d461a493"
+  },
   "card-editor.clock-editor.automatic-format-from-your-profile": {
     "text": "Automatic ({format}, from your profile)",
     "hash": "600a8008"
+  },
+  "card-editor.clock-editor.below": {
+    "text": "Below the time",
+    "hash": "d7448c81"
+  },
+  "card-editor.clock-editor.clock-face": {
+    "text": "Clock face",
+    "hash": "575d66a4"
   },
   "card-editor.clock-editor.custom-pattern": {
     "text": "Custom pattern",
@@ -1483,21 +1503,69 @@
     "text": "Date pattern",
     "hash": "5067473c"
   },
+  "card-editor.clock-editor.date-place": {
+    "text": "Place of the date",
+    "hash": "70b4f762"
+  },
+  "card-editor.clock-editor.digital": {
+    "text": "Digital",
+    "hash": "42be1f53"
+  },
+  "card-editor.clock-editor.end": {
+    "text": "After the time",
+    "hash": "c997cbc1"
+  },
+  "card-editor.clock-editor.hours": {
+    "text": "Every hour",
+    "hash": "a4bac465"
+  },
   "card-editor.clock-editor.iso-example": {
     "text": "ISO ({example})",
     "hash": "95d21a5b"
+  },
+  "card-editor.clock-editor.leading-zero": {
+    "text": "Leading zero on the hour",
+    "hash": "52fd6fc2"
   },
   "card-editor.clock-editor.long-example": {
     "text": "Long ({example})",
     "hash": "b695f8cd"
   },
+  "card-editor.clock-editor.marks": {
+    "text": "Marks on the dial",
+    "hash": "ba0071cd"
+  },
   "card-editor.clock-editor.medium-example": {
     "text": "Medium ({example})",
     "hash": "3487f256"
   },
+  "card-editor.clock-editor.minutes": {
+    "text": "Every minute",
+    "hash": "3c14fb8a"
+  },
+  "card-editor.clock-editor.no": {
+    "text": "No",
+    "hash": "1ea442a1"
+  },
+  "card-editor.clock-editor.none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "card-editor.clock-editor.numerals": {
+    "text": "Numbers on the dial",
+    "hash": "5b4fb66b"
+  },
   "card-editor.clock-editor.numeric-example": {
     "text": "Numeric ({example})",
     "hash": "244084a4"
+  },
+  "card-editor.clock-editor.quarters": {
+    "text": "Quarters",
+    "hash": "43aea86d"
+  },
+  "card-editor.clock-editor.second-hand": {
+    "text": "Second hand",
+    "hash": "458b3e46"
   },
   "card-editor.clock-editor.short-example": {
     "text": "Short ({example})",
@@ -1511,9 +1579,25 @@
     "text": "Show seconds",
     "hash": "f516b99a"
   },
+  "card-editor.clock-editor.smooth": {
+    "text": "Sweeps smoothly",
+    "hash": "077dc6f7"
+  },
+  "card-editor.clock-editor.start": {
+    "text": "Before the time",
+    "hash": "9e35e4d4"
+  },
+  "card-editor.clock-editor.tick": {
+    "text": "Ticks",
+    "hash": "5b50f27e"
+  },
   "card-editor.clock-editor.time-format": {
     "text": "Time format",
     "hash": "80d7dcf2"
+  },
+  "card-editor.clock-editor.yes": {
+    "text": "Yes",
+    "hash": "85a39ab3"
   },
   "card-editor.clock-editor.yyyy-year-mmmm-mmm-month-name-mm-m-month": {
     "text": "YYYY year, MMMM / MMM month name, MM / M month, DD / D day, dddd / ddd weekday. Text in [brackets] is kept as is.",
@@ -2991,6 +3075,10 @@
     "text": "Daily",
     "hash": "b36c2611"
   },
+  "card-editor.forecast-editor.day-names": {
+    "text": "Day names",
+    "hash": "ef24a65b"
+  },
   "card-editor.forecast-editor.forecast-type": {
     "text": "Forecast type",
     "hash": "11b20bfe"
@@ -2999,9 +3087,37 @@
     "text": "Hourly",
     "hash": "eab0cd8f"
   },
+  "card-editor.forecast-editor.item-gap": {
+    "text": "Space between days (px)",
+    "hash": "6c4b6998"
+  },
+  "card-editor.forecast-editor.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "card-editor.forecast-editor.list": {
+    "text": "Under each other",
+    "hash": "7527199d"
+  },
+  "card-editor.forecast-editor.long": {
+    "text": "Full",
+    "hash": "008dacb6"
+  },
+  "card-editor.forecast-editor.narrow": {
+    "text": "One letter",
+    "hash": "6a8be84f"
+  },
   "card-editor.forecast-editor.number-of-forecasts": {
     "text": "Number of forecasts",
     "hash": "8eab2fc4"
+  },
+  "card-editor.forecast-editor.row": {
+    "text": "Side by side",
+    "hash": "a3d7b387"
+  },
+  "card-editor.forecast-editor.short": {
+    "text": "Short",
+    "hash": "f5d61ead"
   },
   "card-editor.forecast-editor.show-precipitation": {
     "text": "Show precipitation",
@@ -3014,6 +3130,14 @@
   "card-editor.forecast-editor.show-wind": {
     "text": "Show wind",
     "hash": "d00b7722"
+  },
+  "card-editor.forecast-editor.temperature-bar": {
+    "text": "Temperature bar",
+    "hash": "a8762602"
+  },
+  "card-editor.forecast-editor.temperature-bar-help": {
+    "text": "Low to high, on one scale for all days shown.",
+    "hash": "fa103211"
   },
   "card-editor.forecast-editor.this-entity-has-no-type-forecast": {
     "text": "This entity has no {type} forecast; {fallback} is shown.",
@@ -3030,6 +3154,10 @@
   "card-editor.forecast-editor.weather-entity": {
     "text": "Weather entity",
     "hash": "64dca57b"
+  },
+  "card-editor.gauge-editor.angles-help": {
+    "text": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+    "hash": "a2848686"
   },
   "card-editor.gauge-editor.arc-thickness": {
     "text": "Arc thickness",
@@ -3055,9 +3183,21 @@
     "text": "Drag along the arc, or use the arrow keys, to set the value. An entity that cannot be set, such as a sensor, still only shows its value.",
     "hash": "9e143b33"
   },
+  "card-editor.gauge-editor.end-angle": {
+    "text": "End angle",
+    "hash": "2266dc9b"
+  },
+  "card-editor.gauge-editor.ends": {
+    "text": "Ends",
+    "hash": "e98982c9"
+  },
   "card-editor.gauge-editor.entity": {
     "text": "Entity",
     "hash": "2ed3bb60"
+  },
+  "card-editor.gauge-editor.flat": {
+    "text": "Flat",
+    "hash": "9285cedc"
   },
   "card-editor.gauge-editor.full-circle": {
     "text": "Full (circle)",
@@ -3095,6 +3235,10 @@
     "text": "Min",
     "hash": "dea79332"
   },
+  "card-editor.gauge-editor.minor-ticks": {
+    "text": "Minor tick marks",
+    "hash": "27889a0d"
+  },
   "card-editor.gauge-editor.needle-colour": {
     "text": "Needle color",
     "hash": "7d462013"
@@ -3110,6 +3254,14 @@
   "card-editor.gauge-editor.pointer": {
     "text": "Pointer",
     "hash": "d00f1e4d"
+  },
+  "card-editor.gauge-editor.range-gap": {
+    "text": "Gap between ranges",
+    "hash": "32404c38"
+  },
+  "card-editor.gauge-editor.round": {
+    "text": "Round",
+    "hash": "cd9558ac"
   },
   "card-editor.gauge-editor.segments": {
     "text": "Segments",
@@ -3139,6 +3291,10 @@
     "text": "Size is the width in pixels. Arc thickness and value size are measured on a gauge that is 100 wide.",
     "hash": "61d08e48"
   },
+  "card-editor.gauge-editor.start-angle": {
+    "text": "Start angle",
+    "hash": "d7659be0"
+  },
   "card-editor.gauge-editor.step": {
     "text": "Step",
     "hash": "8e6a6cca"
@@ -3163,9 +3319,29 @@
     "text": "Update while dragging",
     "hash": "f7d07777"
   },
+  "card-editor.gauge-editor.value-above": {
+    "text": "Above",
+    "hash": "80792346"
+  },
+  "card-editor.gauge-editor.value-below": {
+    "text": "Below",
+    "hash": "a53dffff"
+  },
+  "card-editor.gauge-editor.value-center": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
+  "card-editor.gauge-editor.value-hidden": {
+    "text": "Hidden",
+    "hash": "7e6fefff"
+  },
   "card-editor.gauge-editor.value-in-range-colour": {
     "text": "Value in range color",
     "hash": "7b4f06b3"
+  },
+  "card-editor.gauge-editor.value-position": {
+    "text": "Value position",
+    "hash": "4570f6fc"
   },
   "card-editor.gauge-editor.value-size": {
     "text": "Value size",

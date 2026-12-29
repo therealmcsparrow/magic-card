@@ -383,9 +383,37 @@
     "text": "What happens after a tap",
     "hash": "26d1b411"
   },
+  "design-studio.clock.12-hour": {
+    "text": "12-hour",
+    "hash": "c3a5f141"
+  },
+  "design-studio.clock.24-hour": {
+    "text": "24-hour",
+    "hash": "0a56a0dd"
+  },
   "design-studio.clock.about-the-preview": {
     "text": "The clock shows the time of your own device.",
     "hash": "4159fffd"
+  },
+  "design-studio.clock.above": {
+    "text": "Above the time",
+    "hash": "7c772905"
+  },
+  "design-studio.clock.analogue": {
+    "text": "Analogue",
+    "hash": "8723a856"
+  },
+  "design-studio.clock.automatic": {
+    "text": "Automatic",
+    "hash": "d461a493"
+  },
+  "design-studio.clock.below": {
+    "text": "Below the time",
+    "hash": "d7448c81"
+  },
+  "design-studio.clock.clock-face": {
+    "text": "Clock face",
+    "hash": "575d66a4"
   },
   "design-studio.clock.date-format": {
     "text": "Date format",
@@ -395,9 +423,65 @@
     "text": "The date is switched off.",
     "hash": "a303d9a6"
   },
+  "design-studio.clock.date-place": {
+    "text": "Place of the date",
+    "hash": "70b4f762"
+  },
+  "design-studio.clock.digital": {
+    "text": "Digital",
+    "hash": "42be1f53"
+  },
+  "design-studio.clock.end": {
+    "text": "After the time",
+    "hash": "c997cbc1"
+  },
+  "design-studio.clock.face-is-analogue": {
+    "text": "The clock has a dial with hands.",
+    "hash": "12fd5b66"
+  },
+  "design-studio.clock.face-is-digital": {
+    "text": "The clock shows figures.",
+    "hash": "39679097"
+  },
+  "design-studio.clock.follow-card": {
+    "text": "As the card says",
+    "hash": "db05fe94"
+  },
+  "design-studio.clock.hours": {
+    "text": "Every hour",
+    "hash": "a4bac465"
+  },
+  "design-studio.clock.leading-zero": {
+    "text": "Leading zero on the hour",
+    "hash": "52fd6fc2"
+  },
+  "design-studio.clock.marks": {
+    "text": "Marks on the dial",
+    "hash": "ba0071cd"
+  },
+  "design-studio.clock.marks-are-off": {
+    "text": "The dial has no marks or numbers.",
+    "hash": "d830b58a"
+  },
+  "design-studio.clock.minutes": {
+    "text": "Every minute",
+    "hash": "3c14fb8a"
+  },
   "design-studio.clock.name": {
     "text": "Clock",
     "hash": "93ff9273"
+  },
+  "design-studio.clock.no": {
+    "text": "No",
+    "hash": "1ea442a1"
+  },
+  "design-studio.clock.none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "design-studio.clock.numerals": {
+    "text": "Numbers on the dial",
+    "hash": "5b4fb66b"
   },
   "design-studio.clock.preset-aurora": {
     "text": "Aurora",
@@ -422,6 +506,14 @@
   "design-studio.clock.preset-classic-help": {
     "text": "Time with a short date",
     "hash": "1b532c14"
+  },
+  "design-studio.clock.preset-dial": {
+    "text": "Dial",
+    "hash": "9f2c3557"
+  },
+  "design-studio.clock.preset-dial-help": {
+    "text": "Hands and a mark at every hour",
+    "hash": "4e70781c"
   },
   "design-studio.clock.preset-large": {
     "text": "Large",
@@ -455,6 +547,26 @@
     "text": "With seconds and the whole date",
     "hash": "66304cec"
   },
+  "design-studio.clock.preset-station": {
+    "text": "Station",
+    "hash": "115ccf96"
+  },
+  "design-studio.clock.preset-station-help": {
+    "text": "Numbers, minute marks and a sweeping hand",
+    "hash": "753af841"
+  },
+  "design-studio.clock.quarters": {
+    "text": "Quarters",
+    "hash": "43aea86d"
+  },
+  "design-studio.clock.second-hand": {
+    "text": "Second hand",
+    "hash": "458b3e46"
+  },
+  "design-studio.clock.seconds-are-off": {
+    "text": "The second hand is switched off.",
+    "hash": "7e574253"
+  },
   "design-studio.clock.show-date": {
     "text": "Show date",
     "hash": "d877bdbf"
@@ -463,9 +575,29 @@
     "text": "Show seconds",
     "hash": "f516b99a"
   },
+  "design-studio.clock.smooth": {
+    "text": "Sweeps smoothly",
+    "hash": "077dc6f7"
+  },
+  "design-studio.clock.start": {
+    "text": "Before the time",
+    "hash": "9e35e4d4"
+  },
+  "design-studio.clock.tick": {
+    "text": "Ticks",
+    "hash": "5b50f27e"
+  },
   "design-studio.clock.time-and-date": {
     "text": "Time and date",
     "hash": "69516fe4"
+  },
+  "design-studio.clock.time-format": {
+    "text": "Time format",
+    "hash": "80d7dcf2"
+  },
+  "design-studio.clock.yes": {
+    "text": "Yes",
+    "hash": "85a39ab3"
   },
   "design-studio.common.design": {
     "text": "Design",
@@ -715,13 +847,33 @@
     "text": "Daily",
     "hash": "b36c2611"
   },
+  "design-studio.forecast.day-names": {
+    "text": "Day names",
+    "hash": "ef24a65b"
+  },
   "design-studio.forecast.hourly": {
     "text": "Hourly",
     "hash": "eab0cd8f"
   },
+  "design-studio.forecast.item-gap": {
+    "text": "Space between days",
+    "hash": "06b35bd3"
+  },
   "design-studio.forecast.kind": {
     "text": "Kind of forecast",
     "hash": "8598988c"
+  },
+  "design-studio.forecast.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "design-studio.forecast.list": {
+    "text": "Under each other",
+    "hash": "7527199d"
+  },
+  "design-studio.forecast.long": {
+    "text": "Full",
+    "hash": "008dacb6"
   },
   "design-studio.forecast.low-is-daily": {
     "text": "The hourly forecast has no low temperature. Set the preview to daily to see it.",
@@ -730,6 +882,10 @@
   "design-studio.forecast.name": {
     "text": "Forecast",
     "hash": "75205de8"
+  },
+  "design-studio.forecast.narrow": {
+    "text": "One letter",
+    "hash": "6a8be84f"
   },
   "design-studio.forecast.night": {
     "text": "Night",
@@ -750,6 +906,14 @@
   "design-studio.forecast.preset-classic-help": {
     "text": "Days with icon, temperatures and rain",
     "hash": "85a0f942"
+  },
+  "design-studio.forecast.preset-days": {
+    "text": "Day list",
+    "hash": "cbe357db"
+  },
+  "design-studio.forecast.preset-days-help": {
+    "text": "One day per row with temperature bars",
+    "hash": "db707ea3"
   },
   "design-studio.forecast.preset-detailed": {
     "text": "Detailed",
@@ -775,6 +939,14 @@
     "text": "How much rain, without temperatures",
     "hash": "32c7b67a"
   },
+  "design-studio.forecast.preset-spread": {
+    "text": "Range",
+    "hash": "5de74a81"
+  },
+  "design-studio.forecast.preset-spread-help": {
+    "text": "Days side by side with a warm temperature bar",
+    "hash": "0cd6cb6d"
+  },
   "design-studio.forecast.preset-tiles": {
     "text": "Tiles",
     "hash": "4da22a36"
@@ -795,6 +967,22 @@
     "text": "Rain is switched off.",
     "hash": "38583054"
   },
+  "design-studio.forecast.range-is-daily": {
+    "text": "An hourly forecast has no temperature bar",
+    "hash": "895e1fa4"
+  },
+  "design-studio.forecast.range-is-off": {
+    "text": "The temperature bar is off",
+    "hash": "921fca44"
+  },
+  "design-studio.forecast.row": {
+    "text": "Side by side",
+    "hash": "a3d7b387"
+  },
+  "design-studio.forecast.short": {
+    "text": "Short",
+    "hash": "f5d61ead"
+  },
   "design-studio.forecast.show-rain": {
     "text": "Show rain",
     "hash": "c066f4bf"
@@ -806,6 +994,14 @@
   "design-studio.forecast.show-wind": {
     "text": "Show wind",
     "hash": "d00b7722"
+  },
+  "design-studio.forecast.temp-bar": {
+    "text": "Temperature bar",
+    "hash": "a8762602"
+  },
+  "design-studio.forecast.temp-bar-help": {
+    "text": "Low to high, on one scale for all days shown.",
+    "hash": "fa103211"
   },
   "design-studio.forecast.temperature-is-off": {
     "text": "The temperature is switched off.",
@@ -826,6 +1022,10 @@
   "design-studio.gauge.add-range": {
     "text": "Add range",
     "hash": "55fb64b6"
+  },
+  "design-studio.gauge.angles-help": {
+    "text": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+    "hash": "a2848686"
   },
   "design-studio.gauge.arc": {
     "text": "Arc",
@@ -855,13 +1055,25 @@
     "text": "Dot",
     "hash": "599079bc"
   },
+  "design-studio.gauge.end-angle": {
+    "text": "End angle",
+    "hash": "2266dc9b"
+  },
   "design-studio.gauge.end-of-colour-range": {
     "text": "Boundary {n} of the color ranges",
     "hash": "6dfa5250"
   },
+  "design-studio.gauge.ends": {
+    "text": "Ends",
+    "hash": "e98982c9"
+  },
   "design-studio.gauge.enlarged": {
     "text": "Enlarged",
     "hash": "525016e8"
+  },
+  "design-studio.gauge.flat": {
+    "text": "Flat",
+    "hash": "9285cedc"
   },
   "design-studio.gauge.from-percent": {
     "text": "From (%)",
@@ -882,6 +1094,10 @@
   "design-studio.gauge.line": {
     "text": "Line",
     "hash": "d7852cd0"
+  },
+  "design-studio.gauge.minor-ticks": {
+    "text": "Minor tick marks",
+    "hash": "27889a0d"
   },
   "design-studio.gauge.name": {
     "text": "Gauge",
@@ -931,6 +1147,14 @@
     "text": "Thin arc with a dot and tick marks",
     "hash": "dbe8dc80"
   },
+  "design-studio.gauge.preset-quarter": {
+    "text": "Quarter arc",
+    "hash": "d3e1183f"
+  },
+  "design-studio.gauge.preset-quarter-help": {
+    "text": "A quarter circle in three colors",
+    "hash": "bf3e759f"
+  },
   "design-studio.gauge.preset-ring": {
     "text": "Ring",
     "hash": "b3f952e8"
@@ -938,6 +1162,14 @@
   "design-studio.gauge.preset-ring-help": {
     "text": "Full circle with a large value",
     "hash": "895cdf17"
+  },
+  "design-studio.gauge.preset-speedometer": {
+    "text": "Speedometer",
+    "hash": "c5f00470"
+  },
+  "design-studio.gauge.preset-speedometer-help": {
+    "text": "A wide dial with fine marks",
+    "hash": "b7e32e4f"
   },
   "design-studio.gauge.preset-traffic-light": {
     "text": "Traffic light",
@@ -947,6 +1179,10 @@
     "text": "Green, orange and red along the arc",
     "hash": "c3451057"
   },
+  "design-studio.gauge.range-gap": {
+    "text": "Gap between ranges",
+    "hash": "32404c38"
+  },
   "design-studio.gauge.range-n": {
     "text": "Range {n}",
     "hash": "b67c65db"
@@ -954,6 +1190,10 @@
   "design-studio.gauge.real-size": {
     "text": "Real size",
     "hash": "ce3fc857"
+  },
+  "design-studio.gauge.round": {
+    "text": "Round",
+    "hash": "cd9558ac"
   },
   "design-studio.gauge.segments": {
     "text": "Segments",
@@ -991,6 +1231,10 @@
     "text": "Size (px)",
     "hash": "2c1cb5c6"
   },
+  "design-studio.gauge.start-angle": {
+    "text": "Start angle",
+    "hash": "d7659be0"
+  },
   "design-studio.gauge.test-value": {
     "text": "Test value",
     "hash": "58a80d5d"
@@ -1015,13 +1259,41 @@
     "text": "Track color",
     "hash": "35fa3b90"
   },
+  "design-studio.gauge.value-above": {
+    "text": "Above",
+    "hash": "80792346"
+  },
   "design-studio.gauge.value-and-text": {
     "text": "Value and text",
     "hash": "a4b55202"
   },
+  "design-studio.gauge.value-below": {
+    "text": "Below",
+    "hash": "a53dffff"
+  },
+  "design-studio.gauge.value-center": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
+  "design-studio.gauge.value-default": {
+    "text": "By shape",
+    "hash": "239d11c0"
+  },
+  "design-studio.gauge.value-hidden": {
+    "text": "Hidden",
+    "hash": "7e6fefff"
+  },
   "design-studio.gauge.value-in-range-colour": {
     "text": "Value in range color",
     "hash": "7b4f06b3"
+  },
+  "design-studio.gauge.value-is-hidden": {
+    "text": "The value is hidden.",
+    "hash": "566ebceb"
+  },
+  "design-studio.gauge.value-position": {
+    "text": "Value position",
+    "hash": "4570f6fc"
   },
   "design-studio.gauge.value-size": {
     "text": "Value size",
@@ -2083,6 +2355,10 @@
     "text": "Day",
     "hash": "8f2364e1"
   },
+  "design-studio.selection.part-face": {
+    "text": "Dial",
+    "hash": "9f2c3557"
+  },
   "design-studio.selection.part-fill": {
     "text": "Fill",
     "hash": "033955d4"
@@ -2098,6 +2374,10 @@
   "design-studio.selection.part-handle-high": {
     "text": "Upper handle",
     "hash": "322b6a3b"
+  },
+  "design-studio.selection.part-hour": {
+    "text": "Hour hand",
+    "hash": "b53f40bf"
   },
   "design-studio.selection.part-icon": {
     "text": "Icon",
@@ -2119,9 +2399,17 @@
     "text": "Low temperature",
     "hash": "8710a4be"
   },
+  "design-studio.selection.part-marks": {
+    "text": "Marks and numbers",
+    "hash": "0a290530"
+  },
   "design-studio.selection.part-meta": {
     "text": "Details",
     "hash": "45989de4"
+  },
+  "design-studio.selection.part-minute": {
+    "text": "Minute hand",
+    "hash": "54ef0773"
   },
   "design-studio.selection.part-name": {
     "text": "Name",
@@ -2139,9 +2427,17 @@
     "text": "Rain",
     "hash": "a6d20aa6"
   },
+  "design-studio.selection.part-range": {
+    "text": "Temperature bar",
+    "hash": "a8762602"
+  },
   "design-studio.selection.part-ranges": {
     "text": "Color ranges",
     "hash": "8de38687"
+  },
+  "design-studio.selection.part-second": {
+    "text": "Second hand",
+    "hash": "458b3e46"
   },
   "design-studio.selection.part-state": {
     "text": "State text",

@@ -486,10 +486,45 @@
     "note": "Choice of what the sample button gets as an answer.",
     "max": 40
   },
+  "design-studio.clock.12-hour": {
+    "text": "12-hour",
+    "note": "Time format option showing AM and PM.",
+    "max": 15
+  },
+  "design-studio.clock.24-hour": {
+    "text": "24-hour",
+    "note": "Time format option from 0 to 23 hours.",
+    "max": 15
+  },
   "design-studio.clock.about-the-preview": {
     "text": "The clock shows the time of your own device.",
     "note": "Sentence under the preview.",
     "max": 140
+  },
+  "design-studio.clock.above": {
+    "text": "Above the time",
+    "note": "Date place option.",
+    "max": 20
+  },
+  "design-studio.clock.analogue": {
+    "text": "Analogue",
+    "note": "Clock face option showing a dial with hands.",
+    "max": 16
+  },
+  "design-studio.clock.automatic": {
+    "text": "Automatic",
+    "note": "Option that follows the usual way of the time format.",
+    "max": 16
+  },
+  "design-studio.clock.below": {
+    "text": "Below the time",
+    "note": "Date place option.",
+    "max": 20
+  },
+  "design-studio.clock.clock-face": {
+    "text": "Clock face",
+    "note": "Dropdown choosing a digital time or a dial with hands.",
+    "max": 24
   },
   "design-studio.clock.date-format": {
     "text": "Date format",
@@ -501,10 +536,80 @@
     "note": "Shown when a part cannot be seen because a setting leaves it out.",
     "max": 80
   },
+  "design-studio.clock.date-place": {
+    "text": "Place of the date",
+    "note": "Dropdown choosing where the date is shown next to the time.",
+    "max": 24
+  },
+  "design-studio.clock.digital": {
+    "text": "Digital",
+    "note": "Clock face option showing the time in figures.",
+    "max": 16
+  },
+  "design-studio.clock.end": {
+    "text": "After the time",
+    "note": "Date place option: on the side where reading ends.",
+    "max": 20
+  },
+  "design-studio.clock.face-is-analogue": {
+    "text": "The clock has a dial with hands.",
+    "note": "Reason why the digital time cannot be changed.",
+    "max": 60
+  },
+  "design-studio.clock.face-is-digital": {
+    "text": "The clock shows figures.",
+    "note": "Reason why a part of the dial cannot be changed.",
+    "max": 60
+  },
+  "design-studio.clock.follow-card": {
+    "text": "As the card says",
+    "note": "Time format option: the design does not set 12 or 24 hours.",
+    "max": 24
+  },
+  "design-studio.clock.hours": {
+    "text": "Every hour",
+    "note": "Option showing a mark or number at every hour.",
+    "max": 16
+  },
+  "design-studio.clock.leading-zero": {
+    "text": "Leading zero on the hour",
+    "note": "Dropdown choosing whether 9 o'clock is written as 09.",
+    "max": 32
+  },
+  "design-studio.clock.marks": {
+    "text": "Marks on the dial",
+    "note": "Dropdown choosing the tick marks around an analogue clock.",
+    "max": 24
+  },
+  "design-studio.clock.marks-are-off": {
+    "text": "The dial has no marks or numbers.",
+    "note": "Reason why the marks cannot be changed.",
+    "max": 60
+  },
+  "design-studio.clock.minutes": {
+    "text": "Every minute",
+    "note": "Option showing a mark at every minute.",
+    "max": 16
+  },
   "design-studio.clock.name": {
     "text": "Clock",
     "note": "Name of the module, after the title of the studio.",
     "max": 20
+  },
+  "design-studio.clock.no": {
+    "text": "No",
+    "note": "Option that writes the hour without a zero in front.",
+    "max": 8
+  },
+  "design-studio.clock.none": {
+    "text": "None",
+    "note": "Option that leaves the marks or numbers off the dial.",
+    "max": 12
+  },
+  "design-studio.clock.numerals": {
+    "text": "Numbers on the dial",
+    "note": "Dropdown choosing the numbers around an analogue clock.",
+    "max": 24
   },
   "design-studio.clock.preset-aurora": {
     "text": "Aurora",
@@ -535,6 +640,16 @@
     "text": "Time with a short date",
     "note": "Name or description of a ready-made clock design in the list of presets.",
     "max": 60
+  },
+  "design-studio.clock.preset-dial": {
+    "text": "Dial",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 24
+  },
+  "design-studio.clock.preset-dial-help": {
+    "text": "Hands and a mark at every hour",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 48
   },
   "design-studio.clock.preset-large": {
     "text": "Large",
@@ -576,6 +691,31 @@
     "note": "Name or description of a ready-made clock design in the list of presets.",
     "max": 60
   },
+  "design-studio.clock.preset-station": {
+    "text": "Station",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 24
+  },
+  "design-studio.clock.preset-station-help": {
+    "text": "Numbers, minute marks and a sweeping hand",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 48
+  },
+  "design-studio.clock.quarters": {
+    "text": "Quarters",
+    "note": "Option showing marks or numbers at 12, 3, 6 and 9 only.",
+    "max": 16
+  },
+  "design-studio.clock.second-hand": {
+    "text": "Second hand",
+    "note": "Dropdown choosing how the second hand moves.",
+    "max": 24
+  },
+  "design-studio.clock.seconds-are-off": {
+    "text": "The second hand is switched off.",
+    "note": "Reason why the second hand cannot be changed.",
+    "max": 60
+  },
   "design-studio.clock.show-date": {
     "text": "Show date",
     "note": "Setting in the design studio.",
@@ -586,10 +726,35 @@
     "note": "Setting in the design studio.",
     "max": 30
   },
+  "design-studio.clock.smooth": {
+    "text": "Sweeps smoothly",
+    "note": "Second hand option: it moves without steps.",
+    "max": 20
+  },
+  "design-studio.clock.start": {
+    "text": "Before the time",
+    "note": "Date place option: on the side where reading starts.",
+    "max": 20
+  },
+  "design-studio.clock.tick": {
+    "text": "Ticks",
+    "note": "Second hand option: it jumps once a second.",
+    "max": 16
+  },
   "design-studio.clock.time-and-date": {
     "text": "Time and date",
     "note": "Heading of the settings.",
     "max": 40
+  },
+  "design-studio.clock.time-format": {
+    "text": "Time format",
+    "note": "Dropdown choosing 12 or 24 hours.",
+    "max": 20
+  },
+  "design-studio.clock.yes": {
+    "text": "Yes",
+    "note": "Option that writes the hour with two digits.",
+    "max": 8
   },
   "design-studio.common.design": {
     "text": "Design",
@@ -930,15 +1095,40 @@
     "note": "Test value under the preview.",
     "max": 20
   },
+  "design-studio.forecast.day-names": {
+    "text": "Day names",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
   "design-studio.forecast.hourly": {
     "text": "Hourly",
     "note": "Test value under the preview.",
     "max": 20
   },
+  "design-studio.forecast.item-gap": {
+    "text": "Space between days",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 30
+  },
   "design-studio.forecast.kind": {
     "text": "Kind of forecast",
     "note": "Test value under the preview.",
     "max": 30
+  },
+  "design-studio.forecast.layout": {
+    "text": "Layout",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.forecast.list": {
+    "text": "Under each other",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 24
+  },
+  "design-studio.forecast.long": {
+    "text": "Full",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
   },
   "design-studio.forecast.low-is-daily": {
     "text": "The hourly forecast has no low temperature. Set the preview to daily to see it.",
@@ -948,6 +1138,11 @@
   "design-studio.forecast.name": {
     "text": "Forecast",
     "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
+  "design-studio.forecast.narrow": {
+    "text": "One letter",
+    "note": "Setting of the forecast or weather, or one of its choices.",
     "max": 20
   },
   "design-studio.forecast.night": {
@@ -974,6 +1169,16 @@
     "text": "Days with icon, temperatures and rain",
     "note": "Name or description of a ready-made forecast design in the list of presets.",
     "max": 60
+  },
+  "design-studio.forecast.preset-days": {
+    "text": "Day list",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.forecast.preset-days-help": {
+    "text": "One day per row with temperature bars",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 73
   },
   "design-studio.forecast.preset-detailed": {
     "text": "Detailed",
@@ -1005,6 +1210,16 @@
     "note": "Name or description of a ready-made forecast design in the list of presets.",
     "max": 60
   },
+  "design-studio.forecast.preset-spread": {
+    "text": "Range",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.forecast.preset-spread-help": {
+    "text": "Days side by side with a warm temperature bar",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 73
+  },
   "design-studio.forecast.preset-tiles": {
     "text": "Tiles",
     "note": "Name or description of a ready-made forecast design in the list of presets.",
@@ -1030,6 +1245,26 @@
     "note": "Shown when a part cannot be seen because a setting leaves it out.",
     "max": 80
   },
+  "design-studio.forecast.range-is-daily": {
+    "text": "An hourly forecast has no temperature bar",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 60
+  },
+  "design-studio.forecast.range-is-off": {
+    "text": "The temperature bar is off",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 40
+  },
+  "design-studio.forecast.row": {
+    "text": "Side by side",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.forecast.short": {
+    "text": "Short",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
   "design-studio.forecast.show-rain": {
     "text": "Show rain",
     "note": "Setting in the design studio.",
@@ -1044,6 +1279,16 @@
     "text": "Show wind",
     "note": "Setting in the design studio.",
     "max": 30
+  },
+  "design-studio.forecast.temp-bar": {
+    "text": "Temperature bar",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 24
+  },
+  "design-studio.forecast.temp-bar-help": {
+    "text": "Low to high, on one scale for all days shown.",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 70
   },
   "design-studio.forecast.temperature-is-off": {
     "text": "The temperature is switched off.",
@@ -1069,6 +1314,11 @@
     "text": "Add range",
     "note": "Button in the section Colour ranges.",
     "max": 24
+  },
+  "design-studio.gauge.angles-help": {
+    "text": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+    "note": "Label or help text of a gauge setting.",
+    "max": 110
   },
   "design-studio.gauge.arc": {
     "text": "Arc",
@@ -1111,6 +1361,11 @@
     "note": "Needle style: a dot on the arc.",
     "max": 14
   },
+  "design-studio.gauge.end-angle": {
+    "text": "End angle",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "design-studio.gauge.end-of-colour-range": {
     "text": "Boundary {n} of the colour ranges",
     "note": "Handle on the preview, read by screen readers.",
@@ -1119,10 +1374,20 @@
       "n": "The number of the range, counted from 1."
     }
   },
+  "design-studio.gauge.ends": {
+    "text": "Ends",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "design-studio.gauge.enlarged": {
     "text": "Enlarged",
     "note": "The preview is larger than on a card.",
     "max": 16
+  },
+  "design-studio.gauge.flat": {
+    "text": "Flat",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
   },
   "design-studio.gauge.from-percent": {
     "text": "From (%)",
@@ -1148,6 +1413,11 @@
     "text": "Line",
     "note": "Needle style.",
     "max": 14
+  },
+  "design-studio.gauge.minor-ticks": {
+    "text": "Minor tick marks",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
   },
   "design-studio.gauge.name": {
     "text": "Gauge",
@@ -1209,6 +1479,16 @@
     "note": "Name or description of a ready-made gauge in the list of presets.",
     "max": 60
   },
+  "design-studio.gauge.preset-quarter": {
+    "text": "Quarter arc",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.preset-quarter-help": {
+    "text": "A quarter circle in three colours",
+    "note": "Label or help text of a gauge setting.",
+    "max": 60
+  },
   "design-studio.gauge.preset-ring": {
     "text": "Ring",
     "note": "Name or description of a ready-made gauge in the list of presets.",
@@ -1219,6 +1499,16 @@
     "note": "Name or description of a ready-made gauge in the list of presets.",
     "max": 60
   },
+  "design-studio.gauge.preset-speedometer": {
+    "text": "Speedometer",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.preset-speedometer-help": {
+    "text": "A wide dial with fine marks",
+    "note": "Label or help text of a gauge setting.",
+    "max": 49
+  },
   "design-studio.gauge.preset-traffic-light": {
     "text": "Traffic light",
     "note": "Name or description of a ready-made gauge in the list of presets.",
@@ -1228,6 +1518,11 @@
     "text": "Green, orange and red along the arc",
     "note": "Name or description of a ready-made gauge in the list of presets.",
     "max": 60
+  },
+  "design-studio.gauge.range-gap": {
+    "text": "Gap between ranges",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
   },
   "design-studio.gauge.range-n": {
     "text": "Range {n}",
@@ -1241,6 +1536,11 @@
     "text": "Real size",
     "note": "The preview is as large as on a card.",
     "max": 16
+  },
+  "design-studio.gauge.round": {
+    "text": "Round",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
   },
   "design-studio.gauge.segments": {
     "text": "Segments",
@@ -1287,6 +1587,11 @@
     "note": "Width of the gauge in pixels.",
     "max": 24
   },
+  "design-studio.gauge.start-angle": {
+    "text": "Start angle",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "design-studio.gauge.test-value": {
     "text": "Test value",
     "note": "Name of the made-up sensor and label of the slider that sets it.",
@@ -1317,14 +1622,49 @@
     "note": "Colour of the empty part of the arc.",
     "max": 30
   },
+  "design-studio.gauge.value-above": {
+    "text": "Above",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "design-studio.gauge.value-and-text": {
     "text": "Value and text",
     "note": "Section heading.",
     "max": 30
   },
+  "design-studio.gauge.value-below": {
+    "text": "Below",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-center": {
+    "text": "Centre",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-default": {
+    "text": "By shape",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-hidden": {
+    "text": "Hidden",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "design-studio.gauge.value-in-range-colour": {
     "text": "Value in range colour",
     "note": "Switch: the number takes the colour of its range.",
+    "max": 40
+  },
+  "design-studio.gauge.value-is-hidden": {
+    "text": "The value is hidden.",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-position": {
+    "text": "Value position",
+    "note": "Label or help text of a gauge setting.",
     "max": 40
   },
   "design-studio.gauge.value-size": {
@@ -2793,6 +3133,11 @@
     "note": "Name of a part of a module, in the list of parts.",
     "max": 30
   },
+  "design-studio.selection.part-face": {
+    "text": "Dial",
+    "note": "Name of a part of the analogue clock in the design studio.",
+    "max": 32
+  },
   "design-studio.selection.part-fill": {
     "text": "Fill",
     "note": "Part of a slider: the filled piece of the track.",
@@ -2812,6 +3157,11 @@
     "text": "Upper handle",
     "note": "Name of the second handle of a slider with two handles.",
     "max": 20
+  },
+  "design-studio.selection.part-hour": {
+    "text": "Hour hand",
+    "note": "Name of a part of the analogue clock in the design studio.",
+    "max": 32
   },
   "design-studio.selection.part-icon": {
     "text": "Icon",
@@ -2838,10 +3188,20 @@
     "note": "Name of a part of a module, in the list of parts.",
     "max": 30
   },
+  "design-studio.selection.part-marks": {
+    "text": "Marks and numbers",
+    "note": "Name of a part of the analogue clock in the design studio.",
+    "max": 32
+  },
   "design-studio.selection.part-meta": {
     "text": "Details",
     "note": "Name of a part of a module, in the list of parts.",
     "max": 30
+  },
+  "design-studio.selection.part-minute": {
+    "text": "Minute hand",
+    "note": "Name of a part of the analogue clock in the design studio.",
+    "max": 32
   },
   "design-studio.selection.part-name": {
     "text": "Name",
@@ -2863,10 +3223,20 @@
     "note": "Name of a part of a module, in the list of parts.",
     "max": 30
   },
+  "design-studio.selection.part-range": {
+    "text": "Temperature bar",
+    "note": "Name of a part in the design studio.",
+    "max": 30
+  },
   "design-studio.selection.part-ranges": {
     "text": "Colour ranges",
     "note": "Part of a gauge.",
     "max": 30
+  },
+  "design-studio.selection.part-second": {
+    "text": "Second hand",
+    "note": "Name of a part of the analogue clock in the design studio.",
+    "max": 32
   },
   "design-studio.selection.part-state": {
     "text": "State text",

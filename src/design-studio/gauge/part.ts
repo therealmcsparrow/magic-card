@@ -13,6 +13,8 @@ import { t } from '../i18n';
 import type { PartName } from '../../contracts/parts';
 import { PartPanel, partPanelStyles, type Undrawn, type PartGroups, BOX } from '../common/part-panel';
 import { isContinuous, withKeys, type Bag, type DesignConfig, type StudioHost, type StudioPart } from '../plugin';
+import { selectField } from '../common/layer-panel';
+import { gaugeLayout } from '../../modules/controls/gauge-arc';
 import { gaugePresets } from './presets';
 import { GAUGE_ENTITY, GAUGE_PREVIEW_TAG, GaugePreview, THICKNESS, type GaugeEdit } from './preview';
 import { addRange, MAX_RANGES, readRanges, type Range } from './ranges';
@@ -23,10 +25,10 @@ if (!customElements.get(GAUGE_PREVIEW_TAG)) customElements.define(GAUGE_PREVIEW_
 
 const EMPTY: DesignConfig = { type: 'gauge' };
 const KEYS = {
-  arc: ['gauge_style', 'size', 'thickness', 'track_color', 'ticks'],
-  ranges: ['severity', 'range_style'],
+  arc: ['gauge_style', 'start_angle', 'end_angle', 'cap', 'size', 'thickness', 'track_color', 'ticks', 'minor_ticks'],
+  ranges: ['severity', 'range_style', 'range_gap'],
   needle: ['needle', 'needle_style', 'needle_color'],
-  value: ['show_name', 'show_unit', 'show_min_max', 'value_size', 'value_range_color'],
+  value: ['value_position', 'show_name', 'show_unit', 'show_min_max', 'value_size', 'value_range_color'],
   design: ['design'],
 };
 const START_VALUE = 62;
@@ -60,8 +62,10 @@ function undrawn(name: PartName, c: Bag): Undrawn | undefined {
       return c.show_unit === false ? { why: t('design-studio.parts.unit-is-off'), patch: { show_unit: undefined } } : undefined;
     case 'name':
       return c.show_name === false ? { why: t('design-studio.parts.name-is-off'), patch: { show_name: undefined } } : undefined;
+    case 'value':
+      return c.value_position === 'hidden' ? { why: t('design-studio.gauge.value-is-hidden'), patch: { value_position: undefined } } : undefined;
     case 'limits':
-      if (c.gauge_style === 'full') return { why: t('design-studio.parts.no-limits-on-full'), patch: { gauge_style: undefined } };
+      if (gaugeLayout(c as unknown as Config).arc.sweep >= 360) return { why: t('design-studio.parts.no-limits-on-full'), patch: { gauge_style: undefined, start_angle: undefined, end_angle: undefined } };
       return ((c.show_min_max as boolean | undefined) ?? (c.gauge_style ?? 'half') === 'half') ? undefined : { why: t('design-studio.parts.limits-are-off'), patch: { show_min_max: true } };
     default:
       return undefined;
@@ -125,6 +129,15 @@ class GaugePart implements StudioPart {
   settingName(path: string): string {
     const part = this._panel.settingName(path);
     if (part) return part;
+    const own: Record<string, string> = {
+      start_angle: t('design-studio.gauge.start-angle'),
+      end_angle: t('design-studio.gauge.end-angle'),
+      cap: t('design-studio.gauge.ends'),
+      range_gap: t('design-studio.gauge.range-gap'),
+      minor_ticks: t('design-studio.gauge.minor-ticks'),
+      value_position: t('design-studio.gauge.value-position'),
+    };
+    if (own[path]) return own[path];
     if (path.startsWith('severity')) return t('design-studio.gauge.colour-ranges');
     if (path === 'track_color') return t('design-studio.gauge.track-colour');
     if (path === 'needle_color') return t('design-studio.gauge.needle-colour');
@@ -272,6 +285,9 @@ class GaugePart implements StudioPart {
     const style: Style = c.gauge_style ?? 'half';
     const half = style === 'half';
     const needle = c.needle !== false;
+    const full = gaugeLayout(c).arc.sweep >= 360;
+    // the angles of the shape, counted from the top
+    const [from, to] = style === 'full' ? [0, 360] : style === 'half' ? [-90, 90] : [-135, 135];
     const ranges = readRanges(c.severity);
     const fold = (name: keyof typeof KEYS, heading: string, body: () => TemplateResult): TemplateResult | typeof nothing => (s.shows(name) ? s.fold({ name, heading, body }) : nothing);
     return html`<div class="look">
@@ -286,11 +302,21 @@ class GaugePart implements StudioPart {
             { value: 'full', label: t('design-studio.gauge.full') },
           ])}
           <div class="two">
+            ${this._number('start_angle', t('design-studio.gauge.start-angle'), -360, 360, from)}
+            ${this._number('end_angle', t('design-studio.gauge.end-angle'), -360, 360, to)}
+          </div>
+          <p class="help">${t('design-studio.gauge.angles-help')}</p>
+          ${this._choice<'round' | 'flat'>('cap', t('design-studio.gauge.ends'), 'round', [
+            { value: 'round', label: t('design-studio.gauge.round') },
+            { value: 'flat', label: t('design-studio.gauge.flat') },
+          ])}
+          <div class="two">
             ${this._number('thickness', t('design-studio.gauge.arc-thickness'), THICKNESS.min, THICKNESS.max, THICKNESS.standard)}
             ${this._number('size', t('design-studio.gauge.size-px'), 40, 600, half ? 140 : 120)}
           </div>
           ${this._colour('track_color', t('design-studio.gauge.track-colour'))}
           ${this._number('ticks', t('design-studio.gauge.tick-marks'), 0, 40, 0, t('design-studio.gauge.tick-marks-help'))}
+          ${(c.ticks ?? 0) > 0 ? this._number('minor_ticks', t('design-studio.gauge.minor-ticks'), 0, 10, 0) : nothing}
         `,
       )}
       ${fold(
@@ -303,6 +329,7 @@ class GaugePart implements StudioPart {
             { value: 'segments', label: t('design-studio.gauge.segments') },
             { value: 'gradient', label: t('design-studio.gauge.gradient') },
           ])}
+          ${c.range_style === 'segments' ? this._number('range_gap', t('design-studio.gauge.range-gap'), 0, 20, 0) : nothing}
           ${ranges.map((r, i) => this._range(r, i, ranges))}
           <div>
             <button type="button" class="btn btn-text btn-sm" data-role="add-range" ?disabled=${ranges.length >= MAX_RANGES || addRange(ranges) === ranges} @click=${() => this._host.change({ severity: addRange(ranges) })}>
@@ -331,7 +358,20 @@ class GaugePart implements StudioPart {
         t('design-studio.gauge.value-and-text'),
         () => html`
           ${this._switch('show_name', t('design-studio.gauge.show-name'), true)} ${this._switch('show_unit', t('design-studio.gauge.show-unit'), true)}
-          ${style === 'full' ? nothing : this._switch('show_min_max', t('design-studio.gauge.show-min-and-max'), half)}
+          ${selectField({
+            id: 'dg-value_position',
+            label: t('design-studio.gauge.value-position'),
+            value: c.value_position ?? '',
+            options: [
+              ['', t('design-studio.gauge.value-default')],
+              ['center', t('design-studio.gauge.value-center')],
+              ['below', t('design-studio.gauge.value-below')],
+              ['above', t('design-studio.gauge.value-above')],
+              ['hidden', t('design-studio.gauge.value-hidden')],
+            ],
+            write: (v) => this._host.change({ value_position: v || undefined }),
+          })}
+          ${full ? nothing : this._switch('show_min_max', t('design-studio.gauge.show-min-and-max'), half)}
           ${this._switch('value_range_color', t('design-studio.gauge.value-in-range-colour'), false)}
           ${this._number('value_size', t('design-studio.gauge.value-size'), 6, 40, half ? 14 : 16)}
         `,

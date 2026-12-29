@@ -70,6 +70,12 @@ const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
   button: { button_style: oneOf('default outline flat icon-only'), icon, icon_color: colour, use_entity_color: bool, show_state: bool },
   gauge: {
     gauge_style: oneOf('half full three-quarter'),
+    start_angle: within(-360, 360),
+    end_angle: within(-360, 360),
+    cap: oneOf('round flat'),
+    range_gap: within(0, 20),
+    minor_ticks: whole(0, 10),
+    value_position: oneOf('center below above hidden'),
     needle: bool,
     needle_style: oneOf('line pointer dot'),
     needle_color: colour,
@@ -89,9 +95,12 @@ const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
     curve: oneOf('straight smooth step'), line_style: oneOf('solid dashed dotted'), grid_lines: within(0, 10),
     show_extremes: bool, show_last: bool, lower_bound: within(-1e9, 1e9), upper_bound: within(-1e9, 1e9),
   },
-  clock: { show_seconds: bool, show_date: bool, date_format: text },
+  clock: { show_seconds: bool, show_date: bool, date_format: text, format_12h: bool, clock_face: oneOf('digital analogue'), marks: oneOf('none quarters hours minutes'),
+    numerals: oneOf('none quarters all'), second_hand: oneOf('smooth tick'), leading_zero: bool, date_place: oneOf('above below start end') },
   weather: { animated_icons: bool, show_temperature: bool, show_condition: bool, show_forecast: bool, forecast_days: within(1, 14) },
-  forecast: { animated_icons: bool, num_forecasts: within(1, 48), show_temperature: bool, show_precipitation: bool, show_wind: bool },
+  forecast: { animated_icons: bool, num_forecasts: within(1, 48), show_temperature: bool, show_precipitation: bool, show_wind: bool,
+    forecast_layout: oneOf('row list'), item_gap: within(0, 40), day_names: oneOf('narrow short long'), temp_bar: bool,
+  },
   separator: { separator_style: oneOf('solid dashed dotted none'), separator_color: colour, separator_width: length, direction, line_shape: LINE_SHAPE },
 };
 

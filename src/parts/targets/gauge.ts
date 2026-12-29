@@ -1,6 +1,6 @@
 import { html, nothing, svg } from 'lit';
 import type { PartLook } from '../../contracts/parts';
-import { ARCS, drawingHeight } from '../../modules/controls/gauge-arc';
+import { drawingHeight, gaugeLayout } from '../../modules/controls/gauge-arc';
 import type { GaugeModuleConfig } from '../../types';
 import { controlOf, numberOf, type Reading } from '../layers';
 import { boxes, move, moved, own, target, type ModuleParts, type PartFx } from './shared';
@@ -40,7 +40,7 @@ const targets: ModuleParts['targets'] = {
 /** A background cut to the value part of a gauge's arc, with a gap for the needle; nothing at the lowest value. */
 function arcBox(look: PartLook, r: Reading, content: TemplateResult[]): TemplateResult | undefined {
   const c = r.mod as GaugeModuleConfig;
-  const arc = ARCS[c.gauge_style && ARCS[c.gauge_style] ? c.gauge_style : 'half'];
+  const { arc } = gaugeLayout(c);
   const path = arcPath(r);
   if (!path) return;
   const height = drawingHeight(c, path.value === undefined);
@@ -54,7 +54,7 @@ function arcBox(look: PartLook, r: Reading, content: TemplateResult[]): Template
 /** The value part of a gauge's arc. */
 function arcPath(r: Reading): { d: string; width: number; value: number | undefined; end: string[] } | undefined {
   const c = r.mod as GaugeModuleConfig;
-  const arc = ARCS[c.gauge_style && ARCS[c.gauge_style] ? c.gauge_style : 'half'];
+  const { arc } = gaugeLayout(c);
   const ctrl = controlOf(r);
   const bound = (v: unknown, or: number): number => (Number.isFinite(Number(v ?? or)) ? Number(v ?? or) : or);
   const min = ctrl?.min ?? bound(c.min, 0);

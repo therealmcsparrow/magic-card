@@ -1467,9 +1467,29 @@
     "text": "24-uurs",
     "hash": "0a56a0dd"
   },
+  "card-editor.clock-editor.above": {
+    "text": "Boven de tijd",
+    "hash": "7c772905"
+  },
+  "card-editor.clock-editor.analogue": {
+    "text": "Analoog",
+    "hash": "8723a856"
+  },
+  "card-editor.clock-editor.automatic": {
+    "text": "Automatisch",
+    "hash": "d461a493"
+  },
   "card-editor.clock-editor.automatic-format-from-your-profile": {
     "text": "Automatisch ({format}, uit je profiel)",
     "hash": "600a8008"
+  },
+  "card-editor.clock-editor.below": {
+    "text": "Onder de tijd",
+    "hash": "d7448c81"
+  },
+  "card-editor.clock-editor.clock-face": {
+    "text": "Wijzerplaat of cijfers",
+    "hash": "575d66a4"
   },
   "card-editor.clock-editor.custom-pattern": {
     "text": "Eigen patroon",
@@ -1483,21 +1503,69 @@
     "text": "Datumpatroon",
     "hash": "5067473c"
   },
+  "card-editor.clock-editor.date-place": {
+    "text": "Plaats van de datum",
+    "hash": "70b4f762"
+  },
+  "card-editor.clock-editor.digital": {
+    "text": "Digitaal",
+    "hash": "42be1f53"
+  },
+  "card-editor.clock-editor.end": {
+    "text": "Na de tijd",
+    "hash": "c997cbc1"
+  },
+  "card-editor.clock-editor.hours": {
+    "text": "Elk uur",
+    "hash": "a4bac465"
+  },
   "card-editor.clock-editor.iso-example": {
     "text": "ISO ({example})",
     "hash": "95d21a5b"
+  },
+  "card-editor.clock-editor.leading-zero": {
+    "text": "Nul voor het uur",
+    "hash": "52fd6fc2"
   },
   "card-editor.clock-editor.long-example": {
     "text": "Lang ({example})",
     "hash": "b695f8cd"
   },
+  "card-editor.clock-editor.marks": {
+    "text": "Streepjes",
+    "hash": "ba0071cd"
+  },
   "card-editor.clock-editor.medium-example": {
     "text": "Gemiddeld ({example})",
     "hash": "3487f256"
   },
+  "card-editor.clock-editor.minutes": {
+    "text": "Elke minuut",
+    "hash": "3c14fb8a"
+  },
+  "card-editor.clock-editor.no": {
+    "text": "Nee",
+    "hash": "1ea442a1"
+  },
+  "card-editor.clock-editor.none": {
+    "text": "Geen",
+    "hash": "dc937b59"
+  },
+  "card-editor.clock-editor.numerals": {
+    "text": "Cijfers op de plaat",
+    "hash": "5b4fb66b"
+  },
   "card-editor.clock-editor.numeric-example": {
     "text": "Numeriek ({example})",
     "hash": "244084a4"
+  },
+  "card-editor.clock-editor.quarters": {
+    "text": "Kwartieren",
+    "hash": "43aea86d"
+  },
+  "card-editor.clock-editor.second-hand": {
+    "text": "Secondewijzer",
+    "hash": "458b3e46"
   },
   "card-editor.clock-editor.short-example": {
     "text": "Kort ({example})",
@@ -1511,9 +1579,25 @@
     "text": "Seconden tonen",
     "hash": "f516b99a"
   },
+  "card-editor.clock-editor.smooth": {
+    "text": "Draait vloeiend",
+    "hash": "077dc6f7"
+  },
+  "card-editor.clock-editor.start": {
+    "text": "Voor de tijd",
+    "hash": "9e35e4d4"
+  },
+  "card-editor.clock-editor.tick": {
+    "text": "Tikt",
+    "hash": "5b50f27e"
+  },
   "card-editor.clock-editor.time-format": {
     "text": "Tijdnotatie",
     "hash": "80d7dcf2"
+  },
+  "card-editor.clock-editor.yes": {
+    "text": "Ja",
+    "hash": "85a39ab3"
   },
   "card-editor.clock-editor.yyyy-year-mmmm-mmm-month-name-mm-m-month": {
     "text": "YYYY jaar, MMMM / MMM maandnaam, MM / M maand, DD / D dag, dddd / ddd weekdag. Tekst tussen [haakjes] blijft ongewijzigd.",
@@ -2991,6 +3075,10 @@
     "text": "Dagelijks",
     "hash": "b36c2611"
   },
+  "card-editor.forecast-editor.day-names": {
+    "text": "Dagnamen",
+    "hash": "ef24a65b"
+  },
   "card-editor.forecast-editor.forecast-type": {
     "text": "Type voorspelling",
     "hash": "11b20bfe"
@@ -2999,9 +3087,37 @@
     "text": "Elk uur",
     "hash": "eab0cd8f"
   },
+  "card-editor.forecast-editor.item-gap": {
+    "text": "Ruimte tussen dagen (px)",
+    "hash": "6c4b6998"
+  },
+  "card-editor.forecast-editor.layout": {
+    "text": "Indeling",
+    "hash": "a5119091"
+  },
+  "card-editor.forecast-editor.list": {
+    "text": "Onder elkaar",
+    "hash": "7527199d"
+  },
+  "card-editor.forecast-editor.long": {
+    "text": "Voluit",
+    "hash": "008dacb6"
+  },
+  "card-editor.forecast-editor.narrow": {
+    "text": "Eén letter",
+    "hash": "6a8be84f"
+  },
   "card-editor.forecast-editor.number-of-forecasts": {
     "text": "Aantal voorspellingen",
     "hash": "8eab2fc4"
+  },
+  "card-editor.forecast-editor.row": {
+    "text": "Naast elkaar",
+    "hash": "a3d7b387"
+  },
+  "card-editor.forecast-editor.short": {
+    "text": "Kort",
+    "hash": "f5d61ead"
   },
   "card-editor.forecast-editor.show-precipitation": {
     "text": "Neerslag tonen",
@@ -3014,6 +3130,14 @@
   "card-editor.forecast-editor.show-wind": {
     "text": "Wind tonen",
     "hash": "d00b7722"
+  },
+  "card-editor.forecast-editor.temperature-bar": {
+    "text": "Temperatuurbalk",
+    "hash": "a8762602"
+  },
+  "card-editor.forecast-editor.temperature-bar-help": {
+    "text": "Van laag tot hoog, op één schaal voor alle getoonde dagen.",
+    "hash": "fa103211"
   },
   "card-editor.forecast-editor.this-entity-has-no-type-forecast": {
     "text": "Deze entiteit heeft geen {type} voorspelling; {fallback} wordt getoond.",
@@ -3030,6 +3154,10 @@
   "card-editor.forecast-editor.weather-entity": {
     "text": "Weerentiteit",
     "hash": "64dca57b"
+  },
+  "card-editor.gauge-editor.angles-help": {
+    "text": "In graden: 0 is boven, met de klok mee. Leeg volgt de vorm.",
+    "hash": "a2848686"
   },
   "card-editor.gauge-editor.arc-thickness": {
     "text": "Boogdikte",
@@ -3055,9 +3183,21 @@
     "text": "Sleep langs de boog, of gebruik de pijltjestoetsen, om de waarde in te stellen. Een entiteit die je niet kunt instellen, zoals een sensor, toont alleen haar waarde.",
     "hash": "9e143b33"
   },
+  "card-editor.gauge-editor.end-angle": {
+    "text": "Eindhoek",
+    "hash": "2266dc9b"
+  },
+  "card-editor.gauge-editor.ends": {
+    "text": "Uiteinden",
+    "hash": "e98982c9"
+  },
   "card-editor.gauge-editor.entity": {
     "text": "Entiteit",
     "hash": "2ed3bb60"
+  },
+  "card-editor.gauge-editor.flat": {
+    "text": "Recht",
+    "hash": "9285cedc"
   },
   "card-editor.gauge-editor.full-circle": {
     "text": "Vol (cirkel)",
@@ -3095,6 +3235,10 @@
     "text": "Min",
     "hash": "dea79332"
   },
+  "card-editor.gauge-editor.minor-ticks": {
+    "text": "Kleine streepjes",
+    "hash": "27889a0d"
+  },
   "card-editor.gauge-editor.needle-colour": {
     "text": "Naaldkleur",
     "hash": "7d462013"
@@ -3110,6 +3254,14 @@
   "card-editor.gauge-editor.pointer": {
     "text": "Wijzer",
     "hash": "d00f1e4d"
+  },
+  "card-editor.gauge-editor.range-gap": {
+    "text": "Ruimte tussen bereiken",
+    "hash": "32404c38"
+  },
+  "card-editor.gauge-editor.round": {
+    "text": "Rond",
+    "hash": "cd9558ac"
   },
   "card-editor.gauge-editor.segments": {
     "text": "Segmenten",
@@ -3139,6 +3291,10 @@
     "text": "Grootte is de breedte in pixels. Boogdikte en waardegrootte gelden voor een meter van 100 breed.",
     "hash": "61d08e48"
   },
+  "card-editor.gauge-editor.start-angle": {
+    "text": "Beginhoek",
+    "hash": "d7659be0"
+  },
   "card-editor.gauge-editor.step": {
     "text": "Stap",
     "hash": "8e6a6cca"
@@ -3163,9 +3319,29 @@
     "text": "Bijwerken tijdens het slepen",
     "hash": "f7d07777"
   },
+  "card-editor.gauge-editor.value-above": {
+    "text": "Boven",
+    "hash": "80792346"
+  },
+  "card-editor.gauge-editor.value-below": {
+    "text": "Onder",
+    "hash": "a53dffff"
+  },
+  "card-editor.gauge-editor.value-center": {
+    "text": "Midden",
+    "hash": "45c19322"
+  },
+  "card-editor.gauge-editor.value-hidden": {
+    "text": "Verborgen",
+    "hash": "7e6fefff"
+  },
   "card-editor.gauge-editor.value-in-range-colour": {
     "text": "Waarde in bereikkleur",
     "hash": "7b4f06b3"
+  },
+  "card-editor.gauge-editor.value-position": {
+    "text": "Plaats van de waarde",
+    "hash": "4570f6fc"
   },
   "card-editor.gauge-editor.value-size": {
     "text": "Waardegrootte",

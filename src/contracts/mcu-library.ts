@@ -198,16 +198,18 @@ export interface SliderSummary extends Omit<SavedSlider, 'drawings'> {
 /** The settings of a button or gauge that make up its look. */
 export const BUTTON_VALUE_KEYS = ['button_style', 'icon', 'icon_color', 'use_entity_color', 'show_state', 'design', 'states', 'feedback', 'parts', 'layers'] as const;
 export const GAUGE_VALUE_KEYS = [
-  'gauge_style', 'needle', 'needle_style', 'needle_color', 'track_color', 'range_style', 'show_name', 'show_unit',
+  'gauge_style', 'start_angle', 'end_angle', 'cap', 'range_gap', 'minor_ticks', 'value_position', 'needle', 'needle_style', 'needle_color', 'track_color', 'range_style', 'show_name', 'show_unit',
   'show_min_max', 'ticks', 'thickness', 'size', 'value_size', 'value_range_color', 'severity', 'design', 'parts', 'layers',
 ] as const;
 
 export const BAR_VALUE_KEYS = ['bar_height', 'bar_color', 'bar_background', 'show_value', 'direction', 'severity', 'bar_options', 'design', 'parts', 'layers'] as const;
 export const GRAPHS_VALUE_KEYS = ['line_color', 'line_width', 'fill', 'fill_color', 'show_points', 'show_labels', 'curve', 'line_style', 'grid_lines', 'show_extremes', 'show_last',
   'lower_bound', 'upper_bound', 'severity', 'design', 'parts', 'layers'] as const;
-export const CLOCK_VALUE_KEYS = ['show_seconds', 'show_date', 'date_format', 'design', 'parts', 'layers'] as const;
+export const CLOCK_VALUE_KEYS = ['show_seconds', 'show_date', 'date_format', 'format_12h', 'clock_face', 'marks', 'numerals', 'second_hand', 'leading_zero', 'date_place',
+  'design', 'parts', 'layers'] as const;
 export const WEATHER_VALUE_KEYS = ['animated_icons', 'show_temperature', 'show_condition', 'show_forecast', 'forecast_days', 'design', 'parts', 'layers'] as const;
-export const FORECAST_VALUE_KEYS = ['animated_icons', 'num_forecasts', 'show_temperature', 'show_precipitation', 'show_wind', 'design', 'parts', 'layers'] as const;
+export const FORECAST_VALUE_KEYS = ['animated_icons', 'num_forecasts', 'show_temperature', 'show_precipitation', 'show_wind', 'forecast_layout', 'item_gap', 'day_names', 'temp_bar',
+  'design', 'parts', 'layers'] as const;
 export const SEPARATOR_VALUE_KEYS = ['separator_style', 'separator_color', 'separator_width', 'direction', 'line_shape', 'design', 'parts', 'layers'] as const;
 
 /** The modules whose look is saved as a design, with the settings each saves. A slider has a store of its own. */

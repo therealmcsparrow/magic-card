@@ -1,6 +1,6 @@
 import { html, type TemplateResult } from 'lit';
 import type { PartLook, PartName } from '../../contracts/parts';
-import { ARCS } from '../../modules/controls/gauge-arc';
+import { gaugeLayout } from '../../modules/controls/gauge-arc';
 import type { CardModule, GaugeModuleConfig, HassEntity } from '../../types';
 import { entityPaint } from '../../utils/entity-color';
 import type { Reading } from '../layers';
@@ -123,8 +123,7 @@ export function move(look: PartLook, t: Target, mod: CardModule): string[] {
   out.push(...skew(look));
   if (!out.length && !look.effects) return out;
   if (t.kind === 'dial') {
-    const style = (mod as GaugeModuleConfig).gauge_style;
-    const arc = ARCS[style && ARCS[style] ? style : 'half'];
+    const { arc } = gaugeLayout(mod as GaugeModuleConfig);
     out.push('transform-box:view-box', `transform-origin:${arc.cx}px ${arc.cy}px`);
   } else if (t.kind === 'text') out.push('transform-box:fill-box', 'transform-origin:center');
   // the box of the copy is that of the whole text, so the middle of the unit is measured

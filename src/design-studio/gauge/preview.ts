@@ -1,6 +1,6 @@
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
-import { angleToFraction, ARCS, type Arc } from '../../modules/controls/gauge-arc';
+import { angleToFraction, gaugeLayout, type Arc } from '../../modules/controls/gauge-arc';
 import type { GaugeModuleConfig } from '../../types';
 import { CardPreview } from '../common/card-preview';
 import { t } from '../i18n';
@@ -88,7 +88,7 @@ export class GaugePreview extends CardPreview {
   private _root?: ShadowRoot;
 
   private get _arc(): Arc {
-    return ARCS[this.config.gauge_style ?? 'half'] ?? ARCS.half;
+    return gaugeLayout(this.config).arc;
   }
 
   private get _thickness(): number {

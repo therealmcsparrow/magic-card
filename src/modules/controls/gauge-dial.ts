@@ -5,8 +5,7 @@ import { formatControlValue, runServiceCall, snapValue, type NumericControl } fr
 import { formatEntityValue } from '../../utils/entity-value';
 import { clearPendingValue, controlKey, pendingValue, setPendingValue } from '../../utils/pending-value';
 import { createLive, type Live } from '../../slider-look/live';
-import { ARCS, angleToFraction, type Arc } from './gauge-arc';
-import { drawingHeight } from './gauge-arc';
+import { angleToFraction, drawingHeight, gaugeLayout, type Arc } from './gauge-arc';
 import { drawGauge } from './gauge-view';
 
 /** Pause after the last change before the value is sent (ms), so a few key presses are one call. */
@@ -110,7 +109,7 @@ class GaugeDial extends AsyncDirective {
   }
 
   private get arc(): Arc {
-    return ARCS[this.c.gauge_style ?? 'half'] ?? ARCS.half;
+    return gaugeLayout(this.c).arc;
   }
 
   private valueAt(fraction: number): number {
