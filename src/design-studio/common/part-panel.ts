@@ -72,8 +72,14 @@ export class PartPanel {
       layer: (id) => this.layer(id),
       write: (id, patch) => this.writeLayer(id, patch),
       refuse: (text) => this.refuse(text),
+      still: () => this.still,
       otherSvgBytes: (id) => this.layers.reduce((n, l, i) => n + (layerKey(l, i) !== id && l.svg ? new TextEncoder().encode(l.svg).length : 0), 0),
     });
+  }
+
+  /** A clock and a separator have no value of their own, so without an entity nothing can depend on one. */
+  get still(): boolean {
+    return (this.type === 'clock' || this.type === 'separator') && !this.host.config.entity;
   }
 
   get selected(): PartTarget | undefined {

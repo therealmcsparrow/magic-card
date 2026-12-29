@@ -167,6 +167,8 @@ export interface LayerIo {
   /** Writes one setting or more; false when the value cannot be used. */
   write(id: string, patch: LayerPatch): boolean;
   refuse(text: string): void;
+  /** Nothing gives the module a value: what it plays, it plays always. */
+  still?(): boolean;
   /** The bytes of the drawings of the other layers. */
   otherSvgBytes(id: string): number;
 }
@@ -316,6 +318,7 @@ export class LayerFields {
               id: 'pp-play',
               mode: l.play?.mode ?? 'always',
               value: l.play?.value,
+              still: this._io.still?.(),
               write: (mode, value) => void write({ play: mode === 'always' || mode === 'kept' ? undefined : playOf(mode, value) }),
             })}`
         : nothing}

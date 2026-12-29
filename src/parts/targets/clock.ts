@@ -1,6 +1,11 @@
-import type { ModuleParts } from './shared';
+import { boxes, surfaceBacks, target, type ModuleParts } from './shared';
 
 export const clock: ModuleParts = {
   box: '.mc-clock',
-  targets: {},
+  targets: {
+    time: boxes('.mc-clock-time'),
+    date: boxes('.mc-clock-date'),
+    background: [target('surface', '.mc-clock', { color: (c) => [`background-color:${c}`] })],
+  },
+  draw: (fx) => surfaceBacks(fx, '.mc-clock'),
 };

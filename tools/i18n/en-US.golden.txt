@@ -335,8 +335,12 @@ look-editor	look-editor.mc-slider-look-editor.slider-colour	Slider color
 look-editor	look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or	The fill starts in the Slider color, which can also follow the entity. Gradient and Auto build on it.
 look-editor	look-editor.my-sliders.name-applied-own-colours-kept	{name} applied. This slider keeps its own colors.
 forum-shot	forum-shot.element.modes-legend	Colors
+design-studio	design-studio.bar.colour	Bar color
+design-studio	design-studio.bar.colour-ranges-help	Color ranges change the bar color with the value.
+design-studio	design-studio.bar.track-colour	Track color
 design-studio	design-studio.button.icon-colour	Icon color
 design-studio	design-studio.button.icon-follows-entity	Icon takes the color of the entity
+design-studio	design-studio.clock.preset-aurora-help	Slow colors behind the time
 design-studio	design-studio.drawing-field.keeps-its-own-colours	The drawing keeps its own colors.
 design-studio	design-studio.drawing-field.use-slider-colour	Use slider color
 design-studio	design-studio.gauge.about-the-preview	This is a test gauge: drag the handles on the arc to change its color ranges and thickness. A theme of your own can give other colors.
@@ -347,15 +351,20 @@ design-studio	design-studio.gauge.needle-colour	Needle color
 design-studio	design-studio.gauge.one-colour	One color
 design-studio	design-studio.gauge.track-colour	Track color
 design-studio	design-studio.gauge.value-in-range-colour	Value in range color
+design-studio	design-studio.graphs.fill-colour	Fill color
+design-studio	design-studio.graphs.line-colour	Line color
 design-studio	design-studio.parts.border-colour	Border color
 design-studio	design-studio.parts.colour	Color
 design-studio	design-studio.parts.no-ranges	There are no colored ranges yet.
 design-studio	design-studio.selection.part-ranges	Color ranges
+design-studio	design-studio.separator.colour	Line color
+design-studio	design-studio.separator.preset-glow-help	A colored line with a glow
 design-studio	design-studio.slider.about-the-preview	This is a test slider, so nothing in your home changes. A theme of your own can give other colors.
 design-studio	design-studio.slider.contrast-is-not-checked	Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.
 design-studio	design-studio.slider.track-colour	Track color
 design-studio	design-studio.studio.colours	Colors
 design-studio	design-studio.studio.fields-did-not-load	The color, icon and shape fields did not load.
+design-studio	design-studio.weather.preset-aurora-help	Slow colors behind the weather
 theme-presets	theme-presets.library.amber-on-blue-grey-mirage	Amber on blue-gray mirage.
 theme-presets	theme-presets.library.clean-primer-blues-and-neutral-greys	Clean Primer blues and neutral grays.
 theme-presets	theme-presets.library.deep-petrol-and-steel-grey-with-a	Deep petrol and steel-gray with a coolant-cyan accent; copper at night.

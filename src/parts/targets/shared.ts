@@ -62,6 +62,10 @@ export interface PartDrawing {
 export interface ModuleParts {
   /** The element the places and sizes are measured on. */
   box: string;
+  /** The smallest width and height in px of the box the places are measured in. */
+  min?: number;
+  /** The selector of what is drawn more than once, each with the same parts (the days of a forecast). */
+  each?: string;
   /** The elements of each part, under the wrapper of the module. */
   targets: Partial<Record<PartName, Target[]>>;
   /** How the fill effects and backgrounds of a part are drawn. */

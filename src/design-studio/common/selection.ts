@@ -4,7 +4,9 @@ import { ARCS } from '../../modules/controls/gauge-arc';
 import { SLIDER_LOOK_DEFAULTS } from '../../contracts/slider-look.defaults';
 import { BOXES } from '../../parts';
 import { shown } from '../../parts/layers';
+import { minBox } from '../../parts/size';
 import { PART_TARGETS } from '../../parts/style';
+import { MODULE_PARTS } from '../../parts/targets';
 import { layerValues, partValues } from '../../parts/values';
 import type { CardModule, GaugeModuleConfig, HomeAssistant, SliderModuleConfig } from '../../types';
 import { t } from '../i18n';
@@ -188,6 +190,8 @@ export class PartSelection implements ReactiveController {
   private _items: Item[] = [];
   private _box?: Bounds;
   private _guides: Guide[] = [];
+  /** Of the repetitions of a module that draws its parts more than once: the one they are framed in. */
+  private _repeat = 0;
   private _drag?: { key: string; cancel: () => void };
   private _mutations?: MutationObserver;
   private _sizes?: ResizeObserver;
@@ -268,7 +272,7 @@ export class PartSelection implements ReactiveController {
     // a preview that is shown enlarged or reduced: back to its own pixels
     const zoom = slot.offsetWidth ? origin.width / slot.offsetWidth || 1 : 1;
     const local = (r: Bounds): Bounds => ({ left: (r.left - origin.left) / zoom, top: (r.top - origin.top) / zoom, width: r.width / zoom, height: r.height / zoom });
-    const box = local(boxElement.getBoundingClientRect());
+    const box = minBox(local(boxElement.getBoundingClientRect()), MODULE_PARTS[this._source.type].min);
     if (!box.width || !box.height) return;
     this._box = box;
     const layers = this._layers(box, wrapper);
@@ -278,6 +282,26 @@ export class PartSelection implements ReactiveController {
     const surface = (i: Item): boolean => i.target.kind === 'part' && i.target.name === 'background';
     parts.sort((a, b) => area(a) - area(b));
     this._items = [...layers.front, ...parts.filter((i) => !surface(i)), ...layers.behind, ...parts.filter(surface)];
+  }
+
+  private _repeats(wrapper: Element): Element[] {
+    const { each } = MODULE_PARTS[this._source.type];
+    return each ? [...wrapper.querySelectorAll(each)] : [];
+  }
+
+  /** A press or a right-click chooses the repetition under it: first by its parts, which may be moved, then by its box. */
+  private _choose(at: Pick<MouseEvent, 'clientX' | 'clientY'>): void {
+    const wrapper = this._source.root()?.querySelector<HTMLElement>('.mc-module-wrapper');
+    const all = wrapper ? this._repeats(wrapper) : [];
+    if (!all.length) return;
+    const on = (el: Element): boolean => {
+      const r = el.getBoundingClientRect();
+      return at.clientX >= r.left && at.clientX <= r.right && at.clientY >= r.top && at.clientY <= r.bottom;
+    };
+    const targets = Object.values(PART_TARGETS[this._source.type]).flat();
+    let i = all.findIndex((one) => targets.some((t) => [...one.querySelectorAll(t.sel)].some(on) || [...wrapper!.querySelectorAll(t.sel)].some((el) => el !== one && one.contains(el) && on(el))));
+    if (i < 0) i = all.findIndex(on);
+    if (i >= 0) this._repeat = i;
   }
 
   private _layers(box: Bounds, wrapper: Element): { front: Item[]; behind: Item[] } {
@@ -321,6 +345,11 @@ export class PartSelection implements ReactiveController {
       // a unit with a place of its own is drawn as a second text
       const own = name === 'unit' ? wrapper.querySelector('.mc-gauge-unit-own .mc-gauge-unit') : null;
       if (own) elements = [own];
+      const repeats = this._repeats(wrapper);
+      if (repeats.length) {
+        const one = repeats[Math.min(this._repeat, repeats.length - 1)];
+        elements = elements.filter((el) => one.contains(el) || !repeats.some((other) => other.contains(el)));
+      }
       if (!elements.length) continue;
       const look: PartLook = looks[name] ?? {};
       const { x = 0, y = 0, scale = 1, rotate = 0 } = look;
@@ -334,7 +363,8 @@ export class PartSelection implements ReactiveController {
         if (!bounds) continue;
         // the fill of a plain slider is as long as its track and clipped by it
         if (kind === 'surface' && look.x === undefined && look.y === undefined && look.scale === undefined && look.rotate === undefined) bounds = clip(bounds, box);
-        rect = rectOf(bounds);
+        // a line of a pixel cannot be picked
+        rect = rectOf(MODULE_PARTS[type].min ? minBox(bounds, 12) : bounds);
         const [one] = elements as HTMLElement[];
         // the box around a turned element is larger than the element itself
         if (rotate && elements.length === 1 && one.offsetWidth) rect = { ...rect, w: one.offsetWidth * scale, h: one.offsetHeight * scale, rotate };
@@ -409,6 +439,7 @@ export class PartSelection implements ReactiveController {
   /** What a right-click or long press is on; `onFrame`: it is on the frame of the selection. */
   targetAt(at: Pick<MouseEvent, 'clientX' | 'clientY'>, onFrame: boolean): PartTarget | undefined {
     if (!this._on) return undefined;
+    if (!onFrame) this._choose(at);
     this.measure();
     if (!this._source.slot()) return undefined;
     const p = this._point(at);
@@ -446,6 +477,8 @@ export class PartSelection implements ReactiveController {
   private readonly _down = (e: PointerEvent): void => {
     if (e.button !== 0 || this._drag) return;
     e.preventDefault();
+    // a drag on the frame keeps the repetition it is in
+    if (!(e.currentTarget as HTMLElement).classList?.contains('sel-frame')) this._choose(e);
     this.measure();
     const p = this._point(e);
     const current = this._current;

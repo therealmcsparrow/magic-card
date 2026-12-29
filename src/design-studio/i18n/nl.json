@@ -1,7 +1,111 @@
 {
+  "design-studio.bar.about-the-preview": {
+    "text": "Schuif de schuifregelaar om andere waarden te proberen.",
+    "hash": "e58d9d26"
+  },
+  "design-studio.bar.bar": {
+    "text": "Balk",
+    "hash": "95d64cac"
+  },
+  "design-studio.bar.colour": {
+    "text": "Kleur van de balk",
+    "hash": "bf6ade8c"
+  },
+  "design-studio.bar.colour-ranges-help": {
+    "text": "Kleurbereiken passen de kleur van de balk aan de waarde aan.",
+    "hash": "204066b9"
+  },
+  "design-studio.bar.direction": {
+    "text": "Richting",
+    "hash": "9c8a9579"
+  },
+  "design-studio.bar.horizontal": {
+    "text": "Horizontaal",
+    "hash": "0abba441"
+  },
   "design-studio.bar.name": {
     "text": "Balk",
     "hash": "95d64cac"
+  },
+  "design-studio.bar.preset-classic": {
+    "text": "Klassiek",
+    "hash": "ae25d648"
+  },
+  "design-studio.bar.preset-classic-help": {
+    "text": "Een dunne, eenvoudige balk",
+    "hash": "10a4904c"
+  },
+  "design-studio.bar.preset-column": {
+    "text": "Kolom",
+    "hash": "3fdc9a58"
+  },
+  "design-studio.bar.preset-column-help": {
+    "text": "Een rechtopstaande balk",
+    "hash": "b504018d"
+  },
+  "design-studio.bar.preset-neon": {
+    "text": "Neon",
+    "hash": "618484e2"
+  },
+  "design-studio.bar.preset-neon-help": {
+    "text": "Een gloeiende lijn op een donkere baan",
+    "hash": "1b0c338c"
+  },
+  "design-studio.bar.preset-outline": {
+    "text": "Omlijnd",
+    "hash": "eabbf3ab"
+  },
+  "design-studio.bar.preset-outline-help": {
+    "text": "Een doorzichtige baan met een rand",
+    "hash": "af22661a"
+  },
+  "design-studio.bar.preset-stripes": {
+    "text": "Strepen",
+    "hash": "a0102468"
+  },
+  "design-studio.bar.preset-stripes-help": {
+    "text": "Bewegende strepen in de vulling",
+    "hash": "b98e0e8e"
+  },
+  "design-studio.bar.preset-thick": {
+    "text": "Dik",
+    "hash": "b7e275f8"
+  },
+  "design-studio.bar.preset-thick-help": {
+    "text": "Een hoge balk met kleine hoeken",
+    "hash": "2379d533"
+  },
+  "design-studio.bar.preset-traffic-light": {
+    "text": "Stoplicht",
+    "hash": "fcf40410"
+  },
+  "design-studio.bar.preset-traffic-light-help": {
+    "text": "Groen, oranje en dan rood",
+    "hash": "c9912d9e"
+  },
+  "design-studio.bar.show-value": {
+    "text": "Waarde tonen",
+    "hash": "fad206e2"
+  },
+  "design-studio.bar.test-value": {
+    "text": "Testwaarde",
+    "hash": "58a80d5d"
+  },
+  "design-studio.bar.thickness": {
+    "text": "Dikte (px)",
+    "hash": "5a1ef935"
+  },
+  "design-studio.bar.track-colour": {
+    "text": "Kleur van de baan",
+    "hash": "35fa3b90"
+  },
+  "design-studio.bar.value-is-off": {
+    "text": "De waarde wordt niet getoond.",
+    "hash": "31b727bc"
+  },
+  "design-studio.bar.vertical": {
+    "text": "Verticaal",
+    "hash": "727cd3a6"
   },
   "design-studio.button.about-the-preview": {
     "text": "Kies een toestand om alleen die te wijzigen. Wat je hier probeert, wordt niet naar je huis gestuurd.",
@@ -203,9 +307,89 @@
     "text": "Wat er na een tik gebeurt",
     "hash": "26d1b411"
   },
+  "design-studio.clock.about-the-preview": {
+    "text": "De klok toont de tijd van je eigen apparaat.",
+    "hash": "4159fffd"
+  },
+  "design-studio.clock.date-format": {
+    "text": "Datumnotatie",
+    "hash": "43123f5c"
+  },
+  "design-studio.clock.date-is-off": {
+    "text": "De datum staat uit.",
+    "hash": "a303d9a6"
+  },
   "design-studio.clock.name": {
     "text": "Klok",
     "hash": "93ff9273"
+  },
+  "design-studio.clock.preset-aurora": {
+    "text": "Noorderlicht",
+    "hash": "e9de098c"
+  },
+  "design-studio.clock.preset-aurora-help": {
+    "text": "Trage kleuren achter de tijd",
+    "hash": "330abf96"
+  },
+  "design-studio.clock.preset-calendar": {
+    "text": "Kalender",
+    "hash": "d5d0a30b"
+  },
+  "design-studio.clock.preset-calendar-help": {
+    "text": "De datum valt op",
+    "hash": "547a93d1"
+  },
+  "design-studio.clock.preset-classic": {
+    "text": "Klassiek",
+    "hash": "ae25d648"
+  },
+  "design-studio.clock.preset-classic-help": {
+    "text": "Tijd met een korte datum",
+    "hash": "1b532c14"
+  },
+  "design-studio.clock.preset-large": {
+    "text": "Groot",
+    "hash": "ab80540d"
+  },
+  "design-studio.clock.preset-large-help": {
+    "text": "Een hoge dunne tijd zonder datum",
+    "hash": "887834da"
+  },
+  "design-studio.clock.preset-navy": {
+    "text": "Marineblauw",
+    "hash": "099710d6"
+  },
+  "design-studio.clock.preset-navy-help": {
+    "text": "Wit op een donkerblauwe kaart",
+    "hash": "f05f00e9"
+  },
+  "design-studio.clock.preset-neon": {
+    "text": "Neon",
+    "hash": "618484e2"
+  },
+  "design-studio.clock.preset-neon-help": {
+    "text": "Gloeiende cijfers in een verlicht kader",
+    "hash": "c0776f72"
+  },
+  "design-studio.clock.preset-seconds": {
+    "text": "Seconden",
+    "hash": "381a8e96"
+  },
+  "design-studio.clock.preset-seconds-help": {
+    "text": "Met seconden en de hele datum",
+    "hash": "66304cec"
+  },
+  "design-studio.clock.show-date": {
+    "text": "Datum tonen",
+    "hash": "d877bdbf"
+  },
+  "design-studio.clock.show-seconds": {
+    "text": "Seconden tonen",
+    "hash": "f516b99a"
+  },
+  "design-studio.clock.time-and-date": {
+    "text": "Tijd en datum",
+    "hash": "69516fe4"
   },
   "design-studio.common.design": {
     "text": "Vormgeving",
@@ -435,9 +619,125 @@
     "text": "Als het aan staat",
     "hash": "acefcd73"
   },
+  "design-studio.forecast.about-the-preview": {
+    "text": "Deze verwachting is verzonnen. Een onderdeel verandert in alle dagen tegelijk.",
+    "hash": "98b1c831"
+  },
+  "design-studio.forecast.animated-icons": {
+    "text": "Bewegende pictogrammen",
+    "hash": "d06305ed"
+  },
+  "design-studio.forecast.condition": {
+    "text": "Weertype",
+    "hash": "39b36d38"
+  },
+  "design-studio.forecast.count": {
+    "text": "Dagen of uren",
+    "hash": "38be1b0b"
+  },
+  "design-studio.forecast.daily": {
+    "text": "Per dag",
+    "hash": "b36c2611"
+  },
+  "design-studio.forecast.hourly": {
+    "text": "Per uur",
+    "hash": "eab0cd8f"
+  },
+  "design-studio.forecast.kind": {
+    "text": "Soort verwachting",
+    "hash": "8598988c"
+  },
   "design-studio.forecast.name": {
     "text": "Verwachting",
     "hash": "75205de8"
+  },
+  "design-studio.forecast.night": {
+    "text": "Nacht",
+    "hash": "4e9f8db8"
+  },
+  "design-studio.forecast.preset-bold": {
+    "text": "Vet",
+    "hash": "94fee62e"
+  },
+  "design-studio.forecast.preset-bold-help": {
+    "text": "Grote pictogrammen en temperaturen",
+    "hash": "9cf42ade"
+  },
+  "design-studio.forecast.preset-classic": {
+    "text": "Klassiek",
+    "hash": "ae25d648"
+  },
+  "design-studio.forecast.preset-classic-help": {
+    "text": "Dagen met pictogram, temperaturen en regen",
+    "hash": "85a0f942"
+  },
+  "design-studio.forecast.preset-detailed": {
+    "text": "Uitgebreid",
+    "hash": "6d46fcd5"
+  },
+  "design-studio.forecast.preset-detailed-help": {
+    "text": "Met regen en wind",
+    "hash": "cc67dabc"
+  },
+  "design-studio.forecast.preset-pills": {
+    "text": "Blauwe pillen",
+    "hash": "aea9f163"
+  },
+  "design-studio.forecast.preset-pills-help": {
+    "text": "Elke dag een blauwe pil",
+    "hash": "20c39ff2"
+  },
+  "design-studio.forecast.preset-rain": {
+    "text": "Regen",
+    "hash": "a6d20aa6"
+  },
+  "design-studio.forecast.preset-rain-help": {
+    "text": "Hoeveel regen, zonder temperaturen",
+    "hash": "32c7b67a"
+  },
+  "design-studio.forecast.preset-tiles": {
+    "text": "Tegels",
+    "hash": "4da22a36"
+  },
+  "design-studio.forecast.preset-tiles-help": {
+    "text": "Elke dag in een kader",
+    "hash": "02bd1c97"
+  },
+  "design-studio.forecast.preset-week": {
+    "text": "Week",
+    "hash": "e78041ab"
+  },
+  "design-studio.forecast.preset-week-help": {
+    "text": "Zeven dagen, alleen temperaturen",
+    "hash": "72cf93af"
+  },
+  "design-studio.forecast.rain-is-off": {
+    "text": "Regen staat uit.",
+    "hash": "38583054"
+  },
+  "design-studio.forecast.show-rain": {
+    "text": "Regen tonen",
+    "hash": "c066f4bf"
+  },
+  "design-studio.forecast.show-temperature": {
+    "text": "Temperatuur tonen",
+    "hash": "45ddc2dc"
+  },
+  "design-studio.forecast.show-wind": {
+    "text": "Wind tonen",
+    "hash": "d00b7722"
+  },
+  "design-studio.forecast.temperature-is-off": {
+    "text": "De temperatuur staat uit.",
+    "hash": "d1c4add9"
+  },
+  "design-studio.forecast.what-it-shows": {
+    "text": "Wat het toont",
+    "hash": "8e7ddf93"
+  },
+  "design-studio.forecast.wind-is-off": {
+    "text": "Wind staat uit.",
+    "hash": "268a5b6f"
   },
   "design-studio.gauge.about-the-preview": {
     "text": "Dit is een testmeter: sleep de handvatten op de boog om de kleurbereiken en de dikte te wijzigen. Een eigen thema kan andere kleuren geven.",
@@ -647,9 +947,113 @@
     "text": "Grootte van de waarde",
     "hash": "6487036b"
   },
+  "design-studio.graphs.about-the-preview": {
+    "text": "De getoonde geschiedenis is verzonnen.",
+    "hash": "3d34d0b3"
+  },
+  "design-studio.graphs.drawing": {
+    "text": "Grafiek",
+    "hash": "32ab018f"
+  },
+  "design-studio.graphs.fill": {
+    "text": "Vlak onder de lijn vullen",
+    "hash": "a1d82c35"
+  },
+  "design-studio.graphs.fill-colour": {
+    "text": "Vulkleur",
+    "hash": "1c298130"
+  },
+  "design-studio.graphs.fill-is-off": {
+    "text": "De vulling staat uit.",
+    "hash": "e3ac736c"
+  },
+  "design-studio.graphs.labels-are-off": {
+    "text": "De labels staan uit.",
+    "hash": "bd5cac3a"
+  },
+  "design-studio.graphs.line-colour": {
+    "text": "Lijnkleur",
+    "hash": "673561af"
+  },
+  "design-studio.graphs.line-width": {
+    "text": "Lijndikte (px)",
+    "hash": "0152dc1b"
+  },
   "design-studio.graphs.name": {
     "text": "Grafiek",
     "hash": "32ab018f"
+  },
+  "design-studio.graphs.no-history": {
+    "text": "Geen geschiedenis",
+    "hash": "93ac78a6"
+  },
+  "design-studio.graphs.points-are-off": {
+    "text": "De punten staan uit.",
+    "hash": "d6dbad14"
+  },
+  "design-studio.graphs.preset-bold": {
+    "text": "Vet",
+    "hash": "94fee62e"
+  },
+  "design-studio.graphs.preset-bold-help": {
+    "text": "Een dikke lijn met een zachte schaduw",
+    "hash": "d2c6fb48"
+  },
+  "design-studio.graphs.preset-classic": {
+    "text": "Klassiek",
+    "hash": "ae25d648"
+  },
+  "design-studio.graphs.preset-classic-help": {
+    "text": "Een lijn met een lichte vulling",
+    "hash": "8fdb5ad4"
+  },
+  "design-studio.graphs.preset-dots": {
+    "text": "Stippen",
+    "hash": "6de335fa"
+  },
+  "design-studio.graphs.preset-dots-help": {
+    "text": "Een lijn met een punt per meting",
+    "hash": "ed1cae09"
+  },
+  "design-studio.graphs.preset-line-only": {
+    "text": "Alleen lijn",
+    "hash": "dc4c32a6"
+  },
+  "design-studio.graphs.preset-line-only-help": {
+    "text": "Een dunne lijn zonder labels",
+    "hash": "512ced94"
+  },
+  "design-studio.graphs.preset-neon": {
+    "text": "Neon",
+    "hash": "618484e2"
+  },
+  "design-studio.graphs.preset-neon-help": {
+    "text": "Een gloeiende lijn",
+    "hash": "d01263e9"
+  },
+  "design-studio.graphs.preset-soft-area": {
+    "text": "Zacht vlak",
+    "hash": "0240de1f"
+  },
+  "design-studio.graphs.preset-soft-area-help": {
+    "text": "Een sterkere vulling en een grote waarde",
+    "hash": "e2af09c0"
+  },
+  "design-studio.graphs.show-labels": {
+    "text": "Naam en waarde tonen",
+    "hash": "d66fb0e2"
+  },
+  "design-studio.graphs.show-points": {
+    "text": "Punten tonen",
+    "hash": "d70e8290"
+  },
+  "design-studio.graphs.test-sensor": {
+    "text": "Testsensor",
+    "hash": "235045cc"
+  },
+  "design-studio.graphs.test-value": {
+    "text": "Testwaarde",
+    "hash": "58a80d5d"
   },
   "design-studio.menu.actions": {
     "text": "Acties",
@@ -1363,9 +1767,121 @@
     "text": "{name} draaien",
     "hash": "89069cde"
   },
+  "design-studio.separator.about-the-preview": {
+    "text": "Een tekstlaag kan als kopje op de lijn staan.",
+    "hash": "e432d878"
+  },
+  "design-studio.separator.colour": {
+    "text": "Lijnkleur",
+    "hash": "673561af"
+  },
+  "design-studio.separator.dashed": {
+    "text": "Gestreept",
+    "hash": "2fe14ade"
+  },
+  "design-studio.separator.direction": {
+    "text": "Richting",
+    "hash": "9c8a9579"
+  },
+  "design-studio.separator.dotted": {
+    "text": "Gestippeld",
+    "hash": "be454f3c"
+  },
+  "design-studio.separator.horizontal": {
+    "text": "Horizontaal",
+    "hash": "0abba441"
+  },
+  "design-studio.separator.line": {
+    "text": "Lijn",
+    "hash": "d7852cd0"
+  },
+  "design-studio.separator.line-is-off": {
+    "text": "De lijnstijl is “Geen”.",
+    "hash": "c131e1b6"
+  },
   "design-studio.separator.name": {
     "text": "Scheidingslijn",
     "hash": "be237eda"
+  },
+  "design-studio.separator.none": {
+    "text": "Geen",
+    "hash": "dc937b59"
+  },
+  "design-studio.separator.preset-bold": {
+    "text": "Vet",
+    "hash": "94fee62e"
+  },
+  "design-studio.separator.preset-bold-help": {
+    "text": "Een dikke lijn",
+    "hash": "35c50dc9"
+  },
+  "design-studio.separator.preset-classic": {
+    "text": "Klassiek",
+    "hash": "ae25d648"
+  },
+  "design-studio.separator.preset-classic-help": {
+    "text": "Een dunne lijn",
+    "hash": "308a8b98"
+  },
+  "design-studio.separator.preset-dashed": {
+    "text": "Gestreept",
+    "hash": "2fe14ade"
+  },
+  "design-studio.separator.preset-dashed-help": {
+    "text": "Een gestreepte lijn",
+    "hash": "c804462d"
+  },
+  "design-studio.separator.preset-dotted": {
+    "text": "Gestippeld",
+    "hash": "be454f3c"
+  },
+  "design-studio.separator.preset-dotted-help": {
+    "text": "Een gestippelde lijn",
+    "hash": "4acbe6a8"
+  },
+  "design-studio.separator.preset-glow": {
+    "text": "Gloed",
+    "hash": "f534ed97"
+  },
+  "design-studio.separator.preset-glow-help": {
+    "text": "Een gekleurde lijn met een gloed",
+    "hash": "df0914f9"
+  },
+  "design-studio.separator.preset-heading": {
+    "text": "Kopje",
+    "hash": "b34f17f0"
+  },
+  "design-studio.separator.preset-heading-help": {
+    "text": "Een titel op de lijn",
+    "hash": "59c930ea"
+  },
+  "design-studio.separator.preset-heading-text": {
+    "text": "Titel",
+    "hash": "7e8cd205"
+  },
+  "design-studio.separator.preset-shine": {
+    "text": "Glans",
+    "hash": "fcdb859f"
+  },
+  "design-studio.separator.preset-shine-help": {
+    "text": "Een lichtje dat langs de lijn loopt",
+    "hash": "01c21912"
+  },
+  "design-studio.separator.solid": {
+    "text": "Doorgetrokken",
+    "hash": "b8b311b0"
+  },
+  "design-studio.separator.style": {
+    "text": "Lijnstijl",
+    "hash": "2c4a93b5"
+  },
+  "design-studio.separator.thickness": {
+    "text": "Dikte (px)",
+    "hash": "5a1ef935"
+  },
+  "design-studio.separator.vertical": {
+    "text": "Verticaal",
+    "hash": "727cd3a6"
   },
   "design-studio.slider.about-the-preview": {
     "text": "Dit is een testschuifregelaar, dus er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
@@ -1563,8 +2079,112 @@
     "text": "Je wijzigingen aan dit ontwerp zijn nog niet opgeslagen.",
     "hash": "26515236"
   },
+  "design-studio.weather.about-the-preview": {
+    "text": "Het weer hier is verzonnen. Er wordt niets aan je huis gevraagd.",
+    "hash": "32def50c"
+  },
+  "design-studio.weather.animated-icons": {
+    "text": "Bewegende pictogrammen",
+    "hash": "d06305ed"
+  },
+  "design-studio.weather.condition": {
+    "text": "Weertype",
+    "hash": "39b36d38"
+  },
+  "design-studio.weather.condition-is-off": {
+    "text": "Het weertype staat uit.",
+    "hash": "2cfb190b"
+  },
+  "design-studio.weather.days": {
+    "text": "Dagen in de verwachting",
+    "hash": "efec6b8d"
+  },
+  "design-studio.weather.forecast-is-off": {
+    "text": "De verwachting staat uit.",
+    "hash": "542372eb"
+  },
   "design-studio.weather.name": {
     "text": "Weer",
     "hash": "a0bba638"
+  },
+  "design-studio.weather.night": {
+    "text": "Nacht",
+    "hash": "4e9f8db8"
+  },
+  "design-studio.weather.preset-aurora": {
+    "text": "Noorderlicht",
+    "hash": "e9de098c"
+  },
+  "design-studio.weather.preset-aurora-help": {
+    "text": "Trage kleuren achter het weer",
+    "hash": "9c0b92e0"
+  },
+  "design-studio.weather.preset-blue": {
+    "text": "Blauwe kaart",
+    "hash": "52ef22fe"
+  },
+  "design-studio.weather.preset-blue-help": {
+    "text": "Wit op een blauwe kaart",
+    "hash": "12db10a6"
+  },
+  "design-studio.weather.preset-classic": {
+    "text": "Klassiek",
+    "hash": "ae25d648"
+  },
+  "design-studio.weather.preset-classic-help": {
+    "text": "Pictogram, temperatuur en weertype",
+    "hash": "2e5b73d3"
+  },
+  "design-studio.weather.preset-compact": {
+    "text": "Compact",
+    "hash": "99452646"
+  },
+  "design-studio.weather.preset-compact-help": {
+    "text": "Alleen pictogram en temperatuur",
+    "hash": "111946df"
+  },
+  "design-studio.weather.preset-days": {
+    "text": "Met dagen",
+    "hash": "612620fb"
+  },
+  "design-studio.weather.preset-days-help": {
+    "text": "De komende vijf dagen eronder",
+    "hash": "336f89a0"
+  },
+  "design-studio.weather.preset-framed": {
+    "text": "Omkaderde dagen",
+    "hash": "47565a09"
+  },
+  "design-studio.weather.preset-framed-help": {
+    "text": "Drie dagen in een eigen kader",
+    "hash": "a6ca9c52"
+  },
+  "design-studio.weather.preset-large": {
+    "text": "Groot",
+    "hash": "ab80540d"
+  },
+  "design-studio.weather.preset-large-help": {
+    "text": "Een groot pictogram en een groot dun getal",
+    "hash": "d3a5c4cd"
+  },
+  "design-studio.weather.show-condition": {
+    "text": "Weertype tonen",
+    "hash": "91a87fa3"
+  },
+  "design-studio.weather.show-forecast": {
+    "text": "Verwachting tonen",
+    "hash": "e9aa6dda"
+  },
+  "design-studio.weather.show-temperature": {
+    "text": "Temperatuur tonen",
+    "hash": "45ddc2dc"
+  },
+  "design-studio.weather.temperature-is-off": {
+    "text": "De temperatuur staat uit.",
+    "hash": "d1c4add9"
+  },
+  "design-studio.weather.what-it-shows": {
+    "text": "Wat het toont",
+    "hash": "8e7ddf93"
   }
 }

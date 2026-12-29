@@ -49,8 +49,10 @@ export const playOf = (mode: Mode, value?: number): PlayWhen | undefined =>
 const clean = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
 
 /** "When it plays", with the value that "above" and "below" need. */
-export function playFields(o: { id: string; mode: Mode; value?: number; write: (mode: Mode, value?: number) => void }): TemplateResult {
-  const modes: Mode[] = o.mode === 'kept' ? ['kept', ...PLAY_MODES] : [...PLAY_MODES];
+export function playFields(o: { id: string; mode: Mode; value?: number; still?: boolean; write: (mode: Mode, value?: number) => void }): TemplateResult {
+  // without a value to read, only "always" can be chosen; what a design holds already stays in the list
+  const offered: Mode[] = o.still ? [...new Set<Mode>([o.mode, 'always'])] : [...PLAY_MODES];
+  const modes: Mode[] = o.mode === 'kept' && !o.still ? ['kept', ...offered] : offered;
   return html`${field({
     id: `${o.id}-when`,
     label: t('design-studio.effects.when'),
@@ -285,7 +287,7 @@ export function effectFields(panel: PartPanel, name: PartName): unknown {
           ? nothing
           : colourField({ id: `pp-fx-${i}-color`, label: t('design-studio.parts.colour'), value: row.color, entityColour: ENTITY_COLOUR, write: (v) => effects.colour(row, v) })}
         ${numberField({ id: `pp-fx-${i}-speed`, label: t('design-studio.effects.speed'), min: 0.2, max: 20, step: 0.1, value: row.seconds, write: (v) => effects.speed(row, v) })}
-        ${playFields({ id: `pp-fx-${i}`, mode: row.mode, value: row.value, write: (mode, value) => effects.when(row, mode, value) })}
+        ${playFields({ id: `pp-fx-${i}`, mode: row.mode, value: row.value, still: panel.still, write: (mode, value) => effects.when(row, mode, value) })}
         <button type="button" class="btn btn-text btn-sm pp-remove" data-act="remove-effect" @click=${() => remove(row, i)}>${t('design-studio.effects.remove', { n: i + 1 })}</button>
       </fieldset>`,
     )}

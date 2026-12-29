@@ -1,8 +1,138 @@
 {
+  "design-studio.bar.about-the-preview": {
+    "text": "Move the slider to try other values.",
+    "note": "Sentence in the design studio.",
+    "max": 90
+  },
+  "design-studio.bar.bar": {
+    "text": "Bar",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.colour": {
+    "text": "Bar colour",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.colour-ranges-help": {
+    "text": "Colour ranges change the bar colour with the value.",
+    "note": "Sentence in the design studio.",
+    "max": 100
+  },
+  "design-studio.bar.direction": {
+    "text": "Direction",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.horizontal": {
+    "text": "Horizontal",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
   "design-studio.bar.name": {
     "text": "Bar",
     "note": "Name of the module, after the title of the studio.",
     "max": 20
+  },
+  "design-studio.bar.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-classic-help": {
+    "text": "A thin, plain bar",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-column": {
+    "text": "Column",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-column-help": {
+    "text": "An upright bar",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-neon": {
+    "text": "Neon",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-neon-help": {
+    "text": "A glowing line on a dark track",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-outline": {
+    "text": "Outline",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-outline-help": {
+    "text": "A bordered, see-through track",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-stripes": {
+    "text": "Stripes",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-stripes-help": {
+    "text": "Moving stripes in the fill",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-thick": {
+    "text": "Thick",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-thick-help": {
+    "text": "A tall bar with small corners",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-traffic-light": {
+    "text": "Traffic light",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-traffic-light-help": {
+    "text": "Green, orange, then red",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.show-value": {
+    "text": "Show value",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.test-value": {
+    "text": "Test value",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.thickness": {
+    "text": "Thickness (px)",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.track-colour": {
+    "text": "Track colour",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.value-is-off": {
+    "text": "The value is not shown.",
+    "note": "Sentence in the design studio.",
+    "max": 80
+  },
+  "design-studio.bar.vertical": {
+    "text": "Vertical",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
   },
   "design-studio.button.about-the-preview": {
     "text": "Pick a state to change only that one. Nothing you try here is sent to your home.",
@@ -261,10 +391,110 @@
     "note": "Choice of what the sample button gets as an answer.",
     "max": 40
   },
+  "design-studio.clock.about-the-preview": {
+    "text": "The clock shows the time of your own device.",
+    "note": "Sentence under the preview.",
+    "max": 140
+  },
+  "design-studio.clock.date-format": {
+    "text": "Date format",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.clock.date-is-off": {
+    "text": "The date is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
   "design-studio.clock.name": {
     "text": "Clock",
     "note": "Name of the module, after the title of the studio.",
     "max": 20
+  },
+  "design-studio.clock.preset-aurora": {
+    "text": "Aurora",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-aurora-help": {
+    "text": "Slow colours behind the time",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-calendar": {
+    "text": "Calendar",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-calendar-help": {
+    "text": "The date stands out",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-classic-help": {
+    "text": "Time with a short date",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-large": {
+    "text": "Large",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-large-help": {
+    "text": "A tall thin time and no date",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-navy": {
+    "text": "Navy card",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-navy-help": {
+    "text": "White on a dark blue card",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-neon": {
+    "text": "Neon",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-neon-help": {
+    "text": "Glowing digits in a lit frame",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-seconds": {
+    "text": "Seconds",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-seconds-help": {
+    "text": "With seconds and the whole date",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.show-date": {
+    "text": "Show date",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.clock.show-seconds": {
+    "text": "Show seconds",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.clock.time-and-date": {
+    "text": "Time and date",
+    "note": "Heading of the settings.",
+    "max": 40
   },
   "design-studio.common.design": {
     "text": "Design",
@@ -580,10 +810,155 @@
     "note": "The animation runs while the entity is on.",
     "max": 40
   },
+  "design-studio.forecast.about-the-preview": {
+    "text": "This forecast is made up. A part changes in all days at once.",
+    "note": "Sentence under the preview.",
+    "max": 140
+  },
+  "design-studio.forecast.animated-icons": {
+    "text": "Animated icons",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.forecast.condition": {
+    "text": "Condition",
+    "note": "Test value under the preview.",
+    "max": 30
+  },
+  "design-studio.forecast.count": {
+    "text": "Days or hours",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.forecast.daily": {
+    "text": "Daily",
+    "note": "Test value under the preview.",
+    "max": 20
+  },
+  "design-studio.forecast.hourly": {
+    "text": "Hourly",
+    "note": "Test value under the preview.",
+    "max": 20
+  },
+  "design-studio.forecast.kind": {
+    "text": "Kind of forecast",
+    "note": "Test value under the preview.",
+    "max": 30
+  },
   "design-studio.forecast.name": {
     "text": "Forecast",
     "note": "Name of the module, after the title of the studio.",
     "max": 20
+  },
+  "design-studio.forecast.night": {
+    "text": "Night",
+    "note": "Test value under the preview.",
+    "max": 30
+  },
+  "design-studio.forecast.preset-bold": {
+    "text": "Bold",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-bold-help": {
+    "text": "Large icons and temperatures",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-classic-help": {
+    "text": "Days with icon, temperatures and rain",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-detailed": {
+    "text": "Detailed",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-detailed-help": {
+    "text": "With rain and wind",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-pills": {
+    "text": "Blue pills",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-pills-help": {
+    "text": "Each day a blue pill",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-rain": {
+    "text": "Rain",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-rain-help": {
+    "text": "How much rain, without temperatures",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-tiles": {
+    "text": "Tiles",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-tiles-help": {
+    "text": "Each day in a frame",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-week": {
+    "text": "Week",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-week-help": {
+    "text": "Seven days, temperatures only",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.rain-is-off": {
+    "text": "Rain is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.forecast.show-rain": {
+    "text": "Show rain",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.forecast.show-temperature": {
+    "text": "Show temperature",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.forecast.show-wind": {
+    "text": "Show wind",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.forecast.temperature-is-off": {
+    "text": "The temperature is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.forecast.what-it-shows": {
+    "text": "What it shows",
+    "note": "Heading of the settings.",
+    "max": 40
+  },
+  "design-studio.forecast.wind-is-off": {
+    "text": "Wind is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
   },
   "design-studio.gauge.about-the-preview": {
     "text": "This is a test gauge: drag the handles on the arc to change its colour ranges and thickness. A theme of your own can give other colours.",
@@ -857,10 +1232,140 @@
     "note": "Text size of the value, where the gauge is 100 wide.",
     "max": 24
   },
+  "design-studio.graphs.about-the-preview": {
+    "text": "The history shown is made up.",
+    "note": "Sentence in the design studio.",
+    "max": 90
+  },
+  "design-studio.graphs.drawing": {
+    "text": "Graph",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.fill": {
+    "text": "Fill under the line",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.fill-colour": {
+    "text": "Fill colour",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.fill-is-off": {
+    "text": "The fill is off.",
+    "note": "Sentence in the design studio.",
+    "max": 80
+  },
+  "design-studio.graphs.labels-are-off": {
+    "text": "The labels are off.",
+    "note": "Sentence in the design studio.",
+    "max": 80
+  },
+  "design-studio.graphs.line-colour": {
+    "text": "Line colour",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.line-width": {
+    "text": "Line width (px)",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
   "design-studio.graphs.name": {
     "text": "Graph",
     "note": "Name of the module, after the title of the studio.",
     "max": 20
+  },
+  "design-studio.graphs.no-history": {
+    "text": "No history",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.points-are-off": {
+    "text": "The points are off.",
+    "note": "Sentence in the design studio.",
+    "max": 80
+  },
+  "design-studio.graphs.preset-bold": {
+    "text": "Bold",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-bold-help": {
+    "text": "A thick line with a soft shadow",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-classic-help": {
+    "text": "A line with a light fill",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-dots": {
+    "text": "Dots",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-dots-help": {
+    "text": "A line with a point per reading",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-line-only": {
+    "text": "Line only",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-line-only-help": {
+    "text": "A thin line, no labels",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-neon": {
+    "text": "Neon",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-neon-help": {
+    "text": "A glowing line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-soft-area": {
+    "text": "Soft area",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-soft-area-help": {
+    "text": "A stronger fill and a large value",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.show-labels": {
+    "text": "Show name and value",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.show-points": {
+    "text": "Show points",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.test-sensor": {
+    "text": "Test sensor",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.test-value": {
+    "text": "Test value",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
   },
   "design-studio.menu.actions": {
     "text": "Actions",
@@ -1880,10 +2385,150 @@
       "name": "the name of the part or layer"
     }
   },
+  "design-studio.separator.about-the-preview": {
+    "text": "A text layer can sit on the line as a heading.",
+    "note": "Sentence in the design studio.",
+    "max": 90
+  },
+  "design-studio.separator.colour": {
+    "text": "Line colour",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.dashed": {
+    "text": "Dashed",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.direction": {
+    "text": "Direction",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.dotted": {
+    "text": "Dotted",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.horizontal": {
+    "text": "Horizontal",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.line": {
+    "text": "Line",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.line-is-off": {
+    "text": "The line style is “None”.",
+    "note": "Sentence in the design studio.",
+    "max": 80
+  },
   "design-studio.separator.name": {
     "text": "Separator",
     "note": "Name of the module, after the title of the studio.",
     "max": 20
+  },
+  "design-studio.separator.none": {
+    "text": "None",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.preset-bold": {
+    "text": "Bold",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-bold-help": {
+    "text": "A thick line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-classic-help": {
+    "text": "A thin line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-dashed": {
+    "text": "Dashed",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-dashed-help": {
+    "text": "A dashed line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-dotted": {
+    "text": "Dotted",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-dotted-help": {
+    "text": "A dotted line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-glow": {
+    "text": "Glow",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-glow-help": {
+    "text": "A coloured line with a glow",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-heading": {
+    "text": "Heading",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-heading-help": {
+    "text": "A title on the line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-heading-text": {
+    "text": "Title",
+    "note": "Text of the layer that a ready-made separator adds.",
+    "max": 18
+  },
+  "design-studio.separator.preset-shine": {
+    "text": "Shine",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-shine-help": {
+    "text": "A light that runs along the line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.solid": {
+    "text": "Solid",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.style": {
+    "text": "Line style",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.thickness": {
+    "text": "Thickness (px)",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.vertical": {
+    "text": "Vertical",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
   },
   "design-studio.slider.about-the-preview": {
     "text": "This is a test slider, so nothing in your home changes. A theme of your own can give other colours.",
@@ -2142,9 +2787,139 @@
     "note": "Text of the question about closing with unsaved changes.",
     "max": 90
   },
+  "design-studio.weather.about-the-preview": {
+    "text": "The weather here is made up. Nothing is asked from your home.",
+    "note": "Sentence under the preview.",
+    "max": 140
+  },
+  "design-studio.weather.animated-icons": {
+    "text": "Animated icons",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.weather.condition": {
+    "text": "Condition",
+    "note": "Test value under the preview.",
+    "max": 30
+  },
+  "design-studio.weather.condition-is-off": {
+    "text": "The condition is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.weather.days": {
+    "text": "Days in the forecast",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.weather.forecast-is-off": {
+    "text": "The forecast is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
   "design-studio.weather.name": {
     "text": "Weather",
     "note": "Name of the module, after the title of the studio.",
     "max": 20
+  },
+  "design-studio.weather.night": {
+    "text": "Night",
+    "note": "Test value under the preview.",
+    "max": 30
+  },
+  "design-studio.weather.preset-aurora": {
+    "text": "Aurora",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-aurora-help": {
+    "text": "Slow colours behind the weather",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-blue": {
+    "text": "Blue card",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-blue-help": {
+    "text": "White on a blue card",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-classic-help": {
+    "text": "Icon, temperature and condition",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-compact": {
+    "text": "Compact",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-compact-help": {
+    "text": "Icon and temperature only",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-days": {
+    "text": "With days",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-days-help": {
+    "text": "The next five days under it",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-framed": {
+    "text": "Framed days",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-framed-help": {
+    "text": "Three days in a frame of their own",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-large": {
+    "text": "Large",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-large-help": {
+    "text": "A big icon and a big thin number",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.show-condition": {
+    "text": "Show condition",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.weather.show-forecast": {
+    "text": "Show forecast",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.weather.show-temperature": {
+    "text": "Show temperature",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.weather.temperature-is-off": {
+    "text": "The temperature is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.weather.what-it-shows": {
+    "text": "What it shows",
+    "note": "Heading of the settings.",
+    "max": 40
   }
 }
