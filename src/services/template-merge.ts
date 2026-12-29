@@ -10,7 +10,7 @@ import { SLIDER_LOOK_KEYS } from '../contracts/slider-look.needs';
 const REMOVABLE_KEYS = new Set(['icon_fx', 'icon_on', 'icon_off', 'svg', 'entity']);
 
 /** What a slider look sets, picked or by hand: a linked card keeps its own value of each, or its absence, when not_synced marks it. */
-export const SLIDER_OWN_KEYS: readonly string[] = [...SLIDER_LOOK_KEYS, 'slider_color', 'track_color', 'show_value'];
+export const SLIDER_OWN_KEYS: readonly string[] = [...SLIDER_LOOK_KEYS, 'slider_color', 'track_color', 'show_value', 'parts', 'layers'];
 
 /**
  * A linked card's own Hide and layer name of a row, column or module (not_synced marks them): kept,
@@ -23,6 +23,22 @@ function keepLocal(item: object, local: object, marks: Set<string>, keys: readon
     if (v === undefined) delete (item as Record<string, unknown>)[k];
     else (item as Record<string, unknown>)[k] = deepClone(v);
   }
+}
+
+/** Mark of a module with a saved design: its whole `design` is the card's own, also what is not in it. */
+export const OWN_DESIGN = 'design.*';
+
+/**
+ * The marked settings a button or gauge keeps as its own. One without a value is the template's again, except parts, layers, the states and
+ * results of a button, and the look settings a saved design leaves out.
+ */
+function ownSettings(local: CardModule, marks: Set<string>): string[] {
+  const whole = marks.has(OWN_DESIGN);
+  return [...marks].filter(
+    (k) =>
+      !/^(design|actions)/.test(k) &&
+      ((local as Record<string, unknown>)[k] !== undefined || /^(states|feedback|parts|layers)$/.test(k) || (whole && !/^(label|attribute|min|max|icon)$/.test(k))),
+  );
 }
 
 /** Card-level keys a linked card can override (mark not_synced) instead of taking the template's. */
@@ -242,7 +258,7 @@ export function mergeTemplateWithOverrides(
 
           // Content fields: only override if not synced
           const contentKeys = [
-            'text', 'icon', 'entity', 'image', 'content', 'label',
+            'text', 'icon', 'image', 'content', 'label',
             'attribute', 'prefix', 'suffix', 'url', 'service', 'service_data', 'data',
             'use_entity', 'entity_display',
             'use_entity_icon', 'use_entity_color', 'icon_color', 'size',
@@ -258,14 +274,21 @@ export function mergeTemplateWithOverrides(
               delete (mod as Record<string, unknown>)[key];
             }
           }
-          if (mod.type === 'slider') keepLocal(mod, localMod, modNotSynced, SLIDER_OWN_KEYS);
+          const own = mod.type === 'slider'
+            ? SLIDER_OWN_KEYS
+            : mod.type === 'button' || mod.type === 'gauge' || modNotSynced.has(OWN_DESIGN)
+              ? ownSettings(localMod, modNotSynced)
+              : [];
+          keepLocal(mod, localMod, modNotSynced, own);
           // Layout children: the whole child list is one override (edits of any child mark it)
           const listKey = childListKey(mod);
           if (listKey && modNotSynced.has(listKey) && (localMod as Record<string, unknown>)[listKey] !== undefined) {
             (mod as Record<string, unknown>)[listKey] = deepClone((localMod as Record<string, unknown>)[listKey]);
           }
           // Design: only override not-synced design properties
-          if (localMod.design && modNotSynced.has('design')) {
+          if (modNotSynced.has(OWN_DESIGN)) {
+            mod.design = deepClone(localMod.design);
+          } else if (localMod.design && modNotSynced.has('design')) {
             mod.design = overDesign(mod.design, localMod.design);
           } else if (localMod.design) {
             const localDesign = localMod.design as Record<string, unknown>;

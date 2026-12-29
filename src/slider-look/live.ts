@@ -4,21 +4,21 @@
 /** Gap between two live calls (ms): at most 4 a second. */
 export const LIVE_MS = 250;
 
-export interface Live {
+export interface Live<T = number> {
   /** A drag move with the snapped value. */
-  input(value: number): void;
+  input(value: T): void;
   /** The drag ended: clear the timer and the queued value. */
   end(): void;
   /** The slider is gone: same as end(). */
   stop(): void;
 }
 
-export function createLive(send: (value: number) => void, ms = LIVE_MS): Live {
+export function createLive<T = number>(send: (value: T) => void, ms = LIVE_MS): Live<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
-  let queued: number | undefined;
-  let last: number | undefined;
+  let queued: T | undefined;
+  let last: T | undefined;
 
-  const go = (v: number) => {
+  const go = (v: T) => {
     last = v;
     send(v);
     timer = setTimeout(() => {

@@ -95,8 +95,30 @@ export function formatClockDate(date: Date, format: string | undefined, hass?: H
   return formatDatePattern(date, f, hass);
 }
 
+/** Hours, minutes and seconds of `date` in the user's time zone. */
+export function clockNumbers(date: Date, hass?: HomeAssistant): { h: number; m: number; s: number } {
+  const fmt = gregorianFormat(hass, 'ca-gregory-nu-latn', { hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' });
+  const n: Record<string, number> = {};
+  for (const p of fmt.formatToParts(date)) n[p.type] = Number(p.value);
+  return { h: n.hour % 24, m: n.minute, s: n.second };
+}
+
+/** The hour with two digits, or without the zero in front, in the digits the formatter writes. */
+function hourDigits(fmt: Intl.DateTimeFormat, date: Date, two: boolean): string {
+  const { locale, numberingSystem } = fmt.resolvedOptions();
+  const zero = new Intl.NumberFormat(locale, { numberingSystem } as Intl.NumberFormatOptions).format(0);
+  return fmt
+    .formatToParts(date)
+    .map(({ type, value }) => {
+      if (type !== 'hour') return value;
+      const bare = value.length > 1 && value.startsWith(zero) ? value.slice(zero.length) : value;
+      return two && bare.length < 2 ? zero + bare : bare;
+    })
+    .join('');
+}
+
 /** The clock's time: 12 / 24 hour from `format_12h`, else from the user's profile. */
-export function formatClockTime(date: Date, c: Pick<ClockModuleConfig, 'format_12h' | 'show_seconds'>, hass?: HomeAssistant): string {
+export function formatClockTime(date: Date, c: Pick<ClockModuleConfig, 'format_12h' | 'show_seconds' | 'leading_zero'>, hass?: HomeAssistant): string {
   const h12 = c.format_12h ?? uses12h(hass);
   const opts: Intl.DateTimeFormatOptions = {
     hour: h12 ? 'numeric' : '2-digit',
@@ -104,5 +126,6 @@ export function formatClockTime(date: Date, c: Pick<ClockModuleConfig, 'format_1
     hourCycle: h12 ? 'h12' : 'h23',
   };
   if (c.show_seconds) opts.second = '2-digit';
-  return dateTimeFormat(hass, opts).format(date);
+  const fmt = dateTimeFormat(hass, opts);
+  return c.leading_zero === undefined ? fmt.format(date) : hourDigits(fmt, date, c.leading_zero);
 }

@@ -1,0 +1,3658 @@
+{
+  "design-studio.bar.about-the-preview": {
+    "text": "Move the slider to try other values.",
+    "hash": "e58d9d26"
+  },
+  "design-studio.bar.arc-thickness": {
+    "text": "Ring thickness",
+    "hash": "6425d644"
+  },
+  "design-studio.bar.bar": {
+    "text": "Bar",
+    "hash": "95d64cac"
+  },
+  "design-studio.bar.cap": {
+    "text": "Ends",
+    "hash": "e98982c9"
+  },
+  "design-studio.bar.cap-flat": {
+    "text": "Flat",
+    "hash": "9285cedc"
+  },
+  "design-studio.bar.cap-round": {
+    "text": "Round",
+    "hash": "cd9558ac"
+  },
+  "design-studio.bar.colour": {
+    "text": "Bar color",
+    "hash": "bf6ade8c"
+  },
+  "design-studio.bar.colour-ranges-help": {
+    "text": "Color ranges change the bar color with the value.",
+    "hash": "204066b9"
+  },
+  "design-studio.bar.direction": {
+    "text": "Direction",
+    "hash": "9c8a9579"
+  },
+  "design-studio.bar.horizontal": {
+    "text": "Horizontal",
+    "hash": "0abba441"
+  },
+  "design-studio.bar.name": {
+    "text": "Bar",
+    "hash": "95d64cac"
+  },
+  "design-studio.bar.preset-blocks": {
+    "text": "Blocks",
+    "hash": "1cd5a668"
+  },
+  "design-studio.bar.preset-blocks-help": {
+    "text": "Ten separate blocks",
+    "hash": "b991f958"
+  },
+  "design-studio.bar.preset-classic": {
+    "text": "Classic",
+    "hash": "ae25d648"
+  },
+  "design-studio.bar.preset-classic-help": {
+    "text": "A thin, plain bar",
+    "hash": "10a4904c"
+  },
+  "design-studio.bar.preset-column": {
+    "text": "Column",
+    "hash": "3fdc9a58"
+  },
+  "design-studio.bar.preset-column-help": {
+    "text": "An upright bar",
+    "hash": "b504018d"
+  },
+  "design-studio.bar.preset-half-ring": {
+    "text": "Half ring",
+    "hash": "22ac0913"
+  },
+  "design-studio.bar.preset-half-ring-help": {
+    "text": "A half circle with both ends of the scale.",
+    "hash": "bb649d94"
+  },
+  "design-studio.bar.preset-neon": {
+    "text": "Neon",
+    "hash": "618484e2"
+  },
+  "design-studio.bar.preset-neon-help": {
+    "text": "A glowing line on a dark track",
+    "hash": "1b0c338c"
+  },
+  "design-studio.bar.preset-outline": {
+    "text": "Outline",
+    "hash": "eabbf3ab"
+  },
+  "design-studio.bar.preset-outline-help": {
+    "text": "A bordered, see-through track",
+    "hash": "af22661a"
+  },
+  "design-studio.bar.preset-ring": {
+    "text": "Ring",
+    "hash": "b3f952e8"
+  },
+  "design-studio.bar.preset-ring-help": {
+    "text": "A full circle with the value in the center.",
+    "hash": "c5548232"
+  },
+  "design-studio.bar.preset-scale": {
+    "text": "Scale",
+    "hash": "f102986b"
+  },
+  "design-studio.bar.preset-scale-help": {
+    "text": "Marks with the minimum and maximum",
+    "hash": "f456f386"
+  },
+  "design-studio.bar.preset-segmented-ring": {
+    "text": "Segmented ring",
+    "hash": "ca173e99"
+  },
+  "design-studio.bar.preset-segmented-ring-help": {
+    "text": "A ring cut into blocks.",
+    "hash": "32ce0c6a"
+  },
+  "design-studio.bar.preset-stripes": {
+    "text": "Stripes",
+    "hash": "a0102468"
+  },
+  "design-studio.bar.preset-stripes-help": {
+    "text": "Moving stripes in the fill",
+    "hash": "b98e0e8e"
+  },
+  "design-studio.bar.preset-thick": {
+    "text": "Thick",
+    "hash": "b7e275f8"
+  },
+  "design-studio.bar.preset-thick-help": {
+    "text": "A tall bar with small corners",
+    "hash": "2379d533"
+  },
+  "design-studio.bar.preset-three-quarter": {
+    "text": "Three-quarter ring",
+    "hash": "02f96328"
+  },
+  "design-studio.bar.preset-three-quarter-help": {
+    "text": "Color ranges blend along three quarters of a circle.",
+    "hash": "70fcfc91"
+  },
+  "design-studio.bar.preset-traffic-light": {
+    "text": "Traffic light",
+    "hash": "fcf40410"
+  },
+  "design-studio.bar.preset-traffic-light-help": {
+    "text": "Green, orange, then red",
+    "hash": "c9912d9e"
+  },
+  "design-studio.bar.range-gradient": {
+    "text": "Gradient",
+    "hash": "2523561c"
+  },
+  "design-studio.bar.range-segments": {
+    "text": "Segments",
+    "hash": "48c64fe0"
+  },
+  "design-studio.bar.range-solid": {
+    "text": "One color",
+    "hash": "95230b16"
+  },
+  "design-studio.bar.range-style": {
+    "text": "Color ranges look",
+    "hash": "1bfb09e5"
+  },
+  "design-studio.bar.segment-gap": {
+    "text": "Gap between segments",
+    "hash": "1eca21a2"
+  },
+  "design-studio.bar.segments": {
+    "text": "Segments",
+    "hash": "48c64fe0"
+  },
+  "design-studio.bar.shape": {
+    "text": "Shape",
+    "hash": "e0e49270"
+  },
+  "design-studio.bar.shape-circle": {
+    "text": "Circle",
+    "hash": "b93d3bce"
+  },
+  "design-studio.bar.shape-half": {
+    "text": "Half circle",
+    "hash": "cb9f2ad0"
+  },
+  "design-studio.bar.shape-line": {
+    "text": "Line",
+    "hash": "d7852cd0"
+  },
+  "design-studio.bar.shape-three-quarter": {
+    "text": "Three-quarter circle",
+    "hash": "e3c118bd"
+  },
+  "design-studio.bar.show-limits": {
+    "text": "Show minimum and maximum",
+    "hash": "0280f438"
+  },
+  "design-studio.bar.show-value": {
+    "text": "Show value",
+    "hash": "fad206e2"
+  },
+  "design-studio.bar.size": {
+    "text": "Size",
+    "hash": "1af85190"
+  },
+  "design-studio.bar.start-angle": {
+    "text": "Start angle",
+    "hash": "d7659be0"
+  },
+  "design-studio.bar.test-value": {
+    "text": "Test value",
+    "hash": "58a80d5d"
+  },
+  "design-studio.bar.thickness": {
+    "text": "Thickness (px)",
+    "hash": "5a1ef935"
+  },
+  "design-studio.bar.ticks": {
+    "text": "Scale marks",
+    "hash": "6888f11d"
+  },
+  "design-studio.bar.track-colour": {
+    "text": "Track color",
+    "hash": "35fa3b90"
+  },
+  "design-studio.bar.value-above": {
+    "text": "Above",
+    "hash": "80792346"
+  },
+  "design-studio.bar.value-below": {
+    "text": "Below",
+    "hash": "a53dffff"
+  },
+  "design-studio.bar.value-centre": {
+    "text": "In the center",
+    "hash": "423034a0"
+  },
+  "design-studio.bar.value-end": {
+    "text": "At the end",
+    "hash": "54b962b8"
+  },
+  "design-studio.bar.value-hidden": {
+    "text": "Hidden",
+    "hash": "7e6fefff"
+  },
+  "design-studio.bar.value-inside": {
+    "text": "Inside the bar",
+    "hash": "21683b0b"
+  },
+  "design-studio.bar.value-is-off": {
+    "text": "The value is not shown.",
+    "hash": "31b727bc"
+  },
+  "design-studio.bar.value-position": {
+    "text": "Value position",
+    "hash": "4570f6fc"
+  },
+  "design-studio.bar.vertical": {
+    "text": "Vertical",
+    "hash": "727cd3a6"
+  },
+  "design-studio.bar.zero": {
+    "text": "Zero line",
+    "hash": "45f6ae3a"
+  },
+  "design-studio.bar.zero-help": {
+    "text": "The fill starts at this value and grows to either side.",
+    "hash": "e7fb4d0f"
+  },
+  "design-studio.button.about-the-preview": {
+    "text": "Pick a state to change only that one. Nothing you try here is sent to your home.",
+    "hash": "e4035e1e"
+  },
+  "design-studio.button.after-a-tap": {
+    "text": "After a tap",
+    "hash": "9ef58d13"
+  },
+  "design-studio.button.align-bottom": {
+    "text": "Bottom",
+    "hash": "479ad21a"
+  },
+  "design-studio.button.align-centre": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
+  "design-studio.button.align-end": {
+    "text": "End",
+    "hash": "f4db1e48"
+  },
+  "design-studio.button.align-start": {
+    "text": "Start",
+    "hash": "e4bb9f1e"
+  },
+  "design-studio.button.align-top": {
+    "text": "Top",
+    "hash": "d5cdfcf7"
+  },
+  "design-studio.button.alignment": {
+    "text": "Alignment",
+    "hash": "9d597870"
+  },
+  "design-studio.button.all-states": {
+    "text": "All states",
+    "hash": "f1894114"
+  },
+  "design-studio.button.busy": {
+    "text": "Busy",
+    "hash": "2b9cf77b"
+  },
+  "design-studio.button.done": {
+    "text": "Done",
+    "hash": "11a6767d"
+  },
+  "design-studio.button.failed": {
+    "text": "Failed",
+    "hash": "031a8f0f"
+  },
+  "design-studio.button.filled": {
+    "text": "Filled",
+    "hash": "3a1bc53f"
+  },
+  "design-studio.button.flat": {
+    "text": "Flat",
+    "hash": "9285cedc"
+  },
+  "design-studio.button.hover": {
+    "text": "Mouse over",
+    "hash": "bfc62d74"
+  },
+  "design-studio.button.icon": {
+    "text": "Icon",
+    "hash": "a35abcd6"
+  },
+  "design-studio.button.icon-above": {
+    "text": "Above the text",
+    "hash": "4673a532"
+  },
+  "design-studio.button.icon-after": {
+    "text": "After the text",
+    "hash": "7d7530e5"
+  },
+  "design-studio.button.icon-before": {
+    "text": "Before the text",
+    "hash": "41d647be"
+  },
+  "design-studio.button.icon-below": {
+    "text": "Below the text",
+    "hash": "d8e0139d"
+  },
+  "design-studio.button.icon-colour": {
+    "text": "Icon color",
+    "hash": "691d6a25"
+  },
+  "design-studio.button.icon-follows-entity": {
+    "text": "Icon takes the color of the entity",
+    "hash": "b4a91248"
+  },
+  "design-studio.button.icon-gap": {
+    "text": "Space between",
+    "hash": "1b876f28"
+  },
+  "design-studio.button.icon-only": {
+    "text": "Icon",
+    "hash": "a35abcd6"
+  },
+  "design-studio.button.icon-position": {
+    "text": "Icon position",
+    "hash": "aa62e053"
+  },
+  "design-studio.button.icon-size": {
+    "text": "Icon size",
+    "hash": "a86cafc7"
+  },
+  "design-studio.button.it-fails": {
+    "text": "It fails",
+    "hash": "96b0229a"
+  },
+  "design-studio.button.it-works": {
+    "text": "It works",
+    "hash": "a64d06bd"
+  },
+  "design-studio.button.label": {
+    "text": "Text",
+    "hash": "71988c4d"
+  },
+  "design-studio.button.label-help": {
+    "text": "Leave empty to keep the text of the button.",
+    "hash": "b851aa24"
+  },
+  "design-studio.button.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "design-studio.button.name": {
+    "text": "Button",
+    "hash": "707eab0c"
+  },
+  "design-studio.button.no-answer": {
+    "text": "No answer",
+    "hash": "7e49c68d"
+  },
+  "design-studio.button.off": {
+    "text": "Off",
+    "hash": "ca7981b4"
+  },
+  "design-studio.button.on": {
+    "text": "On",
+    "hash": "13001175"
+  },
+  "design-studio.button.outline": {
+    "text": "Outline",
+    "hash": "eabbf3ab"
+  },
+  "design-studio.button.own-look": {
+    "text": "Changed",
+    "hash": "2a6141e4"
+  },
+  "design-studio.button.pick-a-state": {
+    "text": "Pick a state in the preview to give it a look of its own.",
+    "hash": "b8990440"
+  },
+  "design-studio.button.preset-answer": {
+    "text": "Clear answer",
+    "hash": "2cc5d13f"
+  },
+  "design-studio.button.preset-answer-help": {
+    "text": "Shows busy after a tap, then green for done or red for failed.",
+    "hash": "039f4e18"
+  },
+  "design-studio.button.preset-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.button.preset-glow-help": {
+    "text": "A dark button that glows blue when it is on.",
+    "hash": "1e3f558b"
+  },
+  "design-studio.button.preset-keycap": {
+    "text": "Keycap",
+    "hash": "58e91b8e"
+  },
+  "design-studio.button.preset-keycap-help": {
+    "text": "A raised key that sinks when pressed",
+    "hash": "12504b55"
+  },
+  "design-studio.button.preset-lit": {
+    "text": "Lit",
+    "hash": "d587e23e"
+  },
+  "design-studio.button.preset-lit-help": {
+    "text": "Turns amber when it is on and fades when it is unavailable.",
+    "hash": "8b256bcb"
+  },
+  "design-studio.button.preset-outline": {
+    "text": "Pill",
+    "hash": "9945c78b"
+  },
+  "design-studio.button.preset-outline-help": {
+    "text": "A round outline that fills green when it is on.",
+    "hash": "c36dd1e9"
+  },
+  "design-studio.button.preset-plain": {
+    "text": "Plain",
+    "hash": "8b854ade"
+  },
+  "design-studio.button.preset-plain-help": {
+    "text": "A button without extra settings.",
+    "hash": "393b2079"
+  },
+  "design-studio.button.preset-row": {
+    "text": "Icon beside text",
+    "hash": "23aa9f04"
+  },
+  "design-studio.button.preset-row-help": {
+    "text": "A wide row with the icon before two lines of text.",
+    "hash": "7cbb922d"
+  },
+  "design-studio.button.preset-two-lines": {
+    "text": "Two lines",
+    "hash": "efcf3eaf"
+  },
+  "design-studio.button.preset-two-lines-help": {
+    "text": "Label with the state below it",
+    "hash": "6bf22bc0"
+  },
+  "design-studio.button.press": {
+    "text": "Press effect",
+    "hash": "0e6a9765"
+  },
+  "design-studio.button.press-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.button.press-none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "design-studio.button.press-shrink": {
+    "text": "Shrink",
+    "hash": "33435b97"
+  },
+  "design-studio.button.press-sink": {
+    "text": "Sink",
+    "hash": "35d86691"
+  },
+  "design-studio.button.pressed": {
+    "text": "Pressed",
+    "hash": "57997acc"
+  },
+  "design-studio.button.reset-state": {
+    "text": "Reset this state",
+    "hash": "3905899c"
+  },
+  "design-studio.button.results-are-off": {
+    "text": "You only see this state on a card when \"Show the result of a tap\" is on, under All states.",
+    "hash": "ffca1482"
+  },
+  "design-studio.button.sample-label": {
+    "text": "Living room",
+    "hash": "268d40ee"
+  },
+  "design-studio.button.second-attribute": {
+    "text": "Attribute on the second line",
+    "hash": "7acff465"
+  },
+  "design-studio.button.second-attribute-help": {
+    "text": "Shown instead of the state.",
+    "hash": "28a969a1"
+  },
+  "design-studio.button.second-line": {
+    "text": "Second line",
+    "hash": "c8b588f7"
+  },
+  "design-studio.button.second-line-help": {
+    "text": "A smaller line under the label.",
+    "hash": "bfd4e22f"
+  },
+  "design-studio.button.second-text": {
+    "text": "Text of the second line",
+    "hash": "a5161ceb"
+  },
+  "design-studio.button.second-text-help": {
+    "text": "Leave empty to show the state.",
+    "hash": "9e9c0845"
+  },
+  "design-studio.button.setting-of-state": {
+    "text": "{state}: {setting}",
+    "hash": "ccc050f1"
+  },
+  "design-studio.button.settings-for": {
+    "text": "Settings for: {state}",
+    "hash": "de70749c"
+  },
+  "design-studio.button.show-for": {
+    "text": "Show the result for (s)",
+    "hash": "d6ce2643"
+  },
+  "design-studio.button.show-for-help": {
+    "text": "How long Done or Failed stays visible.",
+    "hash": "3a50f0a7"
+  },
+  "design-studio.button.show-results": {
+    "text": "Show the result of a tap",
+    "hash": "f3baec1b"
+  },
+  "design-studio.button.show-results-help": {
+    "text": "The button shows that it is busy, and then whether it worked.",
+    "hash": "4e2f8492"
+  },
+  "design-studio.button.show-state": {
+    "text": "Show the state as text",
+    "hash": "e99206b6"
+  },
+  "design-studio.button.size-help": {
+    "text": "A size such as 32px or 2em.",
+    "hash": "a0f28506"
+  },
+  "design-studio.button.standard": {
+    "text": "Standard",
+    "hash": "ef669154"
+  },
+  "design-studio.button.style": {
+    "text": "Style",
+    "hash": "7e744141"
+  },
+  "design-studio.button.try-it-without-results": {
+    "text": "Busy, Done and Failed appear here once \"Show the result of a tap\" is on.",
+    "hash": "8d4d643a"
+  },
+  "design-studio.button.vertical-alignment": {
+    "text": "Vertical alignment",
+    "hash": "81804c3d"
+  },
+  "design-studio.button.wait": {
+    "text": "Wait at most (s)",
+    "hash": "de6d1772"
+  },
+  "design-studio.button.wait-help": {
+    "text": "Without a result by then, it counts as failed.",
+    "hash": "eb179af5"
+  },
+  "design-studio.button.what-happens": {
+    "text": "What happens after a tap",
+    "hash": "26d1b411"
+  },
+  "design-studio.clock.12-hour": {
+    "text": "12-hour",
+    "hash": "c3a5f141"
+  },
+  "design-studio.clock.24-hour": {
+    "text": "24-hour",
+    "hash": "0a56a0dd"
+  },
+  "design-studio.clock.about-the-preview": {
+    "text": "The clock shows the time of your own device.",
+    "hash": "4159fffd"
+  },
+  "design-studio.clock.above": {
+    "text": "Above the time",
+    "hash": "7c772905"
+  },
+  "design-studio.clock.analogue": {
+    "text": "Analogue",
+    "hash": "8723a856"
+  },
+  "design-studio.clock.automatic": {
+    "text": "Automatic",
+    "hash": "d461a493"
+  },
+  "design-studio.clock.below": {
+    "text": "Below the time",
+    "hash": "d7448c81"
+  },
+  "design-studio.clock.clock-face": {
+    "text": "Clock face",
+    "hash": "575d66a4"
+  },
+  "design-studio.clock.date-format": {
+    "text": "Date format",
+    "hash": "43123f5c"
+  },
+  "design-studio.clock.date-is-off": {
+    "text": "The date is switched off.",
+    "hash": "a303d9a6"
+  },
+  "design-studio.clock.date-place": {
+    "text": "Place of the date",
+    "hash": "70b4f762"
+  },
+  "design-studio.clock.digital": {
+    "text": "Digital",
+    "hash": "42be1f53"
+  },
+  "design-studio.clock.end": {
+    "text": "After the time",
+    "hash": "c997cbc1"
+  },
+  "design-studio.clock.face-is-analogue": {
+    "text": "The clock has a dial with hands.",
+    "hash": "12fd5b66"
+  },
+  "design-studio.clock.face-is-digital": {
+    "text": "The clock shows figures.",
+    "hash": "39679097"
+  },
+  "design-studio.clock.follow-card": {
+    "text": "As the card says",
+    "hash": "db05fe94"
+  },
+  "design-studio.clock.hours": {
+    "text": "Every hour",
+    "hash": "a4bac465"
+  },
+  "design-studio.clock.leading-zero": {
+    "text": "Leading zero on the hour",
+    "hash": "52fd6fc2"
+  },
+  "design-studio.clock.marks": {
+    "text": "Marks on the dial",
+    "hash": "ba0071cd"
+  },
+  "design-studio.clock.marks-are-off": {
+    "text": "The dial has no marks or numbers.",
+    "hash": "d830b58a"
+  },
+  "design-studio.clock.minutes": {
+    "text": "Every minute",
+    "hash": "3c14fb8a"
+  },
+  "design-studio.clock.name": {
+    "text": "Clock",
+    "hash": "93ff9273"
+  },
+  "design-studio.clock.no": {
+    "text": "No",
+    "hash": "1ea442a1"
+  },
+  "design-studio.clock.none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "design-studio.clock.numerals": {
+    "text": "Numbers on the dial",
+    "hash": "5b4fb66b"
+  },
+  "design-studio.clock.preset-aurora": {
+    "text": "Aurora",
+    "hash": "e9de098c"
+  },
+  "design-studio.clock.preset-aurora-help": {
+    "text": "Slow colors behind the time",
+    "hash": "330abf96"
+  },
+  "design-studio.clock.preset-calendar": {
+    "text": "Calendar",
+    "hash": "d5d0a30b"
+  },
+  "design-studio.clock.preset-calendar-help": {
+    "text": "The date stands out",
+    "hash": "547a93d1"
+  },
+  "design-studio.clock.preset-classic": {
+    "text": "Classic",
+    "hash": "ae25d648"
+  },
+  "design-studio.clock.preset-classic-help": {
+    "text": "Time with a short date",
+    "hash": "1b532c14"
+  },
+  "design-studio.clock.preset-dial": {
+    "text": "Dial",
+    "hash": "9f2c3557"
+  },
+  "design-studio.clock.preset-dial-help": {
+    "text": "Hands and a mark at every hour",
+    "hash": "4e70781c"
+  },
+  "design-studio.clock.preset-large": {
+    "text": "Large",
+    "hash": "ab80540d"
+  },
+  "design-studio.clock.preset-large-help": {
+    "text": "A tall thin time and no date",
+    "hash": "887834da"
+  },
+  "design-studio.clock.preset-navy": {
+    "text": "Navy card",
+    "hash": "099710d6"
+  },
+  "design-studio.clock.preset-navy-help": {
+    "text": "White on a dark blue card",
+    "hash": "f05f00e9"
+  },
+  "design-studio.clock.preset-neon": {
+    "text": "Neon",
+    "hash": "618484e2"
+  },
+  "design-studio.clock.preset-neon-help": {
+    "text": "Glowing digits in a lit frame",
+    "hash": "c0776f72"
+  },
+  "design-studio.clock.preset-seconds": {
+    "text": "Seconds",
+    "hash": "381a8e96"
+  },
+  "design-studio.clock.preset-seconds-help": {
+    "text": "With seconds and the whole date",
+    "hash": "66304cec"
+  },
+  "design-studio.clock.preset-station": {
+    "text": "Station",
+    "hash": "115ccf96"
+  },
+  "design-studio.clock.preset-station-help": {
+    "text": "Numbers, minute marks and a sweeping hand",
+    "hash": "753af841"
+  },
+  "design-studio.clock.quarters": {
+    "text": "Quarters",
+    "hash": "43aea86d"
+  },
+  "design-studio.clock.second-hand": {
+    "text": "Second hand",
+    "hash": "458b3e46"
+  },
+  "design-studio.clock.seconds-are-off": {
+    "text": "The second hand is switched off.",
+    "hash": "7e574253"
+  },
+  "design-studio.clock.show-date": {
+    "text": "Show date",
+    "hash": "d877bdbf"
+  },
+  "design-studio.clock.show-seconds": {
+    "text": "Show seconds",
+    "hash": "f516b99a"
+  },
+  "design-studio.clock.smooth": {
+    "text": "Sweeps smoothly",
+    "hash": "077dc6f7"
+  },
+  "design-studio.clock.start": {
+    "text": "Before the time",
+    "hash": "9e35e4d4"
+  },
+  "design-studio.clock.tick": {
+    "text": "Ticks",
+    "hash": "5b50f27e"
+  },
+  "design-studio.clock.time-and-date": {
+    "text": "Time and date",
+    "hash": "69516fe4"
+  },
+  "design-studio.clock.time-format": {
+    "text": "Time format",
+    "hash": "80d7dcf2"
+  },
+  "design-studio.clock.yes": {
+    "text": "Yes",
+    "hash": "85a39ab3"
+  },
+  "design-studio.common.design": {
+    "text": "Design",
+    "hash": "0072e6b9"
+  },
+  "design-studio.common.design-setting": {
+    "text": "Design: {name}",
+    "hash": "8d19905f"
+  },
+  "design-studio.common.unavailable": {
+    "text": "Unavailable",
+    "hash": "ca184496"
+  },
+  "design-studio.drawing-field.bad-size": {
+    "text": "The width and height of the image must be between 1 and 4096 units.",
+    "hash": "4699787b"
+  },
+  "design-studio.drawing-field.bad-viewbox": {
+    "text": "This image has no size. Give it a viewBox, or a width and height, and try again.",
+    "hash": "67ebadad"
+  },
+  "design-studio.drawing-field.choose-another": {
+    "text": "Choose another image",
+    "hash": "f0763ccb"
+  },
+  "design-studio.drawing-field.choose-image": {
+    "text": "Choose image",
+    "hash": "f7e6f67f"
+  },
+  "design-studio.drawing-field.could-not-open-images": {
+    "text": "The saved images could not be opened.",
+    "hash": "e6994ca8"
+  },
+  "design-studio.drawing-field.could-not-read": {
+    "text": "The image could not be read.",
+    "hash": "da2bff33"
+  },
+  "design-studio.drawing-field.empty": {
+    "text": "There is nothing to draw in this image.",
+    "hash": "532a2551"
+  },
+  "design-studio.drawing-field.fill": {
+    "text": "Fill drawing",
+    "hash": "886f59a7"
+  },
+  "design-studio.drawing-field.fill-help": {
+    "text": "The fill uses the same fit as the track.",
+    "hash": "bf947788"
+  },
+  "design-studio.drawing-field.fit": {
+    "text": "Fit",
+    "hash": "9f872ed4"
+  },
+  "design-studio.drawing-field.handle": {
+    "text": "Handle drawing",
+    "hash": "23f89206"
+  },
+  "design-studio.drawing-field.height-px": {
+    "text": "Height (px)",
+    "hash": "a8af39af"
+  },
+  "design-studio.drawing-field.keeps-its-own-colours": {
+    "text": "The drawing keeps its own colors.",
+    "hash": "681a75ad"
+  },
+  "design-studio.drawing-field.remove": {
+    "text": "Remove",
+    "hash": "c3812fc4"
+  },
+  "design-studio.drawing-field.removed": {
+    "text": "Removed from the image: {list}",
+    "hash": "bb9d3571"
+  },
+  "design-studio.drawing-field.removed-and-more": {
+    "text": "Removed from the image: {list} and {more, plural, one {# more} other {# more}}",
+    "hash": "d8b64b23"
+  },
+  "design-studio.drawing-field.repeat": {
+    "text": "Repeat",
+    "hash": "b6b7a006"
+  },
+  "design-studio.drawing-field.size-of-max": {
+    "text": "All drawings together: {size} of {max} KiB",
+    "hash": "5c761c33"
+  },
+  "design-studio.drawing-field.stretch": {
+    "text": "Stretch",
+    "hash": "a33fbcf8"
+  },
+  "design-studio.drawing-field.text": {
+    "text": "This image has only text. Convert the text to paths and try again.",
+    "hash": "23a5b3de"
+  },
+  "design-studio.drawing-field.the-drawing": {
+    "text": "The drawing as it is now",
+    "hash": "b3888163"
+  },
+  "design-studio.drawing-field.the-shape-in-the-slider-colour": {
+    "text": "Only the shape of the drawing is used.",
+    "hash": "c8d3a0d0"
+  },
+  "design-studio.drawing-field.too-large": {
+    "text": "This image is too large. All drawings of a slider together can be {max} KiB.",
+    "hash": "841c9d24"
+  },
+  "design-studio.drawing-field.too-large-together": {
+    "text": "With this image the slider would hold more than {max} KiB. Remove another drawing or choose a simpler image.",
+    "hash": "d0ae8092"
+  },
+  "design-studio.drawing-field.track": {
+    "text": "Track drawing",
+    "hash": "156328ab"
+  },
+  "design-studio.drawing-field.unsafe": {
+    "text": "This image contains code that could be unsafe, so it was not added.",
+    "hash": "c6d27a7c"
+  },
+  "design-studio.drawing-field.unusable": {
+    "text": "This image cannot be used here.",
+    "hash": "930fac21"
+  },
+  "design-studio.drawing-field.use-slider-colour": {
+    "text": "Use slider color",
+    "hash": "e738e1b3"
+  },
+  "design-studio.drawing-field.width-px": {
+    "text": "Width (px)",
+    "hash": "bad5f0ee"
+  },
+  "design-studio.effects.add": {
+    "text": "Add effect",
+    "hash": "8fce42d6"
+  },
+  "design-studio.effects.added": {
+    "text": "Effect added",
+    "hash": "31069889"
+  },
+  "design-studio.effects.backgrounds": {
+    "text": "Backgrounds",
+    "hash": "16a0b5fa"
+  },
+  "design-studio.effects.effect": {
+    "text": "Effect {n}",
+    "hash": "9cdd7a74"
+  },
+  "design-studio.effects.fill-effects": {
+    "text": "Fill effects",
+    "hash": "c5963e21"
+  },
+  "design-studio.effects.full": {
+    "text": "This part takes no more effects. The most is {max}, with one movement.",
+    "hash": "361adc3b"
+  },
+  "design-studio.effects.glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.effects.movement": {
+    "text": "Movement",
+    "hash": "49ba63e8"
+  },
+  "design-studio.effects.remove": {
+    "text": "Remove effect {n}",
+    "hash": "8a2f89da"
+  },
+  "design-studio.effects.removed": {
+    "text": "Effect removed",
+    "hash": "292df709"
+  },
+  "design-studio.effects.shine": {
+    "text": "Shine",
+    "hash": "fcdb859f"
+  },
+  "design-studio.effects.speed": {
+    "text": "Speed (seconds per round)",
+    "hash": "5ec53361"
+  },
+  "design-studio.effects.stripes": {
+    "text": "Stripes",
+    "hash": "a0102468"
+  },
+  "design-studio.effects.title": {
+    "text": "Animations",
+    "hash": "7f7c3306"
+  },
+  "design-studio.effects.type": {
+    "text": "Type",
+    "hash": "baaddf70"
+  },
+  "design-studio.effects.value": {
+    "text": "Value",
+    "hash": "8e37953d"
+  },
+  "design-studio.effects.wave": {
+    "text": "Wave",
+    "hash": "43eb1b14"
+  },
+  "design-studio.effects.when": {
+    "text": "When it plays",
+    "hash": "47d72411"
+  },
+  "design-studio.effects.when-above": {
+    "text": "Above a value",
+    "hash": "a870ce21"
+  },
+  "design-studio.effects.when-always": {
+    "text": "Always",
+    "hash": "de9f057a"
+  },
+  "design-studio.effects.when-below": {
+    "text": "Below a value",
+    "hash": "f9df2c64"
+  },
+  "design-studio.effects.when-change": {
+    "text": "Briefly when the value changes",
+    "hash": "399e07a6"
+  },
+  "design-studio.effects.when-kept": {
+    "text": "As set in the card editor",
+    "hash": "8e73a8d8"
+  },
+  "design-studio.effects.when-on": {
+    "text": "When it is on",
+    "hash": "acefcd73"
+  },
+  "design-studio.forecast.about-the-preview": {
+    "text": "This forecast is made up. A part changes in all days at once.",
+    "hash": "98b1c831"
+  },
+  "design-studio.forecast.animated-icons": {
+    "text": "Animated icons",
+    "hash": "d06305ed"
+  },
+  "design-studio.forecast.condition": {
+    "text": "Condition",
+    "hash": "39b36d38"
+  },
+  "design-studio.forecast.count": {
+    "text": "Days or hours",
+    "hash": "38be1b0b"
+  },
+  "design-studio.forecast.daily": {
+    "text": "Daily",
+    "hash": "b36c2611"
+  },
+  "design-studio.forecast.day-names": {
+    "text": "Day names",
+    "hash": "ef24a65b"
+  },
+  "design-studio.forecast.hourly": {
+    "text": "Hourly",
+    "hash": "eab0cd8f"
+  },
+  "design-studio.forecast.item-gap": {
+    "text": "Space between days",
+    "hash": "06b35bd3"
+  },
+  "design-studio.forecast.kind": {
+    "text": "Kind of forecast",
+    "hash": "8598988c"
+  },
+  "design-studio.forecast.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "design-studio.forecast.list": {
+    "text": "Under each other",
+    "hash": "7527199d"
+  },
+  "design-studio.forecast.long": {
+    "text": "Full",
+    "hash": "008dacb6"
+  },
+  "design-studio.forecast.low-is-daily": {
+    "text": "The hourly forecast has no low temperature. Set the preview to daily to see it.",
+    "hash": "9f2a6313"
+  },
+  "design-studio.forecast.name": {
+    "text": "Forecast",
+    "hash": "75205de8"
+  },
+  "design-studio.forecast.narrow": {
+    "text": "One letter",
+    "hash": "6a8be84f"
+  },
+  "design-studio.forecast.night": {
+    "text": "Night",
+    "hash": "4e9f8db8"
+  },
+  "design-studio.forecast.preset-bold": {
+    "text": "Bold",
+    "hash": "94fee62e"
+  },
+  "design-studio.forecast.preset-bold-help": {
+    "text": "Large icons and temperatures",
+    "hash": "9cf42ade"
+  },
+  "design-studio.forecast.preset-classic": {
+    "text": "Classic",
+    "hash": "ae25d648"
+  },
+  "design-studio.forecast.preset-classic-help": {
+    "text": "Days with icon, temperatures and rain",
+    "hash": "85a0f942"
+  },
+  "design-studio.forecast.preset-days": {
+    "text": "Day list",
+    "hash": "cbe357db"
+  },
+  "design-studio.forecast.preset-days-help": {
+    "text": "One day per row with temperature bars",
+    "hash": "db707ea3"
+  },
+  "design-studio.forecast.preset-detailed": {
+    "text": "Detailed",
+    "hash": "6d46fcd5"
+  },
+  "design-studio.forecast.preset-detailed-help": {
+    "text": "With rain and wind",
+    "hash": "cc67dabc"
+  },
+  "design-studio.forecast.preset-pills": {
+    "text": "Blue pills",
+    "hash": "aea9f163"
+  },
+  "design-studio.forecast.preset-pills-help": {
+    "text": "Each day a blue pill",
+    "hash": "20c39ff2"
+  },
+  "design-studio.forecast.preset-rain": {
+    "text": "Rain",
+    "hash": "a6d20aa6"
+  },
+  "design-studio.forecast.preset-rain-help": {
+    "text": "How much rain, without temperatures",
+    "hash": "32c7b67a"
+  },
+  "design-studio.forecast.preset-spread": {
+    "text": "Range",
+    "hash": "5de74a81"
+  },
+  "design-studio.forecast.preset-spread-help": {
+    "text": "Days side by side with a warm temperature bar",
+    "hash": "0cd6cb6d"
+  },
+  "design-studio.forecast.preset-tiles": {
+    "text": "Tiles",
+    "hash": "4da22a36"
+  },
+  "design-studio.forecast.preset-tiles-help": {
+    "text": "Each day in a frame",
+    "hash": "02bd1c97"
+  },
+  "design-studio.forecast.preset-week": {
+    "text": "Week",
+    "hash": "e78041ab"
+  },
+  "design-studio.forecast.preset-week-help": {
+    "text": "Seven days, temperatures only",
+    "hash": "72cf93af"
+  },
+  "design-studio.forecast.rain-is-off": {
+    "text": "Rain is switched off.",
+    "hash": "38583054"
+  },
+  "design-studio.forecast.range-is-daily": {
+    "text": "An hourly forecast has no temperature bar",
+    "hash": "895e1fa4"
+  },
+  "design-studio.forecast.range-is-off": {
+    "text": "The temperature bar is off",
+    "hash": "921fca44"
+  },
+  "design-studio.forecast.row": {
+    "text": "Side by side",
+    "hash": "a3d7b387"
+  },
+  "design-studio.forecast.short": {
+    "text": "Short",
+    "hash": "f5d61ead"
+  },
+  "design-studio.forecast.show-rain": {
+    "text": "Show rain",
+    "hash": "c066f4bf"
+  },
+  "design-studio.forecast.show-temperature": {
+    "text": "Show temperature",
+    "hash": "45ddc2dc"
+  },
+  "design-studio.forecast.show-wind": {
+    "text": "Show wind",
+    "hash": "d00b7722"
+  },
+  "design-studio.forecast.temp-bar": {
+    "text": "Temperature bar",
+    "hash": "a8762602"
+  },
+  "design-studio.forecast.temp-bar-help": {
+    "text": "Low to high, on one scale for all days shown.",
+    "hash": "fa103211"
+  },
+  "design-studio.forecast.temperature-is-off": {
+    "text": "The temperature is switched off.",
+    "hash": "d1c4add9"
+  },
+  "design-studio.forecast.what-it-shows": {
+    "text": "What it shows",
+    "hash": "8e7ddf93"
+  },
+  "design-studio.forecast.wind-is-off": {
+    "text": "Wind is switched off.",
+    "hash": "268a5b6f"
+  },
+  "design-studio.gauge.about-the-preview": {
+    "text": "This is a test gauge: drag the handles on the arc to change its color ranges and thickness. A theme of your own can give other colors.",
+    "hash": "adeceb52"
+  },
+  "design-studio.gauge.add-range": {
+    "text": "Add range",
+    "hash": "55fb64b6"
+  },
+  "design-studio.gauge.angles-help": {
+    "text": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+    "hash": "a2848686"
+  },
+  "design-studio.gauge.arc": {
+    "text": "Arc",
+    "hash": "7291b1b6"
+  },
+  "design-studio.gauge.arc-thickness": {
+    "text": "Arc thickness",
+    "hash": "3d383425"
+  },
+  "design-studio.gauge.colour-of-range-n": {
+    "text": "Color of range {n}",
+    "hash": "23d8a699"
+  },
+  "design-studio.gauge.colour-ranges": {
+    "text": "Color ranges",
+    "hash": "8de38687"
+  },
+  "design-studio.gauge.colour-ranges-help": {
+    "text": "Ranges run from 0 to 100% of the gauge, so they fit any minimum and maximum.",
+    "hash": "1b7f96ac"
+  },
+  "design-studio.gauge.delete-range-n": {
+    "text": "Delete range {n}",
+    "hash": "235e9085"
+  },
+  "design-studio.gauge.dot": {
+    "text": "Dot",
+    "hash": "599079bc"
+  },
+  "design-studio.gauge.end-angle": {
+    "text": "End angle",
+    "hash": "2266dc9b"
+  },
+  "design-studio.gauge.end-of-colour-range": {
+    "text": "Boundary {n} of the color ranges",
+    "hash": "6dfa5250"
+  },
+  "design-studio.gauge.ends": {
+    "text": "Ends",
+    "hash": "e98982c9"
+  },
+  "design-studio.gauge.enlarged": {
+    "text": "Enlarged",
+    "hash": "525016e8"
+  },
+  "design-studio.gauge.flat": {
+    "text": "Flat",
+    "hash": "9285cedc"
+  },
+  "design-studio.gauge.from-percent": {
+    "text": "From (%)",
+    "hash": "d9134ad8"
+  },
+  "design-studio.gauge.full": {
+    "text": "Full circle",
+    "hash": "2fc85e9a"
+  },
+  "design-studio.gauge.gradient": {
+    "text": "Gradient",
+    "hash": "2523561c"
+  },
+  "design-studio.gauge.half": {
+    "text": "Half",
+    "hash": "8082c15c"
+  },
+  "design-studio.gauge.line": {
+    "text": "Line",
+    "hash": "d7852cd0"
+  },
+  "design-studio.gauge.minor-ticks": {
+    "text": "Minor tick marks",
+    "hash": "27889a0d"
+  },
+  "design-studio.gauge.name": {
+    "text": "Gauge",
+    "hash": "f6d8f4c8"
+  },
+  "design-studio.gauge.needle": {
+    "text": "Needle",
+    "hash": "8f1913f5"
+  },
+  "design-studio.gauge.needle-colour": {
+    "text": "Needle color",
+    "hash": "7d462013"
+  },
+  "design-studio.gauge.needle-style": {
+    "text": "Needle style",
+    "hash": "5ff805cc"
+  },
+  "design-studio.gauge.one-colour": {
+    "text": "One color",
+    "hash": "95230b16"
+  },
+  "design-studio.gauge.pointer": {
+    "text": "Pointer",
+    "hash": "d00f1e4d"
+  },
+  "design-studio.gauge.preset-classic": {
+    "text": "Classic",
+    "hash": "ae25d648"
+  },
+  "design-studio.gauge.preset-classic-help": {
+    "text": "Half circle with a needle",
+    "hash": "6ace8270"
+  },
+  "design-studio.gauge.preset-cold-to-warm": {
+    "text": "Cold to warm",
+    "hash": "6eb8c511"
+  },
+  "design-studio.gauge.preset-cold-to-warm-help": {
+    "text": "Blue to red, blended",
+    "hash": "f067ed85"
+  },
+  "design-studio.gauge.preset-dial": {
+    "text": "Dial",
+    "hash": "9f2c3557"
+  },
+  "design-studio.gauge.preset-dial-help": {
+    "text": "Thin arc with a dot and tick marks",
+    "hash": "dbe8dc80"
+  },
+  "design-studio.gauge.preset-quarter": {
+    "text": "Quarter arc",
+    "hash": "d3e1183f"
+  },
+  "design-studio.gauge.preset-quarter-help": {
+    "text": "A quarter circle in three colors",
+    "hash": "bf3e759f"
+  },
+  "design-studio.gauge.preset-ring": {
+    "text": "Ring",
+    "hash": "b3f952e8"
+  },
+  "design-studio.gauge.preset-ring-help": {
+    "text": "Full circle with a large value",
+    "hash": "895cdf17"
+  },
+  "design-studio.gauge.preset-speedometer": {
+    "text": "Speedometer",
+    "hash": "c5f00470"
+  },
+  "design-studio.gauge.preset-speedometer-help": {
+    "text": "A wide dial with fine marks",
+    "hash": "b7e32e4f"
+  },
+  "design-studio.gauge.preset-traffic-light": {
+    "text": "Traffic light",
+    "hash": "fcf40410"
+  },
+  "design-studio.gauge.preset-traffic-light-help": {
+    "text": "Green, orange and red along the arc",
+    "hash": "c3451057"
+  },
+  "design-studio.gauge.range-gap": {
+    "text": "Gap between ranges",
+    "hash": "32404c38"
+  },
+  "design-studio.gauge.range-n": {
+    "text": "Range {n}",
+    "hash": "b67c65db"
+  },
+  "design-studio.gauge.real-size": {
+    "text": "Real size",
+    "hash": "ce3fc857"
+  },
+  "design-studio.gauge.round": {
+    "text": "Round",
+    "hash": "cd9558ac"
+  },
+  "design-studio.gauge.segments": {
+    "text": "Segments",
+    "hash": "48c64fe0"
+  },
+  "design-studio.gauge.shape": {
+    "text": "Shape",
+    "hash": "e0e49270"
+  },
+  "design-studio.gauge.show-as": {
+    "text": "Show as",
+    "hash": "e6565cb8"
+  },
+  "design-studio.gauge.show-min-and-max": {
+    "text": "Show minimum and maximum",
+    "hash": "0280f438"
+  },
+  "design-studio.gauge.show-name": {
+    "text": "Show name",
+    "hash": "0e222b6a"
+  },
+  "design-studio.gauge.show-needle": {
+    "text": "Show needle",
+    "hash": "7ac5bcf8"
+  },
+  "design-studio.gauge.show-unit": {
+    "text": "Show unit",
+    "hash": "eaef0003"
+  },
+  "design-studio.gauge.size-of-the-preview": {
+    "text": "Size of the preview",
+    "hash": "653aebe0"
+  },
+  "design-studio.gauge.size-px": {
+    "text": "Size (px)",
+    "hash": "2c1cb5c6"
+  },
+  "design-studio.gauge.start-angle": {
+    "text": "Start angle",
+    "hash": "d7659be0"
+  },
+  "design-studio.gauge.test-value": {
+    "text": "Test value",
+    "hash": "58a80d5d"
+  },
+  "design-studio.gauge.three-quarter": {
+    "text": "Three-quarter",
+    "hash": "2d0a83e7"
+  },
+  "design-studio.gauge.tick-marks": {
+    "text": "Tick marks",
+    "hash": "ac870439"
+  },
+  "design-studio.gauge.tick-marks-help": {
+    "text": "The number of equal steps along the arc. 0 shows none.",
+    "hash": "12d0e0b7"
+  },
+  "design-studio.gauge.to-percent": {
+    "text": "To (%)",
+    "hash": "8ad4c55f"
+  },
+  "design-studio.gauge.track-colour": {
+    "text": "Track color",
+    "hash": "35fa3b90"
+  },
+  "design-studio.gauge.value-above": {
+    "text": "Above",
+    "hash": "80792346"
+  },
+  "design-studio.gauge.value-and-text": {
+    "text": "Value and text",
+    "hash": "a4b55202"
+  },
+  "design-studio.gauge.value-below": {
+    "text": "Below",
+    "hash": "a53dffff"
+  },
+  "design-studio.gauge.value-center": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
+  "design-studio.gauge.value-default": {
+    "text": "By shape",
+    "hash": "239d11c0"
+  },
+  "design-studio.gauge.value-hidden": {
+    "text": "Hidden",
+    "hash": "7e6fefff"
+  },
+  "design-studio.gauge.value-in-range-colour": {
+    "text": "Value in range color",
+    "hash": "7b4f06b3"
+  },
+  "design-studio.gauge.value-is-hidden": {
+    "text": "The value is hidden.",
+    "hash": "566ebceb"
+  },
+  "design-studio.gauge.value-position": {
+    "text": "Value position",
+    "hash": "4570f6fc"
+  },
+  "design-studio.gauge.value-size": {
+    "text": "Value size",
+    "hash": "6487036b"
+  },
+  "design-studio.graphs.about-the-preview": {
+    "text": "The history shown is made up.",
+    "hash": "3d34d0b3"
+  },
+  "design-studio.graphs.colour-ranges": {
+    "text": "Color ranges",
+    "hash": "8de38687"
+  },
+  "design-studio.graphs.curve": {
+    "text": "Line shape",
+    "hash": "408c433e"
+  },
+  "design-studio.graphs.dashed": {
+    "text": "Dashed",
+    "hash": "2fe14ade"
+  },
+  "design-studio.graphs.dotted": {
+    "text": "Dotted",
+    "hash": "be454f3c"
+  },
+  "design-studio.graphs.drawing": {
+    "text": "Graph",
+    "hash": "32ab018f"
+  },
+  "design-studio.graphs.fill": {
+    "text": "Fill under the line",
+    "hash": "a1d82c35"
+  },
+  "design-studio.graphs.fill-colour": {
+    "text": "Fill color",
+    "hash": "1c298130"
+  },
+  "design-studio.graphs.fill-is-off": {
+    "text": "The fill is off.",
+    "hash": "e3ac736c"
+  },
+  "design-studio.graphs.grid-lines": {
+    "text": "Grid lines",
+    "hash": "e9be782a"
+  },
+  "design-studio.graphs.labels-are-off": {
+    "text": "The labels are off.",
+    "hash": "bd5cac3a"
+  },
+  "design-studio.graphs.line-colour": {
+    "text": "Line color",
+    "hash": "673561af"
+  },
+  "design-studio.graphs.line-style": {
+    "text": "Line style",
+    "hash": "2c4a93b5"
+  },
+  "design-studio.graphs.line-width": {
+    "text": "Line width (px)",
+    "hash": "0152dc1b"
+  },
+  "design-studio.graphs.lower-bound": {
+    "text": "Lowest of the scale",
+    "hash": "14749bb1"
+  },
+  "design-studio.graphs.name": {
+    "text": "Graph",
+    "hash": "32ab018f"
+  },
+  "design-studio.graphs.no-history": {
+    "text": "No history",
+    "hash": "93ac78a6"
+  },
+  "design-studio.graphs.points-are-off": {
+    "text": "The points are off.",
+    "hash": "d6dbad14"
+  },
+  "design-studio.graphs.preset-bold": {
+    "text": "Bold",
+    "hash": "94fee62e"
+  },
+  "design-studio.graphs.preset-bold-help": {
+    "text": "A thick line with a soft shadow",
+    "hash": "d2c6fb48"
+  },
+  "design-studio.graphs.preset-classic": {
+    "text": "Classic",
+    "hash": "ae25d648"
+  },
+  "design-studio.graphs.preset-classic-help": {
+    "text": "A line with a light fill",
+    "hash": "8fdb5ad4"
+  },
+  "design-studio.graphs.preset-dots": {
+    "text": "Dots",
+    "hash": "6de335fa"
+  },
+  "design-studio.graphs.preset-dots-help": {
+    "text": "A line with a point per reading",
+    "hash": "ed1cae09"
+  },
+  "design-studio.graphs.preset-line-only": {
+    "text": "Line only",
+    "hash": "dc4c32a6"
+  },
+  "design-studio.graphs.preset-line-only-help": {
+    "text": "A thin line, no labels",
+    "hash": "512ced94"
+  },
+  "design-studio.graphs.preset-neon": {
+    "text": "Neon",
+    "hash": "618484e2"
+  },
+  "design-studio.graphs.preset-neon-help": {
+    "text": "A glowing line",
+    "hash": "d01263e9"
+  },
+  "design-studio.graphs.preset-smooth": {
+    "text": "Smooth",
+    "hash": "da519387"
+  },
+  "design-studio.graphs.preset-smooth-help": {
+    "text": "A curved line with a dot at the last value",
+    "hash": "99f9d2de"
+  },
+  "design-studio.graphs.preset-soft-area": {
+    "text": "Soft area",
+    "hash": "0240de1f"
+  },
+  "design-studio.graphs.preset-soft-area-help": {
+    "text": "A stronger fill and a large value",
+    "hash": "e2af09c0"
+  },
+  "design-studio.graphs.preset-steps": {
+    "text": "Steps",
+    "hash": "1de3df70"
+  },
+  "design-studio.graphs.preset-steps-help": {
+    "text": "A stepped line with grid lines and marks",
+    "hash": "60ed0a2e"
+  },
+  "design-studio.graphs.show-extremes": {
+    "text": "Mark lowest and highest",
+    "hash": "a9e5444e"
+  },
+  "design-studio.graphs.show-labels": {
+    "text": "Show name and value",
+    "hash": "d66fb0e2"
+  },
+  "design-studio.graphs.show-last": {
+    "text": "Dot at the last value",
+    "hash": "e624c8a3"
+  },
+  "design-studio.graphs.show-points": {
+    "text": "Show points",
+    "hash": "d70e8290"
+  },
+  "design-studio.graphs.smooth": {
+    "text": "Smooth",
+    "hash": "da519387"
+  },
+  "design-studio.graphs.solid": {
+    "text": "Solid",
+    "hash": "b8b311b0"
+  },
+  "design-studio.graphs.step": {
+    "text": "Steps",
+    "hash": "1de3df70"
+  },
+  "design-studio.graphs.straight": {
+    "text": "Straight",
+    "hash": "dc81306b"
+  },
+  "design-studio.graphs.test-sensor": {
+    "text": "Test sensor",
+    "hash": "235045cc"
+  },
+  "design-studio.graphs.test-value": {
+    "text": "Test value",
+    "hash": "58a80d5d"
+  },
+  "design-studio.graphs.upper-bound": {
+    "text": "Highest of the scale",
+    "hash": "e5dbbf69"
+  },
+  "design-studio.light.about-the-preview": {
+    "text": "A made-up light that supports every control.",
+    "hash": "ddc6f59c"
+  },
+  "design-studio.light.automatic": {
+    "text": "Brightness or state",
+    "hash": "2e127af1"
+  },
+  "design-studio.light.brightness-is-off": {
+    "text": "The brightness slider is off.",
+    "hash": "131601c2"
+  },
+  "design-studio.light.circle": {
+    "text": "Circle",
+    "hash": "b93d3bce"
+  },
+  "design-studio.light.collapse-off": {
+    "text": "Hide controls while off",
+    "hash": "695d7e47"
+  },
+  "design-studio.light.colour-control": {
+    "text": "Color control",
+    "hash": "297dd0c9"
+  },
+  "design-studio.light.colour-is-off": {
+    "text": "The color control is off.",
+    "hash": "a9a65dc7"
+  },
+  "design-studio.light.compact": {
+    "text": "Compact",
+    "hash": "99452646"
+  },
+  "design-studio.light.compact-is-on": {
+    "text": "A compact light has no second text.",
+    "hash": "c1d811e0"
+  },
+  "design-studio.light.controls": {
+    "text": "Controls",
+    "hash": "799c2691"
+  },
+  "design-studio.light.effect-is-off": {
+    "text": "The effect list is off.",
+    "hash": "68065b74"
+  },
+  "design-studio.light.extras": {
+    "text": "Light extras",
+    "hash": "bd9cb246"
+  },
+  "design-studio.light.figures-are-off": {
+    "text": "The figures are hidden.",
+    "hash": "8e177ed7"
+  },
+  "design-studio.light.first-text": {
+    "text": "First text",
+    "hash": "c27df53d"
+  },
+  "design-studio.light.first-text-is-off": {
+    "text": "The first text is off.",
+    "hash": "370066cc"
+  },
+  "design-studio.light.horizontal": {
+    "text": "Horizontal",
+    "hash": "0abba441"
+  },
+  "design-studio.light.hue": {
+    "text": "Hue slider",
+    "hash": "9ce2f249"
+  },
+  "design-studio.light.hue-saturation": {
+    "text": "Hue and saturation",
+    "hash": "980a9c2c"
+  },
+  "design-studio.light.icon-shape": {
+    "text": "Shape behind the icon",
+    "hash": "f9c25482"
+  },
+  "design-studio.light.inline": {
+    "text": "Brightness beside the name",
+    "hash": "0d1138b2"
+  },
+  "design-studio.light.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "design-studio.light.light-colour": {
+    "text": "Use the color of the light",
+    "hash": "bbc77a5a"
+  },
+  "design-studio.light.name": {
+    "text": "Light",
+    "hash": "dbcd5e7b"
+  },
+  "design-studio.light.none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "design-studio.light.on": {
+    "text": "Light is on",
+    "hash": "b102188f"
+  },
+  "design-studio.light.picker": {
+    "text": "Color picker",
+    "hash": "01f082d1"
+  },
+  "design-studio.light.power": {
+    "text": "On/off button",
+    "hash": "51b7d68b"
+  },
+  "design-studio.light.preset-classic": {
+    "text": "Classic",
+    "hash": "ae25d648"
+  },
+  "design-studio.light.preset-classic-help": {
+    "text": "Name, state and sliders in rows.",
+    "hash": "0f53ab17"
+  },
+  "design-studio.light.preset-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.light.preset-glow-help": {
+    "text": "A glowing icon and brightness bar.",
+    "hash": "eb6bb220"
+  },
+  "design-studio.light.preset-minimal": {
+    "text": "Minimal",
+    "hash": "057b5de4"
+  },
+  "design-studio.light.preset-minimal-help": {
+    "text": "One line with a thin slider.",
+    "hash": "10800565"
+  },
+  "design-studio.light.preset-swatches": {
+    "text": "Color swatches",
+    "hash": "77f9bf73"
+  },
+  "design-studio.light.preset-swatches-help": {
+    "text": "Buttons for fixed colors and a hue slider.",
+    "hash": "2d3e637b"
+  },
+  "design-studio.light.preset-tabs": {
+    "text": "Tabs",
+    "hash": "8e5ea509"
+  },
+  "design-studio.light.preset-tabs-help": {
+    "text": "All controls, one at a time.",
+    "hash": "0de6e876"
+  },
+  "design-studio.light.preset-tall": {
+    "text": "Tall slider",
+    "hash": "203a0c70"
+  },
+  "design-studio.light.preset-tall-help": {
+    "text": "A large brightness bar with an on/off button.",
+    "hash": "6b2bdf3c"
+  },
+  "design-studio.light.preset-tile": {
+    "text": "Tile",
+    "hash": "6ea3c194"
+  },
+  "design-studio.light.preset-tile-help": {
+    "text": "A round icon above a filled slider.",
+    "hash": "f9facdea"
+  },
+  "design-studio.light.preset-vertical": {
+    "text": "Vertical",
+    "hash": "727cd3a6"
+  },
+  "design-studio.light.preset-vertical-help": {
+    "text": "The icon above the name.",
+    "hash": "41d904e1"
+  },
+  "design-studio.light.remove-swatches": {
+    "text": "Remove the color buttons",
+    "hash": "8fcd1559"
+  },
+  "design-studio.light.rounded": {
+    "text": "Rounded square",
+    "hash": "f20f11a5"
+  },
+  "design-studio.light.rows": {
+    "text": "In rows",
+    "hash": "3873b3b0"
+  },
+  "design-studio.light.sample-name": {
+    "text": "Living room lamp",
+    "hash": "eca54c7b"
+  },
+  "design-studio.light.saturation": {
+    "text": "Saturation slider",
+    "hash": "a9437629"
+  },
+  "design-studio.light.second-text": {
+    "text": "Second text",
+    "hash": "9a096cf3"
+  },
+  "design-studio.light.second-text-is-off": {
+    "text": "The second text is off.",
+    "hash": "0256b5f3"
+  },
+  "design-studio.light.show-brightness": {
+    "text": "Brightness",
+    "hash": "ec811d30"
+  },
+  "design-studio.light.show-colour": {
+    "text": "Color",
+    "hash": "3a9dfa58"
+  },
+  "design-studio.light.show-effect": {
+    "text": "Effects",
+    "hash": "358511c8"
+  },
+  "design-studio.light.show-figures": {
+    "text": "Show figures",
+    "hash": "7848fa8b"
+  },
+  "design-studio.light.show-icons": {
+    "text": "Show small icons",
+    "hash": "fb8dac19"
+  },
+  "design-studio.light.show-temperature": {
+    "text": "Color temperature",
+    "hash": "e51766dd"
+  },
+  "design-studio.light.slider-height": {
+    "text": "Slider height (px)",
+    "hash": "74f48f28"
+  },
+  "design-studio.light.slider-style": {
+    "text": "Slider style",
+    "hash": "563c49c4"
+  },
+  "design-studio.light.square": {
+    "text": "Square",
+    "hash": "c11092bc"
+  },
+  "design-studio.light.swatches": {
+    "text": "Color buttons",
+    "hash": "6caa9aea"
+  },
+  "design-studio.light.swatches-help": {
+    "text": "Up to 8 colors such as #ff8800 or kelvin numbers such as 2700.",
+    "hash": "c83cb1e3"
+  },
+  "design-studio.light.tabs": {
+    "text": "One at a time",
+    "hash": "56e4b18b"
+  },
+  "design-studio.light.temperature-is-off": {
+    "text": "The color temperature slider is off.",
+    "hash": "862ea29e"
+  },
+  "design-studio.light.temperature-track": {
+    "text": "Warm to cool track",
+    "hash": "0b5c5c93"
+  },
+  "design-studio.light.text-brightness": {
+    "text": "Brightness",
+    "hash": "ec811d30"
+  },
+  "design-studio.light.text-last-changed": {
+    "text": "Last changed",
+    "hash": "d8c5670a"
+  },
+  "design-studio.light.text-last-updated": {
+    "text": "Last updated",
+    "hash": "382ac5f3"
+  },
+  "design-studio.light.text-name": {
+    "text": "Name",
+    "hash": "dcd1d522"
+  },
+  "design-studio.light.text-state": {
+    "text": "State",
+    "hash": "a3b50c47"
+  },
+  "design-studio.light.thick": {
+    "text": "Filled bar",
+    "hash": "a4155835"
+  },
+  "design-studio.light.thin": {
+    "text": "With handle",
+    "hash": "361ff67c"
+  },
+  "design-studio.light.vertical": {
+    "text": "Vertical (icon above)",
+    "hash": "1ae65216"
+  },
+  "design-studio.light.what-it-shows": {
+    "text": "What it shows",
+    "hash": "8e7ddf93"
+  },
+  "design-studio.look.add-gradient": {
+    "text": "Add gradient",
+    "hash": "412fcadc"
+  },
+  "design-studio.look.add-rule": {
+    "text": "Add rule",
+    "hash": "a27cff51"
+  },
+  "design-studio.look.add-shadow": {
+    "text": "Add shadow",
+    "hash": "6387e28e"
+  },
+  "design-studio.look.add-stop": {
+    "text": "Add color",
+    "hash": "7ba337e3"
+  },
+  "design-studio.look.angle": {
+    "text": "Angle (degrees)",
+    "hash": "84cca765"
+  },
+  "design-studio.look.between-wrong": {
+    "text": "The first value is higher than the second, so this rule never applies.",
+    "hash": "cd0b7c74"
+  },
+  "design-studio.look.blur": {
+    "text": "Blur",
+    "hash": "cd83e673"
+  },
+  "design-studio.look.border-style": {
+    "text": "Border style",
+    "hash": "911cb22e"
+  },
+  "design-studio.look.borders": {
+    "text": "Border per side",
+    "hash": "38995209"
+  },
+  "design-studio.look.bottom": {
+    "text": "Bottom",
+    "hash": "479ad21a"
+  },
+  "design-studio.look.brightness": {
+    "text": "Brightness",
+    "hash": "ec811d30"
+  },
+  "design-studio.look.conic": {
+    "text": "Conic",
+    "hash": "55d9375b"
+  },
+  "design-studio.look.corner-bottom-left": {
+    "text": "Bottom left",
+    "hash": "f5a57b96"
+  },
+  "design-studio.look.corner-bottom-right": {
+    "text": "Bottom right",
+    "hash": "b4b7cb63"
+  },
+  "design-studio.look.corner-top-left": {
+    "text": "Top left",
+    "hash": "a0eda50f"
+  },
+  "design-studio.look.corner-top-right": {
+    "text": "Top right",
+    "hash": "d83cbef9"
+  },
+  "design-studio.look.dashed": {
+    "text": "Dashed",
+    "hash": "2fe14ade"
+  },
+  "design-studio.look.delete-shadow": {
+    "text": "Delete shadow {n}",
+    "hash": "a8817aa2"
+  },
+  "design-studio.look.delete-stop": {
+    "text": "Delete color {n}",
+    "hash": "0bc47774"
+  },
+  "design-studio.look.dotted": {
+    "text": "Dotted",
+    "hash": "be454f3c"
+  },
+  "design-studio.look.double": {
+    "text": "Double",
+    "hash": "52944152"
+  },
+  "design-studio.look.each-corner": {
+    "text": "Set each corner",
+    "hash": "152beca8"
+  },
+  "design-studio.look.from": {
+    "text": "From",
+    "hash": "21819769"
+  },
+  "design-studio.look.gradient": {
+    "text": "Gradient",
+    "hash": "2523561c"
+  },
+  "design-studio.look.gradient-type": {
+    "text": "Gradient type",
+    "hash": "d2ac05c2"
+  },
+  "design-studio.look.group-border": {
+    "text": "Border and corners",
+    "hash": "8f36f207"
+  },
+  "design-studio.look.group-colour": {
+    "text": "Color",
+    "hash": "3a9dfa58"
+  },
+  "design-studio.look.group-effects": {
+    "text": "Shadow and effects",
+    "hash": "db7aaa43"
+  },
+  "design-studio.look.group-looks": {
+    "text": "Looks per state",
+    "hash": "2a9ac5d4"
+  },
+  "design-studio.look.group-place": {
+    "text": "Size and place",
+    "hash": "d4cb5b7d"
+  },
+  "design-studio.look.group-text": {
+    "text": "Text",
+    "hash": "71988c4d"
+  },
+  "design-studio.look.hidden": {
+    "text": "Hidden in this state",
+    "hash": "fa6cc645"
+  },
+  "design-studio.look.hue": {
+    "text": "Hue shift (degrees)",
+    "hash": "61a9c4ec"
+  },
+  "design-studio.look.inset": {
+    "text": "Inside the part",
+    "hash": "5554c682"
+  },
+  "design-studio.look.left": {
+    "text": "Left",
+    "hash": "58eb9032"
+  },
+  "design-studio.look.linear": {
+    "text": "Linear",
+    "hash": "e6950b45"
+  },
+  "design-studio.look.looks-help": {
+    "text": "Change the look in a certain state. Where several rules fit, a later one wins.",
+    "hash": "3f7beced"
+  },
+  "design-studio.look.outline-colour": {
+    "text": "Text outline color",
+    "hash": "1de4d1a2"
+  },
+  "design-studio.look.outline-width": {
+    "text": "Text outline width",
+    "hash": "b294af1e"
+  },
+  "design-studio.look.position": {
+    "text": "Place (%)",
+    "hash": "f4641c95"
+  },
+  "design-studio.look.radial": {
+    "text": "Radial",
+    "hash": "02693d5a"
+  },
+  "design-studio.look.remove-gradient": {
+    "text": "Remove gradient",
+    "hash": "6259aaf2"
+  },
+  "design-studio.look.right": {
+    "text": "Right",
+    "hash": "883361d5"
+  },
+  "design-studio.look.rule-above": {
+    "text": "Above {value}",
+    "hash": "4845e8a7"
+  },
+  "design-studio.look.rule-added": {
+    "text": "Rule added",
+    "hash": "c961bde7"
+  },
+  "design-studio.look.rule-below": {
+    "text": "Below {value}",
+    "hash": "419f5337"
+  },
+  "design-studio.look.rule-between": {
+    "text": "From {value} to {to}",
+    "hash": "4a018e63"
+  },
+  "design-studio.look.rule-deleted": {
+    "text": "Rule deleted",
+    "hash": "92e561e3"
+  },
+  "design-studio.look.rule-look": {
+    "text": "Look for rule {n}",
+    "hash": "1a4723ff"
+  },
+  "design-studio.look.rule-n": {
+    "text": "{n}. {name}",
+    "hash": "76dff9d0"
+  },
+  "design-studio.look.rule-state": {
+    "text": "State is {states}",
+    "hash": "0f301361"
+  },
+  "design-studio.look.same-as-all": {
+    "text": "Same as all sides",
+    "hash": "446e3a90"
+  },
+  "design-studio.look.saturate": {
+    "text": "Color strength",
+    "hash": "d9bf921b"
+  },
+  "design-studio.look.shadow-n": {
+    "text": "Shadow {n}",
+    "hash": "058a192c"
+  },
+  "design-studio.look.shadows": {
+    "text": "Shadows",
+    "hash": "2a19bdc0"
+  },
+  "design-studio.look.skew-x": {
+    "text": "Slant sideways (degrees)",
+    "hash": "89fb2ea7"
+  },
+  "design-studio.look.skew-y": {
+    "text": "Slant up and down (degrees)",
+    "hash": "0d2a2d33"
+  },
+  "design-studio.look.solid": {
+    "text": "Solid",
+    "hash": "b8b311b0"
+  },
+  "design-studio.look.spread": {
+    "text": "Spread",
+    "hash": "b11fb1f5"
+  },
+  "design-studio.look.stop": {
+    "text": "Color {n}",
+    "hash": "b79b2530"
+  },
+  "design-studio.look.to": {
+    "text": "To",
+    "hash": "f4b06ef6"
+  },
+  "design-studio.look.top": {
+    "text": "Top",
+    "hash": "d5cdfcf7"
+  },
+  "design-studio.look.when": {
+    "text": "When",
+    "hash": "cf9c7aa2"
+  },
+  "design-studio.look.when-above": {
+    "text": "Above a value",
+    "hash": "a870ce21"
+  },
+  "design-studio.look.when-below": {
+    "text": "Below a value",
+    "hash": "f9df2c64"
+  },
+  "design-studio.look.when-between": {
+    "text": "Between two values",
+    "hash": "8afb40a9"
+  },
+  "design-studio.look.when-off": {
+    "text": "Off",
+    "hash": "ca7981b4"
+  },
+  "design-studio.look.when-on": {
+    "text": "On",
+    "hash": "13001175"
+  },
+  "design-studio.look.when-state": {
+    "text": "One of these states",
+    "hash": "119de101"
+  },
+  "design-studio.menu.actions": {
+    "text": "Actions",
+    "hash": "ff8059dc"
+  },
+  "design-studio.menu.actions-for": {
+    "text": "Actions for {name}",
+    "hash": "aac6defa"
+  },
+  "design-studio.menu.all-shown": {
+    "text": "All settings are shown",
+    "hash": "b9aed90e"
+  },
+  "design-studio.menu.already-there": {
+    "text": "It is already there",
+    "hash": "41e8a212"
+  },
+  "design-studio.menu.back": {
+    "text": "Send to back",
+    "hash": "e3daa79e"
+  },
+  "design-studio.menu.backward": {
+    "text": "Send backward",
+    "hash": "f6cfe26a"
+  },
+  "design-studio.menu.cannot-hide": {
+    "text": "This part cannot be hidden",
+    "hash": "99facb09"
+  },
+  "design-studio.menu.copy": {
+    "text": "Copy",
+    "hash": "e21f935f"
+  },
+  "design-studio.menu.copy-style": {
+    "text": "Copy style",
+    "hash": "c589316e"
+  },
+  "design-studio.menu.delete": {
+    "text": "Delete",
+    "hash": "e2d0a549"
+  },
+  "design-studio.menu.duplicate": {
+    "text": "Duplicate",
+    "hash": "02cdaabf"
+  },
+  "design-studio.menu.forward": {
+    "text": "Bring forward",
+    "hash": "2a3d681d"
+  },
+  "design-studio.menu.front": {
+    "text": "Bring to front",
+    "hash": "520cdb7e"
+  },
+  "design-studio.menu.hidden": {
+    "text": "{name} is hidden",
+    "hash": "b3357aea"
+  },
+  "design-studio.menu.hide": {
+    "text": "Hide",
+    "hash": "ac20a57b"
+  },
+  "design-studio.menu.layer-copied": {
+    "text": "{name} copied",
+    "hash": "ce848b4a"
+  },
+  "design-studio.menu.layer-unusable": {
+    "text": "The copied layer cannot be used",
+    "hash": "7c290b2e"
+  },
+  "design-studio.menu.lock": {
+    "text": "Lock",
+    "hash": "db44b8db"
+  },
+  "design-studio.menu.locked": {
+    "text": "{name} is locked",
+    "hash": "8b274afe"
+  },
+  "design-studio.menu.no-layer-copied": {
+    "text": "No layer has been copied",
+    "hash": "9edfe8ef"
+  },
+  "design-studio.menu.no-style-copied": {
+    "text": "No style has been copied",
+    "hash": "12ed8145"
+  },
+  "design-studio.menu.no-style-set": {
+    "text": "No style of its own to copy",
+    "hash": "6ef96f2f"
+  },
+  "design-studio.menu.nothing-to-redo": {
+    "text": "There is nothing to redo",
+    "hash": "55c3f0d5"
+  },
+  "design-studio.menu.nothing-to-reset": {
+    "text": "Nothing has been changed",
+    "hash": "b447c617"
+  },
+  "design-studio.menu.nothing-to-undo": {
+    "text": "There is nothing to undo",
+    "hash": "1e11588a"
+  },
+  "design-studio.menu.order": {
+    "text": "Order",
+    "hash": "6be09082"
+  },
+  "design-studio.menu.order-changed": {
+    "text": "{name} moved",
+    "hash": "e03fcae4"
+  },
+  "design-studio.menu.paste": {
+    "text": "Paste layer",
+    "hash": "43af2666"
+  },
+  "design-studio.menu.paste-style": {
+    "text": "Paste style",
+    "hash": "c8d99f8f"
+  },
+  "design-studio.menu.rename": {
+    "text": "Rename",
+    "hash": "3064d79a"
+  },
+  "design-studio.menu.reset": {
+    "text": "Reset",
+    "hash": "daee7606"
+  },
+  "design-studio.menu.show": {
+    "text": "Show",
+    "hash": "0df6f1ca"
+  },
+  "design-studio.menu.shown": {
+    "text": "{name} is shown",
+    "hash": "15cc2ec9"
+  },
+  "design-studio.menu.style-copied": {
+    "text": "Style of {name} copied",
+    "hash": "f5fea1c4"
+  },
+  "design-studio.menu.style-does-not-fit": {
+    "text": "Nothing of the copied style fits here",
+    "hash": "69f0e002"
+  },
+  "design-studio.menu.style-pasted": {
+    "text": "Style pasted on {name}",
+    "hash": "79d4a6f7"
+  },
+  "design-studio.menu.unlock": {
+    "text": "Unlock",
+    "hash": "4ac709aa"
+  },
+  "design-studio.menu.unlocked": {
+    "text": "{name} is unlocked",
+    "hash": "4310c623"
+  },
+  "design-studio.menu.was-reset": {
+    "text": "{name} is reset",
+    "hash": "81c25b1a"
+  },
+  "design-studio.parts.add-icon": {
+    "text": "Add icon",
+    "hash": "ac9dfbff"
+  },
+  "design-studio.parts.add-image": {
+    "text": "Add image",
+    "hash": "04136060"
+  },
+  "design-studio.parts.add-text": {
+    "text": "Add text",
+    "hash": "1b4d1003"
+  },
+  "design-studio.parts.added": {
+    "text": "{name} added",
+    "hash": "17ac53fd"
+  },
+  "design-studio.parts.all-settings": {
+    "text": "All settings",
+    "hash": "04d2e8f9"
+  },
+  "design-studio.parts.animate-blink": {
+    "text": "Blink",
+    "hash": "a37430e2"
+  },
+  "design-studio.parts.animate-float": {
+    "text": "Float",
+    "hash": "1a693c00"
+  },
+  "design-studio.parts.animate-none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "design-studio.parts.animate-pulse": {
+    "text": "Pulse",
+    "hash": "f7a403c6"
+  },
+  "design-studio.parts.animate-spin": {
+    "text": "Spin",
+    "hash": "b9e96ae5"
+  },
+  "design-studio.parts.animation": {
+    "text": "Animation",
+    "hash": "1dd10f24"
+  },
+  "design-studio.parts.background": {
+    "text": "Background",
+    "hash": "ea2b8a87"
+  },
+  "design-studio.parts.behind": {
+    "text": "Behind the control",
+    "hash": "24a5f5f1"
+  },
+  "design-studio.parts.behind-control": {
+    "text": "Draw behind the control",
+    "hash": "9e75ecb5"
+  },
+  "design-studio.parts.border-colour": {
+    "text": "Border color",
+    "hash": "6c9e0b99"
+  },
+  "design-studio.parts.border-width": {
+    "text": "Border width",
+    "hash": "182ee0a2"
+  },
+  "design-studio.parts.colour": {
+    "text": "Color",
+    "hash": "3a9dfa58"
+  },
+  "design-studio.parts.control": {
+    "text": "The control",
+    "hash": "2f5d6d4c"
+  },
+  "design-studio.parts.copied": {
+    "text": "{name} copied",
+    "hash": "ce848b4a"
+  },
+  "design-studio.parts.copy": {
+    "text": "Copy {name}",
+    "hash": "2cbe9c9f"
+  },
+  "design-studio.parts.delete": {
+    "text": "Delete {name}",
+    "hash": "3cf8146e"
+  },
+  "design-studio.parts.deleted": {
+    "text": "{name} deleted",
+    "hash": "5c4c48b5"
+  },
+  "design-studio.parts.down": {
+    "text": "Move {name} down",
+    "hash": "1e946888"
+  },
+  "design-studio.parts.drawing-too-large": {
+    "text": "This image is too large for a layer. One image can be {max} KiB.",
+    "hash": "5f29d62e"
+  },
+  "design-studio.parts.drawings-too-large": {
+    "text": "The images of the layers together can be {max} KiB.",
+    "hash": "88c24055"
+  },
+  "design-studio.parts.duration": {
+    "text": "Duration (seconds)",
+    "hash": "e4a69a7c"
+  },
+  "design-studio.parts.edit": {
+    "text": "Edit",
+    "hash": "464c4ffd"
+  },
+  "design-studio.parts.font": {
+    "text": "Font",
+    "hash": "64d0b3ad"
+  },
+  "design-studio.parts.font-size": {
+    "text": "Text size",
+    "hash": "d68761cc"
+  },
+  "design-studio.parts.font-weight": {
+    "text": "Weight",
+    "hash": "81d27ef6"
+  },
+  "design-studio.parts.height": {
+    "text": "Height",
+    "hash": "bfe2eca4"
+  },
+  "design-studio.parts.hide": {
+    "text": "Hide {name}",
+    "hash": "9d8adcdc"
+  },
+  "design-studio.parts.icon": {
+    "text": "Icon",
+    "hash": "a35abcd6"
+  },
+  "design-studio.parts.icon-is-off": {
+    "text": "The icon is switched off.",
+    "hash": "b915490d"
+  },
+  "design-studio.parts.layer-name": {
+    "text": "Name",
+    "hash": "dcd1d522"
+  },
+  "design-studio.parts.layers-full": {
+    "text": "A design can have {max} own layers.",
+    "hash": "bae4d392"
+  },
+  "design-studio.parts.letter-spacing": {
+    "text": "Letter spacing",
+    "hash": "4b2eb7f7"
+  },
+  "design-studio.parts.limits-are-off": {
+    "text": "The limits are switched off.",
+    "hash": "2dbe7932"
+  },
+  "design-studio.parts.lock": {
+    "text": "Lock {name}",
+    "hash": "d8f71586"
+  },
+  "design-studio.parts.move-x": {
+    "text": "Move across",
+    "hash": "229fe159"
+  },
+  "design-studio.parts.move-y": {
+    "text": "Move down",
+    "hash": "40bb50da"
+  },
+  "design-studio.parts.moved-behind": {
+    "text": "{name} is now behind the control",
+    "hash": "3726c7bc"
+  },
+  "design-studio.parts.moved-down": {
+    "text": "{name} moved down",
+    "hash": "ae667b05"
+  },
+  "design-studio.parts.moved-up": {
+    "text": "{name} moved up",
+    "hash": "568157cf"
+  },
+  "design-studio.parts.name-is-off": {
+    "text": "The name is switched off.",
+    "hash": "07c168df"
+  },
+  "design-studio.parts.needle-is-off": {
+    "text": "The needle is switched off.",
+    "hash": "a36db0e6"
+  },
+  "design-studio.parts.no-handle": {
+    "text": "This look has no handle.",
+    "hash": "b5e9187d"
+  },
+  "design-studio.parts.no-limits-on-full": {
+    "text": "A full circle has no limits.",
+    "hash": "1f05ad78"
+  },
+  "design-studio.parts.no-ranges": {
+    "text": "There are no colored ranges yet.",
+    "hash": "ccf10e83"
+  },
+  "design-studio.parts.no-text-in-icon-only": {
+    "text": "The icon-only style has no text.",
+    "hash": "4dd207a0"
+  },
+  "design-studio.parts.no-ticks": {
+    "text": "There are no ticks yet.",
+    "hash": "b351c05f"
+  },
+  "design-studio.parts.numbered": {
+    "text": "{name} {n}",
+    "hash": "86459545"
+  },
+  "design-studio.parts.opacity": {
+    "text": "Opacity (0 to 1)",
+    "hash": "fab7532e"
+  },
+  "design-studio.parts.over-control": {
+    "text": "Over the control",
+    "hash": "16fbea03"
+  },
+  "design-studio.parts.own-layers": {
+    "text": "Own layers",
+    "hash": "98b840cd"
+  },
+  "design-studio.parts.padding": {
+    "text": "Padding",
+    "hash": "ee0d7af0"
+  },
+  "design-studio.parts.parts-and-layers": {
+    "text": "Parts and layers",
+    "hash": "be301b7b"
+  },
+  "design-studio.parts.place-x": {
+    "text": "Position across",
+    "hash": "3bb9fa68"
+  },
+  "design-studio.parts.place-y": {
+    "text": "Position down",
+    "hash": "cb9d0511"
+  },
+  "design-studio.parts.pointer-on-preview": {
+    "text": "What the pointer does in the preview",
+    "hash": "9ea3b8ab"
+  },
+  "design-studio.parts.radius": {
+    "text": "Corner radius",
+    "hash": "76a6d9f3"
+  },
+  "design-studio.parts.rename": {
+    "text": "Rename {name}",
+    "hash": "e84e258e"
+  },
+  "design-studio.parts.reset-part": {
+    "text": "Reset {name}",
+    "hash": "6d0b81a3"
+  },
+  "design-studio.parts.reset-setting": {
+    "text": "Reset {name}",
+    "hash": "6d0b81a3"
+  },
+  "design-studio.parts.sample-text": {
+    "text": "Text",
+    "hash": "71988c4d"
+  },
+  "design-studio.parts.settings-of": {
+    "text": "Settings of {name}",
+    "hash": "f1db247a"
+  },
+  "design-studio.parts.shadow": {
+    "text": "Shadow",
+    "hash": "4c764cb6"
+  },
+  "design-studio.parts.shadow-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.parts.shadow-none": {
+    "text": "No shadow",
+    "hash": "57d95577"
+  },
+  "design-studio.parts.shadow-soft": {
+    "text": "Soft",
+    "hash": "5964d467"
+  },
+  "design-studio.parts.shadow-standard": {
+    "text": "Standard",
+    "hash": "ef669154"
+  },
+  "design-studio.parts.shadow-strong": {
+    "text": "Strong",
+    "hash": "30a04fdc"
+  },
+  "design-studio.parts.show": {
+    "text": "Shows",
+    "hash": "e714ae21"
+  },
+  "design-studio.parts.show-name": {
+    "text": "Name of the entity",
+    "hash": "5787f065"
+  },
+  "design-studio.parts.show-state": {
+    "text": "State of the entity",
+    "hash": "5f5a5517"
+  },
+  "design-studio.parts.show-text": {
+    "text": "Own text",
+    "hash": "9ba3336a"
+  },
+  "design-studio.parts.show-this-part": {
+    "text": "Show this part",
+    "hash": "8f95b20b"
+  },
+  "design-studio.parts.show-value": {
+    "text": "Value of the control",
+    "hash": "e9388e19"
+  },
+  "design-studio.parts.size": {
+    "text": "Size (%)",
+    "hash": "c1043b33"
+  },
+  "design-studio.parts.state-is-off": {
+    "text": "The state is switched off.",
+    "hash": "642eab88"
+  },
+  "design-studio.parts.text": {
+    "text": "Text",
+    "hash": "71988c4d"
+  },
+  "design-studio.parts.the-image": {
+    "text": "The image of this layer",
+    "hash": "38550102"
+  },
+  "design-studio.parts.try": {
+    "text": "Try",
+    "hash": "85d6c071"
+  },
+  "design-studio.parts.turn": {
+    "text": "Turn (degrees)",
+    "hash": "d737659d"
+  },
+  "design-studio.parts.unit-is-off": {
+    "text": "The unit is switched off.",
+    "hash": "e2e66134"
+  },
+  "design-studio.parts.up": {
+    "text": "Move {name} up",
+    "hash": "d1332175"
+  },
+  "design-studio.parts.value-is-off": {
+    "text": "The value is switched off.",
+    "hash": "21a9165d"
+  },
+  "design-studio.parts.value-refused": {
+    "text": "This value cannot be used.",
+    "hash": "4bde711e"
+  },
+  "design-studio.parts.when": {
+    "text": "Show only when",
+    "hash": "33c3cb8c"
+  },
+  "design-studio.parts.when-above": {
+    "text": "Value above",
+    "hash": "a063eaa9"
+  },
+  "design-studio.parts.when-below": {
+    "text": "Value below",
+    "hash": "5db66598"
+  },
+  "design-studio.parts.when-states": {
+    "text": "The state is one of",
+    "hash": "60308862"
+  },
+  "design-studio.parts.when-states-help": {
+    "text": "States with commas between them, at most {max}.",
+    "hash": "faedca6c"
+  },
+  "design-studio.parts.width": {
+    "text": "Width",
+    "hash": "3019947b"
+  },
+  "design-studio.preview.test-light": {
+    "text": "Test light",
+    "hash": "dc35b341"
+  },
+  "design-studio.selection.corner-radius": {
+    "text": "Corner radius of {name}",
+    "hash": "6fe66332"
+  },
+  "design-studio.selection.degrees": {
+    "text": "{value} degrees",
+    "hash": "92bcd198"
+  },
+  "design-studio.selection.heighten": {
+    "text": "Height of {name}",
+    "hash": "fb4e25d0"
+  },
+  "design-studio.selection.how-to": {
+    "text": "Click a part to select it, then drag it. The handles change its size, turn and shape.",
+    "hash": "a0065f56"
+  },
+  "design-studio.selection.layer-icon": {
+    "text": "Icon layer",
+    "hash": "29a9b77e"
+  },
+  "design-studio.selection.layer-svg": {
+    "text": "Image layer",
+    "hash": "3bcd5413"
+  },
+  "design-studio.selection.layer-text": {
+    "text": "Text layer",
+    "hash": "2dc22e78"
+  },
+  "design-studio.selection.move": {
+    "text": "Move {name}. Use the arrow keys, with Shift for steps of 10.",
+    "hash": "3cc8d23a"
+  },
+  "design-studio.selection.part-arc": {
+    "text": "Arc",
+    "hash": "7291b1b6"
+  },
+  "design-studio.selection.part-area": {
+    "text": "Area",
+    "hash": "024dc204"
+  },
+  "design-studio.selection.part-background": {
+    "text": "Background",
+    "hash": "ea2b8a87"
+  },
+  "design-studio.selection.part-brightness": {
+    "text": "Brightness track",
+    "hash": "a6c50275"
+  },
+  "design-studio.selection.part-brightness-fill": {
+    "text": "Brightness fill",
+    "hash": "1bda7437"
+  },
+  "design-studio.selection.part-colour": {
+    "text": "Color control",
+    "hash": "297dd0c9"
+  },
+  "design-studio.selection.part-condition": {
+    "text": "Condition",
+    "hash": "39b36d38"
+  },
+  "design-studio.selection.part-date": {
+    "text": "Date",
+    "hash": "99c40ab4"
+  },
+  "design-studio.selection.part-day": {
+    "text": "Day",
+    "hash": "8f2364e1"
+  },
+  "design-studio.selection.part-effect": {
+    "text": "Effect list",
+    "hash": "dddef70d"
+  },
+  "design-studio.selection.part-face": {
+    "text": "Dial",
+    "hash": "9f2c3557"
+  },
+  "design-studio.selection.part-fill": {
+    "text": "Fill",
+    "hash": "033955d4"
+  },
+  "design-studio.selection.part-forecast": {
+    "text": "Forecast",
+    "hash": "75205de8"
+  },
+  "design-studio.selection.part-handle": {
+    "text": "Handle",
+    "hash": "fa04ae3d"
+  },
+  "design-studio.selection.part-handle-high": {
+    "text": "Upper handle",
+    "hash": "322b6a3b"
+  },
+  "design-studio.selection.part-hour": {
+    "text": "Hour hand",
+    "hash": "b53f40bf"
+  },
+  "design-studio.selection.part-icon": {
+    "text": "Icon",
+    "hash": "a35abcd6"
+  },
+  "design-studio.selection.part-label": {
+    "text": "Label",
+    "hash": "0e66373f"
+  },
+  "design-studio.selection.part-limits": {
+    "text": "Lowest and highest value",
+    "hash": "72f637ca"
+  },
+  "design-studio.selection.part-line": {
+    "text": "Line",
+    "hash": "d7852cd0"
+  },
+  "design-studio.selection.part-low": {
+    "text": "Low temperature",
+    "hash": "8710a4be"
+  },
+  "design-studio.selection.part-marks": {
+    "text": "Marks and numbers",
+    "hash": "0a290530"
+  },
+  "design-studio.selection.part-meta": {
+    "text": "Details",
+    "hash": "45989de4"
+  },
+  "design-studio.selection.part-minute": {
+    "text": "Minute hand",
+    "hash": "54ef0773"
+  },
+  "design-studio.selection.part-name": {
+    "text": "Name",
+    "hash": "dcd1d522"
+  },
+  "design-studio.selection.part-needle": {
+    "text": "Needle",
+    "hash": "8f1913f5"
+  },
+  "design-studio.selection.part-points": {
+    "text": "Points",
+    "hash": "77deabe2"
+  },
+  "design-studio.selection.part-rain": {
+    "text": "Rain",
+    "hash": "a6d20aa6"
+  },
+  "design-studio.selection.part-range": {
+    "text": "Temperature bar",
+    "hash": "a8762602"
+  },
+  "design-studio.selection.part-ranges": {
+    "text": "Color ranges",
+    "hash": "8de38687"
+  },
+  "design-studio.selection.part-second": {
+    "text": "Second hand",
+    "hash": "458b3e46"
+  },
+  "design-studio.selection.part-state": {
+    "text": "State text",
+    "hash": "f03cf551"
+  },
+  "design-studio.selection.part-temperature": {
+    "text": "Temperature",
+    "hash": "b958ce8b"
+  },
+  "design-studio.selection.part-ticks": {
+    "text": "Tick marks",
+    "hash": "ac870439"
+  },
+  "design-studio.selection.part-time": {
+    "text": "Time",
+    "hash": "33b93476"
+  },
+  "design-studio.selection.part-track": {
+    "text": "Track",
+    "hash": "051f01f0"
+  },
+  "design-studio.selection.part-unit": {
+    "text": "Unit",
+    "hash": "4e545960"
+  },
+  "design-studio.selection.part-value": {
+    "text": "Value",
+    "hash": "8e37953d"
+  },
+  "design-studio.selection.part-value-high": {
+    "text": "Upper value",
+    "hash": "6fe15999"
+  },
+  "design-studio.selection.part-wind": {
+    "text": "Wind",
+    "hash": "d151346f"
+  },
+  "design-studio.selection.size-bottom-left": {
+    "text": "Size of {name}, bottom left",
+    "hash": "1465ad18"
+  },
+  "design-studio.selection.size-bottom-right": {
+    "text": "Size of {name}, bottom right",
+    "hash": "36dfad2b"
+  },
+  "design-studio.selection.size-top-left": {
+    "text": "Size of {name}, top left",
+    "hash": "740b4da6"
+  },
+  "design-studio.selection.size-top-right": {
+    "text": "Size of {name}, top right",
+    "hash": "fc9a33d4"
+  },
+  "design-studio.selection.size-value": {
+    "text": "{width} by {height}",
+    "hash": "c236502c"
+  },
+  "design-studio.selection.thickness": {
+    "text": "Thickness of {name}",
+    "hash": "673e4be2"
+  },
+  "design-studio.selection.turn": {
+    "text": "Turn {name}",
+    "hash": "89069cde"
+  },
+  "design-studio.selection.widen": {
+    "text": "Width of {name}",
+    "hash": "c13fdc11"
+  },
+  "design-studio.separator.about-the-preview": {
+    "text": "A text layer can sit on the line as a heading.",
+    "hash": "e432d878"
+  },
+  "design-studio.separator.align": {
+    "text": "Alignment",
+    "hash": "9d597870"
+  },
+  "design-studio.separator.center": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
+  "design-studio.separator.colour": {
+    "text": "Line color",
+    "hash": "673561af"
+  },
+  "design-studio.separator.dash": {
+    "text": "Dash (px)",
+    "hash": "c85b0f64"
+  },
+  "design-studio.separator.dash-help": {
+    "text": "Draws the line in dashes of this length.",
+    "hash": "e4328ca2"
+  },
+  "design-studio.separator.dashed": {
+    "text": "Dashed",
+    "hash": "2fe14ade"
+  },
+  "design-studio.separator.direction": {
+    "text": "Direction",
+    "hash": "9c8a9579"
+  },
+  "design-studio.separator.dotted": {
+    "text": "Dotted",
+    "hash": "be454f3c"
+  },
+  "design-studio.separator.double": {
+    "text": "Double line",
+    "hash": "18ea2194"
+  },
+  "design-studio.separator.end": {
+    "text": "End",
+    "hash": "f4db1e48"
+  },
+  "design-studio.separator.gap": {
+    "text": "Gap (px)",
+    "hash": "b80d9421"
+  },
+  "design-studio.separator.gap-help": {
+    "text": "The space between the dashes. Left empty, it is as long as a dash.",
+    "hash": "807442c6"
+  },
+  "design-studio.separator.horizontal": {
+    "text": "Horizontal",
+    "hash": "0abba441"
+  },
+  "design-studio.separator.length": {
+    "text": "Length (%)",
+    "hash": "1f5604aa"
+  },
+  "design-studio.separator.length-help": {
+    "text": "Of the width, or of the height for a vertical line.",
+    "hash": "ebddb5ac"
+  },
+  "design-studio.separator.line": {
+    "text": "Line",
+    "hash": "d7852cd0"
+  },
+  "design-studio.separator.line-is-off": {
+    "text": "The line style is “None”.",
+    "hash": "c131e1b6"
+  },
+  "design-studio.separator.name": {
+    "text": "Separator",
+    "hash": "be237eda"
+  },
+  "design-studio.separator.none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "design-studio.separator.preset-accent": {
+    "text": "Accent",
+    "hash": "a5c6fb18"
+  },
+  "design-studio.separator.preset-accent-help": {
+    "text": "A short bar at the start",
+    "hash": "971489e2"
+  },
+  "design-studio.separator.preset-bold": {
+    "text": "Bold",
+    "hash": "94fee62e"
+  },
+  "design-studio.separator.preset-bold-help": {
+    "text": "A thick line",
+    "hash": "35c50dc9"
+  },
+  "design-studio.separator.preset-classic": {
+    "text": "Classic",
+    "hash": "ae25d648"
+  },
+  "design-studio.separator.preset-classic-help": {
+    "text": "A thin line",
+    "hash": "308a8b98"
+  },
+  "design-studio.separator.preset-dashed": {
+    "text": "Dashed",
+    "hash": "2fe14ade"
+  },
+  "design-studio.separator.preset-dashed-help": {
+    "text": "A dashed line",
+    "hash": "c804462d"
+  },
+  "design-studio.separator.preset-dotted": {
+    "text": "Dotted",
+    "hash": "be454f3c"
+  },
+  "design-studio.separator.preset-dotted-help": {
+    "text": "A dotted line",
+    "hash": "4acbe6a8"
+  },
+  "design-studio.separator.preset-double": {
+    "text": "Double",
+    "hash": "52944152"
+  },
+  "design-studio.separator.preset-double-help": {
+    "text": "Two fine lines",
+    "hash": "0b23aa6e"
+  },
+  "design-studio.separator.preset-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.separator.preset-glow-help": {
+    "text": "A colored line with a glow",
+    "hash": "df0914f9"
+  },
+  "design-studio.separator.preset-heading": {
+    "text": "Heading",
+    "hash": "b34f17f0"
+  },
+  "design-studio.separator.preset-heading-help": {
+    "text": "A title on the line",
+    "hash": "59c930ea"
+  },
+  "design-studio.separator.preset-heading-text": {
+    "text": "Title",
+    "hash": "7e8cd205"
+  },
+  "design-studio.separator.preset-pills": {
+    "text": "Short pills",
+    "hash": "867b12fb"
+  },
+  "design-studio.separator.preset-pills-help": {
+    "text": "Round dashes in the middle",
+    "hash": "7b531724"
+  },
+  "design-studio.separator.preset-shine": {
+    "text": "Shine",
+    "hash": "fcdb859f"
+  },
+  "design-studio.separator.preset-shine-help": {
+    "text": "A light that runs along the line",
+    "hash": "01c21912"
+  },
+  "design-studio.separator.round": {
+    "text": "Round ends",
+    "hash": "c7378a6e"
+  },
+  "design-studio.separator.shape": {
+    "text": "Line shape",
+    "hash": "408c433e"
+  },
+  "design-studio.separator.solid": {
+    "text": "Solid",
+    "hash": "b8b311b0"
+  },
+  "design-studio.separator.start": {
+    "text": "Start",
+    "hash": "e4bb9f1e"
+  },
+  "design-studio.separator.style": {
+    "text": "Line style",
+    "hash": "2c4a93b5"
+  },
+  "design-studio.separator.thickness": {
+    "text": "Thickness (px)",
+    "hash": "5a1ef935"
+  },
+  "design-studio.separator.vertical": {
+    "text": "Vertical",
+    "hash": "727cd3a6"
+  },
+  "design-studio.slider.about-the-preview": {
+    "text": "This is a test slider, so nothing in your home changes. A theme of your own can give other colors.",
+    "hash": "0b0934cd"
+  },
+  "design-studio.slider.add-range": {
+    "text": "Add range",
+    "hash": "55fb64b6"
+  },
+  "design-studio.slider.colour-of-range-n": {
+    "text": "Color of range {n}",
+    "hash": "23d8a699"
+  },
+  "design-studio.slider.colour-ranges-help": {
+    "text": "Colors that depend on the value. A range runs up to the next one.",
+    "hash": "789890d9"
+  },
+  "design-studio.slider.contrast-is-not-checked": {
+    "text": "Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.",
+    "hash": "2bdd6227"
+  },
+  "design-studio.slider.delete-range-n": {
+    "text": "Delete range {n}",
+    "hash": "235e9085"
+  },
+  "design-studio.slider.direction": {
+    "text": "Direction",
+    "hash": "9c8a9579"
+  },
+  "design-studio.slider.handle-icon": {
+    "text": "Handle icon",
+    "hash": "481b19ec"
+  },
+  "design-studio.slider.horizontal": {
+    "text": "Horizontal",
+    "hash": "0abba441"
+  },
+  "design-studio.slider.least-distance": {
+    "text": "Least distance",
+    "hash": "2f5ed745"
+  },
+  "design-studio.slider.limits-help": {
+    "text": "Saved only when filled in. Applying the design sets them on the card.",
+    "hash": "0e77fbd6"
+  },
+  "design-studio.slider.maximum": {
+    "text": "Maximum",
+    "hash": "66c9ab17"
+  },
+  "design-studio.slider.minimum": {
+    "text": "Minimum",
+    "hash": "735beee2"
+  },
+  "design-studio.slider.name": {
+    "text": "Slider",
+    "hash": "14f34284"
+  },
+  "design-studio.slider.needs-two-handles": {
+    "text": "The slider has one handle.",
+    "hash": "1bd9ec41"
+  },
+  "design-studio.slider.play-entity": {
+    "text": "Entity for play condition",
+    "hash": "6e97434e"
+  },
+  "design-studio.slider.range-from": {
+    "text": "From",
+    "hash": "21819769"
+  },
+  "design-studio.slider.range-n": {
+    "text": "Range {n}",
+    "hash": "b67c65db"
+  },
+  "design-studio.slider.ranges-gradient": {
+    "text": "Blend",
+    "hash": "ee6cfb23"
+  },
+  "design-studio.slider.ranges-segments": {
+    "text": "Blocks",
+    "hash": "1cd5a668"
+  },
+  "design-studio.slider.ranges-show-as": {
+    "text": "Show ranges as",
+    "hash": "f096878c"
+  },
+  "design-studio.slider.ranges-solid": {
+    "text": "One color",
+    "hash": "95230b16"
+  },
+  "design-studio.slider.saving-removes-this-drawing": {
+    "text": "Saving removes this drawing from the slider.",
+    "hash": "6872e8ad"
+  },
+  "design-studio.slider.start-temperature": {
+    "text": "Temperature range",
+    "hash": "a9f239fe"
+  },
+  "design-studio.slider.start-traffic": {
+    "text": "Traffic light",
+    "hash": "fcf40410"
+  },
+  "design-studio.slider.starting-designs": {
+    "text": "Starting designs",
+    "hash": "ccb9c06f"
+  },
+  "design-studio.slider.step": {
+    "text": "Step",
+    "hash": "8e6a6cca"
+  },
+  "design-studio.slider.test-number": {
+    "text": "Test number",
+    "hash": "1f913979"
+  },
+  "design-studio.slider.track-colour": {
+    "text": "Track color",
+    "hash": "35fa3b90"
+  },
+  "design-studio.slider.two-handles": {
+    "text": "Two handles",
+    "hash": "a82d5d62"
+  },
+  "design-studio.slider.values-and-ranges": {
+    "text": "Values and ranges",
+    "hash": "5b79b740"
+  },
+  "design-studio.slider.vertical": {
+    "text": "Vertical",
+    "hash": "727cd3a6"
+  },
+  "design-studio.studio.all-settings-cleared": {
+    "text": "All settings cleared.",
+    "hash": "4409b725"
+  },
+  "design-studio.studio.close-without-saving": {
+    "text": "Close without saving?",
+    "hash": "e30d18d0"
+  },
+  "design-studio.studio.colours": {
+    "text": "Colors",
+    "hash": "88f20221"
+  },
+  "design-studio.studio.conflict": {
+    "text": "This design was changed somewhere else after you opened it. Save yours as a copy to keep both.",
+    "hash": "eed64b15"
+  },
+  "design-studio.studio.could-not-save": {
+    "text": "The design could not be saved. Your work is still here. Try again.",
+    "hash": "605a997a"
+  },
+  "design-studio.studio.dark": {
+    "text": "Dark",
+    "hash": "60acc53f"
+  },
+  "design-studio.studio.deleted": {
+    "text": "This design was deleted after you opened it. Save yours as a copy to keep it.",
+    "hash": "7e54f8e9"
+  },
+  "design-studio.studio.design-studio": {
+    "text": "Design studio",
+    "hash": "0ac90a5a"
+  },
+  "design-studio.studio.discard-changes": {
+    "text": "Discard changes",
+    "hash": "f9bfa3dc"
+  },
+  "design-studio.studio.fields-did-not-load": {
+    "text": "The color, icon and shape fields did not load.",
+    "hash": "1ece0c36"
+  },
+  "design-studio.studio.keep-editing": {
+    "text": "Keep editing",
+    "hash": "e76fd2ad"
+  },
+  "design-studio.studio.left-out": {
+    "text": "Saved without: {list}. A saved design cannot hold templates, the entity of one card, or values that are too long or not valid.",
+    "hash": "c8566def"
+  },
+  "design-studio.studio.library-full": {
+    "text": "The library is full. Delete a saved design in Magic Card Utils in another tab, then save again.",
+    "hash": "3753466e"
+  },
+  "design-studio.studio.light": {
+    "text": "Light",
+    "hash": "dbcd5e7b"
+  },
+  "design-studio.studio.light-or-dark": {
+    "text": "Light or dark",
+    "hash": "9c259901"
+  },
+  "design-studio.studio.name": {
+    "text": "Design name",
+    "hash": "ccc9466d"
+  },
+  "design-studio.studio.name-copy": {
+    "text": "{name} (copy)",
+    "hash": "83ad538b"
+  },
+  "design-studio.studio.needs-a-name": {
+    "text": "Give the design a name before you save it.",
+    "hash": "89cd0243"
+  },
+  "design-studio.studio.needs-newer-utils": {
+    "text": "Saving designs needs a newer version of Magic Card Utils.",
+    "hash": "aebdd7f4"
+  },
+  "design-studio.studio.new": {
+    "text": "New",
+    "hash": "18fdd549"
+  },
+  "design-studio.studio.not-accepted": {
+    "text": "Magic Card Utils did not accept this design. Your work is still here.",
+    "hash": "b713c2c7"
+  },
+  "design-studio.studio.not-running": {
+    "text": "Magic Card Utils is not running. Check the integration, then save again.",
+    "hash": "e6bbc14e"
+  },
+  "design-studio.studio.only-an-administrator": {
+    "text": "Only an administrator can save designs. Your work is still here.",
+    "hash": "d2d0295d"
+  },
+  "design-studio.studio.opened-without": {
+    "text": "Opened without: {list}. This version of Magic Card does not know these settings. Saving removes them from the design.",
+    "hash": "866268be"
+  },
+  "design-studio.studio.part-did-not-load": {
+    "text": "The settings of this design did not load.",
+    "hash": "40e9157e"
+  },
+  "design-studio.studio.part-still-did-not-load": {
+    "text": "The settings of this design still did not load. Reload the page.",
+    "hash": "307b76cc"
+  },
+  "design-studio.studio.redo": {
+    "text": "Redo",
+    "hash": "74273989"
+  },
+  "design-studio.studio.redone": {
+    "text": "Change made again.",
+    "hash": "8d4fee79"
+  },
+  "design-studio.studio.reload-page": {
+    "text": "Reload page",
+    "hash": "437d0d63"
+  },
+  "design-studio.studio.save": {
+    "text": "Save",
+    "hash": "1509f561"
+  },
+  "design-studio.studio.save-as-a-copy": {
+    "text": "Save as a copy",
+    "hash": "0ed28074"
+  },
+  "design-studio.studio.saved": {
+    "text": "{name} is saved.",
+    "hash": "aa161efb"
+  },
+  "design-studio.studio.saving": {
+    "text": "Saving…",
+    "hash": "23e39291"
+  },
+  "design-studio.studio.start-empty": {
+    "text": "Start empty",
+    "hash": "c0adcac6"
+  },
+  "design-studio.studio.try-again": {
+    "text": "Try again",
+    "hash": "d8b8392e"
+  },
+  "design-studio.studio.undone": {
+    "text": "Change undone.",
+    "hash": "a31e4ded"
+  },
+  "design-studio.studio.unknown-kind": {
+    "text": "This version of Magic Card cannot edit this kind of design. Update Magic Card and Magic Card Utils.",
+    "hash": "5907e3a6"
+  },
+  "design-studio.studio.unsaved-changes": {
+    "text": "Unsaved changes",
+    "hash": "a710c2b9"
+  },
+  "design-studio.studio.your-changes-are-not-saved": {
+    "text": "Your changes to this design are not saved yet.",
+    "hash": "26515236"
+  },
+  "design-studio.weather.about-the-preview": {
+    "text": "The weather here is made up. Nothing is asked from your home.",
+    "hash": "32def50c"
+  },
+  "design-studio.weather.animated-icons": {
+    "text": "Animated icons",
+    "hash": "d06305ed"
+  },
+  "design-studio.weather.column": {
+    "text": "Under each other",
+    "hash": "7527199d"
+  },
+  "design-studio.weather.condition": {
+    "text": "Condition",
+    "hash": "39b36d38"
+  },
+  "design-studio.weather.condition-is-off": {
+    "text": "The condition is switched off.",
+    "hash": "2cfb190b"
+  },
+  "design-studio.weather.day-names": {
+    "text": "Day names",
+    "hash": "ef24a65b"
+  },
+  "design-studio.weather.days": {
+    "text": "Days in the forecast",
+    "hash": "efec6b8d"
+  },
+  "design-studio.weather.forecast-is-off": {
+    "text": "The forecast is switched off.",
+    "hash": "542372eb"
+  },
+  "design-studio.weather.item-gap": {
+    "text": "Space between days",
+    "hash": "06b35bd3"
+  },
+  "design-studio.weather.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "design-studio.weather.long": {
+    "text": "Full",
+    "hash": "008dacb6"
+  },
+  "design-studio.weather.name": {
+    "text": "Weather",
+    "hash": "a0bba638"
+  },
+  "design-studio.weather.narrow": {
+    "text": "One letter",
+    "hash": "6a8be84f"
+  },
+  "design-studio.weather.night": {
+    "text": "Night",
+    "hash": "4e9f8db8"
+  },
+  "design-studio.weather.preset-aurora": {
+    "text": "Aurora",
+    "hash": "e9de098c"
+  },
+  "design-studio.weather.preset-aurora-help": {
+    "text": "Slow colors behind the weather",
+    "hash": "9c0b92e0"
+  },
+  "design-studio.weather.preset-blue": {
+    "text": "Blue card",
+    "hash": "52ef22fe"
+  },
+  "design-studio.weather.preset-blue-help": {
+    "text": "White on a blue card",
+    "hash": "12db10a6"
+  },
+  "design-studio.weather.preset-classic": {
+    "text": "Classic",
+    "hash": "ae25d648"
+  },
+  "design-studio.weather.preset-classic-help": {
+    "text": "Icon, temperature and condition",
+    "hash": "2e5b73d3"
+  },
+  "design-studio.weather.preset-column": {
+    "text": "Column",
+    "hash": "3fdc9a58"
+  },
+  "design-studio.weather.preset-column-help": {
+    "text": "Temperature and condition under a big icon",
+    "hash": "18f4482b"
+  },
+  "design-studio.weather.preset-compact": {
+    "text": "Compact",
+    "hash": "99452646"
+  },
+  "design-studio.weather.preset-compact-help": {
+    "text": "Icon and temperature only",
+    "hash": "111946df"
+  },
+  "design-studio.weather.preset-days": {
+    "text": "With days",
+    "hash": "612620fb"
+  },
+  "design-studio.weather.preset-days-help": {
+    "text": "The next five days under it",
+    "hash": "336f89a0"
+  },
+  "design-studio.weather.preset-framed": {
+    "text": "Framed days",
+    "hash": "47565a09"
+  },
+  "design-studio.weather.preset-framed-help": {
+    "text": "Three days in a frame of their own",
+    "hash": "a6ca9c52"
+  },
+  "design-studio.weather.preset-large": {
+    "text": "Large",
+    "hash": "ab80540d"
+  },
+  "design-studio.weather.preset-large-help": {
+    "text": "A big icon and a big thin number",
+    "hash": "d3a5c4cd"
+  },
+  "design-studio.weather.preset-week": {
+    "text": "Week",
+    "hash": "e78041ab"
+  },
+  "design-studio.weather.preset-week-help": {
+    "text": "Now, with a tight week of days below",
+    "hash": "69aec95c"
+  },
+  "design-studio.weather.row": {
+    "text": "Side by side",
+    "hash": "a3d7b387"
+  },
+  "design-studio.weather.short": {
+    "text": "Short",
+    "hash": "f5d61ead"
+  },
+  "design-studio.weather.show-condition": {
+    "text": "Show condition",
+    "hash": "91a87fa3"
+  },
+  "design-studio.weather.show-forecast": {
+    "text": "Show forecast",
+    "hash": "e9aa6dda"
+  },
+  "design-studio.weather.show-temperature": {
+    "text": "Show temperature",
+    "hash": "45ddc2dc"
+  },
+  "design-studio.weather.temperature-is-off": {
+    "text": "The temperature is switched off.",
+    "hash": "d1c4add9"
+  },
+  "design-studio.weather.what-it-shows": {
+    "text": "What it shows",
+    "hash": "8e7ddf93"
+  }
+}

@@ -2,14 +2,14 @@ import type { CSSResultGroup, TemplateResult } from 'lit';
 import type { CardModule, HomeAssistant } from '../types';
 import type { LazyStubMetadata, MagicModule } from '../modules/module-types';
 
-/** Contract: lazy modules and lazy card chunks. Version 1.16.0 (LAZY_MODULE_CONTRACT). Swiper, seasonal decor, markdown
+/** Contract: lazy modules and lazy card chunks. Version 1.18.0 (LAZY_MODULE_CONTRACT). Swiper, seasonal decor, markdown
  * and the rarely used modules leave magic-card.js. A quiet chunk (lazyChunk option `silent`) shows no failure notice. */
 
-export const LAZY_MODULE_CONTRACT = '1.16.0';
-export const LAZY_MODULE_CONTRACT_REVISION = 32;
+export const LAZY_MODULE_CONTRACT = '1.18.0';
+export const LAZY_MODULE_CONTRACT_REVISION = 34;
 
 /** webpackChunkName of each chunk; the file is dist/magic-card-<name>.js. */
-export type LazyChunkName = 'slider' | 'seasonal' | 'markdown' | 'modules-extra' | 'controls' | 'flows' | 'pause' | 'popup' | 'decor' | 'flow-look' | 'slider-look' | 'layers' | 'svg-icon' | 'anim' | 'templates';
+export type LazyChunkName = 'button-states' | 'slider' | 'seasonal' | 'markdown' | 'modules-extra' | 'controls' | 'flows' | 'pause' | 'popup' | 'decor' | 'flow-look' | 'slider-look' | 'layers' | 'svg-icon' | 'anim' | 'templates' | 'parts';
 
 export const LAZY_CHUNK_FILES: Record<LazyChunkName, string> = {
   slider: 'magic-card-slider.js',
@@ -27,6 +27,8 @@ export const LAZY_CHUNK_FILES: Record<LazyChunkName, string> = {
   'svg-icon': 'magic-card-svg-icon.js',
   anim: 'magic-card-anim.js',
   templates: 'magic-card-templates.js',
+  'button-states': 'magic-card-button-states.js',
+  parts: 'magic-card-parts.js',
 };
 
 /**
@@ -38,7 +40,7 @@ export const LAZY_CHUNK_CEILINGS: Record<LazyChunkName, number> = {
   slider: 122_880,
   seasonal: 81_920,
   markdown: 57_344,
-  'modules-extra': 57_344,
+  'modules-extra': 63_488,
   /** The views of the slider, spinbox, dropdown, light and gauge modules and the code only they use. */
   controls: 61_440,
   /** The flow resolver, line geometry, <mc-flows> and its card rules. */
@@ -50,7 +52,7 @@ export const LAZY_CHUNK_CEILINGS: Record<LazyChunkName, number> = {
   /** <mc-ring>, <mc-shape>, <mc-value-bg> and the ring path. */
   decor: 49_152,
   'flow-look': 32_768,
-  'slider-look': 31_744,
+  'slider-look': 43_008,
   /** Stack (15.3 KiB measured) + placement runtime and layer CSS (about 5-6 KiB). */
   layers: 24_576,
   /** Icon source, <mc-svg-icon>, the SVG sanitiser and the `mcu:` library client (about 61 KiB raw measured before the move). */
@@ -59,6 +61,10 @@ export const LAZY_CHUNK_CEILINGS: Record<LazyChunkName, number> = {
   anim: 94_208,
   /** The template source (one subscription per connection and name) and the template merge. */
   templates: 12_288,
+  /** The looks per state of a button, its busy, done and failed signs and their words. */
+  'button-states': 12_288,
+  /** The parts and own layers of the modules the Design studio makes, their value checks and the check of a drawing. */
+  parts: 76_800,
 };
 
 /** Chunks that only hold shared source: no install, no BUILD, no notice. */
@@ -80,8 +86,8 @@ export const LAZY_SHARED_CHUNK_CEILINGS: Record<LazySharedChunkName, number> = {
   'shape-path': 20_480,
 };
 
-/** Which module types each chunk serves (seasonal, flows, pause, popup, decor, flow-look, slider-look, layers, svg-icon, anim and templates serve no module type). */
-export const LAZY_MODULE_TYPES: Record<Exclude<LazyChunkName, 'seasonal' | 'flows' | 'pause' | 'popup' | 'decor' | 'flow-look' | 'slider-look' | 'layers' | 'svg-icon' | 'anim' | 'templates'>, readonly string[]> = {
+/** Which module types each chunk serves (seasonal, flows, pause, popup, decor, flow-look, slider-look, layers, svg-icon, anim, templates, button-states and parts serve no module type). */
+export const LAZY_MODULE_TYPES: Record<Exclude<LazyChunkName, 'seasonal' | 'flows' | 'pause' | 'popup' | 'decor' | 'flow-look' | 'slider-look' | 'layers' | 'svg-icon' | 'anim' | 'templates' | 'button-states' | 'parts'>, readonly string[]> = {
   slider: ['slider-layout'],
   markdown: ['markdown'],
   'modules-extra': ['camera', 'video-bg', 'weather', 'forecast', 'graphs', 'custom-card', 'tabs', 'clock', 'image'],
@@ -158,10 +164,10 @@ export interface SameBuildModule {
  * slider-drawings loads only for a slider with drawings of the user's own.
  * image-anim (contract image-animation) loads only when a shown library image record carries an animation.
  */
-export type OnDemandChunkName = 'anim-runtime' | 'particles' | 'shape-custom' | 'svg-image' | 'image-anim' | 'status' | 'live-glow' | 'slider-drawings';
+export type OnDemandChunkName = 'anim-runtime' | 'particles' | 'shape-custom' | 'svg-image' | 'image-anim' | 'status' | 'live-glow' | 'slider-drawings' | 'light-look';
 
 /** Quiet chunks: each is built with lazyChunk(name, importer, { silent: true }), so a failure shows no notice. */
-export const SILENT_CHUNKS = ['status', 'live-glow', 'slider-drawings'] as const;
+export const SILENT_CHUNKS = ['status', 'live-glow', 'slider-drawings', 'light-look'] as const;
 
 /** The status chunk (contract card-status 1.0.0): the connection and not-updated faces. */
 export const STATUS_CHUNK_FILE = 'magic-card-status.js';

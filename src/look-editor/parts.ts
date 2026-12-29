@@ -1,3 +1,4 @@
+import { defineDesignLookEditor } from './designs/element';
 import { defineFlowLookEditor } from './flow/element';
 import { defineSliderLookEditor } from './slider/mc-slider-look-editor';
 
@@ -5,4 +6,5 @@ import { defineSliderLookEditor } from './slider/mc-slider-look-editor';
 export const lookEditorParts: ReadonlyArray<() => void> = [
   defineFlowLookEditor,
   defineSliderLookEditor,
+  defineDesignLookEditor,
 ];

@@ -8,6 +8,7 @@ import { supportsEffect } from '../../../modules/controls/light-effect';
 import { renderIconFxEditor } from '../../components/icon-fx-editor';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { lightOptionsFields } from './light-options';
 import { renderEntitySourceField } from '../../components/entity-source';
 
 export const lightEditor: ModuleEditor = {
@@ -40,6 +41,7 @@ export const lightEditor: ModuleEditor = {
         'show_effect', syncCtx)}
         ${lacks(c.show_effect, !stateObj || supportsEffect(stateObj), t('card-editor.light-editor.effects'))}
         ${renderToggleField(t('card-editor.light-editor.compact-mode'), c.compact, (v) => onChange({ ...c, compact: v }), 'compact', syncCtx)}
+        ${lightOptionsFields(c, onChange, syncCtx)}
         ${renderFieldHint(t("card-editor.light-editor.tap-the-icon-to-turn-the-light-on-or-off"))}
         ${c.icon !== 'svg'
           ? renderIconField(t('card-editor.light-editor.icon'), c.icon, (v) => onChange({ ...c, icon: v || undefined }), hass, 'icon', syncCtx, { module: c, onModule: onChange })

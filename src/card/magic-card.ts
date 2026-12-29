@@ -8,6 +8,7 @@ import {
   HomeAssistant,
   RowConfig,
   ColumnConfig,
+  ButtonModuleConfig,
   CardModule,
   DesignConfig,
   DisplayConfig,
@@ -92,6 +93,11 @@ import { hasLayers, inFlow, layerSlot } from '../layers/layer-slot';
 import { canGoStale, createStackHost, layersMove } from '../layers/stack-host';
 import { defineBgStack } from '../layers/stack/mc-bg-stack';
 import type { CardPause } from './card-pause';
+import { buttonStatesIfLoaded } from './button-states-seam';
+import type { ButtonStates } from '../button-states/run';
+import { partsIfLoaded } from './parts-seam';
+import type { Parts } from '../parts';
+import { wantsParts } from '../contracts/parts.needs';
 import { pauseIfLoaded } from './pause-seam';
 import type { StatusController } from '../contracts/card-status';
 import { statusIfLoaded } from './status-seam';
@@ -129,7 +135,7 @@ function hasRunnableActions(actions: ActionsConfig | undefined, entity?: string)
 }
 
 /** What runs actions: a module, or a row (no entity of its own). */
-type Actor = { actions?: ActionsConfig; entity?: string; /** The entity comes from the card or a layout, not from the module itself. */ inherited?: boolean };
+type Actor = { actions?: ActionsConfig; entity?: string; /** The entity comes from the card or a layout, not from the module itself. */ inherited?: boolean; /** Home Assistant as a button with feedback calls it. */ hass?: HomeAssistant };
 
 /**
  * Elements inside a row that handle a tap themselves: a tap there never also runs the row's action
@@ -392,6 +398,9 @@ export class MagicCard extends LitElement {
   private _pauseKey = '';
   private _remembered = false;
   private _pauseWait = false;
+  /** The looks per state and tap signs of the card's buttons; made once a button uses them and the chunk is there. */
+  private _buttons?: ButtonStates;
+  private _parts?: Parts;
   private _pauseReady = (): void => {
     if (this.isConnected) this.requestUpdate();
   };
@@ -623,9 +632,9 @@ export class MagicCard extends LitElement {
     prefetchLazy(cfg);
     if (cfg === this._prefetchedCfg || !LAZY_FEATURES.seasonal.needs(cfg)) return;
     this._prefetchedCfg = cfg;
-    lazyChunks.seasonal.whenReady(this._seasonalReady); // the same function each time: the chunk's waiting set holds it once, not one closure per edited config
+    lazyChunks.seasonal.whenReady(this._chunkReady); // the same function each time: the chunk's waiting set holds it once, not one closure per edited config
   }
-  private _seasonalReady = (): void => {
+  private _chunkReady = (): void => {
     if (this.isConnected) this.requestUpdate();
   };
 
@@ -1491,6 +1500,18 @@ export class MagicCard extends LitElement {
       return html``;
     }
 
+    // a button with a look per state or tap signs: drawn plain until its chunk is there
+    const b = mod.type === 'button' ? (mod as ButtonModuleConfig) : undefined;
+    const looks = b && (b.states || b.feedback);
+    if (looks) this._buttons ??= buttonStatesIfLoaded()?.api.create(this);
+    if (looks && !this._buttons) lazyChunks['button-states'].whenReady(this._chunkReady);
+    const states = looks && this._buttons?.view(b, path);
+    if (states) mod = states.mod;
+    // moved parts and own layers, likewise
+    const wants = wantsParts(mod);
+    if (wants) this._parts ??= partsIfLoaded()?.api.create();
+    if (wants && !this._parts) lazyChunks.parts.whenReady(this._chunkReady);
+    const parts = wants ? this._parts?.view(mod, path, this.hass) : undefined;
     const design = resolveConditionalDesign(mod.design as DesignConfig, this.hass, mod.entity);
     const stateObj = mod.entity ? this.hass?.states[mod.entity] : undefined;
     const anim = this._resolveAnim(design, stateObj, { spinIcon: mod.type === 'icon' });
@@ -1509,7 +1530,7 @@ export class MagicCard extends LitElement {
       .join('; ');
     // only the configured actions: a module without them stays inert (and never claims its layout's tap)
     const actions = mod.actions;
-    const acting: Actor = { actions: mod.actions, entity: mod.entity, inherited };
+    const acting: Actor = { actions: mod.actions, entity: mod.entity, inherited, hass: (states && states.hass) || undefined };
     // a layer with click-through drops its actions: taps reach what is under it
     const hasActions = !this.editMode && !layer?.clickThrough && hasRunnableActions(actions, mod.entity);
     this._pathStack.push(path);
@@ -1540,7 +1561,7 @@ export class MagicCard extends LitElement {
         data-mc-pass=${at?.['data-mc-pass'] ?? nothing}
         data-mc-blur=${at?.['data-mc-blur'] ?? nothing}
         ?inert=${!this.editMode && layer?.placement === 'background' && !hasActions}
-        role=${hasActions ? 'button' : nothing}
+        role=${hasActions ? ((mod as { interactive?: boolean }).interactive ? 'group' : 'button') : nothing}
         tabindex=${hasActions ? 0 : nothing}
         aria-label=${hasActions ? this._getActionLabel(mod) : nothing}
         data-mc-path=${this.editMode ? path : nothing}
@@ -1552,6 +1573,8 @@ export class MagicCard extends LitElement {
         data-mc-tap=${anim?.tap ? '' : nothing} data-mc-seq=${anim?.seq ?? nothing}
         data-mc-run=${anim?.run ?? nothing} data-mc-v2=${v2Index ?? nothing}
         data-mc-anim-fx=${anim?.fx.length ? '' : nothing}
+        data-mc-button=${(states && states.mark) || nothing}
+        data-mc-parts=${parts?.mark ?? nothing}
         data-mc-flash=${animFlashes(anim) ? '' : nothing}
         data-mc-border-fx=${border ? '' : nothing}
         data-mc-ring=${ring ? '' : nothing}
@@ -1566,9 +1589,9 @@ export class MagicCard extends LitElement {
         @contextmenu=${hasActions ? (e: Event) => e.preventDefault() : nothing}
         @keydown=${hasActions ? (e: KeyboardEvent) => this._onKeyDown(e, acting) : nothing}
       >
-        ${media}${renderValueBg(valueBg, this.hass)}${renderAnimFx(anim, shape, mod.id, this._dark, this._seasonalBudget)}${renderBorderFx(border)}${renderShape(shape, stroke, edge)}${renderRing(ring, shape)}
+        ${media}${renderValueBg(valueBg, this.hass)}${renderAnimFx(anim, shape, mod.id, this._dark, this._seasonalBudget)}${renderBorderFx(border)}${renderShape(shape, stroke, edge)}${renderRing(ring, shape)}${parts?.content ?? nothing}
       </div>
-    `, layer ? undefined : shadow);
+    `, layer ? undefined : shadow || (states && states.shadow) || undefined);
   }
 
   /**
@@ -1906,6 +1929,7 @@ export class MagicCard extends LitElement {
   private _handleAction(e: Event, mod: Actor, actionType: 'tap' | 'hold' | 'double_tap'): void {
     const actionKey = `${actionType}_action` as const;
     const action = mod.actions?.[actionKey];
+    const hass = mod.hass || this.hass;
     if (!action || action.action === 'none') return;
 
     // Haptic feedback
@@ -1938,7 +1962,7 @@ export class MagicCard extends LitElement {
 
       case 'toggle':
         // like HA's toggleEntity: groups via homeassistant, locks / covers / valves open and close, ...
-        if (entity && this.hass) runServiceCall(this.hass, toggleCall(this.hass, entity));
+        if (entity && hass) runServiceCall(hass, toggleCall(hass, entity));
         break;
 
       case 'navigate':
@@ -1969,7 +1993,7 @@ export class MagicCard extends LitElement {
         if (action.service) {
           const [domain, service] = action.service.split('.');
           const onModule = action.use_module_entity === true && mod.entity && !action.data?.entity_id && !action.service_data?.entity_id;
-          this.hass?.callService(domain, service, {
+          hass?.callService(domain, service, {
             ...(onModule ? { entity_id: mod.entity } : {}),
             ...action.data,
             ...action.service_data,

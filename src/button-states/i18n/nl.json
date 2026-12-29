@@ -1,0 +1,18 @@
+{
+  "button-states.run.button": {
+    "text": "Knop",
+    "hash": "707eab0c"
+  },
+  "button-states.run.done": {
+    "text": "{name}: klaar",
+    "hash": "77759a43"
+  },
+  "button-states.run.failed": {
+    "text": "{name}: mislukt",
+    "hash": "795b01c1"
+  },
+  "button-states.run.working": {
+    "text": "{name}: bezig",
+    "hash": "3a5840cd"
+  }
+}

@@ -1,12 +1,15 @@
 import { html, nothing } from 'lit';
 import type { ModuleEditor } from '../../../contracts/module-editor';
 import type { GraphsModuleConfig } from '../../../types';
-import { renderNumberField, renderToggleField, renderAttributeField, renderColorField, renderFieldHint } from '../../../utils/form-utils';
+import { renderNumberField, renderToggleField, renderAttributeField, renderColorField, renderSelectField, renderFieldHint } from '../../../utils/form-utils';
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
 import { entityOption } from '../../entity-colour-field';
 import { renderNumberFormatFields } from '../../components/number-format-fields';
+import { renderColorRangesField } from '../../components/color-ranges-field';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
+import { renderPartsField } from '../../components/parts-field';
+import '../../components/design-look-host';
 
 export const graphsEditor: ModuleEditor = {
   type: 'graphs',
@@ -35,6 +38,26 @@ export const graphsEditor: ModuleEditor = {
         ${renderToggleField(t('card-editor.graphs-editor.show-points'), c.show_points, (v) => onChange({ ...c, show_points: v }), 'show_points', syncCtx)}
         ${renderToggleField(t('card-editor.graphs-editor.show-labels'), c.show_labels !== false, (v) => onChange({ ...c, show_labels: v }), 'show_labels', syncCtx,
           t('card-editor.graphs-editor.name-current-value-and-time-span-under'))}
+        ${renderSelectField(t('card-editor.graphs-editor.curve'), c.curve ?? 'straight', [
+          { label: t('card-editor.graphs-editor.straight'), value: 'straight' },
+          { label: t('card-editor.graphs-editor.smooth'), value: 'smooth' },
+          { label: t('card-editor.graphs-editor.step'), value: 'step' },
+        ], (v) => onChange({ ...c, curve: v === 'straight' ? undefined : (v as GraphsModuleConfig['curve']) }), 'curve', syncCtx)}
+        ${renderSelectField(t('card-editor.graphs-editor.line-style'), c.line_style ?? 'solid', [
+          { label: t('card-editor.graphs-editor.solid'), value: 'solid' },
+          { label: t('card-editor.graphs-editor.dashed'), value: 'dashed' },
+          { label: t('card-editor.graphs-editor.dotted'), value: 'dotted' },
+        ], (v) => onChange({ ...c, line_style: v === 'solid' ? undefined : (v as GraphsModuleConfig['line_style']) }), 'line_style', syncCtx)}
+        ${renderNumberField(t('card-editor.graphs-editor.grid-lines'), c.grid_lines, (v) => onChange({ ...c, grid_lines: v || undefined }), { min: 0, max: 10, optional: true }, 'grid_lines', syncCtx)}
+        ${renderToggleField(t('card-editor.graphs-editor.show-extremes'), c.show_extremes, (v) => onChange({ ...c, show_extremes: v || undefined }), 'show_extremes', syncCtx)}
+        ${renderToggleField(t('card-editor.graphs-editor.show-last'), c.show_last, (v) => onChange({ ...c, show_last: v || undefined }), 'show_last', syncCtx)}
+        ${renderNumberField(t('card-editor.graphs-editor.lower-bound'), c.lower_bound, (v) => onChange({ ...c, lower_bound: Number.isFinite(v) ? v : undefined }), { optional: true }, 'lower_bound', syncCtx)}
+        ${renderNumberField(t('card-editor.graphs-editor.upper-bound'), c.upper_bound, (v) => onChange({ ...c, upper_bound: Number.isFinite(v) ? v : undefined }), { optional: true }, 'upper_bound', syncCtx)}
+        ${renderColorRangesField(t('card-editor.graphs-editor.colour-ranges'), c.severity, (v) => onChange({ ...c, severity: v?.length ? v : undefined }), {
+          min: c.lower_bound ?? 0, max: c.upper_bound ?? 100, propertyName: 'severity', syncCtx, entity: paint,
+        })}
+        ${renderPartsField(c, onChange)}
+        <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: typeof c) => onChange(next)}></mc-design-look-host>
       </div>
     `;
   },

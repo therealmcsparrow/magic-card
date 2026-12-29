@@ -22,6 +22,10 @@ A list of forecast entries from a weather entity: daily, hourly or twice daily.
 | Show temperature | `show_temperature` | boolean | `true` | The high temperature, and the low one when the forecast has it. |
 | Show precipitation | `show_precipitation` | boolean | `true` | The precipitation amount, or the chance of precipitation in % when there is no amount. |
 | Show wind | `show_wind` | boolean | `false` | Wind speed and direction. |
+| Layout | `forecast_layout` | `row`, `list` | `row` | The days side by side, or one under each other. |
+| Space between days (px) | `item_gap` | 0 to 40 | theme spacing | Space between the days. |
+| Day names | `day_names` | `narrow`, `short`, `long` | `short` | One letter, short or full weekday name. Not for hourly. |
+| Temperature bar | `temp_bar` | boolean | `false` | A bar from the low to the high temperature, on one scale for all days shown, so they can be compared. A day without a low has an empty bar. Not for hourly. |
 
 Animated icons are on unless `animated_icons` is `false`. That includes older cards that do not have the key.
 
@@ -45,3 +49,7 @@ Animated icons are on unless `animated_icons` is `false`. That includes older ca
   show_precipitation: true
   show_wind: true
 ```
+
+## Saved looks
+
+**Saved looks** lists the forecast designs in [My designs](../../design-studio/README.md). Pick one to give this module its look, or save the look of this module under a name. This needs Magic Card Utils. A design can also move parts and add layers of your own: see [Design studio](../../design-studio/README.md#move-size-and-turn-parts).

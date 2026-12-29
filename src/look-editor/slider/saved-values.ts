@@ -2,6 +2,8 @@ import { CORNER_TYPES, MAX_SHAPE_POINTS } from '../../contracts/custom-shape';
 import { ENTITY_PAINT_RE } from '../../contracts/entity-colour';
 import type { SliderValueKey } from '../../contracts/mcu-library';
 import { SLIDER_ANIMATIONS_MAX, SLIDER_ANIMATION_PRESETS, type SliderAnimation } from '../../contracts/slider-look';
+import { isPlayWhen } from '../../parts/values';
+import { layerValues, partValues } from '../../parts/values';
 import { cssTime, safeColor } from '../../utils/safe-css';
 
 // Which values a saved slider may hold, for each of SLIDER_VALUE_KEYS. Used for a slider that is saved, applied or read
@@ -22,6 +24,10 @@ const MAX_COLOUR_CHARS = 256;
 /** `entity`, `entity 40%` and `entity.rgb_color` follow the entity of the card that uses the slider; an entity id names one. */
 const colour: Check = (v) =>
   typeof v === 'string' && v.length <= MAX_COLOUR_CHARS && (ENTITY_PAINT_RE.test(v.trim()) || (!/[a-z_]\w*\.[a-z0-9_]/i.test(v) && safeColor(v) !== undefined));
+
+/** A colour range of the slider: `from`, `color` and, when it does not run to the end, `to`. */
+const colourRange: Check = (v) =>
+  isObj(v) && num(v.from) && (v.to === undefined || num(v.to)) && colour(v.color) && Object.keys(v).every((k) => k === 'from' || k === 'to' || k === 'color');
 
 /** A number, or a length or position as text: '16', '16px', '25%', '50%+8'. */
 const size: Check = (v) => num(v) || (typeof v === 'string' && v.length <= 32 && /^\s*[+-]?[\d.]+\s*(?:%|px)?\s*(?:[+-]\s*[\d.]+\s*(?:px)?\s*)?$/.test(v));
@@ -77,6 +83,8 @@ const ANIMATION: Partial<Record<Exclude<keyof SliderAnimation, (typeof ENTITY_KE
   direction: oneOf('normal reverse alternate alternate-reverse'),
   intensity: amount,
   strength: amount,
+  // trigger says always and on; `play` only what it cannot
+  play: (v) => isPlayWhen(v) && /^(above|below|change)$/.test((v as { mode: string }).mode),
 };
 /** The longest text in a background animation. */
 export const MAX_TEXT_CHARS = 64;
@@ -110,7 +118,7 @@ function animations(list: unknown[], key: string, left: LeftOut[]): Raw[] {
   return out;
 }
 
-const VALUES: Record<Exclude<SliderValueKey, 'track_shape_options' | 'slider_animations'>, Check> = {
+const VALUES: Record<Exclude<SliderValueKey, 'track_shape_options' | 'slider_animations' | 'parts' | 'layers'>, Check> = {
   track_style: oneOf('standard thin pill segmented glass big-fill'),
   track_thickness: num,
   track_radius: num,
@@ -136,6 +144,13 @@ const VALUES: Record<Exclude<SliderValueKey, 'track_shape_options' | 'slider_ani
   slider_color: colour,
   track_color: colour,
   show_value: bool,
+  severity: (v) => Array.isArray(v) && v.length > 0 && v.every(colourRange),
+  range_style: oneOf('solid segments gradient'),
+  range: bool,
+  range_gap: (v) => num(v) && (v as number) >= 0,
+  min: num,
+  max: num,
+  step: (v) => num(v) && (v as number) > 0,
 };
 
 /** What `sliderValues` left out: `unknown` is no setting of a saved slider, otherwise the value is not usable. */
@@ -158,6 +173,9 @@ export function sliderValues(raw: unknown, left: LeftOut[] = []): Partial<Record
       } else if (!path && key === 'slider_animations' && Array.isArray(v)) {
         const list = animations(v, key, left);
         if (list.length) out[key] = list;
+      } else if (!path && (key === 'parts' || key === 'layers')) {
+        const p = key === 'parts' ? partValues('slider', v, left) : layerValues(v, left);
+        if (p) out[key] = p;
       } else if (!unknown && checks[key](v)) out[key] = typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v;
       else left.push({ path: path + key, key, unknown: unknown && key !== 'track_shape_options' && key !== 'slider_animations' });
     }

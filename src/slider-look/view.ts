@@ -5,6 +5,8 @@ import type { ModuleView } from '../contracts/lazy-module';
 import { formatControlValue, numericControl, runServiceCall } from '../utils/entity-control';
 import { clearPendingValue, controlKey, pendingValue, setPendingValue } from '../utils/pending-value';
 import { renderTrack } from '../utils/slider-track';
+import { pairControl, type Pair } from './pair';
+import { renderRangeTrack } from './range-track';
 import { entityStateColor } from '../utils/entity-color';
 import { entityDisplayName, formatEntityValue } from '../utils/entity-value';
 import { safeColor } from '../utils/safe-css';
@@ -15,9 +17,10 @@ import { bigFillColours, bigFillIcon, fillSamples } from './big-fill';
 import { segmentCut, segmentShift, sliderAnimationEntries, sliderFx } from './animations';
 import { ownParts } from './drawings-loader';
 import { createLive, type Live } from './live';
+import { rangeFill, rangeGradient } from './ranges';
 import { ShapeBox, trackShape } from './shape';
 import { ERROR_MS, HIT_PX, LINGER_MS, nearestStop, resolveLook, segmentCount, stopKey, stopsIn, tickValues } from './resolve';
-import { SLIDER_ANIMATED_CSS, SLIDER_LOOK_CSS } from './css';
+import { SLIDER_ANIMATED_CSS, SLIDER_LOOK_CSS, SLIDER_PAIR_CSS, SLIDER_RANGES_CSS } from './css';
 import { lookRtlSheet } from './rtl-sheet';
 
 // The slider-look view: the whole slider for a module with look keys. Interaction, ARIA and keys stay in renderTrack; this
@@ -44,7 +47,13 @@ interface State {
   /** The current drag ended in a commit (the render shows the value then). */
   committed: boolean;
   /** The drag in progress (fraction and text): a render meanwhile (the entity echoes a live call) keeps it. */
-  drag?: { f: number; text: string };
+  drag?: { f: number; text: string; f0: number; text0: string };
+  /** The lower value of the last render (two handles). */
+  low: { f: number; text: string };
+  /** Live throttle and send of a slider with two handles; `sent` is what went out last. */
+  livePair?: Live<string>;
+  sendPair?: (values: string) => void;
+  sent?: Pair;
   /** Live throttle (created on the first live drag) and the send of the latest render. */
   live?: Live;
   send?: (v: number) => void;
@@ -72,11 +81,12 @@ const stateFor = (base: string): State => {
   let s = states.get(id);
   if (!s) {
     const st: State = {
-      wrap: createRef(), status: createRef(), err: false, frac: 0, text: '', committed: false, shape: new ShapeBox(),
+      wrap: createRef(), status: createRef(), err: false, frac: 0, text: '', committed: false, low: { f: 0, text: '' }, shape: new ShapeBox(),
       // the slider left the DOM: stop its throttle and timers and forget the state (Lit calls a ref callback with undefined then)
       gone: (el) => {
         if (el) return;
         st.live?.stop();
+        st.livePair?.stop();
         st.drag = undefined;
         clearTimeout(st.errTimer);
         clearTimeout(st.lingerTimer);
@@ -110,31 +120,38 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const design = (c.design || {}) as DesignConfig;
   const stateObj = c.entity && hass ? hass.states[c.entity] : undefined;
   const ctrl = stateObj ? numericControl(hass, stateObj, c.attribute, { min: c.min, max: c.max, step: c.step }) : undefined;
-  const key = controlKey(c.entity, c.attribute, 'slider');
+  const pair = c.range === true ? pairControl(hass, c) : undefined;
+  const keys = pair?.ids.map((id, i) => controlKey(id, pair.attributes[i], i ? 'range-high' : 'range')) as [string, string] | undefined;
+  const key = keys?.[0] ?? controlKey(c.entity, c.attribute, 'slider');
   const ctx = currentRenderContext();
   const st = stateFor(`${ctx?.instance ?? ''}|${key}|${c.id}`);
   st.update = ctx?.requestUpdate;
 
-  const min = ctrl?.min ?? c.min ?? 0;
-  const max = ctrl?.max ?? c.max ?? 100;
-  const step = ctrl?.step ?? c.step ?? 1;
+  const min = pair?.min ?? ctrl?.min ?? c.min ?? 0;
+  const max = pair?.max ?? ctrl?.max ?? c.max ?? 100;
+  const step = pair?.step ?? ctrl?.step ?? c.step ?? 1;
   const range = max - min;
-  const value = ctrl ? pendingValue(key, ctrl.value) ?? ctrl.value : undefined;
-  const fmt = (v: number) => (ctrl ? formatControlValue(hass, ctrl, v, c) : String(v));
-  const valueText = ctrl && value !== undefined
+  const gap = Math.max(0, Math.min(Number(c.range_gap) || 0, range));
+  const values = pair?.value?.map((v, i) => pendingValue(keys![i], v) ?? v) as Pair | undefined;
+  const value = pair ? values?.[1] : ctrl ? pendingValue(key, ctrl.value) ?? ctrl.value : undefined;
+  const fmt = (v: number) => (pair ? pair.format(v, 1) : ctrl ? formatControlValue(hass, ctrl, v, c) : String(v));
+  const fraction = (v: number | undefined) => (v === undefined || range <= 0 ? 0 : Math.max(0, Math.min(1, (v - min) / range)));
+  const lowText = values ? pair!.format(values[0], 0) : '';
+  const valueText = pair ? (values ? fmt(values[1]) : stateObj ? t('card.view.unavailable') : '') : ctrl && value !== undefined
     ? fmt(value)
     : stateObj
       ? formatEntityValue(hass, stateObj, undefined, c).text
       : '';
   const name = (stateObj ? entityDisplayName(hass, stateObj) : t('card.view.slider')).slice(0, MAX_NAME);
-  const frac = value === undefined || range <= 0 ? 0 : Math.max(0, Math.min(1, (value - min) / range));
+  const frac = fraction(value);
+  st.low = { f: fraction(values?.[0]), text: lowText };
   st.frac = frac;
   st.text = valueText;
 
   // ── stops, snapping and the spoken value
   const stops = stopsIn(look, min, max, c.entity);
   const snapping = look.snap && stops.length > 0;
-  const onStop = value === undefined ? undefined : stops.find((s) => Math.abs(s.value - value) < 1e-9);
+  const onStop = pair || value === undefined ? undefined : stops.find((s) => Math.abs(s.value - value) < 1e-9);
   const spoken = onStop?.label ? `${onStop.label}, ${valueText}` : valueText;
 
   // ── colours: the fill's start colour, the fill shape, the thumb
@@ -146,6 +163,9 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     const own = parseColour(entityStateColor(stateObj));
     if (own) fill = css(lift(own, surface, 3));
   }
+  // colour ranges beat the colour of the slider and of the light
+  const inRange = rangeFill(c.severity, value);
+  if (inRange) fill = inRange;
   // a light card: the fill reaches 3:1 on the card (a colour we can read is lifted, the theme primary gets a black shade)
   const own3 = dark || translucent(fill) ? undefined : parseColour(fill);
   const lifted = own3 && lift(own3, LIGHT_CARD, 3);
@@ -155,7 +175,10 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const light = stateObj?.entity_id.startsWith('light.');
   let grad: string | undefined;
   let sampleMode: 'solid' | 'gradient' | 'brightness' | 'kelvin' = look.fillMode === 'gradient' ? 'gradient' : 'solid';
-  if (look.fillMode === 'gradient') grad = `linear-gradient(${dir}, ${fill}, ${look.fillTo ?? fill})`;
+  const along = c.range_style && c.range_style !== 'solid' ? rangeGradient(c.severity, min, max, c.range_style, dir) : undefined;
+  if (along) grad = along;
+  else if (inRange) sampleMode = 'solid';
+  else if (look.fillMode === 'gradient') grad = `linear-gradient(${dir}, ${fill}, ${look.fillTo ?? fill})`;
   else if (look.fillMode === 'auto' && light) {
     if (!attr || attr === 'brightness' || attr === 'brightness_pct') {
       // dark to bright: a black ramp over the colour, no colour maths needed
@@ -211,7 +234,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     }));
     layer.color = '';
   });
-  const fx = animated ? sliderFx(c.slider_animations, hass, c.entity, fill, onFill(), tune) : {};
+  const fx = animated ? sliderFx(c.slider_animations, hass, c.entity, fill, onFill(), tune, value) : {};
   /** The place of the fill layer's clip among the segments. */
   const shift = (f: number) => segmentShift(f, segs, look.gap);
 
@@ -267,7 +290,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     if (m) m.textContent = text;
   };
   const fail = () => {
-    clearPendingValue(key);
+    (keys ?? [key]).forEach(clearPendingValue);
     st.err = true;
     if (st.errTimer) clearTimeout(st.errTimer);
     st.wrap.value?.setAttribute('data-error', '');
@@ -289,26 +312,70 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
 
   st.send = ctrl?.call && hass ? (v) => runServiceCall(hass, ctrl.call!(v), fail, heal) : undefined;
 
+  // ── two handles: what a drag shows and sends
+  const sendOne = (call: Parameters<typeof runServiceCall>[1]) => hass && runServiceCall(hass, call, fail, heal);
+  st.sendPair = pair && !pair.readOnly ? (text) => {
+    const next = text.split(' ').map(Number) as Pair;
+    const last = st.sent ?? values!;
+    st.sent = next;
+    if (pair.both) sendOne(pair.both(next));
+    else for (const end of [0, 1] as const) if (next[end] !== last[end]) sendOne(pair.call(end, next[end]));
+  } : undefined;
+  const onPairInput = (next: Pair) => {
+    st.committed = false;
+    st.drag = { f: fraction(next[1]), text: fmt(next[1]), f0: fraction(next[0]), text0: pair!.format(next[0], 0) };
+    show(st.drag.f, st.drag.text, st.drag.f0, st.drag.text0);
+    keyEls().forEach((k, i) => {
+      k.setAttribute('aria-valuenow', String(next[i]));
+      k.setAttribute('aria-valuetext', pair!.format(next[i], i ? 1 : 0));
+    });
+    if (look.live) (st.livePair ??= createLive<string>((s) => st.sendPair?.(s))).input(next.join(' '));
+  };
+  const onPairCommit = (next: Pair, changed: [boolean, boolean]) => {
+    st.committed = true;
+    st.livePair?.end();
+    const delay = look.live ? 0 : 300;
+    const redraw = () => ctx?.requestUpdate();
+    for (const end of [0, 1] as const) {
+      // a thermostat takes both in one call, sent with the upper one
+      if (!pair!.both && !changed[end]) continue;
+      const send = pair!.both ? (end ? () => sendOne(pair!.both!(next)) : () => {}) : (v: number) => sendOne(pair!.call(end, v));
+      setPendingValue(keys![end], next[end], pair!.value![end], send, redraw, delay);
+    }
+  };
+  const keyEls = () => st.wrap.value?.querySelectorAll<HTMLElement>('.mc-sl-key') ?? ([] as unknown as NodeListOf<HTMLElement>);
+
   // ── drag hooks: no render while dragging, the parts follow --v
-  const texts = () => st.wrap.value?.closest('.mc-slider-container')?.querySelectorAll<HTMLElement>('[data-val]') ?? [];
-  const show = (f: number, text: string) => {
-    st.wrap.value?.style.setProperty('--v', String(f));
+  const texts = (name = 'val') => st.wrap.value?.closest('.mc-slider-container')?.querySelectorAll<HTMLElement>(`[data-${name}]`) ?? [];
+  const show = (f: number, text: string, f0?: number, text0?: string) => {
+    if (pair) {
+      st.wrap.value?.style.setProperty('--w', String(f));
+      st.wrap.value?.style.setProperty('--v', String(f0));
+      for (const n of texts('val-hi')) n.textContent = text;
+      for (const n of texts()) n.textContent = text0!;
+    } else {
+      st.wrap.value?.style.setProperty('--v', String(f));
+      for (const n of texts()) n.textContent = text;
+    }
     if (animated && segs) st.wrap.value?.style.setProperty('--sl-o', shift(f));
     st.wrap.value?.toggleAttribute('data-vl', f > HIGH);
-    for (const n of texts()) n.textContent = text;
+    const ranged = c.severity && rangeFill(c.severity, min + f * range);
+    if (ranged) st.wrap.value?.style.setProperty('--mc-slider-color', ranged);
   };
   const onInput = (v: number) => {
     st.committed = false;
     const f = range > 0 ? (v - min) / range : 0;
-    st.drag = { f, text: fmt(v) };
+    st.drag = { f, text: fmt(v), f0: 0, text0: '' };
     show(f, st.drag.text);
     // live: the throttle sends the value; the final one goes out on release (onCommit)
     if (look.live) (st.live ??= createLive((n) => st.send?.(n))).input(v);
   };
   const onRelease = () => {
     st.live?.end();
+    st.livePair?.end();
+    st.sent = undefined;
     st.drag = undefined;
-    if (!st.committed) show(st.frac, st.text);
+    if (!st.committed) show(st.frac, st.text, st.low.f, st.low.text);
     st.committed = false;
     const wrap = st.wrap.value;
     if (wrap && look.position === 'bubble') {
@@ -330,20 +397,47 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const thumb = own?.handle ?? (hasThumb
     ? html`<div class="mc-sl-th">${look.thumbIcon ? html`<ha-icon icon=${look.thumbIcon}></ha-icon>` : nothing}</div>`
     : nothing);
-  const valueBox = (cls: string) => html`<div class=${cls} data-val aria-hidden="true" .textContent=${st.drag?.text ?? valueText}></div>`;
-  const showValue = !!stateObj && valueText !== '';
+  const lowNow = st.drag?.text0 ?? lowText;
+  const highNow = st.drag?.text ?? valueText;
+  const valueBox = (cls: string) => html`<div class=${cls} data-val aria-hidden="true" .textContent=${pair ? lowNow : highNow}></div>`;
+  const hi = (body: unknown) => html`<div class="mc-sl-hi">${body}</div>`;
+  const bothValues = (cls: string) => html`<span class=${cls} data-val .textContent=${lowNow}></span><span>–</span><span class="${cls} mc-sl-vh" data-val-hi .textContent=${highNow}></span>`;
+  const showValue = !!stateObj && valueText !== '' && (!pair || !!values);
   const onTrack = look.position === 'track' && showValue;
   const bubble = look.position === 'bubble' && showValue;
   const mark = st.err && look.position !== 'beside' ? html`<div class="mc-sl-e">${alertIcon()}</div>` : nothing;
 
   const icon = bf && look.showIcon ? bigFillIcon(hass, c.entity, look.icon, vertical && look.iconPos === 'center') : nothing;
-  const parts = html`<div class="mc-sl-p" ${ref(st.wrap)} ${ref(st.gone)} style="--v: ${st.drag?.f ?? frac}${animated && segs ? `; --sl-o: ${shift(st.drag?.f ?? frac)}` : ''}" ?data-error=${st.err} ?data-vl=${(st.drag?.f ?? frac) > HIGH}>
+  const second = pair ? (st.drag?.f ?? frac) : undefined;
+  const first = pair ? (st.drag?.f0 ?? st.low.f) : (st.drag?.f ?? frac);
+  const grip = look.thumb === 'line' && !segs && !own?.handle ? html`<div class="mc-sl-g"></div>` : nothing;
+  const slot = (end: 0 | 1) => html`<div class="mc-sl-key" data-end=${end} role="slider" tabindex=${pair!.readOnly ? -1 : 0}
+    aria-label=${end ? t('card.view.name-upper-value', { name }) : t('card.view.name-lower-value', { name })} aria-disabled=${pair!.readOnly ? 'true' : 'false'}
+    aria-orientation=${vertical ? 'vertical' : 'horizontal'} aria-valuemin=${end && values ? values[0] + gap : min} aria-valuemax=${!end && values ? values[1] - gap : max}
+    aria-valuenow=${values?.[end] ?? nothing} aria-valuetext=${values ? pair!.format(values[end], end) : t('card.view.unavailable')}></div>`;
+  const parts = html`<div class="mc-sl-p" ${ref(st.wrap)} ${ref(st.gone)} style="--v: ${first}${second === undefined ? '' : `; --w: ${second}`}${animated && segs ? `; --sl-o: ${shift(st.drag?.f ?? frac)}` : ''}" ?data-error=${st.err} ?data-vl=${(st.drag?.f ?? frac) > HIGH}>
     <div class="mc-sl-box" ${shape ? ref(st.shape.ref) : nothing}>
-      ${animated ? html`${trackPart}${fx.track ?? nothing}${fillBox}${fx.fill ?? nothing}` : html`${trackPart}${fillBox}`}${shape && !own?.track ? html`<svg class="mc-sl-sh" aria-hidden="true"><path></path></svg>` : nothing}${outline ? html`<div class="mc-sl-o"></div>` : nothing}${look.thumb === 'line' && !segs && !own?.handle ? html`<div class="mc-sl-g"></div>` : nothing}
-    </div>${tickParts}${labelParts}${icon}${thumb}${bubble ? valueBox('mc-sl-b') : nothing}${onTrack ? valueBox('mc-sl-v') : nothing}${mark}<span class="mc-sl-m" aria-hidden="true" .textContent=${message}></span>
+      ${animated ? html`${trackPart}${fx.track ?? nothing}${fillBox}${fx.fill ?? nothing}` : html`${trackPart}${fillBox}`}${shape && !own?.track ? html`<svg class="mc-sl-sh" aria-hidden="true"><path></path></svg>` : nothing}${outline ? html`<div class="mc-sl-o"></div>` : nothing}${grip}${pair ? hi(grip) : nothing}
+    </div>${tickParts}${labelParts}${icon}${thumb}${bubble ? valueBox('mc-sl-b') : nothing}${pair
+      ? html`${slot(0)}${hi(html`${thumb}${bubble ? html`<div class="mc-sl-b mc-sl-vh" data-val-hi aria-hidden="true" .textContent=${highNow}></div>` : nothing}${slot(1)}`)}`
+      : nothing}${onTrack ? (pair ? html`<div class="mc-sl-v" aria-hidden="true">${bothValues('mc-sl-end')}</div>` : valueBox('mc-sl-v')) : nothing}${mark}<span class="mc-sl-m" aria-hidden="true" .textContent=${message}></span>
   </div>`;
 
-  const track = renderTrack({
+  const classes = [
+      'mc-sl',
+      `mc-sl--${style}`,
+      along ? 'mc-sl--ranges' : '',
+      look.blur && look.style === 'glass' && !own?.track ? 'mc-sl--blur' : '',
+      labels.length ? 'mc-sl--labels' : ticks.size ? 'mc-sl--ticks' : '',
+      bubble ? 'mc-sl--bubble' : '',
+    ].filter(Boolean).join(' ');
+  const snap = snapping ? (v: number) => nearestStop(stops, v) : undefined;
+  const nextValue = snapping ? (cur: number, k: string) => stopKey(stops, cur, k) : undefined;
+  const track = pair ? renderRangeTrack({
+    value: values, min, max, step, gap, vertical, disabled: pair.readOnly || !hass, label: name,
+    style: `${vars.join('; ')};`, className: classes, parts, snap, nextValue,
+    onInput: onPairInput, onRelease, onCommit: onPairCommit,
+  }) : renderTrack({
     value,
     min,
     max,
@@ -353,18 +447,12 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     label: name,
     valueText: spoken,
     style: `${vars.join('; ')};`,
-    className: [
-      'mc-sl',
-      `mc-sl--${style}`,
-      look.blur && look.style === 'glass' && !own?.track ? 'mc-sl--blur' : '',
-      labels.length ? 'mc-sl--labels' : ticks.size ? 'mc-sl--ticks' : '',
-      bubble ? 'mc-sl--bubble' : '',
-    ].filter(Boolean).join(' '),
+    className: classes,
     parts,
     onInput,
     onRelease,
-    snap: snapping ? (v) => nearestStop(stops, v) : undefined,
-    nextValue: snapping ? (cur, k) => stopKey(stops, cur, k) : undefined,
+    snap,
+    nextValue,
     onCommit: (v) => {
       st.committed = true;
       if (!ctrl?.call || !hass) return;
@@ -377,10 +465,12 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const beside = look.position === 'beside' && stateObj
     ? st.err
       ? html`<span class="mc-slider-value mc-sl-ev">${alertIcon()}</span>`
-      : html`<span class="mc-slider-value" data-val .textContent=${st.drag?.text ?? valueText}></span>`
+      : pair
+        ? values ? html`<span class="mc-slider-values">${bothValues('mc-slider-value')}</span>` : html`<span class="mc-slider-value">${valueText}</span>`
+        : html`<span class="mc-slider-value" data-val .textContent=${highNow}></span>`
     : nothing;
 
-  return html`<style>${(animated ? SLIDER_ANIMATED_CSS : SLIDER_LOOK_CSS) + (own?.css ?? '')}</style>
+  return html`<style>${(animated ? SLIDER_ANIMATED_CSS : SLIDER_LOOK_CSS) + (pair ? SLIDER_PAIR_CSS : '') + (along ? SLIDER_RANGES_CSS : '') + (own?.css ?? '')}</style>
     <div class="mc-module mc-slider mc-slider-container ${vertical ? 'mc-slider-container--vertical' : 'mc-slider-container--horizontal'} ${vertical && bf ? 'mc-slider-container--bigfill' : ''}" ${lookRtlSheet()}>
       ${track}${beside}
       <span class="mc-sl-sr" role="status" ${ref(st.status)} .textContent=${message}></span>

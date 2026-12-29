@@ -16,6 +16,8 @@ export function count(n: number, kind: TransferKind): string {
       return t('transfer.count.cards', { n });
     case 'slider':
       return t('transfer.count.sliders', { n });
+    case 'design':
+      return t('transfer.count.designs', { n });
     default:
       return t('transfer.count.n-5', { n });
   }
@@ -36,6 +38,8 @@ export function exportLabel(n: number, kind: TransferKind): string {
       return t('transfer.panel.export-cards', { n });
     case 'slider':
       return t('transfer.panel.export-sliders', { n });
+    case 'design':
+      return t('transfer.panel.export-designs', { n });
     default:
       return t('transfer.panel.export-icons', { n });
   }
@@ -56,6 +60,8 @@ export function importLabel(n: number, kind: TransferKind): string {
       return t('transfer.panel.import-cards', { n });
     case 'slider':
       return t('transfer.panel.import-sliders', { n });
+    case 'design':
+      return t('transfer.panel.import-designs', { n });
     default:
       return t('transfer.panel.import-icons', { n });
   }
@@ -76,6 +82,8 @@ export function sourceHolds(source: string, n: number, kind: TransferKind): stri
       return t('transfer.panel.source-holds-cards', { source, n });
     case 'slider':
       return t('transfer.panel.source-holds-sliders', { source, n });
+    case 'design':
+      return t('transfer.panel.source-holds-designs', { source, n });
     default:
       return t('transfer.panel.source-holds-icons', { source, n });
   }

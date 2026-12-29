@@ -560,6 +560,11 @@
     "note": "First option in the attribute dropdown; reads the entity state instead of an attribute.",
     "max": 35
   },
+  "card-editor.bar-editor.arc-thickness": {
+    "text": "Ring thickness",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
   "card-editor.bar-editor.attribute": {
     "text": "Attribute",
     "note": "Label of the field for the entity attribute the bar measures instead of the main state.",
@@ -578,6 +583,21 @@
   "card-editor.bar-editor.bar-height": {
     "text": "Bar height",
     "note": "Label of the number field for how thick the bar is.",
+    "max": 20
+  },
+  "card-editor.bar-editor.cap": {
+    "text": "Ends",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.cap-flat": {
+    "text": "Flat",
+    "note": "Choice for the ends of an arc.",
+    "max": 20
+  },
+  "card-editor.bar-editor.cap-round": {
+    "text": "Round",
+    "note": "Choice for the ends of an arc.",
     "max": 20
   },
   "card-editor.bar-editor.colour-ranges": {
@@ -610,20 +630,135 @@
     "note": "Label of the number field for the value at which the bar is empty. Short for minimum.",
     "max": 5
   },
+  "card-editor.bar-editor.range-gradient": {
+    "text": "Gradient",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.range-segments": {
+    "text": "Segments",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.range-solid": {
+    "text": "One colour",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.range-style": {
+    "text": "Colour ranges look",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.segment-gap": {
+    "text": "Gap between segments (px)",
+    "note": "Label in the settings of a bar.",
+    "max": 45
+  },
+  "card-editor.bar-editor.segments": {
+    "text": "Segments",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.shape": {
+    "text": "Shape",
+    "note": "Label in the settings of a bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.shape-circle": {
+    "text": "Circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.shape-half": {
+    "text": "Half circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.shape-line": {
+    "text": "Line",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.shape-three-quarter": {
+    "text": "Three-quarter circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.show-limits": {
+    "text": "Show minimum and maximum",
+    "note": "Label in the settings of a bar.",
+    "max": 44
+  },
   "card-editor.bar-editor.show-value": {
     "text": "Show value",
     "note": "Toggle that shows the number next to the bar.",
     "max": 20
+  },
+  "card-editor.bar-editor.size": {
+    "text": "Size",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.start-angle": {
+    "text": "Start angle",
+    "note": "Label in the settings of a round bar: degrees clockwise from the top.",
+    "max": 30
   },
   "card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest": {
     "text": "The bar takes the colour of the highest range at or below the value; the bar colour applies below the first range.",
     "note": "Hint under the bar colour ranges; explains which range colour wins at a given value.",
     "max": 185
   },
+  "card-editor.bar-editor.ticks": {
+    "text": "Scale marks",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.value-above": {
+    "text": "Above",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.value-below": {
+    "text": "Below",
+    "note": "Choice for where the value of a round bar stands.",
+    "max": 30
+  },
+  "card-editor.bar-editor.value-centre": {
+    "text": "In the centre",
+    "note": "Choice for where the value of a round bar stands.",
+    "max": 30
+  },
+  "card-editor.bar-editor.value-end": {
+    "text": "At the end",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.value-hidden": {
+    "text": "Hidden",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.value-inside": {
+    "text": "Inside the bar",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.value-position": {
+    "text": "Value position",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
   "card-editor.bar-editor.vertical": {
     "text": "Vertical",
     "note": "Direction option: the bar fills from bottom to top.",
     "max": 15
+  },
+  "card-editor.bar-editor.zero-line": {
+    "text": "Zero line: fill starts at",
+    "note": "Label in the settings of a bar.",
+    "max": 45
   },
   "card-editor.base-editor.no-settings-for-this-module": {
     "text": "No settings for this module.",
@@ -758,6 +893,56 @@
     "note": "Button style option: a border with no fill.",
     "max": 15
   },
+  "card-editor.button-editor.press": {
+    "text": "Press effect",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.press-glow": {
+    "text": "Glow",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.press-none": {
+    "text": "None",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.press-shrink": {
+    "text": "Shrink",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.press-sink": {
+    "text": "Sink",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.second-attribute": {
+    "text": "Attribute on the second line",
+    "note": "Label or help text of a button setting.",
+    "max": 51
+  },
+  "card-editor.button-editor.second-entity": {
+    "text": "Entity of the second line",
+    "note": "Label or help text of a button setting.",
+    "max": 45
+  },
+  "card-editor.button-editor.second-line": {
+    "text": "Second line",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "card-editor.button-editor.second-line-help": {
+    "text": "A smaller line under the label.",
+    "note": "Label or help text of a button setting.",
+    "max": 56
+  },
+  "card-editor.button-editor.second-text": {
+    "text": "Text of the second line",
+    "note": "Label or help text of a button setting.",
+    "max": 42
+  },
   "card-editor.button-editor.show-state": {
     "text": "Show state",
     "note": "Toggle that shows the entity state, such as on or off, on the button.",
@@ -772,6 +957,104 @@
     "text": "Use entity icon",
     "note": "Switch label in the button editor to show the entity's own icon; the icon editor has the same label for a module.",
     "max": 30
+  },
+  "card-editor.button-states.after-a-tap": {
+    "text": "After a tap",
+    "note": "Heading of a fold-out section in the button settings.",
+    "max": 29
+  },
+  "card-editor.button-states.busy": {
+    "text": "Busy",
+    "note": "Option in the list of button states in the card editor. The action is still running.",
+    "max": 30
+  },
+  "card-editor.button-states.done": {
+    "text": "Done",
+    "note": "Option in the list of button states in the card editor. The action worked.",
+    "max": 30
+  },
+  "card-editor.button-states.failed": {
+    "text": "Failed",
+    "note": "Option in the list of button states in the card editor. The action did not work.",
+    "max": 30
+  },
+  "card-editor.button-states.look-per-state": {
+    "text": "Look per state",
+    "note": "Heading of a fold-out section in the button settings.",
+    "max": 34
+  },
+  "card-editor.button-states.off": {
+    "text": "Off",
+    "note": "Option in the list of button states in the card editor.",
+    "max": 30
+  },
+  "card-editor.button-states.on": {
+    "text": "On",
+    "note": "Option in the list of button states in the card editor.",
+    "max": 30
+  },
+  "card-editor.button-states.pressed": {
+    "text": "Pressed",
+    "note": "Option in the list of button states in the card editor.",
+    "max": 30
+  },
+  "card-editor.button-states.reset-this-state": {
+    "text": "Reset this state",
+    "note": "Button that removes the look of one state.",
+    "max": 37
+  },
+  "card-editor.button-states.results-are-off": {
+    "text": "You only see this state when \"Show the result of a tap\" is on, under After a tap.",
+    "note": "Help text at the states Busy, Done and Failed. Quotes the switch and the section below it.",
+    "max": 141
+  },
+  "card-editor.button-states.show-for": {
+    "text": "Show the result for (s)",
+    "note": "Label of a number field, in seconds: how long Done or Failed stays visible.",
+    "max": 48
+  },
+  "card-editor.button-states.show-results": {
+    "text": "Show the result of a tap",
+    "note": "Switch: the button shows busy, then done or failed.",
+    "max": 50
+  },
+  "card-editor.button-states.show-results-help": {
+    "text": "The button shows that it is busy, and then whether it worked.",
+    "note": "Help text under the switch that shows the result of a tap.",
+    "max": 109
+  },
+  "card-editor.button-states.state": {
+    "text": "State",
+    "note": "Label of the list of button states: off, on, busy and so on.",
+    "max": 20
+  },
+  "card-editor.button-states.state-changed": {
+    "text": "{state} (changed)",
+    "note": "A button state that has a look of its own, in the list of states.",
+    "max": 40,
+    "vars": {
+      "state": "The name of the state, such as On."
+    }
+  },
+  "card-editor.button-states.text": {
+    "text": "Text",
+    "note": "Label of a text field: what the button says in this state.",
+    "max": 18
+  },
+  "card-editor.button-states.text-help": {
+    "text": "Leave empty to keep the text of the button.",
+    "note": "Help text under the text field of a button state.",
+    "max": 80
+  },
+  "card-editor.button-states.unavailable": {
+    "text": "Unavailable",
+    "note": "Option in the list of button states in the card editor.",
+    "max": 30
+  },
+  "card-editor.button-states.wait": {
+    "text": "Wait at most (s)",
+    "note": "Label of a number field, in seconds. After that the tap counts as failed.",
+    "max": 37
   },
   "card-editor.camera-editor.aspect-ratio": {
     "text": "Aspect ratio",
@@ -1740,6 +2023,21 @@
     "note": "Time format option showing the clock from 00:00 to 23:59, for example 15:45.",
     "max": 15
   },
+  "card-editor.clock-editor.above": {
+    "text": "Above the time",
+    "note": "Date place option.",
+    "max": 20
+  },
+  "card-editor.clock-editor.analogue": {
+    "text": "Analogue",
+    "note": "Clock face option showing a dial with hands.",
+    "max": 16
+  },
+  "card-editor.clock-editor.automatic": {
+    "text": "Automatic",
+    "note": "Option that follows the usual way of the time format.",
+    "max": 16
+  },
   "card-editor.clock-editor.automatic-format-from-your-profile": {
     "text": "Automatic ({format}, from your profile)",
     "note": "Option for the clock's hour format. {format} is the format taken from the user's Home Assistant profile, for example 24-hour.",
@@ -1747,6 +2045,16 @@
     "vars": {
       "format": "The value that replaces format in the text."
     }
+  },
+  "card-editor.clock-editor.below": {
+    "text": "Below the time",
+    "note": "Date place option.",
+    "max": 20
+  },
+  "card-editor.clock-editor.clock-face": {
+    "text": "Clock face",
+    "note": "Dropdown choosing a digital time or a dial with hands.",
+    "max": 24
   },
   "card-editor.clock-editor.custom-pattern": {
     "text": "Custom pattern",
@@ -1763,6 +2071,26 @@
     "note": "Label of the text field for a custom date pattern, used when the date format is custom.",
     "max": 20
   },
+  "card-editor.clock-editor.date-place": {
+    "text": "Place of the date",
+    "note": "Dropdown choosing where the date is shown next to the time.",
+    "max": 24
+  },
+  "card-editor.clock-editor.digital": {
+    "text": "Digital",
+    "note": "Clock face option showing the time in figures.",
+    "max": 16
+  },
+  "card-editor.clock-editor.end": {
+    "text": "After the time",
+    "note": "Date place option: on the side where reading ends.",
+    "max": 20
+  },
+  "card-editor.clock-editor.hours": {
+    "text": "Every hour",
+    "note": "Option showing a mark or number at every hour.",
+    "max": 16
+  },
   "card-editor.clock-editor.iso-example": {
     "text": "ISO ({example})",
     "note": "Date format option. {example} is a sample date in this format, for example 2026-10-28. ISO is the international standard date format.",
@@ -1770,6 +2098,11 @@
     "vars": {
       "example": "The value that replaces example in the text."
     }
+  },
+  "card-editor.clock-editor.leading-zero": {
+    "text": "Leading zero on the hour",
+    "note": "Dropdown choosing whether 9 o'clock is written as 09.",
+    "max": 32
   },
   "card-editor.clock-editor.long-example": {
     "text": "Long ({example})",
@@ -1779,6 +2112,11 @@
       "example": "The value that replaces example in the text."
     }
   },
+  "card-editor.clock-editor.marks": {
+    "text": "Marks on the dial",
+    "note": "Dropdown choosing the tick marks around an analogue clock.",
+    "max": 24
+  },
   "card-editor.clock-editor.medium-example": {
     "text": "Medium ({example})",
     "note": "Date format option (medium length, between Long and Short). {example} is a sample date written in this format.",
@@ -1787,6 +2125,26 @@
       "example": "The value that replaces example in the text."
     }
   },
+  "card-editor.clock-editor.minutes": {
+    "text": "Every minute",
+    "note": "Option showing a mark at every minute.",
+    "max": 16
+  },
+  "card-editor.clock-editor.no": {
+    "text": "No",
+    "note": "Option that writes the hour without a zero in front.",
+    "max": 8
+  },
+  "card-editor.clock-editor.none": {
+    "text": "None",
+    "note": "Option that leaves the marks or numbers off the dial.",
+    "max": 12
+  },
+  "card-editor.clock-editor.numerals": {
+    "text": "Numbers on the dial",
+    "note": "Dropdown choosing the numbers around an analogue clock.",
+    "max": 24
+  },
   "card-editor.clock-editor.numeric-example": {
     "text": "Numeric ({example})",
     "note": "Date format option (digits only). {example} is a sample date written in this format.",
@@ -1794,6 +2152,16 @@
     "vars": {
       "example": "The value that replaces example in the text."
     }
+  },
+  "card-editor.clock-editor.quarters": {
+    "text": "Quarters",
+    "note": "Option showing marks or numbers at 12, 3, 6 and 9 only.",
+    "max": 16
+  },
+  "card-editor.clock-editor.second-hand": {
+    "text": "Second hand",
+    "note": "Dropdown choosing how the second hand moves.",
+    "max": 24
   },
   "card-editor.clock-editor.short-example": {
     "text": "Short ({example})",
@@ -1813,10 +2181,30 @@
     "note": "Switch that adds a seconds count to the time on the clock card.",
     "max": 20
   },
+  "card-editor.clock-editor.smooth": {
+    "text": "Sweeps smoothly",
+    "note": "Second hand option: it moves without steps.",
+    "max": 20
+  },
+  "card-editor.clock-editor.start": {
+    "text": "Before the time",
+    "note": "Date place option: on the side where reading starts.",
+    "max": 20
+  },
+  "card-editor.clock-editor.tick": {
+    "text": "Ticks",
+    "note": "Second hand option: it jumps once a second.",
+    "max": 16
+  },
   "card-editor.clock-editor.time-format": {
     "text": "Time format",
     "note": "Label of the dropdown choosing 12-hour, 24-hour or a custom pattern for the clock time.",
     "max": 20
+  },
+  "card-editor.clock-editor.yes": {
+    "text": "Yes",
+    "note": "Option that writes the hour with two digits.",
+    "max": 8
   },
   "card-editor.clock-editor.yyyy-year-mmmm-mmm-month-name-mm-m-month": {
     "text": "YYYY year, MMMM / MMM month name, MM / M month, DD / D day, dddd / ddd weekday. Text in [brackets] is kept as is.",
@@ -2474,6 +2862,21 @@
     "vars": {
       "error": "The value that replaces error in the text."
     }
+  },
+  "card-editor.design-look-host.could-not-load-the-saved-looks": {
+    "text": "Couldn't load the saved looks.",
+    "note": "Error in the button and gauge settings, next to a Try again button.",
+    "max": 60
+  },
+  "card-editor.design-look-host.loading-saved-looks": {
+    "text": "Loading saved looks…",
+    "note": "Shown while the list of saved looks loads.",
+    "max": 44
+  },
+  "card-editor.design-look-host.saved-looks": {
+    "text": "Saved looks",
+    "note": "Heading above the saved designs in the button and gauge settings.",
+    "max": 29
   },
   "card-editor.design-panel.a-background-image-replaces-a-gradient": {
     "text": "A background image replaces a gradient here. Remove the image to use a gradient.",
@@ -3850,6 +4253,11 @@
     "note": "Forecast type option showing one forecast entry per day.",
     "max": 10
   },
+  "card-editor.forecast-editor.day-names": {
+    "text": "Day names",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
   "card-editor.forecast-editor.forecast-type": {
     "text": "Forecast type",
     "note": "Label of the dropdown choosing daily, hourly or twice-daily forecast entries.",
@@ -3860,10 +4268,45 @@
     "note": "Forecast type option showing one forecast entry per hour.",
     "max": 10
   },
+  "card-editor.forecast-editor.item-gap": {
+    "text": "Space between days (px)",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 30
+  },
+  "card-editor.forecast-editor.layout": {
+    "text": "Layout",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.forecast-editor.list": {
+    "text": "Under each other",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 24
+  },
+  "card-editor.forecast-editor.long": {
+    "text": "Full",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.forecast-editor.narrow": {
+    "text": "One letter",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
   "card-editor.forecast-editor.number-of-forecasts": {
     "text": "Number of forecasts",
     "note": "Field label in the forecast module editor for how many forecast entries to display.",
     "max": 35
+  },
+  "card-editor.forecast-editor.row": {
+    "text": "Side by side",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.forecast-editor.short": {
+    "text": "Short",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
   },
   "card-editor.forecast-editor.show-precipitation": {
     "text": "Show precipitation",
@@ -3879,6 +4322,16 @@
     "text": "Show wind",
     "note": "Switch that adds the forecast wind speed to each forecast entry.",
     "max": 15
+  },
+  "card-editor.forecast-editor.temperature-bar": {
+    "text": "Temperature bar",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 25
+  },
+  "card-editor.forecast-editor.temperature-bar-help": {
+    "text": "Low to high, on one scale for all days shown.",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 70
   },
   "card-editor.forecast-editor.this-entity-has-no-type-forecast": {
     "text": "This entity has no {type} forecast; {fallback} is shown.",
@@ -3907,6 +4360,11 @@
     "note": "Label of the entity picker for the weather entity that supplies the forecast.",
     "max": 25
   },
+  "card-editor.gauge-editor.angles-help": {
+    "text": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+    "note": "Label or help text of a gauge setting.",
+    "max": 110
+  },
   "card-editor.gauge-editor.arc-thickness": {
     "text": "Arc thickness",
     "note": "Label of the number field for how thick the arc of the gauge is drawn.",
@@ -3932,10 +4390,30 @@
     "note": "Needle style option: a round dot on the arc at the value.",
     "max": 12
   },
+  "card-editor.gauge-editor.drag-along-the-arc-or-use-the": {
+    "text": "Drag along the arc, or use the arrow keys, to set the value. An entity that cannot be set, such as a sensor, still only shows its value.",
+    "note": "Help below the switch 'Set the value with the gauge'.",
+    "max": 190
+  },
+  "card-editor.gauge-editor.end-angle": {
+    "text": "End angle",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.ends": {
+    "text": "Ends",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "card-editor.gauge-editor.entity": {
     "text": "Entity",
     "note": "Label of the picker for the entity whose value the gauge displays.",
     "max": 10
+  },
+  "card-editor.gauge-editor.flat": {
+    "text": "Flat",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
   },
   "card-editor.gauge-editor.full-circle": {
     "text": "Full (circle)",
@@ -3957,6 +4435,11 @@
     "note": "Gauge style option: the dial is drawn as a 180 degree semicircle.",
     "max": 30
   },
+  "card-editor.gauge-editor.interactive": {
+    "text": "Set the value with the gauge",
+    "note": "Switch in the settings of the gauge. When on, dragging along the arc sets the value of the entity, like turning a dial.",
+    "max": 39
+  },
   "card-editor.gauge-editor.line": {
     "text": "Line",
     "note": "Needle style option: a thin straight line from the centre.",
@@ -3977,6 +4460,11 @@
     "note": "Label of the number field for the value at the empty end of the gauge scale.",
     "max": 5
   },
+  "card-editor.gauge-editor.minor-ticks": {
+    "text": "Minor tick marks",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "card-editor.gauge-editor.needle-colour": {
     "text": "Needle colour",
     "note": "Label of the colour field for the needle of the gauge.",
@@ -3996,6 +4484,16 @@
     "text": "Pointer",
     "note": "Needle style option: a needle that tapers to a point.",
     "max": 12
+  },
+  "card-editor.gauge-editor.range-gap": {
+    "text": "Gap between ranges",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.round": {
+    "text": "Round",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
   },
   "card-editor.gauge-editor.segments": {
     "text": "Segments",
@@ -4032,6 +4530,16 @@
     "note": "Hint under the Size and Arc thickness fields of the gauge. The names match those field labels.",
     "max": 150
   },
+  "card-editor.gauge-editor.start-angle": {
+    "text": "Start angle",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.step": {
+    "text": "Step",
+    "note": "Number field: the size of one step of the value.",
+    "max": 12
+  },
   "card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": {
     "text": "The arc takes the colour of the highest range at or below the value.",
     "note": "Hint under the colour ranges in the gauge editor; explains which range colour the arc uses.",
@@ -4052,10 +4560,40 @@
     "note": "Label of the colour field for the empty part of the gauge arc.",
     "max": 30
   },
+  "card-editor.gauge-editor.update-while-dragging": {
+    "text": "Update while dragging",
+    "note": "Switch. When on, the entity gets the new value during the drag instead of only on release.",
+    "max": 32
+  },
+  "card-editor.gauge-editor.value-above": {
+    "text": "Above",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.value-below": {
+    "text": "Below",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.value-center": {
+    "text": "Centre",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "card-editor.gauge-editor.value-hidden": {
+    "text": "Hidden",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
   "card-editor.gauge-editor.value-in-range-colour": {
     "text": "Value in range colour",
     "note": "Switch label: the value text takes the colour of the colour range it is in.",
     "max": 35
+  },
+  "card-editor.gauge-editor.value-position": {
+    "text": "Value position",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
   },
   "card-editor.gauge-editor.value-size": {
     "text": "Value size",
@@ -4176,6 +4714,26 @@
     "note": "Label of the field for an entity attribute to plot instead of the state.",
     "max": 15
   },
+  "card-editor.graphs-editor.colour-ranges": {
+    "text": "Colour ranges",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 21
+  },
+  "card-editor.graphs-editor.curve": {
+    "text": "Line shape",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.dashed": {
+    "text": "Dashed",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.dotted": {
+    "text": "Dotted",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
   "card-editor.graphs-editor.entity": {
     "text": "Entity",
     "note": "Label of the picker for the entity whose history the graph plots.",
@@ -4196,6 +4754,11 @@
     "note": "Label of the colour picker for the shaded area under the graph line.",
     "max": 20
   },
+  "card-editor.graphs-editor.grid-lines": {
+    "text": "Grid lines",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
   "card-editor.graphs-editor.hours-to-show": {
     "text": "Hours to show",
     "note": "Field label in the graphs editor for how far back in time the graph reaches.",
@@ -4206,10 +4769,20 @@
     "note": "Label of the colour picker for the graph line itself.",
     "max": 20
   },
+  "card-editor.graphs-editor.line-style": {
+    "text": "Line style",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
   "card-editor.graphs-editor.line-width": {
     "text": "Line width",
     "note": "Label of the field for the thickness of the graph line.",
     "max": 20
+  },
+  "card-editor.graphs-editor.lower-bound": {
+    "text": "Lowest of the scale",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 34
   },
   "card-editor.graphs-editor.name-current-value-and-time-span-under": {
     "text": "Name, current value and time span under the graph.",
@@ -4221,15 +4794,50 @@
     "note": "Field label in the graphs editor for how many averaged data points are drawn per hour.",
     "max": 25
   },
+  "card-editor.graphs-editor.show-extremes": {
+    "text": "Mark lowest and highest",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 38
+  },
   "card-editor.graphs-editor.show-labels": {
     "text": "Show labels",
     "note": "Toggle label: print axis labels (time and value) on the graph.",
     "max": 20
   },
+  "card-editor.graphs-editor.show-last": {
+    "text": "Dot at the last value",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 37
+  },
   "card-editor.graphs-editor.show-points": {
     "text": "Show points",
     "note": "Toggle label: draw a dot on the line at every data point.",
     "max": 20
+  },
+  "card-editor.graphs-editor.smooth": {
+    "text": "Smooth",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.solid": {
+    "text": "Solid",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.step": {
+    "text": "Steps",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.straight": {
+    "text": "Straight",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.upper-bound": {
+    "text": "Highest of the scale",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 34
   },
   "card-editor.graphs-editor.values-are-averaged-per-period-2-every": {
     "text": "Values are averaged per period (2 = every 30 minutes). Empty draws every recorded change.",
@@ -5855,10 +6463,30 @@
     "note": "Error in the library sheet when the library fails to load; asks the user to check the connection and retry.",
     "max": 105
   },
+  "card-editor.light-editor.automatic": {
+    "text": "Brightness or state",
+    "note": "Field of a light in the card editor.",
+    "max": 34
+  },
   "card-editor.light-editor.brightness": {
     "text": "brightness",
     "note": "Lower-case word in a list of light features, such as brightness, colours and effects.",
     "max": 20
+  },
+  "card-editor.light-editor.circle": {
+    "text": "Circle",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.collapse-off": {
+    "text": "Hide controls while off",
+    "note": "Field of a light in the card editor.",
+    "max": 41
+  },
+  "card-editor.light-editor.colour-control": {
+    "text": "Colour control",
+    "note": "Field of a light in the card editor.",
+    "max": 25
   },
   "card-editor.light-editor.colour-temperature": {
     "text": "colour temperature",
@@ -5875,6 +6503,21 @@
     "note": "Toggle label: show the light control in a smaller, denser layout.",
     "max": 20
   },
+  "card-editor.light-editor.controls": {
+    "text": "Controls",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.effect-list": {
+    "text": "Effects to show",
+    "note": "Field of a light in the card editor.",
+    "max": 27
+  },
+  "card-editor.light-editor.effect-list-help": {
+    "text": "Effect names with commas between them, in the order to show. Empty shows all.",
+    "note": "Field of a light in the card editor.",
+    "max": 138
+  },
   "card-editor.light-editor.effects": {
     "text": "effects",
     "note": "Lower-case item in a list of light features: built-in light effects such as colour loop.",
@@ -5885,10 +6528,85 @@
     "note": "Label of the picker for the light entity this control switches and dims.",
     "max": 10
   },
+  "card-editor.light-editor.first-text": {
+    "text": "First text",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.horizontal": {
+    "text": "Horizontal",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.hue": {
+    "text": "Hue slider",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.hue-saturation": {
+    "text": "Hue and saturation",
+    "note": "Field of a light in the card editor.",
+    "max": 32
+  },
   "card-editor.light-editor.icon": {
     "text": "Icon",
     "note": "Label of the picker for the icon shown on the light control.",
     "max": 10
+  },
+  "card-editor.light-editor.icon-shape": {
+    "text": "Shape behind the icon",
+    "note": "Field of a light in the card editor.",
+    "max": 37
+  },
+  "card-editor.light-editor.inline": {
+    "text": "Brightness beside the name",
+    "note": "Field of a light in the card editor.",
+    "max": 46
+  },
+  "card-editor.light-editor.layout": {
+    "text": "Layout",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.light-colour": {
+    "text": "Use the colour of the light",
+    "note": "Field of a light in the card editor.",
+    "max": 48
+  },
+  "card-editor.light-editor.none": {
+    "text": "None",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.picker": {
+    "text": "Colour picker",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.power": {
+    "text": "On/off button",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.rounded": {
+    "text": "Rounded square",
+    "note": "Field of a light in the card editor.",
+    "max": 25
+  },
+  "card-editor.light-editor.rows": {
+    "text": "In rows",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.saturation": {
+    "text": "Saturation slider",
+    "note": "Field of a light in the card editor.",
+    "max": 30
+  },
+  "card-editor.light-editor.second-text": {
+    "text": "Second text",
+    "note": "Field of a light in the card editor.",
+    "max": 24
   },
   "card-editor.light-editor.show-brightness": {
     "text": "Show brightness",
@@ -5910,10 +6628,85 @@
     "note": "Toggle label: display the effect picker on the light control.",
     "max": 20
   },
+  "card-editor.light-editor.show-figures": {
+    "text": "Show figures",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.show-icons": {
+    "text": "Show small icons",
+    "note": "Field of a light in the card editor.",
+    "max": 28
+  },
+  "card-editor.light-editor.slider-height": {
+    "text": "Slider height (px)",
+    "note": "Field of a light in the card editor.",
+    "max": 32
+  },
+  "card-editor.light-editor.slider-style": {
+    "text": "Slider style",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.square": {
+    "text": "Square",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.swatches": {
+    "text": "Colour buttons",
+    "note": "Field of a light in the card editor.",
+    "max": 25
+  },
+  "card-editor.light-editor.swatches-help": {
+    "text": "Up to 8 colours such as #ff8800 or kelvin numbers such as 2700.",
+    "note": "Field of a light in the card editor.",
+    "max": 113
+  },
+  "card-editor.light-editor.tabs": {
+    "text": "One at a time",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
   "card-editor.light-editor.tap-the-icon-to-turn-the-light-on-or-off": {
     "text": "Tap the icon to turn the light on or off. Leave Icon empty to show the light's own icon.",
     "note": "Hint in the light module editor describing what tapping the icon does and what an empty Icon field shows.",
     "max": 145
+  },
+  "card-editor.light-editor.temperature-track": {
+    "text": "Warm to cool track",
+    "note": "Field of a light in the card editor.",
+    "max": 32
+  },
+  "card-editor.light-editor.text-last-changed": {
+    "text": "Last changed",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.text-last-updated": {
+    "text": "Last updated",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.text-name": {
+    "text": "Name",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.text-state": {
+    "text": "State",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.thick": {
+    "text": "Filled bar",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.thin": {
+    "text": "With handle",
+    "note": "Field of a light in the card editor.",
+    "max": 24
   },
   "card-editor.light-editor.this-light-has-no-what-the-control-is": {
     "text": "This light has no {what}; the control is hidden.",
@@ -5922,6 +6715,11 @@
     "vars": {
       "what": "The value that replaces what in the text."
     }
+  },
+  "card-editor.light-editor.vertical": {
+    "text": "Vertical (icon above)",
+    "note": "Field of a light in the card editor.",
+    "max": 37
   },
   "card-editor.magic-card-editor.browse-looks": {
     "text": "Browse looks",
@@ -6261,6 +7059,26 @@
     "text": "YAML",
     "note": "Editor mode option that edits the card as raw YAML code; keep the format name.",
     "max": 10
+  },
+  "card-editor.parts-field.change-them-in-the-design-studio": {
+    "text": "Change them in the Design studio.",
+    "note": "Hint under the line about moved parts and own layers in the card editor. Design studio is the name of the screen where they are edited.",
+    "max": 60
+  },
+  "card-editor.parts-field.moved-parts-and-own-layers": {
+    "text": "Moved parts and own layers",
+    "note": "Heading in the button, gauge and slider editor when the module has parts that were moved or restyled, or layers the user added.",
+    "max": 40
+  },
+  "card-editor.parts-field.remove": {
+    "text": "Remove",
+    "note": "Button that removes the moved parts and own layers of a module.",
+    "max": 14
+  },
+  "card-editor.parts-field.remove-moved-parts-and-own-layers": {
+    "text": "Remove moved parts and own layers",
+    "note": "Screen reader name of that Remove button.",
+    "max": 60
   },
   "card-editor.picker-parts.close": {
     "text": "Close",
@@ -7066,10 +7884,25 @@
     "note": "Name of the selected item type when one tab of a tab bar is selected in the editor.",
     "max": 10
   },
+  "card-editor.separator-editor.align": {
+    "text": "Alignment",
+    "note": "Label of where a shortened separator line sits.",
+    "max": 13
+  },
+  "card-editor.separator-editor.center": {
+    "text": "Centre",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
+  },
   "card-editor.separator-editor.colour": {
     "text": "Colour",
     "note": "Label for the colour of the separator line.",
     "max": 10
+  },
+  "card-editor.separator-editor.dash": {
+    "text": "Dash (px)",
+    "note": "Label of the length of each dash of the separator line.",
+    "max": 13
   },
   "card-editor.separator-editor.dashed": {
     "text": "Dashed",
@@ -7086,20 +7919,50 @@
     "note": "Line style option: the separator is drawn as a row of dots.",
     "max": 10
   },
+  "card-editor.separator-editor.double": {
+    "text": "Double line",
+    "note": "Switch that draws two separator lines.",
+    "max": 16
+  },
+  "card-editor.separator-editor.end": {
+    "text": "End",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
+  },
+  "card-editor.separator-editor.gap": {
+    "text": "Gap (px)",
+    "note": "Label of the space between dashes of the separator line.",
+    "max": 12
+  },
   "card-editor.separator-editor.horizontal": {
     "text": "Horizontal",
     "note": "Direction option: the separator runs left to right.",
     "max": 20
+  },
+  "card-editor.separator-editor.length": {
+    "text": "Length (%)",
+    "note": "Label of the length of the separator line.",
+    "max": 14
   },
   "card-editor.separator-editor.none": {
     "text": "None",
     "note": "Line style option: no visible line, so the separator only adds empty space.",
     "max": 10
   },
+  "card-editor.separator-editor.round": {
+    "text": "Round ends",
+    "note": "Switch that rounds the ends of the separator line.",
+    "max": 14
+  },
   "card-editor.separator-editor.solid": {
     "text": "Solid",
     "note": "Line style option: the separator is one continuous unbroken line.",
     "max": 15
+  },
+  "card-editor.separator-editor.start": {
+    "text": "Start",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
   },
   "card-editor.separator-editor.style": {
     "text": "Style",
@@ -7620,6 +8483,16 @@
     "note": "Field naming the entity attribute the slider reads and sets.",
     "max": 15
   },
+  "card-editor.slider-editor.colour-ranges": {
+    "text": "Colour ranges",
+    "note": "Field label: colours that depend on the value.",
+    "max": 30
+  },
+  "card-editor.slider-editor.colour-ranges-help": {
+    "text": "The slider takes the colour of the highest range that the value has reached.",
+    "note": "Help below the colour ranges.",
+    "max": 110
+  },
   "card-editor.slider-editor.direction": {
     "text": "Direction",
     "note": "Label for choosing whether the slider runs horizontally or vertically.",
@@ -7640,6 +8513,11 @@
     "note": "Direction option: the slider moves left to right.",
     "max": 20
   },
+  "card-editor.slider-editor.least-distance": {
+    "text": "Least distance",
+    "note": "Field label: how close the two handles may come, in the unit of the slider.",
+    "max": 24
+  },
   "card-editor.slider-editor.max": {
     "text": "Max",
     "note": "Field for the highest value the slider can set.",
@@ -7649,6 +8527,26 @@
     "text": "Min",
     "note": "Field label for the lowest value the slider can reach. Short for minimum.",
     "max": 5
+  },
+  "card-editor.slider-editor.ranges-gradient": {
+    "text": "Blend on the track",
+    "note": "Option: the ranges blend into each other along the track.",
+    "max": 30
+  },
+  "card-editor.slider-editor.ranges-segments": {
+    "text": "Blocks on the track",
+    "note": "Option: each range is a block along the track.",
+    "max": 30
+  },
+  "card-editor.slider-editor.ranges-show-as": {
+    "text": "Show ranges as",
+    "note": "Field label: how the colour ranges are drawn.",
+    "max": 30
+  },
+  "card-editor.slider-editor.ranges-solid": {
+    "text": "One colour",
+    "note": "Option: the fill has the colour of the value's range.",
+    "max": 20
   },
   "card-editor.slider-editor.same-as-where-in-look": {
     "text": "Same as Where in Look.",
@@ -7679,6 +8577,21 @@
     "text": "Track colour",
     "note": "Colour picker label for the empty groove the slider handle moves along.",
     "max": 20
+  },
+  "card-editor.slider-editor.two-handles": {
+    "text": "Two handles",
+    "note": "Switch label: the slider sets a low and a high value.",
+    "max": 24
+  },
+  "card-editor.slider-editor.upper-entity": {
+    "text": "Upper value entity",
+    "note": "Field label: the number entity behind the second handle.",
+    "max": 30
+  },
+  "card-editor.slider-editor.upper-entity-help": {
+    "text": "A second number entity. Leave empty for a thermostat with a low and a high temperature.",
+    "note": "Help below the upper value entity.",
+    "max": 130
   },
   "card-editor.slider-editor.vertical": {
     "text": "Vertical",
@@ -9359,10 +10272,50 @@
     "note": "Help under the animated icons switch of the Weather module; the forecast editor has the same help for the Forecast module.",
     "max": 75
   },
+  "card-editor.weather-editor.column": {
+    "text": "Under each other",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 24
+  },
+  "card-editor.weather-editor.day-names": {
+    "text": "Day names",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
   "card-editor.weather-editor.forecast-days": {
     "text": "Forecast days",
     "note": "Field label for how many days of forecast the weather module lists. Number input.",
     "max": 25
+  },
+  "card-editor.weather-editor.item-gap": {
+    "text": "Space between days (px)",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 30
+  },
+  "card-editor.weather-editor.layout": {
+    "text": "Layout",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.weather-editor.long": {
+    "text": "Full",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.weather-editor.narrow": {
+    "text": "One letter",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.weather-editor.row": {
+    "text": "Side by side",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "card-editor.weather-editor.short": {
+    "text": "Short",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
   },
   "card-editor.weather-editor.show-condition": {
     "text": "Show condition",

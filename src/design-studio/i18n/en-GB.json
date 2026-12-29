@@ -1,0 +1,4804 @@
+{
+  "design-studio.bar.about-the-preview": {
+    "text": "Move the slider to try other values.",
+    "note": "Sentence in the design studio.",
+    "max": 90
+  },
+  "design-studio.bar.arc-thickness": {
+    "text": "Ring thickness",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
+  "design-studio.bar.bar": {
+    "text": "Bar",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.cap": {
+    "text": "Ends",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
+  "design-studio.bar.cap-flat": {
+    "text": "Flat",
+    "note": "Choice for the ends of an arc.",
+    "max": 20
+  },
+  "design-studio.bar.cap-round": {
+    "text": "Round",
+    "note": "Choice for the ends of an arc.",
+    "max": 20
+  },
+  "design-studio.bar.colour": {
+    "text": "Bar colour",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.colour-ranges-help": {
+    "text": "Colour ranges change the bar colour with the value.",
+    "note": "Sentence in the design studio.",
+    "max": 100
+  },
+  "design-studio.bar.direction": {
+    "text": "Direction",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.horizontal": {
+    "text": "Horizontal",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.name": {
+    "text": "Bar",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
+  "design-studio.bar.preset-blocks": {
+    "text": "Blocks",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 40
+  },
+  "design-studio.bar.preset-blocks-help": {
+    "text": "Ten separate blocks",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 40
+  },
+  "design-studio.bar.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-classic-help": {
+    "text": "A thin, plain bar",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-column": {
+    "text": "Column",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-column-help": {
+    "text": "An upright bar",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-half-ring": {
+    "text": "Half ring",
+    "note": "Name of a starting design.",
+    "max": 30
+  },
+  "design-studio.bar.preset-half-ring-help": {
+    "text": "A half circle with both ends of the scale.",
+    "note": "Description of a starting design.",
+    "max": 90
+  },
+  "design-studio.bar.preset-neon": {
+    "text": "Neon",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-neon-help": {
+    "text": "A glowing line on a dark track",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-outline": {
+    "text": "Outline",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-outline-help": {
+    "text": "A bordered, see-through track",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-ring": {
+    "text": "Ring",
+    "note": "Name of a starting design.",
+    "max": 30
+  },
+  "design-studio.bar.preset-ring-help": {
+    "text": "A full circle with the value in the centre.",
+    "note": "Description of a starting design.",
+    "max": 90
+  },
+  "design-studio.bar.preset-scale": {
+    "text": "Scale",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 40
+  },
+  "design-studio.bar.preset-scale-help": {
+    "text": "Marks with the minimum and maximum",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 62
+  },
+  "design-studio.bar.preset-segmented-ring": {
+    "text": "Segmented ring",
+    "note": "Name of a starting design.",
+    "max": 30
+  },
+  "design-studio.bar.preset-segmented-ring-help": {
+    "text": "A ring cut into blocks.",
+    "note": "Description of a starting design.",
+    "max": 90
+  },
+  "design-studio.bar.preset-stripes": {
+    "text": "Stripes",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-stripes-help": {
+    "text": "Moving stripes in the fill",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-thick": {
+    "text": "Thick",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-thick-help": {
+    "text": "A tall bar with small corners",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.preset-three-quarter": {
+    "text": "Three-quarter ring",
+    "note": "Name of a starting design.",
+    "max": 30
+  },
+  "design-studio.bar.preset-three-quarter-help": {
+    "text": "Colour ranges blend along three quarters of a circle.",
+    "note": "Description of a starting design.",
+    "max": 90
+  },
+  "design-studio.bar.preset-traffic-light": {
+    "text": "Traffic light",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.bar.preset-traffic-light-help": {
+    "text": "Green, orange, then red",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.bar.range-gradient": {
+    "text": "Gradient",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.range-segments": {
+    "text": "Segments",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.range-solid": {
+    "text": "One colour",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.range-style": {
+    "text": "Colour ranges look",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.segment-gap": {
+    "text": "Gap between segments",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.segments": {
+    "text": "Segments",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.shape": {
+    "text": "Shape",
+    "note": "Label in the settings of a bar.",
+    "max": 30
+  },
+  "design-studio.bar.shape-circle": {
+    "text": "Circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "design-studio.bar.shape-half": {
+    "text": "Half circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "design-studio.bar.shape-line": {
+    "text": "Line",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "design-studio.bar.shape-three-quarter": {
+    "text": "Three-quarter circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.show-limits": {
+    "text": "Show minimum and maximum",
+    "note": "Label in the settings of a bar.",
+    "max": 44
+  },
+  "design-studio.bar.show-value": {
+    "text": "Show value",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.size": {
+    "text": "Size",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
+  "design-studio.bar.start-angle": {
+    "text": "Start angle",
+    "note": "Label in the settings of a round bar: degrees clockwise from the top.",
+    "max": 30
+  },
+  "design-studio.bar.test-value": {
+    "text": "Test value",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.thickness": {
+    "text": "Thickness (px)",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.ticks": {
+    "text": "Scale marks",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.track-colour": {
+    "text": "Track colour",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.value-above": {
+    "text": "Above",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.value-below": {
+    "text": "Below",
+    "note": "Choice for where the value of a round bar stands.",
+    "max": 30
+  },
+  "design-studio.bar.value-centre": {
+    "text": "In the centre",
+    "note": "Choice for where the value of a round bar stands.",
+    "max": 30
+  },
+  "design-studio.bar.value-end": {
+    "text": "At the end",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.value-hidden": {
+    "text": "Hidden",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.value-inside": {
+    "text": "Inside the bar",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.value-is-off": {
+    "text": "The value is not shown.",
+    "note": "Sentence in the design studio.",
+    "max": 80
+  },
+  "design-studio.bar.value-position": {
+    "text": "Value position",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.vertical": {
+    "text": "Vertical",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.zero": {
+    "text": "Zero line",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.zero-help": {
+    "text": "The fill starts at this value and grows to either side.",
+    "note": "Label in the settings of a bar.",
+    "max": 99
+  },
+  "design-studio.button.about-the-preview": {
+    "text": "Pick a state to change only that one. Nothing you try here is sent to your home.",
+    "note": "Sentence under the preview of the button.",
+    "max": 140
+  },
+  "design-studio.button.after-a-tap": {
+    "text": "After a tap",
+    "note": "Heading of the settings for busy, done and failed.",
+    "max": 30
+  },
+  "design-studio.button.align-bottom": {
+    "text": "Bottom",
+    "note": "Choice for the vertical alignment.",
+    "max": 16
+  },
+  "design-studio.button.align-centre": {
+    "text": "Centre",
+    "note": "Choice for the alignment.",
+    "max": 16
+  },
+  "design-studio.button.align-end": {
+    "text": "End",
+    "note": "Choice for the alignment.",
+    "max": 16
+  },
+  "design-studio.button.align-start": {
+    "text": "Start",
+    "note": "Choice for the alignment.",
+    "max": 16
+  },
+  "design-studio.button.align-top": {
+    "text": "Top",
+    "note": "Choice for the vertical alignment.",
+    "max": 16
+  },
+  "design-studio.button.alignment": {
+    "text": "Alignment",
+    "note": "Horizontal place of icon and text in the button.",
+    "max": 24
+  },
+  "design-studio.button.all-states": {
+    "text": "All states",
+    "note": "The settings that count for every state of the button.",
+    "max": 30
+  },
+  "design-studio.button.busy": {
+    "text": "Busy",
+    "note": "State of a button while its action is carried out.",
+    "max": 20
+  },
+  "design-studio.button.done": {
+    "text": "Done",
+    "note": "State of a button whose action succeeded.",
+    "max": 20
+  },
+  "design-studio.button.failed": {
+    "text": "Failed",
+    "note": "State of a button whose action failed.",
+    "max": 20
+  },
+  "design-studio.button.filled": {
+    "text": "Filled",
+    "note": "Button style with a filled background.",
+    "max": 14
+  },
+  "design-studio.button.flat": {
+    "text": "Flat",
+    "note": "Button style without a background or border.",
+    "max": 14
+  },
+  "design-studio.button.hover": {
+    "text": "Mouse over",
+    "note": "State of a button while the mouse is over it.",
+    "max": 24
+  },
+  "design-studio.button.icon": {
+    "text": "Icon",
+    "note": "Icon of the button.",
+    "max": 24
+  },
+  "design-studio.button.icon-above": {
+    "text": "Above the text",
+    "note": "Choice for the icon position.",
+    "max": 24
+  },
+  "design-studio.button.icon-after": {
+    "text": "After the text",
+    "note": "Choice for the icon position.",
+    "max": 24
+  },
+  "design-studio.button.icon-before": {
+    "text": "Before the text",
+    "note": "Choice for the icon position.",
+    "max": 24
+  },
+  "design-studio.button.icon-below": {
+    "text": "Below the text",
+    "note": "Choice for the icon position.",
+    "max": 24
+  },
+  "design-studio.button.icon-colour": {
+    "text": "Icon colour",
+    "note": "Colour of the icon of the button.",
+    "max": 30
+  },
+  "design-studio.button.icon-follows-entity": {
+    "text": "Icon takes the colour of the entity",
+    "note": "Switch: the icon has the colour of the light.",
+    "max": 50
+  },
+  "design-studio.button.icon-gap": {
+    "text": "Space between",
+    "note": "Space between the icon and the text.",
+    "max": 24
+  },
+  "design-studio.button.icon-only": {
+    "text": "Icon",
+    "note": "Button style with only an icon, no text.",
+    "max": 14
+  },
+  "design-studio.button.icon-position": {
+    "text": "Icon position",
+    "note": "Where the icon stands next to the text.",
+    "max": 28
+  },
+  "design-studio.button.icon-size": {
+    "text": "Icon size",
+    "note": "Size of the icon.",
+    "max": 28
+  },
+  "design-studio.button.it-fails": {
+    "text": "It fails",
+    "note": "Choice: the tap on the sample button is refused.",
+    "max": 20
+  },
+  "design-studio.button.it-works": {
+    "text": "It works",
+    "note": "Choice: the tap on the sample button succeeds.",
+    "max": 20
+  },
+  "design-studio.button.label": {
+    "text": "Text",
+    "note": "Text field: what the button says in this state.",
+    "max": 24
+  },
+  "design-studio.button.label-help": {
+    "text": "Leave empty to keep the text of the button.",
+    "note": "Help below the text of one state.",
+    "max": 70
+  },
+  "design-studio.button.layout": {
+    "text": "Layout",
+    "note": "Heading of the settings for the place of icon and text.",
+    "max": 24
+  },
+  "design-studio.button.name": {
+    "text": "Button",
+    "note": "Name of the module being designed.",
+    "max": 30
+  },
+  "design-studio.button.no-answer": {
+    "text": "No answer",
+    "note": "Choice: the tap on the sample button gets no answer.",
+    "max": 20
+  },
+  "design-studio.button.off": {
+    "text": "Off",
+    "note": "State of a button whose light is off.",
+    "max": 20
+  },
+  "design-studio.button.on": {
+    "text": "On",
+    "note": "State of a button whose light is on.",
+    "max": 20
+  },
+  "design-studio.button.outline": {
+    "text": "Outline",
+    "note": "Button style with only a border.",
+    "max": 14
+  },
+  "design-studio.button.own-look": {
+    "text": "Changed",
+    "note": "Small mark on a state that has settings of its own.",
+    "max": 16
+  },
+  "design-studio.button.pick-a-state": {
+    "text": "Pick a state in the preview to give it a look of its own.",
+    "note": "Hint above the settings for all states.",
+    "max": 90
+  },
+  "design-studio.button.preset-answer": {
+    "text": "Clear answer",
+    "note": "Name of a ready-made button look.",
+    "max": 20
+  },
+  "design-studio.button.preset-answer-help": {
+    "text": "Shows busy after a tap, then green for done or red for failed.",
+    "note": "Describes the ready-made look Clear answer.",
+    "max": 90
+  },
+  "design-studio.button.preset-glow": {
+    "text": "Glow",
+    "note": "Name of a ready-made button look.",
+    "max": 20
+  },
+  "design-studio.button.preset-glow-help": {
+    "text": "A dark button that glows blue when it is on.",
+    "note": "Describes the ready-made look Glow.",
+    "max": 90
+  },
+  "design-studio.button.preset-keycap": {
+    "text": "Keycap",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.preset-keycap-help": {
+    "text": "A raised key that sinks when pressed",
+    "note": "Label or help text of a button setting.",
+    "max": 65
+  },
+  "design-studio.button.preset-lit": {
+    "text": "Lit",
+    "note": "Name of a ready-made button look.",
+    "max": 20
+  },
+  "design-studio.button.preset-lit-help": {
+    "text": "Turns amber when it is on and fades when it is unavailable.",
+    "note": "Describes the ready-made look Lit.",
+    "max": 90
+  },
+  "design-studio.button.preset-outline": {
+    "text": "Pill",
+    "note": "Name of a ready-made button look.",
+    "max": 20
+  },
+  "design-studio.button.preset-outline-help": {
+    "text": "A round outline that fills green when it is on.",
+    "note": "Describes the ready-made look Pill.",
+    "max": 90
+  },
+  "design-studio.button.preset-plain": {
+    "text": "Plain",
+    "note": "Name of a ready-made button look.",
+    "max": 20
+  },
+  "design-studio.button.preset-plain-help": {
+    "text": "A button without extra settings.",
+    "note": "Describes the ready-made look Plain.",
+    "max": 90
+  },
+  "design-studio.button.preset-row": {
+    "text": "Icon beside text",
+    "note": "Name of a ready-made button look.",
+    "max": 24
+  },
+  "design-studio.button.preset-row-help": {
+    "text": "A wide row with the icon before two lines of text.",
+    "note": "Describes the ready-made look Icon beside text.",
+    "max": 90
+  },
+  "design-studio.button.preset-two-lines": {
+    "text": "Two lines",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.preset-two-lines-help": {
+    "text": "Label with the state below it",
+    "note": "Label or help text of a button setting.",
+    "max": 53
+  },
+  "design-studio.button.press": {
+    "text": "Press effect",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.press-glow": {
+    "text": "Glow",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.press-none": {
+    "text": "None",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.press-shrink": {
+    "text": "Shrink",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.press-sink": {
+    "text": "Sink",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.pressed": {
+    "text": "Pressed",
+    "note": "State of a button while it is held down.",
+    "max": 24
+  },
+  "design-studio.button.reset-state": {
+    "text": "Reset this state",
+    "note": "Button that removes the settings of the chosen state.",
+    "max": 30
+  },
+  "design-studio.button.results-are-off": {
+    "text": "You only see this state on a card when \"Show the result of a tap\" is on, under All states.",
+    "note": "Hint above the settings of the states busy, done and failed.",
+    "max": 130
+  },
+  "design-studio.button.sample-label": {
+    "text": "Living room",
+    "note": "Label of the sample button in the preview.",
+    "max": 24
+  },
+  "design-studio.button.second-attribute": {
+    "text": "Attribute on the second line",
+    "note": "Label or help text of a button setting.",
+    "max": 51
+  },
+  "design-studio.button.second-attribute-help": {
+    "text": "Shown instead of the state.",
+    "note": "Label or help text of a button setting.",
+    "max": 49
+  },
+  "design-studio.button.second-line": {
+    "text": "Second line",
+    "note": "Label or help text of a button setting.",
+    "max": 40
+  },
+  "design-studio.button.second-line-help": {
+    "text": "A smaller line under the label.",
+    "note": "Label or help text of a button setting.",
+    "max": 56
+  },
+  "design-studio.button.second-text": {
+    "text": "Text of the second line",
+    "note": "Label or help text of a button setting.",
+    "max": 42
+  },
+  "design-studio.button.second-text-help": {
+    "text": "Leave empty to show the state.",
+    "note": "Label or help text of a button setting.",
+    "max": 54
+  },
+  "design-studio.button.setting-of-state": {
+    "text": "{state}: {setting}",
+    "note": "A setting of one state, in a list of settings that were not saved.",
+    "max": 80,
+    "vars": {
+      "setting": "the name of the setting",
+      "state": "the name of the state"
+    }
+  },
+  "design-studio.button.settings-for": {
+    "text": "Settings for: {state}",
+    "note": "Read by a screen reader after picking a state.",
+    "max": 60,
+    "vars": {
+      "state": "the name of the state"
+    }
+  },
+  "design-studio.button.show-for": {
+    "text": "Show the result for (s)",
+    "note": "Number field: seconds that done and failed stay visible.",
+    "max": 40
+  },
+  "design-studio.button.show-for-help": {
+    "text": "How long Done or Failed stays visible.",
+    "note": "Help below the time the result is visible.",
+    "max": 70
+  },
+  "design-studio.button.show-results": {
+    "text": "Show the result of a tap",
+    "note": "Switch for the states busy, done and failed.",
+    "max": 40
+  },
+  "design-studio.button.show-results-help": {
+    "text": "The button shows that it is busy, and then whether it worked.",
+    "note": "Help below the switch for the result of a tap.",
+    "max": 90
+  },
+  "design-studio.button.show-state": {
+    "text": "Show the state as text",
+    "note": "Switch: the button shows the state of its entity.",
+    "max": 40
+  },
+  "design-studio.button.size-help": {
+    "text": "A size such as 32px or 2em.",
+    "note": "Help under a size field.",
+    "max": 60
+  },
+  "design-studio.button.standard": {
+    "text": "Standard",
+    "note": "Choice that leaves a setting as the button has it.",
+    "max": 20
+  },
+  "design-studio.button.style": {
+    "text": "Style",
+    "note": "Choice of the basic style of the button.",
+    "max": 24
+  },
+  "design-studio.button.try-it-without-results": {
+    "text": "Busy, Done and Failed appear here once \"Show the result of a tap\" is on.",
+    "note": "Hint below the sample button while the results are off.",
+    "max": 110
+  },
+  "design-studio.button.vertical-alignment": {
+    "text": "Vertical alignment",
+    "note": "Vertical place of icon and text in the button.",
+    "max": 28
+  },
+  "design-studio.button.wait": {
+    "text": "Wait at most (s)",
+    "note": "Number field: seconds before a tap counts as failed.",
+    "max": 30
+  },
+  "design-studio.button.wait-help": {
+    "text": "Without a result by then, it counts as failed.",
+    "note": "Help below the longest wait.",
+    "max": 70
+  },
+  "design-studio.button.what-happens": {
+    "text": "What happens after a tap",
+    "note": "Choice of what the sample button gets as an answer.",
+    "max": 40
+  },
+  "design-studio.clock.12-hour": {
+    "text": "12-hour",
+    "note": "Time format option showing AM and PM.",
+    "max": 15
+  },
+  "design-studio.clock.24-hour": {
+    "text": "24-hour",
+    "note": "Time format option from 0 to 23 hours.",
+    "max": 15
+  },
+  "design-studio.clock.about-the-preview": {
+    "text": "The clock shows the time of your own device.",
+    "note": "Sentence under the preview.",
+    "max": 140
+  },
+  "design-studio.clock.above": {
+    "text": "Above the time",
+    "note": "Date place option.",
+    "max": 20
+  },
+  "design-studio.clock.analogue": {
+    "text": "Analogue",
+    "note": "Clock face option showing a dial with hands.",
+    "max": 16
+  },
+  "design-studio.clock.automatic": {
+    "text": "Automatic",
+    "note": "Option that follows the usual way of the time format.",
+    "max": 16
+  },
+  "design-studio.clock.below": {
+    "text": "Below the time",
+    "note": "Date place option.",
+    "max": 20
+  },
+  "design-studio.clock.clock-face": {
+    "text": "Clock face",
+    "note": "Dropdown choosing a digital time or a dial with hands.",
+    "max": 24
+  },
+  "design-studio.clock.date-format": {
+    "text": "Date format",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.clock.date-is-off": {
+    "text": "The date is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.clock.date-place": {
+    "text": "Place of the date",
+    "note": "Dropdown choosing where the date is shown next to the time.",
+    "max": 24
+  },
+  "design-studio.clock.digital": {
+    "text": "Digital",
+    "note": "Clock face option showing the time in figures.",
+    "max": 16
+  },
+  "design-studio.clock.end": {
+    "text": "After the time",
+    "note": "Date place option: on the side where reading ends.",
+    "max": 20
+  },
+  "design-studio.clock.face-is-analogue": {
+    "text": "The clock has a dial with hands.",
+    "note": "Reason why the digital time cannot be changed.",
+    "max": 60
+  },
+  "design-studio.clock.face-is-digital": {
+    "text": "The clock shows figures.",
+    "note": "Reason why a part of the dial cannot be changed.",
+    "max": 60
+  },
+  "design-studio.clock.follow-card": {
+    "text": "As the card says",
+    "note": "Time format option: the design does not set 12 or 24 hours.",
+    "max": 24
+  },
+  "design-studio.clock.hours": {
+    "text": "Every hour",
+    "note": "Option showing a mark or number at every hour.",
+    "max": 16
+  },
+  "design-studio.clock.leading-zero": {
+    "text": "Leading zero on the hour",
+    "note": "Dropdown choosing whether 9 o'clock is written as 09.",
+    "max": 32
+  },
+  "design-studio.clock.marks": {
+    "text": "Marks on the dial",
+    "note": "Dropdown choosing the tick marks around an analogue clock.",
+    "max": 24
+  },
+  "design-studio.clock.marks-are-off": {
+    "text": "The dial has no marks or numbers.",
+    "note": "Reason why the marks cannot be changed.",
+    "max": 60
+  },
+  "design-studio.clock.minutes": {
+    "text": "Every minute",
+    "note": "Option showing a mark at every minute.",
+    "max": 16
+  },
+  "design-studio.clock.name": {
+    "text": "Clock",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
+  "design-studio.clock.no": {
+    "text": "No",
+    "note": "Option that writes the hour without a zero in front.",
+    "max": 8
+  },
+  "design-studio.clock.none": {
+    "text": "None",
+    "note": "Option that leaves the marks or numbers off the dial.",
+    "max": 12
+  },
+  "design-studio.clock.numerals": {
+    "text": "Numbers on the dial",
+    "note": "Dropdown choosing the numbers around an analogue clock.",
+    "max": 24
+  },
+  "design-studio.clock.preset-aurora": {
+    "text": "Aurora",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-aurora-help": {
+    "text": "Slow colours behind the time",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-calendar": {
+    "text": "Calendar",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-calendar-help": {
+    "text": "The date stands out",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-classic-help": {
+    "text": "Time with a short date",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-dial": {
+    "text": "Dial",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 24
+  },
+  "design-studio.clock.preset-dial-help": {
+    "text": "Hands and a mark at every hour",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 48
+  },
+  "design-studio.clock.preset-large": {
+    "text": "Large",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-large-help": {
+    "text": "A tall thin time and no date",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-navy": {
+    "text": "Navy card",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-navy-help": {
+    "text": "White on a dark blue card",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-neon": {
+    "text": "Neon",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-neon-help": {
+    "text": "Glowing digits in a lit frame",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-seconds": {
+    "text": "Seconds",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.clock.preset-seconds-help": {
+    "text": "With seconds and the whole date",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.clock.preset-station": {
+    "text": "Station",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 24
+  },
+  "design-studio.clock.preset-station-help": {
+    "text": "Numbers, minute marks and a sweeping hand",
+    "note": "Name or description of a ready-made clock design in the list of presets.",
+    "max": 48
+  },
+  "design-studio.clock.quarters": {
+    "text": "Quarters",
+    "note": "Option showing marks or numbers at 12, 3, 6 and 9 only.",
+    "max": 16
+  },
+  "design-studio.clock.second-hand": {
+    "text": "Second hand",
+    "note": "Dropdown choosing how the second hand moves.",
+    "max": 24
+  },
+  "design-studio.clock.seconds-are-off": {
+    "text": "The second hand is switched off.",
+    "note": "Reason why the second hand cannot be changed.",
+    "max": 60
+  },
+  "design-studio.clock.show-date": {
+    "text": "Show date",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.clock.show-seconds": {
+    "text": "Show seconds",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.clock.smooth": {
+    "text": "Sweeps smoothly",
+    "note": "Second hand option: it moves without steps.",
+    "max": 20
+  },
+  "design-studio.clock.start": {
+    "text": "Before the time",
+    "note": "Date place option: on the side where reading starts.",
+    "max": 20
+  },
+  "design-studio.clock.tick": {
+    "text": "Ticks",
+    "note": "Second hand option: it jumps once a second.",
+    "max": 16
+  },
+  "design-studio.clock.time-and-date": {
+    "text": "Time and date",
+    "note": "Heading of the settings.",
+    "max": 40
+  },
+  "design-studio.clock.time-format": {
+    "text": "Time format",
+    "note": "Dropdown choosing 12 or 24 hours.",
+    "max": 20
+  },
+  "design-studio.clock.yes": {
+    "text": "Yes",
+    "note": "Option that writes the hour with two digits.",
+    "max": 8
+  },
+  "design-studio.common.design": {
+    "text": "Design",
+    "note": "Heading of the general design settings: background, border, shadow.",
+    "max": 24
+  },
+  "design-studio.common.design-setting": {
+    "text": "Design: {name}",
+    "note": "A general design setting that was left out of the saved design; {name} is its name in the configuration.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the setting in the configuration."
+    }
+  },
+  "design-studio.common.unavailable": {
+    "text": "Unavailable",
+    "note": "State of the made-up entity in the preview.",
+    "max": 24
+  },
+  "design-studio.drawing-field.bad-size": {
+    "text": "The width and height of the image must be between 1 and 4096 units.",
+    "note": "Refusal of an SVG file whose viewBox is too small or too large.",
+    "max": 110
+  },
+  "design-studio.drawing-field.bad-viewbox": {
+    "text": "This image has no size. Give it a viewBox, or a width and height, and try again.",
+    "note": "Refusal of an SVG file without a usable viewBox. viewBox is the name of an SVG attribute.",
+    "max": 140
+  },
+  "design-studio.drawing-field.choose-another": {
+    "text": "Choose another image",
+    "note": "Button that opens the saved images, to replace the present one.",
+    "max": 35
+  },
+  "design-studio.drawing-field.choose-image": {
+    "text": "Choose image",
+    "note": "Button that opens the images saved in Magic Card Utils.",
+    "max": 30
+  },
+  "design-studio.drawing-field.could-not-open-images": {
+    "text": "The saved images could not be opened.",
+    "note": "Error after the From Images button when the list of images fails.",
+    "max": 80
+  },
+  "design-studio.drawing-field.could-not-read": {
+    "text": "The image could not be read.",
+    "note": "Error when the chosen image cannot be read.",
+    "max": 55
+  },
+  "design-studio.drawing-field.empty": {
+    "text": "There is nothing to draw in this image.",
+    "note": "Refusal of an SVG file without any shape in it.",
+    "max": 55
+  },
+  "design-studio.drawing-field.fill": {
+    "text": "Fill drawing",
+    "note": "Heading of the group where the user adds an own drawing for the filled part of the slider.",
+    "max": 40
+  },
+  "design-studio.drawing-field.fill-help": {
+    "text": "The fill uses the same fit as the track.",
+    "note": "Hint in the Fill drawing group: Stretch or Repeat is set at the track and also applies to the fill.",
+    "max": 100
+  },
+  "design-studio.drawing-field.fit": {
+    "text": "Fit",
+    "note": "Label of the choice between Stretch and Repeat: how the drawing fills the track.",
+    "max": 25
+  },
+  "design-studio.drawing-field.handle": {
+    "text": "Handle drawing",
+    "note": "Heading of the group where the user adds an own drawing for the handle (the knob the user drags).",
+    "max": 40
+  },
+  "design-studio.drawing-field.height-px": {
+    "text": "Height (px)",
+    "note": "Number field: height of the drawn handle in pixels.",
+    "max": 20
+  },
+  "design-studio.drawing-field.keeps-its-own-colours": {
+    "text": "The drawing keeps its own colours.",
+    "note": "Hint under the Use slider colour switch while it is off.",
+    "max": 55
+  },
+  "design-studio.drawing-field.remove": {
+    "text": "Remove",
+    "note": "Button that takes the drawing away from this part of the slider.",
+    "max": 20
+  },
+  "design-studio.drawing-field.removed": {
+    "text": "Removed from the image: {list}",
+    "note": "Shown after a file was cleaned. {list} names SVG elements and attributes, separated by commas.",
+    "max": 50,
+    "vars": {
+      "list": "The names, separated by commas."
+    }
+  },
+  "design-studio.drawing-field.removed-and-more": {
+    "text": "Removed from the image: {list} and {more, plural, one {# more} other {# more}}",
+    "note": "Shown after a file was cleaned, when the list is long. {list} names SVG elements and attributes; {more} counts the ones not named.",
+    "max": 130,
+    "vars": {
+      "list": "The names, separated by commas.",
+      "more": "How many names were left out of the list."
+    }
+  },
+  "design-studio.drawing-field.repeat": {
+    "text": "Repeat",
+    "note": "Choice under Fit: the drawing keeps its shape and is repeated along the track.",
+    "max": 20
+  },
+  "design-studio.drawing-field.size-of-max": {
+    "text": "All drawings together: {size} of {max} KiB",
+    "note": "Shows how much of the allowed size the drawings of this slider use together. {size} and {max} are numbers.",
+    "max": 65,
+    "vars": {
+      "max": "The largest size allowed, a number of KiB.",
+      "size": "The size in use, a number of KiB."
+    }
+  },
+  "design-studio.drawing-field.stretch": {
+    "text": "Stretch",
+    "note": "Choice under Fit: one copy of the drawing is stretched over the whole track.",
+    "max": 20
+  },
+  "design-studio.drawing-field.text": {
+    "text": "This image has only text. Convert the text to paths and try again.",
+    "note": "Refusal of an SVG file with text in it. Paths are the outlines a drawing program can turn text into.",
+    "max": 100
+  },
+  "design-studio.drawing-field.the-drawing": {
+    "text": "The drawing as it is now",
+    "note": "Text alternative of the small picture that shows the drawing chosen for a slider part.",
+    "max": 45
+  },
+  "design-studio.drawing-field.the-shape-in-the-slider-colour": {
+    "text": "Only the shape of the drawing is used.",
+    "note": "Hint under the Use slider colour switch while it is on.",
+    "max": 65
+  },
+  "design-studio.drawing-field.too-large": {
+    "text": "This image is too large. All drawings of a slider together can be {max} KiB.",
+    "note": "Refusal of an image. {max} is a number.",
+    "max": 130,
+    "vars": {
+      "max": "The largest size allowed, a number of KiB."
+    }
+  },
+  "design-studio.drawing-field.too-large-together": {
+    "text": "With this image the slider would hold more than {max} KiB. Remove another drawing or choose a simpler image.",
+    "note": "Refusal of an SVG file that is fine by itself but not together with the drawings already in the slider. {max} is a number.",
+    "max": 170,
+    "vars": {
+      "max": "The largest size allowed, a number of KiB."
+    }
+  },
+  "design-studio.drawing-field.track": {
+    "text": "Track drawing",
+    "note": "Heading of the group where the user adds an own drawing for the track of the slider (the bar the handle moves along).",
+    "max": 35
+  },
+  "design-studio.drawing-field.unsafe": {
+    "text": "This image contains code that could be unsafe, so it was not added.",
+    "note": "Refusal of an SVG file that could not be made safe.",
+    "max": 100
+  },
+  "design-studio.drawing-field.unusable": {
+    "text": "This image cannot be used here.",
+    "note": "Refusal of a file that is no SVG or cannot be read as one.",
+    "max": 60
+  },
+  "design-studio.drawing-field.use-slider-colour": {
+    "text": "Use slider colour",
+    "note": "Switch. On: the drawing is painted in one colour, the colour of the slider. Off: it keeps its own colours.",
+    "max": 55
+  },
+  "design-studio.drawing-field.width-px": {
+    "text": "Width (px)",
+    "note": "Number field: width of the drawn handle in pixels.",
+    "max": 25
+  },
+  "design-studio.effects.add": {
+    "text": "Add effect",
+    "note": "Button that adds an animation effect to a part.",
+    "max": 30
+  },
+  "design-studio.effects.added": {
+    "text": "Effect added",
+    "note": "Read out after an effect was added.",
+    "max": 40
+  },
+  "design-studio.effects.backgrounds": {
+    "text": "Backgrounds",
+    "note": "Group of moving backgrounds.",
+    "max": 30
+  },
+  "design-studio.effects.effect": {
+    "text": "Effect {n}",
+    "note": "Heading of one effect of a part; n is its number.",
+    "max": 24,
+    "vars": {
+      "n": "Number of the effect."
+    }
+  },
+  "design-studio.effects.fill-effects": {
+    "text": "Fill effects",
+    "note": "Group of effects drawn inside a fill or arc.",
+    "max": 30
+  },
+  "design-studio.effects.full": {
+    "text": "This part takes no more effects. The most is {max}, with one movement.",
+    "note": "Shown when no effect can be added; max is the highest number.",
+    "max": 120,
+    "vars": {
+      "max": "Highest number of effects."
+    }
+  },
+  "design-studio.effects.glow": {
+    "text": "Glow",
+    "note": "Fill effect: a soft light that comes and goes.",
+    "max": 24
+  },
+  "design-studio.effects.movement": {
+    "text": "Movement",
+    "note": "Group of effects that move the part.",
+    "max": 30
+  },
+  "design-studio.effects.remove": {
+    "text": "Remove effect {n}",
+    "note": "Button that takes one effect away; n is its number.",
+    "max": 36,
+    "vars": {
+      "n": "Number of the effect."
+    }
+  },
+  "design-studio.effects.removed": {
+    "text": "Effect removed",
+    "note": "Read out after an effect was removed.",
+    "max": 40
+  },
+  "design-studio.effects.shine": {
+    "text": "Shine",
+    "note": "Fill effect: a band of light that passes.",
+    "max": 24
+  },
+  "design-studio.effects.speed": {
+    "text": "Speed (seconds per round)",
+    "note": "How long one round of an effect takes.",
+    "max": 40
+  },
+  "design-studio.effects.stripes": {
+    "text": "Stripes",
+    "note": "Fill effect: moving stripes.",
+    "max": 24
+  },
+  "design-studio.effects.title": {
+    "text": "Animations",
+    "note": "Heading of the animation settings of a part.",
+    "max": 30
+  },
+  "design-studio.effects.type": {
+    "text": "Type",
+    "note": "Label of the list to choose which effect it is.",
+    "max": 20
+  },
+  "design-studio.effects.value": {
+    "text": "Value",
+    "note": "The number that above and below compare with.",
+    "max": 20
+  },
+  "design-studio.effects.wave": {
+    "text": "Wave",
+    "note": "Fill effect: a moving wave.",
+    "max": 24
+  },
+  "design-studio.effects.when": {
+    "text": "When it plays",
+    "note": "Label of the choice of when an animation runs.",
+    "max": 30
+  },
+  "design-studio.effects.when-above": {
+    "text": "Above a value",
+    "note": "The animation runs above a number.",
+    "max": 40
+  },
+  "design-studio.effects.when-always": {
+    "text": "Always",
+    "note": "The animation runs all the time.",
+    "max": 40
+  },
+  "design-studio.effects.when-below": {
+    "text": "Below a value",
+    "note": "The animation runs below a number.",
+    "max": 40
+  },
+  "design-studio.effects.when-change": {
+    "text": "Briefly when the value changes",
+    "note": "The animation runs once after a change.",
+    "max": 48
+  },
+  "design-studio.effects.when-kept": {
+    "text": "As set in the card editor",
+    "note": "A condition made in the card editor that stays as it is.",
+    "max": 48
+  },
+  "design-studio.effects.when-on": {
+    "text": "When it is on",
+    "note": "The animation runs while the entity is on.",
+    "max": 40
+  },
+  "design-studio.forecast.about-the-preview": {
+    "text": "This forecast is made up. A part changes in all days at once.",
+    "note": "Sentence under the preview.",
+    "max": 140
+  },
+  "design-studio.forecast.animated-icons": {
+    "text": "Animated icons",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.forecast.condition": {
+    "text": "Condition",
+    "note": "Test value under the preview.",
+    "max": 30
+  },
+  "design-studio.forecast.count": {
+    "text": "Days or hours",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.forecast.daily": {
+    "text": "Daily",
+    "note": "Test value under the preview.",
+    "max": 20
+  },
+  "design-studio.forecast.day-names": {
+    "text": "Day names",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.forecast.hourly": {
+    "text": "Hourly",
+    "note": "Test value under the preview.",
+    "max": 20
+  },
+  "design-studio.forecast.item-gap": {
+    "text": "Space between days",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 30
+  },
+  "design-studio.forecast.kind": {
+    "text": "Kind of forecast",
+    "note": "Test value under the preview.",
+    "max": 30
+  },
+  "design-studio.forecast.layout": {
+    "text": "Layout",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.forecast.list": {
+    "text": "Under each other",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 24
+  },
+  "design-studio.forecast.long": {
+    "text": "Full",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.forecast.low-is-daily": {
+    "text": "The hourly forecast has no low temperature. Set the preview to daily to see it.",
+    "note": "Shown when a part cannot be seen because the preview shows hours.",
+    "max": 130
+  },
+  "design-studio.forecast.name": {
+    "text": "Forecast",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
+  "design-studio.forecast.narrow": {
+    "text": "One letter",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.forecast.night": {
+    "text": "Night",
+    "note": "Test value under the preview.",
+    "max": 30
+  },
+  "design-studio.forecast.preset-bold": {
+    "text": "Bold",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-bold-help": {
+    "text": "Large icons and temperatures",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-classic-help": {
+    "text": "Days with icon, temperatures and rain",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-days": {
+    "text": "Day list",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.forecast.preset-days-help": {
+    "text": "One day per row with temperature bars",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 73
+  },
+  "design-studio.forecast.preset-detailed": {
+    "text": "Detailed",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-detailed-help": {
+    "text": "With rain and wind",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-pills": {
+    "text": "Blue pills",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-pills-help": {
+    "text": "Each day a blue pill",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-rain": {
+    "text": "Rain",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-rain-help": {
+    "text": "How much rain, without temperatures",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-spread": {
+    "text": "Range",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.forecast.preset-spread-help": {
+    "text": "Days side by side with a warm temperature bar",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 73
+  },
+  "design-studio.forecast.preset-tiles": {
+    "text": "Tiles",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-tiles-help": {
+    "text": "Each day in a frame",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.preset-week": {
+    "text": "Week",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.forecast.preset-week-help": {
+    "text": "Seven days, temperatures only",
+    "note": "Name or description of a ready-made forecast design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.forecast.rain-is-off": {
+    "text": "Rain is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.forecast.range-is-daily": {
+    "text": "An hourly forecast has no temperature bar",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 60
+  },
+  "design-studio.forecast.range-is-off": {
+    "text": "The temperature bar is off",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 40
+  },
+  "design-studio.forecast.row": {
+    "text": "Side by side",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.forecast.short": {
+    "text": "Short",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.forecast.show-rain": {
+    "text": "Show rain",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.forecast.show-temperature": {
+    "text": "Show temperature",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.forecast.show-wind": {
+    "text": "Show wind",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.forecast.temp-bar": {
+    "text": "Temperature bar",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 24
+  },
+  "design-studio.forecast.temp-bar-help": {
+    "text": "Low to high, on one scale for all days shown.",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 70
+  },
+  "design-studio.forecast.temperature-is-off": {
+    "text": "The temperature is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.forecast.what-it-shows": {
+    "text": "What it shows",
+    "note": "Heading of the settings.",
+    "max": 40
+  },
+  "design-studio.forecast.wind-is-off": {
+    "text": "Wind is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.gauge.about-the-preview": {
+    "text": "This is a test gauge: drag the handles on the arc to change its colour ranges and thickness. A theme of your own can give other colours.",
+    "note": "Under the preview.",
+    "max": 240
+  },
+  "design-studio.gauge.add-range": {
+    "text": "Add range",
+    "note": "Button in the section Colour ranges.",
+    "max": 24
+  },
+  "design-studio.gauge.angles-help": {
+    "text": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+    "note": "Label or help text of a gauge setting.",
+    "max": 110
+  },
+  "design-studio.gauge.arc": {
+    "text": "Arc",
+    "note": "Section heading: shape, size and thickness of the arc.",
+    "max": 24
+  },
+  "design-studio.gauge.arc-thickness": {
+    "text": "Arc thickness",
+    "note": "Number field and handle on the preview.",
+    "max": 30
+  },
+  "design-studio.gauge.colour-of-range-n": {
+    "text": "Colour of range {n}",
+    "note": "Colour field.",
+    "max": 36,
+    "vars": {
+      "n": "The number of the range, counted from 1."
+    }
+  },
+  "design-studio.gauge.colour-ranges": {
+    "text": "Colour ranges",
+    "note": "Section heading.",
+    "max": 30
+  },
+  "design-studio.gauge.colour-ranges-help": {
+    "text": "Ranges run from 0 to 100% of the gauge, so they fit any minimum and maximum.",
+    "note": "Help in the section Colour ranges.",
+    "max": 140
+  },
+  "design-studio.gauge.delete-range-n": {
+    "text": "Delete range {n}",
+    "note": "Button in the section Colour ranges.",
+    "max": 30,
+    "vars": {
+      "n": "The number of the range, counted from 1."
+    }
+  },
+  "design-studio.gauge.dot": {
+    "text": "Dot",
+    "note": "Needle style: a dot on the arc.",
+    "max": 14
+  },
+  "design-studio.gauge.end-angle": {
+    "text": "End angle",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.end-of-colour-range": {
+    "text": "Boundary {n} of the colour ranges",
+    "note": "Handle on the preview, read by screen readers.",
+    "max": 50,
+    "vars": {
+      "n": "The number of the range, counted from 1."
+    }
+  },
+  "design-studio.gauge.ends": {
+    "text": "Ends",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.enlarged": {
+    "text": "Enlarged",
+    "note": "The preview is larger than on a card.",
+    "max": 16
+  },
+  "design-studio.gauge.flat": {
+    "text": "Flat",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.from-percent": {
+    "text": "From (%)",
+    "note": "Start of a colour range.",
+    "max": 20
+  },
+  "design-studio.gauge.full": {
+    "text": "Full circle",
+    "note": "A whole circle.",
+    "max": 18
+  },
+  "design-studio.gauge.gradient": {
+    "text": "Gradient",
+    "note": "The ranges blend into each other.",
+    "max": 18
+  },
+  "design-studio.gauge.half": {
+    "text": "Half",
+    "note": "Half a circle.",
+    "max": 16
+  },
+  "design-studio.gauge.line": {
+    "text": "Line",
+    "note": "Needle style.",
+    "max": 14
+  },
+  "design-studio.gauge.minor-ticks": {
+    "text": "Minor tick marks",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.name": {
+    "text": "Gauge",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
+  "design-studio.gauge.needle": {
+    "text": "Needle",
+    "note": "Section heading.",
+    "max": 20
+  },
+  "design-studio.gauge.needle-colour": {
+    "text": "Needle colour",
+    "note": "Colour field.",
+    "max": 30
+  },
+  "design-studio.gauge.needle-style": {
+    "text": "Needle style",
+    "note": "Choice of line, pointer or dot.",
+    "max": 24
+  },
+  "design-studio.gauge.one-colour": {
+    "text": "One colour",
+    "note": "The whole arc takes the colour of the range the value is in.",
+    "max": 18
+  },
+  "design-studio.gauge.pointer": {
+    "text": "Pointer",
+    "note": "Needle style: a tapered hand.",
+    "max": 14
+  },
+  "design-studio.gauge.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 18
+  },
+  "design-studio.gauge.preset-classic-help": {
+    "text": "Half circle with a needle",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 60
+  },
+  "design-studio.gauge.preset-cold-to-warm": {
+    "text": "Cold to warm",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 18
+  },
+  "design-studio.gauge.preset-cold-to-warm-help": {
+    "text": "Blue to red, blended",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 60
+  },
+  "design-studio.gauge.preset-dial": {
+    "text": "Dial",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 18
+  },
+  "design-studio.gauge.preset-dial-help": {
+    "text": "Thin arc with a dot and tick marks",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 60
+  },
+  "design-studio.gauge.preset-quarter": {
+    "text": "Quarter arc",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.preset-quarter-help": {
+    "text": "A quarter circle in three colours",
+    "note": "Label or help text of a gauge setting.",
+    "max": 60
+  },
+  "design-studio.gauge.preset-ring": {
+    "text": "Ring",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 18
+  },
+  "design-studio.gauge.preset-ring-help": {
+    "text": "Full circle with a large value",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 60
+  },
+  "design-studio.gauge.preset-speedometer": {
+    "text": "Speedometer",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.preset-speedometer-help": {
+    "text": "A wide dial with fine marks",
+    "note": "Label or help text of a gauge setting.",
+    "max": 49
+  },
+  "design-studio.gauge.preset-traffic-light": {
+    "text": "Traffic light",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 18
+  },
+  "design-studio.gauge.preset-traffic-light-help": {
+    "text": "Green, orange and red along the arc",
+    "note": "Name or description of a ready-made gauge in the list of presets.",
+    "max": 60
+  },
+  "design-studio.gauge.range-gap": {
+    "text": "Gap between ranges",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.range-n": {
+    "text": "Range {n}",
+    "note": "Heading of one colour range.",
+    "max": 20,
+    "vars": {
+      "n": "The number of the range, counted from 1."
+    }
+  },
+  "design-studio.gauge.real-size": {
+    "text": "Real size",
+    "note": "The preview is as large as on a card.",
+    "max": 16
+  },
+  "design-studio.gauge.round": {
+    "text": "Round",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.segments": {
+    "text": "Segments",
+    "note": "Every range shows along the arc.",
+    "max": 18
+  },
+  "design-studio.gauge.shape": {
+    "text": "Shape",
+    "note": "Choice of half, three-quarter or full circle.",
+    "max": 24
+  },
+  "design-studio.gauge.show-as": {
+    "text": "Show as",
+    "note": "How the colour ranges show on the arc.",
+    "max": 24
+  },
+  "design-studio.gauge.show-min-and-max": {
+    "text": "Show minimum and maximum",
+    "note": "Switch: the numbers at the ends of the arc.",
+    "max": 40
+  },
+  "design-studio.gauge.show-name": {
+    "text": "Show name",
+    "note": "Switch that shows or hides this part of the gauge.",
+    "max": 30
+  },
+  "design-studio.gauge.show-needle": {
+    "text": "Show needle",
+    "note": "Switch that shows or hides this part of the gauge.",
+    "max": 30
+  },
+  "design-studio.gauge.show-unit": {
+    "text": "Show unit",
+    "note": "Switch: the unit of the value, such as %.",
+    "max": 30
+  },
+  "design-studio.gauge.size-of-the-preview": {
+    "text": "Size of the preview",
+    "note": "Name of the choice between enlarged and real size.",
+    "max": 40
+  },
+  "design-studio.gauge.size-px": {
+    "text": "Size (px)",
+    "note": "Width of the gauge in pixels.",
+    "max": 24
+  },
+  "design-studio.gauge.start-angle": {
+    "text": "Start angle",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.test-value": {
+    "text": "Test value",
+    "note": "Name of the made-up sensor and label of the slider that sets it.",
+    "max": 30
+  },
+  "design-studio.gauge.three-quarter": {
+    "text": "Three-quarter",
+    "note": "Three quarters of a circle.",
+    "max": 18
+  },
+  "design-studio.gauge.tick-marks": {
+    "text": "Tick marks",
+    "note": "Number of equal steps marked along the arc.",
+    "max": 30
+  },
+  "design-studio.gauge.tick-marks-help": {
+    "text": "The number of equal steps along the arc. 0 shows none.",
+    "note": "Help under Tick marks.",
+    "max": 90
+  },
+  "design-studio.gauge.to-percent": {
+    "text": "To (%)",
+    "note": "End of a colour range.",
+    "max": 20
+  },
+  "design-studio.gauge.track-colour": {
+    "text": "Track colour",
+    "note": "Colour of the empty part of the arc.",
+    "max": 30
+  },
+  "design-studio.gauge.value-above": {
+    "text": "Above",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-and-text": {
+    "text": "Value and text",
+    "note": "Section heading.",
+    "max": 30
+  },
+  "design-studio.gauge.value-below": {
+    "text": "Below",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-center": {
+    "text": "Centre",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-default": {
+    "text": "By shape",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-hidden": {
+    "text": "Hidden",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-in-range-colour": {
+    "text": "Value in range colour",
+    "note": "Switch: the number takes the colour of its range.",
+    "max": 40
+  },
+  "design-studio.gauge.value-is-hidden": {
+    "text": "The value is hidden.",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-position": {
+    "text": "Value position",
+    "note": "Label or help text of a gauge setting.",
+    "max": 40
+  },
+  "design-studio.gauge.value-size": {
+    "text": "Value size",
+    "note": "Text size of the value, where the gauge is 100 wide.",
+    "max": 24
+  },
+  "design-studio.graphs.about-the-preview": {
+    "text": "The history shown is made up.",
+    "note": "Sentence in the design studio.",
+    "max": 90
+  },
+  "design-studio.graphs.colour-ranges": {
+    "text": "Colour ranges",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 21
+  },
+  "design-studio.graphs.curve": {
+    "text": "Line shape",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.dashed": {
+    "text": "Dashed",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.dotted": {
+    "text": "Dotted",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.drawing": {
+    "text": "Graph",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.fill": {
+    "text": "Fill under the line",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.fill-colour": {
+    "text": "Fill colour",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.fill-is-off": {
+    "text": "The fill is off.",
+    "note": "Sentence in the design studio.",
+    "max": 80
+  },
+  "design-studio.graphs.grid-lines": {
+    "text": "Grid lines",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.labels-are-off": {
+    "text": "The labels are off.",
+    "note": "Sentence in the design studio.",
+    "max": 80
+  },
+  "design-studio.graphs.line-colour": {
+    "text": "Line colour",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.line-style": {
+    "text": "Line style",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.line-width": {
+    "text": "Line width (px)",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.lower-bound": {
+    "text": "Lowest of the scale",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 34
+  },
+  "design-studio.graphs.name": {
+    "text": "Graph",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
+  "design-studio.graphs.no-history": {
+    "text": "No history",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.points-are-off": {
+    "text": "The points are off.",
+    "note": "Sentence in the design studio.",
+    "max": 80
+  },
+  "design-studio.graphs.preset-bold": {
+    "text": "Bold",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-bold-help": {
+    "text": "A thick line with a soft shadow",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-classic-help": {
+    "text": "A line with a light fill",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-dots": {
+    "text": "Dots",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-dots-help": {
+    "text": "A line with a point per reading",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-line-only": {
+    "text": "Line only",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-line-only-help": {
+    "text": "A thin line, no labels",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-neon": {
+    "text": "Neon",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-neon-help": {
+    "text": "A glowing line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-smooth": {
+    "text": "Smooth",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.graphs.preset-smooth-help": {
+    "text": "A curved line with a dot at the last value",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 72
+  },
+  "design-studio.graphs.preset-soft-area": {
+    "text": "Soft area",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.graphs.preset-soft-area-help": {
+    "text": "A stronger fill and a large value",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.graphs.preset-steps": {
+    "text": "Steps",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.graphs.preset-steps-help": {
+    "text": "A stepped line with grid lines and marks",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 73
+  },
+  "design-studio.graphs.show-extremes": {
+    "text": "Mark lowest and highest",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 38
+  },
+  "design-studio.graphs.show-labels": {
+    "text": "Show name and value",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.show-last": {
+    "text": "Dot at the last value",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 37
+  },
+  "design-studio.graphs.show-points": {
+    "text": "Show points",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.smooth": {
+    "text": "Smooth",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.solid": {
+    "text": "Solid",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.step": {
+    "text": "Steps",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.straight": {
+    "text": "Straight",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.test-sensor": {
+    "text": "Test sensor",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.test-value": {
+    "text": "Test value",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.graphs.upper-bound": {
+    "text": "Highest of the scale",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 34
+  },
+  "design-studio.light.about-the-preview": {
+    "text": "A made-up light that supports every control.",
+    "note": "Text about a light in the Design studio.",
+    "max": 79
+  },
+  "design-studio.light.automatic": {
+    "text": "Brightness or state",
+    "note": "Text about a light in the Design studio.",
+    "max": 34
+  },
+  "design-studio.light.brightness-is-off": {
+    "text": "The brightness slider is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 52
+  },
+  "design-studio.light.circle": {
+    "text": "Circle",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.collapse-off": {
+    "text": "Hide controls while off",
+    "note": "Text about a light in the Design studio.",
+    "max": 41
+  },
+  "design-studio.light.colour-control": {
+    "text": "Colour control",
+    "note": "Text about a light in the Design studio.",
+    "max": 25
+  },
+  "design-studio.light.colour-is-off": {
+    "text": "The colour control is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 46
+  },
+  "design-studio.light.compact": {
+    "text": "Compact",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.compact-is-on": {
+    "text": "A compact light has no second text.",
+    "note": "Text about a light in the Design studio.",
+    "max": 63
+  },
+  "design-studio.light.controls": {
+    "text": "Controls",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.effect-is-off": {
+    "text": "The effect list is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 41
+  },
+  "design-studio.light.extras": {
+    "text": "Light extras",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.figures-are-off": {
+    "text": "The figures are hidden.",
+    "note": "Text about a light in the Design studio.",
+    "max": 41
+  },
+  "design-studio.light.first-text": {
+    "text": "First text",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.first-text-is-off": {
+    "text": "The first text is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 39
+  },
+  "design-studio.light.horizontal": {
+    "text": "Horizontal",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.hue": {
+    "text": "Hue slider",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.hue-saturation": {
+    "text": "Hue and saturation",
+    "note": "Text about a light in the Design studio.",
+    "max": 32
+  },
+  "design-studio.light.icon-shape": {
+    "text": "Shape behind the icon",
+    "note": "Text about a light in the Design studio.",
+    "max": 37
+  },
+  "design-studio.light.inline": {
+    "text": "Brightness beside the name",
+    "note": "Text about a light in the Design studio.",
+    "max": 46
+  },
+  "design-studio.light.layout": {
+    "text": "Layout",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.light-colour": {
+    "text": "Use the colour of the light",
+    "note": "Text about a light in the Design studio.",
+    "max": 48
+  },
+  "design-studio.light.name": {
+    "text": "Light",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.none": {
+    "text": "None",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.on": {
+    "text": "Light is on",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.picker": {
+    "text": "Colour picker",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.power": {
+    "text": "On/off button",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.preset-classic": {
+    "text": "Classic",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-classic-help": {
+    "text": "Name, state and sliders in rows.",
+    "note": "Text about a light in the Design studio.",
+    "max": 57
+  },
+  "design-studio.light.preset-glow": {
+    "text": "Glow",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-glow-help": {
+    "text": "A glowing icon and brightness bar.",
+    "note": "Text about a light in the Design studio.",
+    "max": 61
+  },
+  "design-studio.light.preset-minimal": {
+    "text": "Minimal",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-minimal-help": {
+    "text": "One line with a thin slider.",
+    "note": "Text about a light in the Design studio.",
+    "max": 50
+  },
+  "design-studio.light.preset-swatches": {
+    "text": "Colour swatches",
+    "note": "Name of a starting design of a light.",
+    "max": 27
+  },
+  "design-studio.light.preset-swatches-help": {
+    "text": "Buttons for fixed colours and a hue slider.",
+    "note": "Text about a light in the Design studio.",
+    "max": 77
+  },
+  "design-studio.light.preset-tabs": {
+    "text": "Tabs",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-tabs-help": {
+    "text": "All controls, one at a time.",
+    "note": "Text about a light in the Design studio.",
+    "max": 50
+  },
+  "design-studio.light.preset-tall": {
+    "text": "Tall slider",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-tall-help": {
+    "text": "A large brightness bar with an on/off button.",
+    "note": "Text about a light in the Design studio.",
+    "max": 81
+  },
+  "design-studio.light.preset-tile": {
+    "text": "Tile",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-tile-help": {
+    "text": "A round icon above a filled slider.",
+    "note": "Text about a light in the Design studio.",
+    "max": 63
+  },
+  "design-studio.light.preset-vertical": {
+    "text": "Vertical",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-vertical-help": {
+    "text": "The icon above the name.",
+    "note": "Text about a light in the Design studio.",
+    "max": 43
+  },
+  "design-studio.light.remove-swatches": {
+    "text": "Remove the colour buttons",
+    "note": "Text about a light in the Design studio.",
+    "max": 45
+  },
+  "design-studio.light.rounded": {
+    "text": "Rounded square",
+    "note": "Text about a light in the Design studio.",
+    "max": 25
+  },
+  "design-studio.light.rows": {
+    "text": "In rows",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.sample-name": {
+    "text": "Living room lamp",
+    "note": "Text about a light in the Design studio.",
+    "max": 28
+  },
+  "design-studio.light.saturation": {
+    "text": "Saturation slider",
+    "note": "Text about a light in the Design studio.",
+    "max": 30
+  },
+  "design-studio.light.second-text": {
+    "text": "Second text",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.second-text-is-off": {
+    "text": "The second text is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 41
+  },
+  "design-studio.light.show-brightness": {
+    "text": "Brightness",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.show-colour": {
+    "text": "Colour",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.show-effect": {
+    "text": "Effects",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.show-figures": {
+    "text": "Show figures",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.show-icons": {
+    "text": "Show small icons",
+    "note": "Text about a light in the Design studio.",
+    "max": 28
+  },
+  "design-studio.light.show-temperature": {
+    "text": "Colour temperature",
+    "note": "Text about a light in the Design studio.",
+    "max": 32
+  },
+  "design-studio.light.slider-height": {
+    "text": "Slider height (px)",
+    "note": "Text about a light in the Design studio.",
+    "max": 32
+  },
+  "design-studio.light.slider-style": {
+    "text": "Slider style",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.square": {
+    "text": "Square",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.swatches": {
+    "text": "Colour buttons",
+    "note": "Text about a light in the Design studio.",
+    "max": 25
+  },
+  "design-studio.light.swatches-help": {
+    "text": "Up to 8 colours such as #ff8800 or kelvin numbers such as 2700.",
+    "note": "Text about a light in the Design studio.",
+    "max": 113
+  },
+  "design-studio.light.tabs": {
+    "text": "One at a time",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.temperature-is-off": {
+    "text": "The colour temperature slider is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 66
+  },
+  "design-studio.light.temperature-track": {
+    "text": "Warm to cool track",
+    "note": "Text about a light in the Design studio.",
+    "max": 32
+  },
+  "design-studio.light.text-brightness": {
+    "text": "Brightness",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.text-last-changed": {
+    "text": "Last changed",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.text-last-updated": {
+    "text": "Last updated",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.text-name": {
+    "text": "Name",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.text-state": {
+    "text": "State",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.thick": {
+    "text": "Filled bar",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.thin": {
+    "text": "With handle",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.vertical": {
+    "text": "Vertical (icon above)",
+    "note": "Text about a light in the Design studio.",
+    "max": 37
+  },
+  "design-studio.light.what-it-shows": {
+    "text": "What it shows",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.look.add-gradient": {
+    "text": "Add gradient",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.add-rule": {
+    "text": "Add rule",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.add-shadow": {
+    "text": "Add shadow",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.add-stop": {
+    "text": "Add colour",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.angle": {
+    "text": "Angle (degrees)",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.between-wrong": {
+    "text": "The first value is higher than the second, so this rule never applies.",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 112
+  },
+  "design-studio.look.blur": {
+    "text": "Blur",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.border-style": {
+    "text": "Border style",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.borders": {
+    "text": "Border per side",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.bottom": {
+    "text": "Bottom",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.brightness": {
+    "text": "Brightness",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.conic": {
+    "text": "Conic",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.corner-bottom-left": {
+    "text": "Bottom left",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.corner-bottom-right": {
+    "text": "Bottom right",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.corner-top-left": {
+    "text": "Top left",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.corner-top-right": {
+    "text": "Top right",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.dashed": {
+    "text": "Dashed",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.delete-shadow": {
+    "text": "Delete shadow {n}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list"
+    }
+  },
+  "design-studio.look.delete-stop": {
+    "text": "Delete colour {n}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list"
+    }
+  },
+  "design-studio.look.dotted": {
+    "text": "Dotted",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.double": {
+    "text": "Double",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.each-corner": {
+    "text": "Set each corner",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.from": {
+    "text": "From",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.gradient": {
+    "text": "Gradient",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.gradient-type": {
+    "text": "Gradient type",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-border": {
+    "text": "Border and corners",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-colour": {
+    "text": "Colour",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-effects": {
+    "text": "Shadow and effects",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-looks": {
+    "text": "Looks per state",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-place": {
+    "text": "Size and place",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-text": {
+    "text": "Text",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.hidden": {
+    "text": "Hidden in this state",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 32
+  },
+  "design-studio.look.hue": {
+    "text": "Hue shift (degrees)",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 31
+  },
+  "design-studio.look.inset": {
+    "text": "Inside the part",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.left": {
+    "text": "Left",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.linear": {
+    "text": "Linear",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.looks-help": {
+    "text": "Change the look in a certain state. Where several rules fit, a later one wins.",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 125
+  },
+  "design-studio.look.outline-colour": {
+    "text": "Text outline colour",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 31
+  },
+  "design-studio.look.outline-width": {
+    "text": "Text outline width",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.position": {
+    "text": "Place (%)",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.radial": {
+    "text": "Radial",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.remove-gradient": {
+    "text": "Remove gradient",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.right": {
+    "text": "Right",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.rule-above": {
+    "text": "Above {value}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "value": "the value of the rule"
+    }
+  },
+  "design-studio.look.rule-added": {
+    "text": "Rule added",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.rule-below": {
+    "text": "Below {value}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "value": "the value of the rule"
+    }
+  },
+  "design-studio.look.rule-between": {
+    "text": "From {value} to {to}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 32,
+    "vars": {
+      "to": "the second value of the rule",
+      "value": "the value of the rule"
+    }
+  },
+  "design-studio.look.rule-deleted": {
+    "text": "Rule deleted",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.rule-look": {
+    "text": "Look for rule {n}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list"
+    }
+  },
+  "design-studio.look.rule-n": {
+    "text": "{n}. {name}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list",
+      "name": "the name of the part, layer or rule"
+    }
+  },
+  "design-studio.look.rule-state": {
+    "text": "State is {states}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "states": "the states of the rule"
+    }
+  },
+  "design-studio.look.same-as-all": {
+    "text": "Same as all sides",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.saturate": {
+    "text": "Colour strength",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.shadow-n": {
+    "text": "Shadow {n}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list"
+    }
+  },
+  "design-studio.look.shadows": {
+    "text": "Shadows",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.skew-x": {
+    "text": "Slant sideways (degrees)",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 39
+  },
+  "design-studio.look.skew-y": {
+    "text": "Slant up and down (degrees)",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 44
+  },
+  "design-studio.look.solid": {
+    "text": "Solid",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.spread": {
+    "text": "Spread",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.stop": {
+    "text": "Colour {n}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list"
+    }
+  },
+  "design-studio.look.to": {
+    "text": "To",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.top": {
+    "text": "Top",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when": {
+    "text": "When",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-above": {
+    "text": "Above a value",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-below": {
+    "text": "Below a value",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-between": {
+    "text": "Between two values",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-off": {
+    "text": "Off",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-on": {
+    "text": "On",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-state": {
+    "text": "One of these states",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 31
+  },
+  "design-studio.menu.actions": {
+    "text": "Actions",
+    "note": "Name of the right-click menu on empty ground.",
+    "max": 40
+  },
+  "design-studio.menu.actions-for": {
+    "text": "Actions for {name}",
+    "note": "Name of the right-click menu of a part or layer.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.all-shown": {
+    "text": "All settings are shown",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.already-there": {
+    "text": "It is already there",
+    "note": "Why the order entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.back": {
+    "text": "Send to back",
+    "note": "Menu entry: puts the layer behind all others.",
+    "max": 40
+  },
+  "design-studio.menu.backward": {
+    "text": "Send backward",
+    "note": "Menu entry: puts the layer one place back.",
+    "max": 40
+  },
+  "design-studio.menu.cannot-hide": {
+    "text": "This part cannot be hidden",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.copy": {
+    "text": "Copy",
+    "note": "Menu entry: copy a layer.",
+    "max": 30
+  },
+  "design-studio.menu.copy-style": {
+    "text": "Copy style",
+    "note": "Menu entry: copy colours, font and frame.",
+    "max": 40
+  },
+  "design-studio.menu.delete": {
+    "text": "Delete",
+    "note": "Menu entry: removes the layer.",
+    "max": 30
+  },
+  "design-studio.menu.duplicate": {
+    "text": "Duplicate",
+    "note": "Menu entry: adds a copy of the layer.",
+    "max": 30
+  },
+  "design-studio.menu.forward": {
+    "text": "Bring forward",
+    "note": "Menu entry: puts the layer one place forward.",
+    "max": 40
+  },
+  "design-studio.menu.front": {
+    "text": "Bring to front",
+    "note": "Menu entry: puts the layer in front of all others.",
+    "max": 40
+  },
+  "design-studio.menu.hidden": {
+    "text": "{name} is hidden",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.hide": {
+    "text": "Hide",
+    "note": "Menu entry: hides the part or layer.",
+    "max": 30
+  },
+  "design-studio.menu.layer-copied": {
+    "text": "{name} copied",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.layer-unusable": {
+    "text": "The copied layer cannot be used",
+    "note": "Why pasting is refused.",
+    "max": 70
+  },
+  "design-studio.menu.lock": {
+    "text": "Lock",
+    "note": "Menu entry: the layer cannot be dragged.",
+    "max": 30
+  },
+  "design-studio.menu.locked": {
+    "text": "{name} is locked",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.no-layer-copied": {
+    "text": "No layer has been copied",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.no-style-copied": {
+    "text": "No style has been copied",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.no-style-set": {
+    "text": "No style of its own to copy",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.nothing-to-redo": {
+    "text": "There is nothing to redo",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.nothing-to-reset": {
+    "text": "Nothing has been changed",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.nothing-to-undo": {
+    "text": "There is nothing to undo",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.order": {
+    "text": "Order",
+    "note": "Menu entry that opens the choices for front and back.",
+    "max": 30
+  },
+  "design-studio.menu.order-changed": {
+    "text": "{name} moved",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.paste": {
+    "text": "Paste layer",
+    "note": "Menu entry: adds the copied layer.",
+    "max": 40
+  },
+  "design-studio.menu.paste-style": {
+    "text": "Paste style",
+    "note": "Menu entry: puts the copied style on this part or layer.",
+    "max": 40
+  },
+  "design-studio.menu.rename": {
+    "text": "Rename",
+    "note": "Menu entry: goes to the name field of the layer.",
+    "max": 30
+  },
+  "design-studio.menu.reset": {
+    "text": "Reset",
+    "note": "Menu entry: back to the standard look and place.",
+    "max": 30
+  },
+  "design-studio.menu.show": {
+    "text": "Show",
+    "note": "Menu entry: shows a hidden part or layer.",
+    "max": 30
+  },
+  "design-studio.menu.shown": {
+    "text": "{name} is shown",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.style-copied": {
+    "text": "Style of {name} copied",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.style-does-not-fit": {
+    "text": "Nothing of the copied style fits here",
+    "note": "Why the menu entry cannot be used.",
+    "max": 60
+  },
+  "design-studio.menu.style-pasted": {
+    "text": "Style pasted on {name}",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.unlock": {
+    "text": "Unlock",
+    "note": "Menu entry: the layer can be dragged again.",
+    "max": 30
+  },
+  "design-studio.menu.unlocked": {
+    "text": "{name} is unlocked",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.menu.was-reset": {
+    "text": "{name} is reset",
+    "note": "Read out by a screen reader.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.add-icon": {
+    "text": "Add icon",
+    "note": "Button that adds an own icon layer.",
+    "max": 24
+  },
+  "design-studio.parts.add-image": {
+    "text": "Add image",
+    "note": "Button that opens the images of the library and adds the chosen one as a layer.",
+    "max": 24
+  },
+  "design-studio.parts.add-text": {
+    "text": "Add text",
+    "note": "Button that adds an own text layer.",
+    "max": 24
+  },
+  "design-studio.parts.added": {
+    "text": "{name} added",
+    "note": "Read out after a layer is added.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.all-settings": {
+    "text": "All settings",
+    "note": "Button back from the settings of one part to all settings.",
+    "max": 30
+  },
+  "design-studio.parts.animate-blink": {
+    "text": "Blink",
+    "note": "Choice of animation of a layer.",
+    "max": 20
+  },
+  "design-studio.parts.animate-float": {
+    "text": "Float",
+    "note": "Choice of animation of a layer.",
+    "max": 20
+  },
+  "design-studio.parts.animate-none": {
+    "text": "None",
+    "note": "Choice of animation of a layer: it does not move.",
+    "max": 20
+  },
+  "design-studio.parts.animate-pulse": {
+    "text": "Pulse",
+    "note": "Choice of animation of a layer.",
+    "max": 20
+  },
+  "design-studio.parts.animate-spin": {
+    "text": "Spin",
+    "note": "Choice of animation of a layer.",
+    "max": 20
+  },
+  "design-studio.parts.animation": {
+    "text": "Animation",
+    "note": "Label of the animation of a layer.",
+    "max": 30
+  },
+  "design-studio.parts.background": {
+    "text": "Background",
+    "note": "Label of the background colour of a part.",
+    "max": 30
+  },
+  "design-studio.parts.behind": {
+    "text": "Behind the control",
+    "note": "Heading of the layers drawn under the control.",
+    "max": 40
+  },
+  "design-studio.parts.behind-control": {
+    "text": "Draw behind the control",
+    "note": "Switch of a layer.",
+    "max": 40
+  },
+  "design-studio.parts.border-colour": {
+    "text": "Border colour",
+    "note": "Label of a colour.",
+    "max": 30
+  },
+  "design-studio.parts.border-width": {
+    "text": "Border width",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.colour": {
+    "text": "Colour",
+    "note": "Label of a colour.",
+    "max": 30
+  },
+  "design-studio.parts.control": {
+    "text": "The control",
+    "note": "Heading of the parts that the module itself draws.",
+    "max": 30
+  },
+  "design-studio.parts.copied": {
+    "text": "{name} copied",
+    "note": "Read out after a layer is copied.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.copy": {
+    "text": "Copy {name}",
+    "note": "Label of an icon button.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.delete": {
+    "text": "Delete {name}",
+    "note": "Label of an icon button.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.deleted": {
+    "text": "{name} deleted",
+    "note": "Read out after a layer is deleted.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.down": {
+    "text": "Move {name} down",
+    "note": "Label of an icon button: towards the back.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.drawing-too-large": {
+    "text": "This image is too large for a layer. One image can be {max} KiB.",
+    "note": "Refusal of an SVG. {max} is a number.",
+    "max": 100,
+    "vars": {
+      "max": "A number."
+    }
+  },
+  "design-studio.parts.drawings-too-large": {
+    "text": "The images of the layers together can be {max} KiB.",
+    "note": "Refusal of an SVG. {max} is a number.",
+    "max": 100,
+    "vars": {
+      "max": "A number."
+    }
+  },
+  "design-studio.parts.duration": {
+    "text": "Duration (seconds)",
+    "note": "Label of the time of one round of an animation.",
+    "max": 30
+  },
+  "design-studio.parts.edit": {
+    "text": "Edit",
+    "note": "Choice: the pointer selects and drags parts in the preview.",
+    "max": 20
+  },
+  "design-studio.parts.font": {
+    "text": "Font",
+    "note": "Label of the font.",
+    "max": 30
+  },
+  "design-studio.parts.font-size": {
+    "text": "Text size",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.font-weight": {
+    "text": "Weight",
+    "note": "Label of the weight of the text.",
+    "max": 30
+  },
+  "design-studio.parts.height": {
+    "text": "Height",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.hide": {
+    "text": "Hide {name}",
+    "note": "Label of a switch button with an eye.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.icon": {
+    "text": "Icon",
+    "note": "Label of the icon of a layer.",
+    "max": 30
+  },
+  "design-studio.parts.icon-is-off": {
+    "text": "The icon is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.layer-name": {
+    "text": "Name",
+    "note": "Label of the name of a layer.",
+    "max": 30
+  },
+  "design-studio.parts.layers-full": {
+    "text": "A design can have {max} own layers.",
+    "note": "Shown when no layer can be added. {max} is a number.",
+    "max": 80,
+    "vars": {
+      "max": "A number."
+    }
+  },
+  "design-studio.parts.letter-spacing": {
+    "text": "Letter spacing",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.limits-are-off": {
+    "text": "The limits are switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.lock": {
+    "text": "Lock {name}",
+    "note": "Label of a switch button with a lock.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.move-x": {
+    "text": "Move across",
+    "note": "Label of a number: how far a part is moved sideways.",
+    "max": 30
+  },
+  "design-studio.parts.move-y": {
+    "text": "Move down",
+    "note": "Label of a number: how far a part is moved downwards.",
+    "max": 30
+  },
+  "design-studio.parts.moved-behind": {
+    "text": "{name} is now behind the control",
+    "note": "Read out after a layer is moved.",
+    "max": 80,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.moved-down": {
+    "text": "{name} moved down",
+    "note": "Read out after a layer is moved.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.moved-up": {
+    "text": "{name} moved up",
+    "note": "Read out after a layer is moved.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.name-is-off": {
+    "text": "The name is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.needle-is-off": {
+    "text": "The needle is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.no-handle": {
+    "text": "This look has no handle.",
+    "note": "Why a part of a slider is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.no-limits-on-full": {
+    "text": "A full circle has no limits.",
+    "note": "Why a part of a gauge is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.no-ranges": {
+    "text": "There are no coloured ranges yet.",
+    "note": "Why a part of a gauge is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.no-text-in-icon-only": {
+    "text": "The icon-only style has no text.",
+    "note": "Why a part of a button is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.no-ticks": {
+    "text": "There are no ticks yet.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.numbered": {
+    "text": "{name} {n}",
+    "note": "Name of one of several layers of the same kind.",
+    "max": 40,
+    "vars": {
+      "n": "A number that tells layers of one kind apart.",
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.opacity": {
+    "text": "Opacity (0 to 1)",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.over-control": {
+    "text": "Over the control",
+    "note": "Heading of the layers drawn over the control.",
+    "max": 40
+  },
+  "design-studio.parts.own-layers": {
+    "text": "Own layers",
+    "note": "The layers a person added.",
+    "max": 30
+  },
+  "design-studio.parts.padding": {
+    "text": "Padding",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.parts-and-layers": {
+    "text": "Parts and layers",
+    "note": "Heading of the list.",
+    "max": 30
+  },
+  "design-studio.parts.place-x": {
+    "text": "Position across",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.place-y": {
+    "text": "Position down",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.pointer-on-preview": {
+    "text": "What the pointer does in the preview",
+    "note": "Label of the choice between editing and trying.",
+    "max": 60
+  },
+  "design-studio.parts.radius": {
+    "text": "Corner radius",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.rename": {
+    "text": "Rename {name}",
+    "note": "Label of an icon button.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.reset-part": {
+    "text": "Reset {name}",
+    "note": "Label of an icon button.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.reset-setting": {
+    "text": "Reset {name}",
+    "note": "Label of a reset button of one setting.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.sample-text": {
+    "text": "Text",
+    "note": "The words of a new text layer.",
+    "max": 20
+  },
+  "design-studio.parts.settings-of": {
+    "text": "Settings of {name}",
+    "note": "Name of the region with the settings of one part or layer.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.shadow": {
+    "text": "Shadow",
+    "note": "Label of a choice.",
+    "max": 30
+  },
+  "design-studio.parts.shadow-glow": {
+    "text": "Glow",
+    "note": "Choice of shadow.",
+    "max": 20
+  },
+  "design-studio.parts.shadow-none": {
+    "text": "No shadow",
+    "note": "Choice of shadow.",
+    "max": 20
+  },
+  "design-studio.parts.shadow-soft": {
+    "text": "Soft",
+    "note": "Choice of shadow.",
+    "max": 20
+  },
+  "design-studio.parts.shadow-standard": {
+    "text": "Standard",
+    "note": "Choice of shadow: as the look has it.",
+    "max": 20
+  },
+  "design-studio.parts.shadow-strong": {
+    "text": "Strong",
+    "note": "Choice of shadow.",
+    "max": 20
+  },
+  "design-studio.parts.show": {
+    "text": "Shows",
+    "note": "Label of what a text layer shows.",
+    "max": 30
+  },
+  "design-studio.parts.show-name": {
+    "text": "Name of the entity",
+    "note": "Choice of what a text layer shows.",
+    "max": 30
+  },
+  "design-studio.parts.show-state": {
+    "text": "State of the entity",
+    "note": "Choice of what a text layer shows.",
+    "max": 30
+  },
+  "design-studio.parts.show-text": {
+    "text": "Own text",
+    "note": "Choice of what a text layer shows.",
+    "max": 30
+  },
+  "design-studio.parts.show-this-part": {
+    "text": "Show this part",
+    "note": "Button that switches on a part that is not drawn.",
+    "max": 30
+  },
+  "design-studio.parts.show-value": {
+    "text": "Value of the control",
+    "note": "Choice of what a text layer shows.",
+    "max": 30
+  },
+  "design-studio.parts.size": {
+    "text": "Size (%)",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.state-is-off": {
+    "text": "The state is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.text": {
+    "text": "Text",
+    "note": "Label of the words of a text layer.",
+    "max": 30
+  },
+  "design-studio.parts.the-image": {
+    "text": "The image of this layer",
+    "note": "Description of the small picture in the settings of an image layer.",
+    "max": 45
+  },
+  "design-studio.parts.try": {
+    "text": "Try",
+    "note": "Choice: the control in the preview works as on a dashboard.",
+    "max": 20
+  },
+  "design-studio.parts.turn": {
+    "text": "Turn (degrees)",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.unit-is-off": {
+    "text": "The unit is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.up": {
+    "text": "Move {name} up",
+    "note": "Label of an icon button: towards the front.",
+    "max": 60,
+    "vars": {
+      "name": "The name of the part or layer."
+    }
+  },
+  "design-studio.parts.value-is-off": {
+    "text": "The value is switched off.",
+    "note": "Why a part is not drawn.",
+    "max": 80
+  },
+  "design-studio.parts.value-refused": {
+    "text": "This value cannot be used.",
+    "note": "Refusal of what was typed.",
+    "max": 80
+  },
+  "design-studio.parts.when": {
+    "text": "Show only when",
+    "note": "Heading of the conditions of a layer.",
+    "max": 40
+  },
+  "design-studio.parts.when-above": {
+    "text": "Value above",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.when-below": {
+    "text": "Value below",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.parts.when-states": {
+    "text": "The state is one of",
+    "note": "Label of a list of states.",
+    "max": 40
+  },
+  "design-studio.parts.when-states-help": {
+    "text": "States with commas between them, at most {max}.",
+    "note": "Help under the list of states.",
+    "max": 80,
+    "vars": {
+      "max": "A number."
+    }
+  },
+  "design-studio.parts.width": {
+    "text": "Width",
+    "note": "Label of a number.",
+    "max": 30
+  },
+  "design-studio.preview.test-light": {
+    "text": "Test light",
+    "note": "Name of the made-up light that the slider in the preview controls. Read out by a screen reader as the name of the slider.",
+    "max": 20
+  },
+  "design-studio.selection.corner-radius": {
+    "text": "Corner radius of {name}",
+    "note": "Name of the handle that rounds the corners of the selected part or layer.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.degrees": {
+    "text": "{value} degrees",
+    "note": "Read out as the value of the turn handle.",
+    "max": 30,
+    "vars": {
+      "value": "the turn in degrees"
+    }
+  },
+  "design-studio.selection.heighten": {
+    "text": "Height of {name}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "name": "the name of the part, layer or rule"
+    }
+  },
+  "design-studio.selection.how-to": {
+    "text": "Click a part to select it, then drag it. The handles change its size, turn and shape.",
+    "note": "First sentences under the preview while parts can be edited. The text of the control follows.",
+    "max": 130
+  },
+  "design-studio.selection.layer-icon": {
+    "text": "Icon layer",
+    "note": "Name of an own icon layer without a name of its own.",
+    "max": 30
+  },
+  "design-studio.selection.layer-svg": {
+    "text": "Image layer",
+    "note": "Name of an image layer without a name of its own.",
+    "max": 30
+  },
+  "design-studio.selection.layer-text": {
+    "text": "Text layer",
+    "note": "Name of an own text layer without a name of its own.",
+    "max": 30
+  },
+  "design-studio.selection.move": {
+    "text": "Move {name}. Use the arrow keys, with Shift for steps of 10.",
+    "note": "Name of the frame round the selected part on the preview.",
+    "max": 90,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.part-arc": {
+    "text": "Arc",
+    "note": "Part of a gauge.",
+    "max": 24
+  },
+  "design-studio.selection.part-area": {
+    "text": "Area",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-background": {
+    "text": "Background",
+    "note": "The button's own surface.",
+    "max": 24
+  },
+  "design-studio.selection.part-brightness": {
+    "text": "Brightness track",
+    "note": "Part of a light that can be picked: the track of the brightness slider.",
+    "max": 29
+  },
+  "design-studio.selection.part-brightness-fill": {
+    "text": "Brightness fill",
+    "note": "Part of a light that can be picked: the filled part of the brightness slider.",
+    "max": 27
+  },
+  "design-studio.selection.part-colour": {
+    "text": "Colour control",
+    "note": "Part of a light that can be picked: the colour control.",
+    "max": 26
+  },
+  "design-studio.selection.part-condition": {
+    "text": "Condition",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-date": {
+    "text": "Date",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-day": {
+    "text": "Day",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-effect": {
+    "text": "Effect list",
+    "note": "Part of a light that can be picked: the list of light effects.",
+    "max": 24
+  },
+  "design-studio.selection.part-face": {
+    "text": "Dial",
+    "note": "Name of a part of the analogue clock in the design studio.",
+    "max": 32
+  },
+  "design-studio.selection.part-fill": {
+    "text": "Fill",
+    "note": "Part of a slider: the filled piece of the track.",
+    "max": 24
+  },
+  "design-studio.selection.part-forecast": {
+    "text": "Forecast",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-handle": {
+    "text": "Handle",
+    "note": "Part of a slider: the knob that is dragged.",
+    "max": 24
+  },
+  "design-studio.selection.part-handle-high": {
+    "text": "Upper handle",
+    "note": "Name of the second handle of a slider with two handles.",
+    "max": 20
+  },
+  "design-studio.selection.part-hour": {
+    "text": "Hour hand",
+    "note": "Name of a part of the analogue clock in the design studio.",
+    "max": 32
+  },
+  "design-studio.selection.part-icon": {
+    "text": "Icon",
+    "note": "Part of a button or slider.",
+    "max": 24
+  },
+  "design-studio.selection.part-label": {
+    "text": "Label",
+    "note": "Part of a button: its text.",
+    "max": 24
+  },
+  "design-studio.selection.part-limits": {
+    "text": "Lowest and highest value",
+    "note": "Part of a gauge: the numbers at the ends of the arc.",
+    "max": 40
+  },
+  "design-studio.selection.part-line": {
+    "text": "Line",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-low": {
+    "text": "Low temperature",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-marks": {
+    "text": "Marks and numbers",
+    "note": "Name of a part of the analogue clock in the design studio.",
+    "max": 32
+  },
+  "design-studio.selection.part-meta": {
+    "text": "Details",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-minute": {
+    "text": "Minute hand",
+    "note": "Name of a part of the analogue clock in the design studio.",
+    "max": 32
+  },
+  "design-studio.selection.part-name": {
+    "text": "Name",
+    "note": "Part of a gauge: the name of the entity.",
+    "max": 24
+  },
+  "design-studio.selection.part-needle": {
+    "text": "Needle",
+    "note": "Part of a gauge.",
+    "max": 24
+  },
+  "design-studio.selection.part-points": {
+    "text": "Points",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-rain": {
+    "text": "Rain",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-range": {
+    "text": "Temperature bar",
+    "note": "Name of a part in the design studio.",
+    "max": 30
+  },
+  "design-studio.selection.part-ranges": {
+    "text": "Colour ranges",
+    "note": "Part of a gauge.",
+    "max": 30
+  },
+  "design-studio.selection.part-second": {
+    "text": "Second hand",
+    "note": "Name of a part of the analogue clock in the design studio.",
+    "max": 32
+  },
+  "design-studio.selection.part-state": {
+    "text": "State text",
+    "note": "Part of a button: the text of the state.",
+    "max": 24
+  },
+  "design-studio.selection.part-temperature": {
+    "text": "Temperature",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-ticks": {
+    "text": "Tick marks",
+    "note": "Part of a gauge or slider.",
+    "max": 24
+  },
+  "design-studio.selection.part-time": {
+    "text": "Time",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.part-track": {
+    "text": "Track",
+    "note": "Part of a slider: the bar the handle moves along.",
+    "max": 24
+  },
+  "design-studio.selection.part-unit": {
+    "text": "Unit",
+    "note": "Part of a gauge: the unit of measurement.",
+    "max": 24
+  },
+  "design-studio.selection.part-value": {
+    "text": "Value",
+    "note": "Part of a gauge or slider: the value shown.",
+    "max": 24
+  },
+  "design-studio.selection.part-value-high": {
+    "text": "Upper value",
+    "note": "Name of the second value of a slider with two handles.",
+    "max": 20
+  },
+  "design-studio.selection.part-wind": {
+    "text": "Wind",
+    "note": "Name of a part of a module, in the list of parts.",
+    "max": 30
+  },
+  "design-studio.selection.size-bottom-left": {
+    "text": "Size of {name}, bottom left",
+    "note": "Name of a corner handle of the selected part.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.size-bottom-right": {
+    "text": "Size of {name}, bottom right",
+    "note": "Name of a corner handle of the selected part.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.size-top-left": {
+    "text": "Size of {name}, top left",
+    "note": "Name of a corner handle of the selected part.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.size-top-right": {
+    "text": "Size of {name}, top right",
+    "note": "Name of a corner handle of the selected part.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.size-value": {
+    "text": "{width} by {height}",
+    "note": "Read out as the size of a layer, both in percent of the control.",
+    "max": 30,
+    "vars": {
+      "height": "the height in percent",
+      "width": "the width in percent"
+    }
+  },
+  "design-studio.selection.thickness": {
+    "text": "Thickness of {name}",
+    "note": "Name of the handle for the thickness of the selected line or track, or of the border of the selected part or layer.",
+    "max": 60,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.turn": {
+    "text": "Turn {name}",
+    "note": "Name of the handle that turns the selected part.",
+    "max": 50,
+    "vars": {
+      "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.widen": {
+    "text": "Width of {name}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "name": "the name of the part, layer or rule"
+    }
+  },
+  "design-studio.separator.about-the-preview": {
+    "text": "A text layer can sit on the line as a heading.",
+    "note": "Sentence in the design studio.",
+    "max": 90
+  },
+  "design-studio.separator.align": {
+    "text": "Alignment",
+    "note": "Label of a setting in the design studio.",
+    "max": 13
+  },
+  "design-studio.separator.center": {
+    "text": "Centre",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
+  },
+  "design-studio.separator.colour": {
+    "text": "Line colour",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.dash": {
+    "text": "Dash (px)",
+    "note": "Label of a setting in the design studio.",
+    "max": 13
+  },
+  "design-studio.separator.dash-help": {
+    "text": "Draws the line in dashes of this length.",
+    "note": "Help text under a setting in the design studio.",
+    "max": 56
+  },
+  "design-studio.separator.dashed": {
+    "text": "Dashed",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.direction": {
+    "text": "Direction",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.dotted": {
+    "text": "Dotted",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.double": {
+    "text": "Double line",
+    "note": "Label of a setting in the design studio.",
+    "max": 16
+  },
+  "design-studio.separator.end": {
+    "text": "End",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
+  },
+  "design-studio.separator.gap": {
+    "text": "Gap (px)",
+    "note": "Label of a setting in the design studio.",
+    "max": 12
+  },
+  "design-studio.separator.gap-help": {
+    "text": "The space between the dashes. Left empty, it is as long as a dash.",
+    "note": "Help text under a setting in the design studio.",
+    "max": 93
+  },
+  "design-studio.separator.horizontal": {
+    "text": "Horizontal",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.length": {
+    "text": "Length (%)",
+    "note": "Label of a setting in the design studio.",
+    "max": 14
+  },
+  "design-studio.separator.length-help": {
+    "text": "Of the width, or of the height for a vertical line.",
+    "note": "Help text under a setting in the design studio.",
+    "max": 72
+  },
+  "design-studio.separator.line": {
+    "text": "Line",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.line-is-off": {
+    "text": "The line style is “None”.",
+    "note": "Sentence in the design studio.",
+    "max": 80
+  },
+  "design-studio.separator.name": {
+    "text": "Separator",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
+  "design-studio.separator.none": {
+    "text": "None",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.preset-accent": {
+    "text": "Accent",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 10
+  },
+  "design-studio.separator.preset-accent-help": {
+    "text": "A short bar at the start",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 34
+  },
+  "design-studio.separator.preset-bold": {
+    "text": "Bold",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-bold-help": {
+    "text": "A thick line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-classic-help": {
+    "text": "A thin line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-dashed": {
+    "text": "Dashed",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-dashed-help": {
+    "text": "A dashed line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-dotted": {
+    "text": "Dotted",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-dotted-help": {
+    "text": "A dotted line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-double": {
+    "text": "Double",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 10
+  },
+  "design-studio.separator.preset-double-help": {
+    "text": "Two fine lines",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.separator.preset-glow": {
+    "text": "Glow",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-glow-help": {
+    "text": "A coloured line with a glow",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-heading": {
+    "text": "Heading",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-heading-help": {
+    "text": "A title on the line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.preset-heading-text": {
+    "text": "Title",
+    "note": "Text of the layer that a ready-made separator adds.",
+    "max": 18
+  },
+  "design-studio.separator.preset-pills": {
+    "text": "Short pills",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 16
+  },
+  "design-studio.separator.preset-pills-help": {
+    "text": "Round dashes in the middle",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 37
+  },
+  "design-studio.separator.preset-shine": {
+    "text": "Shine",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.separator.preset-shine-help": {
+    "text": "A light that runs along the line",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.separator.round": {
+    "text": "Round ends",
+    "note": "Label of a setting in the design studio.",
+    "max": 14
+  },
+  "design-studio.separator.shape": {
+    "text": "Line shape",
+    "note": "Name of the group of line settings in the change history.",
+    "max": 14
+  },
+  "design-studio.separator.solid": {
+    "text": "Solid",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.start": {
+    "text": "Start",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
+  },
+  "design-studio.separator.style": {
+    "text": "Line style",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.thickness": {
+    "text": "Thickness (px)",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.separator.vertical": {
+    "text": "Vertical",
+    "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.slider.about-the-preview": {
+    "text": "This is a test slider, so nothing in your home changes. A theme of your own can give other colours.",
+    "note": "Explanation under the preview.",
+    "max": 165
+  },
+  "design-studio.slider.add-range": {
+    "text": "Add range",
+    "note": "Button: adds one colour range.",
+    "max": 24
+  },
+  "design-studio.slider.colour-of-range-n": {
+    "text": "Colour of range {n}",
+    "note": "Field label. n is the number of the range.",
+    "max": 40,
+    "vars": {
+      "n": "the number of the range"
+    }
+  },
+  "design-studio.slider.colour-ranges-help": {
+    "text": "Colours that depend on the value. A range runs up to the next one.",
+    "note": "Help above the colour ranges.",
+    "max": 110
+  },
+  "design-studio.slider.contrast-is-not-checked": {
+    "text": "Contrast is not checked for a drawing in its own colours. Check that the slider is easy to see in light and dark.",
+    "note": "Note shown while a drawing does not use the slider colour.",
+    "max": 180
+  },
+  "design-studio.slider.delete-range-n": {
+    "text": "Delete range {n}",
+    "note": "Button label. n is the number of the range.",
+    "max": 40,
+    "vars": {
+      "n": "the number of the range"
+    }
+  },
+  "design-studio.slider.direction": {
+    "text": "Direction",
+    "note": "Label of the choice between a horizontal and a vertical slider in the preview.",
+    "max": 20
+  },
+  "design-studio.slider.handle-icon": {
+    "text": "Handle icon",
+    "note": "Name of the setting for the icon on the handle, used in a list of settings that were left out.",
+    "max": 40
+  },
+  "design-studio.slider.horizontal": {
+    "text": "Horizontal",
+    "note": "Choice: show the slider in the preview lying down.",
+    "max": 20
+  },
+  "design-studio.slider.least-distance": {
+    "text": "Least distance",
+    "note": "Field label: how close the two handles may come.",
+    "max": 24
+  },
+  "design-studio.slider.limits-help": {
+    "text": "Saved only when filled in. Applying the design sets them on the card.",
+    "note": "Help above minimum, maximum and step.",
+    "max": 130
+  },
+  "design-studio.slider.maximum": {
+    "text": "Maximum",
+    "note": "Field label: the highest value of the slider.",
+    "max": 20
+  },
+  "design-studio.slider.minimum": {
+    "text": "Minimum",
+    "note": "Field label: the lowest value of the slider.",
+    "max": 20
+  },
+  "design-studio.slider.name": {
+    "text": "Slider",
+    "note": "Name of the thing being edited, shown in the title of the settings panel.",
+    "max": 25
+  },
+  "design-studio.slider.needs-two-handles": {
+    "text": "The slider has one handle.",
+    "note": "Why the upper handle or value is not shown.",
+    "max": 60
+  },
+  "design-studio.slider.play-entity": {
+    "text": "Entity for play condition",
+    "note": "Name of the setting for the entity whose state decides when a background animation plays, used in a list of settings that were left out.",
+    "max": 50
+  },
+  "design-studio.slider.range-from": {
+    "text": "From",
+    "note": "Field label: the value where a colour range starts.",
+    "max": 16
+  },
+  "design-studio.slider.range-n": {
+    "text": "Range {n}",
+    "note": "Heading of one colour range. n is its number.",
+    "max": 24,
+    "vars": {
+      "n": "the number of the range"
+    }
+  },
+  "design-studio.slider.ranges-gradient": {
+    "text": "Blend",
+    "note": "Option: the ranges blend into each other along the track.",
+    "max": 20
+  },
+  "design-studio.slider.ranges-segments": {
+    "text": "Blocks",
+    "note": "Option: each range is a block along the track.",
+    "max": 20
+  },
+  "design-studio.slider.ranges-show-as": {
+    "text": "Show ranges as",
+    "note": "Field label: how the colour ranges are drawn.",
+    "max": 30
+  },
+  "design-studio.slider.ranges-solid": {
+    "text": "One colour",
+    "note": "Option: the fill has the colour of the value's range.",
+    "max": 20
+  },
+  "design-studio.slider.saving-removes-this-drawing": {
+    "text": "Saving removes this drawing from the slider.",
+    "note": "Second sentence of a warning about a stored drawing that can no longer be used, after \"This drawing cannot be shown, so the slider uses its normal part.\" The user can keep the stored drawing by closing without saving.",
+    "max": 85
+  },
+  "design-studio.slider.start-temperature": {
+    "text": "Temperature range",
+    "note": "Button: a ready-made design for a temperature.",
+    "max": 30
+  },
+  "design-studio.slider.start-traffic": {
+    "text": "Traffic light",
+    "note": "Button: a ready-made design with green, orange and red.",
+    "max": 30
+  },
+  "design-studio.slider.starting-designs": {
+    "text": "Starting designs",
+    "note": "Heading above buttons with ready-made slider designs.",
+    "max": 30
+  },
+  "design-studio.slider.step": {
+    "text": "Step",
+    "note": "Field label: how much one step changes the value.",
+    "max": 20
+  },
+  "design-studio.slider.test-number": {
+    "text": "Test number",
+    "note": "Name of the made-up number the preview slider is tested on.",
+    "max": 24
+  },
+  "design-studio.slider.track-colour": {
+    "text": "Track colour",
+    "note": "Label of the colour field for the part of the slider that is not filled.",
+    "max": 30
+  },
+  "design-studio.slider.two-handles": {
+    "text": "Two handles",
+    "note": "Switch label: the slider sets a low and a high value.",
+    "max": 24
+  },
+  "design-studio.slider.values-and-ranges": {
+    "text": "Values and ranges",
+    "note": "Heading in the design studio.",
+    "max": 30
+  },
+  "design-studio.slider.vertical": {
+    "text": "Vertical",
+    "note": "Choice: show the slider in the preview standing up.",
+    "max": 20
+  },
+  "design-studio.studio.all-settings-cleared": {
+    "text": "All settings cleared.",
+    "note": "Message after Start empty, with an Undo button.",
+    "max": 40
+  },
+  "design-studio.studio.close-without-saving": {
+    "text": "Close without saving?",
+    "note": "Title of the question that appears when the user closes the editor with unsaved changes.",
+    "max": 45
+  },
+  "design-studio.studio.colours": {
+    "text": "Colours",
+    "note": "Heading of the section with the colour settings of the slider or button.",
+    "max": 15
+  },
+  "design-studio.studio.conflict": {
+    "text": "This design was changed somewhere else after you opened it. Save yours as a copy to keep both.",
+    "note": "Error after Save when another person or window saved the same design first. A button Save as a copy follows. A design is a saved slider, button or gauge look.",
+    "max": 160
+  },
+  "design-studio.studio.could-not-save": {
+    "text": "The design could not be saved. Your work is still here. Try again.",
+    "note": "Error after Save for any other reason, such as a lost connection.",
+    "max": 125
+  },
+  "design-studio.studio.dark": {
+    "text": "Dark",
+    "note": "Choice: show the preview on a dark background.",
+    "max": 15
+  },
+  "design-studio.studio.deleted": {
+    "text": "This design was deleted after you opened it. Save yours as a copy to keep it.",
+    "note": "Error after Save when the design no longer exists. A button Save as a copy follows.",
+    "max": 140
+  },
+  "design-studio.studio.design-studio": {
+    "text": "Design studio",
+    "note": "Title of the full-screen editor in which the user designs a slider, button or gauge. The name of a product part.",
+    "max": 35
+  },
+  "design-studio.studio.discard-changes": {
+    "text": "Discard changes",
+    "note": "Button that closes the editor and loses the changes.",
+    "max": 35
+  },
+  "design-studio.studio.fields-did-not-load": {
+    "text": "The colour, icon and shape fields did not load.",
+    "note": "Error when a part of the editor could not be loaded. A button Try again follows.",
+    "max": 85
+  },
+  "design-studio.studio.keep-editing": {
+    "text": "Keep editing",
+    "note": "Button that closes the question and goes back to the editor.",
+    "max": 25
+  },
+  "design-studio.studio.left-out": {
+    "text": "Saved without: {list}. A saved design cannot hold templates, the entity of one card, or values that are too long or not valid.",
+    "note": "Shown after saving when some settings could not be stored. {list} names those settings, separated by commas.",
+    "max": 155,
+    "vars": {
+      "list": "The names, separated by commas."
+    }
+  },
+  "design-studio.studio.library-full": {
+    "text": "The library is full. Delete a saved design in Magic Card Utils in another tab, then save again.",
+    "note": "Error after Save when no more designs can be stored. The work stays open.",
+    "max": 190
+  },
+  "design-studio.studio.light": {
+    "text": "Light",
+    "note": "Choice: show the preview on a light background. The opposite of dark, not a lamp.",
+    "max": 15
+  },
+  "design-studio.studio.light-or-dark": {
+    "text": "Light or dark",
+    "note": "Label of the choice between a light and a dark preview.",
+    "max": 25
+  },
+  "design-studio.studio.name": {
+    "text": "Design name",
+    "note": "Label and placeholder of the name field in the top bar.",
+    "max": 40
+  },
+  "design-studio.studio.name-copy": {
+    "text": "{name} (copy)",
+    "note": "Name of a design saved as a copy. {name} is the name of the original.",
+    "max": 25,
+    "vars": {
+      "name": "The name of the slider."
+    }
+  },
+  "design-studio.studio.needs-a-name": {
+    "text": "Give the design a name before you save it.",
+    "note": "Error when the user presses Save while the name field is empty.",
+    "max": 80
+  },
+  "design-studio.studio.needs-newer-utils": {
+    "text": "Saving designs needs a newer version of Magic Card Utils.",
+    "note": "Error after Save when the installed integration cannot store designs.",
+    "max": 120
+  },
+  "design-studio.studio.new": {
+    "text": "New",
+    "note": "Mark in the top bar: this design has not been saved yet.",
+    "max": 14
+  },
+  "design-studio.studio.not-accepted": {
+    "text": "Magic Card Utils did not accept this design. Your work is still here.",
+    "note": "Error after Save when the stored form was refused as not valid.",
+    "max": 120
+  },
+  "design-studio.studio.not-running": {
+    "text": "Magic Card Utils is not running. Check the integration, then save again.",
+    "note": "Error after Save when the integration that stores designs is not loaded.",
+    "max": 105
+  },
+  "design-studio.studio.only-an-administrator": {
+    "text": "Only an administrator can save designs. Your work is still here.",
+    "note": "Error after Save when the user has no administrator rights in Home Assistant.",
+    "max": 100
+  },
+  "design-studio.studio.opened-without": {
+    "text": "Opened without: {list}. This version of Magic Card does not know these settings. Saving removes them from the design.",
+    "note": "Shown when a saved design is opened that holds settings this version cannot use, for example because a newer version saved it. {list} names those settings, separated by commas.",
+    "max": 160,
+    "vars": {
+      "list": "The names, separated by commas."
+    }
+  },
+  "design-studio.studio.part-did-not-load": {
+    "text": "The settings of this design did not load.",
+    "note": "Error when the file with the settings and preview of a slider, button or gauge could not be loaded. A button Try again follows.",
+    "max": 90
+  },
+  "design-studio.studio.part-still-did-not-load": {
+    "text": "The settings of this design still did not load. Reload the page.",
+    "note": "Error after Try again did not help either, often because the integration was updated while the page was open. A button Reload page follows.",
+    "max": 110
+  },
+  "design-studio.studio.redo": {
+    "text": "Redo",
+    "note": "Button in the top bar that brings back the change that was undone.",
+    "max": 15
+  },
+  "design-studio.studio.redone": {
+    "text": "Change made again.",
+    "note": "Read out by a screen reader after Redo.",
+    "max": 45
+  },
+  "design-studio.studio.reload-page": {
+    "text": "Reload page",
+    "note": "Button that reloads the browser page. A verb phrase.",
+    "max": 30
+  },
+  "design-studio.studio.save": {
+    "text": "Save",
+    "note": "Button in the top bar that stores the design in the library.",
+    "max": 15
+  },
+  "design-studio.studio.save-as-a-copy": {
+    "text": "Save as a copy",
+    "note": "Button that stores the work as a new design next to the existing one.",
+    "max": 30
+  },
+  "design-studio.studio.saved": {
+    "text": "{name} is saved.",
+    "note": "Confirmation after saving. {name} is the name of the design.",
+    "max": 35,
+    "vars": {
+      "name": "The name of the slider."
+    }
+  },
+  "design-studio.studio.saving": {
+    "text": "Saving…",
+    "note": "Text of the Save button while the design is being stored.",
+    "max": 20
+  },
+  "design-studio.studio.start-empty": {
+    "text": "Start empty",
+    "note": "Button that clears every setting and drawing of the design.",
+    "max": 25
+  },
+  "design-studio.studio.try-again": {
+    "text": "Try again",
+    "note": "Button that loads the missing fields again.",
+    "max": 30
+  },
+  "design-studio.studio.undone": {
+    "text": "Change undone.",
+    "note": "Read out by a screen reader after Undo.",
+    "max": 45
+  },
+  "design-studio.studio.unknown-kind": {
+    "text": "This version of Magic Card cannot edit this kind of design. Update Magic Card and Magic Card Utils.",
+    "note": "Shown instead of the settings when the design is of a kind this version does not know.",
+    "max": 150
+  },
+  "design-studio.studio.unsaved-changes": {
+    "text": "Unsaved changes",
+    "note": "Mark in the top bar: the design was changed after it was last saved.",
+    "max": 28
+  },
+  "design-studio.studio.your-changes-are-not-saved": {
+    "text": "Your changes to this design are not saved yet.",
+    "note": "Text of the question about closing with unsaved changes.",
+    "max": 90
+  },
+  "design-studio.weather.about-the-preview": {
+    "text": "The weather here is made up. Nothing is asked from your home.",
+    "note": "Sentence under the preview.",
+    "max": 140
+  },
+  "design-studio.weather.animated-icons": {
+    "text": "Animated icons",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.weather.column": {
+    "text": "Under each other",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 24
+  },
+  "design-studio.weather.condition": {
+    "text": "Condition",
+    "note": "Test value under the preview.",
+    "max": 30
+  },
+  "design-studio.weather.condition-is-off": {
+    "text": "The condition is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.weather.day-names": {
+    "text": "Day names",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.weather.days": {
+    "text": "Days in the forecast",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.weather.forecast-is-off": {
+    "text": "The forecast is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.weather.item-gap": {
+    "text": "Space between days",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 30
+  },
+  "design-studio.weather.layout": {
+    "text": "Layout",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.weather.long": {
+    "text": "Full",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.weather.name": {
+    "text": "Weather",
+    "note": "Name of the module, after the title of the studio.",
+    "max": 20
+  },
+  "design-studio.weather.narrow": {
+    "text": "One letter",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.weather.night": {
+    "text": "Night",
+    "note": "Test value under the preview.",
+    "max": 30
+  },
+  "design-studio.weather.preset-aurora": {
+    "text": "Aurora",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-aurora-help": {
+    "text": "Slow colours behind the weather",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-blue": {
+    "text": "Blue card",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-blue-help": {
+    "text": "White on a blue card",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-classic": {
+    "text": "Classic",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-classic-help": {
+    "text": "Icon, temperature and condition",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-column": {
+    "text": "Column",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.weather.preset-column-help": {
+    "text": "Temperature and condition under a big icon",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 73
+  },
+  "design-studio.weather.preset-compact": {
+    "text": "Compact",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-compact-help": {
+    "text": "Icon and temperature only",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-days": {
+    "text": "With days",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-days-help": {
+    "text": "The next five days under it",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-framed": {
+    "text": "Framed days",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-framed-help": {
+    "text": "Three days in a frame of their own",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-large": {
+    "text": "Large",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 18
+  },
+  "design-studio.weather.preset-large-help": {
+    "text": "A big icon and a big thin number",
+    "note": "Name or description of a ready-made weather design in the list of presets.",
+    "max": 60
+  },
+  "design-studio.weather.preset-week": {
+    "text": "Week",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.weather.preset-week-help": {
+    "text": "Now, with a tight week of days below",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 73
+  },
+  "design-studio.weather.row": {
+    "text": "Side by side",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.weather.short": {
+    "text": "Short",
+    "note": "Setting of the forecast or weather, or one of its choices.",
+    "max": 20
+  },
+  "design-studio.weather.show-condition": {
+    "text": "Show condition",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.weather.show-forecast": {
+    "text": "Show forecast",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.weather.show-temperature": {
+    "text": "Show temperature",
+    "note": "Setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.weather.temperature-is-off": {
+    "text": "The temperature is switched off.",
+    "note": "Shown when a part cannot be seen because a setting leaves it out.",
+    "max": 80
+  },
+  "design-studio.weather.what-it-shows": {
+    "text": "What it shows",
+    "note": "Heading of the settings.",
+    "max": 40
+  }
+}

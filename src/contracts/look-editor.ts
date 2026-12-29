@@ -1,16 +1,17 @@
-import type { HomeAssistant, FlowConfig, SliderModuleConfig } from '../types';
+import type { CardModule, FlowConfig, HomeAssistant, SliderModuleConfig } from '../types';
 import type { FlowBudget, FlowLookConfig } from './flow-look';
 import type { SliderLookConfig } from './slider-look';
 import type { MessageIndex } from './i18n';
 
-/** Contract: look editors. Version 1.1.0. Manual activation, picture chips, 20 s toast, inline Undo, undoable Reset look,
+/** Contract: look editors. Version 1.2.0. Manual activation, picture chips, 20 s toast, inline Undo, undoable Reset look,
  * settings count, tier notices. */
 
-export const LOOK_EDITOR_CONTRACT = '1.1.0';
-export const LOOK_EDITOR_CONTRACT_REVISION = 6;
+export const LOOK_EDITOR_CONTRACT = '1.2.0';
+export const LOOK_EDITOR_CONTRACT_REVISION = 7;
 
 export const FLOW_LOOK_EDITOR_TAG = 'mc-flow-look-editor';
 export const SLIDER_LOOK_EDITOR_TAG = 'mc-slider-look-editor';
+export const DESIGN_LOOK_EDITOR_TAG = 'mc-design-look-editor';
 
 /** Undo toast duration (ms). */
 export const LOOK_UNDO_TOAST_MS = 20_000;
@@ -76,4 +77,16 @@ export interface SliderLookEditorElement extends HTMLElement {
   undo?: SliderModuleConfig;
   onUndoChange?: (snapshot: SliderModuleConfig | undefined) => void;
   onChange?: (next: SliderModuleConfig) => void;
+}
+
+/** <mc-design-look-editor> properties: the saved designs for a module of a saved design kind, and saving its look as one. */
+export interface DesignLookEditorElement extends HTMLElement {
+  config: CardModule;
+  /** The card is linked to this template: a picked design marks what is the card's own. */
+  template?: string;
+  hass?: HomeAssistant;
+  /** The object before the last saved design that was picked (inspector-owned); shows Undo. */
+  undo?: CardModule;
+  onUndoChange?: (snapshot: CardModule | undefined) => void;
+  onChange?: (next: CardModule) => void;
 }

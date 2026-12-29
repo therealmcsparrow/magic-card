@@ -6,6 +6,8 @@ import { uses12h } from '../../../utils/locale-format';
 import { ISO, dateFormatOf, formatClockDate, isPreset } from '../../../modules/advanced/clock-format';
 import { buildSyncContext } from '../base-editor';
 import { t } from '../../i18n';
+import { renderPartsField } from '../../components/parts-field';
+import '../../components/design-look-host';
 
 const CUSTOM_DEFAULT = 'ddd D MMM YYYY';
 
@@ -26,6 +28,11 @@ export const clockEditor: ModuleEditor = {
     const custom = customPatternIds.has(c.id) || !(isPreset(dateFormat) || dateFormat === ISO);
     const now = new Date();
     const sample = (f: string) => formatClockDate(now, f, hass);
+    const analogue = c.clock_face === 'analogue';
+    // the standard choice is not written
+    const select = (label: string, key: 'clock_face' | 'marks' | 'numerals' | 'second_hand' | 'date_place', standard: string, options: [string, string][]) =>
+      renderSelectField(label, c[key] ?? standard, options.map(([value, text]) => ({ value, label: text })),
+        (v) => onChange({ ...c, [key]: v === standard ? undefined : v }), key, syncCtx);
     return html`
       <div class="mc-tab-content">
         ${renderSelectField(t('card-editor.clock-editor.time-format'), timeFormat, [
@@ -38,8 +45,43 @@ export const clockEditor: ModuleEditor = {
           else next.format_12h = v === '12';
           onChange(next);
         }, 'format_12h', syncCtx)}
+        ${select(t('card-editor.clock-editor.clock-face'), 'clock_face', 'digital', [
+          ['digital', t('card-editor.clock-editor.digital')],
+          ['analogue', t('card-editor.clock-editor.analogue')],
+        ])}
+        ${analogue
+          ? html`${select(t('card-editor.clock-editor.marks'), 'marks', 'hours', [
+              ['none', t('card-editor.clock-editor.none')],
+              ['quarters', t('card-editor.clock-editor.quarters')],
+              ['hours', t('card-editor.clock-editor.hours')],
+              ['minutes', t('card-editor.clock-editor.minutes')],
+            ])}
+            ${select(t('card-editor.clock-editor.numerals'), 'numerals', 'none', [
+              ['none', t('card-editor.clock-editor.none')],
+              ['quarters', t('card-editor.clock-editor.quarters')],
+              ['all', t('card-editor.clock-editor.hours')],
+            ])}`
+          : renderSelectField(t('card-editor.clock-editor.leading-zero'), c.leading_zero === undefined ? 'auto' : c.leading_zero ? 'yes' : 'no', [
+              { label: t('card-editor.clock-editor.automatic'), value: 'auto' },
+              { label: t('card-editor.clock-editor.yes'), value: 'yes' },
+              { label: t('card-editor.clock-editor.no'), value: 'no' },
+            ], (v) => onChange({ ...c, leading_zero: v === 'auto' ? undefined : v === 'yes' }), 'leading_zero', syncCtx)}
         ${renderToggleField(t('card-editor.clock-editor.show-seconds'), c.show_seconds, (v) => onChange({ ...c, show_seconds: v }), 'show_seconds', syncCtx)}
+        ${analogue && c.show_seconds
+          ? select(t('card-editor.clock-editor.second-hand'), 'second_hand', 'tick', [
+              ['tick', t('card-editor.clock-editor.tick')],
+              ['smooth', t('card-editor.clock-editor.smooth')],
+            ])
+          : nothing}
         ${renderToggleField(t('card-editor.clock-editor.show-date'), c.show_date !== false, (v) => onChange({ ...c, show_date: v }), 'show_date', syncCtx)}
+        ${c.show_date !== false
+          ? select(t('card-editor.clock-editor.date-place'), 'date_place', 'below', [
+              ['below', t('card-editor.clock-editor.below')],
+              ['above', t('card-editor.clock-editor.above')],
+              ['start', t('card-editor.clock-editor.start')],
+              ['end', t('card-editor.clock-editor.end')],
+            ])
+          : nothing}
         ${c.show_date !== false
           ? html`
             ${renderSelectField(t('card-editor.clock-editor.date-format'), custom ? 'custom' : dateFormat, [
@@ -65,6 +107,8 @@ export const clockEditor: ModuleEditor = {
               : nothing}
           `
           : nothing}
+        ${renderPartsField(c, onChange)}
+        <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${c.entity} .onChange=${(next: typeof c) => onChange(next)}></mc-design-look-host>
       </div>
     `;
   },

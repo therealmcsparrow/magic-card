@@ -153,6 +153,7 @@ export class MySliders implements ReactiveController {
           </button>`,
         )}
       </div>
+      <p class="help">${t('look-editor.my-sliders.range-help')}</p>
     </div>`;
   }
 }

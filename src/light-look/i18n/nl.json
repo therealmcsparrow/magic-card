@@ -1,0 +1,58 @@
+{
+  "light-look.view.brightness": {
+    "text": "Helderheid",
+    "hash": "ec811d30"
+  },
+  "light-look.view.colour": {
+    "text": "Kleur",
+    "hash": "3a9dfa58"
+  },
+  "light-look.view.controls": {
+    "text": "Lampbediening",
+    "hash": "20d95648"
+  },
+  "light-look.view.effect": {
+    "text": "Effect",
+    "hash": "2252d5cf"
+  },
+  "light-look.view.name-brightness": {
+    "text": "Helderheid van {name}",
+    "hash": "2a21cba0"
+  },
+  "light-look.view.name-colour": {
+    "text": "Kleur van {name}",
+    "hash": "5b55cbe0"
+  },
+  "light-look.view.name-effect": {
+    "text": "Effect van {name}",
+    "hash": "048b8b7c"
+  },
+  "light-look.view.name-hue": {
+    "text": "Tint van {name}",
+    "hash": "80b046de"
+  },
+  "light-look.view.name-power": {
+    "text": "{name} aan of uit",
+    "hash": "42c5c699"
+  },
+  "light-look.view.name-saturation": {
+    "text": "Verzadiging van {name}",
+    "hash": "44bad48f"
+  },
+  "light-look.view.name-swatch": {
+    "text": "{name} op {value} zetten",
+    "hash": "3b90d523"
+  },
+  "light-look.view.name-temperature": {
+    "text": "Kleurtemperatuur van {name}",
+    "hash": "48e102a5"
+  },
+  "light-look.view.name-toggle": {
+    "text": "{name} schakelen",
+    "hash": "8601786e"
+  },
+  "light-look.view.temperature": {
+    "text": "Temperatuur",
+    "hash": "b958ce8b"
+  }
+}

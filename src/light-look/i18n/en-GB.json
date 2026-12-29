@@ -1,0 +1,100 @@
+{
+  "light-look.view.brightness": {
+    "text": "Brightness",
+    "note": "Button that shows the brightness slider of a light.",
+    "max": 24
+  },
+  "light-look.view.colour": {
+    "text": "Colour",
+    "note": "Button that shows the colour controls of a light.",
+    "max": 24
+  },
+  "light-look.view.controls": {
+    "text": "Light controls",
+    "note": "Accessible name of the group of buttons that switch between the controls of a light.",
+    "max": 28
+  },
+  "light-look.view.effect": {
+    "text": "Effect",
+    "note": "Placeholder of the effect list and button that shows it.",
+    "max": 24
+  },
+  "light-look.view.name-brightness": {
+    "text": "{name} brightness",
+    "note": "Accessible name of the brightness slider.",
+    "max": 34,
+    "vars": {
+      "name": "The name of the light."
+    }
+  },
+  "light-look.view.name-colour": {
+    "text": "{name} colour",
+    "note": "Accessible name of the colour picker.",
+    "max": 26,
+    "vars": {
+      "name": "The name of the light."
+    }
+  },
+  "light-look.view.name-effect": {
+    "text": "{name} effect",
+    "note": "Accessible name of the effect list.",
+    "max": 26,
+    "vars": {
+      "name": "The name of the light."
+    }
+  },
+  "light-look.view.name-hue": {
+    "text": "{name} hue",
+    "note": "Accessible name of the hue slider.",
+    "max": 24,
+    "vars": {
+      "name": "The name of the light."
+    }
+  },
+  "light-look.view.name-power": {
+    "text": "{name} power",
+    "note": "Accessible name of the on/off button.",
+    "max": 24,
+    "vars": {
+      "name": "The name of the light."
+    }
+  },
+  "light-look.view.name-saturation": {
+    "text": "{name} saturation",
+    "note": "Accessible name of the saturation slider.",
+    "max": 34,
+    "vars": {
+      "name": "The name of the light."
+    }
+  },
+  "light-look.view.name-swatch": {
+    "text": "Set {name} to {value}",
+    "note": "Accessible name of a preset colour button.",
+    "max": 42,
+    "vars": {
+      "name": "The name of the light.",
+      "value": "A colour code or a temperature in kelvin."
+    }
+  },
+  "light-look.view.name-temperature": {
+    "text": "{name} colour temperature",
+    "note": "Accessible name of the colour temperature slider.",
+    "max": 50,
+    "vars": {
+      "name": "The name of the light."
+    }
+  },
+  "light-look.view.name-toggle": {
+    "text": "Toggle {name}",
+    "note": "Accessible name of the icon button that switches the light.",
+    "max": 26,
+    "vars": {
+      "name": "The name of the light."
+    }
+  },
+  "light-look.view.temperature": {
+    "text": "Temperature",
+    "note": "Button that shows the colour temperature slider.",
+    "max": 24
+  }
+}

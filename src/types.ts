@@ -1,6 +1,8 @@
+import type { LightOptions } from './contracts/light-look';
 import type { CustomShapeOptions, CustomShapesConfig } from './contracts/custom-shape';
 import type { CustomIconsConfig } from './contracts/mcu-library';
 import type { EntityScopeNode } from './contracts/entity-scope';
+import type { PartsConfig } from './contracts/parts';
 import type { SliderLookConfig } from './contracts/slider-look';
 import type { FlowLookConfig } from './contracts/flow-look';
 import type { BackgroundLayerConfig } from './contracts/bg-stack';
@@ -985,6 +987,30 @@ export interface BarModuleConfig extends CardModule, NumberFormat {
   bar_background?: string;
   show_value?: boolean;
   direction?: 'horizontal' | 'vertical';
+  bar_options?: BarOptions;
+}
+
+export interface BarOptions {
+  /** 2-40 blocks with a gap of `segment_gap` px (0-20, 2 without one). */
+  segments?: number;
+  segment_gap?: number;
+  value_position?: 'inside' | 'end' | 'above' | 'hidden';
+  /** 0-40 steps marked next to the track. */
+  ticks?: number;
+  show_min_max?: boolean;
+  /** The value the fill starts from, growing to either side. */
+  zero?: number;
+  /** How the colour ranges lie on the fill: its one range (solid), each its own stretch, or blended. */
+  range_style?: 'solid' | 'segments' | 'gradient';
+  /** A round shape; without one the bar is straight. `direction` and `bar_height` do nothing on a round one. */
+  shape?: 'line' | 'circle' | 'half' | 'three_quarter';
+  /** Width of a round bar in px, 40-600 (160 without one). */
+  size?: number;
+  /** Width of its arc, 2-30 of a drawing 100 wide (8 without one). */
+  thickness?: number;
+  cap?: 'round' | 'flat';
+  /** Where a circle or three quarters starts, -180..180 degrees clockwise from the top (0 and -135 without one). */
+  start_angle?: number;
 }
 
 export interface GraphsModuleConfig extends CardModule, NumberFormat {
@@ -997,6 +1023,19 @@ export interface GraphsModuleConfig extends CardModule, NumberFormat {
   fill_color?: string;
   show_points?: boolean;
   show_labels?: boolean;
+  /** How the line runs between the values (absent = straight). */
+  curve?: 'straight' | 'smooth' | 'step';
+  line_style?: 'solid' | 'dashed' | 'dotted';
+  /** Level lines behind the graph, 0 to 10. */
+  grid_lines?: number;
+  /** Marks the lowest and highest value. */
+  show_extremes?: boolean;
+  show_last?: boolean;
+  /** Fixed ends of the scale; absent follows the data. */
+  lower_bound?: number;
+  upper_bound?: number;
+  /** Colour ranges of the line. */
+  severity?: ColorRange[];
 }
 
 export interface CameraModuleConfig extends CardModule {
@@ -1008,7 +1047,27 @@ export interface CameraModuleConfig extends CardModule {
   show_controls?: boolean;
 }
 
-export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat {
+/** The states a button can look different in: from its entity, while pressed, and after a tap. */
+export type ButtonState = 'off' | 'on' | 'unavailable' | 'pressed' | 'busy' | 'done' | 'failed';
+
+/** What a button shows in one state; what is left out stays as the button has it. */
+export interface ButtonStateLook {
+  design?: DesignConfig;
+  icon?: string;
+  icon_color?: string;
+  label?: string;
+}
+
+/** Busy, done and failed after a tap that asks Home Assistant to do something. */
+export interface ButtonFeedback {
+  enabled?: boolean;
+  /** Seconds before a tap without a result counts as failed (1-60, default 10). */
+  wait?: number;
+  /** Seconds done and failed stay visible (0.5-10, default 2). */
+  show?: number;
+}
+
+export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat, PartsConfig {
   type: 'button';
   label?: string;
   icon?: string;
@@ -1021,11 +1080,26 @@ export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat
   /** Colour the icon like HA does for the entity's state (beats icon_color). */
   use_entity_color?: boolean;
   button_style?: 'default' | 'outline' | 'flat' | 'icon-only';
+  states?: Partial<Record<ButtonState, ButtonStateLook>>;
+  feedback?: ButtonFeedback;
+  button_options?: ButtonOptions;
+  /** The entity of the second line (default: the module's own). Never saved in a design. */
+  second_entity?: string;
 }
 
-export interface SliderModuleConfig extends CardModule, SliderLookConfig, NumberFormat {
+export interface ButtonOptions {
+  press?: 'shrink' | 'sink' | 'glow';
+  /** A second line under the label: `second_text`, else `second_attribute` or the state of the second entity. */
+  second_line?: boolean;
+  second_attribute?: string;
+  second_text?: string;
+}
+
+export interface SliderModuleConfig extends CardModule, SliderLookConfig, NumberFormat, PartsConfig {
   type: 'slider';
   attribute?: string;
+  /** The entity of the upper value of a slider with two handles (`range`). */
+  entity_high?: string;
   show_value?: boolean;
   /** Narrow the entity's range / its step (empty: the entity's own). */
   min?: number;
@@ -1051,7 +1125,9 @@ export interface DropdownModuleConfig extends CardModule {
   attribute?: string;
 }
 
-export interface LightModuleConfig extends CardModule, IconFxKeys {
+export interface LightModuleConfig extends CardModule, IconFxKeys, PartsConfig {
+  /** Layout, sliders, colour control and the other extras of a light. */
+  light_options?: LightOptions;
   type: 'light';
   /** Own icon; empty shows the light's entity icon (mdi:lightbulb without one). */
   icon?: string;
@@ -1063,7 +1139,7 @@ export interface LightModuleConfig extends CardModule, IconFxKeys {
   compact?: boolean;
 }
 
-export interface GaugeModuleConfig extends CardModule, NumberFormat {
+export interface GaugeModuleConfig extends CardModule, NumberFormat, PartsConfig {
   type: 'gauge';
   min?: number;
   max?: number;
@@ -1079,6 +1155,18 @@ export interface GaugeModuleConfig extends CardModule, NumberFormat {
   track_color?: string;
   /** How the colour ranges show: the whole arc in the colour of the value's range (default), every range along the arc, or blended. */
   range_style?: 'solid' | 'segments' | 'gradient';
+  /** Ends of the arc in degrees, -360 to 360: 0 is the top, clockwise. One that is absent follows `gauge_style`.
+   * The arc covers 30 to 360 degrees from start to end; equal ends make a full circle. */
+  start_angle?: number;
+  end_angle?: number;
+  /** Ends of the arc (default: as the shape has them). */
+  cap?: 'round' | 'flat';
+  /** Degrees between the colour ranges drawn as segments, 0-20. */
+  range_gap?: number;
+  /** Small marks between two tick marks, 0-10. */
+  minor_ticks?: number;
+  /** Where the value stands (default: as the shape has it). */
+  value_position?: 'center' | 'below' | 'above' | 'hidden';
   needle_style?: 'line' | 'pointer' | 'dot';
   /** Colour of the needle (default: the colour of the value's range). */
   needle_color?: string;
@@ -1090,6 +1178,12 @@ export interface GaugeModuleConfig extends CardModule, NumberFormat {
   value_size?: number;
   /** The value takes the colour of its range. */
   value_range_color?: boolean;
+  /** The gauge is a dial: dragging along the arc sets the entity's value (default false). Entities that cannot be set stay a meter. */
+  interactive?: boolean;
+  /** Dial: send the value during the drag, at most 4 times a second (default: once, on release). */
+  live?: boolean;
+  /** Dial: the step of the value (default: the entity's own). */
+  step?: number;
 }
 
 export interface HorizontalModuleConfig extends CardModule {
@@ -1155,11 +1249,25 @@ export interface TabsModuleConfig extends CardModule, IconFxKeys {
   tab_style?: 'default' | 'pills' | 'underline';
 }
 
+export interface LineShape {
+  /** 5-100, % of the width, or of the height for a vertical line. */
+  length?: number;
+  /** Where a shortened line sits; `center` without one. Start and end follow the writing direction. */
+  align?: 'start' | 'center' | 'end';
+  /** 1-60 px. With only one of dash and gap the other is as long. */
+  dash?: number;
+  gap?: number;
+  round?: boolean;
+  /** Two lines, a line apart. */
+  double?: boolean;
+}
+
 export interface SeparatorModuleConfig extends CardModule {
   type: 'separator';
   separator_style?: 'solid' | 'dashed' | 'dotted' | 'none';
   separator_color?: string;
   separator_width?: string;
+  line_shape?: LineShape;
   direction?: 'horizontal' | 'vertical';
 }
 
@@ -1187,6 +1295,17 @@ export interface ClockModuleConfig extends CardModule {
   show_seconds?: boolean;
   show_date?: boolean;
   date_format?: string;
+  /** Unset is digital. */
+  clock_face?: 'digital' | 'analogue';
+  /** Marks on the dial; unset is every hour. */
+  marks?: 'none' | 'quarters' | 'hours' | 'minutes';
+  numerals?: 'none' | 'quarters' | 'all';
+  /** Unset is tick. */
+  second_hand?: 'smooth' | 'tick';
+  /** The hour of the digital time with two digits; unset is as the time format writes it. */
+  leading_zero?: boolean;
+  /** Unset is below the time. */
+  date_place?: 'above' | 'below' | 'start' | 'end';
 }
 
 export interface WeatherModuleConfig extends CardModule, IconFxKeys {
@@ -1197,6 +1316,12 @@ export interface WeatherModuleConfig extends CardModule, IconFxKeys {
   show_condition?: boolean;
   show_forecast?: boolean;
   forecast_days?: number;
+  /** The current weather beside its icon (default) or under it. */
+  weather_layout?: 'row' | 'column';
+  /** Space between the days of the forecast in px, 0 to 40. */
+  item_gap?: number;
+  /** Length of the weekday name in the forecast (default short). */
+  day_names?: 'narrow' | 'short' | 'long';
 }
 
 export interface ForecastModuleConfig extends CardModule, IconFxKeys {
@@ -1208,6 +1333,14 @@ export interface ForecastModuleConfig extends CardModule, IconFxKeys {
   show_temperature?: boolean;
   show_precipitation?: boolean;
   show_wind?: boolean;
+  /** Days side by side (default) or under each other. */
+  forecast_layout?: 'row' | 'list';
+  /** Space between the days in px, 0 to 40. */
+  item_gap?: number;
+  /** Length of the weekday name (default short). */
+  day_names?: 'narrow' | 'short' | 'long';
+  /** A bar from the low to the high temperature, on one scale across the shown days; not for hourly. */
+  temp_bar?: boolean;
 }
 
 export interface VideoBgModuleConfig extends CardModule {

@@ -20,11 +20,12 @@ import { selectValue } from '../../utils/select-value';
 import { currentRenderContext } from '../../services/render-context';
 import { t } from './i18n';
 import { supportsEffect } from './light-effect';
+import { lightLook } from './light-look-loader';
 
 const hex2 = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
 
 /** The light's colour as #rrggbb for the colour input (white when it reports none). */
-function lightHex(stateObj: HassEntity | undefined): string {
+export function lightHex(stateObj: HassEntity | undefined): string {
   const rgb = stateObj?.attributes?.rgb_color;
   if (Array.isArray(rgb) && rgb.length >= 3 && rgb.every((n) => typeof n === 'number')) {
     return `#${hex2(rgb[0])}${hex2(rgb[1])}${hex2(rgb[2])}`;
@@ -48,6 +49,8 @@ export class LightView implements ModuleView {
     const isOn = stateObj?.state === 'on';
     const name = stateObj ? entityDisplayName(hass, stateObj) : c.entity || t('controls.light-view.light');
     const update = () => ctx?.requestUpdate();
+    const look = lightLook(c, hass, update);
+    if (look) return look;
 
     // brightness (0 when off), pending while HA has not reported the new value yet
     const bKey = controlKey(c.entity, 'brightness', 'light');

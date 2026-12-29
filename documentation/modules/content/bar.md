@@ -44,6 +44,59 @@ In the editor, Color ranges is a list with From and Color per range, a delete bu
 
 With an entity, Bar color, Bar background and the range colours also take its state colour (`entity`, `entity 50%`). See [Entity colours](../../design/entity-colours.md).
 
+## More settings
+
+`bar_options` holds the settings below. They are also under the bar's settings in the card editor and in the Design studio, and a saved design keeps them.
+
+| Key | Values | Meaning |
+| --- | --- | --- |
+| `segments` | 2 to 40 | Cuts the bar into blocks. |
+| `segment_gap` | 0 to 20 (px), default 2 | The gap between the blocks. |
+| `value_position` | `inside`, `end`, `above`, `hidden` | Where the value is. Without it: at the end, or above a vertical bar. `show_value: false` still hides it. |
+| `ticks` | 0 to 40 | Marks next to the bar. 4 gives five marks. |
+| `show_min_max` | boolean | Writes the minimum and maximum at the ends. |
+| `zero` | number | The fill starts at this value and grows to either side, for values such as power that is imported or exported. |
+| `range_style` | `solid`, `segments`, `gradient` | How the colour ranges lie on the fill: one colour for the whole fill, each range on its own stretch, or blended. |
+
+```yaml
+type: bar
+entity: sensor.grid_power
+min: -3000
+max: 3000
+bar_options:
+  zero: 0
+  value_position: above
+  show_min_max: true
+```
+
+## Round shapes
+
+`bar_options.shape` bends the bar into a circle, a half circle or a three-quarter circle. It keeps the role of a meter and everything under [More settings](#more-settings).
+
+| Key | Values | Meaning |
+| --- | --- | --- |
+| `shape` | `line`, `circle`, `half`, `three_quarter`; default `line` | The form of the bar. The keys below only work on a round one. |
+| `size` | 40 to 600 (px), default 160 | The width of the ring. It gets smaller when the card is narrower. |
+| `thickness` | 2 to 30, default 8 | The thickness of the ring, in hundredths of its width. |
+| `cap` | `round`, `flat`; default `round` | The ends of the arc and of the blocks. |
+| `start_angle` | -180 to 180 | Where the arc begins, in degrees clockwise from the top. Default 0 on a circle and -135 on a three-quarter circle. A half circle always runs from left to right over the top. |
+
+On a round bar:
+
+-   `bar_height` and `direction` do nothing.
+-   `value_position` is `inside` (in the centre) without it; `end` puts the value below the ring.
+-   `show_min_max` does nothing on a full circle.
+-   A border is drawn inside the arc, the same on all sides. Corner radius does not apply.
+
+```yaml
+type: bar
+entity: sensor.phone_battery
+bar_options:
+  shape: three_quarter
+  size: 180
+  thickness: 10
+```
+
 ## Example
 
 ```yaml
@@ -61,3 +114,7 @@ With an entity, Bar color, Bar background and the range colours also take its st
     - from: 50
       color: "#4caf50"
 ```
+
+## Saved looks
+
+**Saved looks** lists the bar designs in [My designs](../../design-studio/README.md). Pick one to give this module its look, or save the look of this module under a name. This needs Magic Card Utils. A design can also move parts and add layers of your own: see [Design studio](../../design-studio/README.md#move-size-and-turn-parts).

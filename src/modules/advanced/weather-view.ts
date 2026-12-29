@@ -51,12 +51,14 @@ export class WeatherView implements ModuleView {
           show_temperature: true,
           show_precipitation: false,
           show_wind: false,
+          item_gap: c.item_gap,
+          day_names: c.day_names,
         } as ForecastModuleConfig, hass)
       : undefined;
 
     return html`
       <div class="mc-module mc-weather ${forecast ? 'mc-weather--forecast' : ''}">
-        <div class="mc-weather-now">
+        <div class="mc-weather-now${c.weather_layout === 'column' ? ' mc-weather-now--column' : ''}">
           ${animated ?? (hasIconFx(c.icon_fx)
             ? renderIcon({ icon, entity: c.entity, hass, className: 'mc-anim-icon', fx: c.icon_fx, svg: c.svg, ariaHidden: true })
             : html`<ha-icon class="mc-anim-icon" icon=${icon} aria-hidden="true"></ha-icon>`)}

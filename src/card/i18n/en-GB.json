@@ -494,9 +494,30 @@
       "name": "The value that replaces name in the text."
     }
   },
+  "card.view.name-lower-value": {
+    "text": "{name}, lower value",
+    "note": "Spoken name of the first handle of a slider with two handles. {name} is the entity's name.",
+    "max": 40,
+    "vars": {
+      "name": "The value that replaces name in the text."
+    }
+  },
+  "card.view.name-upper-value": {
+    "text": "{name}, upper value",
+    "note": "Spoken name of the second handle of a slider with two handles. {name} is the entity's name.",
+    "max": 40,
+    "vars": {
+      "name": "The value that replaces name in the text."
+    }
+  },
   "card.view.slider": {
     "text": "Slider",
     "note": "Accessible name of the slider control (a bar you drag to set a value) in a card view. Same English as the key in the slider view.",
     "max": 15
+  },
+  "card.view.unavailable": {
+    "text": "Unavailable",
+    "note": "Shown instead of the values when a slider with two handles cannot show both.",
+    "max": 20
   }
 }

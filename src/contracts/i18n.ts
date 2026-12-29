@@ -82,9 +82,9 @@ export interface I18nModuleEntry {
 }
 
 export const I18N_MODULES = {
-  card: { bundle: 'magic-card.js (second copy in magic-card-animation-studio.js, accepted), magic-card-slider-builder.js', folders: ['src/card (not src/card/pause-i18n)', 'src/modules (dashboard text only)', 'src/icons', 'src/utils (runtime files, dashboard text only)'], tables: 'inline', status: 'complete', slice: 'I1', dashboard: true },
+  card: { bundle: 'magic-card.js (second copy in magic-card-animation-studio.js, accepted), magic-card-design-slider.js', folders: ['src/card (not src/card/pause-i18n)', 'src/modules (dashboard text only)', 'src/icons', 'src/utils (runtime files, dashboard text only)'], tables: 'inline', status: 'complete', slice: 'I1', dashboard: true },
   labels: {
-    bundle: 'magic-card-editor.js, magic-card-animation-studio.js, magic-card-icon-library.js (lm() numbers also in magic-card.js)',
+    bundle: 'magic-card-editor.js, magic-card-animation-studio.js, magic-card-icon-library.js, magic-card-design-parts.js (lm() numbers also in magic-card.js)',
     folders: [
       'src/utils/css-properties.ts', 'src/utils/css-property-options.ts', 'src/utils/animation-presets.ts',
       'src/editor/components/font-picker.ts (group names; family names are not messages)', 'src/utils/seasonal-scenes.ts',
@@ -112,10 +112,12 @@ export const I18N_MODULES = {
   'controls': { bundle: 'magic-card-controls.js', folders: ['src/modules/controls/dropdown-view.ts', 'src/modules/controls/light-view.ts', 'src/modules/controls/spinbox-view.ts'], tables: 'inline', status: 'complete', slice: 'I10', dashboard: true },
   'modules-extra': { bundle: 'magic-card-modules-extra.js', folders: ['src/modules/advanced/custom-card-view.ts', 'src/modules/advanced/forecast-view.ts', 'src/modules/content/camera-view.ts', 'src/modules/content/graphs-view.ts', 'src/modules/layout/tabs-view.ts'], tables: 'inline', status: 'complete', slice: 'I10', dashboard: true },
   'card-pause': { bundle: 'magic-card-pause.js', folders: ['src/card/card-pause.ts'], tables: 'inline', status: 'complete', slice: 'pause-label', dashboard: true },
+  'button-states': { bundle: 'magic-card-button-states.js', folders: ['src/button-states'], tables: 'inline', status: 'complete', slice: 'design-studio', dashboard: true },
+  'light-look': { bundle: 'magic-card-light-look.js', folders: ['src/light-look'], tables: 'inline', status: 'complete', slice: 'design-studio', dashboard: true },
   'image-tools': { bundle: 'magic-card-image-tools.js', folders: ['src/image-tools'], tables: 'inline', status: 'complete', slice: 'image', dashboard: false },
-  'look-editor': { bundle: 'magic-card-look-editor.js, magic-card-slider-builder.js', folders: ['src/look-editor'], tables: 'inline', status: 'complete', slice: 'flow-slider-styles', dashboard: false },
+  'look-editor': { bundle: 'magic-card-look-editor.js, magic-card-design-studio.js', folders: ['src/look-editor'], tables: 'inline', status: 'complete', slice: 'flow-slider-styles', dashboard: false },
   'forum-shot': { bundle: 'magic-card-forum-shot.js (utils set)', folders: ['src/forum-shot'], tables: 'inline', status: 'complete', slice: 'forum-shot', dashboard: false },
-  'slider-builder': { bundle: 'magic-card-slider-builder.js (utils set)', folders: ['src/slider-builder'], tables: 'inline', status: 'complete', slice: 'slider-builder', dashboard: false },
+  'design-studio': { bundle: 'magic-card-design-studio.js (utils set)', folders: ['src/design-studio'], tables: 'inline', status: 'complete', slice: 'design-studio', dashboard: false },
   'theme-presets': { bundle: 'magic-card-theme-presets.js (utils set)', folders: ['src/theme-editor/presets'], tables: 'inline', status: 'complete', slice: 'I10', dashboard: false },
   'share-kit': { bundle: 'magic-card-share-kit.js', folders: ['src/share-kit'], tables: 'inline', status: 'complete', slice: 'sharing-safety', dashboard: false },
   'look-gallery': { bundle: 'magic-card-look-gallery.js', folders: ['src/look-gallery'], tables: 'inline', status: 'complete', slice: 'looks-gallery', dashboard: false },

@@ -411,6 +411,10 @@
     "text": "State (no attribute)",
     "hash": "7ba6b6d3"
   },
+  "card-editor.bar-editor.arc-thickness": {
+    "text": "Ring thickness",
+    "hash": "6425d644"
+  },
   "card-editor.bar-editor.attribute": {
     "text": "Attribute",
     "hash": "1d289028"
@@ -426,6 +430,18 @@
   "card-editor.bar-editor.bar-height": {
     "text": "Bar height",
     "hash": "dc2bb72f"
+  },
+  "card-editor.bar-editor.cap": {
+    "text": "Ends",
+    "hash": "e98982c9"
+  },
+  "card-editor.bar-editor.cap-flat": {
+    "text": "Flat",
+    "hash": "9285cedc"
+  },
+  "card-editor.bar-editor.cap-round": {
+    "text": "Round",
+    "hash": "cd9558ac"
   },
   "card-editor.bar-editor.colour-ranges": {
     "text": "Color ranges",
@@ -451,17 +467,109 @@
     "text": "Min",
     "hash": "dea79332"
   },
+  "card-editor.bar-editor.range-gradient": {
+    "text": "Gradient",
+    "hash": "2523561c"
+  },
+  "card-editor.bar-editor.range-segments": {
+    "text": "Segments",
+    "hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.range-solid": {
+    "text": "One color",
+    "hash": "95230b16"
+  },
+  "card-editor.bar-editor.range-style": {
+    "text": "Color ranges look",
+    "hash": "1bfb09e5"
+  },
+  "card-editor.bar-editor.segment-gap": {
+    "text": "Gap between segments (px)",
+    "hash": "63679077"
+  },
+  "card-editor.bar-editor.segments": {
+    "text": "Segments",
+    "hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.shape": {
+    "text": "Shape",
+    "hash": "e0e49270"
+  },
+  "card-editor.bar-editor.shape-circle": {
+    "text": "Circle",
+    "hash": "b93d3bce"
+  },
+  "card-editor.bar-editor.shape-half": {
+    "text": "Half circle",
+    "hash": "cb9f2ad0"
+  },
+  "card-editor.bar-editor.shape-line": {
+    "text": "Line",
+    "hash": "d7852cd0"
+  },
+  "card-editor.bar-editor.shape-three-quarter": {
+    "text": "Three-quarter circle",
+    "hash": "e3c118bd"
+  },
+  "card-editor.bar-editor.show-limits": {
+    "text": "Show minimum and maximum",
+    "hash": "0280f438"
+  },
   "card-editor.bar-editor.show-value": {
     "text": "Show value",
     "hash": "fad206e2"
+  },
+  "card-editor.bar-editor.size": {
+    "text": "Size",
+    "hash": "1af85190"
+  },
+  "card-editor.bar-editor.start-angle": {
+    "text": "Start angle",
+    "hash": "d7659be0"
   },
   "card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest": {
     "text": "The bar takes the color of the highest range at or below the value; the bar color applies below the first range.",
     "hash": "d6afd750"
   },
+  "card-editor.bar-editor.ticks": {
+    "text": "Scale marks",
+    "hash": "6888f11d"
+  },
+  "card-editor.bar-editor.value-above": {
+    "text": "Above",
+    "hash": "80792346"
+  },
+  "card-editor.bar-editor.value-below": {
+    "text": "Below",
+    "hash": "a53dffff"
+  },
+  "card-editor.bar-editor.value-centre": {
+    "text": "In the center",
+    "hash": "423034a0"
+  },
+  "card-editor.bar-editor.value-end": {
+    "text": "At the end",
+    "hash": "54b962b8"
+  },
+  "card-editor.bar-editor.value-hidden": {
+    "text": "Hidden",
+    "hash": "7e6fefff"
+  },
+  "card-editor.bar-editor.value-inside": {
+    "text": "Inside the bar",
+    "hash": "21683b0b"
+  },
+  "card-editor.bar-editor.value-position": {
+    "text": "Value position",
+    "hash": "4570f6fc"
+  },
   "card-editor.bar-editor.vertical": {
     "text": "Vertical",
     "hash": "727cd3a6"
+  },
+  "card-editor.bar-editor.zero-line": {
+    "text": "Zero line: fill starts at",
+    "hash": "d49d0116"
   },
   "card-editor.base-editor.no-settings-for-this-module": {
     "text": "No settings for this module.",
@@ -567,6 +675,46 @@
     "text": "Outline",
     "hash": "eabbf3ab"
   },
+  "card-editor.button-editor.press": {
+    "text": "Press effect",
+    "hash": "0e6a9765"
+  },
+  "card-editor.button-editor.press-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "card-editor.button-editor.press-none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "card-editor.button-editor.press-shrink": {
+    "text": "Shrink",
+    "hash": "33435b97"
+  },
+  "card-editor.button-editor.press-sink": {
+    "text": "Sink",
+    "hash": "35d86691"
+  },
+  "card-editor.button-editor.second-attribute": {
+    "text": "Attribute on the second line",
+    "hash": "7acff465"
+  },
+  "card-editor.button-editor.second-entity": {
+    "text": "Entity of the second line",
+    "hash": "ca970689"
+  },
+  "card-editor.button-editor.second-line": {
+    "text": "Second line",
+    "hash": "c8b588f7"
+  },
+  "card-editor.button-editor.second-line-help": {
+    "text": "A smaller line under the label.",
+    "hash": "bfd4e22f"
+  },
+  "card-editor.button-editor.second-text": {
+    "text": "Text of the second line",
+    "hash": "a5161ceb"
+  },
   "card-editor.button-editor.show-state": {
     "text": "Show state",
     "hash": "5a29045c"
@@ -578,6 +726,82 @@
   "card-editor.button-editor.use-entity-icon": {
     "text": "Use entity icon",
     "hash": "e4d865ae"
+  },
+  "card-editor.button-states.after-a-tap": {
+    "text": "After a tap",
+    "hash": "9ef58d13"
+  },
+  "card-editor.button-states.busy": {
+    "text": "Busy",
+    "hash": "2b9cf77b"
+  },
+  "card-editor.button-states.done": {
+    "text": "Done",
+    "hash": "11a6767d"
+  },
+  "card-editor.button-states.failed": {
+    "text": "Failed",
+    "hash": "031a8f0f"
+  },
+  "card-editor.button-states.look-per-state": {
+    "text": "Look per state",
+    "hash": "bfcec40f"
+  },
+  "card-editor.button-states.off": {
+    "text": "Off",
+    "hash": "ca7981b4"
+  },
+  "card-editor.button-states.on": {
+    "text": "On",
+    "hash": "13001175"
+  },
+  "card-editor.button-states.pressed": {
+    "text": "Pressed",
+    "hash": "57997acc"
+  },
+  "card-editor.button-states.reset-this-state": {
+    "text": "Reset this state",
+    "hash": "3905899c"
+  },
+  "card-editor.button-states.results-are-off": {
+    "text": "You only see this state when \"Show the result of a tap\" is on, under After a tap.",
+    "hash": "bd79fea4"
+  },
+  "card-editor.button-states.show-for": {
+    "text": "Show the result for (s)",
+    "hash": "d6ce2643"
+  },
+  "card-editor.button-states.show-results": {
+    "text": "Show the result of a tap",
+    "hash": "f3baec1b"
+  },
+  "card-editor.button-states.show-results-help": {
+    "text": "The button shows that it is busy, and then whether it worked.",
+    "hash": "4e2f8492"
+  },
+  "card-editor.button-states.state": {
+    "text": "State",
+    "hash": "a3b50c47"
+  },
+  "card-editor.button-states.state-changed": {
+    "text": "{state} (changed)",
+    "hash": "8eb5e60b"
+  },
+  "card-editor.button-states.text": {
+    "text": "Text",
+    "hash": "71988c4d"
+  },
+  "card-editor.button-states.text-help": {
+    "text": "Leave empty to keep the text of the button.",
+    "hash": "b851aa24"
+  },
+  "card-editor.button-states.unavailable": {
+    "text": "Unavailable",
+    "hash": "ca184496"
+  },
+  "card-editor.button-states.wait": {
+    "text": "Wait at most (s)",
+    "hash": "de6d1772"
   },
   "card-editor.camera-editor.aspect-ratio": {
     "text": "Aspect ratio",
@@ -1335,9 +1559,29 @@
     "text": "24-hour",
     "hash": "0a56a0dd"
   },
+  "card-editor.clock-editor.above": {
+    "text": "Above the time",
+    "hash": "7c772905"
+  },
+  "card-editor.clock-editor.analogue": {
+    "text": "Analogue",
+    "hash": "8723a856"
+  },
+  "card-editor.clock-editor.automatic": {
+    "text": "Automatic",
+    "hash": "d461a493"
+  },
   "card-editor.clock-editor.automatic-format-from-your-profile": {
     "text": "Automatic ({format}, from your profile)",
     "hash": "600a8008"
+  },
+  "card-editor.clock-editor.below": {
+    "text": "Below the time",
+    "hash": "d7448c81"
+  },
+  "card-editor.clock-editor.clock-face": {
+    "text": "Clock face",
+    "hash": "575d66a4"
   },
   "card-editor.clock-editor.custom-pattern": {
     "text": "Custom pattern",
@@ -1351,21 +1595,69 @@
     "text": "Date pattern",
     "hash": "5067473c"
   },
+  "card-editor.clock-editor.date-place": {
+    "text": "Place of the date",
+    "hash": "70b4f762"
+  },
+  "card-editor.clock-editor.digital": {
+    "text": "Digital",
+    "hash": "42be1f53"
+  },
+  "card-editor.clock-editor.end": {
+    "text": "After the time",
+    "hash": "c997cbc1"
+  },
+  "card-editor.clock-editor.hours": {
+    "text": "Every hour",
+    "hash": "a4bac465"
+  },
   "card-editor.clock-editor.iso-example": {
     "text": "ISO ({example})",
     "hash": "95d21a5b"
+  },
+  "card-editor.clock-editor.leading-zero": {
+    "text": "Leading zero on the hour",
+    "hash": "52fd6fc2"
   },
   "card-editor.clock-editor.long-example": {
     "text": "Long ({example})",
     "hash": "b695f8cd"
   },
+  "card-editor.clock-editor.marks": {
+    "text": "Marks on the dial",
+    "hash": "ba0071cd"
+  },
   "card-editor.clock-editor.medium-example": {
     "text": "Medium ({example})",
     "hash": "3487f256"
   },
+  "card-editor.clock-editor.minutes": {
+    "text": "Every minute",
+    "hash": "3c14fb8a"
+  },
+  "card-editor.clock-editor.no": {
+    "text": "No",
+    "hash": "1ea442a1"
+  },
+  "card-editor.clock-editor.none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "card-editor.clock-editor.numerals": {
+    "text": "Numbers on the dial",
+    "hash": "5b4fb66b"
+  },
   "card-editor.clock-editor.numeric-example": {
     "text": "Numeric ({example})",
     "hash": "244084a4"
+  },
+  "card-editor.clock-editor.quarters": {
+    "text": "Quarters",
+    "hash": "43aea86d"
+  },
+  "card-editor.clock-editor.second-hand": {
+    "text": "Second hand",
+    "hash": "458b3e46"
   },
   "card-editor.clock-editor.short-example": {
     "text": "Short ({example})",
@@ -1379,9 +1671,25 @@
     "text": "Show seconds",
     "hash": "f516b99a"
   },
+  "card-editor.clock-editor.smooth": {
+    "text": "Sweeps smoothly",
+    "hash": "077dc6f7"
+  },
+  "card-editor.clock-editor.start": {
+    "text": "Before the time",
+    "hash": "9e35e4d4"
+  },
+  "card-editor.clock-editor.tick": {
+    "text": "Ticks",
+    "hash": "5b50f27e"
+  },
   "card-editor.clock-editor.time-format": {
     "text": "Time format",
     "hash": "80d7dcf2"
+  },
+  "card-editor.clock-editor.yes": {
+    "text": "Yes",
+    "hash": "85a39ab3"
   },
   "card-editor.clock-editor.yyyy-year-mmmm-mmm-month-name-mm-m-month": {
     "text": "YYYY year, MMMM / MMM month name, MM / M month, DD / D day, dddd / ddd weekday. Text in [brackets] is kept as is.",
@@ -1862,6 +2170,18 @@
   "card-editor.custom-card-editor.the-visual-editor-does-not-support-this": {
     "text": "The visual editor does not support this configuration: {error}",
     "hash": "1a86f614"
+  },
+  "card-editor.design-look-host.could-not-load-the-saved-looks": {
+    "text": "Couldn't load the saved looks.",
+    "hash": "642e1cb1"
+  },
+  "card-editor.design-look-host.loading-saved-looks": {
+    "text": "Loading saved looks…",
+    "hash": "b7c3cbfc"
+  },
+  "card-editor.design-look-host.saved-looks": {
+    "text": "Saved looks",
+    "hash": "d94d1e6f"
   },
   "card-editor.design-panel.a-background-image-replaces-a-gradient": {
     "text": "A background image replaces a gradient here. Remove the image to use a gradient.",
@@ -2847,6 +3167,10 @@
     "text": "Daily",
     "hash": "b36c2611"
   },
+  "card-editor.forecast-editor.day-names": {
+    "text": "Day names",
+    "hash": "ef24a65b"
+  },
   "card-editor.forecast-editor.forecast-type": {
     "text": "Forecast type",
     "hash": "11b20bfe"
@@ -2855,9 +3179,37 @@
     "text": "Hourly",
     "hash": "eab0cd8f"
   },
+  "card-editor.forecast-editor.item-gap": {
+    "text": "Space between days (px)",
+    "hash": "6c4b6998"
+  },
+  "card-editor.forecast-editor.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "card-editor.forecast-editor.list": {
+    "text": "Under each other",
+    "hash": "7527199d"
+  },
+  "card-editor.forecast-editor.long": {
+    "text": "Full",
+    "hash": "008dacb6"
+  },
+  "card-editor.forecast-editor.narrow": {
+    "text": "One letter",
+    "hash": "6a8be84f"
+  },
   "card-editor.forecast-editor.number-of-forecasts": {
     "text": "Number of forecasts",
     "hash": "8eab2fc4"
+  },
+  "card-editor.forecast-editor.row": {
+    "text": "Side by side",
+    "hash": "a3d7b387"
+  },
+  "card-editor.forecast-editor.short": {
+    "text": "Short",
+    "hash": "f5d61ead"
   },
   "card-editor.forecast-editor.show-precipitation": {
     "text": "Show precipitation",
@@ -2870,6 +3222,14 @@
   "card-editor.forecast-editor.show-wind": {
     "text": "Show wind",
     "hash": "d00b7722"
+  },
+  "card-editor.forecast-editor.temperature-bar": {
+    "text": "Temperature bar",
+    "hash": "a8762602"
+  },
+  "card-editor.forecast-editor.temperature-bar-help": {
+    "text": "Low to high, on one scale for all days shown.",
+    "hash": "fa103211"
   },
   "card-editor.forecast-editor.this-entity-has-no-type-forecast": {
     "text": "This entity has no {type} forecast; {fallback} is shown.",
@@ -2886,6 +3246,10 @@
   "card-editor.forecast-editor.weather-entity": {
     "text": "Weather entity",
     "hash": "64dca57b"
+  },
+  "card-editor.gauge-editor.angles-help": {
+    "text": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+    "hash": "a2848686"
   },
   "card-editor.gauge-editor.arc-thickness": {
     "text": "Arc thickness",
@@ -2907,9 +3271,25 @@
     "text": "Dot",
     "hash": "599079bc"
   },
+  "card-editor.gauge-editor.drag-along-the-arc-or-use-the": {
+    "text": "Drag along the arc, or use the arrow keys, to set the value. An entity that cannot be set, such as a sensor, still only shows its value.",
+    "hash": "9e143b33"
+  },
+  "card-editor.gauge-editor.end-angle": {
+    "text": "End angle",
+    "hash": "2266dc9b"
+  },
+  "card-editor.gauge-editor.ends": {
+    "text": "Ends",
+    "hash": "e98982c9"
+  },
   "card-editor.gauge-editor.entity": {
     "text": "Entity",
     "hash": "2ed3bb60"
+  },
+  "card-editor.gauge-editor.flat": {
+    "text": "Flat",
+    "hash": "9285cedc"
   },
   "card-editor.gauge-editor.full-circle": {
     "text": "Full (circle)",
@@ -2927,6 +3307,10 @@
     "text": "Half (semicircle)",
     "hash": "814df010"
   },
+  "card-editor.gauge-editor.interactive": {
+    "text": "Set the value with the gauge",
+    "hash": "165baac8"
+  },
   "card-editor.gauge-editor.line": {
     "text": "Line",
     "hash": "d7852cd0"
@@ -2943,6 +3327,10 @@
     "text": "Min",
     "hash": "dea79332"
   },
+  "card-editor.gauge-editor.minor-ticks": {
+    "text": "Minor tick marks",
+    "hash": "27889a0d"
+  },
   "card-editor.gauge-editor.needle-colour": {
     "text": "Needle color",
     "hash": "7d462013"
@@ -2958,6 +3346,14 @@
   "card-editor.gauge-editor.pointer": {
     "text": "Pointer",
     "hash": "d00f1e4d"
+  },
+  "card-editor.gauge-editor.range-gap": {
+    "text": "Gap between ranges",
+    "hash": "32404c38"
+  },
+  "card-editor.gauge-editor.round": {
+    "text": "Round",
+    "hash": "cd9558ac"
   },
   "card-editor.gauge-editor.segments": {
     "text": "Segments",
@@ -2987,6 +3383,14 @@
     "text": "Size is the width in pixels. Arc thickness and value size are measured on a gauge that is 100 wide.",
     "hash": "61d08e48"
   },
+  "card-editor.gauge-editor.start-angle": {
+    "text": "Start angle",
+    "hash": "d7659be0"
+  },
+  "card-editor.gauge-editor.step": {
+    "text": "Step",
+    "hash": "8e6a6cca"
+  },
   "card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": {
     "text": "The arc takes the color of the highest range at or below the value.",
     "hash": "ff7f78ac"
@@ -3003,9 +3407,33 @@
     "text": "Track color",
     "hash": "35fa3b90"
   },
+  "card-editor.gauge-editor.update-while-dragging": {
+    "text": "Update while dragging",
+    "hash": "f7d07777"
+  },
+  "card-editor.gauge-editor.value-above": {
+    "text": "Above",
+    "hash": "80792346"
+  },
+  "card-editor.gauge-editor.value-below": {
+    "text": "Below",
+    "hash": "a53dffff"
+  },
+  "card-editor.gauge-editor.value-center": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
+  "card-editor.gauge-editor.value-hidden": {
+    "text": "Hidden",
+    "hash": "7e6fefff"
+  },
   "card-editor.gauge-editor.value-in-range-colour": {
     "text": "Value in range color",
     "hash": "7b4f06b3"
+  },
+  "card-editor.gauge-editor.value-position": {
+    "text": "Value position",
+    "hash": "4570f6fc"
   },
   "card-editor.gauge-editor.value-size": {
     "text": "Value size",
@@ -3087,6 +3515,22 @@
     "text": "Attribute",
     "hash": "1d289028"
   },
+  "card-editor.graphs-editor.colour-ranges": {
+    "text": "Color ranges",
+    "hash": "8de38687"
+  },
+  "card-editor.graphs-editor.curve": {
+    "text": "Line shape",
+    "hash": "408c433e"
+  },
+  "card-editor.graphs-editor.dashed": {
+    "text": "Dashed",
+    "hash": "2fe14ade"
+  },
+  "card-editor.graphs-editor.dotted": {
+    "text": "Dotted",
+    "hash": "be454f3c"
+  },
   "card-editor.graphs-editor.entity": {
     "text": "Entity",
     "hash": "2ed3bb60"
@@ -3103,6 +3547,10 @@
     "text": "Fill color",
     "hash": "1c298130"
   },
+  "card-editor.graphs-editor.grid-lines": {
+    "text": "Grid lines",
+    "hash": "e9be782a"
+  },
   "card-editor.graphs-editor.hours-to-show": {
     "text": "Hours to show",
     "hash": "e7b22ff2"
@@ -3111,9 +3559,17 @@
     "text": "Line color",
     "hash": "673561af"
   },
+  "card-editor.graphs-editor.line-style": {
+    "text": "Line style",
+    "hash": "2c4a93b5"
+  },
   "card-editor.graphs-editor.line-width": {
     "text": "Line width",
     "hash": "9df01aeb"
+  },
+  "card-editor.graphs-editor.lower-bound": {
+    "text": "Lowest of the scale",
+    "hash": "14749bb1"
   },
   "card-editor.graphs-editor.name-current-value-and-time-span-under": {
     "text": "Name, current value and time span under the graph.",
@@ -3123,13 +3579,41 @@
     "text": "Points per hour",
     "hash": "57fd6159"
   },
+  "card-editor.graphs-editor.show-extremes": {
+    "text": "Mark lowest and highest",
+    "hash": "a9e5444e"
+  },
   "card-editor.graphs-editor.show-labels": {
     "text": "Show labels",
     "hash": "3df0f4e0"
   },
+  "card-editor.graphs-editor.show-last": {
+    "text": "Dot at the last value",
+    "hash": "e624c8a3"
+  },
   "card-editor.graphs-editor.show-points": {
     "text": "Show points",
     "hash": "d70e8290"
+  },
+  "card-editor.graphs-editor.smooth": {
+    "text": "Smooth",
+    "hash": "da519387"
+  },
+  "card-editor.graphs-editor.solid": {
+    "text": "Solid",
+    "hash": "b8b311b0"
+  },
+  "card-editor.graphs-editor.step": {
+    "text": "Steps",
+    "hash": "1de3df70"
+  },
+  "card-editor.graphs-editor.straight": {
+    "text": "Straight",
+    "hash": "dc81306b"
+  },
+  "card-editor.graphs-editor.upper-bound": {
+    "text": "Highest of the scale",
+    "hash": "e5dbbf69"
   },
   "card-editor.graphs-editor.values-are-averaged-per-period-2-every": {
     "text": "Values are averaged per period (2 = every 30 minutes). Empty draws every recorded change.",
@@ -4307,9 +4791,25 @@
     "text": "The library could not load. Check your connection and try again.",
     "hash": "68a412ae"
   },
+  "card-editor.light-editor.automatic": {
+    "text": "Brightness or state",
+    "hash": "2e127af1"
+  },
   "card-editor.light-editor.brightness": {
     "text": "brightness",
     "hash": "aa6ed6c9"
+  },
+  "card-editor.light-editor.circle": {
+    "text": "Circle",
+    "hash": "b93d3bce"
+  },
+  "card-editor.light-editor.collapse-off": {
+    "text": "Hide controls while off",
+    "hash": "695d7e47"
+  },
+  "card-editor.light-editor.colour-control": {
+    "text": "Color control",
+    "hash": "297dd0c9"
   },
   "card-editor.light-editor.colour-temperature": {
     "text": "color temperature",
@@ -4323,6 +4823,18 @@
     "text": "Compact mode",
     "hash": "e82b2a16"
   },
+  "card-editor.light-editor.controls": {
+    "text": "Controls",
+    "hash": "799c2691"
+  },
+  "card-editor.light-editor.effect-list": {
+    "text": "Effects to show",
+    "hash": "0ef24237"
+  },
+  "card-editor.light-editor.effect-list-help": {
+    "text": "Effect names with commas between them, in the order to show. Empty shows all.",
+    "hash": "a1363222"
+  },
   "card-editor.light-editor.effects": {
     "text": "effects",
     "hash": "888ad3a8"
@@ -4331,9 +4843,69 @@
     "text": "Entity",
     "hash": "2ed3bb60"
   },
+  "card-editor.light-editor.first-text": {
+    "text": "First text",
+    "hash": "c27df53d"
+  },
+  "card-editor.light-editor.horizontal": {
+    "text": "Horizontal",
+    "hash": "0abba441"
+  },
+  "card-editor.light-editor.hue": {
+    "text": "Hue slider",
+    "hash": "9ce2f249"
+  },
+  "card-editor.light-editor.hue-saturation": {
+    "text": "Hue and saturation",
+    "hash": "980a9c2c"
+  },
   "card-editor.light-editor.icon": {
     "text": "Icon",
     "hash": "a35abcd6"
+  },
+  "card-editor.light-editor.icon-shape": {
+    "text": "Shape behind the icon",
+    "hash": "f9c25482"
+  },
+  "card-editor.light-editor.inline": {
+    "text": "Brightness beside the name",
+    "hash": "0d1138b2"
+  },
+  "card-editor.light-editor.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "card-editor.light-editor.light-colour": {
+    "text": "Use the color of the light",
+    "hash": "bbc77a5a"
+  },
+  "card-editor.light-editor.none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "card-editor.light-editor.picker": {
+    "text": "Color picker",
+    "hash": "01f082d1"
+  },
+  "card-editor.light-editor.power": {
+    "text": "On/off button",
+    "hash": "51b7d68b"
+  },
+  "card-editor.light-editor.rounded": {
+    "text": "Rounded square",
+    "hash": "f20f11a5"
+  },
+  "card-editor.light-editor.rows": {
+    "text": "In rows",
+    "hash": "3873b3b0"
+  },
+  "card-editor.light-editor.saturation": {
+    "text": "Saturation slider",
+    "hash": "a9437629"
+  },
+  "card-editor.light-editor.second-text": {
+    "text": "Second text",
+    "hash": "9a096cf3"
   },
   "card-editor.light-editor.show-brightness": {
     "text": "Show brightness",
@@ -4351,13 +4923,77 @@
     "text": "Show effects",
     "hash": "f7c585f0"
   },
+  "card-editor.light-editor.show-figures": {
+    "text": "Show figures",
+    "hash": "7848fa8b"
+  },
+  "card-editor.light-editor.show-icons": {
+    "text": "Show small icons",
+    "hash": "fb8dac19"
+  },
+  "card-editor.light-editor.slider-height": {
+    "text": "Slider height (px)",
+    "hash": "74f48f28"
+  },
+  "card-editor.light-editor.slider-style": {
+    "text": "Slider style",
+    "hash": "563c49c4"
+  },
+  "card-editor.light-editor.square": {
+    "text": "Square",
+    "hash": "c11092bc"
+  },
+  "card-editor.light-editor.swatches": {
+    "text": "Color buttons",
+    "hash": "6caa9aea"
+  },
+  "card-editor.light-editor.swatches-help": {
+    "text": "Up to 8 colors such as #ff8800 or kelvin numbers such as 2700.",
+    "hash": "c83cb1e3"
+  },
+  "card-editor.light-editor.tabs": {
+    "text": "One at a time",
+    "hash": "56e4b18b"
+  },
   "card-editor.light-editor.tap-the-icon-to-turn-the-light-on-or-off": {
     "text": "Tap the icon to turn the light on or off. Leave Icon empty to show the light's own icon.",
     "hash": "bb72826e"
   },
+  "card-editor.light-editor.temperature-track": {
+    "text": "Warm to cool track",
+    "hash": "0b5c5c93"
+  },
+  "card-editor.light-editor.text-last-changed": {
+    "text": "Last changed",
+    "hash": "d8c5670a"
+  },
+  "card-editor.light-editor.text-last-updated": {
+    "text": "Last updated",
+    "hash": "382ac5f3"
+  },
+  "card-editor.light-editor.text-name": {
+    "text": "Name",
+    "hash": "dcd1d522"
+  },
+  "card-editor.light-editor.text-state": {
+    "text": "State",
+    "hash": "a3b50c47"
+  },
+  "card-editor.light-editor.thick": {
+    "text": "Filled bar",
+    "hash": "a4155835"
+  },
+  "card-editor.light-editor.thin": {
+    "text": "With handle",
+    "hash": "361ff67c"
+  },
   "card-editor.light-editor.this-light-has-no-what-the-control-is": {
     "text": "This light has no {what}; the control is hidden.",
     "hash": "ec44ff96"
+  },
+  "card-editor.light-editor.vertical": {
+    "text": "Vertical (icon above)",
+    "hash": "1ae65216"
   },
   "card-editor.magic-card-editor.browse-looks": {
     "text": "Browse looks",
@@ -4598,6 +5234,22 @@
   "card-editor.pane-editor.yaml": {
     "text": "YAML",
     "hash": "9b6e8abe"
+  },
+  "card-editor.parts-field.change-them-in-the-design-studio": {
+    "text": "Change them in the Design studio.",
+    "hash": "efe0ca58"
+  },
+  "card-editor.parts-field.moved-parts-and-own-layers": {
+    "text": "Moved parts and own layers",
+    "hash": "9bc3b002"
+  },
+  "card-editor.parts-field.remove": {
+    "text": "Remove",
+    "hash": "c3812fc4"
+  },
+  "card-editor.parts-field.remove-moved-parts-and-own-layers": {
+    "text": "Remove moved parts and own layers",
+    "hash": "dba006a3"
   },
   "card-editor.picker-parts.close": {
     "text": "Close",
@@ -5215,9 +5867,21 @@
     "text": "Tab",
     "hash": "90ddf196"
   },
+  "card-editor.separator-editor.align": {
+    "text": "Alignment",
+    "hash": "9d597870"
+  },
+  "card-editor.separator-editor.center": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
   "card-editor.separator-editor.colour": {
     "text": "Color",
     "hash": "3a9dfa58"
+  },
+  "card-editor.separator-editor.dash": {
+    "text": "Dash (px)",
+    "hash": "c85b0f64"
   },
   "card-editor.separator-editor.dashed": {
     "text": "Dashed",
@@ -5231,17 +5895,41 @@
     "text": "Dotted",
     "hash": "be454f3c"
   },
+  "card-editor.separator-editor.double": {
+    "text": "Double line",
+    "hash": "18ea2194"
+  },
+  "card-editor.separator-editor.end": {
+    "text": "End",
+    "hash": "f4db1e48"
+  },
+  "card-editor.separator-editor.gap": {
+    "text": "Gap (px)",
+    "hash": "b80d9421"
+  },
   "card-editor.separator-editor.horizontal": {
     "text": "Horizontal",
     "hash": "0abba441"
+  },
+  "card-editor.separator-editor.length": {
+    "text": "Length (%)",
+    "hash": "1f5604aa"
   },
   "card-editor.separator-editor.none": {
     "text": "None",
     "hash": "dc937b59"
   },
+  "card-editor.separator-editor.round": {
+    "text": "Round ends",
+    "hash": "c7378a6e"
+  },
   "card-editor.separator-editor.solid": {
     "text": "Solid",
     "hash": "b8b311b0"
+  },
+  "card-editor.separator-editor.start": {
+    "text": "Start",
+    "hash": "e4bb9f1e"
   },
   "card-editor.separator-editor.style": {
     "text": "Style",
@@ -5639,6 +6327,14 @@
     "text": "Attribute",
     "hash": "1d289028"
   },
+  "card-editor.slider-editor.colour-ranges": {
+    "text": "Color ranges",
+    "hash": "8de38687"
+  },
+  "card-editor.slider-editor.colour-ranges-help": {
+    "text": "The slider takes the color of the highest range that the value has reached.",
+    "hash": "2eb27e49"
+  },
   "card-editor.slider-editor.direction": {
     "text": "Direction",
     "hash": "9c8a9579"
@@ -5655,6 +6351,10 @@
     "text": "Horizontal",
     "hash": "0abba441"
   },
+  "card-editor.slider-editor.least-distance": {
+    "text": "Least distance",
+    "hash": "2f5ed745"
+  },
   "card-editor.slider-editor.max": {
     "text": "Max",
     "hash": "a1a5936d"
@@ -5662,6 +6362,22 @@
   "card-editor.slider-editor.min": {
     "text": "Min",
     "hash": "dea79332"
+  },
+  "card-editor.slider-editor.ranges-gradient": {
+    "text": "Blend on the track",
+    "hash": "0e5d0590"
+  },
+  "card-editor.slider-editor.ranges-segments": {
+    "text": "Blocks on the track",
+    "hash": "52d66d95"
+  },
+  "card-editor.slider-editor.ranges-show-as": {
+    "text": "Show ranges as",
+    "hash": "f096878c"
+  },
+  "card-editor.slider-editor.ranges-solid": {
+    "text": "One color",
+    "hash": "95230b16"
   },
   "card-editor.slider-editor.same-as-where-in-look": {
     "text": "Same as Where in Look.",
@@ -5686,6 +6402,18 @@
   "card-editor.slider-editor.track-colour": {
     "text": "Track color",
     "hash": "35fa3b90"
+  },
+  "card-editor.slider-editor.two-handles": {
+    "text": "Two handles",
+    "hash": "a82d5d62"
+  },
+  "card-editor.slider-editor.upper-entity": {
+    "text": "Upper value entity",
+    "hash": "3debd557"
+  },
+  "card-editor.slider-editor.upper-entity-help": {
+    "text": "A second number entity. Leave empty for a thermostat with a low and a high temperature.",
+    "hash": "de14a3ed"
   },
   "card-editor.slider-editor.vertical": {
     "text": "Vertical",
@@ -6867,9 +7595,41 @@
     "text": "Animated weather icons instead of static ones",
     "hash": "fe50f52d"
   },
+  "card-editor.weather-editor.column": {
+    "text": "Under each other",
+    "hash": "7527199d"
+  },
+  "card-editor.weather-editor.day-names": {
+    "text": "Day names",
+    "hash": "ef24a65b"
+  },
   "card-editor.weather-editor.forecast-days": {
     "text": "Forecast days",
     "hash": "0e4d802d"
+  },
+  "card-editor.weather-editor.item-gap": {
+    "text": "Space between days (px)",
+    "hash": "6c4b6998"
+  },
+  "card-editor.weather-editor.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "card-editor.weather-editor.long": {
+    "text": "Full",
+    "hash": "008dacb6"
+  },
+  "card-editor.weather-editor.narrow": {
+    "text": "One letter",
+    "hash": "6a8be84f"
+  },
+  "card-editor.weather-editor.row": {
+    "text": "Side by side",
+    "hash": "a3d7b387"
+  },
+  "card-editor.weather-editor.short": {
+    "text": "Short",
+    "hash": "f5d61ead"
   },
   "card-editor.weather-editor.show-condition": {
     "text": "Show condition",

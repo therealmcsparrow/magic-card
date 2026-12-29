@@ -12,6 +12,8 @@ type Bag = Record<string, unknown>;
 const NAME_MAX_CHARS = 80;
 /** The colours belong to the card, not to the look. */
 const COLOURS: readonly string[] = ['slider_color', 'track_color', 'use_entity_color'];
+/** What the slider controls, not how it looks: a saved slider changes these only when it holds them. */
+const FUNCTION: readonly string[] = ['range', 'range_gap', 'min', 'max', 'step'];
 /** The options that give a custom shape its outline. */
 const OUTLINE = ['points', 'corners', 'corner', 'corner_type'];
 /** False for no points and no corners, which draw nothing. */
@@ -55,7 +57,7 @@ export function toSaved(c: SliderModuleConfig, name: string, dropped?: string[])
  */
 export function applySaved(c: SliderModuleConfig, s: SavedSlider): SliderModuleConfig {
   const next = JSON.parse(JSON.stringify(c)) as Bag;
-  for (const k of SLIDER_VALUE_KEYS) if (!COLOURS.includes(k)) delete next[k];
+  for (const k of SLIDER_VALUE_KEYS) if (!COLOURS.includes(k) && !FUNCTION.includes(k)) delete next[k];
   delete next.drawings;
   const values = sliderValues(s?.values) as Bag;
   if (c.slider_color || c.use_entity_color === true) {

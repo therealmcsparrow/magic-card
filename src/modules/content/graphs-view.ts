@@ -3,9 +3,11 @@ import { CardModule, HomeAssistant, GraphsModuleConfig, HassEntity } from '../..
 import type { ModuleView } from '../../contracts/lazy-module';
 import { currentRenderContext } from '../../services/render-context';
 import { entityDisplayName, entityNumber, formatEntityValue } from '../../utils/entity-value';
+import { formatNumber } from '../../utils/locale-format';
 import { downsample, getHistory, type HistorySample } from '../../services/history-cache';
 import { t } from '../i18n';
 import { t as cardT } from '../../card/i18n';
+import { dashOf, dot, gridLines, linePaint, linePath, scaleBounds } from './graphs-draw';
 
 /* Chunk-only (magic-card-modules-extra.js): no effects at evaluation. */
 
@@ -39,7 +41,7 @@ export class GraphsView implements ModuleView {
     return points.length > 1 ? { status: 'ok', points, start, end } : { status: 'empty' };
   }
 
-  private _coords(points: HistorySample[], start: number, end: number): Array<{ x: number; y: number }> {
+  private _scale(c: GraphsModuleConfig, points: HistorySample[], start: number, end: number) {
     // A loop, not Math.min(...values): spreading a long raw history overflows the call stack.
     let min = Infinity;
     let max = -Infinity;
@@ -47,13 +49,12 @@ export class GraphsView implements ModuleView {
       if (p.v < min) min = p.v;
       if (p.v > max) max = p.v;
     }
-    const range = max - min;
+    const [lo, hi] = scaleBounds(c, min, max);
+    const range = hi - lo;
     const span = end - start || 1;
     const graphH = SVG_H - PAD * 2;
-    return points.map((p) => ({
-      x: ((p.t - start) / span) * SVG_W,
-      y: range ? PAD + graphH - ((p.v - min) / range) * graphH : SVG_H / 2,
-    }));
+    const yOf = (v: number): number => (range ? PAD + graphH - ((Math.min(hi, Math.max(lo, v)) - lo) / range) * graphH : SVG_H / 2);
+    return { lo, hi, min, max, yOf, pts: points.map((p) => ({ x: ((p.t - start) / span) * SVG_W, y: yOf(p.v), v: p.v })) };
   }
 
   renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult {
@@ -66,17 +67,31 @@ export class GraphsView implements ModuleView {
 
     let body: TemplateResult;
     if (series.status === 'ok') {
-      const pts = this._coords(series.points, series.start, series.end);
-      const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const { pts, lo, hi, min, max, yOf } = this._scale(c, series.points, series.start, series.end);
+      const line = linePath(pts, c.curve);
       const first = pts[0];
       const last = pts[pts.length - 1];
       const area = `${line} L${last.x.toFixed(1)},${SVG_H} L${first.x.toFixed(1)},${SVG_H} Z`;
-      body = html`<svg viewBox="0 0 ${SVG_W} ${SVG_H}" preserveAspectRatio="none" style="height: 60px" role="img"
+      const width = Number(c.line_width) || 2;
+      const paint = linePaint(c, color, lo, hi, yOf);
+      const dash = dashOf(c.line_style, width);
+      const marked = c.show_extremes === true || c.show_last === true;
+      const extremes = c.show_extremes === true
+        ? [min, max].map((v) => {
+            const p = pts.find((q) => q.v === v)!;
+            const title = formatNumber(hass, v);
+            return dot('mc-graphs-extreme', p, width * 2 + 4, paint.colorOf(v), title);
+          })
+        : nothing;
+      body = html`<svg viewBox="0 0 ${SVG_W} ${SVG_H}" preserveAspectRatio="none" style=${marked ? 'height: 60px; overflow: visible' : 'height: 60px'} role="img"
         aria-label=${t('modules-extra.graphs-view.name-last-hours', { name: entity ? entityDisplayName(hass, entity) : (c.entity ?? ''), hours })}>
+        ${paint.defs}${gridLines(c.grid_lines, PAD, SVG_H - PAD * 2)}
         ${c.fill !== false ? svg`<path class="mc-graphs-fill" d=${area} fill=${fillColor} opacity="0.15" />` : nothing}
-        <path class="mc-graphs-line" d=${line} fill="none" stroke=${color} stroke-width=${c.line_width || 2}
+        <path class="mc-graphs-line" d=${line} fill="none" stroke=${paint.stroke} stroke-width=${c.line_width || 2}
+          stroke-dasharray=${dash ?? nothing} stroke-linecap=${c.line_style === 'dotted' ? 'round' : nothing}
           vector-effect="non-scaling-stroke" stroke-linejoin="round" />
-        ${c.show_points ? pts.map((p) => svg`<circle cx=${p.x} cy=${p.y} r="3" fill=${color} />`) : nothing}
+        ${c.show_points ? pts.map((p) => svg`<circle cx=${p.x} cy=${p.y} r="3" fill=${paint.colorOf(p.v)} />`) : nothing}
+        ${extremes}${c.show_last === true ? dot('mc-graphs-last', last, width * 2 + 6, paint.colorOf(last.v)) : nothing}
       </svg>`;
     } else {
       const text = {

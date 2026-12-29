@@ -4,6 +4,7 @@ import type * as AnimChunk from '../anim-studio/anim-chunk';
 import type { LazyChunkControl } from '../utils/lazy-chunk';
 import { SLIDER_ANIMATION_PRESETS, SLIDER_ANIMATIONS_MAX, type SliderAnimation, type SliderAnimationTarget } from '../contracts/slider-look';
 import { pauseOffscreen } from '../icons/offscreen';
+import { playing, type Memo } from '../parts/play';
 import { currentRenderContext } from '../services/render-context';
 import type { HomeAssistant } from '../types';
 import { reducedMotion } from '../utils/reduced-motion';
@@ -41,6 +42,17 @@ function resolver(): typeof AnimChunk.resolveAnimations | undefined {
   return undefined;
 }
 
+// per list of a config: what `change` last saw, by place in the list
+const seen = new WeakMap<object, Map<number, Memo>>();
+
+/** Without the entries whose `play` does not hold now. */
+function due(entries: SliderAnimation[], raw: object, stateObj: HomeAssistant['states'][string] | undefined, value: number | undefined): SliderAnimation[] {
+  let memos = seen.get(raw);
+  if (!memos) seen.set(raw, (memos = new Map()));
+  const redraw = currentRenderContext()?.requestUpdate;
+  return entries.filter((e, i) => playing(e.play, stateObj, () => value, memos!, i, parseFloat(e.duration ?? '') / (e.duration?.endsWith('ms') ? 1000 : 1) || 2, redraw));
+}
+
 /**
  * The layers that play now, per target. Entries without a colour of their own take `colour` (the slider's fill colour) in the
  * track and `onFill` in the fill; `tune` gets the element of the fill layer on each render. On tap entries never play: the
@@ -53,15 +65,17 @@ export function sliderFx(
   colour: string,
   onFill = colour,
   tune?: (el?: Element) => void,
+  value?: number,
 ): { track?: TemplateResult; fill?: TemplateResult } {
   const entries = sliderAnimationEntries(raw).filter((e) => e.trigger !== 'tap');
   const resolve = entries.length ? resolver() : undefined;
   if (!resolve) return {};
   const stateObj = entity ? hass?.states[entity] : undefined;
+  const now = due(entries, raw as object, stateObj, value);
   const draw = (target: SliderAnimationTarget): TemplateResult | undefined => {
-    const animations = entries
+    const animations = now
       .filter((e) => e.target === target)
-      .map(({ target: _, ...e }) => e);
+      .map(({ target: _, play: _p, ...e }) => e);
     const r = resolve({ animations, color: target === 'fill' ? onFill : colour }, stateObj, { states: hass?.states });
     if (!r?.fx.length) return undefined;
     // the layer markup of the card (renderAnimFx in src/card/card-decorations.ts): the same rules style it

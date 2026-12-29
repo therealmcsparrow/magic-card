@@ -7,6 +7,10 @@
     "text": "{n, plural, one {# card} other {# cards}}",
     "hash": "2d0d4925"
   },
+  "transfer.count.designs": {
+    "text": "{n, plural, one {# design} other {# designs}}",
+    "hash": "6021b137"
+  },
   "transfer.count.n": {
     "text": "{n, plural, one {# animation} other {# animations}}",
     "hash": "626cefeb"
@@ -31,6 +35,22 @@
     "text": "{n, plural, one {# slider} other {# sliders}}",
     "hash": "e1ed0702"
   },
+  "transfer.design.key-is-not-a-setting": {
+    "text": "\"{key}\" is not a setting of a saved design, so it was left out.",
+    "hash": "87a77461"
+  },
+  "transfer.design.module-is-not-known": {
+    "text": "A design must say which module it is for.",
+    "hash": "4021c8da"
+  },
+  "transfer.design.no-usable-settings": {
+    "text": "The design has no usable settings.",
+    "hash": "1357b8c8"
+  },
+  "transfer.design.too-large": {
+    "text": "The design is larger than {max} KB.",
+    "hash": "6847ba18"
+  },
   "transfer.envelope.animation-files-are-imported-in-the-card": {
     "text": "Animation files are imported in the card editor (My animations) or the animation studio.",
     "hash": "278bdedb"
@@ -46,6 +66,10 @@
   "transfer.envelope.card-files-are-imported-in-the-card-editor": {
     "text": "Card files are imported in the card editor.",
     "hash": "51852ea0"
+  },
+  "transfer.envelope.design-files-are-imported-in-magic-card": {
+    "text": "Module designs are imported in Magic Card Utils > Library.",
+    "hash": "73b55f08"
   },
   "transfer.envelope.icon-files-are-imported-in-the-card": {
     "text": "Icon files are imported in the card editor (My icons) or the SVG editor.",
@@ -228,8 +252,8 @@
     "hash": "77e1407c"
   },
   "transfer.library-view.a-drawing-can-no-longer-be-used": {
-    "text": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the slider builder first.",
-    "hash": "c205be50"
+    "text": "A drawing in this slider can no longer be used, so nothing was changed. Replace it in the Design studio first.",
+    "hash": "2d395aca"
   },
   "transfer.library-view.added-n-to-this-card": {
     "text": "Added {n} to this card.",
@@ -278,6 +302,10 @@
   "transfer.library-view.deleted-name": {
     "text": "Deleted {name}.",
     "hash": "1f9ebcfd"
+  },
+  "transfer.library-view.designs": {
+    "text": "Designs",
+    "hash": "b0c70a73"
   },
   "transfer.library-view.duplicate": {
     "text": "Duplicate",
@@ -340,16 +368,16 @@
     "hash": "f5387f9b"
   },
   "transfer.library-view.kind-2": {
-    "text": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} slider {Search sliders} other {Search theme presets}}",
-    "hash": "dc43c1e5"
+    "text": "{kind, select, animation {Search animations} shape {Search shapes} icon {Search icons} image {Search images} slider {Search sliders} design {Search designs} other {Search theme presets}}",
+    "hash": "e41fc69c"
   },
   "transfer.library-view.kind-3": {
-    "text": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} slider {No sliders match \"{q}\".} other {No theme presets match \"{q}\".}}",
-    "hash": "78abd9d1"
+    "text": "{kind, select, animation {No animations match \"{q}\".} shape {No shapes match \"{q}\".} icon {No icons match \"{q}\".} image {No images match \"{q}\".} slider {No sliders match \"{q}\".} design {No designs match \"{q}\".} other {No theme presets match \"{q}\".}}",
+    "hash": "c6b88e7f"
   },
   "transfer.library-view.kind-4": {
-    "text": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} slider {No sliders here yet.} other {No theme presets here yet.}}",
-    "hash": "ade0d6b7"
+    "text": "{kind, select, animation {No animations here yet.} shape {No shapes here yet.} icon {No icons here yet.} image {No images here yet.} slider {No sliders here yet.} design {No designs here yet.} other {No theme presets here yet.}}",
+    "hash": "4a5739e5"
   },
   "transfer.library-view.loading": {
     "text": "Loading...",
@@ -391,6 +419,10 @@
     "text": "{n} did not fit: the library is full.",
     "hash": "76e2db72"
   },
+  "transfer.library-view.new-design": {
+    "text": "New design",
+    "hash": "2781f2d9"
+  },
   "transfer.library-view.new-icon": {
     "text": "New icon",
     "hash": "01e1cc9d"
@@ -430,6 +462,10 @@
   "transfer.library-view.save": {
     "text": "Save",
     "hash": "1509f561"
+  },
+  "transfer.library-view.saving-these-designs-needs-newer-utils": {
+    "text": "Saving these designs needs a newer version of Magic Card Utils.",
+    "hash": "fe6601bf"
   },
   "transfer.library-view.saving-these-sliders-needs-newer-utils": {
     "text": "Saving these sliders needs a newer version of Magic Card Utils.",
@@ -539,6 +575,10 @@
     "text": "{n, plural, one {Export # card} other {Export # cards}}",
     "hash": "02bd78c5"
   },
+  "transfer.panel.export-designs": {
+    "text": "{n, plural, one {Export # design} other {Export # designs}}",
+    "hash": "dd611701"
+  },
   "transfer.panel.export-icons": {
     "text": "{n, plural, one {Export # icon} other {Export # icons}}",
     "hash": "cc51c0ae"
@@ -582,6 +622,10 @@
   "transfer.panel.import-cards": {
     "text": "{n, plural, one {Import # card} other {Import # cards}}",
     "hash": "709027fd"
+  },
+  "transfer.panel.import-designs": {
+    "text": "{n, plural, one {Import # design} other {Import # designs}}",
+    "hash": "b203cc5b"
   },
   "transfer.panel.import-icons": {
     "text": "{n, plural, one {Import # icon} other {Import # icons}}",
@@ -674,6 +718,10 @@
   "transfer.panel.source-holds-cards": {
     "text": "{n, plural, one {{source} holds # card.} other {{source} holds # cards.}}",
     "hash": "595f7f59"
+  },
+  "transfer.panel.source-holds-designs": {
+    "text": "{n, plural, one {{source} holds # design.} other {{source} holds # designs.}}",
+    "hash": "29cc7271"
   },
   "transfer.panel.source-holds-icons": {
     "text": "{n, plural, one {{source} holds # icon.} other {{source} holds # icons.}}",

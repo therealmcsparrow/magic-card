@@ -327,8 +327,20 @@
     "text": "Kon {name} niet instellen",
     "hash": "63a83310"
   },
+  "card.view.name-lower-value": {
+    "text": "{name}, onderste waarde",
+    "hash": "f1e77c06"
+  },
+  "card.view.name-upper-value": {
+    "text": "{name}, bovenste waarde",
+    "hash": "3a630ba2"
+  },
   "card.view.slider": {
     "text": "Schuifregelaar",
     "hash": "14f34284"
+  },
+  "card.view.unavailable": {
+    "text": "Niet beschikbaar",
+    "hash": "ca184496"
   }
 }

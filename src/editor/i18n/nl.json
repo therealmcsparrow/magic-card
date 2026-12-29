@@ -411,6 +411,10 @@
     "text": "Status (geen attribuut)",
     "hash": "7ba6b6d3"
   },
+  "card-editor.bar-editor.arc-thickness": {
+    "text": "Ringdikte",
+    "hash": "6425d644"
+  },
   "card-editor.bar-editor.attribute": {
     "text": "Attribuut",
     "hash": "1d289028"
@@ -426,6 +430,18 @@
   "card-editor.bar-editor.bar-height": {
     "text": "Hoogte van de balk",
     "hash": "dc2bb72f"
+  },
+  "card-editor.bar-editor.cap": {
+    "text": "Uiteinden",
+    "hash": "e98982c9"
+  },
+  "card-editor.bar-editor.cap-flat": {
+    "text": "Recht",
+    "hash": "9285cedc"
+  },
+  "card-editor.bar-editor.cap-round": {
+    "text": "Rond",
+    "hash": "cd9558ac"
   },
   "card-editor.bar-editor.colour-ranges": {
     "text": "Kleurbereiken",
@@ -451,17 +467,109 @@
     "text": "Min",
     "hash": "dea79332"
   },
+  "card-editor.bar-editor.range-gradient": {
+    "text": "Verloop",
+    "hash": "2523561c"
+  },
+  "card-editor.bar-editor.range-segments": {
+    "text": "Segmenten",
+    "hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.range-solid": {
+    "text": "Eén kleur",
+    "hash": "95230b16"
+  },
+  "card-editor.bar-editor.range-style": {
+    "text": "Stijl van de kleurbereiken",
+    "hash": "1bfb09e5"
+  },
+  "card-editor.bar-editor.segment-gap": {
+    "text": "Ruimte tussen segmenten (px)",
+    "hash": "63679077"
+  },
+  "card-editor.bar-editor.segments": {
+    "text": "Segmenten",
+    "hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.shape": {
+    "text": "Vorm",
+    "hash": "e0e49270"
+  },
+  "card-editor.bar-editor.shape-circle": {
+    "text": "Cirkel",
+    "hash": "b93d3bce"
+  },
+  "card-editor.bar-editor.shape-half": {
+    "text": "Halve cirkel",
+    "hash": "cb9f2ad0"
+  },
+  "card-editor.bar-editor.shape-line": {
+    "text": "Lijn",
+    "hash": "d7852cd0"
+  },
+  "card-editor.bar-editor.shape-three-quarter": {
+    "text": "Driekwart cirkel",
+    "hash": "e3c118bd"
+  },
+  "card-editor.bar-editor.show-limits": {
+    "text": "Minimum en maximum tonen",
+    "hash": "0280f438"
+  },
   "card-editor.bar-editor.show-value": {
     "text": "Waarde tonen",
     "hash": "fad206e2"
+  },
+  "card-editor.bar-editor.size": {
+    "text": "Grootte",
+    "hash": "1af85190"
+  },
+  "card-editor.bar-editor.start-angle": {
+    "text": "Beginhoek",
+    "hash": "d7659be0"
   },
   "card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest": {
     "text": "De balk krijgt de kleur van het hoogste bereik op of onder de waarde; de balkkleur geldt onder het eerste bereik.",
     "hash": "d6afd750"
   },
+  "card-editor.bar-editor.ticks": {
+    "text": "Schaalstreepjes",
+    "hash": "6888f11d"
+  },
+  "card-editor.bar-editor.value-above": {
+    "text": "Erboven",
+    "hash": "80792346"
+  },
+  "card-editor.bar-editor.value-below": {
+    "text": "Eronder",
+    "hash": "a53dffff"
+  },
+  "card-editor.bar-editor.value-centre": {
+    "text": "In het midden",
+    "hash": "423034a0"
+  },
+  "card-editor.bar-editor.value-end": {
+    "text": "Aan het eind",
+    "hash": "54b962b8"
+  },
+  "card-editor.bar-editor.value-hidden": {
+    "text": "Verborgen",
+    "hash": "7e6fefff"
+  },
+  "card-editor.bar-editor.value-inside": {
+    "text": "In de balk",
+    "hash": "21683b0b"
+  },
+  "card-editor.bar-editor.value-position": {
+    "text": "Plaats van de waarde",
+    "hash": "4570f6fc"
+  },
   "card-editor.bar-editor.vertical": {
     "text": "Verticaal",
     "hash": "727cd3a6"
+  },
+  "card-editor.bar-editor.zero-line": {
+    "text": "Nullijn: vulling begint bij",
+    "hash": "d49d0116"
   },
   "card-editor.base-editor.no-settings-for-this-module": {
     "text": "Geen instellingen voor deze module.",
@@ -567,6 +675,46 @@
     "text": "Omlijnd",
     "hash": "eabbf3ab"
   },
+  "card-editor.button-editor.press": {
+    "text": "Effect bij indrukken",
+    "hash": "0e6a9765"
+  },
+  "card-editor.button-editor.press-glow": {
+    "text": "Gloed",
+    "hash": "f534ed97"
+  },
+  "card-editor.button-editor.press-none": {
+    "text": "Geen",
+    "hash": "dc937b59"
+  },
+  "card-editor.button-editor.press-shrink": {
+    "text": "Krimpen",
+    "hash": "33435b97"
+  },
+  "card-editor.button-editor.press-sink": {
+    "text": "Zakken",
+    "hash": "35d86691"
+  },
+  "card-editor.button-editor.second-attribute": {
+    "text": "Attribuut op de tweede regel",
+    "hash": "7acff465"
+  },
+  "card-editor.button-editor.second-entity": {
+    "text": "Entiteit van de tweede regel",
+    "hash": "ca970689"
+  },
+  "card-editor.button-editor.second-line": {
+    "text": "Tweede regel",
+    "hash": "c8b588f7"
+  },
+  "card-editor.button-editor.second-line-help": {
+    "text": "Een kleinere regel onder het label.",
+    "hash": "bfd4e22f"
+  },
+  "card-editor.button-editor.second-text": {
+    "text": "Tekst van de tweede regel",
+    "hash": "a5161ceb"
+  },
   "card-editor.button-editor.show-state": {
     "text": "Status tonen",
     "hash": "5a29045c"
@@ -578,6 +726,82 @@
   "card-editor.button-editor.use-entity-icon": {
     "text": "Entiteitspictogram gebruiken",
     "hash": "e4d865ae"
+  },
+  "card-editor.button-states.after-a-tap": {
+    "text": "Na een tik",
+    "hash": "9ef58d13"
+  },
+  "card-editor.button-states.busy": {
+    "text": "Bezig",
+    "hash": "2b9cf77b"
+  },
+  "card-editor.button-states.done": {
+    "text": "Klaar",
+    "hash": "11a6767d"
+  },
+  "card-editor.button-states.failed": {
+    "text": "Mislukt",
+    "hash": "031a8f0f"
+  },
+  "card-editor.button-states.look-per-state": {
+    "text": "Uiterlijk per toestand",
+    "hash": "bfcec40f"
+  },
+  "card-editor.button-states.off": {
+    "text": "Uit",
+    "hash": "ca7981b4"
+  },
+  "card-editor.button-states.on": {
+    "text": "Aan",
+    "hash": "13001175"
+  },
+  "card-editor.button-states.pressed": {
+    "text": "Ingedrukt",
+    "hash": "57997acc"
+  },
+  "card-editor.button-states.reset-this-state": {
+    "text": "Deze toestand herstellen",
+    "hash": "3905899c"
+  },
+  "card-editor.button-states.results-are-off": {
+    "text": "Je ziet deze toestand alleen als \"Resultaat van een tik tonen\" aanstaat, onder Na een tik.",
+    "hash": "bd79fea4"
+  },
+  "card-editor.button-states.show-for": {
+    "text": "Resultaat tonen (s)",
+    "hash": "d6ce2643"
+  },
+  "card-editor.button-states.show-results": {
+    "text": "Resultaat van een tik tonen",
+    "hash": "f3baec1b"
+  },
+  "card-editor.button-states.show-results-help": {
+    "text": "De knop toont dat hij bezig is en daarna of het is gelukt.",
+    "hash": "4e2f8492"
+  },
+  "card-editor.button-states.state": {
+    "text": "Toestand",
+    "hash": "a3b50c47"
+  },
+  "card-editor.button-states.state-changed": {
+    "text": "{state} (aangepast)",
+    "hash": "8eb5e60b"
+  },
+  "card-editor.button-states.text": {
+    "text": "Tekst",
+    "hash": "71988c4d"
+  },
+  "card-editor.button-states.text-help": {
+    "text": "Laat leeg om de tekst van de knop te houden.",
+    "hash": "b851aa24"
+  },
+  "card-editor.button-states.unavailable": {
+    "text": "Niet beschikbaar",
+    "hash": "ca184496"
+  },
+  "card-editor.button-states.wait": {
+    "text": "Hooguit wachten (s)",
+    "hash": "de6d1772"
   },
   "card-editor.camera-editor.aspect-ratio": {
     "text": "Beeldverhouding",
@@ -1335,9 +1559,29 @@
     "text": "24-uurs",
     "hash": "0a56a0dd"
   },
+  "card-editor.clock-editor.above": {
+    "text": "Boven de tijd",
+    "hash": "7c772905"
+  },
+  "card-editor.clock-editor.analogue": {
+    "text": "Analoog",
+    "hash": "8723a856"
+  },
+  "card-editor.clock-editor.automatic": {
+    "text": "Automatisch",
+    "hash": "d461a493"
+  },
   "card-editor.clock-editor.automatic-format-from-your-profile": {
     "text": "Automatisch ({format}, uit je profiel)",
     "hash": "600a8008"
+  },
+  "card-editor.clock-editor.below": {
+    "text": "Onder de tijd",
+    "hash": "d7448c81"
+  },
+  "card-editor.clock-editor.clock-face": {
+    "text": "Wijzerplaat of cijfers",
+    "hash": "575d66a4"
   },
   "card-editor.clock-editor.custom-pattern": {
     "text": "Eigen patroon",
@@ -1351,21 +1595,69 @@
     "text": "Datumpatroon",
     "hash": "5067473c"
   },
+  "card-editor.clock-editor.date-place": {
+    "text": "Plaats van de datum",
+    "hash": "70b4f762"
+  },
+  "card-editor.clock-editor.digital": {
+    "text": "Digitaal",
+    "hash": "42be1f53"
+  },
+  "card-editor.clock-editor.end": {
+    "text": "Na de tijd",
+    "hash": "c997cbc1"
+  },
+  "card-editor.clock-editor.hours": {
+    "text": "Elk uur",
+    "hash": "a4bac465"
+  },
   "card-editor.clock-editor.iso-example": {
     "text": "ISO ({example})",
     "hash": "95d21a5b"
+  },
+  "card-editor.clock-editor.leading-zero": {
+    "text": "Nul voor het uur",
+    "hash": "52fd6fc2"
   },
   "card-editor.clock-editor.long-example": {
     "text": "Lang ({example})",
     "hash": "b695f8cd"
   },
+  "card-editor.clock-editor.marks": {
+    "text": "Streepjes",
+    "hash": "ba0071cd"
+  },
   "card-editor.clock-editor.medium-example": {
     "text": "Gemiddeld ({example})",
     "hash": "3487f256"
   },
+  "card-editor.clock-editor.minutes": {
+    "text": "Elke minuut",
+    "hash": "3c14fb8a"
+  },
+  "card-editor.clock-editor.no": {
+    "text": "Nee",
+    "hash": "1ea442a1"
+  },
+  "card-editor.clock-editor.none": {
+    "text": "Geen",
+    "hash": "dc937b59"
+  },
+  "card-editor.clock-editor.numerals": {
+    "text": "Cijfers op de plaat",
+    "hash": "5b4fb66b"
+  },
   "card-editor.clock-editor.numeric-example": {
     "text": "Numeriek ({example})",
     "hash": "244084a4"
+  },
+  "card-editor.clock-editor.quarters": {
+    "text": "Kwartieren",
+    "hash": "43aea86d"
+  },
+  "card-editor.clock-editor.second-hand": {
+    "text": "Secondewijzer",
+    "hash": "458b3e46"
   },
   "card-editor.clock-editor.short-example": {
     "text": "Kort ({example})",
@@ -1379,9 +1671,25 @@
     "text": "Seconden tonen",
     "hash": "f516b99a"
   },
+  "card-editor.clock-editor.smooth": {
+    "text": "Draait vloeiend",
+    "hash": "077dc6f7"
+  },
+  "card-editor.clock-editor.start": {
+    "text": "Voor de tijd",
+    "hash": "9e35e4d4"
+  },
+  "card-editor.clock-editor.tick": {
+    "text": "Tikt",
+    "hash": "5b50f27e"
+  },
   "card-editor.clock-editor.time-format": {
     "text": "Tijdnotatie",
     "hash": "80d7dcf2"
+  },
+  "card-editor.clock-editor.yes": {
+    "text": "Ja",
+    "hash": "85a39ab3"
   },
   "card-editor.clock-editor.yyyy-year-mmmm-mmm-month-name-mm-m-month": {
     "text": "YYYY jaar, MMMM / MMM maandnaam, MM / M maand, DD / D dag, dddd / ddd weekdag. Tekst tussen [haakjes] blijft ongewijzigd.",
@@ -1862,6 +2170,18 @@
   "card-editor.custom-card-editor.the-visual-editor-does-not-support-this": {
     "text": "De visuele editor ondersteunt deze configuratie niet: {error}",
     "hash": "1a86f614"
+  },
+  "card-editor.design-look-host.could-not-load-the-saved-looks": {
+    "text": "De opgeslagen vormgeving kon niet worden geladen.",
+    "hash": "642e1cb1"
+  },
+  "card-editor.design-look-host.loading-saved-looks": {
+    "text": "Opgeslagen vormgeving laden…",
+    "hash": "b7c3cbfc"
+  },
+  "card-editor.design-look-host.saved-looks": {
+    "text": "Opgeslagen vormgeving",
+    "hash": "d94d1e6f"
   },
   "card-editor.design-panel.a-background-image-replaces-a-gradient": {
     "text": "Een achtergrondafbeelding vervangt hier een kleurverloop. Verwijder de afbeelding om een kleurverloop te gebruiken.",
@@ -2847,6 +3167,10 @@
     "text": "Dagelijks",
     "hash": "b36c2611"
   },
+  "card-editor.forecast-editor.day-names": {
+    "text": "Dagnamen",
+    "hash": "ef24a65b"
+  },
   "card-editor.forecast-editor.forecast-type": {
     "text": "Type voorspelling",
     "hash": "11b20bfe"
@@ -2855,9 +3179,37 @@
     "text": "Elk uur",
     "hash": "eab0cd8f"
   },
+  "card-editor.forecast-editor.item-gap": {
+    "text": "Ruimte tussen dagen (px)",
+    "hash": "6c4b6998"
+  },
+  "card-editor.forecast-editor.layout": {
+    "text": "Indeling",
+    "hash": "a5119091"
+  },
+  "card-editor.forecast-editor.list": {
+    "text": "Onder elkaar",
+    "hash": "7527199d"
+  },
+  "card-editor.forecast-editor.long": {
+    "text": "Voluit",
+    "hash": "008dacb6"
+  },
+  "card-editor.forecast-editor.narrow": {
+    "text": "Eén letter",
+    "hash": "6a8be84f"
+  },
   "card-editor.forecast-editor.number-of-forecasts": {
     "text": "Aantal voorspellingen",
     "hash": "8eab2fc4"
+  },
+  "card-editor.forecast-editor.row": {
+    "text": "Naast elkaar",
+    "hash": "a3d7b387"
+  },
+  "card-editor.forecast-editor.short": {
+    "text": "Kort",
+    "hash": "f5d61ead"
   },
   "card-editor.forecast-editor.show-precipitation": {
     "text": "Neerslag tonen",
@@ -2870,6 +3222,14 @@
   "card-editor.forecast-editor.show-wind": {
     "text": "Wind tonen",
     "hash": "d00b7722"
+  },
+  "card-editor.forecast-editor.temperature-bar": {
+    "text": "Temperatuurbalk",
+    "hash": "a8762602"
+  },
+  "card-editor.forecast-editor.temperature-bar-help": {
+    "text": "Van laag tot hoog, op één schaal voor alle getoonde dagen.",
+    "hash": "fa103211"
   },
   "card-editor.forecast-editor.this-entity-has-no-type-forecast": {
     "text": "Deze entiteit heeft geen {type} voorspelling; {fallback} wordt getoond.",
@@ -2886,6 +3246,10 @@
   "card-editor.forecast-editor.weather-entity": {
     "text": "Weerentiteit",
     "hash": "64dca57b"
+  },
+  "card-editor.gauge-editor.angles-help": {
+    "text": "In graden: 0 is boven, met de klok mee. Leeg volgt de vorm.",
+    "hash": "a2848686"
   },
   "card-editor.gauge-editor.arc-thickness": {
     "text": "Boogdikte",
@@ -2907,9 +3271,25 @@
     "text": "Stip",
     "hash": "599079bc"
   },
+  "card-editor.gauge-editor.drag-along-the-arc-or-use-the": {
+    "text": "Sleep langs de boog, of gebruik de pijltjestoetsen, om de waarde in te stellen. Een entiteit die je niet kunt instellen, zoals een sensor, toont alleen haar waarde.",
+    "hash": "9e143b33"
+  },
+  "card-editor.gauge-editor.end-angle": {
+    "text": "Eindhoek",
+    "hash": "2266dc9b"
+  },
+  "card-editor.gauge-editor.ends": {
+    "text": "Uiteinden",
+    "hash": "e98982c9"
+  },
   "card-editor.gauge-editor.entity": {
     "text": "Entiteit",
     "hash": "2ed3bb60"
+  },
+  "card-editor.gauge-editor.flat": {
+    "text": "Recht",
+    "hash": "9285cedc"
   },
   "card-editor.gauge-editor.full-circle": {
     "text": "Vol (cirkel)",
@@ -2927,6 +3307,10 @@
     "text": "Half (halve cirkel)",
     "hash": "814df010"
   },
+  "card-editor.gauge-editor.interactive": {
+    "text": "Waarde instellen met de meter",
+    "hash": "165baac8"
+  },
   "card-editor.gauge-editor.line": {
     "text": "Lijn",
     "hash": "d7852cd0"
@@ -2943,6 +3327,10 @@
     "text": "Min",
     "hash": "dea79332"
   },
+  "card-editor.gauge-editor.minor-ticks": {
+    "text": "Kleine streepjes",
+    "hash": "27889a0d"
+  },
   "card-editor.gauge-editor.needle-colour": {
     "text": "Naaldkleur",
     "hash": "7d462013"
@@ -2958,6 +3346,14 @@
   "card-editor.gauge-editor.pointer": {
     "text": "Wijzer",
     "hash": "d00f1e4d"
+  },
+  "card-editor.gauge-editor.range-gap": {
+    "text": "Ruimte tussen bereiken",
+    "hash": "32404c38"
+  },
+  "card-editor.gauge-editor.round": {
+    "text": "Rond",
+    "hash": "cd9558ac"
   },
   "card-editor.gauge-editor.segments": {
     "text": "Segmenten",
@@ -2987,6 +3383,14 @@
     "text": "Grootte is de breedte in pixels. Boogdikte en waardegrootte gelden voor een meter van 100 breed.",
     "hash": "61d08e48"
   },
+  "card-editor.gauge-editor.start-angle": {
+    "text": "Beginhoek",
+    "hash": "d7659be0"
+  },
+  "card-editor.gauge-editor.step": {
+    "text": "Stap",
+    "hash": "8e6a6cca"
+  },
   "card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest": {
     "text": "De boog krijgt de kleur van het hoogste bereik op of onder de waarde.",
     "hash": "ff7f78ac"
@@ -3003,9 +3407,33 @@
     "text": "Kleur van de baan",
     "hash": "35fa3b90"
   },
+  "card-editor.gauge-editor.update-while-dragging": {
+    "text": "Bijwerken tijdens het slepen",
+    "hash": "f7d07777"
+  },
+  "card-editor.gauge-editor.value-above": {
+    "text": "Boven",
+    "hash": "80792346"
+  },
+  "card-editor.gauge-editor.value-below": {
+    "text": "Onder",
+    "hash": "a53dffff"
+  },
+  "card-editor.gauge-editor.value-center": {
+    "text": "Midden",
+    "hash": "45c19322"
+  },
+  "card-editor.gauge-editor.value-hidden": {
+    "text": "Verborgen",
+    "hash": "7e6fefff"
+  },
   "card-editor.gauge-editor.value-in-range-colour": {
     "text": "Waarde in bereikkleur",
     "hash": "7b4f06b3"
+  },
+  "card-editor.gauge-editor.value-position": {
+    "text": "Plaats van de waarde",
+    "hash": "4570f6fc"
   },
   "card-editor.gauge-editor.value-size": {
     "text": "Waardegrootte",
@@ -3087,6 +3515,22 @@
     "text": "Attribuut",
     "hash": "1d289028"
   },
+  "card-editor.graphs-editor.colour-ranges": {
+    "text": "Kleurbereiken",
+    "hash": "8de38687"
+  },
+  "card-editor.graphs-editor.curve": {
+    "text": "Lijnvorm",
+    "hash": "408c433e"
+  },
+  "card-editor.graphs-editor.dashed": {
+    "text": "Gestreept",
+    "hash": "2fe14ade"
+  },
+  "card-editor.graphs-editor.dotted": {
+    "text": "Gestippeld",
+    "hash": "be454f3c"
+  },
   "card-editor.graphs-editor.entity": {
     "text": "Entiteit",
     "hash": "2ed3bb60"
@@ -3103,6 +3547,10 @@
     "text": "Vulkleur",
     "hash": "1c298130"
   },
+  "card-editor.graphs-editor.grid-lines": {
+    "text": "Rasterlijnen",
+    "hash": "e9be782a"
+  },
   "card-editor.graphs-editor.hours-to-show": {
     "text": "Uren om te tonen",
     "hash": "e7b22ff2"
@@ -3111,9 +3559,17 @@
     "text": "Lijnkleur",
     "hash": "673561af"
   },
+  "card-editor.graphs-editor.line-style": {
+    "text": "Lijnstijl",
+    "hash": "2c4a93b5"
+  },
   "card-editor.graphs-editor.line-width": {
     "text": "Lijndikte",
     "hash": "9df01aeb"
+  },
+  "card-editor.graphs-editor.lower-bound": {
+    "text": "Ondergrens van de schaal",
+    "hash": "14749bb1"
   },
   "card-editor.graphs-editor.name-current-value-and-time-span-under": {
     "text": "Naam, huidige waarde en tijdsbereik onder de grafiek.",
@@ -3123,13 +3579,41 @@
     "text": "Punten per uur",
     "hash": "57fd6159"
   },
+  "card-editor.graphs-editor.show-extremes": {
+    "text": "Laagste en hoogste markeren",
+    "hash": "a9e5444e"
+  },
   "card-editor.graphs-editor.show-labels": {
     "text": "Labels tonen",
     "hash": "3df0f4e0"
   },
+  "card-editor.graphs-editor.show-last": {
+    "text": "Stip bij de laatste waarde",
+    "hash": "e624c8a3"
+  },
   "card-editor.graphs-editor.show-points": {
     "text": "Punten tonen",
     "hash": "d70e8290"
+  },
+  "card-editor.graphs-editor.smooth": {
+    "text": "Vloeiend",
+    "hash": "da519387"
+  },
+  "card-editor.graphs-editor.solid": {
+    "text": "Doorgetrokken",
+    "hash": "b8b311b0"
+  },
+  "card-editor.graphs-editor.step": {
+    "text": "Trappen",
+    "hash": "1de3df70"
+  },
+  "card-editor.graphs-editor.straight": {
+    "text": "Recht",
+    "hash": "dc81306b"
+  },
+  "card-editor.graphs-editor.upper-bound": {
+    "text": "Bovengrens van de schaal",
+    "hash": "e5dbbf69"
   },
   "card-editor.graphs-editor.values-are-averaged-per-period-2-every": {
     "text": "Waarden worden per periode gemiddeld (2 = elke 30 minuten). Leeg tekent elke opgeslagen wijziging.",
@@ -4307,9 +4791,25 @@
     "text": "De bibliotheek kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
     "hash": "68a412ae"
   },
+  "card-editor.light-editor.automatic": {
+    "text": "Helderheid of status",
+    "hash": "2e127af1"
+  },
   "card-editor.light-editor.brightness": {
     "text": "helderheid",
     "hash": "aa6ed6c9"
+  },
+  "card-editor.light-editor.circle": {
+    "text": "Cirkel",
+    "hash": "b93d3bce"
+  },
+  "card-editor.light-editor.collapse-off": {
+    "text": "Bediening verbergen als de lamp uit is",
+    "hash": "695d7e47"
+  },
+  "card-editor.light-editor.colour-control": {
+    "text": "Kleurkeuze",
+    "hash": "297dd0c9"
   },
   "card-editor.light-editor.colour-temperature": {
     "text": "kleurtemperatuur",
@@ -4323,6 +4823,18 @@
     "text": "Compacte modus",
     "hash": "e82b2a16"
   },
+  "card-editor.light-editor.controls": {
+    "text": "Bediening",
+    "hash": "799c2691"
+  },
+  "card-editor.light-editor.effect-list": {
+    "text": "Te tonen effecten",
+    "hash": "0ef24237"
+  },
+  "card-editor.light-editor.effect-list-help": {
+    "text": "Effectnamen met komma’s ertussen, in de gewenste volgorde. Leeg toont alles.",
+    "hash": "a1363222"
+  },
   "card-editor.light-editor.effects": {
     "text": "effecten",
     "hash": "888ad3a8"
@@ -4331,9 +4843,69 @@
     "text": "Entiteit",
     "hash": "2ed3bb60"
   },
+  "card-editor.light-editor.first-text": {
+    "text": "Eerste tekst",
+    "hash": "c27df53d"
+  },
+  "card-editor.light-editor.horizontal": {
+    "text": "Horizontaal",
+    "hash": "0abba441"
+  },
+  "card-editor.light-editor.hue": {
+    "text": "Tintschuif",
+    "hash": "9ce2f249"
+  },
+  "card-editor.light-editor.hue-saturation": {
+    "text": "Tint en verzadiging",
+    "hash": "980a9c2c"
+  },
   "card-editor.light-editor.icon": {
     "text": "Pictogram",
     "hash": "a35abcd6"
+  },
+  "card-editor.light-editor.icon-shape": {
+    "text": "Vorm achter het pictogram",
+    "hash": "f9c25482"
+  },
+  "card-editor.light-editor.inline": {
+    "text": "Helderheid naast de naam",
+    "hash": "0d1138b2"
+  },
+  "card-editor.light-editor.layout": {
+    "text": "Indeling",
+    "hash": "a5119091"
+  },
+  "card-editor.light-editor.light-colour": {
+    "text": "De kleur van de lamp gebruiken",
+    "hash": "bbc77a5a"
+  },
+  "card-editor.light-editor.none": {
+    "text": "Geen",
+    "hash": "dc937b59"
+  },
+  "card-editor.light-editor.picker": {
+    "text": "Kleurkiezer",
+    "hash": "01f082d1"
+  },
+  "card-editor.light-editor.power": {
+    "text": "Aan-uitknop",
+    "hash": "51b7d68b"
+  },
+  "card-editor.light-editor.rounded": {
+    "text": "Afgerond vierkant",
+    "hash": "f20f11a5"
+  },
+  "card-editor.light-editor.rows": {
+    "text": "In rijen",
+    "hash": "3873b3b0"
+  },
+  "card-editor.light-editor.saturation": {
+    "text": "Verzadigingsschuif",
+    "hash": "a9437629"
+  },
+  "card-editor.light-editor.second-text": {
+    "text": "Tweede tekst",
+    "hash": "9a096cf3"
   },
   "card-editor.light-editor.show-brightness": {
     "text": "Helderheid tonen",
@@ -4351,13 +4923,77 @@
     "text": "Effecten tonen",
     "hash": "f7c585f0"
   },
+  "card-editor.light-editor.show-figures": {
+    "text": "Cijfers tonen",
+    "hash": "7848fa8b"
+  },
+  "card-editor.light-editor.show-icons": {
+    "text": "Kleine pictogrammen tonen",
+    "hash": "fb8dac19"
+  },
+  "card-editor.light-editor.slider-height": {
+    "text": "Hoogte van de schuif (px)",
+    "hash": "74f48f28"
+  },
+  "card-editor.light-editor.slider-style": {
+    "text": "Stijl van de schuif",
+    "hash": "563c49c4"
+  },
+  "card-editor.light-editor.square": {
+    "text": "Vierkant",
+    "hash": "c11092bc"
+  },
+  "card-editor.light-editor.swatches": {
+    "text": "Kleurknoppen",
+    "hash": "6caa9aea"
+  },
+  "card-editor.light-editor.swatches-help": {
+    "text": "Maximaal 8 kleuren zoals #ff8800 of kelvinwaarden zoals 2700.",
+    "hash": "c83cb1e3"
+  },
+  "card-editor.light-editor.tabs": {
+    "text": "Eén tegelijk",
+    "hash": "56e4b18b"
+  },
   "card-editor.light-editor.tap-the-icon-to-turn-the-light-on-or-off": {
     "text": "Tik op het pictogram om de lamp aan of uit te zetten. Laat Pictogram leeg om het eigen pictogram van de lamp te tonen.",
     "hash": "bb72826e"
   },
+  "card-editor.light-editor.temperature-track": {
+    "text": "Baan van warm naar koel",
+    "hash": "0b5c5c93"
+  },
+  "card-editor.light-editor.text-last-changed": {
+    "text": "Laatst gewijzigd",
+    "hash": "d8c5670a"
+  },
+  "card-editor.light-editor.text-last-updated": {
+    "text": "Laatst bijgewerkt",
+    "hash": "382ac5f3"
+  },
+  "card-editor.light-editor.text-name": {
+    "text": "Naam",
+    "hash": "dcd1d522"
+  },
+  "card-editor.light-editor.text-state": {
+    "text": "Status",
+    "hash": "a3b50c47"
+  },
+  "card-editor.light-editor.thick": {
+    "text": "Gevulde balk",
+    "hash": "a4155835"
+  },
+  "card-editor.light-editor.thin": {
+    "text": "Met greep",
+    "hash": "361ff67c"
+  },
   "card-editor.light-editor.this-light-has-no-what-the-control-is": {
     "text": "Deze lamp heeft geen {what}; de bediening is verborgen.",
     "hash": "ec44ff96"
+  },
+  "card-editor.light-editor.vertical": {
+    "text": "Verticaal (pictogram boven)",
+    "hash": "1ae65216"
   },
   "card-editor.magic-card-editor.browse-looks": {
     "text": "Looks bekijken",
@@ -4598,6 +5234,22 @@
   "card-editor.pane-editor.yaml": {
     "text": "YAML",
     "hash": "9b6e8abe"
+  },
+  "card-editor.parts-field.change-them-in-the-design-studio": {
+    "text": "Aanpassen doe je in de Ontwerpstudio.",
+    "hash": "efe0ca58"
+  },
+  "card-editor.parts-field.moved-parts-and-own-layers": {
+    "text": "Verplaatste onderdelen en eigen lagen",
+    "hash": "9bc3b002"
+  },
+  "card-editor.parts-field.remove": {
+    "text": "Verwijderen",
+    "hash": "c3812fc4"
+  },
+  "card-editor.parts-field.remove-moved-parts-and-own-layers": {
+    "text": "Verplaatste onderdelen en eigen lagen verwijderen",
+    "hash": "dba006a3"
   },
   "card-editor.picker-parts.close": {
     "text": "Sluiten",
@@ -5215,9 +5867,21 @@
     "text": "Tabblad",
     "hash": "90ddf196"
   },
+  "card-editor.separator-editor.align": {
+    "text": "Uitlijning",
+    "hash": "9d597870"
+  },
+  "card-editor.separator-editor.center": {
+    "text": "Midden",
+    "hash": "45c19322"
+  },
   "card-editor.separator-editor.colour": {
     "text": "Kleur",
     "hash": "3a9dfa58"
+  },
+  "card-editor.separator-editor.dash": {
+    "text": "Streep (px)",
+    "hash": "c85b0f64"
   },
   "card-editor.separator-editor.dashed": {
     "text": "Gestreept",
@@ -5231,17 +5895,41 @@
     "text": "Gestippeld",
     "hash": "be454f3c"
   },
+  "card-editor.separator-editor.double": {
+    "text": "Dubbele lijn",
+    "hash": "18ea2194"
+  },
+  "card-editor.separator-editor.end": {
+    "text": "Einde",
+    "hash": "f4db1e48"
+  },
+  "card-editor.separator-editor.gap": {
+    "text": "Ruimte (px)",
+    "hash": "b80d9421"
+  },
   "card-editor.separator-editor.horizontal": {
     "text": "Horizontaal",
     "hash": "0abba441"
+  },
+  "card-editor.separator-editor.length": {
+    "text": "Lengte (%)",
+    "hash": "1f5604aa"
   },
   "card-editor.separator-editor.none": {
     "text": "Geen",
     "hash": "dc937b59"
   },
+  "card-editor.separator-editor.round": {
+    "text": "Ronde einden",
+    "hash": "c7378a6e"
+  },
   "card-editor.separator-editor.solid": {
     "text": "Doorgetrokken",
     "hash": "b8b311b0"
+  },
+  "card-editor.separator-editor.start": {
+    "text": "Begin",
+    "hash": "e4bb9f1e"
   },
   "card-editor.separator-editor.style": {
     "text": "Stijl",
@@ -5639,6 +6327,14 @@
     "text": "Attribuut",
     "hash": "1d289028"
   },
+  "card-editor.slider-editor.colour-ranges": {
+    "text": "Kleurbereiken",
+    "hash": "8de38687"
+  },
+  "card-editor.slider-editor.colour-ranges-help": {
+    "text": "De schuifregelaar neemt de kleur van het hoogste bereik dat de waarde heeft bereikt.",
+    "hash": "2eb27e49"
+  },
   "card-editor.slider-editor.direction": {
     "text": "Richting",
     "hash": "9c8a9579"
@@ -5655,6 +6351,10 @@
     "text": "Horizontaal",
     "hash": "0abba441"
   },
+  "card-editor.slider-editor.least-distance": {
+    "text": "Kleinste afstand",
+    "hash": "2f5ed745"
+  },
   "card-editor.slider-editor.max": {
     "text": "Max",
     "hash": "a1a5936d"
@@ -5662,6 +6362,22 @@
   "card-editor.slider-editor.min": {
     "text": "Min",
     "hash": "dea79332"
+  },
+  "card-editor.slider-editor.ranges-gradient": {
+    "text": "Verloop op de baan",
+    "hash": "0e5d0590"
+  },
+  "card-editor.slider-editor.ranges-segments": {
+    "text": "Blokken op de baan",
+    "hash": "52d66d95"
+  },
+  "card-editor.slider-editor.ranges-show-as": {
+    "text": "Bereiken tonen als",
+    "hash": "f096878c"
+  },
+  "card-editor.slider-editor.ranges-solid": {
+    "text": "Eén kleur",
+    "hash": "95230b16"
   },
   "card-editor.slider-editor.same-as-where-in-look": {
     "text": "Hetzelfde als Waar bij Uiterlijk.",
@@ -5686,6 +6402,18 @@
   "card-editor.slider-editor.track-colour": {
     "text": "Kleur van de baan",
     "hash": "35fa3b90"
+  },
+  "card-editor.slider-editor.two-handles": {
+    "text": "Twee grepen",
+    "hash": "a82d5d62"
+  },
+  "card-editor.slider-editor.upper-entity": {
+    "text": "Entiteit bovenste waarde",
+    "hash": "3debd557"
+  },
+  "card-editor.slider-editor.upper-entity-help": {
+    "text": "Een tweede getalentiteit. Laat leeg voor een thermostaat met een lage en een hoge temperatuur.",
+    "hash": "de14a3ed"
   },
   "card-editor.slider-editor.vertical": {
     "text": "Verticaal",
@@ -6867,9 +7595,41 @@
     "text": "Geanimeerde weerpictogrammen in plaats van statische",
     "hash": "fe50f52d"
   },
+  "card-editor.weather-editor.column": {
+    "text": "Onder elkaar",
+    "hash": "7527199d"
+  },
+  "card-editor.weather-editor.day-names": {
+    "text": "Dagnamen",
+    "hash": "ef24a65b"
+  },
   "card-editor.weather-editor.forecast-days": {
     "text": "Voorspellingsdagen",
     "hash": "0e4d802d"
+  },
+  "card-editor.weather-editor.item-gap": {
+    "text": "Ruimte tussen dagen (px)",
+    "hash": "6c4b6998"
+  },
+  "card-editor.weather-editor.layout": {
+    "text": "Indeling",
+    "hash": "a5119091"
+  },
+  "card-editor.weather-editor.long": {
+    "text": "Voluit",
+    "hash": "008dacb6"
+  },
+  "card-editor.weather-editor.narrow": {
+    "text": "Eén letter",
+    "hash": "6a8be84f"
+  },
+  "card-editor.weather-editor.row": {
+    "text": "Naast elkaar",
+    "hash": "a3d7b387"
+  },
+  "card-editor.weather-editor.short": {
+    "text": "Kort",
+    "hash": "f5d61ead"
   },
   "card-editor.weather-editor.show-condition": {
     "text": "Weertype tonen",

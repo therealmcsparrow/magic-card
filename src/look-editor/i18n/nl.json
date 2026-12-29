@@ -1,4 +1,60 @@
 {
+  "look-editor.designs.could-not-save": {
+    "text": "De vormgeving kon niet worden opgeslagen. Probeer het opnieuw.",
+    "hash": "fd071ee2"
+  },
+  "look-editor.designs.library-full": {
+    "text": "De bibliotheek is vol. Verwijder een opgeslagen ontwerp in Magic Card Utils en sla opnieuw op.",
+    "hash": "2c61b6c4"
+  },
+  "look-editor.designs.name": {
+    "text": "Naam",
+    "hash": "dcd1d522"
+  },
+  "look-editor.designs.name-is-taken": {
+    "text": "Je hebt al een ontwerp met de naam {name}. Kies een andere naam.",
+    "hash": "3023e0af"
+  },
+  "look-editor.designs.name-saved": {
+    "text": "{name} opgeslagen in Mijn ontwerpen.",
+    "hash": "f741c729"
+  },
+  "look-editor.designs.name-saved-partly": {
+    "text": "{name} opgeslagen in Mijn ontwerpen. Instellingen die bij deze kaart horen, zijn weggelaten.",
+    "hash": "57932a5e"
+  },
+  "look-editor.designs.needs-newer-utils": {
+    "text": "Voor het opslaan van ontwerpen is een nieuwere versie van Magic Card Utils nodig.",
+    "hash": "aebdd7f4"
+  },
+  "look-editor.designs.not-accepted": {
+    "text": "Magic Card Utils heeft deze vormgeving niet geaccepteerd.",
+    "hash": "bfbf7de9"
+  },
+  "look-editor.designs.only-an-administrator": {
+    "text": "Alleen een beheerder kan ontwerpen opslaan.",
+    "hash": "af0edcc6"
+  },
+  "look-editor.designs.save": {
+    "text": "Opslaan",
+    "hash": "1509f561"
+  },
+  "look-editor.designs.save-help": {
+    "text": "Slaat het op in Mijn ontwerpen, zodat je het op andere kaarten kunt gebruiken.",
+    "hash": "aaa6d1b6"
+  },
+  "look-editor.designs.save-this-look": {
+    "text": "Deze vormgeving opslaan",
+    "hash": "5b40ceea"
+  },
+  "look-editor.designs.type-a-name": {
+    "text": "Typ eerst een naam.",
+    "hash": "792001e1"
+  },
+  "look-editor.designs.with-magic-card-utils": {
+    "text": "Met de nieuwste Magic Card Utils kun je hier vormgeving opslaan en op andere kaarten gebruiken.",
+    "hash": "6a6fccc3"
+  },
   "look-editor.element.0-dots-moving-dashes-instead": {
     "text": "0 stippen: in plaats daarvan bewegende streepjes.",
     "hash": "2cd27b03"
@@ -979,6 +1035,10 @@
     "text": "Je systeem heeft verminderde beweging aan, dus dit uiterlijk blijft stilstaan.",
     "hash": "244c5d4f"
   },
+  "look-editor.my-designs.my-designs": {
+    "text": "Mijn ontwerpen",
+    "hash": "60b1c470"
+  },
   "look-editor.my-sliders.could-not-open-name": {
     "text": "{name} kon niet worden geopend. Probeer het opnieuw.",
     "hash": "5a3d6959"
@@ -1002,6 +1062,10 @@
   "look-editor.my-sliders.name-is-no-longer-in-utils": {
     "text": "{name} staat niet meer in Magic Card Utils.",
     "hash": "4710b880"
+  },
+  "look-editor.my-sliders.range-help": {
+    "text": "Een schuifregelaar die met een eigen minimum, maximum of stapgrootte is opgeslagen, stelt die in op deze kaart.",
+    "hash": "d7a48d1c"
   },
   "look-editor.own-drawings.drawing-removed": {
     "text": "Tekening verwijderd.",

@@ -2,6 +2,7 @@ import { DRAWING_MAX_MASKED, DRAWING_MAX_MASK_WORK, DRAWINGS_MAX_BYTES } from '.
 import { MAX_IMAGE_BOX } from '../contracts/svg-image';
 import type { SvgCssResolve } from '../contracts/svg-safety';
 import { usableDrawings } from '../slider-look/drawings';
+import { resolveVars } from './picture-colours';
 import { parseImage, sanitizeImage, serializeImage, type ImageError } from './sanitize';
 
 // Editor side: an SVG file as a drawing of a slider (contract slider-drawings), so shapes only.
@@ -64,6 +65,8 @@ export function cleanDrawing(markup: string, css?: SvgCssResolve): { svg: string
   }
   if ('error' in parsed) return { error: parsed.error };
   const { root } = parsed;
+  // a drawing is a picture of its own, where the variables of the page do not exist
+  resolveVars(root);
   const removed = new Set(parsed.stripped);
   if (root.querySelector('text, tspan')) removed.add('text');
   const hasText = removed.has('text');

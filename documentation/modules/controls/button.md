@@ -33,6 +33,101 @@ The state and attribute are formatted by Home Assistant, with the unit. Decimals
 
 The label can be a [Jinja template](../../yaml/value-syntax.md#jinja-templates). `entity` is the button's entity and `card_entity` is the card's. The tooltip and the accessible name use the rendered text.
 
+## Look per state
+
+A button can look different in each state. Open **Look per state** in the General tab, choose a state and change its text, icon, icon colour or design. Everything you leave empty stays as the button has it.
+
+| State | Key | When |
+| --- | --- | --- |
+| Off | `off` | The entity is off, or the button has no entity |
+| On | `on` | The entity is on or active, such as an open cover or a locked lock |
+| Unavailable | `unavailable` | The entity is unavailable or does not exist |
+| Pressed | `pressed` | While you press the button |
+| Busy | `busy` | After a tap, until the result is known |
+| Done | `done` | The tap worked |
+| Failed | `failed` | The tap did not work |
+
+The looks are stored under `states`. Each state takes `label`, `icon`, `icon_color` and `design`, with the same `design` keys as the button itself. The look while the mouse is over the button is the [hover design](../../design/hover.md). A state look goes on top of the conditional design rules of the button.
+
+## After a tap
+
+With **Show the result of a tap** on, the button shows that it is busy and then whether it worked. Busy has a spinning icon, Done a tick and Failed an exclamation mark, unless the state has an icon of its own. A screen reader says the result.
+
+| Label | Key | Type / values | Default | Effect |
+| --- | --- | --- | --- | --- |
+| Show the result of a tap | `feedback.enabled` | boolean | `false` | Shows Busy, then Done or Failed. |
+| Wait at most (s) | `feedback.wait` | 1 to 60 | `10` | Without a result by then, the tap counts as failed. |
+| Show the result for (s) | `feedback.show` | 0.5 to 10 | `2` | How long Done or Failed stays visible. |
+
+It works for actions that ask Home Assistant to do something, such as `toggle` and `perform-action`. Opening more info or another page has no result to show. When you switch something, the button waits until the entity really changes. When the entity does not exist, the button shows Failed. A second tap while the button is busy does nothing.
+
+## Parts and own layers
+
+`parts` moves, sizes, turns, hides or restyles a part of the button. `layers` adds your own text, icons and drawings over or behind it. You make them in the [Design studio](../../design-studio/README.md#move-size-and-turn-parts), or write them in YAML. Without these keys the button draws as usual. The card editor shows **Moved parts and own layers**, where you can remove both.
+
+Parts of a button: Icon (`icon`), text (`label`) and state (`state`).
+
+```yaml
+type: button
+entity: light.desk
+parts:
+  icon:
+    x: -20
+    scale: 1.4
+  label:
+    font_size: 18
+layers:
+  - kind: icon
+    icon: mdi:circle
+    x: 80
+    y: 8
+    w: 12
+    h: 20
+    color: entity
+    animate: pulse
+    when:
+      states: ["on"]
+```
+
+Places and sizes are percentages of the button, so a design keeps its proportions on a smaller or larger card.
+
+| Key in a part | Values |
+| --- | --- |
+| `x`, `y` | -100 to 100: how far it moves from its own place, in % of the width and height |
+| `scale` | 0.2 to 4 |
+| `rotate` | -180 to 180 degrees |
+| `hidden` | `true` or `false` |
+| `opacity` | 0 to 1 |
+| `color`, `background`, `border_color` | A colour, or `entity` for the colour of the entity |
+| `font_size`, `font_weight`, `letter_spacing` | 6 to 96, 100 to 900, -5 to 20 |
+| `font_family` | Up to four font names, 200 characters |
+| `border_width`, `radius`, `padding` | 0 to 12, 0 to 100, 0 to 40 |
+| `shadow` | `none`, `soft`, `strong` or `glow` |
+
+Which style keys have an effect depends on the part.
+
+| Key in a layer | Values |
+| --- | --- |
+| `kind` | `text`, `icon` or `svg` (required) |
+| `id`, `name` | An id of lower-case letters, digits, `-` and `_` (40 at most), and the name in the studio's list |
+| `x`, `y` | Left and top edge, -100 to 200 (default 35) |
+| `w`, `h` | Width and height, 1 to 300 (default 30) |
+| `rotate`, `opacity`, `color` | As for a part |
+| `hidden`, `behind` | `true` hides the layer, or draws it behind the control |
+| `locked` | Only stops dragging in the studio |
+| `when` | `states` (up to 10, each up to 64 characters), `above`, `below`. Every rule you set must hold |
+| `animate`, `duration` | `pulse`, `spin`, `blink` or `float`, and 0.2 to 20 seconds for one round (default 2; blink takes at least 0.5) |
+| `text`, `show` | `text` layers: your text (80 characters), and `text`, `value`, `name` or `state` |
+| `font_size`, `font_weight`, `font_family` | `text` layers, as for a part |
+| `icon` | `icon` layers |
+| `svg` | `svg` layers: the image as SVG text, at most 32 KiB for all image layers together |
+
+A module can have 20 layers. A value outside these limits, an unknown part and an unknown kind of layer are left out, and the rest is drawn.
+
+## Saved looks
+
+**Saved looks** lists the button designs in [My designs](../../design-studio/README.md). Pick one to give this button its look. The button keeps its own entity, text, icon and actions. This needs Magic Card Utils.
+
 ## Icon and text
 
 The Design tab has an Icon & text section in the Style group, for buttons only. Its settings are `design` keys, so they also work in the hover design and in conditional design rules. A key you leave out keeps the button as it is today.
@@ -81,6 +176,28 @@ The first time you pick an entity for a new button (no entity and no `actions` y
 
 After that the actions are yours to change. A button without actions does nothing on tap.
 
+## Press effect and second line
+
+| Key | Values | Meaning |
+| --- | --- | --- |
+| `button_options.press` | `shrink`, `sink`, `glow` | What the button does while you press it, with a pointer or with Enter or Space. With reduced motion switched on in your system, `shrink` and `sink` darken the button instead of moving it. |
+| `button_options.second_line` | boolean | Adds a smaller line under the label. Not on the icon-only style. |
+| `button_options.second_text` | text | The words of that line. In the card you can use a Jinja template. A saved design takes plain text only. |
+| `button_options.second_attribute` | attribute name | Without a text: shows this attribute instead of the state. |
+| `second_entity` | entity id | The entity of the second line. Default: the entity of the button. It belongs to the card and is not saved in a design. |
+
+The layout of icon and label (position of the icon, gap, alignment, icon size) is set in the design settings of the module.
+
+```yaml
+type: button
+entity: light.hallway
+label: Hallway
+second_entity: sensor.hallway_temperature
+button_options:
+  press: shrink
+  second_line: true
+```
+
 ## Example
 
 ```yaml
@@ -98,6 +215,29 @@ After that the actions are yours to change. A button without actions does nothin
       action: toggle
     hold_action:
       action: more-info
+```
+
+A garage door button that shows the result of a tap, with a look of its own while the door is open:
+
+```yaml
+- type: button
+  entity: cover.garage
+  label: Garage
+  icon: mdi:garage
+  feedback:
+    enabled: true
+    wait: 30
+  states:
+    on:
+      label: Garage is open
+      icon: mdi:garage-open
+      design:
+        background: "#ff9800"
+    failed:
+      label: Did not move
+  actions:
+    tap_action:
+      action: toggle
 ```
 
 A tall button with the icon above a truncated label, a round icon background, and a different layout while the light is on:

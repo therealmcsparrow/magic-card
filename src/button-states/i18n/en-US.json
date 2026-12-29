@@ -1,0 +1,18 @@
+{
+  "button-states.run.button": {
+    "text": "Button",
+    "hash": "707eab0c"
+  },
+  "button-states.run.done": {
+    "text": "{name}: done",
+    "hash": "77759a43"
+  },
+  "button-states.run.failed": {
+    "text": "{name}: failed",
+    "hash": "795b01c1"
+  },
+  "button-states.run.working": {
+    "text": "{name}: working",
+    "hash": "3a5840cd"
+  }
+}

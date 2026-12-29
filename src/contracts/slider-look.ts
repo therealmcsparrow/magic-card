@@ -1,12 +1,13 @@
 import type { TemplateResult } from 'lit';
-import type { AnimationConfig, ShapeKind, ShapeOptions } from '../types';
+import type { AnimationConfig, ColorRange, ShapeKind, ShapeOptions } from '../types';
 import type { ModuleView } from './lazy-module';
+import type { PlayWhen } from './parts';
 import type { SliderDrawings } from './slider-drawings';
 
-/** Contract: slider looks. Version 1.3.0. */
+/** Contract: slider looks. Version 1.4.0. */
 
-export const SLIDER_LOOK_CONTRACT = '1.3.0';
-export const SLIDER_LOOK_CONTRACT_REVISION = 7;
+export const SLIDER_LOOK_CONTRACT = '1.4.0';
+export const SLIDER_LOOK_CONTRACT_REVISION = 8;
 
 export type SliderTrackStyle = 'standard' | 'thin' | 'pill' | 'segmented' | 'glass' | 'big-fill';
 export type SliderThumb = 'line' | 'circle' | 'pill' | 'square' | 'none';
@@ -25,6 +26,8 @@ export type SliderAnimationTarget = 'track' | 'fill';
 /** One background animation of a slider. `target`: along the whole bar behind the fill (`track`, also when absent), or only in the filled part. */
 export interface SliderAnimation extends Omit<AnimationConfig, 'target'> {
   target?: SliderAnimationTarget;
+  /** What `trigger` cannot say: past a value, or for a moment after a change. Set beside no other condition. */
+  play?: PlayWhen;
 }
 
 /** The first valid entries play, the rest is ignored. */
@@ -87,6 +90,14 @@ export interface SliderLookConfig {
   drawings?: SliderDrawings;
   /** Background animations in the track and the fill. */
   slider_animations?: SliderAnimation[];
+  /** Colour ranges, as on the gauge. A range without `to` runs to the end of the slider. */
+  severity?: ColorRange[];
+  /** 'solid' (default): the fill takes the colour of the value's range; else the ranges lie along the track. */
+  range_style?: 'solid' | 'segments' | 'gradient';
+  /** Two handles: a low and a high value. */
+  range?: boolean;
+  /** The least distance between the two handles, in the unit of the slider. */
+  range_gap?: number;
 }
 
 // SLIDER_LOOK_KEYS and hasSliderLook live in slider-look.needs.ts, which magic-card.js imports; re-exported unchanged.

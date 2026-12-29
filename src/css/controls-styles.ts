@@ -129,6 +129,27 @@ export const controlsViewStyles = css`
     margin-top: 2px;
   }
 
+  /* the gauge as a dial */
+  .mc-gauge-grip {
+    cursor: grab;
+    pointer-events: stroke;
+    touch-action: none;
+  }
+
+  .mc-gauge-grip.mc-dragging {
+    cursor: grabbing;
+  }
+
+  .mc-gauge[role='slider']:focus {
+    outline: none;
+  }
+
+  .mc-gauge[role='slider']:focus-visible {
+    outline: 2px solid var(--primary-color, #03a9f4);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
   .mc-gauge--unavailable .mc-gauge-text {
     font-style: italic;
     opacity: 0.7;

@@ -10,7 +10,7 @@ The library needs the Magic Card Utils integration. Without it, a card still sho
 -   **Theme presets.** A theme you saved with Save as my preset in the [theme editor](../themes/README.md). The create dialog shows them under My presets, first. A theme preset is a starting point for a new theme. It is not an installed Home Assistant theme file.
 -   **Icons.** Icons saved from the [SVG editor](../svg-editor/README.md). A card uses one as `icon: mcu:<id>`.
 -   **Shapes.** Shapes saved from the [shape editor](../shape-editor/README.md). A card uses one with `ref`.
--   **Sliders.** Slider looks saved from the [slider builder](../slider-builder/README.md). You pick one under My sliders in the slider editor.
+-   **My designs.** Looks for sliders, buttons and gauges, made in the [Design studio](../design-studio/README.md). You pick one in the editor of the module.
 
 The library shows each kind of item in the Magic Card Utils tabs. The Library tab shows icons, shapes and sliders, the Animations tab shows animations, the Themes tab shows theme presets, and the Shapes tab lists shapes. See [Magic Card Utils](../magic-card-utils/README.md).
 

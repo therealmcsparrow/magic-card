@@ -2,7 +2,7 @@ import type { CSSResult, TemplateResult } from 'lit';
 import type { AnimationDoc } from '../anim-studio/model';
 import type { CustomShapeOptions } from './custom-shape';
 import type { ThemeDoc } from './theme-editor';
-import type { IconSummary, SavedIcon, SavedShape, SavedSliderInput } from './mcu-library';
+import type { IconSummary, SavedDesignInput, SavedDesignModule, SavedIcon, SavedShape, SavedSliderInput } from './mcu-library';
 import type { ImageBinding, ImageSummary, SavedImageInput } from './mcu-library-images';
 import type { SanitizeOptions, SvgImageApi } from './svg-image';
 import type { SvgCssResolve } from './svg-safety';
@@ -21,7 +21,7 @@ export const TRANSFER_MARKER_KEY = 'magic_card_export';
 export const TRANSFER_CHUNK = 'transfer';
 export const TRANSFER_CHUNK_FILE = 'magic-card-transfer.js';
 /** Hard ceiling of the transfer chunk (codec, safe parse, validators, transfer panel, library view, svg-css loader). */
-export const TRANSFER_CHUNK_CEILING = 99_328; // 97 KiB
+export const TRANSFER_CHUNK_CEILING = 129_024; // 126 KiB
 export const LOAD_TIMEOUT_MS = 8000;
 
 export const LIBRARY_CARDS_CHUNK = 'library-cards';
@@ -158,7 +158,7 @@ export function contactsOtherHost(value: string, key?: string): boolean {
 export const LOCAL_PATH_RE = /url\(\s*["']?\/(?!\/)/i;
 export const CARD_MOD_KEY_RE = /^card-mod-/i;
 
-export type TransferKind = 'animation' | 'theme' | 'shape' | 'icon' | 'image' | 'card' | 'slider';
+export type TransferKind = 'animation' | 'theme' | 'shape' | 'icon' | 'image' | 'card' | 'slider' | 'design';
 export type TransferFormat = 'yaml' | 'json';
 export type TransferHost = 'card-editor' | 'shape-editor' | 'svg-editor' | 'animation-studio' | 'theme-editor' | 'mcu-panel';
 
@@ -169,7 +169,7 @@ export const HOST_KINDS: Readonly<Record<TransferHost, readonly TransferKind[]>>
   'svg-editor': ['icon'],
   'animation-studio': ['animation'],
   'theme-editor': ['theme'],
-  'mcu-panel': ['icon', 'shape', 'image', 'animation', 'theme', 'slider'],
+  'mcu-panel': ['icon', 'shape', 'image', 'animation', 'theme', 'slider', 'design'],
 };
 /** The only hosts that open a panel with accept ['card'] (share this card, import a shared card). */
 export const CARD_KIND_HOSTS: readonly TransferHost[] = ['card-editor'];
@@ -294,9 +294,11 @@ export interface LibraryViewApi {
 /** Fired by the library view in 'mcu-panel': New (no id) or Edit of an icon or shape. */
 export const LIBRARY_OPEN_EVENT = 'mc-library-open';
 export interface LibraryOpenDetail {
-  kind: 'icon' | 'shape' | 'image' | 'slider';
+  kind: 'icon' | 'shape' | 'image' | 'slider' | 'design';
   /** Absent = New. */
   id?: string;
+  /** The module of a design; a new design without it is up to the host. */
+  module?: SavedDesignModule;
 }
 
 export interface IconData {
@@ -320,6 +322,7 @@ export interface TransferDataByKind {
   image: ImageData;
   card: SharedCardConfig;
   slider: Pick<SavedSliderInput, 'values' | 'drawings'>;
+  design: Pick<SavedDesignInput, 'module' | 'values'>;
 }
 
 export interface TransferItem<K extends TransferKind = TransferKind> {

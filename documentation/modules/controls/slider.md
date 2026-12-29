@@ -31,7 +31,7 @@ Empty Min, Max and Step use the entity's own range and step. The editor shows th
 
 Slider color and Track color are checked the same way as the slider look colours. A value that is not a colour falls back to the next choice in the table. A gradient in design `background` does not fill the track: set Track color to a colour instead.
 
-The look options (track, fill, handle, value display, shape, stops and live updates) are in [Look](#look) below.
+The look options (track, fill, handle, value display, shape, stops and live updates) are in [Look](#look) below. See also [Two handles](#two-handles) and [Colour ranges](#colour-ranges).
 
 -   Min and max only narrow the entity's range. Values outside what the entity accepts fall back to the entity's own limits, so the slider never sends a value the entity refuses.
 -   A step is used when it is a multiple of the entity's step. Otherwise the entity's step applies.
@@ -77,15 +77,65 @@ Presets are editor only. Picking one clears the look keys, then writes its own. 
 | Glass | Glass track, pill handle, value in the track | See-through track, pill handle |
 | Big fill | Big fill track, no handle, value in the track, auto fill, updates while you drag | Large fill with icon and value. Updates while you drag. |
 
-Reset look removes the look keys. Slider colour and Track colour stay, and so does `use_entity_color`. With only its colours set, a slider still says Default look here. After a preset, a saved slider or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a setting of the slider. Each preset, saved slider, reset and removed drawing is a step of its own, and Undo goes back one step at a time, up to 20 steps.
+Reset look removes the look keys, moved parts and own layers. Slider colour and Track colour stay, and so does `use_entity_color`. With only its colours set, a slider still says Default look here. After a preset, a saved slider or Reset look, a notice with **Undo** stays for 20 seconds. An **Undo** button also stays at the top of the list until you change a setting of the slider. Each preset, saved slider, reset and removed drawing is a step of its own, and Undo goes back one step at a time, up to 20 steps.
 
 On a card linked to a template, a setting that differs from the template has a **Reset to template** button under it. See [Overrides](../../editor/templates.md#overrides).
 
+### Two handles
+
+A slider with two handles sets a low and a high value, such as the two temperatures of a thermostat.
+
+| Label | Key | Values | Default | Effect |
+| --- | --- | --- | --- | --- |
+| Two handles | `range` | `true`, `false` | `false` | Shows a second handle. |
+| Upper value entity | `entity_high` | a `number` or `input_number` entity | none | The entity behind the upper handle. `entity` is the lower one, and must be a number entity too. |
+| Least distance | `range_gap` | 0 or more | 0 | How close the two handles may come, in the unit of the slider. |
+
+For a thermostat, set `entity` to the climate entity and leave `entity_high` out. The slider then sets `target_temp_low` and `target_temp_high` in one call. The thermostat must report both, which it only does in a mode with a temperature range.
+
+The low handle never passes the high one. Drag the fill between the handles to move both and keep the distance. Each handle is reachable with the keyboard and has its own label and value. With Update while dragging on, at most 4 updates a second are sent. A slider whose second entity is missing or unavailable shows as unavailable.
+
+```yaml
+type: slider
+range: true
+entity: input_number.night_temperature
+entity_high: input_number.day_temperature
+range_gap: 2
+min: 10
+max: 30
+```
+
+The upper handle and value are parts of their own, `handle_high` and `value_high`. They look like `handle` and `value` unless you change them.
+
+### Colour ranges
+
+`severity` gives the slider colours that depend on the value, as on the [gauge](gauge.md). Each range has a `from` and a `color`, and may have a `to`. The numbers are values of the slider, not percentages.
+
+| Label | Key | Values | Default | Effect |
+| --- | --- | --- | --- | --- |
+| Colour ranges | `severity` | list of `from`, `color` and optionally `to` | none | A range without `to` runs up to the next one. Up to 12 are drawn. |
+| Show ranges as | `range_style` | `solid`, `segments`, `gradient` | `solid` | `solid` colours the fill after the value. `segments` and `gradient` lay the ranges along the track, as blocks or blended. |
+
+A range colour takes the place of the slider colour. With two handles and `solid`, the fill takes the colour of the upper value.
+
+```yaml
+type: slider
+entity: input_number.load
+range_style: segments
+severity:
+  - from: 0
+    color: '#4caf50'
+  - from: 50
+    color: '#ff9800'
+  - from: 80
+    color: '#f44336'
+```
+
 ### My sliders
 
-My sliders lists the sliders you saved in the [slider builder](../../slider-builder/README.md) of Magic Card Utils. The list follows the library: a slider that you save there appears here, and one that you delete there disappears. It is not there when nothing is saved, or without a Magic Card Utils version with saved sliders.
+My sliders lists the sliders you saved in the [Design studio](../../design-studio/README.md) of Magic Card Utils. The list follows the library: a slider that you save there appears here, and one that you delete there disappears. It is not there when nothing is saved, or without a Magic Card Utils version with saved sliders.
 
-Picking one replaces the look keys with a copy of the saved ones, including its drawings, so the card does not need Magic Card Utils to show them. Slider colour, Track colour and the entity colour of the card stay. Where the card has none, it takes the saved colour. The notice says when the card kept colours that differ from the saved ones. A saved drawing that cannot be used is left out, and a warning names it.
+Picking one replaces the look keys with a copy of the saved ones, including its drawings, so the card does not need Magic Card Utils to show them. Slider colour, Track colour and the entity colour of the card stay. Where the card has none, it takes the saved colour. The notice says when the card kept colours that differ from the saved ones. A saved slider with its own minimum, maximum or step sets them on the card, and Undo takes them back. Entities, including `entity_high`, are never saved. A saved drawing that cannot be used is left out, and a warning names it.
 
 ### Track and fill
 
@@ -217,7 +267,7 @@ The track and fill are clipped to the shape. The handle stays on the track and i
 - On tap does not work here, because a tap sets the slider. Your own animations (`custom:`) and the other animation presets do not work either. The slider leaves out an entry with one of those.
 - The gaps of a segmented track stay empty.
 - The animations stop while the slider is off screen or while the card is paused, and they are not shown when the device asks for [reduced motion](#errors-and-reduced-motion).
-- A slider you save in the [slider builder](../../slider-builder/README.md) keeps its animations, but not the Entity for play condition.
+- A slider you save in the [Design studio](../../design-studio/README.md) keeps its animations, but not the Entity for play condition.
 
 ### Drawings
 
@@ -294,6 +344,67 @@ When the card is shown right to left, a horizontal slider mirrors.
 - Home, End, Page Up, Page Down and the values read by screen readers are unchanged.
 
 The slider follows the direction of the page and of its own container, and updates when either changes. Your card layout is never mirrored. See [Accessibility](../../accessibility/README.md#right-to-left).
+
+## Parts and own layers
+
+`parts` moves, sizes, turns, hides or restyles a part of the slider. `layers` adds your own text, icons and drawings over or behind it. You make them in the [Design studio](../../design-studio/README.md#move-size-and-turn-parts), or write them in YAML. Without these keys the slider draws as usual. The card editor shows **Moved parts and own layers**, where you can remove both.
+
+Parts of a slider: Track (`track`), fill (`fill`), handle (`handle`), value (`value`), icon (`icon`) and ticks (`ticks`), and with two handles the upper handle (`handle_high`) and upper value (`value_high`).
+
+```yaml
+type: slider
+entity: light.desk
+parts:
+  handle:
+    scale: 1.5
+    shadow: glow
+  value:
+    y: -30
+layers:
+  - kind: text
+    show: value
+    x: 0
+    y: 0
+    w: 30
+    h: 40
+    color: entity
+    font_size: 12
+```
+
+Places and sizes are percentages of the slider, so a design keeps its proportions on a smaller or larger card.
+
+| Key in a part | Values |
+| --- | --- |
+| `x`, `y` | -100 to 100: how far it moves from its own place, in % of the width and height |
+| `scale` | 0.2 to 4 |
+| `rotate` | -180 to 180 degrees |
+| `hidden` | `true` or `false` |
+| `opacity` | 0 to 1 |
+| `color`, `background`, `border_color` | A colour, or `entity` for the colour of the entity |
+| `font_size`, `font_weight`, `letter_spacing` | 6 to 96, 100 to 900, -5 to 20 |
+| `font_family` | Up to four font names, 200 characters |
+| `border_width`, `radius`, `padding` | 0 to 12, 0 to 100, 0 to 40 |
+| `shadow` | `none`, `soft`, `strong` or `glow` |
+
+Which style keys have an effect depends on the part.
+
+| Key in a layer | Values |
+| --- | --- |
+| `kind` | `text`, `icon` or `svg` (required) |
+| `id`, `name` | An id of lower-case letters, digits, `-` and `_` (40 at most), and the name in the studio's list |
+| `x`, `y` | Left and top edge, -100 to 200 (default 35) |
+| `w`, `h` | Width and height, 1 to 300 (default 30) |
+| `rotate`, `opacity`, `color` | As for a part |
+| `hidden`, `behind` | `true` hides the layer, or draws it behind the control |
+| `locked` | Only stops dragging in the studio |
+| `when` | `states` (up to 10, each up to 64 characters), `above`, `below`. Every rule you set must hold |
+| `animate`, `duration` | `pulse`, `spin`, `blink` or `float`, and 0.2 to 20 seconds for one round (default 2; blink takes at least 0.5) |
+| `text`, `show` | `text` layers: your text (80 characters), and `text`, `value`, `name` or `state` |
+| `font_size`, `font_weight`, `font_family` | `text` layers, as for a part |
+| `icon` | `icon` layers |
+| `svg` | `svg` layers: the image as SVG text, at most 32 KiB for all image layers together |
+
+A module can have 20 layers. A value outside these limits, an unknown part and an unknown kind of layer are left out, and the rest is drawn.
 
 ## Domains
 

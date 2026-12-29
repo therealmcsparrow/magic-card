@@ -24,7 +24,10 @@ card-editor	card-editor.animation-list.animation-colour	Animation color
 card-editor	card-editor.animation-list.colour	Color
 card-editor	card-editor.bar-editor.bar-colour	Bar color
 card-editor	card-editor.bar-editor.colour-ranges	Color ranges
+card-editor	card-editor.bar-editor.range-solid	One color
+card-editor	card-editor.bar-editor.range-style	Color ranges look
 card-editor	card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest	The bar takes the color of the highest range at or below the value; the bar color applies below the first range.
+card-editor	card-editor.bar-editor.value-centre	In the center
 card-editor	card-editor.bg-layers-model.colour	Color
 card-editor	card-editor.button-editor.icon-colour	Icon color
 card-editor	card-editor.card-settings.background-colour	Background color
@@ -58,10 +61,12 @@ card-editor	card-editor.gauge-editor.needle-colour	Needle color
 card-editor	card-editor.gauge-editor.one-colour	One color
 card-editor	card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest	The arc takes the color of the highest range at or below the value.
 card-editor	card-editor.gauge-editor.track-colour	Track color
+card-editor	card-editor.gauge-editor.value-center	Center
 card-editor	card-editor.gauge-editor.value-in-range-colour	Value in range color
 card-editor	card-editor.gradient-editor.colour	color
 card-editor	card-editor.gradient-editor.stop-num-colour	Stop {num} color
 card-editor	card-editor.gradient-editor.use-a-hex-colour-rgb-a-or-var-name	Use a hex color, rgb(a) or var(--name).
+card-editor	card-editor.graphs-editor.colour-ranges	Color ranges
 card-editor	card-editor.graphs-editor.fill-colour	Fill color
 card-editor	card-editor.graphs-editor.line-colour	Line color
 card-editor	card-editor.horizontal-editor.centre	Center
@@ -87,10 +92,15 @@ card-editor	card-editor.icon-fx-editor.the-empty-part-uses-the-colour-colour	The
 card-editor	card-editor.icon-fx-editor.up-to-32-kb-parts-with-fill-currentcolor	Up to 32 KB. Parts with fill="currentColor" take the icon color, parts with class="mc-accent" the accent color.
 card-editor	card-editor.icon-picker.customise-a-copy	Customize a copy
 card-editor	card-editor.library-sheet.maximise	Maximize
+card-editor	card-editor.light-editor.colour-control	Color control
 card-editor	card-editor.light-editor.colour-temperature	color temperature
 card-editor	card-editor.light-editor.colours	colors
+card-editor	card-editor.light-editor.light-colour	Use the color of the light
+card-editor	card-editor.light-editor.picker	Color picker
 card-editor	card-editor.light-editor.show-colour-picker	Show color picker
 card-editor	card-editor.light-editor.show-colour-temp	Show color temp
+card-editor	card-editor.light-editor.swatches	Color buttons
+card-editor	card-editor.light-editor.swatches-help	Up to 8 colors such as #ff8800 or kelvin numbers such as 2700.
 card-editor	card-editor.picker-parts.maximise	Maximize
 card-editor	card-editor.ring-editor.centre	Center
 card-editor	card-editor.ring-editor.colour	Color
@@ -98,7 +108,11 @@ card-editor	card-editor.ring-editor.ring-colour	Ring color
 card-editor	card-editor.ring-editor.ring-colour-from-this-remaining-up	Ring color from this remaining % up; overrides Color.
 card-editor	card-editor.ring-editor.ring-colour-from-this-value-up-overrides	Ring color from this value up; overrides Color.
 card-editor	card-editor.ring-editor.track-colour	Track color
+card-editor	card-editor.separator-editor.center	Center
 card-editor	card-editor.separator-editor.colour	Color
+card-editor	card-editor.slider-editor.colour-ranges	Color ranges
+card-editor	card-editor.slider-editor.colour-ranges-help	The slider takes the color of the highest range that the value has reached.
+card-editor	card-editor.slider-editor.ranges-solid	One color
 card-editor	card-editor.slider-editor.slider-colour	Slider color
 card-editor	card-editor.slider-editor.track-colour	Track color
 card-editor	card-editor.value-bg-editor.colour	Color
@@ -304,6 +318,9 @@ icon-library	icon-library.library.centre	Center
 icon-library	icon-library.library.centre-bulb	Center bulb
 icon-library	icon-library.library.led-strip-colour-chase	LED strip color chase
 controls	controls.light-view.name-colour	{name} color
+light-look	light-look.view.colour	Color
+light-look	light-look.view.name-colour	{name} color
+light-look	light-look.view.name-temperature	{name} color temperature
 image-tools	image-tools.mc-image-picker.thumbnails-show-the-saved-colours-on-the	Thumbnails show the saved colors. On the card the live parts change with their devices.
 image-tools	image-tools.mc-library-image-field.accent-colour	Accent color
 image-tools	image-tools.mc-library-image-field.colours	Colors
@@ -335,13 +352,68 @@ look-editor	look-editor.mc-slider-look-editor.slider-colour	Slider color
 look-editor	look-editor.mc-slider-look-editor.the-light-s-colour-if-that-is-on-or	The fill starts in the Slider color, which can also follow the entity. Gradient and Auto build on it.
 look-editor	look-editor.my-sliders.name-applied-own-colours-kept	{name} applied. This slider keeps its own colors.
 forum-shot	forum-shot.element.modes-legend	Colors
-slider-builder	slider-builder.drawing-field.keeps-its-own-colours	The drawing keeps its own colors.
-slider-builder	slider-builder.drawing-field.use-slider-colour	Use slider color
-slider-builder	slider-builder.slider-builder.about-the-preview	This is a test slider: move it as you like, nothing in your home changes. A theme of your own can give other colors.
-slider-builder	slider-builder.slider-builder.colours	Colors
-slider-builder	slider-builder.slider-builder.contrast-is-not-checked	Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.
-slider-builder	slider-builder.slider-builder.fields-did-not-load	The color, icon and shape fields did not load.
-slider-builder	slider-builder.slider-builder.track-colour	Track color
+design-studio	design-studio.bar.colour	Bar color
+design-studio	design-studio.bar.colour-ranges-help	Color ranges change the bar color with the value.
+design-studio	design-studio.bar.preset-ring-help	A full circle with the value in the center.
+design-studio	design-studio.bar.preset-three-quarter-help	Color ranges blend along three quarters of a circle.
+design-studio	design-studio.bar.range-solid	One color
+design-studio	design-studio.bar.range-style	Color ranges look
+design-studio	design-studio.bar.track-colour	Track color
+design-studio	design-studio.bar.value-centre	In the center
+design-studio	design-studio.button.align-centre	Center
+design-studio	design-studio.button.icon-colour	Icon color
+design-studio	design-studio.button.icon-follows-entity	Icon takes the color of the entity
+design-studio	design-studio.clock.preset-aurora-help	Slow colors behind the time
+design-studio	design-studio.drawing-field.keeps-its-own-colours	The drawing keeps its own colors.
+design-studio	design-studio.drawing-field.use-slider-colour	Use slider color
+design-studio	design-studio.gauge.about-the-preview	This is a test gauge: drag the handles on the arc to change its color ranges and thickness. A theme of your own can give other colors.
+design-studio	design-studio.gauge.colour-of-range-n	Color of range {n}
+design-studio	design-studio.gauge.colour-ranges	Color ranges
+design-studio	design-studio.gauge.end-of-colour-range	Boundary {n} of the color ranges
+design-studio	design-studio.gauge.needle-colour	Needle color
+design-studio	design-studio.gauge.one-colour	One color
+design-studio	design-studio.gauge.preset-quarter-help	A quarter circle in three colors
+design-studio	design-studio.gauge.track-colour	Track color
+design-studio	design-studio.gauge.value-center	Center
+design-studio	design-studio.gauge.value-in-range-colour	Value in range color
+design-studio	design-studio.graphs.colour-ranges	Color ranges
+design-studio	design-studio.graphs.fill-colour	Fill color
+design-studio	design-studio.graphs.line-colour	Line color
+design-studio	design-studio.light.colour-control	Color control
+design-studio	design-studio.light.colour-is-off	The color control is off.
+design-studio	design-studio.light.light-colour	Use the color of the light
+design-studio	design-studio.light.picker	Color picker
+design-studio	design-studio.light.preset-swatches	Color swatches
+design-studio	design-studio.light.preset-swatches-help	Buttons for fixed colors and a hue slider.
+design-studio	design-studio.light.remove-swatches	Remove the color buttons
+design-studio	design-studio.light.show-colour	Color
+design-studio	design-studio.light.show-temperature	Color temperature
+design-studio	design-studio.light.swatches	Color buttons
+design-studio	design-studio.light.swatches-help	Up to 8 colors such as #ff8800 or kelvin numbers such as 2700.
+design-studio	design-studio.light.temperature-is-off	The color temperature slider is off.
+design-studio	design-studio.look.add-stop	Add color
+design-studio	design-studio.look.delete-stop	Delete color {n}
+design-studio	design-studio.look.group-colour	Color
+design-studio	design-studio.look.outline-colour	Text outline color
+design-studio	design-studio.look.saturate	Color strength
+design-studio	design-studio.look.stop	Color {n}
+design-studio	design-studio.parts.border-colour	Border color
+design-studio	design-studio.parts.colour	Color
+design-studio	design-studio.parts.no-ranges	There are no colored ranges yet.
+design-studio	design-studio.selection.part-colour	Color control
+design-studio	design-studio.selection.part-ranges	Color ranges
+design-studio	design-studio.separator.center	Center
+design-studio	design-studio.separator.colour	Line color
+design-studio	design-studio.separator.preset-glow-help	A colored line with a glow
+design-studio	design-studio.slider.about-the-preview	This is a test slider, so nothing in your home changes. A theme of your own can give other colors.
+design-studio	design-studio.slider.colour-of-range-n	Color of range {n}
+design-studio	design-studio.slider.colour-ranges-help	Colors that depend on the value. A range runs up to the next one.
+design-studio	design-studio.slider.contrast-is-not-checked	Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.
+design-studio	design-studio.slider.ranges-solid	One color
+design-studio	design-studio.slider.track-colour	Track color
+design-studio	design-studio.studio.colours	Colors
+design-studio	design-studio.studio.fields-did-not-load	The color, icon and shape fields did not load.
+design-studio	design-studio.weather.preset-aurora-help	Slow colors behind the weather
 theme-presets	theme-presets.library.amber-on-blue-grey-mirage	Amber on blue-gray mirage.
 theme-presets	theme-presets.library.clean-primer-blues-and-neutral-greys	Clean Primer blues and neutral grays.
 theme-presets	theme-presets.library.deep-petrol-and-steel-grey-with-a	Deep petrol and steel-gray with a coolant-cyan accent; copper at night.

@@ -28,11 +28,11 @@ afterEach(() => {
 
 describe('lazy-module 1.2.0 tables', () => {
   it('names the two look chunks', () => {
-    expect(LAZY_MODULE_CONTRACT).toBe('1.16.0');
+    expect(LAZY_MODULE_CONTRACT).toBe('1.18.0');
     expect(LAZY_CHUNK_FILES['flow-look']).toBe('magic-card-flow-look.js');
     expect(LAZY_CHUNK_FILES['slider-look']).toBe('magic-card-slider-look.js');
     expect(LAZY_CHUNK_CEILINGS['flow-look']).toBe(32_768);
-    expect(LAZY_CHUNK_CEILINGS['slider-look']).toBe(31_744);
+    expect(LAZY_CHUNK_CEILINGS['slider-look']).toBe(43_008);
     expect(Object.keys(LAZY_MODULE_TYPES)).not.toContain('flow-look');
     expect(Object.keys(LAZY_MODULE_TYPES)).not.toContain('slider-look');
     expect(Object.keys(lazyChunks)).toEqual(expect.arrayContaining(['flow-look', 'slider-look']));

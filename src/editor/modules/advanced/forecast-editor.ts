@@ -7,6 +7,8 @@ import { animatedIconsNote, renderIconFxEditor } from '../../components/icon-fx-
 import { entityFor, buildSyncContext } from '../base-editor';
 import { t, m, type MessageIndex } from '../../i18n';
 import { renderEntitySourceField } from '../../components/entity-source';
+import { renderPartsField } from '../../components/parts-field';
+import '../../components/design-look-host';
 
 const TYPE_LABELS: Record<ForecastType, MessageIndex> = { daily: m('card-editor.forecast-editor.daily'), hourly: m('card-editor.forecast-editor.hourly'), twice_daily: m('card-editor.forecast-editor.twice-daily') };
 
@@ -37,6 +39,21 @@ export const forecastEditor: ModuleEditor = {
         ${renderToggleField(t('card-editor.forecast-editor.show-temperature'), c.show_temperature !== false, (v) => onChange({ ...c, show_temperature: v }), 'show_temperature', syncCtx)}
         ${renderToggleField(t('card-editor.forecast-editor.show-precipitation'), c.show_precipitation !== false, (v) => onChange({ ...c, show_precipitation: v }), 'show_precipitation', syncCtx)}
         ${renderToggleField(t('card-editor.forecast-editor.show-wind'), c.show_wind, (v) => onChange({ ...c, show_wind: v }), 'show_wind', syncCtx)}
+        ${renderSelectField(t('card-editor.forecast-editor.layout'), c.forecast_layout ?? 'row', [
+          { label: t('card-editor.forecast-editor.row'), value: 'row' },
+          { label: t('card-editor.forecast-editor.list'), value: 'list' },
+        ], (v) => onChange({ ...c, forecast_layout: v === 'list' ? 'list' : undefined }), 'forecast_layout', syncCtx)}
+        ${renderNumberField(t('card-editor.forecast-editor.item-gap'), c.item_gap, (v) => onChange({ ...c, item_gap: Number.isFinite(v) ? v : undefined }), { min: 0, max: 40, optional: true }, 'item_gap', syncCtx)}
+        ${current === 'hourly'
+          ? nothing
+          : html`${renderSelectField(t('card-editor.forecast-editor.day-names'), c.day_names ?? 'short', [
+              { label: t('card-editor.forecast-editor.narrow'), value: 'narrow' },
+              { label: t('card-editor.forecast-editor.short'), value: 'short' },
+              { label: t('card-editor.forecast-editor.long'), value: 'long' },
+            ], (v) => onChange({ ...c, day_names: v === 'short' ? undefined : (v as ForecastModuleConfig['day_names']) }), 'day_names', syncCtx)}
+            ${renderToggleField(t('card-editor.forecast-editor.temperature-bar'), c.temp_bar, (v) => onChange({ ...c, temp_bar: v || undefined }), 'temp_bar', syncCtx, t('card-editor.forecast-editor.temperature-bar-help'))}`}
+        ${renderPartsField(c, onChange)}
+        <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: typeof c) => onChange(next)}></mc-design-look-host>
       </div>
     `;
   },
