@@ -258,7 +258,7 @@ export function mergeTemplateWithOverrides(
 
           // Content fields: only override if not synced
           const contentKeys = [
-            'text', 'icon', 'entity', 'image', 'content', 'label',
+            'text', 'icon', 'image', 'content', 'label',
             'attribute', 'prefix', 'suffix', 'url', 'service', 'service_data', 'data',
             'use_entity', 'entity_display',
             'use_entity_icon', 'use_entity_color', 'icon_color', 'size',
@@ -274,8 +274,12 @@ export function mergeTemplateWithOverrides(
               delete (mod as Record<string, unknown>)[key];
             }
           }
-          if (mod.type === 'slider') keepLocal(mod, localMod, modNotSynced, SLIDER_OWN_KEYS);
-          if (mod.type === 'button' || mod.type === 'gauge' || (mod.type !== 'slider' && modNotSynced.has(OWN_DESIGN))) keepLocal(mod, localMod, modNotSynced, ownSettings(localMod, modNotSynced));
+          const own = mod.type === 'slider'
+            ? SLIDER_OWN_KEYS
+            : mod.type === 'button' || mod.type === 'gauge' || modNotSynced.has(OWN_DESIGN)
+              ? ownSettings(localMod, modNotSynced)
+              : [];
+          keepLocal(mod, localMod, modNotSynced, own);
           // Layout children: the whole child list is one override (edits of any child mark it)
           const listKey = childListKey(mod);
           if (listKey && modNotSynced.has(listKey) && (localMod as Record<string, unknown>)[listKey] !== undefined) {
