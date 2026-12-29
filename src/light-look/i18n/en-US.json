@@ -1,0 +1,58 @@
+{
+  "light-look.view.brightness": {
+    "text": "Brightness",
+    "hash": "ec811d30"
+  },
+  "light-look.view.colour": {
+    "text": "Color",
+    "hash": "3a9dfa58"
+  },
+  "light-look.view.controls": {
+    "text": "Light controls",
+    "hash": "20d95648"
+  },
+  "light-look.view.effect": {
+    "text": "Effect",
+    "hash": "2252d5cf"
+  },
+  "light-look.view.name-brightness": {
+    "text": "{name} brightness",
+    "hash": "2a21cba0"
+  },
+  "light-look.view.name-colour": {
+    "text": "{name} color",
+    "hash": "5b55cbe0"
+  },
+  "light-look.view.name-effect": {
+    "text": "{name} effect",
+    "hash": "048b8b7c"
+  },
+  "light-look.view.name-hue": {
+    "text": "{name} hue",
+    "hash": "80b046de"
+  },
+  "light-look.view.name-power": {
+    "text": "{name} power",
+    "hash": "42c5c699"
+  },
+  "light-look.view.name-saturation": {
+    "text": "{name} saturation",
+    "hash": "44bad48f"
+  },
+  "light-look.view.name-swatch": {
+    "text": "Set {name} to {value}",
+    "hash": "3b90d523"
+  },
+  "light-look.view.name-temperature": {
+    "text": "{name} color temperature",
+    "hash": "48e102a5"
+  },
+  "light-look.view.name-toggle": {
+    "text": "Toggle {name}",
+    "hash": "8601786e"
+  },
+  "light-look.view.temperature": {
+    "text": "Temperature",
+    "hash": "b958ce8b"
+  }
+}

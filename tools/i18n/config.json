@@ -22,6 +22,7 @@
     "modules-extra": { "dir": "src/modules/i18n", "roots": ["src/modules/advanced/custom-card-view.ts", "src/modules/advanced/forecast-view.ts", "src/modules/content/camera-view.ts", "src/modules/content/graphs-view.ts", "src/modules/layout/tabs-view.ts"] },
     "card-pause": { "dir": "src/card/pause-i18n", "roots": ["src/card/card-pause.ts"] },
     "button-states": { "dir": "src/button-states/i18n", "roots": ["src/button-states"] },
+    "light-look": { "dir": "src/light-look/i18n", "roots": ["src/light-look"] },
     "image-tools": { "dir": "src/image-tools/i18n", "roots": ["src/image-tools"] },
     "look-editor": { "dir": "src/look-editor/i18n", "roots": ["src/look-editor"] },
     "card-status": { "dir": "src/card-status/i18n", "roots": ["src/card-status"] },
