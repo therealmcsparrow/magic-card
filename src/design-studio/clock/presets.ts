@@ -31,6 +31,23 @@ export const clockPresets = (): PartPreset[] => [
     values: { date_format: 'long', parts: { time: { font_size: 22, font_weight: 400 }, date: { font_size: 18, font_weight: 600 } } },
   },
   {
+    id: 'dial',
+    label: t('design-studio.clock.preset-dial'),
+    description: t('design-studio.clock.preset-dial-help'),
+    preview: '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="28" cy="28" r="23" stroke-width="2"/><path d="M28 28V15M28 28l10 6" stroke-width="3"/></svg>',
+    values: { clock_face: 'analogue', date_format: 'long' },
+  },
+  {
+    id: 'station',
+    label: t('design-studio.clock.preset-station'),
+    description: t('design-studio.clock.preset-station-help'),
+    preview: '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round"><circle cx="28" cy="28" r="25" fill="#fff" stroke="#222" stroke-width="3"/><path d="M28 28V14M28 28h14" stroke="#222" stroke-width="3"/><path d="M28 32L18 17" stroke="#d32f2f" stroke-width="1.5"/></svg>',
+    values: {
+      clock_face: 'analogue', marks: 'minutes', numerals: 'all', show_seconds: true, second_hand: 'smooth', show_date: false,
+      parts: { face: { color: '#ffffff' }, marks: { color: '#222222' }, hour: { color: '#222222' }, minute: { color: '#222222' }, second: { color: '#d32f2f' } },
+    },
+  },
+  {
     id: 'navy',
     label: t('design-studio.clock.preset-navy'),
     description: t('design-studio.clock.preset-navy-help'),

@@ -22,7 +22,7 @@ export const PART_NAMES = {
   slider: ['track', 'fill', 'handle', 'handle_high', 'value', 'value_high', 'icon', 'ticks'],
   bar: ['track', 'fill', 'value'],
   graphs: ['line', 'area', 'points', 'name', 'meta'],
-  clock: ['time', 'date', 'background'],
+  clock: ['time', 'date', 'face', 'marks', 'hour', 'minute', 'second', 'background'],
   weather: ['icon', 'temperature', 'condition', 'forecast', 'background'],
   // every part stands for that piece in all days alike; `day` is the box of one day
   forecast: ['day', 'label', 'icon', 'temperature', 'low', 'rain', 'wind', 'range', 'background'],
@@ -113,7 +113,7 @@ export const PART_KINDS: { [M in PartsModule]: Record<(typeof PART_NAMES)[M][num
   slider: { track: 'surface', fill: 'surface', handle: 'surface', handle_high: 'surface', value: 'box', value_high: 'box', icon: 'icon', ticks: 'box' },
   bar: { track: 'surface', fill: 'surface', value: 'box' },
   graphs: { line: 'shape', area: 'shape', points: 'shape', name: 'box', meta: 'box' },
-  clock: { time: 'box', date: 'box', background: 'background' },
+  clock: { time: 'box', date: 'box', face: 'shape', marks: 'shape', hour: 'shape', minute: 'shape', second: 'shape', background: 'background' },
   weather: { icon: 'icon', temperature: 'box', condition: 'box', forecast: 'box', background: 'background' },
   forecast: { day: 'box', label: 'box', icon: 'icon', temperature: 'box', low: 'box', rain: 'box', wind: 'box', range: 'box', background: 'background' },
   separator: { line: 'line' },

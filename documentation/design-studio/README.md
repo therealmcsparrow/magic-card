@@ -30,7 +30,7 @@ The settings of a module still say what a control is made of. On top of that, th
 | Gauge | Arc, colour ranges, ticks, needle, value, unit, name, limits |
 | Bar | Track, fill, value |
 | Graph | Line, area, points, name, the current value and time span |
-| Clock | Time, date, background |
+| Clock | Time, date, dial, marks and numbers, hour hand, minute hand, second hand, background |
 | Weather | Icon, temperature, condition, forecast row, background |
 | Forecast | Day, day name, icon, temperature, low temperature, rain, wind, temperature bar, background |
 | Separator | Line |
@@ -163,7 +163,7 @@ A graph line can be straight, smooth or stepped, and solid, dashed or dotted. A 
 
 ## Clocks
 
-The preview shows the time of your own device and keeps ticking. 12 or 24 hours is set on the card. Layers stay where you put them while the seconds change.
+The preview shows the time of your own device and keeps ticking. Choose a digital or an analogue face, the marks and numbers of the dial, how the second hand moves and where the date goes. **Time format** saves 12 or 24 hours with the design; with **As the card says**, the card keeps its own. See [Clock](../modules/advanced/clock.md#options). Layers stay where you put them while the seconds change.
 
 ## Weather and forecasts
 
@@ -184,7 +184,7 @@ A separator is one line high. A text layer can sit in the middle of it as a head
 
 The card gets a copy. Changing or deleting the saved design later does not change the card. Pick it again to get the new version.
 
-A slider keeps the colours it already has and takes the saved ones only where it has none. Every other module takes the whole look and keeps what belongs to the card: its entity, text, icon and actions, the Min and Max of a gauge or bar, the hours of a graph, 12 or 24 hours on a clock, and daily or hourly on a forecast. Undo takes it back.
+A slider keeps the colours it already has and takes the saved ones only where it has none. Every other module takes the whole look and keeps what belongs to the card: its entity, text, icon and actions, the Min and Max of a gauge or bar, the hours of a graph, 12 or 24 hours on a clock when the design does not set them, and daily or hourly on a forecast. Undo takes it back.
 
 Under Saved looks you can also save the look of the module you are editing, without opening the studio.
 

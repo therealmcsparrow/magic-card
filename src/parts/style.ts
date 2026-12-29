@@ -109,9 +109,9 @@ export function gradientDefs(type: PartsModule, parts: Partial<Record<PartName, 
   const kinds = PART_KINDS[type] as Record<string, PartKind>;
   const drawn = Object.entries(parts).filter(([name, l]) => l.gradient && (kinds[name] === 'shape' || kinds[name] === 'label'));
   if (!drawn.length) return;
-  const [width, height] = type === 'graphs' ? [200, 60] : [100, drawingHeight(mod as GaugeModuleConfig, false)];
+  const [width, height] = type === 'graphs' ? [200, 60] : [100, type === 'clock' ? 100 : drawingHeight(mod as GaugeModuleConfig, false)];
   const defs = drawn.map(([name, l]) => svgGradient(`mcg-${mark}-${name}`, l.gradient!, stateObj, width, height));
-  return { sel: type === 'graphs' ? '.mc-graphs>svg' : '.mc-gauge>svg', content: svg`<defs>${defs}</defs>` };
+  return { sel: type === 'graphs' ? '.mc-graphs>svg' : type === 'clock' ? '.mc-clock>svg' : '.mc-gauge>svg', content: svg`<defs>${defs}</defs>` };
 }
 
 /** The rules of all parts of one module; `at` is its mark selector. */

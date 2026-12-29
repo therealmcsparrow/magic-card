@@ -8,6 +8,62 @@ export const extrasViewStyles = css`
     font-variant-numeric: tabular-nums;
   }
 
+  .mc-clock-dial {
+    width: 9rem;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .mc-clock-face {
+    stroke: var(--divider-color, #8884);
+    stroke-width: 2;
+  }
+
+  .mc-clock-marks {
+    stroke: var(--mc-design-color, var(--primary-text-color));
+    stroke-width: 1.2;
+  }
+
+  .mc-clock-numerals {
+    fill: var(--mc-design-color, var(--primary-text-color));
+    font-size: 9px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .mc-clock-hour {
+    stroke: var(--mc-design-color, var(--primary-text-color));
+    stroke-width: 4.5;
+  }
+
+  .mc-clock-minute {
+    stroke: var(--mc-design-color, var(--primary-text-color));
+    stroke-width: 3;
+  }
+
+  .mc-clock-second {
+    stroke: var(--primary-color, #03a9f4);
+    stroke-width: 1.2;
+  }
+
+  .mc-clock-sweep {
+    transform-origin: 50px 50px;
+    animation: mc-clock-sweep 60s linear infinite;
+  }
+
+  @keyframes mc-clock-sweep {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   .mc-clock-date {
     overflow-wrap: anywhere;
     font-size: var(--mc-font-size-sm);

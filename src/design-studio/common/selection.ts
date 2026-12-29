@@ -105,6 +105,11 @@ const PART_LABELS: Record<PartName, () => string> = {
   rain: () => t('design-studio.selection.part-rain'),
   wind: () => t('design-studio.selection.part-wind'),
   range: () => t('design-studio.selection.part-range'),
+  face: () => t('design-studio.selection.part-face'),
+  marks: () => t('design-studio.selection.part-marks'),
+  hour: () => t('design-studio.selection.part-hour'),
+  minute: () => t('design-studio.selection.part-minute'),
+  second: () => t('design-studio.selection.part-second'),
 };
 const LAYER_LABELS: Record<OwnLayer['kind'], () => string> = {
   text: () => t('design-studio.selection.layer-text'),

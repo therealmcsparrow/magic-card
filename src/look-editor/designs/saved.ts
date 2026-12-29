@@ -63,12 +63,15 @@ export function applySavedDesign<T extends object>(c: T, s: SavedDesign | SavedD
   const shared = sharedDesign(s.module, own, '', []) ?? {};
   const kept = Object.fromEntries(Object.entries(own).filter(([k]) => !(k in shared)));
   const icon = next.icon;
+  // 12 or 24 hours stays the card's own when the design says nothing about it
+  const format12 = next.format_12h;
   for (const k of KEYS[s.module]) delete next[k];
   const left: LeftOut[] = [];
   const values = copy(designValues(s.module, s?.values, left));
   dropped?.push(...left.map((l) => l.path));
   if (values.severity) values.severity = scale(values.severity as Range[], [0, 100], limits(next));
   if (icon) values.icon = icon;
+  if (format12 !== undefined) values.format_12h ??= format12;
   const design = { ...kept, ...(values.design as Bag | undefined) };
   delete values.design;
   return { ...next, ...values, ...(Object.keys(design).length ? { design } : {}) } as T;

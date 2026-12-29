@@ -371,7 +371,7 @@ Every module accepts `entity` where it makes sense, plus `design`, `actions` and
 
 | `type` | What it does | Key options |
 | --- | --- | --- |
-| `clock` | Current time and date | `format_12h` (unset follows your profile), `show_seconds`, `show_date`, `date_format` (`short`, `medium`, `long`, `numeric`, `iso`, or a pattern of tokens such as `YYYY`, `MMMM`, `dddd` and `[text]`) |
+| `clock` | Current time and date | `clock_face` (`digital`, `analogue`), `marks`, `numerals`, `second_hand`, `format_12h` (unset follows your profile), `leading_zero`, `show_seconds`, `show_date`, `date_place`, `date_format` (`short`, `medium`, `long`, `numeric`, `iso`, or a pattern of tokens such as `YYYY`, `MMMM`, `dddd` and `[text]`) |
 | `weather` | Current weather | `entity` (a weather entity), `show_temperature`, `show_condition`, `show_forecast`, `forecast_days`, `animated_icons` (on for new modules; existing cards without the key keep static icons) |
 | `forecast` | A forecast list | `entity`, `forecast_type` (`daily`, `hourly`, `twice_daily`), `num_forecasts`, `show_temperature`, `show_precipitation`, `show_wind`, `animated_icons` (on for new modules; existing cards without the key keep static icons) |
 | `video-bg` | A video | `url`, `poster`, `fit` (`cover`, `contain`), `autoplay`, `loop`, `muted` (on by default) |
