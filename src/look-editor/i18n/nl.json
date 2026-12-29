@@ -1063,6 +1063,10 @@
     "text": "{name} staat niet meer in Magic Card Utils.",
     "hash": "4710b880"
   },
+  "look-editor.my-sliders.range-help": {
+    "text": "Een schuifregelaar die met een eigen minimum, maximum of stapgrootte is opgeslagen, stelt die in op deze kaart.",
+    "hash": "d7a48d1c"
+  },
   "look-editor.own-drawings.drawing-removed": {
     "text": "Tekening verwijderd.",
     "hash": "97faf7f9"

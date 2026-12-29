@@ -1438,6 +1438,11 @@
       "name": "The value that replaces name in the text."
     }
   },
+  "look-editor.my-sliders.range-help": {
+    "text": "A slider saved with its own minimum, maximum or step sets them on this card.",
+    "note": "Help below the list of saved sliders.",
+    "max": 130
+  },
   "look-editor.own-drawings.drawing-removed": {
     "text": "Drawing removed.",
     "note": "Toast after an own drawing is taken out of the slider, followed by an Undo button.",
