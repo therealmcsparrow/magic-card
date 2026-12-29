@@ -23,11 +23,26 @@ const SHADOWS: Record<string, string> = {
   glow: 'drop-shadow(0 0 6px currentColor)',
 };
 
+/** `w` and `h` stretch the drawn part, so borders and corners are written the other way round. */
+function against({ w = 100, h = 100 }: PartLook) {
+  const even = w === 100 && h === 100;
+  const by = (px: number, share: number): string => `${Math.round((px * 10000) / share) / 100}px`;
+  return {
+    widthOf: (px: number): string => (even ? `${px}px` : `${by(px, h)} ${by(px, w)}`),
+    cornersOf: (px: number[]): string => {
+      const flat = px.map((c) => (even ? `${c}px` : by(c, w))).join(' ');
+      return even ? flat : `${flat}/${px.map((c) => by(c, h)).join(' ')}`;
+    },
+    sideOf: (px: number, side: string): string => (even ? `${px}px` : by(px, side === 'top' || side === 'bottom' ? h : w)),
+  };
+}
+
 /** The declarations of one part apart from its colours. */
 function declare(look: PartLook, t: Target, mod: CardModule, kind: PartKind, stateObj: HassEntity | undefined): string[] {
   const out = move(look, t, mod);
   const { hidden, opacity, font_size, font_weight, font_family, letter_spacing, border_width, border_color, radius, padding, shadow } = look;
   const filters: string[] = [];
+  const { widthOf, cornersOf, sideOf } = against(look);
   const { corners, border_style, borders, shadows, text_outline } = look;
   // a list of shadows beats the named one; only a surface has spread and inset
   const onBox = !!shadows && (t.kind === 'surface' || kind === 'background');
@@ -49,8 +64,8 @@ function declare(look: PartLook, t: Target, mod: CardModule, kind: PartKind, sta
   if (letter_spacing !== undefined) out.push(`letter-spacing:${letter_spacing}px`);
   if (t.kind === 'box' || t.kind === 'surface') {
     if (border_width !== undefined || border_color !== undefined) out.push('border-style:solid', 'box-sizing:border-box');
-    if (border_width !== undefined) out.push(`border-width:${border_width}px`);
-    if (radius !== undefined) out.push(`border-radius:${radius}px`);
+    if (border_width !== undefined) out.push(`border-width:${widthOf(border_width)}`);
+    if (radius !== undefined) out.push(`border-radius:${cornersOf([radius])}`);
     if (padding !== undefined) out.push(`padding:${padding}px`, 'box-sizing:border-box');
   }
   const none = !shadows && shadow === 'none';
@@ -70,11 +85,11 @@ function declare(look: PartLook, t: Target, mod: CardModule, kind: PartKind, sta
   }
   if (t.kind === 'box' || t.kind === 'surface') {
     if (border_color !== undefined) out.push(`border-color:${border_color}`);
-    if (corners) out.push(`border-radius:${corners.map((c) => `${c}px`).join(' ')}`);
+    if (corners) out.push(`border-radius:${cornersOf(corners)}`);
     if (border_style) out.push(`border-style:${border_style}`);
     for (const side of BORDER_SIDES) {
       const b = borders?.[side];
-      if (b) out.push(`border-${side}:${b.width ?? border_width ?? 1}px ${b.style ?? border_style ?? 'solid'} ${paintOf(b.color ?? border_color, stateObj) ?? 'currentColor'}`, 'box-sizing:border-box');
+      if (b) out.push(`border-${side}:${sideOf(b.width ?? border_width ?? 1, side)} ${b.style ?? border_style ?? 'solid'} ${paintOf(b.color ?? border_color, stateObj) ?? 'currentColor'}`, 'box-sizing:border-box');
     }
   }
   return out;
