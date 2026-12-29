@@ -2808,6 +2808,11 @@
     "note": "Part of a slider: the knob that is dragged.",
     "max": 24
   },
+  "design-studio.selection.part-handle-high": {
+    "text": "Upper handle",
+    "note": "Name of the second handle of a slider with two handles.",
+    "max": 20
+  },
   "design-studio.selection.part-icon": {
     "text": "Icon",
     "note": "Part of a button or slider.",
@@ -2897,6 +2902,11 @@
     "text": "Value",
     "note": "Part of a gauge or slider: the value shown.",
     "max": 24
+  },
+  "design-studio.selection.part-value-high": {
+    "text": "Upper value",
+    "note": "Name of the second value of a slider with two handles.",
+    "max": 20
   },
   "design-studio.selection.part-wind": {
     "text": "Wind",
@@ -3237,6 +3247,11 @@
     "text": "Slider",
     "note": "Name of the thing being edited, shown in the title of the settings panel.",
     "max": 25
+  },
+  "design-studio.slider.needs-two-handles": {
+    "text": "The slider has one handle.",
+    "note": "Why the upper handle or value is not shown.",
+    "max": 60
   },
   "design-studio.slider.play-entity": {
     "text": "Entity for play condition",

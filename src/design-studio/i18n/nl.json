@@ -2095,6 +2095,10 @@
     "text": "Schuifknop",
     "hash": "fa04ae3d"
   },
+  "design-studio.selection.part-handle-high": {
+    "text": "Bovenste greep",
+    "hash": "322b6a3b"
+  },
   "design-studio.selection.part-icon": {
     "text": "Pictogram",
     "hash": "a35abcd6"
@@ -2166,6 +2170,10 @@
   "design-studio.selection.part-value": {
     "text": "Waarde",
     "hash": "8e37953d"
+  },
+  "design-studio.selection.part-value-high": {
+    "text": "Bovenste waarde",
+    "hash": "6fe15999"
   },
   "design-studio.selection.part-wind": {
     "text": "Wind",
@@ -2418,6 +2426,10 @@
   "design-studio.slider.name": {
     "text": "Schuifregelaar",
     "hash": "14f34284"
+  },
+  "design-studio.slider.needs-two-handles": {
+    "text": "De schuifregelaar heeft één greep.",
+    "hash": "1bd9ec41"
   },
   "design-studio.slider.play-entity": {
     "text": "Entiteit voor afspeelvoorwaarde",

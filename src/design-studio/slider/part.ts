@@ -93,10 +93,13 @@ function undrawn(name: PartName, c: Bag): Undrawn | undefined {
   const config = c as unknown as SliderModuleConfig;
   const look = resolveLook(config);
   const plain = !hasSliderLook(config);
+  if ((name === 'handle_high' || name === 'value_high') && !config.range) return { why: t('design-studio.slider.needs-two-handles'), patch: { range: true } };
   switch (name) {
     case 'handle':
+    case 'handle_high':
       return !config.drawings?.handle && (plain || look.thumb === 'none') ? { why: t('design-studio.parts.no-handle'), patch: { thumb: 'circle' } } : undefined;
     case 'value':
+    case 'value_high':
       return (plain ? config.show_value === false : look.position === 'hidden') ? { why: t('design-studio.parts.value-is-off'), patch: { show_value: undefined, value_position: undefined } } : undefined;
     case 'icon':
       return plain || !look.showIcon ? { why: t('design-studio.parts.icon-is-off'), patch: { show_icon: true } } : undefined;

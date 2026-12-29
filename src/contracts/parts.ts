@@ -19,7 +19,7 @@ export type PartsModule = 'button' | 'gauge' | 'slider' | 'bar' | 'graphs' | 'cl
 export const PART_NAMES = {
   button: ['icon', 'label', 'state', 'background'],
   gauge: ['arc', 'ranges', 'ticks', 'needle', 'value', 'unit', 'name', 'limits'],
-  slider: ['track', 'fill', 'handle', 'value', 'icon', 'ticks'],
+  slider: ['track', 'fill', 'handle', 'handle_high', 'value', 'value_high', 'icon', 'ticks'],
   bar: ['track', 'fill', 'value'],
   graphs: ['line', 'area', 'points', 'name', 'meta'],
   clock: ['time', 'date', 'background'],
@@ -110,7 +110,7 @@ export type PartKind = 'box' | 'icon' | 'surface' | 'background' | 'line' | 'sha
 export const PART_KINDS: { [M in PartsModule]: Record<(typeof PART_NAMES)[M][number], PartKind> } = {
   button: { icon: 'icon', label: 'box', state: 'box', background: 'background' },
   gauge: { arc: 'shape', ranges: 'shape', ticks: 'shape', needle: 'shape', value: 'label', unit: 'piece', name: 'box', limits: 'shape' },
-  slider: { track: 'surface', fill: 'surface', handle: 'surface', value: 'box', icon: 'icon', ticks: 'box' },
+  slider: { track: 'surface', fill: 'surface', handle: 'surface', handle_high: 'surface', value: 'box', value_high: 'box', icon: 'icon', ticks: 'box' },
   bar: { track: 'surface', fill: 'surface', value: 'box' },
   graphs: { line: 'shape', area: 'shape', points: 'shape', name: 'box', meta: 'box' },
   clock: { time: 'box', date: 'box', background: 'background' },

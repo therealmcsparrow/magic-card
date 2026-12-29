@@ -88,6 +88,8 @@ const PART_LABELS: Record<PartName, () => string> = {
   track: () => t('design-studio.selection.part-track'),
   fill: () => t('design-studio.selection.part-fill'),
   handle: () => t('design-studio.selection.part-handle'),
+  handle_high: () => t('design-studio.selection.part-handle-high'),
+  value_high: () => t('design-studio.selection.part-value-high'),
   background: () => t('design-studio.selection.part-background'),
   line: () => t('design-studio.selection.part-line'),
   area: () => t('design-studio.selection.part-area'),

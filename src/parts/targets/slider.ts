@@ -12,6 +12,9 @@ const targets: ModuleParts['targets'] = {
   track: surfaces(surface('--mc-slider-background'), '.mc-tile-slider-background', '.mc-sl-t', '.mc-sl-dt'),
   fill: surfaces(fill, '.mc-tile-slider-bar', '.mc-sl-f', '.mc-sl-segs', '.mc-sl-df'),
   handle: surfaces(surface('--sl-face'), '.mc-sl-th', '.mc-sl-g', '.mc-sl-dh'),
+  // the second handle and value follow `handle` and `value`; these rules are the more specific ones
+  handle_high: surfaces(surface('--sl-face'), '.mc-sl-hi .mc-sl-th', '.mc-sl-hi .mc-sl-g', '.mc-sl-hi .mc-sl-dh'),
+  value_high: [...boxes(SLIDER('.mc-slider-value.mc-sl-vh'), SLIDER('.mc-sl-end.mc-sl-vh')), target('box', SLIDER('.mc-sl-b.mc-sl-vh'), { faded: true })],
   value: [...boxes(SLIDER('.mc-slider-value'), SLIDER('.mc-sl-v')), target('box', SLIDER('.mc-sl-b'), { faded: true })],
   icon: boxes(SLIDER('.mc-sl-i')),
   ticks: boxes(SLIDER('.mc-sl-k'), SLIDER('.mc-sl-l')),
@@ -51,6 +54,7 @@ const MIDDLES: Partial<Record<PartName, [sels: string[], horizontal: string, ver
     ],
   ],
   handle: [[['.mc-sl-th', '.mc-sl-dh'], `${HELD} ${HELD}`, `${HELD} ${HELD}`, `calc(50% + 50% / var(--sc,1)) ${HELD}`]],
+  handle_high: [[['.mc-sl-hi .mc-sl-th', '.mc-sl-hi .mc-sl-dh'], `${HELD} ${HELD}`, `${HELD} ${HELD}`, `calc(50% + 50% / var(--sc,1)) ${HELD}`]],
   value: [
     [['.mc-sl-v'], '50% 0', '0 50%', '50% 0'],
     [['.mc-sl-b'], '0 50%', '50% 0', '100% 50%'],

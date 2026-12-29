@@ -18,6 +18,7 @@ export const SLIDER_LOOK_CSS = `
 .mc-sl-t,.mc-sl-f,.mc-sl-o,.mc-sl-f::before,.mc-sl-f::after{position:absolute;top:0;right:0;bottom:0;left:0}
 .mc-sl-t{background:var(--mc-slider-background,var(--disabled-color,#9e9e9e));opacity:.2}
 .mc-sl-hi{display:contents;--v:var(--w)}
+.mc-sl-end{display:inline-block}
 .mc-slider-values{display:flex;gap:4px;align-items:center;justify-content:center}
 .mc-sl-key{position:absolute;left:calc(var(--v) * 100%);top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;z-index:1}
 .mc-sl-key:focus-visible{outline:2px solid var(--primary-color,#03a9f4);box-shadow:0 0 0 4px var(--primary-text-color,#212121)}

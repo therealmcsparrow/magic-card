@@ -2095,6 +2095,10 @@
     "text": "Handle",
     "hash": "fa04ae3d"
   },
+  "design-studio.selection.part-handle-high": {
+    "text": "Upper handle",
+    "hash": "322b6a3b"
+  },
   "design-studio.selection.part-icon": {
     "text": "Icon",
     "hash": "a35abcd6"
@@ -2166,6 +2170,10 @@
   "design-studio.selection.part-value": {
     "text": "Value",
     "hash": "8e37953d"
+  },
+  "design-studio.selection.part-value-high": {
+    "text": "Upper value",
+    "hash": "6fe15999"
   },
   "design-studio.selection.part-wind": {
     "text": "Wind",
@@ -2418,6 +2426,10 @@
   "design-studio.slider.name": {
     "text": "Slider",
     "hash": "14f34284"
+  },
+  "design-studio.slider.needs-two-handles": {
+    "text": "The slider has one handle.",
+    "hash": "1bd9ec41"
   },
   "design-studio.slider.play-entity": {
     "text": "Entity for play condition",
