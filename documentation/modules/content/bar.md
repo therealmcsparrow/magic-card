@@ -69,6 +69,34 @@ bar_options:
   show_min_max: true
 ```
 
+## Round shapes
+
+`bar_options.shape` bends the bar into a circle, a half circle or a three-quarter circle. It keeps the role of a meter and everything under [More settings](#more-settings).
+
+| Key | Values | Meaning |
+| --- | --- | --- |
+| `shape` | `line`, `circle`, `half`, `three_quarter`; default `line` | The form of the bar. The keys below only work on a round one. |
+| `size` | 40 to 600 (px), default 160 | The width of the ring. It gets smaller when the card is narrower. |
+| `thickness` | 2 to 30, default 8 | The thickness of the ring, in hundredths of its width. |
+| `cap` | `round`, `flat`; default `round` | The ends of the arc and of the blocks. |
+| `start_angle` | -180 to 180 | Where the arc begins, in degrees clockwise from the top. Default 0 on a circle and -135 on a three-quarter circle. A half circle always runs from left to right over the top. |
+
+On a round bar:
+
+-   `bar_height` and `direction` do nothing.
+-   `value_position` is `inside` (in the centre) without it; `end` puts the value below the ring.
+-   `show_min_max` does nothing on a full circle.
+-   A border is drawn inside the arc, the same on all sides. Corner radius does not apply.
+
+```yaml
+type: bar
+entity: sensor.phone_battery
+bar_options:
+  shape: three_quarter
+  size: 180
+  thickness: 10
+```
+
 ## Example
 
 ```yaml
