@@ -4,5 +4,5 @@
 /** True for a module with moved or styled parts, or with layers of its own: it needs the parts chunk. */
 export const hasParts = (c: object | undefined): boolean => !!c && !!((c as { parts?: unknown }).parts || (c as { layers?: unknown }).layers);
 
-/** True when the parts chunk is needed; it leaves a type without parts alone. */
-export const wantsParts = hasParts;
+/** True for a module that needs the parts chunk. An object without a type, such as the rig of an animated icon, has parts of another kind. */
+export const wantsParts = (c: object | undefined): boolean => hasParts(c) && !!(c as { type?: unknown }).type;
