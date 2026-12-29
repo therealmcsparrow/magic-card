@@ -7,6 +7,8 @@ import type { ButtonFeedback, ButtonModuleConfig, ButtonOptions, ButtonState, Bu
 import { seg } from '../../ui-kit/templates/choice';
 import { field, switchRow } from '../../ui-kit/templates/field';
 import { shownValue } from '../../ui-kit/templates/shown-value';
+import { cssLengths } from '../../utils/safe-css';
+import { t as look } from '../../look-editor/i18n';
 import { previewHass } from '../common/card-preview';
 import { selectField } from '../common/layer-panel';
 import { PartPanel, partPanelStyles, type Undrawn, type PartGroups, BOX, SURFACE } from '../common/part-panel';
@@ -27,6 +29,15 @@ const KEYS = {
   design: ['design'],
   feedback: ['feedback'],
 };
+/** The keys of the design that place the icon and the text, and their names. */
+const LAYOUT = {
+  icon_position: () => t('design-studio.button.icon-position'),
+  content_align: () => t('design-studio.button.alignment'),
+  content_vertical_align: () => t('design-studio.button.vertical-alignment'),
+  icon_gap: () => t('design-studio.button.icon-gap'),
+  icon_size: () => t('design-studio.button.icon-size'),
+} as const;
+type LayoutKey = keyof typeof LAYOUT;
 /** The states shown next to each other; hover is the `hover` of the design. */
 const VIEWS = ['off', 'on', 'unavailable', 'hover', 'pressed', 'busy', 'done', 'failed'] as const;
 type View = (typeof VIEWS)[number];
@@ -140,6 +151,8 @@ class ButtonPart implements StudioPart {
     if (path === 'label') return t('design-studio.button.label');
     if (path === 'button_options.press') return t('design-studio.button.press');
     if (path.startsWith('button_options')) return t('design-studio.button.second-line');
+    const placed = /^design\.(\w+)$/.exec(path)?.[1];
+    if (placed && Object.prototype.hasOwnProperty.call(LAYOUT, placed)) return LAYOUT[placed as LayoutKey]();
     return path.startsWith('design') ? t('design-studio.common.design-setting', { name: path.replace(/^design\.?/, '').replace(/_/g, ' ') }) : path;
   }
 
@@ -320,6 +333,74 @@ class ButtonPart implements StudioPart {
     `;
   }
 
+  private _place(key: LayoutKey, value: string | undefined): void {
+    this._host.change({ design: filled({ ...this._config.design, [key]: value }) });
+  }
+
+  /** One layout setting, with its own way back to the standard. */
+  private _placed(key: LayoutKey, control: (id: string, value: string) => TemplateResult, help?: string): TemplateResult {
+    const id = `db-${key.replace(/_/g, '-')}`;
+    const value = this._config.design?.[key];
+    const label = LAYOUT[key]();
+    return field({
+      id,
+      label,
+      help,
+      onReset: value === undefined ? undefined : () => this._place(key, undefined),
+      resetLabel: look('look-editor.mc-slider-look-editor.reset-label', { label: label.toLowerCase() }),
+      control: control(id, value ?? ''),
+    });
+  }
+
+  private _word(key: LayoutKey, options: [string, string][]): TemplateResult {
+    return this._placed(key, (id, value) => html`<select id=${id} class="input" .value=${value} @change=${(e: Event) => this._place(key, (e.target as HTMLSelectElement).value || undefined)}>
+      ${[['', t('design-studio.button.standard')], ...options].map(([v, label]) => html`<option value=${v} ?selected=${v === value}>${label}</option>`)}
+    </select>`);
+  }
+
+  /** A CSS length; a number counts as px, anything else is not taken. */
+  private _size(key: 'icon_gap' | 'icon_size'): TemplateResult {
+    const help = t('design-studio.button.size-help');
+    return this._placed(
+      key,
+      (id, value) => html`<input id=${id} class="input" type="text" aria-describedby=${`${id}-help`} .value=${shownValue(value)}
+        @change=${(e: Event) => {
+          const input = e.target as HTMLInputElement;
+          const typed = input.value.trim();
+          const length = cssLengths(typed, 1);
+          if (typed && (!length || length.includes('%'))) input.value = value;
+          else this._place(key, length);
+        }} />`,
+      help,
+    );
+  }
+
+  private _layout(): TemplateResult {
+    const text = this._config.button_style !== 'icon-only';
+    return html`
+      ${text
+        ? this._word('icon_position', [
+            ['left', t('design-studio.button.icon-before')],
+            ['right', t('design-studio.button.icon-after')],
+            ['above', t('design-studio.button.icon-above')],
+            ['below', t('design-studio.button.icon-below')],
+          ])
+        : nothing}
+      ${this._word('content_align', [
+        ['start', t('design-studio.button.align-start')],
+        ['center', t('design-studio.button.align-centre')],
+        ['end', t('design-studio.button.align-end')],
+      ])}
+      ${this._word('content_vertical_align', [
+        ['start', t('design-studio.button.align-top')],
+        ['center', t('design-studio.button.align-centre')],
+        ['end', t('design-studio.button.align-bottom')],
+      ])}
+      ${text ? this._size('icon_gap') : nothing}
+      ${this._size('icon_size')}
+    `;
+  }
+
   private _writeState(state: ButtonState, patch: Partial<ButtonStateLook>): void {
     const c = this._config;
     this._host.change({ states: filled({ ...c.states, [state]: filled({ ...c.states?.[state], ...patch }) }) });
@@ -408,6 +489,7 @@ class ButtonPart implements StudioPart {
     if (this._view !== 'all') return html`<div class="look" data-view=${this._view}>${this._state(this._view)}</div>`;
     const all = !this._host.modifiedOnly;
     const f = c.feedback ?? {};
+    const placed = Object.keys(LAYOUT).some((key) => c.design?.[key as LayoutKey] !== undefined);
     return html`<div class="look" data-view="all">
       ${all ? html`${s.presets(buttonPresets(), BUTTON_VALUE_KEYS, ['icon'])} ${s.startEmpty()}` : nothing}
       <p class="help">${t('design-studio.button.pick-a-state')}</p>
@@ -440,6 +522,7 @@ class ButtonPart implements StudioPart {
             `,
           })
         : nothing}
+      ${all || placed ? s.fold({ name: 'layout', heading: t('design-studio.button.layout'), body: () => this._layout() }) : nothing}
       ${s.shows('design')
         ? s.fold({
             name: 'design',

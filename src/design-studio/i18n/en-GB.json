@@ -239,6 +239,36 @@
     "note": "Heading of the settings for busy, done and failed.",
     "max": 30
   },
+  "design-studio.button.align-bottom": {
+    "text": "Bottom",
+    "note": "Choice for the vertical alignment.",
+    "max": 16
+  },
+  "design-studio.button.align-centre": {
+    "text": "Centre",
+    "note": "Choice for the alignment.",
+    "max": 16
+  },
+  "design-studio.button.align-end": {
+    "text": "End",
+    "note": "Choice for the alignment.",
+    "max": 16
+  },
+  "design-studio.button.align-start": {
+    "text": "Start",
+    "note": "Choice for the alignment.",
+    "max": 16
+  },
+  "design-studio.button.align-top": {
+    "text": "Top",
+    "note": "Choice for the vertical alignment.",
+    "max": 16
+  },
+  "design-studio.button.alignment": {
+    "text": "Alignment",
+    "note": "Horizontal place of icon and text in the button.",
+    "max": 24
+  },
   "design-studio.button.all-states": {
     "text": "All states",
     "note": "The settings that count for every state of the button.",
@@ -279,6 +309,26 @@
     "note": "Icon of the button.",
     "max": 24
   },
+  "design-studio.button.icon-above": {
+    "text": "Above the text",
+    "note": "Choice for the icon position.",
+    "max": 24
+  },
+  "design-studio.button.icon-after": {
+    "text": "After the text",
+    "note": "Choice for the icon position.",
+    "max": 24
+  },
+  "design-studio.button.icon-before": {
+    "text": "Before the text",
+    "note": "Choice for the icon position.",
+    "max": 24
+  },
+  "design-studio.button.icon-below": {
+    "text": "Below the text",
+    "note": "Choice for the icon position.",
+    "max": 24
+  },
   "design-studio.button.icon-colour": {
     "text": "Icon colour",
     "note": "Colour of the icon of the button.",
@@ -289,10 +339,25 @@
     "note": "Switch: the icon has the colour of the light.",
     "max": 50
   },
+  "design-studio.button.icon-gap": {
+    "text": "Space between",
+    "note": "Space between the icon and the text.",
+    "max": 24
+  },
   "design-studio.button.icon-only": {
     "text": "Icon",
     "note": "Button style with only an icon, no text.",
     "max": 14
+  },
+  "design-studio.button.icon-position": {
+    "text": "Icon position",
+    "note": "Where the icon stands next to the text.",
+    "max": 28
+  },
+  "design-studio.button.icon-size": {
+    "text": "Icon size",
+    "note": "Size of the icon.",
+    "max": 28
   },
   "design-studio.button.it-fails": {
     "text": "It fails",
@@ -313,6 +378,11 @@
     "text": "Leave empty to keep the text of the button.",
     "note": "Help below the text of one state.",
     "max": 70
+  },
+  "design-studio.button.layout": {
+    "text": "Layout",
+    "note": "Heading of the settings for the place of icon and text.",
+    "max": 24
   },
   "design-studio.button.name": {
     "text": "Button",
@@ -407,6 +477,16 @@
   "design-studio.button.preset-plain-help": {
     "text": "A button without extra settings.",
     "note": "Describes the ready-made look Plain.",
+    "max": 90
+  },
+  "design-studio.button.preset-row": {
+    "text": "Icon beside text",
+    "note": "Name of a ready-made button look.",
+    "max": 24
+  },
+  "design-studio.button.preset-row-help": {
+    "text": "A wide row with the icon before two lines of text.",
+    "note": "Describes the ready-made look Icon beside text.",
     "max": 90
   },
   "design-studio.button.preset-two-lines": {
@@ -536,6 +616,16 @@
     "note": "Switch: the button shows the state of its entity.",
     "max": 40
   },
+  "design-studio.button.size-help": {
+    "text": "A size such as 32px or 2em.",
+    "note": "Help under a size field.",
+    "max": 60
+  },
+  "design-studio.button.standard": {
+    "text": "Standard",
+    "note": "Choice that leaves a setting as the button has it.",
+    "max": 20
+  },
   "design-studio.button.style": {
     "text": "Style",
     "note": "Choice of the basic style of the button.",
@@ -545,6 +635,11 @@
     "text": "Busy, Done and Failed appear here once \"Show the result of a tap\" is on.",
     "note": "Hint below the sample button while the results are off.",
     "max": 110
+  },
+  "design-studio.button.vertical-alignment": {
+    "text": "Vertical alignment",
+    "note": "Vertical place of icon and text in the button.",
+    "max": 28
   },
   "design-studio.button.wait": {
     "text": "Wait at most (s)",

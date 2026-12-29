@@ -160,6 +160,7 @@ The preview shows the button in all its states side by side: Off, On, Unavailabl
 
 -   With **All states** chosen, a setting changes the whole button.
 -   Click a state in the preview to change only that one. What you leave alone stays as it is for all states. **Reset this state** removes its own look.
+-   Under **Layout** you place the icon before, after, above or below the text, align both and set the icon size and the space between them. These are the [icon and text](../modules/controls/button.md#icon-and-text) settings of the design. The starting design **Icon beside text** uses them.
 -   Under **After a tap** you choose whether the button shows the result of a tap. See [After a tap](../modules/controls/button.md#after-a-tap).
 -   The button at the top can be tapped after you choose **Try**. Choose whether the test works, fails or gets no answer.
 

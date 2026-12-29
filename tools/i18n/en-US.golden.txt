@@ -338,6 +338,7 @@ forum-shot	forum-shot.element.modes-legend	Colors
 design-studio	design-studio.bar.colour	Bar color
 design-studio	design-studio.bar.colour-ranges-help	Color ranges change the bar color with the value.
 design-studio	design-studio.bar.track-colour	Track color
+design-studio	design-studio.button.align-centre	Center
 design-studio	design-studio.button.icon-colour	Icon color
 design-studio	design-studio.button.icon-follows-entity	Icon takes the color of the entity
 design-studio	design-studio.clock.preset-aurora-help	Slow colors behind the time

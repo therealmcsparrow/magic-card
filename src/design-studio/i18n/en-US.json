@@ -191,6 +191,30 @@
     "text": "After a tap",
     "hash": "9ef58d13"
   },
+  "design-studio.button.align-bottom": {
+    "text": "Bottom",
+    "hash": "479ad21a"
+  },
+  "design-studio.button.align-centre": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
+  "design-studio.button.align-end": {
+    "text": "End",
+    "hash": "f4db1e48"
+  },
+  "design-studio.button.align-start": {
+    "text": "Start",
+    "hash": "e4bb9f1e"
+  },
+  "design-studio.button.align-top": {
+    "text": "Top",
+    "hash": "d5cdfcf7"
+  },
+  "design-studio.button.alignment": {
+    "text": "Alignment",
+    "hash": "9d597870"
+  },
   "design-studio.button.all-states": {
     "text": "All states",
     "hash": "f1894114"
@@ -223,6 +247,22 @@
     "text": "Icon",
     "hash": "a35abcd6"
   },
+  "design-studio.button.icon-above": {
+    "text": "Above the text",
+    "hash": "4673a532"
+  },
+  "design-studio.button.icon-after": {
+    "text": "After the text",
+    "hash": "7d7530e5"
+  },
+  "design-studio.button.icon-before": {
+    "text": "Before the text",
+    "hash": "41d647be"
+  },
+  "design-studio.button.icon-below": {
+    "text": "Below the text",
+    "hash": "d8e0139d"
+  },
   "design-studio.button.icon-colour": {
     "text": "Icon color",
     "hash": "691d6a25"
@@ -231,9 +271,21 @@
     "text": "Icon takes the color of the entity",
     "hash": "b4a91248"
   },
+  "design-studio.button.icon-gap": {
+    "text": "Space between",
+    "hash": "1b876f28"
+  },
   "design-studio.button.icon-only": {
     "text": "Icon",
     "hash": "a35abcd6"
+  },
+  "design-studio.button.icon-position": {
+    "text": "Icon position",
+    "hash": "aa62e053"
+  },
+  "design-studio.button.icon-size": {
+    "text": "Icon size",
+    "hash": "a86cafc7"
   },
   "design-studio.button.it-fails": {
     "text": "It fails",
@@ -250,6 +302,10 @@
   "design-studio.button.label-help": {
     "text": "Leave empty to keep the text of the button.",
     "hash": "b851aa24"
+  },
+  "design-studio.button.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
   },
   "design-studio.button.name": {
     "text": "Button",
@@ -326,6 +382,14 @@
   "design-studio.button.preset-plain-help": {
     "text": "A button without extra settings.",
     "hash": "393b2079"
+  },
+  "design-studio.button.preset-row": {
+    "text": "Icon beside text",
+    "hash": "23aa9f04"
+  },
+  "design-studio.button.preset-row-help": {
+    "text": "A wide row with the icon before two lines of text.",
+    "hash": "7cbb922d"
   },
   "design-studio.button.preset-two-lines": {
     "text": "Two lines",
@@ -423,6 +487,14 @@
     "text": "Show the state as text",
     "hash": "e99206b6"
   },
+  "design-studio.button.size-help": {
+    "text": "A size such as 32px or 2em.",
+    "hash": "a0f28506"
+  },
+  "design-studio.button.standard": {
+    "text": "Standard",
+    "hash": "ef669154"
+  },
   "design-studio.button.style": {
     "text": "Style",
     "hash": "7e744141"
@@ -430,6 +502,10 @@
   "design-studio.button.try-it-without-results": {
     "text": "Busy, Done and Failed appear here once \"Show the result of a tap\" is on.",
     "hash": "8d4d643a"
+  },
+  "design-studio.button.vertical-alignment": {
+    "text": "Vertical alignment",
+    "hash": "81804c3d"
   },
   "design-studio.button.wait": {
     "text": "Wait at most (s)",

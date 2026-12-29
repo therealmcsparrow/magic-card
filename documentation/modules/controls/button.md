@@ -180,7 +180,7 @@ After that the actions are yours to change. A button without actions does nothin
 
 | Key | Values | Meaning |
 | --- | --- | --- |
-| `button_options.press` | `shrink`, `sink`, `glow` | What the button does while you press it. With reduced motion switched on in your system, `shrink` and `sink` darken the button instead of moving it. |
+| `button_options.press` | `shrink`, `sink`, `glow` | What the button does while you press it, with a pointer or with Enter or Space. With reduced motion switched on in your system, `shrink` and `sink` darken the button instead of moving it. |
 | `button_options.second_line` | boolean | Adds a smaller line under the label. Not on the icon-only style. |
 | `button_options.second_text` | text | The words of that line. In the card you can use a Jinja template. A saved design takes plain text only. |
 | `button_options.second_attribute` | attribute name | Without a text: shows this attribute instead of the state. |

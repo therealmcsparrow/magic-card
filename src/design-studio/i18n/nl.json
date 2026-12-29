@@ -191,6 +191,30 @@
     "text": "Na een tik",
     "hash": "9ef58d13"
   },
+  "design-studio.button.align-bottom": {
+    "text": "Onder",
+    "hash": "479ad21a"
+  },
+  "design-studio.button.align-centre": {
+    "text": "Midden",
+    "hash": "45c19322"
+  },
+  "design-studio.button.align-end": {
+    "text": "Einde",
+    "hash": "f4db1e48"
+  },
+  "design-studio.button.align-start": {
+    "text": "Begin",
+    "hash": "e4bb9f1e"
+  },
+  "design-studio.button.align-top": {
+    "text": "Boven",
+    "hash": "d5cdfcf7"
+  },
+  "design-studio.button.alignment": {
+    "text": "Uitlijning",
+    "hash": "9d597870"
+  },
   "design-studio.button.all-states": {
     "text": "Alle toestanden",
     "hash": "f1894114"
@@ -223,6 +247,22 @@
     "text": "Pictogram",
     "hash": "a35abcd6"
   },
+  "design-studio.button.icon-above": {
+    "text": "Boven de tekst",
+    "hash": "4673a532"
+  },
+  "design-studio.button.icon-after": {
+    "text": "Na de tekst",
+    "hash": "7d7530e5"
+  },
+  "design-studio.button.icon-before": {
+    "text": "Vóór de tekst",
+    "hash": "41d647be"
+  },
+  "design-studio.button.icon-below": {
+    "text": "Onder de tekst",
+    "hash": "d8e0139d"
+  },
   "design-studio.button.icon-colour": {
     "text": "Kleur van pictogram",
     "hash": "691d6a25"
@@ -231,9 +271,21 @@
     "text": "Pictogram krijgt de kleur van de entiteit",
     "hash": "b4a91248"
   },
+  "design-studio.button.icon-gap": {
+    "text": "Tussenruimte",
+    "hash": "1b876f28"
+  },
   "design-studio.button.icon-only": {
     "text": "Icoon",
     "hash": "a35abcd6"
+  },
+  "design-studio.button.icon-position": {
+    "text": "Plaats van het pictogram",
+    "hash": "aa62e053"
+  },
+  "design-studio.button.icon-size": {
+    "text": "Grootte van het pictogram",
+    "hash": "a86cafc7"
   },
   "design-studio.button.it-fails": {
     "text": "Het mislukt",
@@ -250,6 +302,10 @@
   "design-studio.button.label-help": {
     "text": "Laat leeg om de tekst van de knop te houden.",
     "hash": "b851aa24"
+  },
+  "design-studio.button.layout": {
+    "text": "Indeling",
+    "hash": "a5119091"
   },
   "design-studio.button.name": {
     "text": "Knop",
@@ -326,6 +382,14 @@
   "design-studio.button.preset-plain-help": {
     "text": "Een knop zonder extra instellingen.",
     "hash": "393b2079"
+  },
+  "design-studio.button.preset-row": {
+    "text": "Pictogram naast tekst",
+    "hash": "23aa9f04"
+  },
+  "design-studio.button.preset-row-help": {
+    "text": "Een brede rij met het pictogram vóór twee regels tekst.",
+    "hash": "7cbb922d"
   },
   "design-studio.button.preset-two-lines": {
     "text": "Twee regels",
@@ -423,6 +487,14 @@
     "text": "Toestand als tekst tonen",
     "hash": "e99206b6"
   },
+  "design-studio.button.size-help": {
+    "text": "Een maat zoals 32px of 2em.",
+    "hash": "a0f28506"
+  },
+  "design-studio.button.standard": {
+    "text": "Standaard",
+    "hash": "ef669154"
+  },
   "design-studio.button.style": {
     "text": "Stijl",
     "hash": "7e744141"
@@ -430,6 +502,10 @@
   "design-studio.button.try-it-without-results": {
     "text": "Bezig, Klaar en Mislukt verschijnen hier zodra \"Resultaat van een tik tonen\" aanstaat.",
     "hash": "8d4d643a"
+  },
+  "design-studio.button.vertical-alignment": {
+    "text": "Verticale uitlijning",
+    "hash": "81804c3d"
   },
   "design-studio.button.wait": {
     "text": "Hooguit wachten (s)",

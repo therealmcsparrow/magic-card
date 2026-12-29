@@ -22,6 +22,16 @@ export const buttonPresets = (): PartPreset[] => [
     values: { button_options: { press: 'shrink', second_line: true }, design: { border_radius: '14px' } },
   },
   {
+    id: 'row',
+    label: t('design-studio.button.preset-row'),
+    description: t('design-studio.button.preset-row-help'),
+    preview: `<svg viewBox="0 0 56 40" width="56" height="40" aria-hidden="true" focusable="false"><rect x="2" y="8" width="52" height="24" rx="8" ${GREY}/><circle cx="13" cy="20" r="6" fill="currentColor"/><path d="M24 17h22M24 23h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    values: {
+      button_options: { second_line: true },
+      design: { icon_position: 'left', content_align: 'start', icon_size: '32px', icon_gap: '14px', border_radius: '14px' },
+    },
+  },
+  {
     id: 'keycap',
     label: t('design-studio.button.preset-keycap'),
     description: t('design-studio.button.preset-keycap-help'),

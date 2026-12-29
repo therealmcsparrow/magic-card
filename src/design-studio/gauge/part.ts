@@ -228,10 +228,10 @@ class GaugePart implements StudioPart {
     return switchRow({ id: `dg-${key}`, label, checked: on, onChange: (v) => this._host.change({ [key]: v === standard ? undefined : v }) });
   }
 
-  private _choice<V extends string>(key: keyof Config, label: string, standard: V, items: { value: V; label: string }[]): TemplateResult {
+  private _choice<V extends string>(key: keyof Config, label: string, standard: V, items: { value: V; label: string }[], also?: Bag): TemplateResult {
     return html`<div class="field" data-field=${key}>
       <div class="field-head"><span class="label">${label}</span></div>
-      ${seg({ role: 'radiogroup', label, items, full: true, value: (this._config[key] as V | undefined) ?? standard, onChange: (v) => this._host.change({ [key]: v === standard ? undefined : v }) })}
+      ${seg({ role: 'radiogroup', label, items, full: true, value: (this._config[key] as V | undefined) ?? standard, onChange: (v) => this._host.change({ [key]: v === standard ? undefined : v, ...also }) })}
     </div>`;
   }
 
@@ -300,7 +300,7 @@ class GaugePart implements StudioPart {
             { value: 'half', label: t('design-studio.gauge.half') },
             { value: 'three-quarter', label: t('design-studio.gauge.three-quarter') },
             { value: 'full', label: t('design-studio.gauge.full') },
-          ])}
+          ], { start_angle: undefined, end_angle: undefined })}
           <div class="two">
             ${this._number('start_angle', t('design-studio.gauge.start-angle'), -360, 360, from)}
             ${this._number('end_angle', t('design-studio.gauge.end-angle'), -360, 360, to)}
