@@ -6083,6 +6083,14 @@
     "text": "Attribuut",
     "hash": "1d289028"
   },
+  "card-editor.slider-editor.colour-ranges": {
+    "text": "Kleurbereiken",
+    "hash": "8de38687"
+  },
+  "card-editor.slider-editor.colour-ranges-help": {
+    "text": "De schuifregelaar neemt de kleur van het hoogste bereik dat de waarde heeft bereikt.",
+    "hash": "2eb27e49"
+  },
   "card-editor.slider-editor.direction": {
     "text": "Richting",
     "hash": "9c8a9579"
@@ -6099,6 +6107,10 @@
     "text": "Horizontaal",
     "hash": "0abba441"
   },
+  "card-editor.slider-editor.least-distance": {
+    "text": "Kleinste afstand",
+    "hash": "2f5ed745"
+  },
   "card-editor.slider-editor.max": {
     "text": "Max",
     "hash": "a1a5936d"
@@ -6106,6 +6118,22 @@
   "card-editor.slider-editor.min": {
     "text": "Min",
     "hash": "dea79332"
+  },
+  "card-editor.slider-editor.ranges-gradient": {
+    "text": "Verloop op de baan",
+    "hash": "0e5d0590"
+  },
+  "card-editor.slider-editor.ranges-segments": {
+    "text": "Blokken op de baan",
+    "hash": "52d66d95"
+  },
+  "card-editor.slider-editor.ranges-show-as": {
+    "text": "Bereiken tonen als",
+    "hash": "f096878c"
+  },
+  "card-editor.slider-editor.ranges-solid": {
+    "text": "Eén kleur",
+    "hash": "95230b16"
   },
   "card-editor.slider-editor.same-as-where-in-look": {
     "text": "Hetzelfde als Waar bij Uiterlijk.",
@@ -6130,6 +6158,18 @@
   "card-editor.slider-editor.track-colour": {
     "text": "Kleur van de baan",
     "hash": "35fa3b90"
+  },
+  "card-editor.slider-editor.two-handles": {
+    "text": "Twee grepen",
+    "hash": "a82d5d62"
+  },
+  "card-editor.slider-editor.upper-entity": {
+    "text": "Entiteit bovenste waarde",
+    "hash": "3debd557"
+  },
+  "card-editor.slider-editor.upper-entity-help": {
+    "text": "Een tweede getalentiteit. Laat leeg voor een thermostaat met een lage en een hoge temperatuur.",
+    "hash": "de14a3ed"
   },
   "card-editor.slider-editor.vertical": {
     "text": "Verticaal",

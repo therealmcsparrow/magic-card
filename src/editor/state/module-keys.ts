@@ -31,7 +31,7 @@ const KEYS = {
   graphs: ['hours_to_show', 'points_per_hour', 'line_color', 'line_width', 'fill', 'fill_color', 'show_points', 'show_labels', 'height', ...NUMBER_FORMAT],
   camera: ['aspect_ratio', 'camera_view', 'refresh_interval', 'show_controls'],
   button: ['label', 'icon', 'show_state', 'icon_color', 'use_entity_icon', 'use_entity_color', 'button_style', ...NUMBER_FORMAT, ...ICON_FX, ...PARTS],
-  slider: ['show_value', 'min', 'max', 'step', 'slider_color', 'track_color', 'direction', ...NUMBER_FORMAT, ...SLIDER_LOOK_KEYS, ...PARTS],
+  slider: ['show_value', 'min', 'max', 'step', 'slider_color', 'track_color', 'direction', 'entity_high', 'range_style', 'range_gap', ...NUMBER_FORMAT, ...SLIDER_LOOK_KEYS, ...PARTS],
   spinbox: ['min', 'max', 'step', ...NUMBER_FORMAT],
   dropdown: ['options'],
   light: ['icon', 'show_brightness', 'show_color_temp', 'show_color', 'show_effect', 'compact', ...ICON_FX],

@@ -6083,6 +6083,14 @@
     "text": "Attribute",
     "hash": "1d289028"
   },
+  "card-editor.slider-editor.colour-ranges": {
+    "text": "Color ranges",
+    "hash": "8de38687"
+  },
+  "card-editor.slider-editor.colour-ranges-help": {
+    "text": "The slider takes the color of the highest range that the value has reached.",
+    "hash": "2eb27e49"
+  },
   "card-editor.slider-editor.direction": {
     "text": "Direction",
     "hash": "9c8a9579"
@@ -6099,6 +6107,10 @@
     "text": "Horizontal",
     "hash": "0abba441"
   },
+  "card-editor.slider-editor.least-distance": {
+    "text": "Least distance",
+    "hash": "2f5ed745"
+  },
   "card-editor.slider-editor.max": {
     "text": "Max",
     "hash": "a1a5936d"
@@ -6106,6 +6118,22 @@
   "card-editor.slider-editor.min": {
     "text": "Min",
     "hash": "dea79332"
+  },
+  "card-editor.slider-editor.ranges-gradient": {
+    "text": "Blend on the track",
+    "hash": "0e5d0590"
+  },
+  "card-editor.slider-editor.ranges-segments": {
+    "text": "Blocks on the track",
+    "hash": "52d66d95"
+  },
+  "card-editor.slider-editor.ranges-show-as": {
+    "text": "Show ranges as",
+    "hash": "f096878c"
+  },
+  "card-editor.slider-editor.ranges-solid": {
+    "text": "One color",
+    "hash": "95230b16"
   },
   "card-editor.slider-editor.same-as-where-in-look": {
     "text": "Same as Where in Look.",
@@ -6130,6 +6158,18 @@
   "card-editor.slider-editor.track-colour": {
     "text": "Track color",
     "hash": "35fa3b90"
+  },
+  "card-editor.slider-editor.two-handles": {
+    "text": "Two handles",
+    "hash": "a82d5d62"
+  },
+  "card-editor.slider-editor.upper-entity": {
+    "text": "Upper value entity",
+    "hash": "3debd557"
+  },
+  "card-editor.slider-editor.upper-entity-help": {
+    "text": "A second number entity. Leave empty for a thermostat with a low and a high temperature.",
+    "hash": "de14a3ed"
   },
   "card-editor.slider-editor.vertical": {
     "text": "Vertical",

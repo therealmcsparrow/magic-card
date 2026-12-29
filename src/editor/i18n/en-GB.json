@@ -8178,6 +8178,16 @@
     "note": "Field naming the entity attribute the slider reads and sets.",
     "max": 15
   },
+  "card-editor.slider-editor.colour-ranges": {
+    "text": "Colour ranges",
+    "note": "Field label: colours that depend on the value.",
+    "max": 30
+  },
+  "card-editor.slider-editor.colour-ranges-help": {
+    "text": "The slider takes the colour of the highest range that the value has reached.",
+    "note": "Help below the colour ranges.",
+    "max": 110
+  },
   "card-editor.slider-editor.direction": {
     "text": "Direction",
     "note": "Label for choosing whether the slider runs horizontally or vertically.",
@@ -8198,6 +8208,11 @@
     "note": "Direction option: the slider moves left to right.",
     "max": 20
   },
+  "card-editor.slider-editor.least-distance": {
+    "text": "Least distance",
+    "note": "Field label: how close the two handles may come, in the unit of the slider.",
+    "max": 24
+  },
   "card-editor.slider-editor.max": {
     "text": "Max",
     "note": "Field for the highest value the slider can set.",
@@ -8207,6 +8222,26 @@
     "text": "Min",
     "note": "Field label for the lowest value the slider can reach. Short for minimum.",
     "max": 5
+  },
+  "card-editor.slider-editor.ranges-gradient": {
+    "text": "Blend on the track",
+    "note": "Option: the ranges blend into each other along the track.",
+    "max": 30
+  },
+  "card-editor.slider-editor.ranges-segments": {
+    "text": "Blocks on the track",
+    "note": "Option: each range is a block along the track.",
+    "max": 30
+  },
+  "card-editor.slider-editor.ranges-show-as": {
+    "text": "Show ranges as",
+    "note": "Field label: how the colour ranges are drawn.",
+    "max": 30
+  },
+  "card-editor.slider-editor.ranges-solid": {
+    "text": "One colour",
+    "note": "Option: the fill has the colour of the value's range.",
+    "max": 20
   },
   "card-editor.slider-editor.same-as-where-in-look": {
     "text": "Same as Where in Look.",
@@ -8237,6 +8272,21 @@
     "text": "Track colour",
     "note": "Colour picker label for the empty groove the slider handle moves along.",
     "max": 20
+  },
+  "card-editor.slider-editor.two-handles": {
+    "text": "Two handles",
+    "note": "Switch label: the slider sets a low and a high value.",
+    "max": 24
+  },
+  "card-editor.slider-editor.upper-entity": {
+    "text": "Upper value entity",
+    "note": "Field label: the number entity behind the second handle.",
+    "max": 30
+  },
+  "card-editor.slider-editor.upper-entity-help": {
+    "text": "A second number entity. Leave empty for a thermostat with a low and a high temperature.",
+    "note": "Help below the upper value entity.",
+    "max": 130
   },
   "card-editor.slider-editor.vertical": {
     "text": "Vertical",
