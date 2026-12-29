@@ -97,33 +97,38 @@ export const partsStyles = css`
   :is(.mc-button-inner, .mc-clock, .mc-weather, .mc-forecast) > .mc-parts-fx {
     z-index: -1;
   }
+  /* these lie on the card itself, where white is not seen in a light theme */
+  [data-mc-line],
+  .mc-parts-box > .mc-parts-bg {
+    --l: var(--primary-text-color, #fff);
+  }
   @media (prefers-reduced-motion: no-preference) {
     i[data-mc-fill] {
       animation: 2s linear infinite;
     }
     i[data-mc-fill='stripes'] {
-      background: linear-gradient(45deg, var(--c, #fff) 25%, #0000 0 50%, var(--c, #fff) 0 75%, #0000 0) 0 0 / 16px 16px;
+      background: linear-gradient(45deg, var(--c, var(--l, #fff)) 25%, #0000 0 50%, var(--c, var(--l, #fff)) 0 75%, #0000 0) 0 0 / 16px 16px;
       animation-name: mc-parts-stripes;
       opacity: 0.35;
     }
     i[data-mc-fill='shine'] {
-      background: linear-gradient(105deg, #0000 40%, var(--c, #fff) 50%, #0000 60%) 0 0 / 300% 100%;
+      background: linear-gradient(105deg, #0000 40%, var(--c, var(--l, #fff)) 50%, #0000 60%) 0 0 / 300% 100%;
       animation-name: mc-parts-shine;
       opacity: 0.7;
     }
     i[data-mc-fill='wave'] {
-      background: linear-gradient(90deg, #0000, var(--c, #fff), #0000) 0 0 / 60px 100%;
+      background: linear-gradient(90deg, #0000, var(--c, var(--l, #fff)), #0000) 0 0 / 60px 100%;
       animation-name: mc-parts-wave;
       opacity: 0.45;
     }
     i[data-mc-fill='glow'] {
-      box-shadow: inset 0 0 8px 3px var(--c, #fff);
+      box-shadow: inset 0 0 8px 3px var(--c, var(--l, #fff));
       animation-name: mc-parts-glow;
       animation-timing-function: ease-in-out;
     }
     path[data-mc-fill] {
       fill: none;
-      stroke: var(--c, #fff);
+      stroke: var(--c, var(--l, #fff));
       animation: mc-parts-dash 2s linear infinite;
     }
     path[data-mc-fill='stripes'] {
@@ -142,7 +147,7 @@ export const partsStyles = css`
       opacity: 0.7;
     }
     path[data-mc-fill='glow'] {
-      filter: drop-shadow(0 0 4px var(--c, #fff));
+      filter: drop-shadow(0 0 4px var(--c, var(--l, #fff)));
       animation: mc-parts-glow 2s ease-in-out infinite;
     }
     [data-mc-move='pulse'] {
