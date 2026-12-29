@@ -3668,10 +3668,36 @@
     "note": "Explanation under the preview.",
     "max": 165
   },
+  "design-studio.slider.add-range": {
+    "text": "Add range",
+    "note": "Button: adds one colour range.",
+    "max": 24
+  },
+  "design-studio.slider.colour-of-range-n": {
+    "text": "Colour of range {n}",
+    "note": "Field label. n is the number of the range.",
+    "max": 40,
+    "vars": {
+      "n": "the number of the range"
+    }
+  },
+  "design-studio.slider.colour-ranges-help": {
+    "text": "Colours that depend on the value. A range runs up to the next one.",
+    "note": "Help above the colour ranges.",
+    "max": 110
+  },
   "design-studio.slider.contrast-is-not-checked": {
     "text": "Contrast is not checked for a drawing in its own colours. Check that the slider is easy to see in light and dark.",
     "note": "Note shown while a drawing does not use the slider colour.",
     "max": 180
+  },
+  "design-studio.slider.delete-range-n": {
+    "text": "Delete range {n}",
+    "note": "Button label. n is the number of the range.",
+    "max": 40,
+    "vars": {
+      "n": "the number of the range"
+    }
   },
   "design-studio.slider.direction": {
     "text": "Direction",
@@ -3686,6 +3712,26 @@
   "design-studio.slider.horizontal": {
     "text": "Horizontal",
     "note": "Choice: show the slider in the preview lying down.",
+    "max": 20
+  },
+  "design-studio.slider.least-distance": {
+    "text": "Least distance",
+    "note": "Field label: how close the two handles may come.",
+    "max": 24
+  },
+  "design-studio.slider.limits-help": {
+    "text": "Saved only when filled in. Applying the design sets them on the card.",
+    "note": "Help above minimum, maximum and step.",
+    "max": 130
+  },
+  "design-studio.slider.maximum": {
+    "text": "Maximum",
+    "note": "Field label: the highest value of the slider.",
+    "max": 20
+  },
+  "design-studio.slider.minimum": {
+    "text": "Minimum",
+    "note": "Field label: the lowest value of the slider.",
     "max": 20
   },
   "design-studio.slider.name": {
@@ -3703,14 +3749,67 @@
     "note": "Name of the setting for the entity whose state decides when a background animation plays, used in a list of settings that were left out.",
     "max": 50
   },
+  "design-studio.slider.range-from": {
+    "text": "From",
+    "note": "Field label: the value where a colour range starts.",
+    "max": 16
+  },
+  "design-studio.slider.range-n": {
+    "text": "Range {n}",
+    "note": "Heading of one colour range. n is its number.",
+    "max": 24,
+    "vars": {
+      "n": "the number of the range"
+    }
+  },
+  "design-studio.slider.ranges-gradient": {
+    "text": "Blend",
+    "note": "Option: the ranges blend into each other along the track.",
+    "max": 20
+  },
+  "design-studio.slider.ranges-segments": {
+    "text": "Blocks",
+    "note": "Option: each range is a block along the track.",
+    "max": 20
+  },
+  "design-studio.slider.ranges-show-as": {
+    "text": "Show ranges as",
+    "note": "Field label: how the colour ranges are drawn.",
+    "max": 30
+  },
+  "design-studio.slider.ranges-solid": {
+    "text": "One colour",
+    "note": "Option: the fill has the colour of the value's range.",
+    "max": 20
+  },
   "design-studio.slider.saving-removes-this-drawing": {
     "text": "Saving removes this drawing from the slider.",
     "note": "Second sentence of a warning about a stored drawing that can no longer be used, after \"This drawing cannot be shown, so the slider uses its normal part.\" The user can keep the stored drawing by closing without saving.",
     "max": 85
   },
+  "design-studio.slider.step": {
+    "text": "Step",
+    "note": "Field label: how much one step changes the value.",
+    "max": 20
+  },
+  "design-studio.slider.test-number": {
+    "text": "Test number",
+    "note": "Name of the made-up number the preview slider is tested on.",
+    "max": 24
+  },
   "design-studio.slider.track-colour": {
     "text": "Track colour",
     "note": "Label of the colour field for the part of the slider that is not filled.",
+    "max": 30
+  },
+  "design-studio.slider.two-handles": {
+    "text": "Two handles",
+    "note": "Switch label: the slider sets a low and a high value.",
+    "max": 24
+  },
+  "design-studio.slider.values-and-ranges": {
+    "text": "Values and ranges",
+    "note": "Heading in the design studio.",
     "max": 30
   },
   "design-studio.slider.vertical": {

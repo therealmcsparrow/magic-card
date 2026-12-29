@@ -23,6 +23,7 @@ import { buildCustom } from '../../utils/shape-custom';
 import { useCustomBuilder } from '../../utils/shape-custom-loader';
 import { t } from '../i18n';
 import { isContinuous, type Bag, type DesignConfig, type StudioHost, type StudioPart } from '../plugin';
+import { LIMIT_KEYS, limitFields } from './limits';
 import { DRAWING_NAMES, DrawingFields, drawingFieldStyles } from './drawing-field';
 import { SLIDER_PREVIEW_TAG, SliderPreview, TEST_ENTITY, testHass } from './preview';
 
@@ -38,15 +39,15 @@ if (!customElements.get(SLIDER_PREVIEW_TAG)) customElements.define(SLIDER_PREVIE
 
 const EMPTY = { type: 'slider' } as SliderModuleConfig;
 
-/** The one field that differs between two lists of animations when it is typed or dragged, as a name for the history. */
-function typedField(before: unknown, after: unknown): string {
+/** The one field that differs between two lists of animations or ranges when it is typed or dragged, as a name for the history. */
+function typedField(list: 'slider_animations' | 'severity', before: unknown, after: unknown): string {
   if (!Array.isArray(before) || !Array.isArray(after) || before.length !== after.length) return '';
   const changed = after.flatMap((a: Bag, i) => {
     const b = before[i] as Bag;
-    return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).map((k) => ({ name: `slider_animations.${i}.${k}`, key: k, value: a[k] }));
+    return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).map((k) => ({ name: `${list}.${i}.${k}`, key: k, value: a[k] }));
   });
   const [one] = changed;
-  return changed.length === 1 && (isContinuous(one.key, one.value) || /^(?:duration|delay|state)$/.test(one.key)) ? one.name : '';
+  return changed.length === 1 && (isContinuous(one.key, one.value) || /^(?:duration|delay|state|from)$/.test(one.key)) ? one.name : '';
 }
 
 /** The settings and drawings in each section, for Modified only. */
@@ -64,6 +65,19 @@ const PARTS: Partial<Record<string, readonly DrawingPart[]>> = { fill: ['track',
 function settingName(path: string): string {
   if (path.endsWith('.trigger_entity')) return t('design-studio.slider.play-entity');
   switch (path.split('.')[0]) {
+    case 'range':
+      return t('design-studio.slider.two-handles');
+    case 'range_gap':
+      return t('design-studio.slider.least-distance');
+    case 'min':
+      return t('design-studio.slider.minimum');
+    case 'max':
+      return t('design-studio.slider.maximum');
+    case 'step':
+      return t('design-studio.slider.step');
+    case 'severity':
+    case 'range_style':
+      return t('design-studio.slider.values-and-ranges');
     case 'slider_color':
       return look('look-editor.mc-slider-look-editor.slider-colour');
     case 'slider_color_to':
@@ -164,7 +178,8 @@ class SliderPart implements StudioPart {
     const [key] = keys;
     if (keys.length !== 1 || this._panel.dragged) return '';
     if (key === 'parts' || key === 'layers') return this._panel.field(patch, config);
-    return key === 'slider_animations' ? typedField(config.slider_animations, patch[key]) : isContinuous(key, patch[key]) ? key : '';
+    if (key === 'slider_animations' || key === 'severity') return typedField(key, config[key], patch[key]);
+    return isContinuous(key, patch[key]) ? key : '';
   }
 
   settingName(path: string): string {
@@ -264,6 +279,7 @@ class SliderPart implements StudioPart {
     const all = !this._host.modifiedOnly;
     const sections = (['fill', 'handle', 'value', 'shape', 'animations'] as const).filter((s) => this._shows(s));
     const colours = this._shows('colours');
+    const limits = all || LIMIT_KEYS.some((k) => this._config[k] !== undefined);
     return html`
       ${colours
         ? html`<section class="colours" data-section="colours" aria-labelledby="sb-colours">
@@ -305,7 +321,8 @@ class SliderPart implements StudioPart {
           state: this._listState,
         })}
       </div>
-      ${!all && !this._panel.used && !colours && !sections.length ? html`<p class="help" role="status">${look('look-editor.element.none-modified')}</p>` : nothing}`;
+      ${limits ? limitFields(this._config, (patch) => this._host.change(patch)) : nothing}
+      ${!all && !this._panel.used && !limits && !colours && !sections.length ? html`<p class="help" role="status">${look('look-editor.element.none-modified')}</p>` : nothing}`;
   }
 }
 

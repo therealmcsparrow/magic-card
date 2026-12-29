@@ -2763,9 +2763,25 @@
     "text": "Dit is een testschuifregelaar, dus er verandert niets in je huis. Een eigen thema kan andere kleuren geven.",
     "hash": "0b0934cd"
   },
+  "design-studio.slider.add-range": {
+    "text": "Bereik toevoegen",
+    "hash": "55fb64b6"
+  },
+  "design-studio.slider.colour-of-range-n": {
+    "text": "Kleur van bereik {n}",
+    "hash": "23d8a699"
+  },
+  "design-studio.slider.colour-ranges-help": {
+    "text": "Kleuren die van de waarde afhangen. Een bereik loopt tot het volgende.",
+    "hash": "789890d9"
+  },
   "design-studio.slider.contrast-is-not-checked": {
     "text": "Bij een tekening in eigen kleuren wordt het contrast niet gecontroleerd. Kijk of de schuifregelaar in licht en donker goed te zien is.",
     "hash": "2bdd6227"
+  },
+  "design-studio.slider.delete-range-n": {
+    "text": "Bereik {n} verwijderen",
+    "hash": "235e9085"
   },
   "design-studio.slider.direction": {
     "text": "Richting",
@@ -2779,6 +2795,22 @@
     "text": "Horizontaal",
     "hash": "0abba441"
   },
+  "design-studio.slider.least-distance": {
+    "text": "Kleinste afstand",
+    "hash": "2f5ed745"
+  },
+  "design-studio.slider.limits-help": {
+    "text": "Alleen opgeslagen als ze zijn ingevuld. Bij het toepassen van het ontwerp worden ze op de kaart ingesteld.",
+    "hash": "0e77fbd6"
+  },
+  "design-studio.slider.maximum": {
+    "text": "Maximum",
+    "hash": "66c9ab17"
+  },
+  "design-studio.slider.minimum": {
+    "text": "Minimum",
+    "hash": "735beee2"
+  },
   "design-studio.slider.name": {
     "text": "Schuifregelaar",
     "hash": "14f34284"
@@ -2791,13 +2823,53 @@
     "text": "Entiteit voor afspeelvoorwaarde",
     "hash": "6e97434e"
   },
+  "design-studio.slider.range-from": {
+    "text": "Vanaf",
+    "hash": "21819769"
+  },
+  "design-studio.slider.range-n": {
+    "text": "Bereik {n}",
+    "hash": "b67c65db"
+  },
+  "design-studio.slider.ranges-gradient": {
+    "text": "Verloop",
+    "hash": "ee6cfb23"
+  },
+  "design-studio.slider.ranges-segments": {
+    "text": "Blokken",
+    "hash": "1cd5a668"
+  },
+  "design-studio.slider.ranges-show-as": {
+    "text": "Bereiken tonen als",
+    "hash": "f096878c"
+  },
+  "design-studio.slider.ranges-solid": {
+    "text": "Eén kleur",
+    "hash": "95230b16"
+  },
   "design-studio.slider.saving-removes-this-drawing": {
     "text": "Bij opslaan wordt deze tekening uit de schuifregelaar verwijderd.",
     "hash": "6872e8ad"
   },
+  "design-studio.slider.step": {
+    "text": "Stapgrootte",
+    "hash": "8e6a6cca"
+  },
+  "design-studio.slider.test-number": {
+    "text": "Testgetal",
+    "hash": "1f913979"
+  },
   "design-studio.slider.track-colour": {
     "text": "Kleur van de baan",
     "hash": "35fa3b90"
+  },
+  "design-studio.slider.two-handles": {
+    "text": "Twee grepen",
+    "hash": "a82d5d62"
+  },
+  "design-studio.slider.values-and-ranges": {
+    "text": "Waarden en bereiken",
+    "hash": "5b79b740"
   },
   "design-studio.slider.vertical": {
     "text": "Verticaal",

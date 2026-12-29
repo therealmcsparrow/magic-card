@@ -2763,9 +2763,25 @@
     "text": "This is a test slider, so nothing in your home changes. A theme of your own can give other colors.",
     "hash": "0b0934cd"
   },
+  "design-studio.slider.add-range": {
+    "text": "Add range",
+    "hash": "55fb64b6"
+  },
+  "design-studio.slider.colour-of-range-n": {
+    "text": "Color of range {n}",
+    "hash": "23d8a699"
+  },
+  "design-studio.slider.colour-ranges-help": {
+    "text": "Colors that depend on the value. A range runs up to the next one.",
+    "hash": "789890d9"
+  },
   "design-studio.slider.contrast-is-not-checked": {
     "text": "Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.",
     "hash": "2bdd6227"
+  },
+  "design-studio.slider.delete-range-n": {
+    "text": "Delete range {n}",
+    "hash": "235e9085"
   },
   "design-studio.slider.direction": {
     "text": "Direction",
@@ -2779,6 +2795,22 @@
     "text": "Horizontal",
     "hash": "0abba441"
   },
+  "design-studio.slider.least-distance": {
+    "text": "Least distance",
+    "hash": "2f5ed745"
+  },
+  "design-studio.slider.limits-help": {
+    "text": "Saved only when filled in. Applying the design sets them on the card.",
+    "hash": "0e77fbd6"
+  },
+  "design-studio.slider.maximum": {
+    "text": "Maximum",
+    "hash": "66c9ab17"
+  },
+  "design-studio.slider.minimum": {
+    "text": "Minimum",
+    "hash": "735beee2"
+  },
   "design-studio.slider.name": {
     "text": "Slider",
     "hash": "14f34284"
@@ -2791,13 +2823,53 @@
     "text": "Entity for play condition",
     "hash": "6e97434e"
   },
+  "design-studio.slider.range-from": {
+    "text": "From",
+    "hash": "21819769"
+  },
+  "design-studio.slider.range-n": {
+    "text": "Range {n}",
+    "hash": "b67c65db"
+  },
+  "design-studio.slider.ranges-gradient": {
+    "text": "Blend",
+    "hash": "ee6cfb23"
+  },
+  "design-studio.slider.ranges-segments": {
+    "text": "Blocks",
+    "hash": "1cd5a668"
+  },
+  "design-studio.slider.ranges-show-as": {
+    "text": "Show ranges as",
+    "hash": "f096878c"
+  },
+  "design-studio.slider.ranges-solid": {
+    "text": "One color",
+    "hash": "95230b16"
+  },
   "design-studio.slider.saving-removes-this-drawing": {
     "text": "Saving removes this drawing from the slider.",
     "hash": "6872e8ad"
   },
+  "design-studio.slider.step": {
+    "text": "Step",
+    "hash": "8e6a6cca"
+  },
+  "design-studio.slider.test-number": {
+    "text": "Test number",
+    "hash": "1f913979"
+  },
   "design-studio.slider.track-colour": {
     "text": "Track color",
     "hash": "35fa3b90"
+  },
+  "design-studio.slider.two-handles": {
+    "text": "Two handles",
+    "hash": "a82d5d62"
+  },
+  "design-studio.slider.values-and-ranges": {
+    "text": "Values and ranges",
+    "hash": "5b79b740"
   },
   "design-studio.slider.vertical": {
     "text": "Vertical",
