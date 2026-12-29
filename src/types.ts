@@ -1077,6 +1077,8 @@ export interface ButtonModuleConfig extends CardModule, IconFxKeys, NumberFormat
 export interface SliderModuleConfig extends CardModule, SliderLookConfig, NumberFormat, PartsConfig {
   type: 'slider';
   attribute?: string;
+  /** The entity of the upper value of a slider with two handles (`range`). */
+  entity_high?: string;
   show_value?: boolean;
   /** Narrow the entity's range / its step (empty: the entity's own). */
   min?: number;

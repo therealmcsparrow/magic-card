@@ -71,7 +71,7 @@ class TrackDirection extends AsyncDirective {
     }
   }
 }
-const trackDirection = directive(TrackDirection);
+export const trackDirection = directive(TrackDirection);
 
 /** The key a horizontal rtl track treats as its opposite arrow. */
 const MIRROR_KEY: Record<string, string> = { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' };

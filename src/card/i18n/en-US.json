@@ -327,8 +327,20 @@
     "text": "Couldn't set {name}",
     "hash": "63a83310"
   },
+  "card.view.name-lower-value": {
+    "text": "{name}, lower value",
+    "hash": "f1e77c06"
+  },
+  "card.view.name-upper-value": {
+    "text": "{name}, upper value",
+    "hash": "3a630ba2"
+  },
   "card.view.slider": {
     "text": "Slider",
     "hash": "14f34284"
+  },
+  "card.view.unavailable": {
+    "text": "Unavailable",
+    "hash": "ca184496"
   }
 }
