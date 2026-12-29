@@ -17,6 +17,8 @@ export const SLIDER_LOOK_CSS = `
 .mc-sl--segmented .mc-sl-box{overflow:visible;border-radius:0}
 .mc-sl-t,.mc-sl-f,.mc-sl-o,.mc-sl-f::before,.mc-sl-f::after{position:absolute;top:0;right:0;bottom:0;left:0}
 .mc-sl-t{background:var(--mc-slider-background,var(--disabled-color,#9e9e9e));opacity:.2}
+.mc-sl.mc-sl--ranges .mc-sl-t{background:var(--sl-grad);opacity:.35}
+.mc-tile-slider[data-mc-rtl]:not(.mc-tile-slider--vertical).mc-sl--ranges .mc-sl-t{transform:scaleX(-1)}
 .mc-sl-f{background:var(--sl-grad,var(--mc-slider-color));clip-path:inset(0 calc((1 - var(--v)) * 100%) 0 0 round var(--sl-r));transition:clip-path 180ms ease-in-out}
 .mc-tile-slider--vertical .mc-sl-f{clip-path:inset(calc((1 - var(--v)) * 100%) 0 0 0 round var(--sl-r))}
 .mc-tile-slider.mc-dragging .mc-sl-f{transition:none}

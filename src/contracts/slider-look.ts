@@ -1,5 +1,5 @@
 import type { TemplateResult } from 'lit';
-import type { AnimationConfig, ShapeKind, ShapeOptions } from '../types';
+import type { AnimationConfig, ColorRange, ShapeKind, ShapeOptions } from '../types';
 import type { ModuleView } from './lazy-module';
 import type { PlayWhen } from './parts';
 import type { SliderDrawings } from './slider-drawings';
@@ -90,6 +90,14 @@ export interface SliderLookConfig {
   drawings?: SliderDrawings;
   /** Background animations in the track and the fill. */
   slider_animations?: SliderAnimation[];
+  /** Colour ranges, as on the gauge. A range without `to` runs to the end of the slider. */
+  severity?: ColorRange[];
+  /** 'solid' (default): the fill takes the colour of the value's range; else the ranges lie along the track. */
+  range_style?: 'solid' | 'segments' | 'gradient';
+  /** Two handles: a low and a high value. */
+  range?: boolean;
+  /** The least distance between the two handles, in the unit of the slider. */
+  range_gap?: number;
 }
 
 // SLIDER_LOOK_KEYS and hasSliderLook live in slider-look.needs.ts, which magic-card.js imports; re-exported unchanged.

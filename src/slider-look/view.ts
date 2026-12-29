@@ -15,6 +15,7 @@ import { bigFillColours, bigFillIcon, fillSamples } from './big-fill';
 import { segmentCut, segmentShift, sliderAnimationEntries, sliderFx } from './animations';
 import { ownParts } from './drawings-loader';
 import { createLive, type Live } from './live';
+import { rangeFill, rangeGradient } from './ranges';
 import { ShapeBox, trackShape } from './shape';
 import { ERROR_MS, HIT_PX, LINGER_MS, nearestStop, resolveLook, segmentCount, stopKey, stopsIn, tickValues } from './resolve';
 import { SLIDER_ANIMATED_CSS, SLIDER_LOOK_CSS } from './css';
@@ -146,6 +147,9 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     const own = parseColour(entityStateColor(stateObj));
     if (own) fill = css(lift(own, surface, 3));
   }
+  // colour ranges beat the colour of the slider and of the light
+  const inRange = rangeFill(c.severity, value);
+  if (inRange) fill = inRange;
   // a light card: the fill reaches 3:1 on the card (a colour we can read is lifted, the theme primary gets a black shade)
   const own3 = dark || translucent(fill) ? undefined : parseColour(fill);
   const lifted = own3 && lift(own3, LIGHT_CARD, 3);
@@ -155,7 +159,10 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
   const light = stateObj?.entity_id.startsWith('light.');
   let grad: string | undefined;
   let sampleMode: 'solid' | 'gradient' | 'brightness' | 'kelvin' = look.fillMode === 'gradient' ? 'gradient' : 'solid';
-  if (look.fillMode === 'gradient') grad = `linear-gradient(${dir}, ${fill}, ${look.fillTo ?? fill})`;
+  const along = c.range_style && c.range_style !== 'solid' ? rangeGradient(c.severity, min, max, c.range_style, dir) : undefined;
+  if (along) grad = along;
+  else if (inRange) sampleMode = 'solid';
+  else if (look.fillMode === 'gradient') grad = `linear-gradient(${dir}, ${fill}, ${look.fillTo ?? fill})`;
   else if (look.fillMode === 'auto' && light) {
     if (!attr || attr === 'brightness' || attr === 'brightness_pct') {
       // dark to bright: a black ramp over the colour, no colour maths needed
@@ -295,6 +302,8 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     st.wrap.value?.style.setProperty('--v', String(f));
     if (animated && segs) st.wrap.value?.style.setProperty('--sl-o', shift(f));
     st.wrap.value?.toggleAttribute('data-vl', f > HIGH);
+    const ranged = c.severity && rangeFill(c.severity, min + f * range);
+    if (ranged) st.wrap.value?.style.setProperty('--mc-slider-color', ranged);
     for (const n of texts()) n.textContent = text;
   };
   const onInput = (v: number) => {
@@ -356,6 +365,7 @@ function renderPreview(config: CardModule, hass?: HomeAssistant): TemplateResult
     className: [
       'mc-sl',
       `mc-sl--${style}`,
+      along ? 'mc-sl--ranges' : '',
       look.blur && look.style === 'glass' && !own?.track ? 'mc-sl--blur' : '',
       labels.length ? 'mc-sl--labels' : ticks.size ? 'mc-sl--ticks' : '',
       bubble ? 'mc-sl--bubble' : '',

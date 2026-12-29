@@ -11,7 +11,7 @@ export const SLIDER_LOOK_KEYS: readonly (keyof SliderLookConfig)[] = [
   'slider_color_to', 'use_entity_color', 'show_icon', 'icon', 'icon_position', 'live', 'thumb', 'thumb_size',
   'thumb_border', 'thumb_border_color', 'thumb_glow', 'thumb_icon', 'value_position', 'ticks', 'tick_every',
   'show_limits', 'track_shape', 'track_shape_options', 'stops', 'snap', 'drawings',
-  'slider_animations',
+  'slider_animations', 'severity', 'range',
 ];
 
 export const hasSliderLook = (c: Partial<SliderModuleConfig> | undefined): boolean =>

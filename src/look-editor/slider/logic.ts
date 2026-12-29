@@ -13,7 +13,7 @@ type Bag = Record<string, unknown>;
 
 export const MAX_STOPS = SLIDER_LOOK_DEFAULTS.max_stops;
 /** use_entity_color belongs to the Slider colour field: like slider_color and track_color it is not part of the look. */
-const LOOK_KEYS: readonly string[] = SLIDER_LOOK_KEYS.filter((k) => k !== 'use_entity_color');
+const LOOK_KEYS: readonly string[] = [...SLIDER_LOOK_KEYS.filter((k) => k !== 'use_entity_color' && k !== 'range'), 'range_style'];
 
 const defaultOf = (k: string): string | number | boolean | undefined => {
   const d = (SLIDER_LOOK_DEFAULTS as Bag)[k];

@@ -25,6 +25,10 @@ const MAX_COLOUR_CHARS = 256;
 const colour: Check = (v) =>
   typeof v === 'string' && v.length <= MAX_COLOUR_CHARS && (ENTITY_PAINT_RE.test(v.trim()) || (!/[a-z_]\w*\.[a-z0-9_]/i.test(v) && safeColor(v) !== undefined));
 
+/** A colour range of the slider: `from`, `color` and, when it does not run to the end, `to`. */
+const colourRange: Check = (v) =>
+  isObj(v) && num(v.from) && (v.to === undefined || num(v.to)) && colour(v.color) && Object.keys(v).every((k) => k === 'from' || k === 'to' || k === 'color');
+
 /** A number, or a length or position as text: '16', '16px', '25%', '50%+8'. */
 const size: Check = (v) => num(v) || (typeof v === 'string' && v.length <= 32 && /^\s*[+-]?[\d.]+\s*(?:%|px)?\s*(?:[+-]\s*[\d.]+\s*(?:px)?\s*)?$/.test(v));
 const cornerType: Check = (v) => (CORNER_TYPES as readonly unknown[]).includes(v);
@@ -140,6 +144,13 @@ const VALUES: Record<Exclude<SliderValueKey, 'track_shape_options' | 'slider_ani
   slider_color: colour,
   track_color: colour,
   show_value: bool,
+  severity: (v) => Array.isArray(v) && v.length > 0 && v.every(colourRange),
+  range_style: oneOf('solid segments gradient'),
+  range: bool,
+  range_gap: (v) => num(v) && (v as number) >= 0,
+  min: num,
+  max: num,
+  step: (v) => num(v) && (v as number) > 0,
 };
 
 /** What `sliderValues` left out: `unknown` is no setting of a saved slider, otherwise the value is not usable. */
