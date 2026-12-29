@@ -34,7 +34,7 @@ const KEYS = {
   slider: ['show_value', 'min', 'max', 'step', 'slider_color', 'track_color', 'direction', 'entity_high', 'range_style', 'range_gap', ...NUMBER_FORMAT, ...SLIDER_LOOK_KEYS, ...PARTS],
   spinbox: ['min', 'max', 'step', ...NUMBER_FORMAT],
   dropdown: ['options'],
-  light: ['icon', 'show_brightness', 'show_color_temp', 'show_color', 'show_effect', 'compact', ...ICON_FX],
+  light: ['icon', 'show_brightness', 'show_color_temp', 'show_color', 'show_effect', 'compact', 'light_options', ...ICON_FX],
   gauge: ['min', 'max', 'severity', 'needle', 'show_name', ...NUMBER_FORMAT, 'gauge_style', 'size', 'thickness', 'track_color', 'range_style', 'start_angle', 'end_angle', 'cap', 'range_gap', 'minor_ticks', 'value_position', 'needle_style', 'needle_color', 'show_min_max', 'ticks', 'value_size', 'value_range_color', ...PARTS],
   horizontal: ['modules', 'gap', 'align', 'justify', 'share_entity'],
   vertical: ['modules', 'gap', 'align', 'justify', 'share_entity'],

@@ -92,10 +92,15 @@ card-editor	card-editor.icon-fx-editor.the-empty-part-uses-the-colour-colour	The
 card-editor	card-editor.icon-fx-editor.up-to-32-kb-parts-with-fill-currentcolor	Up to 32 KB. Parts with fill="currentColor" take the icon color, parts with class="mc-accent" the accent color.
 card-editor	card-editor.icon-picker.customise-a-copy	Customize a copy
 card-editor	card-editor.library-sheet.maximise	Maximize
+card-editor	card-editor.light-editor.colour-control	Color control
 card-editor	card-editor.light-editor.colour-temperature	color temperature
 card-editor	card-editor.light-editor.colours	colors
+card-editor	card-editor.light-editor.light-colour	Use the color of the light
+card-editor	card-editor.light-editor.picker	Color picker
 card-editor	card-editor.light-editor.show-colour-picker	Show color picker
 card-editor	card-editor.light-editor.show-colour-temp	Show color temp
+card-editor	card-editor.light-editor.swatches	Color buttons
+card-editor	card-editor.light-editor.swatches-help	Up to 8 colors such as #ff8800 or kelvin numbers such as 2700.
 card-editor	card-editor.picker-parts.maximise	Maximize
 card-editor	card-editor.ring-editor.centre	Center
 card-editor	card-editor.ring-editor.colour	Color

@@ -6463,10 +6463,30 @@
     "note": "Error in the library sheet when the library fails to load; asks the user to check the connection and retry.",
     "max": 105
   },
+  "card-editor.light-editor.automatic": {
+    "text": "Brightness or state",
+    "note": "Field of a light in the card editor.",
+    "max": 34
+  },
   "card-editor.light-editor.brightness": {
     "text": "brightness",
     "note": "Lower-case word in a list of light features, such as brightness, colours and effects.",
     "max": 20
+  },
+  "card-editor.light-editor.circle": {
+    "text": "Circle",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.collapse-off": {
+    "text": "Hide controls while off",
+    "note": "Field of a light in the card editor.",
+    "max": 41
+  },
+  "card-editor.light-editor.colour-control": {
+    "text": "Colour control",
+    "note": "Field of a light in the card editor.",
+    "max": 25
   },
   "card-editor.light-editor.colour-temperature": {
     "text": "colour temperature",
@@ -6483,6 +6503,21 @@
     "note": "Toggle label: show the light control in a smaller, denser layout.",
     "max": 20
   },
+  "card-editor.light-editor.controls": {
+    "text": "Controls",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.effect-list": {
+    "text": "Effects to show",
+    "note": "Field of a light in the card editor.",
+    "max": 27
+  },
+  "card-editor.light-editor.effect-list-help": {
+    "text": "Effect names with commas between them, in the order to show. Empty shows all.",
+    "note": "Field of a light in the card editor.",
+    "max": 138
+  },
   "card-editor.light-editor.effects": {
     "text": "effects",
     "note": "Lower-case item in a list of light features: built-in light effects such as colour loop.",
@@ -6493,10 +6528,85 @@
     "note": "Label of the picker for the light entity this control switches and dims.",
     "max": 10
   },
+  "card-editor.light-editor.first-text": {
+    "text": "First text",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.horizontal": {
+    "text": "Horizontal",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.hue": {
+    "text": "Hue slider",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.hue-saturation": {
+    "text": "Hue and saturation",
+    "note": "Field of a light in the card editor.",
+    "max": 32
+  },
   "card-editor.light-editor.icon": {
     "text": "Icon",
     "note": "Label of the picker for the icon shown on the light control.",
     "max": 10
+  },
+  "card-editor.light-editor.icon-shape": {
+    "text": "Shape behind the icon",
+    "note": "Field of a light in the card editor.",
+    "max": 37
+  },
+  "card-editor.light-editor.inline": {
+    "text": "Brightness beside the name",
+    "note": "Field of a light in the card editor.",
+    "max": 46
+  },
+  "card-editor.light-editor.layout": {
+    "text": "Layout",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.light-colour": {
+    "text": "Use the colour of the light",
+    "note": "Field of a light in the card editor.",
+    "max": 48
+  },
+  "card-editor.light-editor.none": {
+    "text": "None",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.picker": {
+    "text": "Colour picker",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.power": {
+    "text": "On/off button",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.rounded": {
+    "text": "Rounded square",
+    "note": "Field of a light in the card editor.",
+    "max": 25
+  },
+  "card-editor.light-editor.rows": {
+    "text": "In rows",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.saturation": {
+    "text": "Saturation slider",
+    "note": "Field of a light in the card editor.",
+    "max": 30
+  },
+  "card-editor.light-editor.second-text": {
+    "text": "Second text",
+    "note": "Field of a light in the card editor.",
+    "max": 24
   },
   "card-editor.light-editor.show-brightness": {
     "text": "Show brightness",
@@ -6518,10 +6628,85 @@
     "note": "Toggle label: display the effect picker on the light control.",
     "max": 20
   },
+  "card-editor.light-editor.show-figures": {
+    "text": "Show figures",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.show-icons": {
+    "text": "Show small icons",
+    "note": "Field of a light in the card editor.",
+    "max": 28
+  },
+  "card-editor.light-editor.slider-height": {
+    "text": "Slider height (px)",
+    "note": "Field of a light in the card editor.",
+    "max": 32
+  },
+  "card-editor.light-editor.slider-style": {
+    "text": "Slider style",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.square": {
+    "text": "Square",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.swatches": {
+    "text": "Colour buttons",
+    "note": "Field of a light in the card editor.",
+    "max": 25
+  },
+  "card-editor.light-editor.swatches-help": {
+    "text": "Up to 8 colours such as #ff8800 or kelvin numbers such as 2700.",
+    "note": "Field of a light in the card editor.",
+    "max": 113
+  },
+  "card-editor.light-editor.tabs": {
+    "text": "One at a time",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
   "card-editor.light-editor.tap-the-icon-to-turn-the-light-on-or-off": {
     "text": "Tap the icon to turn the light on or off. Leave Icon empty to show the light's own icon.",
     "note": "Hint in the light module editor describing what tapping the icon does and what an empty Icon field shows.",
     "max": 145
+  },
+  "card-editor.light-editor.temperature-track": {
+    "text": "Warm to cool track",
+    "note": "Field of a light in the card editor.",
+    "max": 32
+  },
+  "card-editor.light-editor.text-last-changed": {
+    "text": "Last changed",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.text-last-updated": {
+    "text": "Last updated",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.text-name": {
+    "text": "Name",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.text-state": {
+    "text": "State",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.thick": {
+    "text": "Filled bar",
+    "note": "Field of a light in the card editor.",
+    "max": 24
+  },
+  "card-editor.light-editor.thin": {
+    "text": "With handle",
+    "note": "Field of a light in the card editor.",
+    "max": 24
   },
   "card-editor.light-editor.this-light-has-no-what-the-control-is": {
     "text": "This light has no {what}; the control is hidden.",
@@ -6530,6 +6715,11 @@
     "vars": {
       "what": "The value that replaces what in the text."
     }
+  },
+  "card-editor.light-editor.vertical": {
+    "text": "Vertical (icon above)",
+    "note": "Field of a light in the card editor.",
+    "max": 37
   },
   "card-editor.magic-card-editor.browse-looks": {
     "text": "Browse looks",

@@ -4791,9 +4791,25 @@
     "text": "De bibliotheek kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
     "hash": "68a412ae"
   },
+  "card-editor.light-editor.automatic": {
+    "text": "Helderheid of status",
+    "hash": "2e127af1"
+  },
   "card-editor.light-editor.brightness": {
     "text": "helderheid",
     "hash": "aa6ed6c9"
+  },
+  "card-editor.light-editor.circle": {
+    "text": "Cirkel",
+    "hash": "b93d3bce"
+  },
+  "card-editor.light-editor.collapse-off": {
+    "text": "Bediening verbergen als de lamp uit is",
+    "hash": "695d7e47"
+  },
+  "card-editor.light-editor.colour-control": {
+    "text": "Kleurkeuze",
+    "hash": "297dd0c9"
   },
   "card-editor.light-editor.colour-temperature": {
     "text": "kleurtemperatuur",
@@ -4807,6 +4823,18 @@
     "text": "Compacte modus",
     "hash": "e82b2a16"
   },
+  "card-editor.light-editor.controls": {
+    "text": "Bediening",
+    "hash": "799c2691"
+  },
+  "card-editor.light-editor.effect-list": {
+    "text": "Te tonen effecten",
+    "hash": "0ef24237"
+  },
+  "card-editor.light-editor.effect-list-help": {
+    "text": "Effectnamen met komma’s ertussen, in de gewenste volgorde. Leeg toont alles.",
+    "hash": "a1363222"
+  },
   "card-editor.light-editor.effects": {
     "text": "effecten",
     "hash": "888ad3a8"
@@ -4815,9 +4843,69 @@
     "text": "Entiteit",
     "hash": "2ed3bb60"
   },
+  "card-editor.light-editor.first-text": {
+    "text": "Eerste tekst",
+    "hash": "c27df53d"
+  },
+  "card-editor.light-editor.horizontal": {
+    "text": "Horizontaal",
+    "hash": "0abba441"
+  },
+  "card-editor.light-editor.hue": {
+    "text": "Tintschuif",
+    "hash": "9ce2f249"
+  },
+  "card-editor.light-editor.hue-saturation": {
+    "text": "Tint en verzadiging",
+    "hash": "980a9c2c"
+  },
   "card-editor.light-editor.icon": {
     "text": "Pictogram",
     "hash": "a35abcd6"
+  },
+  "card-editor.light-editor.icon-shape": {
+    "text": "Vorm achter het pictogram",
+    "hash": "f9c25482"
+  },
+  "card-editor.light-editor.inline": {
+    "text": "Helderheid naast de naam",
+    "hash": "0d1138b2"
+  },
+  "card-editor.light-editor.layout": {
+    "text": "Indeling",
+    "hash": "a5119091"
+  },
+  "card-editor.light-editor.light-colour": {
+    "text": "De kleur van de lamp gebruiken",
+    "hash": "bbc77a5a"
+  },
+  "card-editor.light-editor.none": {
+    "text": "Geen",
+    "hash": "dc937b59"
+  },
+  "card-editor.light-editor.picker": {
+    "text": "Kleurkiezer",
+    "hash": "01f082d1"
+  },
+  "card-editor.light-editor.power": {
+    "text": "Aan-uitknop",
+    "hash": "51b7d68b"
+  },
+  "card-editor.light-editor.rounded": {
+    "text": "Afgerond vierkant",
+    "hash": "f20f11a5"
+  },
+  "card-editor.light-editor.rows": {
+    "text": "In rijen",
+    "hash": "3873b3b0"
+  },
+  "card-editor.light-editor.saturation": {
+    "text": "Verzadigingsschuif",
+    "hash": "a9437629"
+  },
+  "card-editor.light-editor.second-text": {
+    "text": "Tweede tekst",
+    "hash": "9a096cf3"
   },
   "card-editor.light-editor.show-brightness": {
     "text": "Helderheid tonen",
@@ -4835,13 +4923,77 @@
     "text": "Effecten tonen",
     "hash": "f7c585f0"
   },
+  "card-editor.light-editor.show-figures": {
+    "text": "Cijfers tonen",
+    "hash": "7848fa8b"
+  },
+  "card-editor.light-editor.show-icons": {
+    "text": "Kleine pictogrammen tonen",
+    "hash": "fb8dac19"
+  },
+  "card-editor.light-editor.slider-height": {
+    "text": "Hoogte van de schuif (px)",
+    "hash": "74f48f28"
+  },
+  "card-editor.light-editor.slider-style": {
+    "text": "Stijl van de schuif",
+    "hash": "563c49c4"
+  },
+  "card-editor.light-editor.square": {
+    "text": "Vierkant",
+    "hash": "c11092bc"
+  },
+  "card-editor.light-editor.swatches": {
+    "text": "Kleurknoppen",
+    "hash": "6caa9aea"
+  },
+  "card-editor.light-editor.swatches-help": {
+    "text": "Maximaal 8 kleuren zoals #ff8800 of kelvinwaarden zoals 2700.",
+    "hash": "c83cb1e3"
+  },
+  "card-editor.light-editor.tabs": {
+    "text": "Eén tegelijk",
+    "hash": "56e4b18b"
+  },
   "card-editor.light-editor.tap-the-icon-to-turn-the-light-on-or-off": {
     "text": "Tik op het pictogram om de lamp aan of uit te zetten. Laat Pictogram leeg om het eigen pictogram van de lamp te tonen.",
     "hash": "bb72826e"
   },
+  "card-editor.light-editor.temperature-track": {
+    "text": "Baan van warm naar koel",
+    "hash": "0b5c5c93"
+  },
+  "card-editor.light-editor.text-last-changed": {
+    "text": "Laatst gewijzigd",
+    "hash": "d8c5670a"
+  },
+  "card-editor.light-editor.text-last-updated": {
+    "text": "Laatst bijgewerkt",
+    "hash": "382ac5f3"
+  },
+  "card-editor.light-editor.text-name": {
+    "text": "Naam",
+    "hash": "dcd1d522"
+  },
+  "card-editor.light-editor.text-state": {
+    "text": "Status",
+    "hash": "a3b50c47"
+  },
+  "card-editor.light-editor.thick": {
+    "text": "Gevulde balk",
+    "hash": "a4155835"
+  },
+  "card-editor.light-editor.thin": {
+    "text": "Met greep",
+    "hash": "361ff67c"
+  },
   "card-editor.light-editor.this-light-has-no-what-the-control-is": {
     "text": "Deze lamp heeft geen {what}; de bediening is verborgen.",
     "hash": "ec44ff96"
+  },
+  "card-editor.light-editor.vertical": {
+    "text": "Verticaal (pictogram boven)",
+    "hash": "1ae65216"
   },
   "card-editor.magic-card-editor.browse-looks": {
     "text": "Looks bekijken",

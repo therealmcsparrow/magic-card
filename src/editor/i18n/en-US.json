@@ -4791,9 +4791,25 @@
     "text": "The library could not load. Check your connection and try again.",
     "hash": "68a412ae"
   },
+  "card-editor.light-editor.automatic": {
+    "text": "Brightness or state",
+    "hash": "2e127af1"
+  },
   "card-editor.light-editor.brightness": {
     "text": "brightness",
     "hash": "aa6ed6c9"
+  },
+  "card-editor.light-editor.circle": {
+    "text": "Circle",
+    "hash": "b93d3bce"
+  },
+  "card-editor.light-editor.collapse-off": {
+    "text": "Hide controls while off",
+    "hash": "695d7e47"
+  },
+  "card-editor.light-editor.colour-control": {
+    "text": "Color control",
+    "hash": "297dd0c9"
   },
   "card-editor.light-editor.colour-temperature": {
     "text": "color temperature",
@@ -4807,6 +4823,18 @@
     "text": "Compact mode",
     "hash": "e82b2a16"
   },
+  "card-editor.light-editor.controls": {
+    "text": "Controls",
+    "hash": "799c2691"
+  },
+  "card-editor.light-editor.effect-list": {
+    "text": "Effects to show",
+    "hash": "0ef24237"
+  },
+  "card-editor.light-editor.effect-list-help": {
+    "text": "Effect names with commas between them, in the order to show. Empty shows all.",
+    "hash": "a1363222"
+  },
   "card-editor.light-editor.effects": {
     "text": "effects",
     "hash": "888ad3a8"
@@ -4815,9 +4843,69 @@
     "text": "Entity",
     "hash": "2ed3bb60"
   },
+  "card-editor.light-editor.first-text": {
+    "text": "First text",
+    "hash": "c27df53d"
+  },
+  "card-editor.light-editor.horizontal": {
+    "text": "Horizontal",
+    "hash": "0abba441"
+  },
+  "card-editor.light-editor.hue": {
+    "text": "Hue slider",
+    "hash": "9ce2f249"
+  },
+  "card-editor.light-editor.hue-saturation": {
+    "text": "Hue and saturation",
+    "hash": "980a9c2c"
+  },
   "card-editor.light-editor.icon": {
     "text": "Icon",
     "hash": "a35abcd6"
+  },
+  "card-editor.light-editor.icon-shape": {
+    "text": "Shape behind the icon",
+    "hash": "f9c25482"
+  },
+  "card-editor.light-editor.inline": {
+    "text": "Brightness beside the name",
+    "hash": "0d1138b2"
+  },
+  "card-editor.light-editor.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "card-editor.light-editor.light-colour": {
+    "text": "Use the color of the light",
+    "hash": "bbc77a5a"
+  },
+  "card-editor.light-editor.none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "card-editor.light-editor.picker": {
+    "text": "Color picker",
+    "hash": "01f082d1"
+  },
+  "card-editor.light-editor.power": {
+    "text": "On/off button",
+    "hash": "51b7d68b"
+  },
+  "card-editor.light-editor.rounded": {
+    "text": "Rounded square",
+    "hash": "f20f11a5"
+  },
+  "card-editor.light-editor.rows": {
+    "text": "In rows",
+    "hash": "3873b3b0"
+  },
+  "card-editor.light-editor.saturation": {
+    "text": "Saturation slider",
+    "hash": "a9437629"
+  },
+  "card-editor.light-editor.second-text": {
+    "text": "Second text",
+    "hash": "9a096cf3"
   },
   "card-editor.light-editor.show-brightness": {
     "text": "Show brightness",
@@ -4835,13 +4923,77 @@
     "text": "Show effects",
     "hash": "f7c585f0"
   },
+  "card-editor.light-editor.show-figures": {
+    "text": "Show figures",
+    "hash": "7848fa8b"
+  },
+  "card-editor.light-editor.show-icons": {
+    "text": "Show small icons",
+    "hash": "fb8dac19"
+  },
+  "card-editor.light-editor.slider-height": {
+    "text": "Slider height (px)",
+    "hash": "74f48f28"
+  },
+  "card-editor.light-editor.slider-style": {
+    "text": "Slider style",
+    "hash": "563c49c4"
+  },
+  "card-editor.light-editor.square": {
+    "text": "Square",
+    "hash": "c11092bc"
+  },
+  "card-editor.light-editor.swatches": {
+    "text": "Color buttons",
+    "hash": "6caa9aea"
+  },
+  "card-editor.light-editor.swatches-help": {
+    "text": "Up to 8 colors such as #ff8800 or kelvin numbers such as 2700.",
+    "hash": "c83cb1e3"
+  },
+  "card-editor.light-editor.tabs": {
+    "text": "One at a time",
+    "hash": "56e4b18b"
+  },
   "card-editor.light-editor.tap-the-icon-to-turn-the-light-on-or-off": {
     "text": "Tap the icon to turn the light on or off. Leave Icon empty to show the light's own icon.",
     "hash": "bb72826e"
   },
+  "card-editor.light-editor.temperature-track": {
+    "text": "Warm to cool track",
+    "hash": "0b5c5c93"
+  },
+  "card-editor.light-editor.text-last-changed": {
+    "text": "Last changed",
+    "hash": "d8c5670a"
+  },
+  "card-editor.light-editor.text-last-updated": {
+    "text": "Last updated",
+    "hash": "382ac5f3"
+  },
+  "card-editor.light-editor.text-name": {
+    "text": "Name",
+    "hash": "dcd1d522"
+  },
+  "card-editor.light-editor.text-state": {
+    "text": "State",
+    "hash": "a3b50c47"
+  },
+  "card-editor.light-editor.thick": {
+    "text": "Filled bar",
+    "hash": "a4155835"
+  },
+  "card-editor.light-editor.thin": {
+    "text": "With handle",
+    "hash": "361ff67c"
+  },
   "card-editor.light-editor.this-light-has-no-what-the-control-is": {
     "text": "This light has no {what}; the control is hidden.",
     "hash": "ec44ff96"
+  },
+  "card-editor.light-editor.vertical": {
+    "text": "Vertical (icon above)",
+    "hash": "1ae65216"
   },
   "card-editor.magic-card-editor.browse-looks": {
     "text": "Browse looks",

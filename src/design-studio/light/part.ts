@@ -1,7 +1,8 @@
 import { html, type TemplateResult } from 'lit';
-import { LIGHT_SLIDER_HEIGHT, LIGHT_SWATCHES_MAX, LIGHT_SWATCH_KELVIN, type LightOptions } from '../../contracts/light-look';
+import { LIGHT_SLIDER_HEIGHT, type LightOptions } from '../../contracts/light-look';
 import { previewHass } from '../common/card-preview';
 import { field, switchRow } from '../../ui-kit/templates/field';
+import { parseSwatches } from '../../utils/light-swatches';
 import { numberField, type PartPreset } from '../common/fields';
 import { selectField } from '../common/layer-panel';
 import { definePreview, LookPart, lookPartFile } from '../common/look-part';
@@ -15,17 +16,6 @@ import { lightPresets } from './presets';
 definePreview('mc-design-light-preview', 'light');
 
 const LIGHT_ENTITY = 'light.magic_card_design_studio';
-
-/** `"#ff0000, 3000"` as swatches; what is no colour or temperature is dropped. */
-export function parseSwatches(text: string): (string | number)[] | undefined {
-  const [min, max] = LIGHT_SWATCH_KELVIN;
-  const out = text
-    .split(/[\s,;]+/)
-    .map((s) => (/^#[0-9a-f]{6}$/i.test(s) ? s : /^\d+$/.test(s) && +s >= min && +s <= max ? +s : undefined))
-    .filter((s): s is string | number => s !== undefined)
-    .slice(0, LIGHT_SWATCHES_MAX);
-  return out.length ? out : undefined;
-}
 
 class LightPart extends LookPart {
   private _on = true;
