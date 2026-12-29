@@ -5,6 +5,7 @@ import type { CardModule, GaugeModuleConfig, HassEntity } from '../../types';
 import { entityPaint } from '../../utils/entity-color';
 import type { Reading } from '../layers';
 import type { Inside } from '../size';
+import { scaleOf, skew } from '../shape';
 
 // What the file of each module says about its parts: the elements, and what differs from the common way.
 
@@ -102,7 +103,7 @@ export const paintOf = (value: string | undefined, stateObj: HassEntity | undefi
 
 export function move(look: PartLook, t: Target, mod: CardModule): string[] {
   if (t.move) return t.move(look, mod);
-  const { x, y, scale, rotate } = look;
+  const { x, y, rotate } = look;
   if (t.kind === 'piece') return [];
   const out: string[] = [];
   const placed = x !== undefined || y !== undefined;
@@ -116,8 +117,10 @@ export function move(look: PartLook, t: Target, mod: CardModule): string[] {
         : `translate:calc(var(--mc-pw,0px) * ${fx}) calc(var(--mc-ph,0px) * ${fy})`,
     );
   }
-  if (scale !== undefined) out.push(`scale:${scale}`);
+  const size = scaleOf(look);
+  if (size !== undefined) out.push(`scale:${size}`);
   if (rotate !== undefined) out.push(`rotate:${rotate}deg`);
+  out.push(...skew(look));
   if (!out.length && !look.effects) return out;
   if (t.kind === 'dial') {
     const style = (mod as GaugeModuleConfig).gauge_style;

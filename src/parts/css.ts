@@ -166,6 +166,12 @@ export const partsStyles = css`
   .mc-parts-box[offscreen] [data-mc-move] {
     animation-play-state: paused;
   }
+  @keyframes mc-parts-skew {
+    from,
+    to {
+      transform: skew(var(--mc-skx, 0deg), var(--mc-sky, 0deg));
+    }
+  }
   @keyframes mc-parts-pulse {
     50% {
       transform: scale(1.15);

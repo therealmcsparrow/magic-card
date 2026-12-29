@@ -7,6 +7,7 @@ import type { CardModule, HassEntity, HomeAssistant, NumberFormat, SliderModuleC
 import { formatControlValue, numericControl, type NumericControl } from '../utils/entity-control';
 import { entityDisplayName, entityNumber, formatEntityValue, isUnavailable } from '../utils/entity-value';
 import { controlKey, pendingValue } from '../utils/pending-value';
+import { gradientCss, layerEffects, skewed } from './shape';
 import { paintOf } from './targets/shared';
 
 // Own layers as templates, placed in % of the box of the control. Text is bound as text and a drawing is only a CSS
@@ -80,7 +81,8 @@ function content(item: Layer, colour: string | undefined, r: Reading): TemplateR
       if (!item.url) return nothing;
       const image = `url("${item.url}")`;
       const css = colour ? `background-color:${colour};-webkit-mask-image:${image};mask-image:${image}` : `background-image:${image}`;
-      return html`<div class="mc-parts-svg" style=${css}></div>`;
+      const fill = l.gradient ? `background-image:${gradientCss(l.gradient, r.stateObj)};-webkit-mask-image:${image};mask-image:${image}` : css;
+      return html`<div class="mc-parts-svg" style=${fill}></div>`;
     }
   }
 }
@@ -97,7 +99,9 @@ function draw(item: Layer, r: Reading, plays: Plays, key: string): TemplateResul
     `top:${y}%`,
     `width:${w}%`,
     `height:${h}%`,
-    l.rotate !== undefined && `transform:rotate(${l.rotate}deg)`,
+    (l.rotate !== undefined || skewed(l)) &&
+      `transform:${[l.rotate !== undefined && `rotate(${l.rotate}deg)`, skewed(l) && `skew(${l.skew_x ?? 0}deg,${l.skew_y ?? 0}deg)`].filter(Boolean).join(' ')}`,
+    ...layerEffects(l, r.stateObj),
     l.opacity !== undefined && `opacity:${l.opacity}`,
     !!colour && `color:${colour}`,
     l.font_size !== undefined && `font-size:${l.font_size}px`,

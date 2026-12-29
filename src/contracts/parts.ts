@@ -11,7 +11,7 @@ import { SLIDER_ANIMATION_PRESETS } from './slider-look';
  * Reading order, focus order and touch areas stay; a layer never catches a tap and is hidden from screen readers.
  * A value outside its limits, an unknown part or an unknown kind of layer is left out; the rest is drawn.
  */
-export const PARTS_CONTRACT_VERSION = '1.2.0';
+export const PARTS_CONTRACT_VERSION = '1.3.0';
 
 export type PartsModule = 'button' | 'gauge' | 'slider' | 'bar' | 'graphs' | 'clock' | 'weather' | 'forecast' | 'separator';
 
@@ -70,7 +70,78 @@ export const PART_LIMITS = {
   border_width: [0, 12],
   radius: [0, 100],
   padding: [0, 40],
+  // w and h stretch the part, in % of its own size
+  w: [20, 400],
+  h: [20, 400],
+  skew_x: [-60, 60],
+  skew_y: [-60, 60],
+  blur: [0, 20],
+  brightness: [0, 3],
+  saturate: [0, 3],
+  hue: [-180, 180],
 } as const;
+
+export const BORDER_STYLES = ['solid', 'dashed', 'dotted', 'double'] as const;
+export const BORDER_SIDES = ['top', 'right', 'bottom', 'left'] as const;
+export const GRADIENT_TYPES = ['linear', 'radial', 'conic'] as const;
+export const GRADIENT_STOPS = [2, 6] as const;
+export const SHADOWS_MAX = 3;
+export const LOOKS_MAX = 8;
+export const LOOK_MODES = ['on', 'off', 'above', 'below', 'between', 'state'] as const;
+export const EFFECT_LIMITS = {
+  angle: [0, 360],
+  at: [0, 100],
+  offset: [-50, 50],
+  shadow_blur: [0, 50],
+  spread: [-20, 20],
+  outline_width: [0, 6],
+  corner: [0, 100],
+  side_width: [0, 12],
+} as const;
+
+/**
+ * How a part is drawn, which says what settings it takes. `box`: HTML with text. `icon`: an icon alone. `surface`: an
+ * HTML surface. `background`: the surface of the whole control. `line`: the separator. `shape`: elements of a drawing.
+ * `label`: a text in a drawing. `piece`: a piece of such a text.
+ */
+export type PartKind = 'box' | 'icon' | 'surface' | 'background' | 'line' | 'shape' | 'label' | 'piece';
+
+/** The kind of every part. A new part is a name in PART_NAMES and a kind here. */
+export const PART_KINDS: { [M in PartsModule]: Record<(typeof PART_NAMES)[M][number], PartKind> } = {
+  button: { icon: 'icon', label: 'box', state: 'box', background: 'background' },
+  gauge: { arc: 'shape', ranges: 'shape', ticks: 'shape', needle: 'shape', value: 'label', unit: 'piece', name: 'box', limits: 'shape' },
+  slider: { track: 'surface', fill: 'surface', handle: 'surface', value: 'box', icon: 'icon', ticks: 'box' },
+  bar: { track: 'surface', fill: 'surface', value: 'box' },
+  graphs: { line: 'shape', area: 'shape', points: 'shape', name: 'box', meta: 'box' },
+  clock: { time: 'box', date: 'box', background: 'background' },
+  weather: { icon: 'icon', temperature: 'box', condition: 'box', forecast: 'box', background: 'background' },
+  forecast: { day: 'box', label: 'box', icon: 'icon', temperature: 'box', low: 'box', rain: 'box', wind: 'box', background: 'background' },
+  separator: { line: 'line' },
+};
+
+const BASE = ['x', 'y', 'scale', 'rotate', 'hidden', 'opacity', 'color', 'font_size', 'font_weight', 'font_family', 'letter_spacing', 'background', 'border_width', 'border_color', 'radius', 'padding', 'shadow', 'effects'] as const;
+const SHAPE = ['w', 'h', 'skew_x', 'skew_y'] as const;
+const FILTERS = ['shadows', 'blur', 'brightness', 'saturate', 'hue', 'looks'] as const;
+const FRAME = ['corners', 'border_style', 'borders'] as const;
+
+/** The settings every part but a background takes: all of parts 1.2. A background takes BACKGROUND_KEYS of those. */
+export const COMMON_KEYS: readonly string[] = BASE;
+
+/** The settings added to them, and to a background, by the kind of the part. */
+export const KIND_KEYS: Record<PartKind, readonly (keyof PartLook)[]> = {
+  box: [...SHAPE, ...FRAME, 'gradient', 'text_outline', ...FILTERS],
+  icon: [...SHAPE, ...FRAME, ...FILTERS],
+  surface: [...SHAPE, ...FRAME, 'gradient', ...FILTERS],
+  background: [...FRAME, 'gradient', ...FILTERS],
+  line: [...SHAPE, 'corners', 'border_style', 'gradient', ...FILTERS],
+  shape: [...SHAPE, 'gradient', ...FILTERS],
+  label: [...SHAPE, 'gradient', 'text_outline', ...FILTERS],
+  piece: ['text_outline', 'looks'],
+};
+/** Settings of PART_LIMITS a layer takes too; its own `w` and `h` are in LAYER_LIMITS. */
+export const LAYER_EFFECT_KEYS = ['skew_x', 'skew_y', 'blur', 'brightness', 'saturate', 'hue'] as const;
+/** What a rule of `looks` may change of a layer. */
+export const LAYER_LOOK_KEYS = ['x', 'y', 'w', 'h', 'rotate', 'opacity', 'color', 'hidden', 'font_size', 'font_weight', 'font_family', ...LAYER_EFFECT_KEYS, 'gradient', 'shadows', 'text_outline'] as const;
 /** As PART_LIMITS; `x` and `y` are the left and top edge of a layer. */
 export const LAYER_LIMITS = {
   x: [-100, 200],
@@ -116,7 +187,64 @@ export interface PartEffect {
   play?: PlayWhen;
 }
 
+export interface Gradient {
+  type: (typeof GRADIENT_TYPES)[number];
+  /** Degrees; used by linear and conic. */
+  angle?: number;
+  stops: { color: string; at: number }[];
+}
+
+export interface PartShadow {
+  x: number;
+  y: number;
+  blur?: number;
+  spread?: number;
+  color: string;
+  inset?: boolean;
+}
+
+export interface BorderSide {
+  width?: number;
+  color?: string;
+  style?: (typeof BORDER_STYLES)[number];
+}
+
+/** When a rule of `looks` applies. `value` for above, below and between, `to` for between, `states` for state. */
+export interface LookCondition {
+  mode: (typeof LOOK_MODES)[number];
+  value?: number;
+  to?: number;
+  states?: string[];
+}
+
+export interface LookRule<L> {
+  if: LookCondition;
+  /** Laid over the look while the condition holds; of two that hold, the later one wins. */
+  look: L;
+}
+
 export interface PartLook {
+  w?: number;
+  h?: number;
+  skew_x?: number;
+  skew_y?: number;
+  /** Top left, top right, bottom right, bottom left in px; beats `radius`. Left and right stay so in right-to-left. */
+  corners?: number[];
+  border_style?: (typeof BORDER_STYLES)[number];
+  /** A side here beats the border of all sides. */
+  borders?: Partial<Record<(typeof BORDER_SIDES)[number], BorderSide>>;
+  /** The fill of a surface, the colour of a line or a text. */
+  gradient?: Gradient;
+  /** Beats `shadow`. A text or drawing has no spread and no inset. */
+  shadows?: PartShadow[];
+  text_outline?: { width: number; color: string };
+  /** px */
+  blur?: number;
+  brightness?: number;
+  saturate?: number;
+  /** Degrees the colours are turned. */
+  hue?: number;
+  looks?: LookRule<PartLook>[];
   effects?: PartEffect[];
   /** Moved from its own place, in % of the width and height of the box. */
   x?: number;
@@ -167,6 +295,17 @@ export interface OwnLayer {
   /** Behind the control instead of over it. */
   behind?: boolean;
   when?: LayerWhen;
+  skew_x?: number;
+  skew_y?: number;
+  blur?: number;
+  brightness?: number;
+  saturate?: number;
+  hue?: number;
+  /** The colour of a text or a drawing. */
+  gradient?: Gradient;
+  shadows?: PartShadow[];
+  text_outline?: { width: number; color: string };
+  looks?: LookRule<Partial<Pick<OwnLayer, (typeof LAYER_LOOK_KEYS)[number]>>>[];
   animate?: (typeof LAYER_ANIMATIONS)[number];
   /** When `animate` plays. */
   play?: PlayWhen;
@@ -192,3 +331,9 @@ export interface PartsConfig {
 
 /** Where a new layer sits while its place is not set. */
 export const LAYER_BOX = { x: 35, y: 35, w: 30, h: 30 } as const;
+
+/** Every setting a part takes: the one list the panels and the check follow. */
+export function partSettings(module: PartsModule, part: string): string[] {
+  const kind = (PART_KINDS[module] as Record<string, PartKind>)[part];
+  return kind ? [...COMMON_KEYS.filter((k) => kind !== 'background' || (BACKGROUND_KEYS as readonly string[]).includes(k)), ...KIND_KEYS[kind]] : [];
+}

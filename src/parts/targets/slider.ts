@@ -73,6 +73,6 @@ export const slider: ModuleParts = {
   targets,
   draw: ({ fills }) => ({ inside: fills.length ? [{ sel: FILLS, content: html`${fills.map((f) => html`<i data-mc-fill=${f.type} style=${f.style}></i>`)}` }] : [] }),
   extra: (at, name, look, mod) =>
-    look.scale === undefined && look.rotate === undefined && !look.effects ? '' : name === 'ticks' ? pivots(at, mod) : middles(at, name),
+    (look.scale ?? look.w ?? look.h ?? look.skew_x ?? look.skew_y ?? look.rotate ?? look.effects) === undefined ? '' : name === 'ticks' ? pivots(at, mod) : middles(at, name),
   needSize: (name, l) => moved(l) || (name === 'ticks' && (l.scale !== undefined || l.rotate !== undefined)),
 };

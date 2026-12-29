@@ -3,10 +3,10 @@ import type { DrawingPart, SliderDrawings } from './slider-drawings';
 import type { SliderLookConfig } from './slider-look';
 import type { ThemeDoc } from './theme-editor';
 
-/** Contract: Magic Card Utils library of saved icons, shapes, theme presets, sliders and designs. Version 1.8.0. Mirrors magic-card-utils
+/** Contract: Magic Card Utils library of saved icons, shapes, theme presets, sliders and designs. Version 1.9.0. Mirrors magic-card-utils
  * custom_components/magic_card_utils/library_contract.py (same version). */
 
-export const MCU_LIBRARY_CONTRACT_VERSION = '1.8.0';
+export const MCU_LIBRARY_CONTRACT_VERSION = '1.9.0';
 export const MCU_LIBRARY_CONTRACT_REVISION = 7;
 /** Lowest contractRevision of <mc-library-view> that lists saved sliders. The Magic Card Utils panel compares it before it shows its Sliders list. */
 export const SLIDERS_MIN_CONTRACT_REVISION = 9;

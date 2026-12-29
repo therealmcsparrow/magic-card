@@ -5,6 +5,7 @@ import { currentRenderContext } from '../services/render-context';
 import type { LazyChunkControl } from '../utils/lazy-chunk';
 import type { Plays, Reading } from './layers';
 import type { Inside } from './size';
+import { skewed, SKEW_ANIMATION } from './shape';
 import { paintOf, PART_TARGETS } from './style';
 import { MODULE_PARTS } from './targets';
 
@@ -80,7 +81,8 @@ export function partEffects(
       if (moving) {
         const sels = (PART_TARGETS[type][name] ?? []).map((t) => `${at} ${t.sel}`).join(',');
         // added to the transform the element has; its own place, size and turn are other properties
-        css += `${REDUCED}{${sels}{animation:mc-parts-${e.type} ${seconds}s ${MOVE_EASING[e.type] ?? 'ease-in-out'} infinite!important;animation-composition:add!important}}`;
+        const held = skewed(look) ? `${SKEW_ANIMATION},` : '';
+        css += `${REDUCED}{${sels}{animation:${held}mc-parts-${e.type} ${seconds}s ${MOVE_EASING[e.type] ?? 'ease-in-out'} infinite!important;animation-composition:${held ? 'add,add' : 'add'}!important}}`;
       } else if ((FILL_EFFECTS as readonly string[]).includes(e.type)) {
         const colour = paintOf(e.color, r.stateObj);
         fills.push({ type: e.type, style: `${colour ? `--c:${colour};` : ''}${e.duration ? `animation-duration:${seconds}s` : ''}` });

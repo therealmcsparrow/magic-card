@@ -2,6 +2,7 @@ import { html, nothing, svg, type ElementPart, type TemplateResult } from 'lit';
 import { Directive, directive } from 'lit/directive.js';
 import type { PartLook } from '../../contracts/parts';
 import type { GraphsModuleConfig } from '../../types';
+import { scaleOf, skew } from '../shape';
 import { boxes, move, own, round, target, type ModuleParts, type PartFx, type Target } from './shared';
 
 const DRAWING = '.mc-graphs>svg';
@@ -12,11 +13,14 @@ const AREA = `${DRAWING}>.mc-graphs-fill`;
  * The drawing is 200 by 60 and stretched to its box. A translate on an element of it is in those units, so a percentage of
  * the box is a fixed number of them, however large the graph is.
  */
-function inDrawing({ x, y, scale, rotate, effects }: PartLook): string[] {
+function inDrawing(look: PartLook): string[] {
+  const { x, y, rotate, effects } = look;
   const out: string[] = [];
   if (x !== undefined || y !== undefined) out.push(`translate:${round((x ?? 0) * 2)}px ${round((y ?? 0) * 0.6)}px`);
-  if (scale !== undefined) out.push(`scale:${scale}`);
+  const size = scaleOf(look);
+  if (size !== undefined) out.push(`scale:${size}`);
   if (rotate !== undefined) out.push(`rotate:${rotate}deg`);
+  out.push(...skew(look));
   if (out.length || effects) out.push('transform-box:fill-box', 'transform-origin:center');
   return out;
 }
@@ -80,5 +84,5 @@ export const graphs: ModuleParts = {
   },
   draw,
   // a moved or larger part of the drawing is not cut off at its edge
-  extra: (at, name, look) => ((name === 'line' || name === 'area' || name === 'points') && (look.x ?? look.y ?? look.scale ?? look.rotate ?? look.effects) !== undefined ? `${at} ${DRAWING}{overflow:visible}` : ''),
+  extra: (at, name, look) => ((name === 'line' || name === 'area' || name === 'points') && (look.x ?? look.y ?? look.scale ?? look.w ?? look.h ?? look.skew_x ?? look.skew_y ?? look.rotate ?? look.effects) !== undefined ? `${at} ${DRAWING}{overflow:visible}` : ''),
 };

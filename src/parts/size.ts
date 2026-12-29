@@ -69,8 +69,8 @@ class BoxSize extends AsyncDirective {
   }
 
   private _draw(wrapper: Element): void {
-    const hosts = new Map<Element, TemplateResult>();
-    for (const { sel, content } of this._inside ?? []) for (const host of wrapper.querySelectorAll(sel)) hosts.set(host, content);
+    const hosts = new Map<Element, TemplateResult[]>();
+    for (const { sel, content } of this._inside ?? []) for (const host of wrapper.querySelectorAll(sel)) hosts.set(host, [...(hosts.get(host) ?? []), content]);
     for (const [host, el] of this._hosts) if (!hosts.has(host)) {
       el.remove();
       this._hosts.delete(host);

@@ -5,9 +5,10 @@ import { partEffects } from './effects';
 import { playing, type Memo } from './play';
 import type { OwnLayer, PartLook, PartName, PartsModule } from '../contracts/parts';
 import type { CardModule, HomeAssistant } from '../types';
+import { ruledLayers, ruledParts } from './looks';
 import { layerBoxes, numberOf, prepareLayers, type Layer, type Plays } from './layers';
 import { boxSize } from './size';
-import { partCss, partsNeedSize } from './style';
+import { gradientDefs, partCss, partsNeedSize } from './style';
 import { MODULE_PARTS } from './targets';
 import { layerValues, partValues } from './values';
 
@@ -47,31 +48,36 @@ export class Parts {
     const type = mod.type as PartsModule;
     if (!BOXES[type]) return undefined;
     const raw = mod as CardModule & { parts?: unknown; layers?: unknown };
-    const parts = cached(partsOf, raw.parts, () => partValues(type, raw.parts));
+    const set = cached(partsOf, raw.parts, () => partValues(type, raw.parts));
     const layers = cached(layersOf, raw.layers, () => prepareLayers((layerValues(raw.layers) ?? []) as OwnLayer[]));
-    if (!parts && !layers?.length) return undefined;
+    if (!set && !layers?.length) return undefined;
 
     const key = `${path}|${mod.id}`;
     let mark = this._marks.get(key);
     if (!mark) this._marks.set(key, (mark = `p${this._marks.size}`));
     const at = `[data-mc-parts='${mark}']`;
     const stateObj = mod.entity ? hass?.states[mod.entity] : undefined;
-    let css = parts ? partCss(type, parts, at, mod, stateObj) : '';
     const reading = { hass, mod, stateObj, value: MODULE_PARTS[type].value };
+    const parts = set && ruledParts(set, reading);
+    let css = parts ? partCss(type, parts, at, mod, stateObj) : '';
+    const own = layers && ruledLayers(layers, reading);
     const redraw = currentRenderContext()?.requestUpdate ?? this._redraw;
     const plays: Plays = (play, id, seconds) =>
       playing(play, stateObj, () => numberOf(reading), this._memos, `${key}|${id}`, seconds, redraw);
     const fx = partEffects(type, parts, at, reading, plays);
     if (fx) css += fx.css;
     // layers behind the control stay above the wrapper's own background
-    if (layers?.some((l) => l.layer.behind)) css += `${at}{isolation:isolate}`;
-    const measured = !!layers?.length || !!fx || partsNeedSize(type, parts);
+    if (own?.some((l) => l.layer.behind)) css += `${at}{isolation:isolate}`;
 
+    const defs = parts ? gradientDefs(type, parts, mark, stateObj, mod) : undefined;
+    const inside = [...(fx?.inside ?? [])];
+    if (defs) inside.push(defs);
+    const measured = !!own?.length || !!fx || !!defs || partsNeedSize(type, parts);
     return {
       mark,
       content: html`${css ? html`<style data-mc-parts-style .textContent=${css}></style>` : nothing}${measured
-        ? html`<style data-mc-parts-size ${boxSize(at, BOXES[type], fx?.inside, MODULE_PARTS[type].min)}></style>`
-        : nothing}${layers?.length ? layerBoxes(layers, reading, plays) : nothing}${fx
+        ? html`<style data-mc-parts-size ${boxSize(at, BOXES[type], inside, MODULE_PARTS[type].min)}></style>`
+        : nothing}${own?.length ? layerBoxes(own, reading, plays) : nothing}${fx
         ? html`<div class="mc-parts-box" aria-hidden="true" ${pauseOffscreen()}>${fx.over}</div>`
         : nothing}`,
     };

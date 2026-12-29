@@ -24,5 +24,5 @@ export const bar: ModuleParts = {
   },
   draw,
   // a moved, larger or turned fill is not cut off by its track
-  extra: (at, name, look) => (name === 'fill' && (look.x ?? look.y ?? look.scale ?? look.rotate) !== undefined ? `${at} .mc-bar>${TRACK}{overflow:visible}` : ''),
+  extra: (at, name, look) => (name === 'fill' && (look.x ?? look.y ?? look.scale ?? look.w ?? look.h ?? look.skew_x ?? look.skew_y ?? look.rotate) !== undefined ? `${at} .mc-bar>${TRACK}{overflow:visible}` : ''),
 };

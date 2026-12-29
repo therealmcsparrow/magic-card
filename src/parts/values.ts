@@ -1,6 +1,6 @@
 import { ENTITY_PAINT_RE } from '../contracts/entity-colour';
 import {
-  BACKGROUND_EFFECT_PARTS, BACKGROUND_KEYS, EFFECTS_MAX, FILL_EFFECT_PARTS, FILL_EFFECTS, PART_BACKGROUNDS, PART_MOVES, PLAY_MODES, LAYER_ANIMATIONS, LAYER_ID_RE, LAYER_KINDS, LAYER_LIMITS, LAYER_SHOWS, LAYER_STATES_MAX, LAYER_STATE_MAX_CHARS, LAYER_SVG_MAX_BYTES,
+  BACKGROUND_EFFECT_PARTS, BORDER_SIDES, BORDER_STYLES, EFFECT_LIMITS, EFFECTS_MAX, GRADIENT_STOPS, GRADIENT_TYPES, LAYER_EFFECT_KEYS, LAYER_LOOK_KEYS, LOOK_MODES, LOOKS_MAX, SHADOWS_MAX, partSettings, FILL_EFFECT_PARTS, FILL_EFFECTS, PART_BACKGROUNDS, PART_MOVES, PLAY_MODES, LAYER_ANIMATIONS, LAYER_ID_RE, LAYER_KINDS, LAYER_LIMITS, LAYER_SHOWS, LAYER_STATES_MAX, LAYER_STATE_MAX_CHARS, LAYER_SVG_MAX_BYTES,
   LAYER_TEXT_MAX_CHARS, LAYERS_SVG_MAX_BYTES, MAX_LAYERS, PART_FONT_MAX_CHARS, PART_LIMITS, PART_NAMES, PART_SHADOWS,
   type OwnLayer, type PartEffect, type PartLook, type PartName, type PartsModule,
 } from '../contracts/parts';
@@ -54,8 +54,35 @@ export const effectTypes = (module: PartsModule, part: string): string[] => [
 const limits = (all: Record<string, readonly [number, number]>): Record<string, Check> =>
   Object.fromEntries(Object.entries(all).map(([key, [lo, hi]]) => [key, (v: unknown) => num(v) && (v as number) >= lo && (v as number) <= hi]));
 
+const within = ([lo, hi]: readonly [number, number]): Check => (v) => num(v) && (v as number) >= lo && (v as number) <= hi;
+/** An object with these keys only, each usable, and the needed ones present. */
+const shape = (checks: Record<string, Check>, needed: string[] = []): Check => (v) =>
+  isObj(v) && Object.entries(v).every(([k, x]) => hasOwn(checks, k) && checks[k](x)) && needed.every((k) => v[k] !== undefined);
+const list = (min: number, max: number, each: Check): Check => (v) => Array.isArray(v) && v.length >= min && v.length <= max && v.every(each);
+
+const E = EFFECT_LIMITS;
+const side = shape({ width: within(E.side_width), color: colour, style: oneOf(BORDER_STYLES) });
+const EFFECT_CHECKS = {
+  gradient: shape(
+    { type: oneOf(GRADIENT_TYPES), angle: within(E.angle), stops: list(GRADIENT_STOPS[0], GRADIENT_STOPS[1], shape({ color: colour, at: within(E.at) }, ['color', 'at'])) },
+    ['type', 'stops'],
+  ),
+  shadows: list(0, SHADOWS_MAX, shape(
+    { x: within(E.offset), y: within(E.offset), blur: within(E.shadow_blur), spread: within(E.spread), color: colour, inset: bool },
+    ['x', 'y', 'color'],
+  )),
+  text_outline: shape({ width: within(E.outline_width), color: colour }, ['width', 'color']),
+};
 const PART: Record<string, Check> = {
-  ...limits(PART_LIMITS), hidden: bool, color: colour, font_family: font, background: colour, border_color: colour, shadow: oneOf(PART_SHADOWS),
+  ...limits(PART_LIMITS), ...EFFECT_CHECKS, hidden: bool, color: colour, font_family: font, background: colour, border_color: colour, shadow: oneOf(PART_SHADOWS),
+  corners: list(4, 4, within(E.corner)), border_style: oneOf(BORDER_STYLES), borders: shape(Object.fromEntries(BORDER_SIDES.map((s) => [s, side]))),
+};
+
+const condition: Check = (v) => {
+  if (!shape({ mode: oneOf(LOOK_MODES), value: num, to: num, states: list(1, LAYER_STATES_MAX, text(LAYER_STATE_MAX_CHARS)) }, ['mode'])(v)) return false;
+  const { mode, value, to, states } = v as Raw;
+  if (mode === 'state') return states !== undefined;
+  return !/^(above|below|between)$/.test(mode as string) || (value !== undefined && (mode !== 'between' || to !== undefined));
 };
 
 const { font_size, font_weight, ...box } = limits(LAYER_LIMITS);
@@ -68,7 +95,7 @@ const when: Check = (v) =>
 const svg: Check = (v) =>
   typeof v === 'string' && v.length <= LAYER_SVG_MAX_BYTES && new TextEncoder().encode(v).length <= LAYER_SVG_MAX_BYTES && !!usableDrawings({ track: { svg: v } });
 const LAYER: Record<string, Check> = {
-  ...box, id: (v) => typeof v === 'string' && LAYER_ID_RE.test(v), kind: oneOf(LAYER_KINDS), name: text(LAYER_TEXT_MAX_CHARS), color: colour, hidden: bool, locked: bool,
+  ...box, ...Object.fromEntries(LAYER_EFFECT_KEYS.map((k) => [k, PART[k]])), ...EFFECT_CHECKS, id: (v) => typeof v === 'string' && LAYER_ID_RE.test(v), kind: oneOf(LAYER_KINDS), name: text(LAYER_TEXT_MAX_CHARS), color: colour, hidden: bool, locked: bool,
   behind: bool, when, animate: oneOf(LAYER_ANIMATIONS), play: isPlayWhen,
 };
 const KIND: Record<OwnLayer['kind'], Record<string, Check>> = {
@@ -116,6 +143,47 @@ function effects(module: PartsModule, part: string, raw: unknown, path: string, 
   return out;
 }
 
+/** The usable rules of `looks`; a rule with anything unusable is left out whole. `read` gives the usable look. */
+function rules(raw: unknown, path: string, left: PartLeftOut[], read: (look: Raw, at: string, left: PartLeftOut[]) => Raw): Raw[] {
+  const out: Raw[] = [];
+  const leave = (at: string, unknown: boolean): void => void left.push({ path: at, key: 'looks', unknown });
+  if (!Array.isArray(raw)) {
+    leave(path, false);
+    return out;
+  }
+  raw.forEach((r: unknown, i) => {
+    const at = `${path}.${i}`;
+    if (out.length >= LOOKS_MAX || !shape({ if: condition, look: isObj }, ['if', 'look'])(r)) return leave(at, false);
+    const rule = r as { if: Raw; look: Raw };
+    const inner: PartLeftOut[] = [];
+    const look = read(rule.look, `${at}.look.`, inner);
+    if (inner.length || !Object.keys(look).length) return leave(at, inner.some((l) => l.unknown));
+    out.push({ if: JSON.parse(JSON.stringify(rule.if)), look });
+  });
+  return out;
+}
+
+/** The usable look of one part; `ruled` for the look of a rule, which has no rules of its own and no timing of effects. */
+function lookValues(module: PartsModule, name: string, v: Raw, path: string, left: PartLeftOut[], ruled = false): Raw {
+  const { effects: fx, looks, ...rest } = v;
+  const taken = partSettings(module, name);
+  const checks = Object.fromEntries(taken.filter((k) => hasOwn(PART, k)).map((k) => [k, PART[k]]));
+  const look = pick(rest, checks, path, left);
+  if (fx !== undefined) {
+    const usableFx = effects(module, name, fx, `${path}effects`, left);
+    if (ruled && usableFx.some((e) => e.play)) left.push({ path: `${path}effects`, key: 'effects', unknown: false });
+    else if (usableFx.length) look.effects = usableFx;
+  }
+  if (looks !== undefined) {
+    if (ruled || !taken.includes('looks')) left.push({ path: `${path}looks`, key: 'looks', unknown: !ruled });
+    else {
+      const usableRules = rules(looks, `${path}looks`, left, (l, at, inner) => lookValues(module, name, l, at, inner, true));
+      if (usableRules.length) look.looks = usableRules;
+    }
+  }
+  return look;
+}
+
 /** The usable part settings of `raw`, or undefined when none is left. Never throws. */
 export function partValues(module: PartsModule, raw: unknown, left: PartLeftOut[] = []): Partial<Record<PartName, PartLook>> | undefined {
   const out: Raw = {};
@@ -129,11 +197,7 @@ export function partValues(module: PartsModule, raw: unknown, left: PartLeftOut[
     const known = (PART_NAMES[module] as readonly string[]).includes(name);
     if (!known || !isObj(v)) left.push({ path, key: name, unknown: !known });
     else {
-      const { effects: fx, ...rest } = v;
-      const checks = name === 'background' ? Object.fromEntries(BACKGROUND_KEYS.filter((k) => k !== 'effects').map((k) => [k, PART[k]])) : PART;
-      const look = pick(rest, checks, `${path}.`, left);
-      const list = fx === undefined ? [] : effects(module, name, fx, `${path}.effects`, left);
-      if (list.length) look.effects = list;
+      const look = lookValues(module, name, v, `${path}.`, left);
       if (Object.keys(look).length) out[name] = look;
     }
   }
@@ -151,7 +215,15 @@ export function layerValues(raw: unknown, left: PartLeftOut[] = []): OwnLayer[] 
   raw.forEach((v: unknown, i) => {
     const path = `layers.${i}`;
     if (out.length >= MAX_LAYERS || !isObj(v) || !LAYER.kind(v.kind)) return left.push({ path, key: 'layers', unknown: false });
-    const layer = pick(v, { ...LAYER, ...KIND[v.kind as OwnLayer['kind']] }, `${path}.`, left);
+    const checks: Record<string, Check> = { ...LAYER, ...KIND[v.kind as OwnLayer['kind']] };
+    if (v.kind !== 'text') delete checks.text_outline;
+    const { looks, ...rest } = v;
+    const layer = pick(rest, checks, `${path}.`, left);
+    if (looks !== undefined) {
+      const ruled = Object.fromEntries(LAYER_LOOK_KEYS.filter((k) => hasOwn(checks, k)).map((k) => [k, checks[k]]));
+      const usableRules = rules(looks, `${path}.looks`, left, (l, at, inner) => pick(l, ruled, at, inner));
+      if (usableRules.length) layer.looks = usableRules;
+    }
     if (typeof layer.svg === 'string') {
       const size = new TextEncoder().encode(layer.svg).length;
       if (bytes + size > LAYERS_SVG_MAX_BYTES) return left.push({ path, key: 'layers', unknown: false });
