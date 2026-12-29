@@ -1,7 +1,17 @@
 import type { DrawingError } from '../../svg-image/clean-drawing';
-import { t } from '../i18n';
+import { locale, t } from '../i18n';
 
-/** Why an own drawing is refused; `max` is its size limit in KiB. */
+/** So many of the removed elements and attributes are named. */
+const NAMED_MAX = 8;
+
+/** What was taken out of an image, for the reader. */
+export function removedText(removed: readonly string[]): string {
+  const list = new Intl.ListFormat(locale(), { type: 'unit' }).format(removed.slice(0, NAMED_MAX));
+  const more = removed.length - NAMED_MAX;
+  return more > 0 ? t('design-studio.drawing-field.removed-and-more', { list, more }) : t('design-studio.drawing-field.removed', { list });
+}
+
+/** Why an image is refused; `max` is its size limit in KiB. */
 export function drawingError(e: DrawingError, max: number): string {
   switch (e) {
     case 'too_large':

@@ -11195,6 +11195,13 @@
     "x-max-length": 35,
     "x-source-hash": "7ba6b6d3"
   },
+  "card-editor.bar-editor.arc-thickness": "Ring thickness",
+  "@card-editor.bar-editor.arc-thickness": {
+    "description": "Label in the settings of a round bar. Max 30 characters.",
+    "source_text": "Ring thickness",
+    "x-max-length": 30,
+    "x-source-hash": "6425d644"
+  },
   "card-editor.bar-editor.attribute": "Attribute",
   "@card-editor.bar-editor.attribute": {
     "description": "Label of the field for the entity attribute the bar measures instead of the main state. Max 15 characters.",
@@ -11222,6 +11229,27 @@
     "source_text": "Bar height",
     "x-max-length": 20,
     "x-source-hash": "dc2bb72f"
+  },
+  "card-editor.bar-editor.cap": "Ends",
+  "@card-editor.bar-editor.cap": {
+    "description": "Label in the settings of a round bar. Max 30 characters.",
+    "source_text": "Ends",
+    "x-max-length": 30,
+    "x-source-hash": "e98982c9"
+  },
+  "card-editor.bar-editor.cap-flat": "Flat",
+  "@card-editor.bar-editor.cap-flat": {
+    "description": "Choice for the ends of an arc. Max 20 characters.",
+    "source_text": "Flat",
+    "x-max-length": 20,
+    "x-source-hash": "9285cedc"
+  },
+  "card-editor.bar-editor.cap-round": "Round",
+  "@card-editor.bar-editor.cap-round": {
+    "description": "Choice for the ends of an arc. Max 20 characters.",
+    "source_text": "Round",
+    "x-max-length": 20,
+    "x-source-hash": "cd9558ac"
   },
   "card-editor.bar-editor.colour-ranges": "Color ranges",
   "@card-editor.bar-editor.colour-ranges": {
@@ -11307,6 +11335,41 @@
     "x-max-length": 40,
     "x-source-hash": "48c64fe0"
   },
+  "card-editor.bar-editor.shape": "Shape",
+  "@card-editor.bar-editor.shape": {
+    "description": "Label in the settings of a bar. Max 30 characters.",
+    "source_text": "Shape",
+    "x-max-length": 30,
+    "x-source-hash": "e0e49270"
+  },
+  "card-editor.bar-editor.shape-circle": "Circle",
+  "@card-editor.bar-editor.shape-circle": {
+    "description": "Choice for the shape of a bar. Max 30 characters.",
+    "source_text": "Circle",
+    "x-max-length": 30,
+    "x-source-hash": "b93d3bce"
+  },
+  "card-editor.bar-editor.shape-half": "Half circle",
+  "@card-editor.bar-editor.shape-half": {
+    "description": "Choice for the shape of a bar. Max 30 characters.",
+    "source_text": "Half circle",
+    "x-max-length": 30,
+    "x-source-hash": "cb9f2ad0"
+  },
+  "card-editor.bar-editor.shape-line": "Line",
+  "@card-editor.bar-editor.shape-line": {
+    "description": "Choice for the shape of a bar. Max 30 characters.",
+    "source_text": "Line",
+    "x-max-length": 30,
+    "x-source-hash": "d7852cd0"
+  },
+  "card-editor.bar-editor.shape-three-quarter": "Three-quarter circle",
+  "@card-editor.bar-editor.shape-three-quarter": {
+    "description": "Choice for the shape of a bar. Max 40 characters.",
+    "source_text": "Three-quarter circle",
+    "x-max-length": 40,
+    "x-source-hash": "e3c118bd"
+  },
   "card-editor.bar-editor.show-limits": "Show minimum and maximum",
   "@card-editor.bar-editor.show-limits": {
     "description": "Label in the settings of a bar. Max 44 characters.",
@@ -11320,6 +11383,20 @@
     "source_text": "Show value",
     "x-max-length": 20,
     "x-source-hash": "fad206e2"
+  },
+  "card-editor.bar-editor.size": "Size",
+  "@card-editor.bar-editor.size": {
+    "description": "Label in the settings of a round bar. Max 30 characters.",
+    "source_text": "Size",
+    "x-max-length": 30,
+    "x-source-hash": "1af85190"
+  },
+  "card-editor.bar-editor.start-angle": "Start angle",
+  "@card-editor.bar-editor.start-angle": {
+    "description": "Label in the settings of a round bar: degrees clockwise from the top. Max 30 characters.",
+    "source_text": "Start angle",
+    "x-max-length": 30,
+    "x-source-hash": "d7659be0"
   },
   "card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest": "The bar takes the color of the highest range at or below the value; the bar color applies below the first range.",
   "@card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest": {
@@ -11341,6 +11418,20 @@
     "source_text": "Above",
     "x-max-length": 40,
     "x-source-hash": "80792346"
+  },
+  "card-editor.bar-editor.value-below": "Below",
+  "@card-editor.bar-editor.value-below": {
+    "description": "Choice for where the value of a round bar stands. Max 30 characters.",
+    "source_text": "Below",
+    "x-max-length": 30,
+    "x-source-hash": "a53dffff"
+  },
+  "card-editor.bar-editor.value-centre": "In the center",
+  "@card-editor.bar-editor.value-centre": {
+    "description": "Choice for where the value of a round bar stands. Max 30 characters.",
+    "source_text": "In the centre",
+    "x-max-length": 30,
+    "x-source-hash": "423034a0"
   },
   "card-editor.bar-editor.value-end": "At the end",
   "@card-editor.bar-editor.value-end": {
@@ -18829,12 +18920,40 @@
     "x-max-length": 105,
     "x-source-hash": "68a412ae"
   },
+  "card-editor.light-editor.automatic": "Brightness or state",
+  "@card-editor.light-editor.automatic": {
+    "description": "Field of a light in the card editor. Max 34 characters.",
+    "source_text": "Brightness or state",
+    "x-max-length": 34,
+    "x-source-hash": "2e127af1"
+  },
   "card-editor.light-editor.brightness": "brightness",
   "@card-editor.light-editor.brightness": {
     "description": "Lower-case word in a list of light features, such as brightness, colours and effects. Max 20 characters.",
     "source_text": "brightness",
     "x-max-length": 20,
     "x-source-hash": "aa6ed6c9"
+  },
+  "card-editor.light-editor.circle": "Circle",
+  "@card-editor.light-editor.circle": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Circle",
+    "x-max-length": 24,
+    "x-source-hash": "b93d3bce"
+  },
+  "card-editor.light-editor.collapse-off": "Hide controls while off",
+  "@card-editor.light-editor.collapse-off": {
+    "description": "Field of a light in the card editor. Max 41 characters.",
+    "source_text": "Hide controls while off",
+    "x-max-length": 41,
+    "x-source-hash": "695d7e47"
+  },
+  "card-editor.light-editor.colour-control": "Color control",
+  "@card-editor.light-editor.colour-control": {
+    "description": "Field of a light in the card editor. Max 25 characters.",
+    "source_text": "Colour control",
+    "x-max-length": 25,
+    "x-source-hash": "297dd0c9"
   },
   "card-editor.light-editor.colour-temperature": "color temperature",
   "@card-editor.light-editor.colour-temperature": {
@@ -18857,6 +18976,27 @@
     "x-max-length": 20,
     "x-source-hash": "e82b2a16"
   },
+  "card-editor.light-editor.controls": "Controls",
+  "@card-editor.light-editor.controls": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Controls",
+    "x-max-length": 24,
+    "x-source-hash": "799c2691"
+  },
+  "card-editor.light-editor.effect-list": "Effects to show",
+  "@card-editor.light-editor.effect-list": {
+    "description": "Field of a light in the card editor. Max 27 characters.",
+    "source_text": "Effects to show",
+    "x-max-length": 27,
+    "x-source-hash": "0ef24237"
+  },
+  "card-editor.light-editor.effect-list-help": "Effect names with commas between them, in the order to show. Empty shows all.",
+  "@card-editor.light-editor.effect-list-help": {
+    "description": "Field of a light in the card editor. Max 138 characters.",
+    "source_text": "Effect names with commas between them, in the order to show. Empty shows all.",
+    "x-max-length": 138,
+    "x-source-hash": "a1363222"
+  },
   "card-editor.light-editor.effects": "effects",
   "@card-editor.light-editor.effects": {
     "description": "Lower-case item in a list of light features: built-in light effects such as colour loop. Max 15 characters.",
@@ -18871,12 +19011,117 @@
     "x-max-length": 10,
     "x-source-hash": "2ed3bb60"
   },
+  "card-editor.light-editor.first-text": "First text",
+  "@card-editor.light-editor.first-text": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "First text",
+    "x-max-length": 24,
+    "x-source-hash": "c27df53d"
+  },
+  "card-editor.light-editor.horizontal": "Horizontal",
+  "@card-editor.light-editor.horizontal": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Horizontal",
+    "x-max-length": 24,
+    "x-source-hash": "0abba441"
+  },
+  "card-editor.light-editor.hue": "Hue slider",
+  "@card-editor.light-editor.hue": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Hue slider",
+    "x-max-length": 24,
+    "x-source-hash": "9ce2f249"
+  },
+  "card-editor.light-editor.hue-saturation": "Hue and saturation",
+  "@card-editor.light-editor.hue-saturation": {
+    "description": "Field of a light in the card editor. Max 32 characters.",
+    "source_text": "Hue and saturation",
+    "x-max-length": 32,
+    "x-source-hash": "980a9c2c"
+  },
   "card-editor.light-editor.icon": "Icon",
   "@card-editor.light-editor.icon": {
     "description": "Label of the picker for the icon shown on the light control. Max 10 characters.",
     "source_text": "Icon",
     "x-max-length": 10,
     "x-source-hash": "a35abcd6"
+  },
+  "card-editor.light-editor.icon-shape": "Shape behind the icon",
+  "@card-editor.light-editor.icon-shape": {
+    "description": "Field of a light in the card editor. Max 37 characters.",
+    "source_text": "Shape behind the icon",
+    "x-max-length": 37,
+    "x-source-hash": "f9c25482"
+  },
+  "card-editor.light-editor.inline": "Brightness beside the name",
+  "@card-editor.light-editor.inline": {
+    "description": "Field of a light in the card editor. Max 46 characters.",
+    "source_text": "Brightness beside the name",
+    "x-max-length": 46,
+    "x-source-hash": "0d1138b2"
+  },
+  "card-editor.light-editor.layout": "Layout",
+  "@card-editor.light-editor.layout": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Layout",
+    "x-max-length": 24,
+    "x-source-hash": "a5119091"
+  },
+  "card-editor.light-editor.light-colour": "Use the color of the light",
+  "@card-editor.light-editor.light-colour": {
+    "description": "Field of a light in the card editor. Max 48 characters.",
+    "source_text": "Use the colour of the light",
+    "x-max-length": 48,
+    "x-source-hash": "bbc77a5a"
+  },
+  "card-editor.light-editor.none": "None",
+  "@card-editor.light-editor.none": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "None",
+    "x-max-length": 24,
+    "x-source-hash": "dc937b59"
+  },
+  "card-editor.light-editor.picker": "Color picker",
+  "@card-editor.light-editor.picker": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Colour picker",
+    "x-max-length": 24,
+    "x-source-hash": "01f082d1"
+  },
+  "card-editor.light-editor.power": "On/off button",
+  "@card-editor.light-editor.power": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "On/off button",
+    "x-max-length": 24,
+    "x-source-hash": "51b7d68b"
+  },
+  "card-editor.light-editor.rounded": "Rounded square",
+  "@card-editor.light-editor.rounded": {
+    "description": "Field of a light in the card editor. Max 25 characters.",
+    "source_text": "Rounded square",
+    "x-max-length": 25,
+    "x-source-hash": "f20f11a5"
+  },
+  "card-editor.light-editor.rows": "In rows",
+  "@card-editor.light-editor.rows": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "In rows",
+    "x-max-length": 24,
+    "x-source-hash": "3873b3b0"
+  },
+  "card-editor.light-editor.saturation": "Saturation slider",
+  "@card-editor.light-editor.saturation": {
+    "description": "Field of a light in the card editor. Max 30 characters.",
+    "source_text": "Saturation slider",
+    "x-max-length": 30,
+    "x-source-hash": "a9437629"
+  },
+  "card-editor.light-editor.second-text": "Second text",
+  "@card-editor.light-editor.second-text": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Second text",
+    "x-max-length": 24,
+    "x-source-hash": "9a096cf3"
   },
   "card-editor.light-editor.show-brightness": "Show brightness",
   "@card-editor.light-editor.show-brightness": {
@@ -18906,6 +19151,62 @@
     "x-max-length": 20,
     "x-source-hash": "f7c585f0"
   },
+  "card-editor.light-editor.show-figures": "Show figures",
+  "@card-editor.light-editor.show-figures": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Show figures",
+    "x-max-length": 24,
+    "x-source-hash": "7848fa8b"
+  },
+  "card-editor.light-editor.show-icons": "Show small icons",
+  "@card-editor.light-editor.show-icons": {
+    "description": "Field of a light in the card editor. Max 28 characters.",
+    "source_text": "Show small icons",
+    "x-max-length": 28,
+    "x-source-hash": "fb8dac19"
+  },
+  "card-editor.light-editor.slider-height": "Slider height (px)",
+  "@card-editor.light-editor.slider-height": {
+    "description": "Field of a light in the card editor. Max 32 characters.",
+    "source_text": "Slider height (px)",
+    "x-max-length": 32,
+    "x-source-hash": "74f48f28"
+  },
+  "card-editor.light-editor.slider-style": "Slider style",
+  "@card-editor.light-editor.slider-style": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Slider style",
+    "x-max-length": 24,
+    "x-source-hash": "563c49c4"
+  },
+  "card-editor.light-editor.square": "Square",
+  "@card-editor.light-editor.square": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Square",
+    "x-max-length": 24,
+    "x-source-hash": "c11092bc"
+  },
+  "card-editor.light-editor.swatches": "Color buttons",
+  "@card-editor.light-editor.swatches": {
+    "description": "Field of a light in the card editor. Max 25 characters.",
+    "source_text": "Colour buttons",
+    "x-max-length": 25,
+    "x-source-hash": "6caa9aea"
+  },
+  "card-editor.light-editor.swatches-help": "Up to 8 colors such as #ff8800 or kelvin numbers such as 2700.",
+  "@card-editor.light-editor.swatches-help": {
+    "description": "Field of a light in the card editor. Max 113 characters.",
+    "source_text": "Up to 8 colours such as #ff8800 or kelvin numbers such as 2700.",
+    "x-max-length": 113,
+    "x-source-hash": "c83cb1e3"
+  },
+  "card-editor.light-editor.tabs": "One at a time",
+  "@card-editor.light-editor.tabs": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "One at a time",
+    "x-max-length": 24,
+    "x-source-hash": "56e4b18b"
+  },
   "card-editor.light-editor.tap-the-icon-to-turn-the-light-on-or-off": "Tap the icon to turn the light on or off. Leave Icon empty to show the light's own icon.",
   "@card-editor.light-editor.tap-the-icon-to-turn-the-light-on-or-off": {
     "description": "Hint in the light module editor describing what tapping the icon does and what an empty Icon field shows. Max 145 characters.",
@@ -18913,12 +19214,68 @@
     "x-max-length": 145,
     "x-source-hash": "bb72826e"
   },
+  "card-editor.light-editor.temperature-track": "Warm to cool track",
+  "@card-editor.light-editor.temperature-track": {
+    "description": "Field of a light in the card editor. Max 32 characters.",
+    "source_text": "Warm to cool track",
+    "x-max-length": 32,
+    "x-source-hash": "0b5c5c93"
+  },
+  "card-editor.light-editor.text-last-changed": "Last changed",
+  "@card-editor.light-editor.text-last-changed": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Last changed",
+    "x-max-length": 24,
+    "x-source-hash": "d8c5670a"
+  },
+  "card-editor.light-editor.text-last-updated": "Last updated",
+  "@card-editor.light-editor.text-last-updated": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Last updated",
+    "x-max-length": 24,
+    "x-source-hash": "382ac5f3"
+  },
+  "card-editor.light-editor.text-name": "Name",
+  "@card-editor.light-editor.text-name": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Name",
+    "x-max-length": 24,
+    "x-source-hash": "dcd1d522"
+  },
+  "card-editor.light-editor.text-state": "State",
+  "@card-editor.light-editor.text-state": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "State",
+    "x-max-length": 24,
+    "x-source-hash": "a3b50c47"
+  },
+  "card-editor.light-editor.thick": "Filled bar",
+  "@card-editor.light-editor.thick": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "Filled bar",
+    "x-max-length": 24,
+    "x-source-hash": "a4155835"
+  },
+  "card-editor.light-editor.thin": "With handle",
+  "@card-editor.light-editor.thin": {
+    "description": "Field of a light in the card editor. Max 24 characters.",
+    "source_text": "With handle",
+    "x-max-length": 24,
+    "x-source-hash": "361ff67c"
+  },
   "card-editor.light-editor.this-light-has-no-what-the-control-is": "This light has no {what}; the control is hidden.",
   "@card-editor.light-editor.this-light-has-no-what-the-control-is": {
     "description": "Hint in the light editor. {what} is a light feature such as brightness, colour or colour temperature, already translated, with no article. {what}: The value that replaces what in the text. Max 80 characters.",
     "source_text": "This light has no {what}; the control is hidden.",
     "x-max-length": 80,
     "x-source-hash": "ec44ff96"
+  },
+  "card-editor.light-editor.vertical": "Vertical (icon above)",
+  "@card-editor.light-editor.vertical": {
+    "description": "Field of a light in the card editor. Max 37 characters.",
+    "source_text": "Vertical (icon above)",
+    "x-max-length": 37,
+    "x-source-hash": "1ae65216"
   },
   "card-editor.magic-card-editor.browse-looks": "Browse looks",
   "@card-editor.magic-card-editor.browse-looks": {
@@ -24508,12 +24865,40 @@
     "x-max-length": 90,
     "x-source-hash": "e58d9d26"
   },
+  "design-studio.bar.arc-thickness": "Ring thickness",
+  "@design-studio.bar.arc-thickness": {
+    "description": "Label in the settings of a round bar. Max 30 characters.",
+    "source_text": "Ring thickness",
+    "x-max-length": 30,
+    "x-source-hash": "6425d644"
+  },
   "design-studio.bar.bar": "Bar",
   "@design-studio.bar.bar": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "source_text": "Bar",
     "x-max-length": 30,
     "x-source-hash": "95d64cac"
+  },
+  "design-studio.bar.cap": "Ends",
+  "@design-studio.bar.cap": {
+    "description": "Label in the settings of a round bar. Max 30 characters.",
+    "source_text": "Ends",
+    "x-max-length": 30,
+    "x-source-hash": "e98982c9"
+  },
+  "design-studio.bar.cap-flat": "Flat",
+  "@design-studio.bar.cap-flat": {
+    "description": "Choice for the ends of an arc. Max 20 characters.",
+    "source_text": "Flat",
+    "x-max-length": 20,
+    "x-source-hash": "9285cedc"
+  },
+  "design-studio.bar.cap-round": "Round",
+  "@design-studio.bar.cap-round": {
+    "description": "Choice for the ends of an arc. Max 20 characters.",
+    "source_text": "Round",
+    "x-max-length": 20,
+    "x-source-hash": "cd9558ac"
   },
   "design-studio.bar.colour": "Bar color",
   "@design-studio.bar.colour": {
@@ -24592,6 +24977,20 @@
     "x-max-length": 60,
     "x-source-hash": "b504018d"
   },
+  "design-studio.bar.preset-half-ring": "Half ring",
+  "@design-studio.bar.preset-half-ring": {
+    "description": "Name of a starting design. Max 30 characters.",
+    "source_text": "Half ring",
+    "x-max-length": 30,
+    "x-source-hash": "22ac0913"
+  },
+  "design-studio.bar.preset-half-ring-help": "A half circle with both ends of the scale.",
+  "@design-studio.bar.preset-half-ring-help": {
+    "description": "Description of a starting design. Max 90 characters.",
+    "source_text": "A half circle with both ends of the scale.",
+    "x-max-length": 90,
+    "x-source-hash": "bb649d94"
+  },
   "design-studio.bar.preset-neon": "Neon",
   "@design-studio.bar.preset-neon": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -24620,6 +25019,20 @@
     "x-max-length": 60,
     "x-source-hash": "af22661a"
   },
+  "design-studio.bar.preset-ring": "Ring",
+  "@design-studio.bar.preset-ring": {
+    "description": "Name of a starting design. Max 30 characters.",
+    "source_text": "Ring",
+    "x-max-length": 30,
+    "x-source-hash": "b3f952e8"
+  },
+  "design-studio.bar.preset-ring-help": "A full circle with the value in the center.",
+  "@design-studio.bar.preset-ring-help": {
+    "description": "Description of a starting design. Max 90 characters.",
+    "source_text": "A full circle with the value in the centre.",
+    "x-max-length": 90,
+    "x-source-hash": "c5548232"
+  },
   "design-studio.bar.preset-scale": "Scale",
   "@design-studio.bar.preset-scale": {
     "description": "Name or description of a ready-made design in the list of presets. Max 40 characters.",
@@ -24633,6 +25046,20 @@
     "source_text": "Marks with the minimum and maximum",
     "x-max-length": 62,
     "x-source-hash": "f456f386"
+  },
+  "design-studio.bar.preset-segmented-ring": "Segmented ring",
+  "@design-studio.bar.preset-segmented-ring": {
+    "description": "Name of a starting design. Max 30 characters.",
+    "source_text": "Segmented ring",
+    "x-max-length": 30,
+    "x-source-hash": "ca173e99"
+  },
+  "design-studio.bar.preset-segmented-ring-help": "A ring cut into blocks.",
+  "@design-studio.bar.preset-segmented-ring-help": {
+    "description": "Description of a starting design. Max 90 characters.",
+    "source_text": "A ring cut into blocks.",
+    "x-max-length": 90,
+    "x-source-hash": "32ce0c6a"
   },
   "design-studio.bar.preset-stripes": "Stripes",
   "@design-studio.bar.preset-stripes": {
@@ -24661,6 +25088,20 @@
     "source_text": "A tall bar with small corners",
     "x-max-length": 60,
     "x-source-hash": "2379d533"
+  },
+  "design-studio.bar.preset-three-quarter": "Three-quarter ring",
+  "@design-studio.bar.preset-three-quarter": {
+    "description": "Name of a starting design. Max 30 characters.",
+    "source_text": "Three-quarter ring",
+    "x-max-length": 30,
+    "x-source-hash": "02f96328"
+  },
+  "design-studio.bar.preset-three-quarter-help": "Color ranges blend along three quarters of a circle.",
+  "@design-studio.bar.preset-three-quarter-help": {
+    "description": "Description of a starting design. Max 90 characters.",
+    "source_text": "Colour ranges blend along three quarters of a circle.",
+    "x-max-length": 90,
+    "x-source-hash": "70fcfc91"
   },
   "design-studio.bar.preset-traffic-light": "Traffic light",
   "@design-studio.bar.preset-traffic-light": {
@@ -24718,6 +25159,41 @@
     "x-max-length": 40,
     "x-source-hash": "48c64fe0"
   },
+  "design-studio.bar.shape": "Shape",
+  "@design-studio.bar.shape": {
+    "description": "Label in the settings of a bar. Max 30 characters.",
+    "source_text": "Shape",
+    "x-max-length": 30,
+    "x-source-hash": "e0e49270"
+  },
+  "design-studio.bar.shape-circle": "Circle",
+  "@design-studio.bar.shape-circle": {
+    "description": "Choice for the shape of a bar. Max 30 characters.",
+    "source_text": "Circle",
+    "x-max-length": 30,
+    "x-source-hash": "b93d3bce"
+  },
+  "design-studio.bar.shape-half": "Half circle",
+  "@design-studio.bar.shape-half": {
+    "description": "Choice for the shape of a bar. Max 30 characters.",
+    "source_text": "Half circle",
+    "x-max-length": 30,
+    "x-source-hash": "cb9f2ad0"
+  },
+  "design-studio.bar.shape-line": "Line",
+  "@design-studio.bar.shape-line": {
+    "description": "Choice for the shape of a bar. Max 30 characters.",
+    "source_text": "Line",
+    "x-max-length": 30,
+    "x-source-hash": "d7852cd0"
+  },
+  "design-studio.bar.shape-three-quarter": "Three-quarter circle",
+  "@design-studio.bar.shape-three-quarter": {
+    "description": "Choice for the shape of a bar. Max 40 characters.",
+    "source_text": "Three-quarter circle",
+    "x-max-length": 40,
+    "x-source-hash": "e3c118bd"
+  },
   "design-studio.bar.show-limits": "Show minimum and maximum",
   "@design-studio.bar.show-limits": {
     "description": "Label in the settings of a bar. Max 44 characters.",
@@ -24731,6 +25207,20 @@
     "source_text": "Show value",
     "x-max-length": 30,
     "x-source-hash": "fad206e2"
+  },
+  "design-studio.bar.size": "Size",
+  "@design-studio.bar.size": {
+    "description": "Label in the settings of a round bar. Max 30 characters.",
+    "source_text": "Size",
+    "x-max-length": 30,
+    "x-source-hash": "1af85190"
+  },
+  "design-studio.bar.start-angle": "Start angle",
+  "@design-studio.bar.start-angle": {
+    "description": "Label in the settings of a round bar: degrees clockwise from the top. Max 30 characters.",
+    "source_text": "Start angle",
+    "x-max-length": 30,
+    "x-source-hash": "d7659be0"
   },
   "design-studio.bar.test-value": "Test value",
   "@design-studio.bar.test-value": {
@@ -24766,6 +25256,20 @@
     "source_text": "Above",
     "x-max-length": 40,
     "x-source-hash": "80792346"
+  },
+  "design-studio.bar.value-below": "Below",
+  "@design-studio.bar.value-below": {
+    "description": "Choice for where the value of a round bar stands. Max 30 characters.",
+    "source_text": "Below",
+    "x-max-length": 30,
+    "x-source-hash": "a53dffff"
+  },
+  "design-studio.bar.value-centre": "In the center",
+  "@design-studio.bar.value-centre": {
+    "description": "Choice for where the value of a round bar stands. Max 30 characters.",
+    "source_text": "In the centre",
+    "x-max-length": 30,
+    "x-source-hash": "423034a0"
   },
   "design-studio.bar.value-end": "At the end",
   "@design-studio.bar.value-end": {
@@ -25810,25 +26314,39 @@
     "x-max-length": 24,
     "x-source-hash": "ca184496"
   },
-  "design-studio.drawing-field.bad-size": "The width and height of the drawing must be between 1 and 4096 units.",
+  "design-studio.drawing-field.bad-size": "The width and height of the image must be between 1 and 4096 units.",
   "@design-studio.drawing-field.bad-size": {
     "description": "Refusal of an SVG file whose viewBox is too small or too large. Max 110 characters.",
-    "source_text": "The width and height of the drawing must be between 1 and 4096 units.",
+    "source_text": "The width and height of the image must be between 1 and 4096 units.",
     "x-max-length": 110,
-    "x-source-hash": "39a97db8",
+    "x-source-hash": "4699787b",
     "x-aliases": [
       "slider-builder.drawing-field.bad-size"
     ]
   },
-  "design-studio.drawing-field.bad-viewbox": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
+  "design-studio.drawing-field.bad-viewbox": "This image has no size. Give it a viewBox, or a width and height, and try again.",
   "@design-studio.drawing-field.bad-viewbox": {
     "description": "Refusal of an SVG file without a usable viewBox. viewBox is the name of an SVG attribute. Max 140 characters.",
-    "source_text": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
+    "source_text": "This image has no size. Give it a viewBox, or a width and height, and try again.",
     "x-max-length": 140,
-    "x-source-hash": "120bdbab",
+    "x-source-hash": "67ebadad",
     "x-aliases": [
       "slider-builder.drawing-field.bad-viewbox"
     ]
+  },
+  "design-studio.drawing-field.choose-another": "Choose another image",
+  "@design-studio.drawing-field.choose-another": {
+    "description": "Button that opens the saved images, to replace the present one. Max 35 characters.",
+    "source_text": "Choose another image",
+    "x-max-length": 35,
+    "x-source-hash": "f0763ccb"
+  },
+  "design-studio.drawing-field.choose-image": "Choose image",
+  "@design-studio.drawing-field.choose-image": {
+    "description": "Button that opens the images saved in Magic Card Utils. Max 30 characters.",
+    "source_text": "Choose image",
+    "x-max-length": 30,
+    "x-source-hash": "f7e6f67f"
   },
   "design-studio.drawing-field.could-not-open-images": "The saved images could not be opened.",
   "@design-studio.drawing-field.could-not-open-images": {
@@ -25840,22 +26358,22 @@
       "slider-builder.drawing-field.could-not-open-images"
     ]
   },
-  "design-studio.drawing-field.could-not-read": "The file could not be read.",
+  "design-studio.drawing-field.could-not-read": "The image could not be read.",
   "@design-studio.drawing-field.could-not-read": {
-    "description": "Error when the browser cannot read the chosen file. Max 55 characters.",
-    "source_text": "The file could not be read.",
+    "description": "Error when the chosen image cannot be read. Max 55 characters.",
+    "source_text": "The image could not be read.",
     "x-max-length": 55,
-    "x-source-hash": "f60f4735",
+    "x-source-hash": "da2bff33",
     "x-aliases": [
       "slider-builder.drawing-field.could-not-read"
     ]
   },
-  "design-studio.drawing-field.empty": "There is nothing to draw in this SVG.",
+  "design-studio.drawing-field.empty": "There is nothing to draw in this image.",
   "@design-studio.drawing-field.empty": {
     "description": "Refusal of an SVG file without any shape in it. Max 55 characters.",
-    "source_text": "There is nothing to draw in this SVG.",
+    "source_text": "There is nothing to draw in this image.",
     "x-max-length": 55,
-    "x-source-hash": "b1adfa6f",
+    "x-source-hash": "532a2551",
     "x-aliases": [
       "slider-builder.drawing-field.empty"
     ]
@@ -25888,16 +26406,6 @@
     "x-source-hash": "9f872ed4",
     "x-aliases": [
       "slider-builder.drawing-field.fit"
-    ]
-  },
-  "design-studio.drawing-field.from-images": "From Images",
-  "@design-studio.drawing-field.from-images": {
-    "description": "Button that opens the list of images saved in Magic Card Utils. Images is the name of that list. Max 30 characters.",
-    "source_text": "From Images",
-    "x-max-length": 30,
-    "x-source-hash": "8508cccd",
-    "x-aliases": [
-      "slider-builder.drawing-field.from-images"
     ]
   },
   "design-studio.drawing-field.handle": "Handle drawing",
@@ -25940,22 +26448,22 @@
       "slider-builder.drawing-field.remove"
     ]
   },
-  "design-studio.drawing-field.removed": "Removed from the drawing: {list}",
+  "design-studio.drawing-field.removed": "Removed from the image: {list}",
   "@design-studio.drawing-field.removed": {
     "description": "Shown after a file was cleaned. {list} names SVG elements and attributes, separated by commas. {list}: The names, separated by commas. Max 50 characters.",
-    "source_text": "Removed from the drawing: {list}",
+    "source_text": "Removed from the image: {list}",
     "x-max-length": 50,
-    "x-source-hash": "464542b6",
+    "x-source-hash": "bb9d3571",
     "x-aliases": [
       "slider-builder.drawing-field.removed"
     ]
   },
-  "design-studio.drawing-field.removed-and-more": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
+  "design-studio.drawing-field.removed-and-more": "Removed from the image: {list} and {more, plural, one {# more} other {# more}}",
   "@design-studio.drawing-field.removed-and-more": {
     "description": "Shown after a file was cleaned, when the list is long. {list} names SVG elements and attributes; {more} counts the ones not named. {list}: The names, separated by commas. {more}: How many names were left out of the list. Max 130 characters.",
-    "source_text": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
+    "source_text": "Removed from the image: {list} and {more, plural, one {# more} other {# more}}",
     "x-max-length": 130,
-    "x-source-hash": "80b4fd19",
+    "x-source-hash": "d8b64b23",
     "x-plural": [
       "one",
       "other"
@@ -25972,16 +26480,6 @@
     "x-source-hash": "b6b7a006",
     "x-aliases": [
       "slider-builder.drawing-field.repeat"
-    ]
-  },
-  "design-studio.drawing-field.replace-svg": "Replace SVG",
-  "@design-studio.drawing-field.replace-svg": {
-    "description": "Button that opens the file window to choose another SVG file in place of the present drawing. Max 25 characters.",
-    "source_text": "Replace SVG",
-    "x-max-length": 25,
-    "x-source-hash": "375a13e0",
-    "x-aliases": [
-      "slider-builder.drawing-field.replace-svg"
     ]
   },
   "design-studio.drawing-field.size-of-max": "All drawings together: {size} of {max} KiB",
@@ -26004,12 +26502,12 @@
       "slider-builder.drawing-field.stretch"
     ]
   },
-  "design-studio.drawing-field.text": "This SVG contains text. Convert the text to paths and try again.",
+  "design-studio.drawing-field.text": "This image has only text. Convert the text to paths and try again.",
   "@design-studio.drawing-field.text": {
     "description": "Refusal of an SVG file with text in it. Paths are the outlines a drawing program can turn text into. Max 100 characters.",
-    "source_text": "This SVG contains text. Convert the text to paths and try again.",
+    "source_text": "This image has only text. Convert the text to paths and try again.",
     "x-max-length": 100,
-    "x-source-hash": "ae23f290",
+    "x-source-hash": "23a5b3de",
     "x-aliases": [
       "slider-builder.drawing-field.text"
     ]
@@ -26034,22 +26532,22 @@
       "slider-builder.drawing-field.the-shape-in-the-slider-colour"
     ]
   },
-  "design-studio.drawing-field.too-large": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
+  "design-studio.drawing-field.too-large": "This image is too large. All drawings of a slider together can be {max} KiB.",
   "@design-studio.drawing-field.too-large": {
-    "description": "Refusal of an SVG file. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 130 characters.",
-    "source_text": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
+    "description": "Refusal of an image. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 130 characters.",
+    "source_text": "This image is too large. All drawings of a slider together can be {max} KiB.",
     "x-max-length": 130,
-    "x-source-hash": "ba28af09",
+    "x-source-hash": "841c9d24",
     "x-aliases": [
       "slider-builder.drawing-field.too-large"
     ]
   },
-  "design-studio.drawing-field.too-large-together": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
+  "design-studio.drawing-field.too-large-together": "With this image the slider would hold more than {max} KiB. Remove another drawing or choose a simpler image.",
   "@design-studio.drawing-field.too-large-together": {
     "description": "Refusal of an SVG file that is fine by itself but not together with the drawings already in the slider. {max} is a number. {max}: The largest size allowed, a number of KiB. Max 170 characters.",
-    "source_text": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
+    "source_text": "With this image the slider would hold more than {max} KiB. Remove another drawing or choose a simpler image.",
     "x-max-length": 170,
-    "x-source-hash": "fcc22944",
+    "x-source-hash": "d0ae8092",
     "x-aliases": [
       "slider-builder.drawing-field.too-large-together"
     ]
@@ -26064,34 +26562,24 @@
       "slider-builder.drawing-field.track"
     ]
   },
-  "design-studio.drawing-field.unsafe": "This SVG contains code that could be unsafe, so it was not added.",
+  "design-studio.drawing-field.unsafe": "This image contains code that could be unsafe, so it was not added.",
   "@design-studio.drawing-field.unsafe": {
     "description": "Refusal of an SVG file that could not be made safe. Max 100 characters.",
-    "source_text": "This SVG contains code that could be unsafe, so it was not added.",
+    "source_text": "This image contains code that could be unsafe, so it was not added.",
     "x-max-length": 100,
-    "x-source-hash": "f86b2c23",
+    "x-source-hash": "c6d27a7c",
     "x-aliases": [
       "slider-builder.drawing-field.unsafe"
     ]
   },
-  "design-studio.drawing-field.unusable": "This file is not an SVG that can be used.",
+  "design-studio.drawing-field.unusable": "This image cannot be used here.",
   "@design-studio.drawing-field.unusable": {
     "description": "Refusal of a file that is no SVG or cannot be read as one. Max 60 characters.",
-    "source_text": "This file is not an SVG that can be used.",
+    "source_text": "This image cannot be used here.",
     "x-max-length": 60,
-    "x-source-hash": "f97bf5cd",
+    "x-source-hash": "930fac21",
     "x-aliases": [
       "slider-builder.drawing-field.unusable"
-    ]
-  },
-  "design-studio.drawing-field.upload-svg": "Upload SVG",
-  "@design-studio.drawing-field.upload-svg": {
-    "description": "Button that opens the file window to choose an SVG file from this device. Max 25 characters.",
-    "source_text": "Upload SVG",
-    "x-max-length": 25,
-    "x-source-hash": "25be4dcf",
-    "x-aliases": [
-      "slider-builder.drawing-field.upload-svg"
     ]
   },
   "design-studio.drawing-field.use-slider-colour": "Use slider color",
@@ -27423,6 +27911,517 @@
     "x-max-length": 34,
     "x-source-hash": "e5dbbf69"
   },
+  "design-studio.light.about-the-preview": "A made-up light that supports every control.",
+  "@design-studio.light.about-the-preview": {
+    "description": "Text about a light in the Design studio. Max 79 characters.",
+    "source_text": "A made-up light that supports every control.",
+    "x-max-length": 79,
+    "x-source-hash": "ddc6f59c"
+  },
+  "design-studio.light.automatic": "Brightness or state",
+  "@design-studio.light.automatic": {
+    "description": "Text about a light in the Design studio. Max 34 characters.",
+    "source_text": "Brightness or state",
+    "x-max-length": 34,
+    "x-source-hash": "2e127af1"
+  },
+  "design-studio.light.brightness-is-off": "The brightness slider is off.",
+  "@design-studio.light.brightness-is-off": {
+    "description": "Text about a light in the Design studio. Max 52 characters.",
+    "source_text": "The brightness slider is off.",
+    "x-max-length": 52,
+    "x-source-hash": "131601c2"
+  },
+  "design-studio.light.circle": "Circle",
+  "@design-studio.light.circle": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Circle",
+    "x-max-length": 24,
+    "x-source-hash": "b93d3bce"
+  },
+  "design-studio.light.collapse-off": "Hide controls while off",
+  "@design-studio.light.collapse-off": {
+    "description": "Text about a light in the Design studio. Max 41 characters.",
+    "source_text": "Hide controls while off",
+    "x-max-length": 41,
+    "x-source-hash": "695d7e47"
+  },
+  "design-studio.light.colour-control": "Color control",
+  "@design-studio.light.colour-control": {
+    "description": "Text about a light in the Design studio. Max 25 characters.",
+    "source_text": "Colour control",
+    "x-max-length": 25,
+    "x-source-hash": "297dd0c9"
+  },
+  "design-studio.light.colour-is-off": "The color control is off.",
+  "@design-studio.light.colour-is-off": {
+    "description": "Text about a light in the Design studio. Max 46 characters.",
+    "source_text": "The colour control is off.",
+    "x-max-length": 46,
+    "x-source-hash": "a9a65dc7"
+  },
+  "design-studio.light.compact": "Compact",
+  "@design-studio.light.compact": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Compact",
+    "x-max-length": 24,
+    "x-source-hash": "99452646"
+  },
+  "design-studio.light.compact-is-on": "A compact light has no second text.",
+  "@design-studio.light.compact-is-on": {
+    "description": "Text about a light in the Design studio. Max 63 characters.",
+    "source_text": "A compact light has no second text.",
+    "x-max-length": 63,
+    "x-source-hash": "c1d811e0"
+  },
+  "design-studio.light.controls": "Controls",
+  "@design-studio.light.controls": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Controls",
+    "x-max-length": 24,
+    "x-source-hash": "799c2691"
+  },
+  "design-studio.light.effect-is-off": "The effect list is off.",
+  "@design-studio.light.effect-is-off": {
+    "description": "Text about a light in the Design studio. Max 41 characters.",
+    "source_text": "The effect list is off.",
+    "x-max-length": 41,
+    "x-source-hash": "68065b74"
+  },
+  "design-studio.light.extras": "Light extras",
+  "@design-studio.light.extras": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Light extras",
+    "x-max-length": 24,
+    "x-source-hash": "bd9cb246"
+  },
+  "design-studio.light.figures-are-off": "The figures are hidden.",
+  "@design-studio.light.figures-are-off": {
+    "description": "Text about a light in the Design studio. Max 41 characters.",
+    "source_text": "The figures are hidden.",
+    "x-max-length": 41,
+    "x-source-hash": "8e177ed7"
+  },
+  "design-studio.light.first-text": "First text",
+  "@design-studio.light.first-text": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "First text",
+    "x-max-length": 24,
+    "x-source-hash": "c27df53d"
+  },
+  "design-studio.light.first-text-is-off": "The first text is off.",
+  "@design-studio.light.first-text-is-off": {
+    "description": "Text about a light in the Design studio. Max 39 characters.",
+    "source_text": "The first text is off.",
+    "x-max-length": 39,
+    "x-source-hash": "370066cc"
+  },
+  "design-studio.light.horizontal": "Horizontal",
+  "@design-studio.light.horizontal": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Horizontal",
+    "x-max-length": 24,
+    "x-source-hash": "0abba441"
+  },
+  "design-studio.light.hue": "Hue slider",
+  "@design-studio.light.hue": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Hue slider",
+    "x-max-length": 24,
+    "x-source-hash": "9ce2f249"
+  },
+  "design-studio.light.hue-saturation": "Hue and saturation",
+  "@design-studio.light.hue-saturation": {
+    "description": "Text about a light in the Design studio. Max 32 characters.",
+    "source_text": "Hue and saturation",
+    "x-max-length": 32,
+    "x-source-hash": "980a9c2c"
+  },
+  "design-studio.light.icon-shape": "Shape behind the icon",
+  "@design-studio.light.icon-shape": {
+    "description": "Text about a light in the Design studio. Max 37 characters.",
+    "source_text": "Shape behind the icon",
+    "x-max-length": 37,
+    "x-source-hash": "f9c25482"
+  },
+  "design-studio.light.inline": "Brightness beside the name",
+  "@design-studio.light.inline": {
+    "description": "Text about a light in the Design studio. Max 46 characters.",
+    "source_text": "Brightness beside the name",
+    "x-max-length": 46,
+    "x-source-hash": "0d1138b2"
+  },
+  "design-studio.light.layout": "Layout",
+  "@design-studio.light.layout": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Layout",
+    "x-max-length": 24,
+    "x-source-hash": "a5119091"
+  },
+  "design-studio.light.light-colour": "Use the color of the light",
+  "@design-studio.light.light-colour": {
+    "description": "Text about a light in the Design studio. Max 48 characters.",
+    "source_text": "Use the colour of the light",
+    "x-max-length": 48,
+    "x-source-hash": "bbc77a5a"
+  },
+  "design-studio.light.name": "Light",
+  "@design-studio.light.name": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Light",
+    "x-max-length": 24,
+    "x-source-hash": "dbcd5e7b"
+  },
+  "design-studio.light.none": "None",
+  "@design-studio.light.none": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "None",
+    "x-max-length": 24,
+    "x-source-hash": "dc937b59"
+  },
+  "design-studio.light.on": "Light is on",
+  "@design-studio.light.on": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Light is on",
+    "x-max-length": 24,
+    "x-source-hash": "b102188f"
+  },
+  "design-studio.light.picker": "Color picker",
+  "@design-studio.light.picker": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Colour picker",
+    "x-max-length": 24,
+    "x-source-hash": "01f082d1"
+  },
+  "design-studio.light.power": "On/off button",
+  "@design-studio.light.power": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "On/off button",
+    "x-max-length": 24,
+    "x-source-hash": "51b7d68b"
+  },
+  "design-studio.light.preset-classic": "Classic",
+  "@design-studio.light.preset-classic": {
+    "description": "Name of a starting design of a light. Max 24 characters.",
+    "source_text": "Classic",
+    "x-max-length": 24,
+    "x-source-hash": "ae25d648"
+  },
+  "design-studio.light.preset-classic-help": "Name, state and sliders in rows.",
+  "@design-studio.light.preset-classic-help": {
+    "description": "Text about a light in the Design studio. Max 57 characters.",
+    "source_text": "Name, state and sliders in rows.",
+    "x-max-length": 57,
+    "x-source-hash": "0f53ab17"
+  },
+  "design-studio.light.preset-glow": "Glow",
+  "@design-studio.light.preset-glow": {
+    "description": "Name of a starting design of a light. Max 24 characters.",
+    "source_text": "Glow",
+    "x-max-length": 24,
+    "x-source-hash": "f534ed97"
+  },
+  "design-studio.light.preset-glow-help": "A glowing icon and brightness bar.",
+  "@design-studio.light.preset-glow-help": {
+    "description": "Text about a light in the Design studio. Max 61 characters.",
+    "source_text": "A glowing icon and brightness bar.",
+    "x-max-length": 61,
+    "x-source-hash": "eb6bb220"
+  },
+  "design-studio.light.preset-minimal": "Minimal",
+  "@design-studio.light.preset-minimal": {
+    "description": "Name of a starting design of a light. Max 24 characters.",
+    "source_text": "Minimal",
+    "x-max-length": 24,
+    "x-source-hash": "057b5de4"
+  },
+  "design-studio.light.preset-minimal-help": "One line with a thin slider.",
+  "@design-studio.light.preset-minimal-help": {
+    "description": "Text about a light in the Design studio. Max 50 characters.",
+    "source_text": "One line with a thin slider.",
+    "x-max-length": 50,
+    "x-source-hash": "10800565"
+  },
+  "design-studio.light.preset-swatches": "Color swatches",
+  "@design-studio.light.preset-swatches": {
+    "description": "Name of a starting design of a light. Max 27 characters.",
+    "source_text": "Colour swatches",
+    "x-max-length": 27,
+    "x-source-hash": "77f9bf73"
+  },
+  "design-studio.light.preset-swatches-help": "Buttons for fixed colors and a hue slider.",
+  "@design-studio.light.preset-swatches-help": {
+    "description": "Text about a light in the Design studio. Max 77 characters.",
+    "source_text": "Buttons for fixed colours and a hue slider.",
+    "x-max-length": 77,
+    "x-source-hash": "2d3e637b"
+  },
+  "design-studio.light.preset-tabs": "Tabs",
+  "@design-studio.light.preset-tabs": {
+    "description": "Name of a starting design of a light. Max 24 characters.",
+    "source_text": "Tabs",
+    "x-max-length": 24,
+    "x-source-hash": "8e5ea509"
+  },
+  "design-studio.light.preset-tabs-help": "All controls, one at a time.",
+  "@design-studio.light.preset-tabs-help": {
+    "description": "Text about a light in the Design studio. Max 50 characters.",
+    "source_text": "All controls, one at a time.",
+    "x-max-length": 50,
+    "x-source-hash": "0de6e876"
+  },
+  "design-studio.light.preset-tall": "Tall slider",
+  "@design-studio.light.preset-tall": {
+    "description": "Name of a starting design of a light. Max 24 characters.",
+    "source_text": "Tall slider",
+    "x-max-length": 24,
+    "x-source-hash": "203a0c70"
+  },
+  "design-studio.light.preset-tall-help": "A large brightness bar with an on/off button.",
+  "@design-studio.light.preset-tall-help": {
+    "description": "Text about a light in the Design studio. Max 81 characters.",
+    "source_text": "A large brightness bar with an on/off button.",
+    "x-max-length": 81,
+    "x-source-hash": "6b2bdf3c"
+  },
+  "design-studio.light.preset-tile": "Tile",
+  "@design-studio.light.preset-tile": {
+    "description": "Name of a starting design of a light. Max 24 characters.",
+    "source_text": "Tile",
+    "x-max-length": 24,
+    "x-source-hash": "6ea3c194"
+  },
+  "design-studio.light.preset-tile-help": "A round icon above a filled slider.",
+  "@design-studio.light.preset-tile-help": {
+    "description": "Text about a light in the Design studio. Max 63 characters.",
+    "source_text": "A round icon above a filled slider.",
+    "x-max-length": 63,
+    "x-source-hash": "f9facdea"
+  },
+  "design-studio.light.preset-vertical": "Vertical",
+  "@design-studio.light.preset-vertical": {
+    "description": "Name of a starting design of a light. Max 24 characters.",
+    "source_text": "Vertical",
+    "x-max-length": 24,
+    "x-source-hash": "727cd3a6"
+  },
+  "design-studio.light.preset-vertical-help": "The icon above the name.",
+  "@design-studio.light.preset-vertical-help": {
+    "description": "Text about a light in the Design studio. Max 43 characters.",
+    "source_text": "The icon above the name.",
+    "x-max-length": 43,
+    "x-source-hash": "41d904e1"
+  },
+  "design-studio.light.remove-swatches": "Remove the color buttons",
+  "@design-studio.light.remove-swatches": {
+    "description": "Text about a light in the Design studio. Max 45 characters.",
+    "source_text": "Remove the colour buttons",
+    "x-max-length": 45,
+    "x-source-hash": "8fcd1559"
+  },
+  "design-studio.light.rounded": "Rounded square",
+  "@design-studio.light.rounded": {
+    "description": "Text about a light in the Design studio. Max 25 characters.",
+    "source_text": "Rounded square",
+    "x-max-length": 25,
+    "x-source-hash": "f20f11a5"
+  },
+  "design-studio.light.rows": "In rows",
+  "@design-studio.light.rows": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "In rows",
+    "x-max-length": 24,
+    "x-source-hash": "3873b3b0"
+  },
+  "design-studio.light.sample-name": "Living room lamp",
+  "@design-studio.light.sample-name": {
+    "description": "Text about a light in the Design studio. Max 28 characters.",
+    "source_text": "Living room lamp",
+    "x-max-length": 28,
+    "x-source-hash": "eca54c7b"
+  },
+  "design-studio.light.saturation": "Saturation slider",
+  "@design-studio.light.saturation": {
+    "description": "Text about a light in the Design studio. Max 30 characters.",
+    "source_text": "Saturation slider",
+    "x-max-length": 30,
+    "x-source-hash": "a9437629"
+  },
+  "design-studio.light.second-text": "Second text",
+  "@design-studio.light.second-text": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Second text",
+    "x-max-length": 24,
+    "x-source-hash": "9a096cf3"
+  },
+  "design-studio.light.second-text-is-off": "The second text is off.",
+  "@design-studio.light.second-text-is-off": {
+    "description": "Text about a light in the Design studio. Max 41 characters.",
+    "source_text": "The second text is off.",
+    "x-max-length": 41,
+    "x-source-hash": "0256b5f3"
+  },
+  "design-studio.light.show-brightness": "Brightness",
+  "@design-studio.light.show-brightness": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Brightness",
+    "x-max-length": 24,
+    "x-source-hash": "ec811d30"
+  },
+  "design-studio.light.show-colour": "Color",
+  "@design-studio.light.show-colour": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Colour",
+    "x-max-length": 24,
+    "x-source-hash": "3a9dfa58"
+  },
+  "design-studio.light.show-effect": "Effects",
+  "@design-studio.light.show-effect": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Effects",
+    "x-max-length": 24,
+    "x-source-hash": "358511c8"
+  },
+  "design-studio.light.show-figures": "Show figures",
+  "@design-studio.light.show-figures": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Show figures",
+    "x-max-length": 24,
+    "x-source-hash": "7848fa8b"
+  },
+  "design-studio.light.show-icons": "Show small icons",
+  "@design-studio.light.show-icons": {
+    "description": "Text about a light in the Design studio. Max 28 characters.",
+    "source_text": "Show small icons",
+    "x-max-length": 28,
+    "x-source-hash": "fb8dac19"
+  },
+  "design-studio.light.show-temperature": "Color temperature",
+  "@design-studio.light.show-temperature": {
+    "description": "Text about a light in the Design studio. Max 32 characters.",
+    "source_text": "Colour temperature",
+    "x-max-length": 32,
+    "x-source-hash": "e51766dd"
+  },
+  "design-studio.light.slider-height": "Slider height (px)",
+  "@design-studio.light.slider-height": {
+    "description": "Text about a light in the Design studio. Max 32 characters.",
+    "source_text": "Slider height (px)",
+    "x-max-length": 32,
+    "x-source-hash": "74f48f28"
+  },
+  "design-studio.light.slider-style": "Slider style",
+  "@design-studio.light.slider-style": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Slider style",
+    "x-max-length": 24,
+    "x-source-hash": "563c49c4"
+  },
+  "design-studio.light.square": "Square",
+  "@design-studio.light.square": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Square",
+    "x-max-length": 24,
+    "x-source-hash": "c11092bc"
+  },
+  "design-studio.light.swatches": "Color buttons",
+  "@design-studio.light.swatches": {
+    "description": "Text about a light in the Design studio. Max 25 characters.",
+    "source_text": "Colour buttons",
+    "x-max-length": 25,
+    "x-source-hash": "6caa9aea"
+  },
+  "design-studio.light.swatches-help": "Up to 8 colors such as #ff8800 or kelvin numbers such as 2700.",
+  "@design-studio.light.swatches-help": {
+    "description": "Text about a light in the Design studio. Max 113 characters.",
+    "source_text": "Up to 8 colours such as #ff8800 or kelvin numbers such as 2700.",
+    "x-max-length": 113,
+    "x-source-hash": "c83cb1e3"
+  },
+  "design-studio.light.tabs": "One at a time",
+  "@design-studio.light.tabs": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "One at a time",
+    "x-max-length": 24,
+    "x-source-hash": "56e4b18b"
+  },
+  "design-studio.light.temperature-is-off": "The color temperature slider is off.",
+  "@design-studio.light.temperature-is-off": {
+    "description": "Text about a light in the Design studio. Max 66 characters.",
+    "source_text": "The colour temperature slider is off.",
+    "x-max-length": 66,
+    "x-source-hash": "862ea29e"
+  },
+  "design-studio.light.temperature-track": "Warm to cool track",
+  "@design-studio.light.temperature-track": {
+    "description": "Text about a light in the Design studio. Max 32 characters.",
+    "source_text": "Warm to cool track",
+    "x-max-length": 32,
+    "x-source-hash": "0b5c5c93"
+  },
+  "design-studio.light.text-brightness": "Brightness",
+  "@design-studio.light.text-brightness": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Brightness",
+    "x-max-length": 24,
+    "x-source-hash": "ec811d30"
+  },
+  "design-studio.light.text-last-changed": "Last changed",
+  "@design-studio.light.text-last-changed": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Last changed",
+    "x-max-length": 24,
+    "x-source-hash": "d8c5670a"
+  },
+  "design-studio.light.text-last-updated": "Last updated",
+  "@design-studio.light.text-last-updated": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Last updated",
+    "x-max-length": 24,
+    "x-source-hash": "382ac5f3"
+  },
+  "design-studio.light.text-name": "Name",
+  "@design-studio.light.text-name": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Name",
+    "x-max-length": 24,
+    "x-source-hash": "dcd1d522"
+  },
+  "design-studio.light.text-state": "State",
+  "@design-studio.light.text-state": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "State",
+    "x-max-length": 24,
+    "x-source-hash": "a3b50c47"
+  },
+  "design-studio.light.thick": "Filled bar",
+  "@design-studio.light.thick": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "Filled bar",
+    "x-max-length": 24,
+    "x-source-hash": "a4155835"
+  },
+  "design-studio.light.thin": "With handle",
+  "@design-studio.light.thin": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "With handle",
+    "x-max-length": 24,
+    "x-source-hash": "361ff67c"
+  },
+  "design-studio.light.vertical": "Vertical (icon above)",
+  "@design-studio.light.vertical": {
+    "description": "Text about a light in the Design studio. Max 37 characters.",
+    "source_text": "Vertical (icon above)",
+    "x-max-length": 37,
+    "x-source-hash": "1ae65216"
+  },
+  "design-studio.light.what-it-shows": "What it shows",
+  "@design-studio.light.what-it-shows": {
+    "description": "Text about a light in the Design studio. Max 24 characters.",
+    "source_text": "What it shows",
+    "x-max-length": 24,
+    "x-source-hash": "8e7ddf93"
+  },
   "design-studio.look.add-gradient": "Add gradient",
   "@design-studio.look.add-gradient": {
     "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
@@ -28179,19 +29178,19 @@
     "x-max-length": 80,
     "x-source-hash": "81c25b1a"
   },
-  "design-studio.parts.add-drawing": "Add drawing",
-  "@design-studio.parts.add-drawing": {
-    "description": "Button that adds an own SVG layer. Max 24 characters.",
-    "source_text": "Add drawing",
-    "x-max-length": 24,
-    "x-source-hash": "05ea464a"
-  },
   "design-studio.parts.add-icon": "Add icon",
   "@design-studio.parts.add-icon": {
     "description": "Button that adds an own icon layer. Max 24 characters.",
     "source_text": "Add icon",
     "x-max-length": 24,
     "x-source-hash": "ac9dfbff"
+  },
+  "design-studio.parts.add-image": "Add image",
+  "@design-studio.parts.add-image": {
+    "description": "Button that opens the images of the library and adds the chosen one as a layer. Max 24 characters.",
+    "source_text": "Add image",
+    "x-max-length": 24,
+    "x-source-hash": "04136060"
   },
   "design-studio.parts.add-text": "Add text",
   "@design-studio.parts.add-text": {
@@ -28340,40 +29339,19 @@
     "x-max-length": 60,
     "x-source-hash": "1e946888"
   },
-  "design-studio.parts.drawing-code": "SVG code",
-  "@design-studio.parts.drawing-code": {
-    "description": "Label of the text box with the code of an own drawing. Max 30 characters.",
-    "source_text": "SVG code",
-    "x-max-length": 30,
-    "x-source-hash": "c9f6746a"
-  },
-  "design-studio.parts.drawing-code-help": "Paste an SVG of at most {max} KiB. Scripts and links are removed.",
-  "@design-studio.parts.drawing-code-help": {
-    "description": "Help under the SVG code. {max}: A number. Max 100 characters.",
-    "source_text": "Paste an SVG of at most {max} KiB. Scripts and links are removed.",
-    "x-max-length": 100,
-    "x-source-hash": "3dc8a831"
-  },
-  "design-studio.parts.drawing-file": "From a file",
-  "@design-studio.parts.drawing-file": {
-    "description": "Button that reads an SVG file. Max 24 characters.",
-    "source_text": "From a file",
-    "x-max-length": 24,
-    "x-source-hash": "28c7d509"
-  },
-  "design-studio.parts.drawing-too-large": "This drawing is too large. One drawing can be {max} KiB.",
+  "design-studio.parts.drawing-too-large": "This image is too large for a layer. One image can be {max} KiB.",
   "@design-studio.parts.drawing-too-large": {
     "description": "Refusal of an SVG. {max} is a number. {max}: A number. Max 100 characters.",
-    "source_text": "This drawing is too large. One drawing can be {max} KiB.",
+    "source_text": "This image is too large for a layer. One image can be {max} KiB.",
     "x-max-length": 100,
-    "x-source-hash": "8e782edf"
+    "x-source-hash": "5f29d62e"
   },
-  "design-studio.parts.drawings-too-large": "The drawings of the layers together can be {max} KiB.",
+  "design-studio.parts.drawings-too-large": "The images of the layers together can be {max} KiB.",
   "@design-studio.parts.drawings-too-large": {
     "description": "Refusal of an SVG. {max} is a number. {max}: A number. Max 100 characters.",
-    "source_text": "The drawings of the layers together can be {max} KiB.",
+    "source_text": "The images of the layers together can be {max} KiB.",
     "x-max-length": 100,
-    "x-source-hash": "1fc5450b"
+    "x-source-hash": "88c24055"
   },
   "design-studio.parts.duration": "Duration (seconds)",
   "@design-studio.parts.duration": {
@@ -28767,6 +29745,13 @@
     "x-max-length": 30,
     "x-source-hash": "71988c4d"
   },
+  "design-studio.parts.the-image": "The image of this layer",
+  "@design-studio.parts.the-image": {
+    "description": "Description of the small picture in the settings of an image layer. Max 45 characters.",
+    "source_text": "The image of this layer",
+    "x-max-length": 45,
+    "x-source-hash": "38550102"
+  },
   "design-studio.parts.try": "Try",
   "@design-studio.parts.try": {
     "description": "Choice: the control in the preview works as on a dashboard. Max 20 characters.",
@@ -28896,12 +29881,12 @@
     "x-max-length": 30,
     "x-source-hash": "29a9b77e"
   },
-  "design-studio.selection.layer-svg": "Drawing layer",
+  "design-studio.selection.layer-svg": "Image layer",
   "@design-studio.selection.layer-svg": {
-    "description": "Name of an own drawing layer without a name of its own. Max 30 characters.",
-    "source_text": "Drawing layer",
+    "description": "Name of an image layer without a name of its own. Max 30 characters.",
+    "source_text": "Image layer",
     "x-max-length": 30,
-    "x-source-hash": "e623958b"
+    "x-source-hash": "3bcd5413"
   },
   "design-studio.selection.layer-text": "Text layer",
   "@design-studio.selection.layer-text": {
@@ -28938,6 +29923,27 @@
     "x-max-length": 24,
     "x-source-hash": "ea2b8a87"
   },
+  "design-studio.selection.part-brightness": "Brightness track",
+  "@design-studio.selection.part-brightness": {
+    "description": "Part of a light that can be picked: the track of the brightness slider. Max 29 characters.",
+    "source_text": "Brightness track",
+    "x-max-length": 29,
+    "x-source-hash": "a6c50275"
+  },
+  "design-studio.selection.part-brightness-fill": "Brightness fill",
+  "@design-studio.selection.part-brightness-fill": {
+    "description": "Part of a light that can be picked: the filled part of the brightness slider. Max 27 characters.",
+    "source_text": "Brightness fill",
+    "x-max-length": 27,
+    "x-source-hash": "1bda7437"
+  },
+  "design-studio.selection.part-colour": "Color control",
+  "@design-studio.selection.part-colour": {
+    "description": "Part of a light that can be picked: the colour control. Max 26 characters.",
+    "source_text": "Colour control",
+    "x-max-length": 26,
+    "x-source-hash": "297dd0c9"
+  },
   "design-studio.selection.part-condition": "Condition",
   "@design-studio.selection.part-condition": {
     "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
@@ -28958,6 +29964,13 @@
     "source_text": "Day",
     "x-max-length": 30,
     "x-source-hash": "8f2364e1"
+  },
+  "design-studio.selection.part-effect": "Effect list",
+  "@design-studio.selection.part-effect": {
+    "description": "Part of a light that can be picked: the list of light effects. Max 24 characters.",
+    "source_text": "Effect list",
+    "x-max-length": 24,
+    "x-source-hash": "dddef70d"
   },
   "design-studio.selection.part-face": "Dial",
   "@design-studio.selection.part-face": {
@@ -45184,6 +46197,104 @@
     "x-max-length": 15,
     "x-source-hash": "6d031af1"
   },
+  "light-look.view.brightness": "Brightness",
+  "@light-look.view.brightness": {
+    "description": "Button that shows the brightness slider of a light. Max 24 characters.",
+    "source_text": "Brightness",
+    "x-max-length": 24,
+    "x-source-hash": "ec811d30"
+  },
+  "light-look.view.colour": "Color",
+  "@light-look.view.colour": {
+    "description": "Button that shows the colour controls of a light. Max 24 characters.",
+    "source_text": "Colour",
+    "x-max-length": 24,
+    "x-source-hash": "3a9dfa58"
+  },
+  "light-look.view.controls": "Light controls",
+  "@light-look.view.controls": {
+    "description": "Accessible name of the group of buttons that switch between the controls of a light. Max 28 characters.",
+    "source_text": "Light controls",
+    "x-max-length": 28,
+    "x-source-hash": "20d95648"
+  },
+  "light-look.view.effect": "Effect",
+  "@light-look.view.effect": {
+    "description": "Placeholder of the effect list and button that shows it. Max 24 characters.",
+    "source_text": "Effect",
+    "x-max-length": 24,
+    "x-source-hash": "2252d5cf"
+  },
+  "light-look.view.name-brightness": "{name} brightness",
+  "@light-look.view.name-brightness": {
+    "description": "Accessible name of the brightness slider. {name}: The name of the light. Max 34 characters.",
+    "source_text": "{name} brightness",
+    "x-max-length": 34,
+    "x-source-hash": "2a21cba0"
+  },
+  "light-look.view.name-colour": "{name} color",
+  "@light-look.view.name-colour": {
+    "description": "Accessible name of the colour picker. {name}: The name of the light. Max 26 characters.",
+    "source_text": "{name} colour",
+    "x-max-length": 26,
+    "x-source-hash": "5b55cbe0"
+  },
+  "light-look.view.name-effect": "{name} effect",
+  "@light-look.view.name-effect": {
+    "description": "Accessible name of the effect list. {name}: The name of the light. Max 26 characters.",
+    "source_text": "{name} effect",
+    "x-max-length": 26,
+    "x-source-hash": "048b8b7c"
+  },
+  "light-look.view.name-hue": "{name} hue",
+  "@light-look.view.name-hue": {
+    "description": "Accessible name of the hue slider. {name}: The name of the light. Max 24 characters.",
+    "source_text": "{name} hue",
+    "x-max-length": 24,
+    "x-source-hash": "80b046de"
+  },
+  "light-look.view.name-power": "{name} power",
+  "@light-look.view.name-power": {
+    "description": "Accessible name of the on/off button. {name}: The name of the light. Max 24 characters.",
+    "source_text": "{name} power",
+    "x-max-length": 24,
+    "x-source-hash": "42c5c699"
+  },
+  "light-look.view.name-saturation": "{name} saturation",
+  "@light-look.view.name-saturation": {
+    "description": "Accessible name of the saturation slider. {name}: The name of the light. Max 34 characters.",
+    "source_text": "{name} saturation",
+    "x-max-length": 34,
+    "x-source-hash": "44bad48f"
+  },
+  "light-look.view.name-swatch": "Set {name} to {value}",
+  "@light-look.view.name-swatch": {
+    "description": "Accessible name of a preset colour button. {name}: The name of the light. {value}: A colour code or a temperature in kelvin. Max 42 characters.",
+    "source_text": "Set {name} to {value}",
+    "x-max-length": 42,
+    "x-source-hash": "3b90d523"
+  },
+  "light-look.view.name-temperature": "{name} color temperature",
+  "@light-look.view.name-temperature": {
+    "description": "Accessible name of the colour temperature slider. {name}: The name of the light. Max 50 characters.",
+    "source_text": "{name} colour temperature",
+    "x-max-length": 50,
+    "x-source-hash": "48e102a5"
+  },
+  "light-look.view.name-toggle": "Toggle {name}",
+  "@light-look.view.name-toggle": {
+    "description": "Accessible name of the icon button that switches the light. {name}: The name of the light. Max 26 characters.",
+    "source_text": "Toggle {name}",
+    "x-max-length": 26,
+    "x-source-hash": "8601786e"
+  },
+  "light-look.view.temperature": "Temperature",
+  "@light-look.view.temperature": {
+    "description": "Button that shows the colour temperature slider. Max 24 characters.",
+    "source_text": "Temperature",
+    "x-max-length": 24,
+    "x-source-hash": "b958ce8b"
+  },
   "look-editor.designs.could-not-save": "The look could not be saved. Try again.",
   "@look-editor.designs.could-not-save": {
     "description": "Error when saving a look. Max 74 characters.",
@@ -48512,12 +49623,26 @@
     "x-max-length": 30,
     "x-source-hash": "4f6ae31e"
   },
+  "mcu-panel.panel.light": "Light",
+  "@mcu-panel.panel.light": {
+    "description": "Type of a saved design: a light. Max 24 characters.",
+    "source_text": "Light",
+    "x-max-length": 24,
+    "x-source-hash": "dbcd5e7b"
+  },
   "mcu-panel.panel.light-and-dark": "Light and dark",
   "@mcu-panel.panel.light-and-dark": {
     "description": "Summary of a theme that has a light and a dark mode. Max 20 characters.",
     "source_text": "Light and dark",
     "x-max-length": 20,
     "x-source-hash": "59644334"
+  },
+  "mcu-panel.panel.lights": "Lights",
+  "@mcu-panel.panel.lights": {
+    "description": "Chip in My designs and on the Home view: the saved light designs. Max 24 characters.",
+    "source_text": "Lights",
+    "x-max-length": 24,
+    "x-source-hash": "18786940"
   },
   "mcu-panel.panel.loading": "Loading",
   "@mcu-panel.panel.loading": {
@@ -48813,6 +49938,13 @@
     "source_text": "New image",
     "x-max-length": 24,
     "x-source-hash": "1699c319"
+  },
+  "mcu-panel.panel.new-light": "New light",
+  "@mcu-panel.panel.new-light": {
+    "description": "Button in My designs and on the Home view: opens the Design studio on an empty light. Max 24 characters.",
+    "source_text": "New light",
+    "x-max-length": 24,
+    "x-source-hash": "5c4d9b83"
   },
   "mcu-panel.panel.new-separator": "New separator",
   "@mcu-panel.panel.new-separator": {

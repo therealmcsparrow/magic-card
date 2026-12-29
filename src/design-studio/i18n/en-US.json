@@ -832,24 +832,32 @@
     "hash": "ca184496"
   },
   "design-studio.drawing-field.bad-size": {
-    "text": "The width and height of the drawing must be between 1 and 4096 units.",
-    "hash": "39a97db8"
+    "text": "The width and height of the image must be between 1 and 4096 units.",
+    "hash": "4699787b"
   },
   "design-studio.drawing-field.bad-viewbox": {
-    "text": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
-    "hash": "120bdbab"
+    "text": "This image has no size. Give it a viewBox, or a width and height, and try again.",
+    "hash": "67ebadad"
+  },
+  "design-studio.drawing-field.choose-another": {
+    "text": "Choose another image",
+    "hash": "f0763ccb"
+  },
+  "design-studio.drawing-field.choose-image": {
+    "text": "Choose image",
+    "hash": "f7e6f67f"
   },
   "design-studio.drawing-field.could-not-open-images": {
     "text": "The saved images could not be opened.",
     "hash": "e6994ca8"
   },
   "design-studio.drawing-field.could-not-read": {
-    "text": "The file could not be read.",
-    "hash": "f60f4735"
+    "text": "The image could not be read.",
+    "hash": "da2bff33"
   },
   "design-studio.drawing-field.empty": {
-    "text": "There is nothing to draw in this SVG.",
-    "hash": "b1adfa6f"
+    "text": "There is nothing to draw in this image.",
+    "hash": "532a2551"
   },
   "design-studio.drawing-field.fill": {
     "text": "Fill drawing",
@@ -862,10 +870,6 @@
   "design-studio.drawing-field.fit": {
     "text": "Fit",
     "hash": "9f872ed4"
-  },
-  "design-studio.drawing-field.from-images": {
-    "text": "From Images",
-    "hash": "8508cccd"
   },
   "design-studio.drawing-field.handle": {
     "text": "Handle drawing",
@@ -884,20 +888,16 @@
     "hash": "c3812fc4"
   },
   "design-studio.drawing-field.removed": {
-    "text": "Removed from the drawing: {list}",
-    "hash": "464542b6"
+    "text": "Removed from the image: {list}",
+    "hash": "bb9d3571"
   },
   "design-studio.drawing-field.removed-and-more": {
-    "text": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
-    "hash": "80b4fd19"
+    "text": "Removed from the image: {list} and {more, plural, one {# more} other {# more}}",
+    "hash": "d8b64b23"
   },
   "design-studio.drawing-field.repeat": {
     "text": "Repeat",
     "hash": "b6b7a006"
-  },
-  "design-studio.drawing-field.replace-svg": {
-    "text": "Replace SVG",
-    "hash": "375a13e0"
   },
   "design-studio.drawing-field.size-of-max": {
     "text": "All drawings together: {size} of {max} KiB",
@@ -908,8 +908,8 @@
     "hash": "a33fbcf8"
   },
   "design-studio.drawing-field.text": {
-    "text": "This SVG contains text. Convert the text to paths and try again.",
-    "hash": "ae23f290"
+    "text": "This image has only text. Convert the text to paths and try again.",
+    "hash": "23a5b3de"
   },
   "design-studio.drawing-field.the-drawing": {
     "text": "The drawing as it is now",
@@ -920,28 +920,24 @@
     "hash": "c8d3a0d0"
   },
   "design-studio.drawing-field.too-large": {
-    "text": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
-    "hash": "ba28af09"
+    "text": "This image is too large. All drawings of a slider together can be {max} KiB.",
+    "hash": "841c9d24"
   },
   "design-studio.drawing-field.too-large-together": {
-    "text": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
-    "hash": "fcc22944"
+    "text": "With this image the slider would hold more than {max} KiB. Remove another drawing or choose a simpler image.",
+    "hash": "d0ae8092"
   },
   "design-studio.drawing-field.track": {
     "text": "Track drawing",
     "hash": "156328ab"
   },
   "design-studio.drawing-field.unsafe": {
-    "text": "This SVG contains code that could be unsafe, so it was not added.",
-    "hash": "f86b2c23"
+    "text": "This image contains code that could be unsafe, so it was not added.",
+    "hash": "c6d27a7c"
   },
   "design-studio.drawing-field.unusable": {
-    "text": "This file is not an SVG that can be used.",
-    "hash": "f97bf5cd"
-  },
-  "design-studio.drawing-field.upload-svg": {
-    "text": "Upload SVG",
-    "hash": "25be4dcf"
+    "text": "This image cannot be used here.",
+    "hash": "930fac21"
   },
   "design-studio.drawing-field.use-slider-colour": {
     "text": "Use slider color",
@@ -2423,13 +2419,13 @@
     "text": "{name} is reset",
     "hash": "81c25b1a"
   },
-  "design-studio.parts.add-drawing": {
-    "text": "Add drawing",
-    "hash": "05ea464a"
-  },
   "design-studio.parts.add-icon": {
     "text": "Add icon",
     "hash": "ac9dfbff"
+  },
+  "design-studio.parts.add-image": {
+    "text": "Add image",
+    "hash": "04136060"
   },
   "design-studio.parts.add-text": {
     "text": "Add text",
@@ -2515,25 +2511,13 @@
     "text": "Move {name} down",
     "hash": "1e946888"
   },
-  "design-studio.parts.drawing-code": {
-    "text": "SVG code",
-    "hash": "c9f6746a"
-  },
-  "design-studio.parts.drawing-code-help": {
-    "text": "Paste an SVG of at most {max} KiB. Scripts and links are removed.",
-    "hash": "3dc8a831"
-  },
-  "design-studio.parts.drawing-file": {
-    "text": "From a file",
-    "hash": "28c7d509"
-  },
   "design-studio.parts.drawing-too-large": {
-    "text": "This drawing is too large. One drawing can be {max} KiB.",
-    "hash": "8e782edf"
+    "text": "This image is too large for a layer. One image can be {max} KiB.",
+    "hash": "5f29d62e"
   },
   "design-studio.parts.drawings-too-large": {
-    "text": "The drawings of the layers together can be {max} KiB.",
-    "hash": "1fc5450b"
+    "text": "The images of the layers together can be {max} KiB.",
+    "hash": "88c24055"
   },
   "design-studio.parts.duration": {
     "text": "Duration (seconds)",
@@ -2759,6 +2743,10 @@
     "text": "Text",
     "hash": "71988c4d"
   },
+  "design-studio.parts.the-image": {
+    "text": "The image of this layer",
+    "hash": "38550102"
+  },
   "design-studio.parts.try": {
     "text": "Try",
     "hash": "85d6c071"
@@ -2832,8 +2820,8 @@
     "hash": "29a9b77e"
   },
   "design-studio.selection.layer-svg": {
-    "text": "Drawing layer",
-    "hash": "e623958b"
+    "text": "Image layer",
+    "hash": "3bcd5413"
   },
   "design-studio.selection.layer-text": {
     "text": "Text layer",

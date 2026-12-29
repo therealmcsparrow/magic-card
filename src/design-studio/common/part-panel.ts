@@ -48,7 +48,7 @@ interface Subject {
   boxShadows: boolean;
   effects?(host: EffectsHost): { used: boolean; body: unknown };
 }
-const KIND_LABELS = { text: () => t('design-studio.parts.add-text'), icon: () => t('design-studio.parts.add-icon'), svg: () => t('design-studio.parts.add-drawing') };
+const KIND_LABELS = { text: () => t('design-studio.parts.add-text'), icon: () => t('design-studio.parts.add-icon'), svg: () => t('design-studio.parts.add-image') };
 const BASE_LABELS = { text: 'layer-text', icon: 'layer-icon', svg: 'layer-svg' } as const;
 
 /** Which groups of settings change how a part is drawn. */
@@ -99,6 +99,7 @@ export class PartPanel {
       refuse: (text) => this.refuse(text),
       still: () => this.still,
       groups: (layer) => this.layerGroups(layer),
+      pickImage: () => (host.backend?.pickImage ? () => host.backend!.pickImage!() : undefined),
       otherSvgBytes: (id) => this.layers.reduce((n, l, i) => n + (layerKey(l, i) !== id && l.svg ? new TextEncoder().encode(l.svg).length : 0), 0),
     });
   }
@@ -305,9 +306,29 @@ export class PartPanel {
     return `[data-row="${key}"] [data-act="${act}"]`;
   }
 
+  /** The kinds of layer that can be added: an image needs the library to choose from. */
+  get kinds(): readonly LayerKind[] {
+    return this.host.backend?.pickImage ? LAYER_KINDS : LAYER_KINDS.filter((k) => k !== 'svg');
+  }
+
   add(kind: LayerKind): void {
     if (!canAdd(this.layers)) return;
-    const layer = newLayer(this.layers, kind);
+    if (kind === 'svg') void this._addImage();
+    else this._added(newLayer(this.layers, kind));
+  }
+
+  /** The image first: without one there is nothing to add. */
+  private async _addImage(): Promise<void> {
+    this._refusal = '';
+    this.host.update();
+    await this._fields.choose(undefined, (svg) => this._added(newLayer(this.layers, 'svg', svg)));
+    this.host.update();
+    await this.host.element.updateComplete;
+    // the menu this was chosen from is gone
+    if (!(this.host.element.renderRoot as ShadowRoot).activeElement) await this.focus('[data-add=svg]');
+  }
+
+  private _added(layer: OwnLayer): void {
     this.editing = true;
     this.writeLayers([...this.layers, layer]);
     this.select({ kind: 'layer', id: layer.id! });
@@ -457,7 +478,7 @@ export class PartPanel {
       <ul>${(PART_NAMES[this.type] as readonly PartName[]).map((n) => this._partRow(n))}</ul>
       ${group(t('design-studio.parts.behind'), layers.filter((l) => l.behind))}
       <div class="pp-add">
-        ${LAYER_KINDS.map(
+        ${this.kinds.map(
           (kind) => html`<button type="button" class="btn btn-secondary btn-sm" data-add=${kind} aria-disabled=${full ? 'true' : nothing} @click=${() => this.add(kind)}>${KIND_LABELS[kind]()}</button>`,
         )}
       </div>
@@ -769,13 +790,23 @@ export const partPanelStyles = css`
       min-block-size: 44px;
     }
   }
-  .pp-code {
-    inline-size: 100%;
-    font-family: monospace;
-    resize: vertical;
+  .pp-image {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
   }
-  .pp-file:focus-within {
-    outline: 2px solid var(--primary-color);
+  .pp-image img {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 96px;
+    object-fit: contain;
+    padding: 4px;
+    border-radius: 4px;
+    /* a middle grey: a black and a white image both show */
+    background: #9aa0a6;
+  }
+  .pp-image p {
+    margin: 0;
   }
   .pp-refusal {
     margin: 0;

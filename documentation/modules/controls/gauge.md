@@ -131,7 +131,7 @@ Which style keys have an effect depends on the part.
 | `text`, `show` | `text` layers: your text (80 characters), and `text`, `value`, `name` or `state` |
 | `font_size`, `font_weight`, `font_family` | `text` layers, as for a part |
 | `icon` | `icon` layers |
-| `svg` | `svg` layers: the drawing, at most 8 KiB, and 12 KiB for all drawings together |
+| `svg` | `svg` layers: the image as SVG text, at most 32 KiB for all image layers together |
 
 A module can have 20 layers. A value outside these limits, an unknown part and an unknown kind of layer are left out, and the rest is drawn.
 

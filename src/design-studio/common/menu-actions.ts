@@ -189,7 +189,7 @@ function groundActions(panel: PartPanel): Action[] {
   return [
     add('add-text', t('design-studio.parts.add-text'), 'text'),
     add('add-icon', t('design-studio.parts.add-icon'), 'icon'),
-    add('add-drawing', t('design-studio.parts.add-drawing'), 'svg'),
+    ...(panel.kinds.includes('svg') ? [add('add-image', t('design-studio.parts.add-image'), 'svg')] : []),
     { ...paste(panel), separatorBefore: true },
   ];
 }

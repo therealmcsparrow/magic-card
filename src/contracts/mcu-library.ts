@@ -27,12 +27,12 @@ export const THEME_PRESET_MAX_BYTES = 32 * 1024;
 export const THEME_VALUE_MAX_CHARS = 1024;
 export const MAX_SLIDERS = 100;
 /** Compact JSON of one saved slider, UTF-8, without created_at and updated_at. */
-export const SLIDER_MAX_BYTES = 48 * 1024;
+export const SLIDER_MAX_BYTES = 80 * 1024;
 /** The drawings of one saved slider together, UTF-8. */
 export const SLIDER_DRAWINGS_MAX_BYTES = 32 * 1024;
 export const MAX_DESIGNS = 100;
 /** Compact JSON of one saved design, UTF-8, without created_at and updated_at. */
-export const DESIGN_MAX_BYTES = 16 * 1024;
+export const DESIGN_MAX_BYTES = 48 * 1024;
 /** The settings a saved slider keeps in `values`: the look and the colours, and min, max and step when they are filled in.
  * What belongs to the card where the slider is used stays out: entities, direction, live, stops, snap and tick_every. */
 export const SLIDER_VALUE_KEYS = [

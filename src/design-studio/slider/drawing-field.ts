@@ -5,18 +5,13 @@ import { cleanDrawing } from '../../svg-image/clean-drawing';
 import { loadSvgCss } from '../../svg-safety/css-loader';
 import { field, switchRow } from '../../ui-kit/templates/field';
 import { seg } from '../../ui-kit/templates/choice';
-import { drawingError } from '../common/drawing-error';
+import { drawingError, removedText } from '../common/drawing-error';
 import { locale, t } from '../i18n';
 
-// The Drawing group of one slider part: an own SVG from a file or from the image library, and how it is drawn.
+// The Drawing group of one slider part: an image from the library, and how it is drawn.
 
 /** Any option a part may have; each part only offers its own. */
 type Drawing = SliderDrawing & { fit?: 'repeat'; width?: number; height?: number };
-
-/** A file above this is refused unread. The markup may be larger than what is kept: cleaning takes a lot out. */
-const FILE_MAX_BYTES = 2 * 1024 * 1024;
-/** So many of the removed elements and attributes are named. */
-const NAMED_MAX = 8;
 
 const bytesOf = (text: string): number => new TextEncoder().encode(text).length;
 /** The size of all drawings together, `except` one part. */
@@ -35,7 +30,7 @@ export interface DrawingFieldsIo {
   drawings(): SliderDrawings | undefined;
   /** One edit: always a new object, or undefined when no drawing is left. */
   setDrawings(next: SliderDrawings | undefined): void;
-  /** The image library; without it there is no From Images. */
+  /** The image library; without it none can be chosen. */
   pickImage(): (() => Promise<string | undefined>) | undefined;
 }
 
@@ -46,7 +41,7 @@ interface Note {
 
 export class DrawingFields {
   private _notes: Partial<Record<DrawingPart, Note>> = {};
-  /** The latest request per part: an older file or choice that comes in later is dropped. */
+  /** The latest request per part: an older choice that comes in later is dropped. */
   private _turn: Partial<Record<DrawingPart, object>> = {};
   private _busy = new Set<DrawingPart>();
 
@@ -55,7 +50,7 @@ export class DrawingFields {
     private readonly _io: DrawingFieldsIo,
   ) {}
 
-  /** Forgets the messages and every file still being read, after a change from elsewhere. */
+  /** Forgets the messages and every image still being read, after a change from elsewhere. */
   reset(): void {
     this._notes = {};
     this._turn = {};
@@ -77,13 +72,13 @@ export class DrawingFields {
   }
 
   /** Puts a cleaned drawing in the part, or says why not and changes nothing. */
-  private async _take(part: DrawingPart, read: () => Promise<string | undefined>, failed: () => string): Promise<void> {
+  private async _take(part: DrawingPart, read: () => Promise<string | undefined>): Promise<void> {
     const turn = (this._turn[part] = {});
     this._busy.add(part);
     this._host.requestUpdate();
     let note: Note | undefined = this._notes[part];
     let drawing: Drawing | undefined;
-    let problem = failed;
+    let problem = (): string => t('design-studio.drawing-field.could-not-open-images');
     try {
       const markup = await read();
       problem = () => t('design-studio.drawing-field.could-not-read');
@@ -106,29 +101,13 @@ export class DrawingFields {
     this._host.requestUpdate();
   }
 
-  private _upload(part: DrawingPart, e: Event): void {
-    const input = e.target as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) return;
-    const read = async (): Promise<string | undefined> => file.text();
-    if (file.size > FILE_MAX_BYTES) {
-      // the latest choice counts, so a file still being read is dropped
-      this._turn[part] = undefined;
-      this._busy.delete(part);
-      this._notes[part] = { error: drawingError('too_large', max) };
-      this._host.requestUpdate();
-    } else void this._take(part, read, () => t('design-studio.drawing-field.could-not-read'));
-    // so the same file can be chosen again
-    input.value = '';
-  }
-
   private _remove(part: DrawingPart): void {
     this._turn[part] = undefined;
     this._busy.delete(part);
     this._notes[part] = undefined;
     this._write(part, undefined);
     // the button is gone after this: keep the focus in the group
-    void this._host.updateComplete.then(() => this._host.renderRoot.querySelector<HTMLElement>(`[data-drawing=${part}] [data-role=upload]`)?.focus());
+    void this._host.updateComplete.then(() => this._host.renderRoot.querySelector<HTMLElement>(`[data-drawing=${part}] [data-role=from-images]`)?.focus());
   }
 
   private _handleSize(key: 'width' | 'height', label: string, d: Drawing): TemplateResult {
@@ -191,11 +170,7 @@ export class DrawingFields {
     const n = this._notes[part];
     if (n?.error) return html`<p class="help error" role="alert">${n.error}</p>`;
     if (!n?.removed) return nothing;
-    const list = new Intl.ListFormat(locale(), { type: 'unit' }).format(n.removed.slice(0, NAMED_MAX));
-    const more = n.removed.length - NAMED_MAX;
-    return html`<p class="help" role="status">
-      ${more > 0 ? t('design-studio.drawing-field.removed-and-more', { list, more }) : t('design-studio.drawing-field.removed', { list })}
-    </p>`;
+    return html`<p class="help" role="status">${removedText(n.removed)}</p>`;
   }
 
   render(part: DrawingPart): TemplateResult {
@@ -211,13 +186,9 @@ export class DrawingFields {
       </div>
       ${part === 'fill' && (d || all?.track) ? html`<p class="help">${t('design-studio.drawing-field.fill-help')}</p>` : nothing}
       <div class="inline">
-        <button type="button" class="btn btn-secondary btn-sm" data-role="upload" @click=${(e: Event) => ((e.currentTarget as HTMLElement).nextElementSibling as HTMLInputElement).click()}>
-          ${d ? t('design-studio.drawing-field.replace-svg') : t('design-studio.drawing-field.upload-svg')}
-        </button>
-        <input type="file" hidden accept=".svg,image/svg+xml" aria-label=${t('design-studio.drawing-field.upload-svg')} @change=${(e: Event) => this._upload(part, e)} />
         ${pick
-          ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="from-images" @click=${() => void this._take(part, async () => pick(), () => t('design-studio.drawing-field.could-not-open-images'))}>
-              ${t('design-studio.drawing-field.from-images')}
+          ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="from-images" @click=${() => void this._take(part, pick)}>
+              ${d ? t('design-studio.drawing-field.choose-another') : t('design-studio.drawing-field.choose-image')}
             </button>`
           : nothing}
         ${d ? html`<button type="button" class="btn btn-secondary btn-sm" data-role="remove" @click=${() => this._remove(part)}>${t('design-studio.drawing-field.remove')}</button>` : nothing}

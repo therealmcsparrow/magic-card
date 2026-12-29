@@ -163,8 +163,8 @@ export const LINE_SHAPE_LIMITS = { length: [5, 100], dash: [1, 60], gap: [1, 60]
 
 export const MAX_LAYERS = 20;
 /** One drawing of a layer, and all drawings of a module's layers together. UTF-8. */
-export const LAYER_SVG_MAX_BYTES = 8 * 1024;
-export const LAYERS_SVG_MAX_BYTES = 12 * 1024;
+export const LAYER_SVG_MAX_BYTES = 32 * 1024;
+export const LAYERS_SVG_MAX_BYTES = 32 * 1024;
 export const LAYER_TEXT_MAX_CHARS = 80;
 /** The states in `when`, and the longest of them. */
 export const LAYER_STATES_MAX = 10;

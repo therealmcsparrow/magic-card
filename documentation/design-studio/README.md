@@ -77,17 +77,17 @@ The corners are linked until you choose to set each one. Width and height stretc
 
 ## Own layers
 
-**Add text**, **Add icon** and **Add drawing** put a layer of your own over the control. The list shows the layers over the control, then the parts, then the layers behind it. A layer can be moved up or down in that order (also behind the control), hidden, locked, copied, renamed and deleted. A locked layer cannot be dragged, but its number fields still work. Parts can be hidden and reset.
+**Add text**, **Add icon** and **Add image** put a layer of your own over the control. The list shows the layers over the control, then the parts, then the layers behind it. A layer can be moved up or down in that order (also behind the control), hidden, locked, copied, renamed and deleted. A locked layer cannot be dragged, but its number fields still work. Parts can be hidden and reset.
 
 -   **Text** shows your own text, or the value, name or state of the entity. The value of a slider, or of a gauge that you can set, is the value the control sets.
 -   **Icon** is any icon. For a status dot, use `mdi:circle`.
--   **Drawing** is SVG code or a file. Scripts and links are removed, and text has to be converted to paths first. With a colour chosen, the whole drawing takes that colour.
+-   **Image** is one of the images saved in Magic Card Utils. Add image opens them, and the layer is added once you choose one. To use your own SVG file, first add it on the Images tab of the Library. The layer keeps its own copy, so changing the image in the Library later does not change the design. Scripts, links and animations are removed, and text has to be converted to paths first. With a colour chosen, the whole image takes that colour.
 
 A layer's colour can follow the entity. **Show only when** hides a layer unless the state is one of the ones you list, or the value is above or below a number. A layer can pulse, spin, blink or float. These animations stay still when the device asks for reduced motion.
 
 A layer never takes a tap: you tap the control under it. Screen readers skip layers, so do not put anything in one that a viewer must hear.
 
-One design can have 20 layers. A text is at most 80 characters, one drawing at most 8 KiB and all drawings together 12 KiB.
+One design can have 20 layers. A text is at most 80 characters, and all images of the layers together 32 KiB.
 
 On a card, the module editor shows **Moved parts and own layers** with a **Remove** button. The keys are described for [buttons](../modules/controls/button.md#parts-and-own-layers), [gauges](../modules/controls/gauge.md#parts-and-own-layers), and likewise for the other modules, and [sliders](../modules/controls/slider.md#parts-and-own-layers).
 
@@ -113,7 +113,7 @@ Right-click a part or a layer, in the preview or in the list, to get its actions
 | --- | --- |
 | A part | Hide or show, copy style, paste style, reset |
 | A layer | Hide or show, lock or unlock, copy style, paste style, reset, copy, duplicate, order, rename, delete |
-| Empty ground | Add text, icon or drawing, paste layer, all settings |
+| Empty ground | Add text, icon or image, paste layer, all settings |
 
 Every menu also has undo and redo, and each action is one step. An entry that cannot be used says why.
 
@@ -143,14 +143,14 @@ The preview shows the slider horizontal or vertical. With two handles, or a mini
 
 ### Use your own drawings
 
-The track, the fill and the handle can each be an SVG drawing.
+The track, the fill and the handle can each be an image from the Library.
 
--   **Upload SVG** takes a file. **From Images** takes a picture from your image library.
+-   **Choose image** opens the images saved in Magic Card Utils. Add your own SVG files there first, on the Images tab.
 -   **Use slider colour** fills the shape of the drawing with the slider's fill colour. Without it, the drawing keeps its own colours.
 -   **Fit** stretches the drawing over the track, or repeats it.
 -   **Width** and **Height** set the size of the handle.
 
-Text in an SVG has to be converted to paths first. All drawings of one slider together can be 32 KiB. See [Drawings](../modules/controls/slider.md#drawings) for how a card shows them.
+Text in an image has to be converted to paths first. All drawings of one slider together can be 32 KiB. See [Drawings](../modules/controls/slider.md#drawings) for how a card shows them.
 
 A saved slider can have a drawing that is no longer allowed. The studio then opens the slider without that drawing and shows a warning that names it. Saving removes the drawing from the slider. To keep it, close without saving. The warning goes away when you add another drawing in its place or save.
 

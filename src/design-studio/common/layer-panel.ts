@@ -4,12 +4,13 @@ import {
   LAYERS_SVG_MAX_BYTES, MAX_LAYERS, type OwnLayer,
 } from '../../contracts/parts';
 import { layerValues, type PartLeftOut } from '../../parts/values';
+import { drawingUrl } from '../../slider-look/drawings';
 import { cleanDrawing } from '../../svg-image/clean-drawing';
 import { loadSvgCss } from '../../svg-safety/css-loader';
 import { field, switchRow } from '../../ui-kit/templates/field';
 import { shownValue } from '../../ui-kit/templates/shown-value';
 import { t } from '../i18n';
-import { drawingError } from './drawing-error';
+import { drawingError, removedText } from './drawing-error';
 import { playFields, playOf } from './effects-fields';
 import { iconField, numberField } from './fields';
 import { layerKey } from './selection';
@@ -49,11 +50,12 @@ export const drawingFits = (layers: readonly OwnLayer[], l: OwnLayer): boolean =
 export const canCopy = (layers: readonly OwnLayer[], l: OwnLayer): boolean => canAdd(layers) && drawingFits(layers, l);
 
 /** A new layer on top, over the middle of the control. */
-export function newLayer(layers: readonly OwnLayer[], kind: LayerKind): OwnLayer {
+export function newLayer(layers: readonly OwnLayer[], kind: LayerKind, svg?: string): OwnLayer {
   const step = (layers.length % 5) * 3;
   const layer: OwnLayer = { id: newId(layers), kind, x: LAYER_BOX.x + step, y: LAYER_BOX.y + step, w: LAYER_BOX.w, h: LAYER_BOX.h };
   if (kind === 'text') layer.text = t('design-studio.parts.sample-text');
   else if (kind === 'icon') layer.icon = 'mdi:star';
+  else if (svg) layer.svg = svg;
   return layer;
 }
 
@@ -171,40 +173,51 @@ export interface LayerIo {
   refuse(text: string): void;
   /** Nothing gives the module a value: what it plays, it plays always. */
   still?(): boolean;
-  /** The bytes of the drawings of the other layers. */
-  otherSvgBytes(id: string): number;
+  /** Lets the reader choose an image of the library: its markup, or undefined when none was chosen. */
+  pickImage(): (() => Promise<string | undefined>) | undefined;
+  /** The bytes of the images of the other layers. */
+  otherSvgBytes(id?: string): number;
 }
 
 /** The settings of one layer. */
 export class LayerFields {
-  /** The latest drawing that was chosen: an older one that is read later is dropped. */
+  /** The latest image that was chosen: an older one that is read later is dropped. */
   private _turn?: object;
+  /** What was taken out of the image that was chosen last. */
+  private _removed: readonly string[] = [];
 
   constructor(private readonly _io: LayerIo) {}
 
   reset(): void {
     this._turn = undefined;
+    this._removed = [];
   }
 
-  private async _drawing(id: string, read: () => Promise<string>): Promise<void> {
+  /** Lets the reader choose an image for the layer, or for a new one, and hands it to `use` when it can be used. */
+  async choose(id: string | undefined, use: (svg: string) => void): Promise<void> {
+    const pick = this._io.pickImage();
+    if (!pick) return;
     const turn = (this._turn = {});
     const max = LAYER_SVG_MAX_BYTES / 1024;
+    const refuse = (text: string): void => {
+      if (this._turn === turn) this._io.refuse(text);
+    };
+    let problem = (): string => t('design-studio.drawing-field.could-not-open-images');
     try {
-      const markup = await read();
-      if (!markup.trim()) {
-        if (this._turn === turn) this._io.write(id, { svg: undefined });
-        return;
-      }
+      const markup = await pick();
+      if (markup === undefined) return;
+      problem = () => t('design-studio.drawing-field.could-not-read');
       const result = cleanDrawing(markup, await loadSvgCss());
-      if (this._turn !== turn || !this._io.layer(id)) return;
+      if (this._turn !== turn || (id !== undefined && !this._io.layer(id))) return;
       const tooLarge = t('design-studio.parts.drawing-too-large', { max });
-      if ('error' in result) return this._io.refuse(result.error === 'too_large' ? tooLarge : drawingError(result.error, max));
+      if ('error' in result) return refuse(result.error === 'too_large' ? tooLarge : drawingError(result.error, max));
       const bytes = new TextEncoder().encode(result.svg).length;
-      if (bytes > LAYER_SVG_MAX_BYTES) return this._io.refuse(tooLarge);
-      if (bytes + this._io.otherSvgBytes(id) > LAYERS_SVG_MAX_BYTES) return this._io.refuse(t('design-studio.parts.drawings-too-large', { max: LAYERS_SVG_MAX_BYTES / 1024 }));
-      this._io.write(id, { svg: result.svg });
+      if (bytes > LAYER_SVG_MAX_BYTES) return refuse(tooLarge);
+      if (bytes + this._io.otherSvgBytes(id) > LAYERS_SVG_MAX_BYTES) return refuse(t('design-studio.parts.drawings-too-large', { max: LAYERS_SVG_MAX_BYTES / 1024 }));
+      use(result.svg);
+      this._removed = result.removed;
     } catch {
-      if (this._turn === turn) this._io.refuse(t('design-studio.drawing-field.could-not-read'));
+      refuse(problem());
     }
   }
 
@@ -230,38 +243,15 @@ export class LayerFields {
       case 'icon':
         return iconField({ id: 'pp-icon', label: t('design-studio.parts.icon'), hass: this._io.hass(), value: l.icon, write: (icon) => void write({ icon }) });
       default:
-        return html`${field({
-          id: 'pp-svg',
-          label: t('design-studio.parts.drawing-code'),
-          help: t('design-studio.parts.drawing-code-help', { max: LAYER_SVG_MAX_BYTES / 1024 }),
-          control: html`<textarea
-              id="pp-svg"
-              class="input pp-code"
-              rows="4"
-              spellcheck="false"
-              dir="ltr"
-              aria-describedby="pp-svg-help"
-              .value=${shownValue(l.svg ?? '')}
-              @change=${(e: Event) => {
-                const { value } = e.target as HTMLTextAreaElement;
-                void this._drawing(l.id!, async () => value);
-              }}
-            ></textarea>
-            <label class="btn btn-secondary btn-sm pp-file">
-              ${t('design-studio.parts.drawing-file')}
-              <input
-                class="sr-only"
-                type="file"
-                accept=".svg,image/svg+xml"
-                @change=${(e: Event) => {
-                  const input = e.target as HTMLInputElement;
-                  const file = input.files?.[0];
-                  input.value = '';
-                  if (file) void this._drawing(l.id!, () => file.text());
-                }}
-              />
-            </label>`,
-        })}`;
+        return html`<div class="pp-image">
+          ${l.svg ? html`<img src=${drawingUrl(l.svg, false)} alt=${t('design-studio.parts.the-image')} />` : nothing}
+          ${this._io.pickImage()
+            ? html`<button type="button" class="btn btn-secondary btn-sm" id="pp-image" @click=${() => void this.choose(l.id, (svg) => write({ svg }))}>
+                ${l.svg ? t('design-studio.drawing-field.choose-another') : t('design-studio.drawing-field.choose-image')}
+              </button>`
+            : nothing}
+          ${this._removed.length ? html`<p class="help" role="status">${removedText(this._removed)}</p>` : nothing}
+        </div>`;
     }
   }
 

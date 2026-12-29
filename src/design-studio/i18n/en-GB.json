@@ -1050,14 +1050,24 @@
     "max": 24
   },
   "design-studio.drawing-field.bad-size": {
-    "text": "The width and height of the drawing must be between 1 and 4096 units.",
+    "text": "The width and height of the image must be between 1 and 4096 units.",
     "note": "Refusal of an SVG file whose viewBox is too small or too large.",
     "max": 110
   },
   "design-studio.drawing-field.bad-viewbox": {
-    "text": "This SVG has no size. Give it a viewBox, or a width and height, and try again.",
+    "text": "This image has no size. Give it a viewBox, or a width and height, and try again.",
     "note": "Refusal of an SVG file without a usable viewBox. viewBox is the name of an SVG attribute.",
     "max": 140
+  },
+  "design-studio.drawing-field.choose-another": {
+    "text": "Choose another image",
+    "note": "Button that opens the saved images, to replace the present one.",
+    "max": 35
+  },
+  "design-studio.drawing-field.choose-image": {
+    "text": "Choose image",
+    "note": "Button that opens the images saved in Magic Card Utils.",
+    "max": 30
   },
   "design-studio.drawing-field.could-not-open-images": {
     "text": "The saved images could not be opened.",
@@ -1065,12 +1075,12 @@
     "max": 80
   },
   "design-studio.drawing-field.could-not-read": {
-    "text": "The file could not be read.",
-    "note": "Error when the browser cannot read the chosen file.",
+    "text": "The image could not be read.",
+    "note": "Error when the chosen image cannot be read.",
     "max": 55
   },
   "design-studio.drawing-field.empty": {
-    "text": "There is nothing to draw in this SVG.",
+    "text": "There is nothing to draw in this image.",
     "note": "Refusal of an SVG file without any shape in it.",
     "max": 55
   },
@@ -1088,11 +1098,6 @@
     "text": "Fit",
     "note": "Label of the choice between Stretch and Repeat: how the drawing fills the track.",
     "max": 25
-  },
-  "design-studio.drawing-field.from-images": {
-    "text": "From Images",
-    "note": "Button that opens the list of images saved in Magic Card Utils. Images is the name of that list.",
-    "max": 30
   },
   "design-studio.drawing-field.handle": {
     "text": "Handle drawing",
@@ -1115,7 +1120,7 @@
     "max": 20
   },
   "design-studio.drawing-field.removed": {
-    "text": "Removed from the drawing: {list}",
+    "text": "Removed from the image: {list}",
     "note": "Shown after a file was cleaned. {list} names SVG elements and attributes, separated by commas.",
     "max": 50,
     "vars": {
@@ -1123,7 +1128,7 @@
     }
   },
   "design-studio.drawing-field.removed-and-more": {
-    "text": "Removed from the drawing: {list} and {more, plural, one {# more} other {# more}}",
+    "text": "Removed from the image: {list} and {more, plural, one {# more} other {# more}}",
     "note": "Shown after a file was cleaned, when the list is long. {list} names SVG elements and attributes; {more} counts the ones not named.",
     "max": 130,
     "vars": {
@@ -1135,11 +1140,6 @@
     "text": "Repeat",
     "note": "Choice under Fit: the drawing keeps its shape and is repeated along the track.",
     "max": 20
-  },
-  "design-studio.drawing-field.replace-svg": {
-    "text": "Replace SVG",
-    "note": "Button that opens the file window to choose another SVG file in place of the present drawing.",
-    "max": 25
   },
   "design-studio.drawing-field.size-of-max": {
     "text": "All drawings together: {size} of {max} KiB",
@@ -1156,7 +1156,7 @@
     "max": 20
   },
   "design-studio.drawing-field.text": {
-    "text": "This SVG contains text. Convert the text to paths and try again.",
+    "text": "This image has only text. Convert the text to paths and try again.",
     "note": "Refusal of an SVG file with text in it. Paths are the outlines a drawing program can turn text into.",
     "max": 100
   },
@@ -1171,15 +1171,15 @@
     "max": 65
   },
   "design-studio.drawing-field.too-large": {
-    "text": "This drawing is too large. All drawings of a slider together can be {max} KiB.",
-    "note": "Refusal of an SVG file. {max} is a number.",
+    "text": "This image is too large. All drawings of a slider together can be {max} KiB.",
+    "note": "Refusal of an image. {max} is a number.",
     "max": 130,
     "vars": {
       "max": "The largest size allowed, a number of KiB."
     }
   },
   "design-studio.drawing-field.too-large-together": {
-    "text": "With this drawing the slider would hold more than {max} KiB. Remove another drawing or choose a simpler one.",
+    "text": "With this image the slider would hold more than {max} KiB. Remove another drawing or choose a simpler image.",
     "note": "Refusal of an SVG file that is fine by itself but not together with the drawings already in the slider. {max} is a number.",
     "max": 170,
     "vars": {
@@ -1192,19 +1192,14 @@
     "max": 35
   },
   "design-studio.drawing-field.unsafe": {
-    "text": "This SVG contains code that could be unsafe, so it was not added.",
+    "text": "This image contains code that could be unsafe, so it was not added.",
     "note": "Refusal of an SVG file that could not be made safe.",
     "max": 100
   },
   "design-studio.drawing-field.unusable": {
-    "text": "This file is not an SVG that can be used.",
+    "text": "This image cannot be used here.",
     "note": "Refusal of a file that is no SVG or cannot be read as one.",
     "max": 60
-  },
-  "design-studio.drawing-field.upload-svg": {
-    "text": "Upload SVG",
-    "note": "Button that opens the file window to choose an SVG file from this device.",
-    "max": 25
   },
   "design-studio.drawing-field.use-slider-colour": {
     "text": "Use slider colour",
@@ -3139,14 +3134,14 @@
       "name": "The name of the part or layer."
     }
   },
-  "design-studio.parts.add-drawing": {
-    "text": "Add drawing",
-    "note": "Button that adds an own SVG layer.",
-    "max": 24
-  },
   "design-studio.parts.add-icon": {
     "text": "Add icon",
     "note": "Button that adds an own icon layer.",
+    "max": 24
+  },
+  "design-studio.parts.add-image": {
+    "text": "Add image",
+    "note": "Button that opens the images of the library and adds the chosen one as a layer.",
     "max": 24
   },
   "design-studio.parts.add-text": {
@@ -3272,26 +3267,8 @@
       "name": "The name of the part or layer."
     }
   },
-  "design-studio.parts.drawing-code": {
-    "text": "SVG code",
-    "note": "Label of the text box with the code of an own drawing.",
-    "max": 30
-  },
-  "design-studio.parts.drawing-code-help": {
-    "text": "Paste an SVG of at most {max} KiB. Scripts and links are removed.",
-    "note": "Help under the SVG code.",
-    "max": 100,
-    "vars": {
-      "max": "A number."
-    }
-  },
-  "design-studio.parts.drawing-file": {
-    "text": "From a file",
-    "note": "Button that reads an SVG file.",
-    "max": 24
-  },
   "design-studio.parts.drawing-too-large": {
-    "text": "This drawing is too large. One drawing can be {max} KiB.",
+    "text": "This image is too large for a layer. One image can be {max} KiB.",
     "note": "Refusal of an SVG. {max} is a number.",
     "max": 100,
     "vars": {
@@ -3299,7 +3276,7 @@
     }
   },
   "design-studio.parts.drawings-too-large": {
-    "text": "The drawings of the layers together can be {max} KiB.",
+    "text": "The images of the layers together can be {max} KiB.",
     "note": "Refusal of an SVG. {max} is a number.",
     "max": 100,
     "vars": {
@@ -3620,6 +3597,11 @@
     "note": "Label of the words of a text layer.",
     "max": 30
   },
+  "design-studio.parts.the-image": {
+    "text": "The image of this layer",
+    "note": "Description of the small picture in the settings of an image layer.",
+    "max": 45
+  },
   "design-studio.parts.try": {
     "text": "Try",
     "note": "Choice: the control in the preview works as on a dashboard.",
@@ -3726,8 +3708,8 @@
     "max": 30
   },
   "design-studio.selection.layer-svg": {
-    "text": "Drawing layer",
-    "note": "Name of an own drawing layer without a name of its own.",
+    "text": "Image layer",
+    "note": "Name of an image layer without a name of its own.",
     "max": 30
   },
   "design-studio.selection.layer-text": {

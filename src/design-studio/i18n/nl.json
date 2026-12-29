@@ -832,24 +832,32 @@
     "hash": "ca184496"
   },
   "design-studio.drawing-field.bad-size": {
-    "text": "De breedte en hoogte van de tekening moeten tussen 1 en 4096 eenheden liggen.",
-    "hash": "39a97db8"
+    "text": "De breedte en hoogte van de afbeelding moeten tussen 1 en 4096 eenheden liggen.",
+    "hash": "4699787b"
   },
   "design-studio.drawing-field.bad-viewbox": {
-    "text": "Deze SVG heeft geen afmetingen. Geef hem een viewBox, of een breedte en hoogte, en probeer het opnieuw.",
-    "hash": "120bdbab"
+    "text": "Deze afbeelding heeft geen afmetingen. Geef haar een viewBox, of een breedte en hoogte, en probeer het opnieuw.",
+    "hash": "67ebadad"
+  },
+  "design-studio.drawing-field.choose-another": {
+    "text": "Andere afbeelding kiezen",
+    "hash": "f0763ccb"
+  },
+  "design-studio.drawing-field.choose-image": {
+    "text": "Afbeelding kiezen",
+    "hash": "f7e6f67f"
   },
   "design-studio.drawing-field.could-not-open-images": {
     "text": "De opgeslagen afbeeldingen konden niet worden geopend.",
     "hash": "e6994ca8"
   },
   "design-studio.drawing-field.could-not-read": {
-    "text": "Het bestand kon niet worden gelezen.",
-    "hash": "f60f4735"
+    "text": "De afbeelding kon niet worden gelezen.",
+    "hash": "da2bff33"
   },
   "design-studio.drawing-field.empty": {
-    "text": "In deze SVG staat niets om te tekenen.",
-    "hash": "b1adfa6f"
+    "text": "In deze afbeelding staat niets om te tekenen.",
+    "hash": "532a2551"
   },
   "design-studio.drawing-field.fill": {
     "text": "Tekening voor de vulling",
@@ -862,10 +870,6 @@
   "design-studio.drawing-field.fit": {
     "text": "Passend maken",
     "hash": "9f872ed4"
-  },
-  "design-studio.drawing-field.from-images": {
-    "text": "Uit Afbeeldingen",
-    "hash": "8508cccd"
   },
   "design-studio.drawing-field.handle": {
     "text": "Tekening voor het handvat",
@@ -884,20 +888,16 @@
     "hash": "c3812fc4"
   },
   "design-studio.drawing-field.removed": {
-    "text": "Verwijderd uit de tekening: {list}",
-    "hash": "464542b6"
+    "text": "Verwijderd uit de afbeelding: {list}",
+    "hash": "bb9d3571"
   },
   "design-studio.drawing-field.removed-and-more": {
-    "text": "Verwijderd uit de tekening: {list} en nog {more, plural, one {# onderdeel} other {# onderdelen}}",
-    "hash": "80b4fd19"
+    "text": "Verwijderd uit de afbeelding: {list} en nog {more, plural, one {# onderdeel} other {# onderdelen}}",
+    "hash": "d8b64b23"
   },
   "design-studio.drawing-field.repeat": {
     "text": "Herhalen",
     "hash": "b6b7a006"
-  },
-  "design-studio.drawing-field.replace-svg": {
-    "text": "SVG vervangen",
-    "hash": "375a13e0"
   },
   "design-studio.drawing-field.size-of-max": {
     "text": "Alle tekeningen samen: {size} van {max} KiB",
@@ -908,8 +908,8 @@
     "hash": "a33fbcf8"
   },
   "design-studio.drawing-field.text": {
-    "text": "Deze SVG bevat tekst. Zet de tekst om in paden en probeer het opnieuw.",
-    "hash": "ae23f290"
+    "text": "Deze afbeelding bevat alleen tekst. Zet de tekst om in paden en probeer het opnieuw.",
+    "hash": "23a5b3de"
   },
   "design-studio.drawing-field.the-drawing": {
     "text": "De tekening zoals die nu is",
@@ -920,28 +920,24 @@
     "hash": "c8d3a0d0"
   },
   "design-studio.drawing-field.too-large": {
-    "text": "Deze tekening is te groot. Alle tekeningen van een schuifregelaar samen mogen {max} KiB zijn.",
-    "hash": "ba28af09"
+    "text": "Deze afbeelding is te groot. Alle tekeningen van een schuifregelaar samen mogen {max} KiB zijn.",
+    "hash": "841c9d24"
   },
   "design-studio.drawing-field.too-large-together": {
-    "text": "Met deze tekening zou de schuifregelaar meer dan {max} KiB bevatten. Verwijder een andere tekening of kies een eenvoudigere.",
-    "hash": "fcc22944"
+    "text": "Met deze afbeelding zou de schuifregelaar meer dan {max} KiB bevatten. Verwijder een andere tekening of kies een eenvoudigere afbeelding.",
+    "hash": "d0ae8092"
   },
   "design-studio.drawing-field.track": {
     "text": "Tekening voor de baan",
     "hash": "156328ab"
   },
   "design-studio.drawing-field.unsafe": {
-    "text": "Deze SVG bevat code die onveilig kan zijn en is daarom niet toegevoegd.",
-    "hash": "f86b2c23"
+    "text": "Deze afbeelding bevat code die onveilig kan zijn en is daarom niet toegevoegd.",
+    "hash": "c6d27a7c"
   },
   "design-studio.drawing-field.unusable": {
-    "text": "Dit bestand is geen bruikbare SVG.",
-    "hash": "f97bf5cd"
-  },
-  "design-studio.drawing-field.upload-svg": {
-    "text": "SVG uploaden",
-    "hash": "25be4dcf"
+    "text": "Deze afbeelding kan hier niet worden gebruikt.",
+    "hash": "930fac21"
   },
   "design-studio.drawing-field.use-slider-colour": {
     "text": "Kleur van de schuifregelaar gebruiken",
@@ -2423,13 +2419,13 @@
     "text": "{name} is hersteld",
     "hash": "81c25b1a"
   },
-  "design-studio.parts.add-drawing": {
-    "text": "Tekening toevoegen",
-    "hash": "05ea464a"
-  },
   "design-studio.parts.add-icon": {
     "text": "Pictogram toevoegen",
     "hash": "ac9dfbff"
+  },
+  "design-studio.parts.add-image": {
+    "text": "Afbeelding toevoegen",
+    "hash": "04136060"
   },
   "design-studio.parts.add-text": {
     "text": "Tekst toevoegen",
@@ -2515,25 +2511,13 @@
     "text": "{name} omlaag",
     "hash": "1e946888"
   },
-  "design-studio.parts.drawing-code": {
-    "text": "SVG-code",
-    "hash": "c9f6746a"
-  },
-  "design-studio.parts.drawing-code-help": {
-    "text": "Plak een SVG van hooguit {max} KiB. Scripts en links worden verwijderd.",
-    "hash": "3dc8a831"
-  },
-  "design-studio.parts.drawing-file": {
-    "text": "Uit een bestand",
-    "hash": "28c7d509"
-  },
   "design-studio.parts.drawing-too-large": {
-    "text": "Deze tekening is te groot. Eén tekening mag {max} KiB zijn.",
-    "hash": "8e782edf"
+    "text": "Deze afbeelding is te groot voor een laag. Eén afbeelding mag {max} KiB zijn.",
+    "hash": "5f29d62e"
   },
   "design-studio.parts.drawings-too-large": {
-    "text": "De tekeningen van de lagen mogen samen {max} KiB zijn.",
-    "hash": "1fc5450b"
+    "text": "De afbeeldingen van de lagen mogen samen {max} KiB zijn.",
+    "hash": "88c24055"
   },
   "design-studio.parts.duration": {
     "text": "Duur (seconden)",
@@ -2759,6 +2743,10 @@
     "text": "Tekst",
     "hash": "71988c4d"
   },
+  "design-studio.parts.the-image": {
+    "text": "De afbeelding van deze laag",
+    "hash": "38550102"
+  },
   "design-studio.parts.try": {
     "text": "Proberen",
     "hash": "85d6c071"
@@ -2832,8 +2820,8 @@
     "hash": "29a9b77e"
   },
   "design-studio.selection.layer-svg": {
-    "text": "Tekeninglaag",
-    "hash": "e623958b"
+    "text": "Afbeeldingslaag",
+    "hash": "3bcd5413"
   },
   "design-studio.selection.layer-text": {
     "text": "Tekstlaag",
