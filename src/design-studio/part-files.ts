@@ -18,5 +18,6 @@ export const bar = () => import(/* webpackChunkName: "design-bar" */ './bar/part
 export const graphs = () => import(/* webpackChunkName: "design-graphs" */ './graphs/part');
 export const clock = () => import(/* webpackChunkName: "design-clock" */ './clock/part');
 export const weather = () => import(/* webpackChunkName: "design-weather" */ './weather/part');
+export const light = () => import(/* webpackChunkName: "design-light" */ './light/part');
 export const forecast = () => import(/* webpackChunkName: "design-forecast" */ './forecast/part');
 export const separator = () => import(/* webpackChunkName: "design-separator" */ './separator/part');

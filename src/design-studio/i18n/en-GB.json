@@ -2172,6 +2172,371 @@
     "note": "Setting of the graph line or one of its choices.",
     "max": 34
   },
+  "design-studio.light.about-the-preview": {
+    "text": "A made-up light that supports every control.",
+    "note": "Text about a light in the Design studio.",
+    "max": 79
+  },
+  "design-studio.light.automatic": {
+    "text": "Brightness or state",
+    "note": "Text about a light in the Design studio.",
+    "max": 34
+  },
+  "design-studio.light.brightness-is-off": {
+    "text": "The brightness slider is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 52
+  },
+  "design-studio.light.circle": {
+    "text": "Circle",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.collapse-off": {
+    "text": "Hide controls while off",
+    "note": "Text about a light in the Design studio.",
+    "max": 41
+  },
+  "design-studio.light.colour-control": {
+    "text": "Colour control",
+    "note": "Text about a light in the Design studio.",
+    "max": 25
+  },
+  "design-studio.light.colour-is-off": {
+    "text": "The colour control is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 46
+  },
+  "design-studio.light.compact": {
+    "text": "Compact",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.compact-is-on": {
+    "text": "A compact light has no second text.",
+    "note": "Text about a light in the Design studio.",
+    "max": 63
+  },
+  "design-studio.light.controls": {
+    "text": "Controls",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.effect-is-off": {
+    "text": "The effect list is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 41
+  },
+  "design-studio.light.extras": {
+    "text": "Light extras",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.figures-are-off": {
+    "text": "The figures are hidden.",
+    "note": "Text about a light in the Design studio.",
+    "max": 41
+  },
+  "design-studio.light.first-text": {
+    "text": "First text",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.first-text-is-off": {
+    "text": "The first text is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 39
+  },
+  "design-studio.light.horizontal": {
+    "text": "Horizontal",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.hue": {
+    "text": "Hue slider",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.hue-saturation": {
+    "text": "Hue and saturation",
+    "note": "Text about a light in the Design studio.",
+    "max": 32
+  },
+  "design-studio.light.icon-shape": {
+    "text": "Shape behind the icon",
+    "note": "Text about a light in the Design studio.",
+    "max": 37
+  },
+  "design-studio.light.inline": {
+    "text": "Brightness beside the name",
+    "note": "Text about a light in the Design studio.",
+    "max": 46
+  },
+  "design-studio.light.layout": {
+    "text": "Layout",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.light-colour": {
+    "text": "Use the colour of the light",
+    "note": "Text about a light in the Design studio.",
+    "max": 48
+  },
+  "design-studio.light.name": {
+    "text": "Light",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.none": {
+    "text": "None",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.on": {
+    "text": "Light is on",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.picker": {
+    "text": "Colour picker",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.power": {
+    "text": "On/off button",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.preset-classic": {
+    "text": "Classic",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-classic-help": {
+    "text": "Name, state and sliders in rows.",
+    "note": "Text about a light in the Design studio.",
+    "max": 57
+  },
+  "design-studio.light.preset-glow": {
+    "text": "Glow",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-glow-help": {
+    "text": "A glowing icon and brightness bar.",
+    "note": "Text about a light in the Design studio.",
+    "max": 61
+  },
+  "design-studio.light.preset-minimal": {
+    "text": "Minimal",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-minimal-help": {
+    "text": "One line with a thin slider.",
+    "note": "Text about a light in the Design studio.",
+    "max": 50
+  },
+  "design-studio.light.preset-swatches": {
+    "text": "Colour swatches",
+    "note": "Name of a starting design of a light.",
+    "max": 27
+  },
+  "design-studio.light.preset-swatches-help": {
+    "text": "Buttons for fixed colours and a hue slider.",
+    "note": "Text about a light in the Design studio.",
+    "max": 77
+  },
+  "design-studio.light.preset-tabs": {
+    "text": "Tabs",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-tabs-help": {
+    "text": "All controls, one at a time.",
+    "note": "Text about a light in the Design studio.",
+    "max": 50
+  },
+  "design-studio.light.preset-tall": {
+    "text": "Tall slider",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-tall-help": {
+    "text": "A large brightness bar with an on/off button.",
+    "note": "Text about a light in the Design studio.",
+    "max": 81
+  },
+  "design-studio.light.preset-tile": {
+    "text": "Tile",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-tile-help": {
+    "text": "A round icon above a filled slider.",
+    "note": "Text about a light in the Design studio.",
+    "max": 63
+  },
+  "design-studio.light.preset-vertical": {
+    "text": "Vertical",
+    "note": "Name of a starting design of a light.",
+    "max": 24
+  },
+  "design-studio.light.preset-vertical-help": {
+    "text": "The icon above the name.",
+    "note": "Text about a light in the Design studio.",
+    "max": 43
+  },
+  "design-studio.light.remove-swatches": {
+    "text": "Remove the colour buttons",
+    "note": "Text about a light in the Design studio.",
+    "max": 45
+  },
+  "design-studio.light.rounded": {
+    "text": "Rounded square",
+    "note": "Text about a light in the Design studio.",
+    "max": 25
+  },
+  "design-studio.light.rows": {
+    "text": "In rows",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.sample-name": {
+    "text": "Living room lamp",
+    "note": "Text about a light in the Design studio.",
+    "max": 28
+  },
+  "design-studio.light.saturation": {
+    "text": "Saturation slider",
+    "note": "Text about a light in the Design studio.",
+    "max": 30
+  },
+  "design-studio.light.second-text": {
+    "text": "Second text",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.second-text-is-off": {
+    "text": "The second text is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 41
+  },
+  "design-studio.light.show-brightness": {
+    "text": "Brightness",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.show-colour": {
+    "text": "Colour",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.show-effect": {
+    "text": "Effects",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.show-figures": {
+    "text": "Show figures",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.show-icons": {
+    "text": "Show small icons",
+    "note": "Text about a light in the Design studio.",
+    "max": 28
+  },
+  "design-studio.light.show-temperature": {
+    "text": "Colour temperature",
+    "note": "Text about a light in the Design studio.",
+    "max": 32
+  },
+  "design-studio.light.slider-height": {
+    "text": "Slider height (px)",
+    "note": "Text about a light in the Design studio.",
+    "max": 32
+  },
+  "design-studio.light.slider-style": {
+    "text": "Slider style",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.square": {
+    "text": "Square",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.swatches": {
+    "text": "Colour buttons",
+    "note": "Text about a light in the Design studio.",
+    "max": 25
+  },
+  "design-studio.light.swatches-help": {
+    "text": "Up to 8 colours such as #ff8800 or kelvin numbers such as 2700.",
+    "note": "Text about a light in the Design studio.",
+    "max": 113
+  },
+  "design-studio.light.tabs": {
+    "text": "One at a time",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.temperature-is-off": {
+    "text": "The colour temperature slider is off.",
+    "note": "Text about a light in the Design studio.",
+    "max": 66
+  },
+  "design-studio.light.temperature-track": {
+    "text": "Warm to cool track",
+    "note": "Text about a light in the Design studio.",
+    "max": 32
+  },
+  "design-studio.light.text-brightness": {
+    "text": "Brightness",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.text-last-changed": {
+    "text": "Last changed",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.text-last-updated": {
+    "text": "Last updated",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.text-name": {
+    "text": "Name",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.text-state": {
+    "text": "State",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.thick": {
+    "text": "Filled bar",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.thin": {
+    "text": "With handle",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
+  "design-studio.light.vertical": {
+    "text": "Vertical (icon above)",
+    "note": "Text about a light in the Design studio.",
+    "max": 37
+  },
+  "design-studio.light.what-it-shows": {
+    "text": "What it shows",
+    "note": "Text about a light in the Design studio.",
+    "max": 24
+  },
   "design-studio.look.add-gradient": {
     "text": "Add gradient",
     "note": "Text of the settings of a part or layer in the design studio.",

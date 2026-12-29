@@ -1699,6 +1699,298 @@
     "text": "Highest of the scale",
     "hash": "e5dbbf69"
   },
+  "design-studio.light.about-the-preview": {
+    "text": "A made-up light that supports every control.",
+    "hash": "ddc6f59c"
+  },
+  "design-studio.light.automatic": {
+    "text": "Brightness or state",
+    "hash": "2e127af1"
+  },
+  "design-studio.light.brightness-is-off": {
+    "text": "The brightness slider is off.",
+    "hash": "131601c2"
+  },
+  "design-studio.light.circle": {
+    "text": "Circle",
+    "hash": "b93d3bce"
+  },
+  "design-studio.light.collapse-off": {
+    "text": "Hide controls while off",
+    "hash": "695d7e47"
+  },
+  "design-studio.light.colour-control": {
+    "text": "Color control",
+    "hash": "297dd0c9"
+  },
+  "design-studio.light.colour-is-off": {
+    "text": "The color control is off.",
+    "hash": "a9a65dc7"
+  },
+  "design-studio.light.compact": {
+    "text": "Compact",
+    "hash": "99452646"
+  },
+  "design-studio.light.compact-is-on": {
+    "text": "A compact light has no second text.",
+    "hash": "c1d811e0"
+  },
+  "design-studio.light.controls": {
+    "text": "Controls",
+    "hash": "799c2691"
+  },
+  "design-studio.light.effect-is-off": {
+    "text": "The effect list is off.",
+    "hash": "68065b74"
+  },
+  "design-studio.light.extras": {
+    "text": "Light extras",
+    "hash": "bd9cb246"
+  },
+  "design-studio.light.figures-are-off": {
+    "text": "The figures are hidden.",
+    "hash": "8e177ed7"
+  },
+  "design-studio.light.first-text": {
+    "text": "First text",
+    "hash": "c27df53d"
+  },
+  "design-studio.light.first-text-is-off": {
+    "text": "The first text is off.",
+    "hash": "370066cc"
+  },
+  "design-studio.light.horizontal": {
+    "text": "Horizontal",
+    "hash": "0abba441"
+  },
+  "design-studio.light.hue": {
+    "text": "Hue slider",
+    "hash": "9ce2f249"
+  },
+  "design-studio.light.hue-saturation": {
+    "text": "Hue and saturation",
+    "hash": "980a9c2c"
+  },
+  "design-studio.light.icon-shape": {
+    "text": "Shape behind the icon",
+    "hash": "f9c25482"
+  },
+  "design-studio.light.inline": {
+    "text": "Brightness beside the name",
+    "hash": "0d1138b2"
+  },
+  "design-studio.light.layout": {
+    "text": "Layout",
+    "hash": "a5119091"
+  },
+  "design-studio.light.light-colour": {
+    "text": "Use the color of the light",
+    "hash": "bbc77a5a"
+  },
+  "design-studio.light.name": {
+    "text": "Light",
+    "hash": "dbcd5e7b"
+  },
+  "design-studio.light.none": {
+    "text": "None",
+    "hash": "dc937b59"
+  },
+  "design-studio.light.on": {
+    "text": "Light is on",
+    "hash": "b102188f"
+  },
+  "design-studio.light.picker": {
+    "text": "Color picker",
+    "hash": "01f082d1"
+  },
+  "design-studio.light.power": {
+    "text": "On/off button",
+    "hash": "51b7d68b"
+  },
+  "design-studio.light.preset-classic": {
+    "text": "Classic",
+    "hash": "ae25d648"
+  },
+  "design-studio.light.preset-classic-help": {
+    "text": "Name, state and sliders in rows.",
+    "hash": "0f53ab17"
+  },
+  "design-studio.light.preset-glow": {
+    "text": "Glow",
+    "hash": "f534ed97"
+  },
+  "design-studio.light.preset-glow-help": {
+    "text": "A glowing icon and brightness bar.",
+    "hash": "eb6bb220"
+  },
+  "design-studio.light.preset-minimal": {
+    "text": "Minimal",
+    "hash": "057b5de4"
+  },
+  "design-studio.light.preset-minimal-help": {
+    "text": "One line with a thin slider.",
+    "hash": "10800565"
+  },
+  "design-studio.light.preset-swatches": {
+    "text": "Color swatches",
+    "hash": "77f9bf73"
+  },
+  "design-studio.light.preset-swatches-help": {
+    "text": "Buttons for fixed colors and a hue slider.",
+    "hash": "2d3e637b"
+  },
+  "design-studio.light.preset-tabs": {
+    "text": "Tabs",
+    "hash": "8e5ea509"
+  },
+  "design-studio.light.preset-tabs-help": {
+    "text": "All controls, one at a time.",
+    "hash": "0de6e876"
+  },
+  "design-studio.light.preset-tall": {
+    "text": "Tall slider",
+    "hash": "203a0c70"
+  },
+  "design-studio.light.preset-tall-help": {
+    "text": "A large brightness bar with an on/off button.",
+    "hash": "6b2bdf3c"
+  },
+  "design-studio.light.preset-tile": {
+    "text": "Tile",
+    "hash": "6ea3c194"
+  },
+  "design-studio.light.preset-tile-help": {
+    "text": "A round icon above a filled slider.",
+    "hash": "f9facdea"
+  },
+  "design-studio.light.preset-vertical": {
+    "text": "Vertical",
+    "hash": "727cd3a6"
+  },
+  "design-studio.light.preset-vertical-help": {
+    "text": "The icon above the name.",
+    "hash": "41d904e1"
+  },
+  "design-studio.light.remove-swatches": {
+    "text": "Remove the color buttons",
+    "hash": "8fcd1559"
+  },
+  "design-studio.light.rounded": {
+    "text": "Rounded square",
+    "hash": "f20f11a5"
+  },
+  "design-studio.light.rows": {
+    "text": "In rows",
+    "hash": "3873b3b0"
+  },
+  "design-studio.light.sample-name": {
+    "text": "Living room lamp",
+    "hash": "eca54c7b"
+  },
+  "design-studio.light.saturation": {
+    "text": "Saturation slider",
+    "hash": "a9437629"
+  },
+  "design-studio.light.second-text": {
+    "text": "Second text",
+    "hash": "9a096cf3"
+  },
+  "design-studio.light.second-text-is-off": {
+    "text": "The second text is off.",
+    "hash": "0256b5f3"
+  },
+  "design-studio.light.show-brightness": {
+    "text": "Brightness",
+    "hash": "ec811d30"
+  },
+  "design-studio.light.show-colour": {
+    "text": "Color",
+    "hash": "3a9dfa58"
+  },
+  "design-studio.light.show-effect": {
+    "text": "Effects",
+    "hash": "358511c8"
+  },
+  "design-studio.light.show-figures": {
+    "text": "Show figures",
+    "hash": "7848fa8b"
+  },
+  "design-studio.light.show-icons": {
+    "text": "Show small icons",
+    "hash": "fb8dac19"
+  },
+  "design-studio.light.show-temperature": {
+    "text": "Color temperature",
+    "hash": "e51766dd"
+  },
+  "design-studio.light.slider-height": {
+    "text": "Slider height (px)",
+    "hash": "74f48f28"
+  },
+  "design-studio.light.slider-style": {
+    "text": "Slider style",
+    "hash": "563c49c4"
+  },
+  "design-studio.light.square": {
+    "text": "Square",
+    "hash": "c11092bc"
+  },
+  "design-studio.light.swatches": {
+    "text": "Color buttons",
+    "hash": "6caa9aea"
+  },
+  "design-studio.light.swatches-help": {
+    "text": "Up to 8 colors such as #ff8800 or kelvin numbers such as 2700.",
+    "hash": "c83cb1e3"
+  },
+  "design-studio.light.tabs": {
+    "text": "One at a time",
+    "hash": "56e4b18b"
+  },
+  "design-studio.light.temperature-is-off": {
+    "text": "The color temperature slider is off.",
+    "hash": "862ea29e"
+  },
+  "design-studio.light.temperature-track": {
+    "text": "Warm to cool track",
+    "hash": "0b5c5c93"
+  },
+  "design-studio.light.text-brightness": {
+    "text": "Brightness",
+    "hash": "ec811d30"
+  },
+  "design-studio.light.text-last-changed": {
+    "text": "Last changed",
+    "hash": "d8c5670a"
+  },
+  "design-studio.light.text-last-updated": {
+    "text": "Last updated",
+    "hash": "382ac5f3"
+  },
+  "design-studio.light.text-name": {
+    "text": "Name",
+    "hash": "dcd1d522"
+  },
+  "design-studio.light.text-state": {
+    "text": "State",
+    "hash": "a3b50c47"
+  },
+  "design-studio.light.thick": {
+    "text": "Filled bar",
+    "hash": "a4155835"
+  },
+  "design-studio.light.thin": {
+    "text": "With handle",
+    "hash": "361ff67c"
+  },
+  "design-studio.light.vertical": {
+    "text": "Vertical (icon above)",
+    "hash": "1ae65216"
+  },
+  "design-studio.light.what-it-shows": {
+    "text": "What it shows",
+    "hash": "8e7ddf93"
+  },
   "design-studio.look.add-gradient": {
     "text": "Add gradient",
     "hash": "412fcadc"

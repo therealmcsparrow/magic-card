@@ -313,6 +313,9 @@ icon-library	icon-library.library.centre	Center
 icon-library	icon-library.library.centre-bulb	Center bulb
 icon-library	icon-library.library.led-strip-colour-chase	LED strip color chase
 controls	controls.light-view.name-colour	{name} color
+light-look	light-look.view.colour	Color
+light-look	light-look.view.name-colour	{name} color
+light-look	light-look.view.name-temperature	{name} color temperature
 image-tools	image-tools.mc-image-picker.thumbnails-show-the-saved-colours-on-the	Thumbnails show the saved colors. On the card the live parts change with their devices.
 image-tools	image-tools.mc-library-image-field.accent-colour	Accent color
 image-tools	image-tools.mc-library-image-field.colours	Colors
@@ -371,6 +374,18 @@ design-studio	design-studio.gauge.value-in-range-colour	Value in range color
 design-studio	design-studio.graphs.colour-ranges	Color ranges
 design-studio	design-studio.graphs.fill-colour	Fill color
 design-studio	design-studio.graphs.line-colour	Line color
+design-studio	design-studio.light.colour-control	Color control
+design-studio	design-studio.light.colour-is-off	The color control is off.
+design-studio	design-studio.light.light-colour	Use the color of the light
+design-studio	design-studio.light.picker	Color picker
+design-studio	design-studio.light.preset-swatches	Color swatches
+design-studio	design-studio.light.preset-swatches-help	Buttons for fixed colors and a hue slider.
+design-studio	design-studio.light.remove-swatches	Remove the color buttons
+design-studio	design-studio.light.show-colour	Color
+design-studio	design-studio.light.show-temperature	Color temperature
+design-studio	design-studio.light.swatches	Color buttons
+design-studio	design-studio.light.swatches-help	Up to 8 colors such as #ff8800 or kelvin numbers such as 2700.
+design-studio	design-studio.light.temperature-is-off	The color temperature slider is off.
 design-studio	design-studio.look.add-stop	Add color
 design-studio	design-studio.look.delete-stop	Delete color {n}
 design-studio	design-studio.look.group-colour	Color

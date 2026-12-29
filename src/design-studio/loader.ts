@@ -16,6 +16,7 @@ const REAL: Files = {
   graphs: async (get) => get((await shared(get)).graphs),
   clock: async (get) => get((await shared(get)).clock),
   weather: async (get) => get((await shared(get)).weather),
+  light: async (get) => get((await shared(get)).light),
   forecast: async (get) => get((await shared(get)).forecast),
   separator: async (get) => get((await shared(get)).separator),
 };

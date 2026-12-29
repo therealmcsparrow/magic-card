@@ -28,7 +28,7 @@ export function definePreview(tag: string, type: PartsModule): void {
   );
 }
 
-type LookModule = 'clock' | 'weather' | 'forecast' | 'bar' | 'graphs' | 'separator';
+type LookModule = 'clock' | 'weather' | 'forecast' | 'bar' | 'graphs' | 'separator' | 'light';
 
 export abstract class LookPart implements StudioPart {
   readonly empty: DesignConfig;
