@@ -74,7 +74,8 @@ export const partsStyles = css`
     --mca-clouds-drift-c: var(--p);
     --mca-water-ripple-c: var(--p);
   }
-  .mc-button-inner > .mc-parts-fx > .mc-parts-bg {
+  :is(.mc-button-inner, .mc-clock, .mc-weather, .mc-forecast) > .mc-parts-fx > .mc-parts-bg,
+  .mc-parts-bg[data-mc-area] > .mc-parts-bg {
     --p: currentColor;
     /* clouds are large and solid: the label has to stay readable in front of them */
     --mca-clouds-drift-c: color-mix(in srgb, currentColor 40%, transparent);
@@ -93,7 +94,7 @@ export const partsStyles = css`
     border-radius: inherit;
     pointer-events: none;
   }
-  .mc-button-inner > .mc-parts-fx {
+  :is(.mc-button-inner, .mc-clock, .mc-weather, .mc-forecast) > .mc-parts-fx {
     z-index: -1;
   }
   @media (prefers-reduced-motion: no-preference) {
