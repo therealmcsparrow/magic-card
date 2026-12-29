@@ -6,6 +6,6 @@ export const hasParts = (c: object | undefined): boolean => !!c && !!((c as { pa
 
 /** True for a module that needs the parts chunk (the extra settings of a bar, button or separator are drawn there too). An object without a type, such as the rig of an animated icon, has parts of another kind. */
 export const wantsParts = (c: object | undefined): boolean => {
-  const m = c as { type?: unknown; bar_options?: unknown; button_options?: unknown; line_shape?: unknown } | undefined;
-  return !!m?.type && (hasParts(c) || !!(m.bar_options || m.button_options || m.line_shape));
+  const m = c as { type?: unknown; parts?: unknown; layers?: unknown; bar_options?: unknown; button_options?: unknown; line_shape?: unknown } | undefined;
+  return !!(m?.type && (m.parts || m.layers || m.bar_options || m.button_options || m.line_shape));
 };

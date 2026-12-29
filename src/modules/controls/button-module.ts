@@ -63,11 +63,11 @@ class ButtonModule extends BaseMagicModule {
           type="button"
           tabindex="-1"
           class="mc-button-inner mc-button-inner--${c.button_style || 'default'} ${isIconOnly ? 'mc-button-inner--icon-only' : ''}"
-          data-press=${more?.press ?? nothing}
+          data-press=${more?.press || nothing}
           title=${isIconOnly || truncates(c.design) ? displayString(raw, c.entity) : nothing}
         >
           ${iconColor && iconEl !== nothing ? html`<span class="mc-button-icon" style="color: ${iconColor}">${iconEl}</span>` : iconEl}
-          ${!isIconOnly ? html`<span data-mc-part="name">${displayText(raw, c.entity)}${more?.line ?? nothing}</span>` : nothing}
+          ${!isIconOnly ? html`<span data-mc-part="name">${displayText(raw, c.entity)}${more?.line}</span>` : nothing}
           ${state
             ? html`<span class="mc-button-state" data-mc-part="state">${state}</span>`
             : nothing}

@@ -64,8 +64,7 @@ class BarModule extends BaseMagicModule {
     const value = c.show_value !== false
       ? html`<span class="mc-bar-value" data-mc-part="state">${valueText}</span>`
       : nothing;
-    const cls = `mc-module mc-bar ${isVertical ? 'mc-bar-vertical' : 'mc-bar-horizontal'}${unavailable ? ' mc-bar--unavailable' : ''}`;
-    const fill = isVertical ? `height: ${percentage}%` : `width: ${percentage}%`;
+    const cls = `mc-module mc-bar mc-bar-${isVertical ? 'vertical' : 'horizontal'}${unavailable ? ' mc-bar--unavailable' : ''}`;
     const track = isVertical ? `width: ${barHeight}; height: 100%` : `height: ${barHeight}`;
 
     return html`
@@ -79,7 +78,7 @@ class BarModule extends BaseMagicModule {
       >
         ${isVertical ? value : nothing}
         <div class="mc-bar-track" data-mc-part="background" style="${track}; background: ${barBg};">
-          <div class="mc-bar-fill" style="${fill}; background: ${barColor};"></div>
+          <div class="mc-bar-fill" style="${isVertical ? 'height' : 'width'}: ${percentage}%; background: ${barColor};"></div>
         </div>
         ${isVertical ? nothing : value}
       </div>
