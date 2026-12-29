@@ -31,6 +31,20 @@ export const weatherPresets = (): PartPreset[] => [
     values: { show_condition: false, parts: { icon: { font_size: 72 }, temperature: { font_size: 52, font_weight: 200 } } },
   },
   {
+    id: 'column',
+    label: t('design-studio.weather.preset-column'),
+    description: t('design-studio.weather.preset-column-help'),
+    preview: '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="28" cy="16" r="10" fill="#ffb300"/><rect x="17" y="31" width="22" height="10" rx="2" fill="currentColor"/><rect x="12" y="46" width="32" height="5" rx="2" fill="currentColor" fill-opacity=".5"/></svg>',
+    values: { weather_layout: 'column', parts: { icon: { font_size: 64 }, temperature: { font_size: 34 } } },
+  },
+  {
+    id: 'week',
+    label: t('design-studio.weather.preset-week'),
+    description: t('design-studio.weather.preset-week-help'),
+    preview: '<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="16" cy="17" r="8" fill="#ffb300"/><rect x="30" y="12" width="20" height="10" rx="2" fill="currentColor"/><rect x="4" y="33" width="4" height="4" rx="1" fill="currentColor"/><circle cx="6" cy="43" r="2.5" fill="#ffb300"/><rect x="11" y="33" width="4" height="4" rx="1" fill="currentColor"/><circle cx="13" cy="43" r="2.5" fill="#ffb300"/><rect x="18" y="33" width="4" height="4" rx="1" fill="currentColor"/><circle cx="20" cy="43" r="2.5" fill="#ffb300"/><rect x="25" y="33" width="4" height="4" rx="1" fill="currentColor"/><circle cx="27" cy="43" r="2.5" fill="#ffb300"/><rect x="32" y="33" width="4" height="4" rx="1" fill="currentColor"/><circle cx="34" cy="43" r="2.5" fill="#ffb300"/><rect x="39" y="33" width="4" height="4" rx="1" fill="currentColor"/><circle cx="41" cy="43" r="2.5" fill="#ffb300"/><rect x="46" y="33" width="4" height="4" rx="1" fill="currentColor"/><circle cx="48" cy="43" r="2.5" fill="#ffb300"/></svg>',
+    values: { show_forecast: true, forecast_days: 7, day_names: 'narrow', item_gap: 2 },
+  },
+  {
     id: 'blue',
     label: t('design-studio.weather.preset-blue'),
     description: t('design-studio.weather.preset-blue-help'),

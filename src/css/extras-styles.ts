@@ -20,6 +20,11 @@ export const extrasViewStyles = css`
     gap: var(--mc-gap-md);
   }
 
+  .mc-weather-now.mc-weather-now--column {
+    flex-direction: column;
+    text-align: center;
+  }
+
   .mc-weather-temp {
     font-size: 2rem;
     font-weight: 600;

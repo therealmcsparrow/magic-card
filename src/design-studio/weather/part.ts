@@ -52,6 +52,9 @@ class WeatherPart extends LookPart {
       show_condition: t('design-studio.weather.show-condition'),
       show_forecast: t('design-studio.weather.show-forecast'),
       forecast_days: t('design-studio.weather.days'),
+      weather_layout: t('design-studio.weather.layout'),
+      item_gap: t('design-studio.weather.item-gap'),
+      day_names: t('design-studio.weather.day-names'),
     };
   }
 
@@ -60,8 +63,18 @@ class WeatherPart extends LookPart {
       ${this.toggle('show_temperature', t('design-studio.weather.show-temperature'), true)}
       ${this.toggle('show_condition', t('design-studio.weather.show-condition'), true)}
       ${this.toggle('show_forecast', t('design-studio.weather.show-forecast'), false)}
+      ${this.choice('weather_layout', t('design-studio.weather.layout'), 'row', [
+        ['row', t('design-studio.weather.row')],
+        ['column', t('design-studio.weather.column')],
+      ])}
       ${this.config.show_forecast
-        ? numberField({ id: 'dm-forecast_days', label: t('design-studio.weather.days'), min: 1, max: 14, standard: 5, value: this.config.forecast_days as number | undefined, write: (v) => this.host.change({ forecast_days: v }) })
+        ? html`${numberField({ id: 'dm-forecast_days', label: t('design-studio.weather.days'), min: 1, max: 14, standard: 5, value: this.config.forecast_days as number | undefined, write: (v) => this.host.change({ forecast_days: v }) })}
+            ${numberField({ id: 'dm-item_gap', label: t('design-studio.weather.item-gap'), min: 0, max: 40, value: this.config.item_gap as number | undefined, write: (v) => this.host.change({ item_gap: v }) })}
+            ${this.choice('day_names', t('design-studio.weather.day-names'), 'short', [
+              ['narrow', t('design-studio.weather.narrow')],
+              ['short', t('design-studio.weather.short')],
+              ['long', t('design-studio.weather.long')],
+            ])}`
         : ''}`;
   }
 

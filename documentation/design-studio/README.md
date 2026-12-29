@@ -169,6 +169,8 @@ The preview shows the time of your own device and keeps ticking. 12 or 24 hours 
 
 A forecast design can list the days side by side or under each other, set the space between them and the length of the day names, and add a temperature bar from low to high.
 
+A weather design can put the temperature and condition under the icon, and set the space and day names of its forecast.
+
 The weather in the preview is made up. Choose the condition and day or night, and for a forecast also daily or hourly, to see how your design holds up. The weather entity, and daily or hourly on a forecast card, are set on the card.
 
 ## Separators

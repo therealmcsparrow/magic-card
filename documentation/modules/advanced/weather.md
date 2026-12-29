@@ -21,6 +21,9 @@ The current weather of a weather entity: a condition icon, the temperature and t
 | Icon effects | `icon_fx`, `svg` | | none | Only with Animated icons off. See [Icon effects](../../icon-effects/README.md). |
 | Show forecast | `show_forecast` | boolean | `false` | A daily forecast under the current weather. |
 | Forecast days | `forecast_days` | 1 to 14 | `5` | Number of forecast days. Only in the editor while Show forecast is on. |
+| Layout | `weather_layout` | `row`, `column` | `row` | Temperature and condition beside the icon, or under it. |
+| Space between days (px) | `item_gap` | 0 to 40 | theme spacing | Space between the days of the forecast. |
+| Day names | `day_names` | `narrow`, `short`, `long` | `short` | One letter, short or full weekday name in the forecast. |
 
 Animated icons are on unless `animated_icons` is `false`. That includes older cards that do not have the key.
 
