@@ -9694,6 +9694,48 @@
     "x-max-length": 5,
     "x-source-hash": "dea79332"
   },
+  "card-editor.bar-editor.range-gradient": "Gradient",
+  "@card-editor.bar-editor.range-gradient": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "2523561c"
+  },
+  "card-editor.bar-editor.range-segments": "Segments",
+  "@card-editor.bar-editor.range-segments": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.range-solid": "One colour",
+  "@card-editor.bar-editor.range-solid": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "95230b16"
+  },
+  "card-editor.bar-editor.range-style": "Colour ranges look",
+  "@card-editor.bar-editor.range-style": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "1bfb09e5"
+  },
+  "card-editor.bar-editor.segment-gap": "Gap between segments (px)",
+  "@card-editor.bar-editor.segment-gap": {
+    "description": "Label in the settings of a bar. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "63679077"
+  },
+  "card-editor.bar-editor.segments": "Segments",
+  "@card-editor.bar-editor.segments": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.show-limits": "Show minimum and maximum",
+  "@card-editor.bar-editor.show-limits": {
+    "description": "Label in the settings of a bar. Max 44 characters.",
+    "x-max-length": 44,
+    "x-source-hash": "0280f438"
+  },
   "card-editor.bar-editor.show-value": "Show value",
   "@card-editor.bar-editor.show-value": {
     "description": "Toggle that shows the number next to the bar. Max 20 characters.",
@@ -9706,11 +9748,53 @@
     "x-max-length": 185,
     "x-source-hash": "d6afd750"
   },
+  "card-editor.bar-editor.ticks": "Scale marks",
+  "@card-editor.bar-editor.ticks": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "6888f11d"
+  },
+  "card-editor.bar-editor.value-above": "Above",
+  "@card-editor.bar-editor.value-above": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "80792346"
+  },
+  "card-editor.bar-editor.value-end": "At the end",
+  "@card-editor.bar-editor.value-end": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "54b962b8"
+  },
+  "card-editor.bar-editor.value-hidden": "Hidden",
+  "@card-editor.bar-editor.value-hidden": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "7e6fefff"
+  },
+  "card-editor.bar-editor.value-inside": "Inside the bar",
+  "@card-editor.bar-editor.value-inside": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "21683b0b"
+  },
+  "card-editor.bar-editor.value-position": "Value position",
+  "@card-editor.bar-editor.value-position": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "4570f6fc"
+  },
   "card-editor.bar-editor.vertical": "Vertical",
   "@card-editor.bar-editor.vertical": {
     "description": "Direction option: the bar fills from bottom to top. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "727cd3a6"
+  },
+  "card-editor.bar-editor.zero-line": "Zero line: fill starts at",
+  "@card-editor.bar-editor.zero-line": {
+    "description": "Label in the settings of a bar. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "d49d0116"
   },
   "card-editor.base-editor.no-settings-for-this-module": "No settings for this module.",
   "@card-editor.base-editor.no-settings-for-this-module": {
@@ -9867,6 +9951,66 @@
     "description": "Button style option: a border with no fill. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "eabbf3ab"
+  },
+  "card-editor.button-editor.press": "Press effect",
+  "@card-editor.button-editor.press": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "0e6a9765"
+  },
+  "card-editor.button-editor.press-glow": "Glow",
+  "@card-editor.button-editor.press-glow": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "f534ed97"
+  },
+  "card-editor.button-editor.press-none": "None",
+  "@card-editor.button-editor.press-none": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "dc937b59"
+  },
+  "card-editor.button-editor.press-shrink": "Shrink",
+  "@card-editor.button-editor.press-shrink": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "33435b97"
+  },
+  "card-editor.button-editor.press-sink": "Sink",
+  "@card-editor.button-editor.press-sink": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "35d86691"
+  },
+  "card-editor.button-editor.second-attribute": "Attribute on the second line",
+  "@card-editor.button-editor.second-attribute": {
+    "description": "Label or help text of a button setting. Max 51 characters.",
+    "x-max-length": 51,
+    "x-source-hash": "7acff465"
+  },
+  "card-editor.button-editor.second-entity": "Entity of the second line",
+  "@card-editor.button-editor.second-entity": {
+    "description": "Label or help text of a button setting. Max 45 characters.",
+    "x-max-length": 45,
+    "x-source-hash": "ca970689"
+  },
+  "card-editor.button-editor.second-line": "Second line",
+  "@card-editor.button-editor.second-line": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "c8b588f7"
+  },
+  "card-editor.button-editor.second-line-help": "A smaller line under the label.",
+  "@card-editor.button-editor.second-line-help": {
+    "description": "Label or help text of a button setting. Max 56 characters.",
+    "x-max-length": 56,
+    "x-source-hash": "bfd4e22f"
+  },
+  "card-editor.button-editor.second-text": "Text of the second line",
+  "@card-editor.button-editor.second-text": {
+    "description": "Label or help text of a button setting. Max 42 characters.",
+    "x-max-length": 42,
+    "x-source-hash": "a5161ceb"
   },
   "card-editor.button-editor.show-state": "Show state",
   "@card-editor.button-editor.show-state": {
@@ -11146,11 +11290,41 @@
     "x-max-length": 15,
     "x-source-hash": "0a56a0dd"
   },
+  "card-editor.clock-editor.above": "Above the time",
+  "@card-editor.clock-editor.above": {
+    "description": "Date place option. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "7c772905"
+  },
+  "card-editor.clock-editor.analogue": "Analogue",
+  "@card-editor.clock-editor.analogue": {
+    "description": "Clock face option showing a dial with hands. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "8723a856"
+  },
+  "card-editor.clock-editor.automatic": "Automatic",
+  "@card-editor.clock-editor.automatic": {
+    "description": "Option that follows the usual way of the time format. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "d461a493"
+  },
   "card-editor.clock-editor.automatic-format-from-your-profile": "Automatic ({format}, from your profile)",
   "@card-editor.clock-editor.automatic-format-from-your-profile": {
     "description": "Option for the clock's hour format. {format} is the format taken from the user's Home Assistant profile, for example 24-hour. {format}: The value that replaces format in the text. Max 65 characters.",
     "x-max-length": 65,
     "x-source-hash": "600a8008"
+  },
+  "card-editor.clock-editor.below": "Below the time",
+  "@card-editor.clock-editor.below": {
+    "description": "Date place option. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "d7448c81"
+  },
+  "card-editor.clock-editor.clock-face": "Clock face",
+  "@card-editor.clock-editor.clock-face": {
+    "description": "Dropdown choosing a digital time or a dial with hands. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "575d66a4"
   },
   "card-editor.clock-editor.custom-pattern": "Custom pattern",
   "@card-editor.clock-editor.custom-pattern": {
@@ -11170,11 +11344,41 @@
     "x-max-length": 20,
     "x-source-hash": "5067473c"
   },
+  "card-editor.clock-editor.date-place": "Place of the date",
+  "@card-editor.clock-editor.date-place": {
+    "description": "Dropdown choosing where the date is shown next to the time. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "70b4f762"
+  },
+  "card-editor.clock-editor.digital": "Digital",
+  "@card-editor.clock-editor.digital": {
+    "description": "Clock face option showing the time in figures. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "42be1f53"
+  },
+  "card-editor.clock-editor.end": "After the time",
+  "@card-editor.clock-editor.end": {
+    "description": "Date place option: on the side where reading ends. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "c997cbc1"
+  },
+  "card-editor.clock-editor.hours": "Every hour",
+  "@card-editor.clock-editor.hours": {
+    "description": "Option showing a mark or number at every hour. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "a4bac465"
+  },
   "card-editor.clock-editor.iso-example": "ISO ({example})",
   "@card-editor.clock-editor.iso-example": {
     "description": "Date format option. {example} is a sample date in this format, for example 2026-10-28. ISO is the international standard date format. {example}: The value that replaces example in the text. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "95d21a5b"
+  },
+  "card-editor.clock-editor.leading-zero": "Leading zero on the hour",
+  "@card-editor.clock-editor.leading-zero": {
+    "description": "Dropdown choosing whether 9 o'clock is written as 09. Max 32 characters.",
+    "x-max-length": 32,
+    "x-source-hash": "52fd6fc2"
   },
   "card-editor.clock-editor.long-example": "Long ({example})",
   "@card-editor.clock-editor.long-example": {
@@ -11182,17 +11386,59 @@
     "x-max-length": 30,
     "x-source-hash": "b695f8cd"
   },
+  "card-editor.clock-editor.marks": "Marks on the dial",
+  "@card-editor.clock-editor.marks": {
+    "description": "Dropdown choosing the tick marks around an analogue clock. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "ba0071cd"
+  },
   "card-editor.clock-editor.medium-example": "Medium ({example})",
   "@card-editor.clock-editor.medium-example": {
     "description": "Date format option (medium length, between Long and Short). {example} is a sample date written in this format. {example}: The value that replaces example in the text. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "3487f256"
   },
+  "card-editor.clock-editor.minutes": "Every minute",
+  "@card-editor.clock-editor.minutes": {
+    "description": "Option showing a mark at every minute. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "3c14fb8a"
+  },
+  "card-editor.clock-editor.no": "No",
+  "@card-editor.clock-editor.no": {
+    "description": "Option that writes the hour without a zero in front. Max 8 characters.",
+    "x-max-length": 8,
+    "x-source-hash": "1ea442a1"
+  },
+  "card-editor.clock-editor.none": "None",
+  "@card-editor.clock-editor.none": {
+    "description": "Option that leaves the marks or numbers off the dial. Max 12 characters.",
+    "x-max-length": 12,
+    "x-source-hash": "dc937b59"
+  },
+  "card-editor.clock-editor.numerals": "Numbers on the dial",
+  "@card-editor.clock-editor.numerals": {
+    "description": "Dropdown choosing the numbers around an analogue clock. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "5b4fb66b"
+  },
   "card-editor.clock-editor.numeric-example": "Numeric ({example})",
   "@card-editor.clock-editor.numeric-example": {
     "description": "Date format option (digits only). {example} is a sample date written in this format. {example}: The value that replaces example in the text. Max 35 characters.",
     "x-max-length": 35,
     "x-source-hash": "244084a4"
+  },
+  "card-editor.clock-editor.quarters": "Quarters",
+  "@card-editor.clock-editor.quarters": {
+    "description": "Option showing marks or numbers at 12, 3, 6 and 9 only. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "43aea86d"
+  },
+  "card-editor.clock-editor.second-hand": "Second hand",
+  "@card-editor.clock-editor.second-hand": {
+    "description": "Dropdown choosing how the second hand moves. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "458b3e46"
   },
   "card-editor.clock-editor.short-example": "Short ({example})",
   "@card-editor.clock-editor.short-example": {
@@ -11212,11 +11458,35 @@
     "x-max-length": 20,
     "x-source-hash": "f516b99a"
   },
+  "card-editor.clock-editor.smooth": "Sweeps smoothly",
+  "@card-editor.clock-editor.smooth": {
+    "description": "Second hand option: it moves without steps. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "077dc6f7"
+  },
+  "card-editor.clock-editor.start": "Before the time",
+  "@card-editor.clock-editor.start": {
+    "description": "Date place option: on the side where reading starts. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "9e35e4d4"
+  },
+  "card-editor.clock-editor.tick": "Ticks",
+  "@card-editor.clock-editor.tick": {
+    "description": "Second hand option: it jumps once a second. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "5b50f27e"
+  },
   "card-editor.clock-editor.time-format": "Time format",
   "@card-editor.clock-editor.time-format": {
     "description": "Label of the dropdown choosing 12-hour, 24-hour or a custom pattern for the clock time. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "80d7dcf2"
+  },
+  "card-editor.clock-editor.yes": "Yes",
+  "@card-editor.clock-editor.yes": {
+    "description": "Option that writes the hour with two digits. Max 8 characters.",
+    "x-max-length": 8,
+    "x-source-hash": "85a39ab3"
   },
   "card-editor.clock-editor.yyyy-year-mmmm-mmm-month-name-mm-m-month": "YYYY year, MMMM / MMM month name, MM / M month, DD / D day, dddd / ddd weekday. Text in [brackets] is kept as is.",
   "@card-editor.clock-editor.yyyy-year-mmmm-mmm-month-name-mm-m-month": {
@@ -13444,6 +13714,12 @@
     "x-max-length": 10,
     "x-source-hash": "b36c2611"
   },
+  "card-editor.forecast-editor.day-names": "Day names",
+  "@card-editor.forecast-editor.day-names": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "ef24a65b"
+  },
   "card-editor.forecast-editor.forecast-type": "Forecast type",
   "@card-editor.forecast-editor.forecast-type": {
     "description": "Label of the dropdown choosing daily, hourly or twice-daily forecast entries. Max 25 characters.",
@@ -13456,11 +13732,53 @@
     "x-max-length": 10,
     "x-source-hash": "eab0cd8f"
   },
+  "card-editor.forecast-editor.item-gap": "Space between days (px)",
+  "@card-editor.forecast-editor.item-gap": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "6c4b6998"
+  },
+  "card-editor.forecast-editor.layout": "Layout",
+  "@card-editor.forecast-editor.layout": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "a5119091"
+  },
+  "card-editor.forecast-editor.list": "Under each other",
+  "@card-editor.forecast-editor.list": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "7527199d"
+  },
+  "card-editor.forecast-editor.long": "Full",
+  "@card-editor.forecast-editor.long": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "008dacb6"
+  },
+  "card-editor.forecast-editor.narrow": "One letter",
+  "@card-editor.forecast-editor.narrow": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "6a8be84f"
+  },
   "card-editor.forecast-editor.number-of-forecasts": "Number of forecasts",
   "@card-editor.forecast-editor.number-of-forecasts": {
     "description": "Field label in the forecast module editor for how many forecast entries to display. Max 35 characters.",
     "x-max-length": 35,
     "x-source-hash": "8eab2fc4"
+  },
+  "card-editor.forecast-editor.row": "Side by side",
+  "@card-editor.forecast-editor.row": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "a3d7b387"
+  },
+  "card-editor.forecast-editor.short": "Short",
+  "@card-editor.forecast-editor.short": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "f5d61ead"
   },
   "card-editor.forecast-editor.show-precipitation": "Show precipitation",
   "@card-editor.forecast-editor.show-precipitation": {
@@ -13479,6 +13797,18 @@
     "description": "Switch that adds the forecast wind speed to each forecast entry. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "d00b7722"
+  },
+  "card-editor.forecast-editor.temperature-bar": "Temperature bar",
+  "@card-editor.forecast-editor.temperature-bar": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 25 characters.",
+    "x-max-length": 25,
+    "x-source-hash": "a8762602"
+  },
+  "card-editor.forecast-editor.temperature-bar-help": "Low to high, on one scale for all days shown.",
+  "@card-editor.forecast-editor.temperature-bar-help": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 70 characters.",
+    "x-max-length": 70,
+    "x-source-hash": "fa103211"
   },
   "card-editor.forecast-editor.this-entity-has-no-type-forecast": "This entity has no {type} forecast; {fallback} is shown.",
   "@card-editor.forecast-editor.this-entity-has-no-type-forecast": {
@@ -13503,6 +13833,12 @@
     "description": "Label of the entity picker for the weather entity that supplies the forecast. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "64dca57b"
+  },
+  "card-editor.gauge-editor.angles-help": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+  "@card-editor.gauge-editor.angles-help": {
+    "description": "Label or help text of a gauge setting. Max 110 characters.",
+    "x-max-length": 110,
+    "x-source-hash": "a2848686"
   },
   "card-editor.gauge-editor.arc-thickness": "Arc thickness",
   "@card-editor.gauge-editor.arc-thickness": {
@@ -13540,11 +13876,29 @@
     "x-max-length": 190,
     "x-source-hash": "9e143b33"
   },
+  "card-editor.gauge-editor.end-angle": "End angle",
+  "@card-editor.gauge-editor.end-angle": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "2266dc9b"
+  },
+  "card-editor.gauge-editor.ends": "Ends",
+  "@card-editor.gauge-editor.ends": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "e98982c9"
+  },
   "card-editor.gauge-editor.entity": "Entity",
   "@card-editor.gauge-editor.entity": {
     "description": "Label of the picker for the entity whose value the gauge displays. Max 10 characters.",
     "x-max-length": 10,
     "x-source-hash": "2ed3bb60"
+  },
+  "card-editor.gauge-editor.flat": "Flat",
+  "@card-editor.gauge-editor.flat": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "9285cedc"
   },
   "card-editor.gauge-editor.full-circle": "Full (circle)",
   "@card-editor.gauge-editor.full-circle": {
@@ -13600,6 +13954,12 @@
     "x-max-length": 5,
     "x-source-hash": "dea79332"
   },
+  "card-editor.gauge-editor.minor-ticks": "Minor tick marks",
+  "@card-editor.gauge-editor.minor-ticks": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "27889a0d"
+  },
   "card-editor.gauge-editor.needle-colour": "Needle colour",
   "@card-editor.gauge-editor.needle-colour": {
     "description": "Label of the colour field for the needle of the gauge. Max 25 characters.",
@@ -13623,6 +13983,18 @@
     "description": "Needle style option: a needle that tapers to a point. Max 12 characters.",
     "x-max-length": 12,
     "x-source-hash": "d00f1e4d"
+  },
+  "card-editor.gauge-editor.range-gap": "Gap between ranges",
+  "@card-editor.gauge-editor.range-gap": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "32404c38"
+  },
+  "card-editor.gauge-editor.round": "Round",
+  "@card-editor.gauge-editor.round": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "cd9558ac"
   },
   "card-editor.gauge-editor.segments": "Segments",
   "@card-editor.gauge-editor.segments": {
@@ -13666,6 +14038,12 @@
     "x-max-length": 150,
     "x-source-hash": "61d08e48"
   },
+  "card-editor.gauge-editor.start-angle": "Start angle",
+  "@card-editor.gauge-editor.start-angle": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "d7659be0"
+  },
   "card-editor.gauge-editor.step": "Step",
   "@card-editor.gauge-editor.step": {
     "description": "Number field: the size of one step of the value. Max 12 characters.",
@@ -13702,11 +14080,41 @@
     "x-max-length": 32,
     "x-source-hash": "f7d07777"
   },
+  "card-editor.gauge-editor.value-above": "Above",
+  "@card-editor.gauge-editor.value-above": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "80792346"
+  },
+  "card-editor.gauge-editor.value-below": "Below",
+  "@card-editor.gauge-editor.value-below": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "a53dffff"
+  },
+  "card-editor.gauge-editor.value-center": "Centre",
+  "@card-editor.gauge-editor.value-center": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "45c19322"
+  },
+  "card-editor.gauge-editor.value-hidden": "Hidden",
+  "@card-editor.gauge-editor.value-hidden": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "7e6fefff"
+  },
   "card-editor.gauge-editor.value-in-range-colour": "Value in range colour",
   "@card-editor.gauge-editor.value-in-range-colour": {
     "description": "Switch label: the value text takes the colour of the colour range it is in. Max 35 characters.",
     "x-max-length": 35,
     "x-source-hash": "7b4f06b3"
+  },
+  "card-editor.gauge-editor.value-position": "Value position",
+  "@card-editor.gauge-editor.value-position": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "4570f6fc"
   },
   "card-editor.gauge-editor.value-size": "Value size",
   "@card-editor.gauge-editor.value-size": {
@@ -13832,6 +14240,30 @@
     "x-max-length": 15,
     "x-source-hash": "1d289028"
   },
+  "card-editor.graphs-editor.colour-ranges": "Colour ranges",
+  "@card-editor.graphs-editor.colour-ranges": {
+    "description": "Setting of the graph line or one of its choices. Max 21 characters.",
+    "x-max-length": 21,
+    "x-source-hash": "8de38687"
+  },
+  "card-editor.graphs-editor.curve": "Line shape",
+  "@card-editor.graphs-editor.curve": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "408c433e"
+  },
+  "card-editor.graphs-editor.dashed": "Dashed",
+  "@card-editor.graphs-editor.dashed": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "2fe14ade"
+  },
+  "card-editor.graphs-editor.dotted": "Dotted",
+  "@card-editor.graphs-editor.dotted": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "be454f3c"
+  },
   "card-editor.graphs-editor.entity": "Entity",
   "@card-editor.graphs-editor.entity": {
     "description": "Label of the picker for the entity whose history the graph plots. Max 10 characters.",
@@ -13856,6 +14288,12 @@
     "x-max-length": 20,
     "x-source-hash": "1c298130"
   },
+  "card-editor.graphs-editor.grid-lines": "Grid lines",
+  "@card-editor.graphs-editor.grid-lines": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "e9be782a"
+  },
   "card-editor.graphs-editor.hours-to-show": "Hours to show",
   "@card-editor.graphs-editor.hours-to-show": {
     "description": "Field label in the graphs editor for how far back in time the graph reaches. Max 25 characters.",
@@ -13868,11 +14306,23 @@
     "x-max-length": 20,
     "x-source-hash": "673561af"
   },
+  "card-editor.graphs-editor.line-style": "Line style",
+  "@card-editor.graphs-editor.line-style": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "2c4a93b5"
+  },
   "card-editor.graphs-editor.line-width": "Line width",
   "@card-editor.graphs-editor.line-width": {
     "description": "Label of the field for the thickness of the graph line. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "9df01aeb"
+  },
+  "card-editor.graphs-editor.lower-bound": "Lowest of the scale",
+  "@card-editor.graphs-editor.lower-bound": {
+    "description": "Setting of the graph line or one of its choices. Max 34 characters.",
+    "x-max-length": 34,
+    "x-source-hash": "14749bb1"
   },
   "card-editor.graphs-editor.name-current-value-and-time-span-under": "Name, current value and time span under the graph.",
   "@card-editor.graphs-editor.name-current-value-and-time-span-under": {
@@ -13886,17 +14336,59 @@
     "x-max-length": 25,
     "x-source-hash": "57fd6159"
   },
+  "card-editor.graphs-editor.show-extremes": "Mark lowest and highest",
+  "@card-editor.graphs-editor.show-extremes": {
+    "description": "Setting of the graph line or one of its choices. Max 38 characters.",
+    "x-max-length": 38,
+    "x-source-hash": "a9e5444e"
+  },
   "card-editor.graphs-editor.show-labels": "Show labels",
   "@card-editor.graphs-editor.show-labels": {
     "description": "Toggle label: print axis labels (time and value) on the graph. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "3df0f4e0"
   },
+  "card-editor.graphs-editor.show-last": "Dot at the last value",
+  "@card-editor.graphs-editor.show-last": {
+    "description": "Setting of the graph line or one of its choices. Max 37 characters.",
+    "x-max-length": 37,
+    "x-source-hash": "e624c8a3"
+  },
   "card-editor.graphs-editor.show-points": "Show points",
   "@card-editor.graphs-editor.show-points": {
     "description": "Toggle label: draw a dot on the line at every data point. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "d70e8290"
+  },
+  "card-editor.graphs-editor.smooth": "Smooth",
+  "@card-editor.graphs-editor.smooth": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "da519387"
+  },
+  "card-editor.graphs-editor.solid": "Solid",
+  "@card-editor.graphs-editor.solid": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "b8b311b0"
+  },
+  "card-editor.graphs-editor.step": "Steps",
+  "@card-editor.graphs-editor.step": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "1de3df70"
+  },
+  "card-editor.graphs-editor.straight": "Straight",
+  "@card-editor.graphs-editor.straight": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "dc81306b"
+  },
+  "card-editor.graphs-editor.upper-bound": "Highest of the scale",
+  "@card-editor.graphs-editor.upper-bound": {
+    "description": "Setting of the graph line or one of its choices. Max 34 characters.",
+    "x-max-length": 34,
+    "x-source-hash": "e5dbbf69"
   },
   "card-editor.graphs-editor.values-are-averaged-per-period-2-every": "Values are averaged per period (2 = every 30 minutes). Empty draws every recorded change.",
   "@card-editor.graphs-editor.values-are-averaged-per-period-2-every": {
@@ -17099,11 +17591,29 @@
     "x-max-length": 10,
     "x-source-hash": "90ddf196"
   },
+  "card-editor.separator-editor.align": "Alignment",
+  "@card-editor.separator-editor.align": {
+    "description": "Label of where a shortened separator line sits. Max 13 characters.",
+    "x-max-length": 13,
+    "x-source-hash": "9d597870"
+  },
+  "card-editor.separator-editor.center": "Centre",
+  "@card-editor.separator-editor.center": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "45c19322"
+  },
   "card-editor.separator-editor.colour": "Colour",
   "@card-editor.separator-editor.colour": {
     "description": "Label for the colour of the separator line. Max 10 characters.",
     "x-max-length": 10,
     "x-source-hash": "3a9dfa58"
+  },
+  "card-editor.separator-editor.dash": "Dash (px)",
+  "@card-editor.separator-editor.dash": {
+    "description": "Label of the length of each dash of the separator line. Max 13 characters.",
+    "x-max-length": 13,
+    "x-source-hash": "c85b0f64"
   },
   "card-editor.separator-editor.dashed": "Dashed",
   "@card-editor.separator-editor.dashed": {
@@ -17123,11 +17633,35 @@
     "x-max-length": 10,
     "x-source-hash": "be454f3c"
   },
+  "card-editor.separator-editor.double": "Double line",
+  "@card-editor.separator-editor.double": {
+    "description": "Switch that draws two separator lines. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "18ea2194"
+  },
+  "card-editor.separator-editor.end": "End",
+  "@card-editor.separator-editor.end": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "f4db1e48"
+  },
+  "card-editor.separator-editor.gap": "Gap (px)",
+  "@card-editor.separator-editor.gap": {
+    "description": "Label of the space between dashes of the separator line. Max 12 characters.",
+    "x-max-length": 12,
+    "x-source-hash": "b80d9421"
+  },
   "card-editor.separator-editor.horizontal": "Horizontal",
   "@card-editor.separator-editor.horizontal": {
     "description": "Direction option: the separator runs left to right. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "0abba441"
+  },
+  "card-editor.separator-editor.length": "Length (%)",
+  "@card-editor.separator-editor.length": {
+    "description": "Label of the length of the separator line. Max 14 characters.",
+    "x-max-length": 14,
+    "x-source-hash": "1f5604aa"
   },
   "card-editor.separator-editor.none": "None",
   "@card-editor.separator-editor.none": {
@@ -17135,11 +17669,23 @@
     "x-max-length": 10,
     "x-source-hash": "dc937b59"
   },
+  "card-editor.separator-editor.round": "Round ends",
+  "@card-editor.separator-editor.round": {
+    "description": "Switch that rounds the ends of the separator line. Max 14 characters.",
+    "x-max-length": 14,
+    "x-source-hash": "c7378a6e"
+  },
   "card-editor.separator-editor.solid": "Solid",
   "@card-editor.separator-editor.solid": {
     "description": "Line style option: the separator is one continuous unbroken line. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "b8b311b0"
+  },
+  "card-editor.separator-editor.start": "Start",
+  "@card-editor.separator-editor.start": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "e4bb9f1e"
   },
   "card-editor.separator-editor.style": "Style",
   "@card-editor.separator-editor.style": {
@@ -17735,6 +18281,18 @@
     "x-max-length": 15,
     "x-source-hash": "1d289028"
   },
+  "card-editor.slider-editor.colour-ranges": "Colour ranges",
+  "@card-editor.slider-editor.colour-ranges": {
+    "description": "Field label: colours that depend on the value. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "8de38687"
+  },
+  "card-editor.slider-editor.colour-ranges-help": "The slider takes the colour of the highest range that the value has reached.",
+  "@card-editor.slider-editor.colour-ranges-help": {
+    "description": "Help below the colour ranges. Max 110 characters.",
+    "x-max-length": 110,
+    "x-source-hash": "2eb27e49"
+  },
   "card-editor.slider-editor.direction": "Direction",
   "@card-editor.slider-editor.direction": {
     "description": "Label for choosing whether the slider runs horizontally or vertically. Max 15 characters.",
@@ -17759,6 +18317,12 @@
     "x-max-length": 20,
     "x-source-hash": "0abba441"
   },
+  "card-editor.slider-editor.least-distance": "Least distance",
+  "@card-editor.slider-editor.least-distance": {
+    "description": "Field label: how close the two handles may come, in the unit of the slider. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "2f5ed745"
+  },
   "card-editor.slider-editor.max": "Max",
   "@card-editor.slider-editor.max": {
     "description": "Field for the highest value the slider can set. Max 5 characters.",
@@ -17770,6 +18334,30 @@
     "description": "Field label for the lowest value the slider can reach. Short for minimum. Max 5 characters.",
     "x-max-length": 5,
     "x-source-hash": "dea79332"
+  },
+  "card-editor.slider-editor.ranges-gradient": "Blend on the track",
+  "@card-editor.slider-editor.ranges-gradient": {
+    "description": "Option: the ranges blend into each other along the track. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "0e5d0590"
+  },
+  "card-editor.slider-editor.ranges-segments": "Blocks on the track",
+  "@card-editor.slider-editor.ranges-segments": {
+    "description": "Option: each range is a block along the track. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "52d66d95"
+  },
+  "card-editor.slider-editor.ranges-show-as": "Show ranges as",
+  "@card-editor.slider-editor.ranges-show-as": {
+    "description": "Field label: how the colour ranges are drawn. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "f096878c"
+  },
+  "card-editor.slider-editor.ranges-solid": "One colour",
+  "@card-editor.slider-editor.ranges-solid": {
+    "description": "Option: the fill has the colour of the value's range. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "95230b16"
   },
   "card-editor.slider-editor.same-as-where-in-look": "Same as Where in Look.",
   "@card-editor.slider-editor.same-as-where-in-look": {
@@ -17806,6 +18394,24 @@
     "description": "Colour picker label for the empty groove the slider handle moves along. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "35fa3b90"
+  },
+  "card-editor.slider-editor.two-handles": "Two handles",
+  "@card-editor.slider-editor.two-handles": {
+    "description": "Switch label: the slider sets a low and a high value. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "a82d5d62"
+  },
+  "card-editor.slider-editor.upper-entity": "Upper value entity",
+  "@card-editor.slider-editor.upper-entity": {
+    "description": "Field label: the number entity behind the second handle. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "3debd557"
+  },
+  "card-editor.slider-editor.upper-entity-help": "A second number entity. Leave empty for a thermostat with a low and a high temperature.",
+  "@card-editor.slider-editor.upper-entity-help": {
+    "description": "Help below the upper value entity. Max 130 characters.",
+    "x-max-length": 130,
+    "x-source-hash": "de14a3ed"
   },
   "card-editor.slider-editor.vertical": "Vertical",
   "@card-editor.slider-editor.vertical": {
@@ -19597,11 +20203,59 @@
     "x-max-length": 75,
     "x-source-hash": "fe50f52d"
   },
+  "card-editor.weather-editor.column": "Under each other",
+  "@card-editor.weather-editor.column": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "7527199d"
+  },
+  "card-editor.weather-editor.day-names": "Day names",
+  "@card-editor.weather-editor.day-names": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "ef24a65b"
+  },
   "card-editor.weather-editor.forecast-days": "Forecast days",
   "@card-editor.weather-editor.forecast-days": {
     "description": "Field label for how many days of forecast the weather module lists. Number input. Max 25 characters.",
     "x-max-length": 25,
     "x-source-hash": "0e4d802d"
+  },
+  "card-editor.weather-editor.item-gap": "Space between days (px)",
+  "@card-editor.weather-editor.item-gap": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "6c4b6998"
+  },
+  "card-editor.weather-editor.layout": "Layout",
+  "@card-editor.weather-editor.layout": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "a5119091"
+  },
+  "card-editor.weather-editor.long": "Full",
+  "@card-editor.weather-editor.long": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "008dacb6"
+  },
+  "card-editor.weather-editor.narrow": "One letter",
+  "@card-editor.weather-editor.narrow": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "6a8be84f"
+  },
+  "card-editor.weather-editor.row": "Side by side",
+  "@card-editor.weather-editor.row": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "a3d7b387"
+  },
+  "card-editor.weather-editor.short": "Short",
+  "@card-editor.weather-editor.short": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "f5d61ead"
   },
   "card-editor.weather-editor.show-condition": "Show condition",
   "@card-editor.weather-editor.show-condition": {
@@ -20317,11 +20971,29 @@
     "x-max-length": 35,
     "x-source-hash": "63a83310"
   },
+  "card.view.name-lower-value": "{name}, lower value",
+  "@card.view.name-lower-value": {
+    "description": "Spoken name of the first handle of a slider with two handles. {name} is the entity's name. {name}: The value that replaces name in the text. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "f1e77c06"
+  },
+  "card.view.name-upper-value": "{name}, upper value",
+  "@card.view.name-upper-value": {
+    "description": "Spoken name of the second handle of a slider with two handles. {name} is the entity's name. {name}: The value that replaces name in the text. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "3a630ba2"
+  },
   "card.view.slider": "Slider",
   "@card.view.slider": {
     "description": "Accessible name of the slider control (a bar you drag to set a value) in a card view. Same English as the key in the slider view. Max 15 characters.",
     "x-max-length": 15,
     "x-source-hash": "14f34284"
+  },
+  "card.view.unavailable": "Unavailable",
+  "@card.view.unavailable": {
+    "description": "Shown instead of the values when a slider with two handles cannot show both. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "ca184496"
   },
   "controls.dropdown-view.dropdown": "Dropdown",
   "@controls.dropdown-view.dropdown": {
@@ -20425,6 +21097,18 @@
     "x-max-length": 20,
     "x-source-hash": "95d64cac"
   },
+  "design-studio.bar.preset-blocks": "Blocks",
+  "@design-studio.bar.preset-blocks": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "1cd5a668"
+  },
+  "design-studio.bar.preset-blocks-help": "Ten separate blocks",
+  "@design-studio.bar.preset-blocks-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "b991f958"
+  },
   "design-studio.bar.preset-classic": "Classic",
   "@design-studio.bar.preset-classic": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -20473,6 +21157,18 @@
     "x-max-length": 60,
     "x-source-hash": "af22661a"
   },
+  "design-studio.bar.preset-scale": "Scale",
+  "@design-studio.bar.preset-scale": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "f102986b"
+  },
+  "design-studio.bar.preset-scale-help": "Marks with the minimum and maximum",
+  "@design-studio.bar.preset-scale-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 62 characters.",
+    "x-max-length": 62,
+    "x-source-hash": "f456f386"
+  },
   "design-studio.bar.preset-stripes": "Stripes",
   "@design-studio.bar.preset-stripes": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -20509,6 +21205,48 @@
     "x-max-length": 60,
     "x-source-hash": "c9912d9e"
   },
+  "design-studio.bar.range-gradient": "Gradient",
+  "@design-studio.bar.range-gradient": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "2523561c"
+  },
+  "design-studio.bar.range-segments": "Segments",
+  "@design-studio.bar.range-segments": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "48c64fe0"
+  },
+  "design-studio.bar.range-solid": "One colour",
+  "@design-studio.bar.range-solid": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "95230b16"
+  },
+  "design-studio.bar.range-style": "Colour ranges look",
+  "@design-studio.bar.range-style": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "1bfb09e5"
+  },
+  "design-studio.bar.segment-gap": "Gap between segments",
+  "@design-studio.bar.segment-gap": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "1eca21a2"
+  },
+  "design-studio.bar.segments": "Segments",
+  "@design-studio.bar.segments": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "48c64fe0"
+  },
+  "design-studio.bar.show-limits": "Show minimum and maximum",
+  "@design-studio.bar.show-limits": {
+    "description": "Label in the settings of a bar. Max 44 characters.",
+    "x-max-length": 44,
+    "x-source-hash": "0280f438"
+  },
   "design-studio.bar.show-value": "Show value",
   "@design-studio.bar.show-value": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
@@ -20527,11 +21265,41 @@
     "x-max-length": 30,
     "x-source-hash": "5a1ef935"
   },
+  "design-studio.bar.ticks": "Scale marks",
+  "@design-studio.bar.ticks": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "6888f11d"
+  },
   "design-studio.bar.track-colour": "Track colour",
   "@design-studio.bar.track-colour": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "35fa3b90"
+  },
+  "design-studio.bar.value-above": "Above",
+  "@design-studio.bar.value-above": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "80792346"
+  },
+  "design-studio.bar.value-end": "At the end",
+  "@design-studio.bar.value-end": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "54b962b8"
+  },
+  "design-studio.bar.value-hidden": "Hidden",
+  "@design-studio.bar.value-hidden": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "7e6fefff"
+  },
+  "design-studio.bar.value-inside": "Inside the bar",
+  "@design-studio.bar.value-inside": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "21683b0b"
   },
   "design-studio.bar.value-is-off": "The value is not shown.",
   "@design-studio.bar.value-is-off": {
@@ -20539,11 +21307,29 @@
     "x-max-length": 80,
     "x-source-hash": "31b727bc"
   },
+  "design-studio.bar.value-position": "Value position",
+  "@design-studio.bar.value-position": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "4570f6fc"
+  },
   "design-studio.bar.vertical": "Vertical",
   "@design-studio.bar.vertical": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "727cd3a6"
+  },
+  "design-studio.bar.zero": "Zero line",
+  "@design-studio.bar.zero": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "45f6ae3a"
+  },
+  "design-studio.bar.zero-help": "The fill starts at this value and grows to either side.",
+  "@design-studio.bar.zero-help": {
+    "description": "Label in the settings of a bar. Max 99 characters.",
+    "x-max-length": 99,
+    "x-source-hash": "e7fb4d0f"
   },
   "design-studio.button.about-the-preview": "Pick a state to change only that one. Nothing you try here is sent to your home.",
   "@design-studio.button.about-the-preview": {
@@ -20556,6 +21342,42 @@
     "description": "Heading of the settings for busy, done and failed. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "9ef58d13"
+  },
+  "design-studio.button.align-bottom": "Bottom",
+  "@design-studio.button.align-bottom": {
+    "description": "Choice for the vertical alignment. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "479ad21a"
+  },
+  "design-studio.button.align-centre": "Centre",
+  "@design-studio.button.align-centre": {
+    "description": "Choice for the alignment. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "45c19322"
+  },
+  "design-studio.button.align-end": "End",
+  "@design-studio.button.align-end": {
+    "description": "Choice for the alignment. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "f4db1e48"
+  },
+  "design-studio.button.align-start": "Start",
+  "@design-studio.button.align-start": {
+    "description": "Choice for the alignment. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "e4bb9f1e"
+  },
+  "design-studio.button.align-top": "Top",
+  "@design-studio.button.align-top": {
+    "description": "Choice for the vertical alignment. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "d5cdfcf7"
+  },
+  "design-studio.button.alignment": "Alignment",
+  "@design-studio.button.alignment": {
+    "description": "Horizontal place of icon and text in the button. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "9d597870"
   },
   "design-studio.button.all-states": "All states",
   "@design-studio.button.all-states": {
@@ -20605,6 +21427,30 @@
     "x-max-length": 24,
     "x-source-hash": "a35abcd6"
   },
+  "design-studio.button.icon-above": "Above the text",
+  "@design-studio.button.icon-above": {
+    "description": "Choice for the icon position. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "4673a532"
+  },
+  "design-studio.button.icon-after": "After the text",
+  "@design-studio.button.icon-after": {
+    "description": "Choice for the icon position. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "7d7530e5"
+  },
+  "design-studio.button.icon-before": "Before the text",
+  "@design-studio.button.icon-before": {
+    "description": "Choice for the icon position. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "41d647be"
+  },
+  "design-studio.button.icon-below": "Below the text",
+  "@design-studio.button.icon-below": {
+    "description": "Choice for the icon position. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "d8e0139d"
+  },
   "design-studio.button.icon-colour": "Icon colour",
   "@design-studio.button.icon-colour": {
     "description": "Colour of the icon of the button. Max 30 characters.",
@@ -20617,11 +21463,29 @@
     "x-max-length": 50,
     "x-source-hash": "b4a91248"
   },
+  "design-studio.button.icon-gap": "Space between",
+  "@design-studio.button.icon-gap": {
+    "description": "Space between the icon and the text. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "1b876f28"
+  },
   "design-studio.button.icon-only": "Icon",
   "@design-studio.button.icon-only": {
     "description": "Button style with only an icon, no text. Max 14 characters.",
     "x-max-length": 14,
     "x-source-hash": "a35abcd6"
+  },
+  "design-studio.button.icon-position": "Icon position",
+  "@design-studio.button.icon-position": {
+    "description": "Where the icon stands next to the text. Max 28 characters.",
+    "x-max-length": 28,
+    "x-source-hash": "aa62e053"
+  },
+  "design-studio.button.icon-size": "Icon size",
+  "@design-studio.button.icon-size": {
+    "description": "Size of the icon. Max 28 characters.",
+    "x-max-length": 28,
+    "x-source-hash": "a86cafc7"
   },
   "design-studio.button.it-fails": "It fails",
   "@design-studio.button.it-fails": {
@@ -20646,6 +21510,12 @@
     "description": "Help below the text of one state. Max 70 characters.",
     "x-max-length": 70,
     "x-source-hash": "b851aa24"
+  },
+  "design-studio.button.layout": "Layout",
+  "@design-studio.button.layout": {
+    "description": "Heading of the settings for the place of icon and text. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "a5119091"
   },
   "design-studio.button.name": "Button",
   "@design-studio.button.name": {
@@ -20713,6 +21583,18 @@
     "x-max-length": 90,
     "x-source-hash": "1e3f558b"
   },
+  "design-studio.button.preset-keycap": "Keycap",
+  "@design-studio.button.preset-keycap": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "58e91b8e"
+  },
+  "design-studio.button.preset-keycap-help": "A raised key that sinks when pressed",
+  "@design-studio.button.preset-keycap-help": {
+    "description": "Label or help text of a button setting. Max 65 characters.",
+    "x-max-length": 65,
+    "x-source-hash": "12504b55"
+  },
   "design-studio.button.preset-lit": "Lit",
   "@design-studio.button.preset-lit": {
     "description": "Name of a ready-made button look. Max 20 characters.",
@@ -20749,6 +21631,60 @@
     "x-max-length": 90,
     "x-source-hash": "393b2079"
   },
+  "design-studio.button.preset-row": "Icon beside text",
+  "@design-studio.button.preset-row": {
+    "description": "Name of a ready-made button look. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "23aa9f04"
+  },
+  "design-studio.button.preset-row-help": "A wide row with the icon before two lines of text.",
+  "@design-studio.button.preset-row-help": {
+    "description": "Describes the ready-made look Icon beside text. Max 90 characters.",
+    "x-max-length": 90,
+    "x-source-hash": "7cbb922d"
+  },
+  "design-studio.button.preset-two-lines": "Two lines",
+  "@design-studio.button.preset-two-lines": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "efcf3eaf"
+  },
+  "design-studio.button.preset-two-lines-help": "Label with the state below it",
+  "@design-studio.button.preset-two-lines-help": {
+    "description": "Label or help text of a button setting. Max 53 characters.",
+    "x-max-length": 53,
+    "x-source-hash": "6bf22bc0"
+  },
+  "design-studio.button.press": "Press effect",
+  "@design-studio.button.press": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "0e6a9765"
+  },
+  "design-studio.button.press-glow": "Glow",
+  "@design-studio.button.press-glow": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "f534ed97"
+  },
+  "design-studio.button.press-none": "None",
+  "@design-studio.button.press-none": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "dc937b59"
+  },
+  "design-studio.button.press-shrink": "Shrink",
+  "@design-studio.button.press-shrink": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "33435b97"
+  },
+  "design-studio.button.press-sink": "Sink",
+  "@design-studio.button.press-sink": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "35d86691"
+  },
   "design-studio.button.pressed": "Pressed",
   "@design-studio.button.pressed": {
     "description": "State of a button while it is held down. Max 24 characters.",
@@ -20772,6 +21708,42 @@
     "description": "Label of the sample button in the preview. Max 24 characters.",
     "x-max-length": 24,
     "x-source-hash": "268d40ee"
+  },
+  "design-studio.button.second-attribute": "Attribute on the second line",
+  "@design-studio.button.second-attribute": {
+    "description": "Label or help text of a button setting. Max 51 characters.",
+    "x-max-length": 51,
+    "x-source-hash": "7acff465"
+  },
+  "design-studio.button.second-attribute-help": "Shown instead of the state.",
+  "@design-studio.button.second-attribute-help": {
+    "description": "Label or help text of a button setting. Max 49 characters.",
+    "x-max-length": 49,
+    "x-source-hash": "28a969a1"
+  },
+  "design-studio.button.second-line": "Second line",
+  "@design-studio.button.second-line": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "c8b588f7"
+  },
+  "design-studio.button.second-line-help": "A smaller line under the label.",
+  "@design-studio.button.second-line-help": {
+    "description": "Label or help text of a button setting. Max 56 characters.",
+    "x-max-length": 56,
+    "x-source-hash": "bfd4e22f"
+  },
+  "design-studio.button.second-text": "Text of the second line",
+  "@design-studio.button.second-text": {
+    "description": "Label or help text of a button setting. Max 42 characters.",
+    "x-max-length": 42,
+    "x-source-hash": "a5161ceb"
+  },
+  "design-studio.button.second-text-help": "Leave empty to show the state.",
+  "@design-studio.button.second-text-help": {
+    "description": "Label or help text of a button setting. Max 54 characters.",
+    "x-max-length": 54,
+    "x-source-hash": "9e9c0845"
   },
   "design-studio.button.setting-of-state": "{state}: {setting}",
   "@design-studio.button.setting-of-state": {
@@ -20815,6 +21787,18 @@
     "x-max-length": 40,
     "x-source-hash": "e99206b6"
   },
+  "design-studio.button.size-help": "A size such as 32px or 2em.",
+  "@design-studio.button.size-help": {
+    "description": "Help under a size field. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "a0f28506"
+  },
+  "design-studio.button.standard": "Standard",
+  "@design-studio.button.standard": {
+    "description": "Choice that leaves a setting as the button has it. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "ef669154"
+  },
   "design-studio.button.style": "Style",
   "@design-studio.button.style": {
     "description": "Choice of the basic style of the button. Max 24 characters.",
@@ -20826,6 +21810,12 @@
     "description": "Hint below the sample button while the results are off. Max 110 characters.",
     "x-max-length": 110,
     "x-source-hash": "8d4d643a"
+  },
+  "design-studio.button.vertical-alignment": "Vertical alignment",
+  "@design-studio.button.vertical-alignment": {
+    "description": "Vertical place of icon and text in the button. Max 28 characters.",
+    "x-max-length": 28,
+    "x-source-hash": "81804c3d"
   },
   "design-studio.button.wait": "Wait at most (s)",
   "@design-studio.button.wait": {
@@ -20845,11 +21835,53 @@
     "x-max-length": 40,
     "x-source-hash": "26d1b411"
   },
+  "design-studio.clock.12-hour": "12-hour",
+  "@design-studio.clock.12-hour": {
+    "description": "Time format option showing AM and PM. Max 15 characters.",
+    "x-max-length": 15,
+    "x-source-hash": "c3a5f141"
+  },
+  "design-studio.clock.24-hour": "24-hour",
+  "@design-studio.clock.24-hour": {
+    "description": "Time format option from 0 to 23 hours. Max 15 characters.",
+    "x-max-length": 15,
+    "x-source-hash": "0a56a0dd"
+  },
   "design-studio.clock.about-the-preview": "The clock shows the time of your own device.",
   "@design-studio.clock.about-the-preview": {
     "description": "Sentence under the preview. Max 140 characters.",
     "x-max-length": 140,
     "x-source-hash": "4159fffd"
+  },
+  "design-studio.clock.above": "Above the time",
+  "@design-studio.clock.above": {
+    "description": "Date place option. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "7c772905"
+  },
+  "design-studio.clock.analogue": "Analogue",
+  "@design-studio.clock.analogue": {
+    "description": "Clock face option showing a dial with hands. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "8723a856"
+  },
+  "design-studio.clock.automatic": "Automatic",
+  "@design-studio.clock.automatic": {
+    "description": "Option that follows the usual way of the time format. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "d461a493"
+  },
+  "design-studio.clock.below": "Below the time",
+  "@design-studio.clock.below": {
+    "description": "Date place option. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "d7448c81"
+  },
+  "design-studio.clock.clock-face": "Clock face",
+  "@design-studio.clock.clock-face": {
+    "description": "Dropdown choosing a digital time or a dial with hands. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "575d66a4"
   },
   "design-studio.clock.date-format": "Date format",
   "@design-studio.clock.date-format": {
@@ -20863,11 +21895,95 @@
     "x-max-length": 80,
     "x-source-hash": "a303d9a6"
   },
+  "design-studio.clock.date-place": "Place of the date",
+  "@design-studio.clock.date-place": {
+    "description": "Dropdown choosing where the date is shown next to the time. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "70b4f762"
+  },
+  "design-studio.clock.digital": "Digital",
+  "@design-studio.clock.digital": {
+    "description": "Clock face option showing the time in figures. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "42be1f53"
+  },
+  "design-studio.clock.end": "After the time",
+  "@design-studio.clock.end": {
+    "description": "Date place option: on the side where reading ends. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "c997cbc1"
+  },
+  "design-studio.clock.face-is-analogue": "The clock has a dial with hands.",
+  "@design-studio.clock.face-is-analogue": {
+    "description": "Reason why the digital time cannot be changed. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "12fd5b66"
+  },
+  "design-studio.clock.face-is-digital": "The clock shows figures.",
+  "@design-studio.clock.face-is-digital": {
+    "description": "Reason why a part of the dial cannot be changed. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "39679097"
+  },
+  "design-studio.clock.follow-card": "As the card says",
+  "@design-studio.clock.follow-card": {
+    "description": "Time format option: the design does not set 12 or 24 hours. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "db05fe94"
+  },
+  "design-studio.clock.hours": "Every hour",
+  "@design-studio.clock.hours": {
+    "description": "Option showing a mark or number at every hour. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "a4bac465"
+  },
+  "design-studio.clock.leading-zero": "Leading zero on the hour",
+  "@design-studio.clock.leading-zero": {
+    "description": "Dropdown choosing whether 9 o'clock is written as 09. Max 32 characters.",
+    "x-max-length": 32,
+    "x-source-hash": "52fd6fc2"
+  },
+  "design-studio.clock.marks": "Marks on the dial",
+  "@design-studio.clock.marks": {
+    "description": "Dropdown choosing the tick marks around an analogue clock. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "ba0071cd"
+  },
+  "design-studio.clock.marks-are-off": "The dial has no marks or numbers.",
+  "@design-studio.clock.marks-are-off": {
+    "description": "Reason why the marks cannot be changed. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "d830b58a"
+  },
+  "design-studio.clock.minutes": "Every minute",
+  "@design-studio.clock.minutes": {
+    "description": "Option showing a mark at every minute. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "3c14fb8a"
+  },
   "design-studio.clock.name": "Clock",
   "@design-studio.clock.name": {
     "description": "Name of the module, after the title of the studio. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "93ff9273"
+  },
+  "design-studio.clock.no": "No",
+  "@design-studio.clock.no": {
+    "description": "Option that writes the hour without a zero in front. Max 8 characters.",
+    "x-max-length": 8,
+    "x-source-hash": "1ea442a1"
+  },
+  "design-studio.clock.none": "None",
+  "@design-studio.clock.none": {
+    "description": "Option that leaves the marks or numbers off the dial. Max 12 characters.",
+    "x-max-length": 12,
+    "x-source-hash": "dc937b59"
+  },
+  "design-studio.clock.numerals": "Numbers on the dial",
+  "@design-studio.clock.numerals": {
+    "description": "Dropdown choosing the numbers around an analogue clock. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "5b4fb66b"
   },
   "design-studio.clock.preset-aurora": "Aurora",
   "@design-studio.clock.preset-aurora": {
@@ -20904,6 +22020,18 @@
     "description": "Name or description of a ready-made clock design in the list of presets. Max 60 characters.",
     "x-max-length": 60,
     "x-source-hash": "1b532c14"
+  },
+  "design-studio.clock.preset-dial": "Dial",
+  "@design-studio.clock.preset-dial": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "9f2c3557"
+  },
+  "design-studio.clock.preset-dial-help": "Hands and a mark at every hour",
+  "@design-studio.clock.preset-dial-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 48 characters.",
+    "x-max-length": 48,
+    "x-source-hash": "4e70781c"
   },
   "design-studio.clock.preset-large": "Large",
   "@design-studio.clock.preset-large": {
@@ -20953,6 +22081,36 @@
     "x-max-length": 60,
     "x-source-hash": "66304cec"
   },
+  "design-studio.clock.preset-station": "Station",
+  "@design-studio.clock.preset-station": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "115ccf96"
+  },
+  "design-studio.clock.preset-station-help": "Numbers, minute marks and a sweeping hand",
+  "@design-studio.clock.preset-station-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 48 characters.",
+    "x-max-length": 48,
+    "x-source-hash": "753af841"
+  },
+  "design-studio.clock.quarters": "Quarters",
+  "@design-studio.clock.quarters": {
+    "description": "Option showing marks or numbers at 12, 3, 6 and 9 only. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "43aea86d"
+  },
+  "design-studio.clock.second-hand": "Second hand",
+  "@design-studio.clock.second-hand": {
+    "description": "Dropdown choosing how the second hand moves. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "458b3e46"
+  },
+  "design-studio.clock.seconds-are-off": "The second hand is switched off.",
+  "@design-studio.clock.seconds-are-off": {
+    "description": "Reason why the second hand cannot be changed. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "7e574253"
+  },
   "design-studio.clock.show-date": "Show date",
   "@design-studio.clock.show-date": {
     "description": "Setting in the design studio. Max 30 characters.",
@@ -20965,11 +22123,41 @@
     "x-max-length": 30,
     "x-source-hash": "f516b99a"
   },
+  "design-studio.clock.smooth": "Sweeps smoothly",
+  "@design-studio.clock.smooth": {
+    "description": "Second hand option: it moves without steps. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "077dc6f7"
+  },
+  "design-studio.clock.start": "Before the time",
+  "@design-studio.clock.start": {
+    "description": "Date place option: on the side where reading starts. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "9e35e4d4"
+  },
+  "design-studio.clock.tick": "Ticks",
+  "@design-studio.clock.tick": {
+    "description": "Second hand option: it jumps once a second. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "5b50f27e"
+  },
   "design-studio.clock.time-and-date": "Time and date",
   "@design-studio.clock.time-and-date": {
     "description": "Heading of the settings. Max 40 characters.",
     "x-max-length": 40,
     "x-source-hash": "69516fe4"
+  },
+  "design-studio.clock.time-format": "Time format",
+  "@design-studio.clock.time-format": {
+    "description": "Dropdown choosing 12 or 24 hours. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "80d7dcf2"
+  },
+  "design-studio.clock.yes": "Yes",
+  "@design-studio.clock.yes": {
+    "description": "Option that writes the hour with two digits. Max 8 characters.",
+    "x-max-length": 8,
+    "x-source-hash": "85a39ab3"
   },
   "design-studio.common.design": "Design",
   "@design-studio.common.design": {
@@ -21437,17 +22625,47 @@
     "x-max-length": 20,
     "x-source-hash": "b36c2611"
   },
+  "design-studio.forecast.day-names": "Day names",
+  "@design-studio.forecast.day-names": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "ef24a65b"
+  },
   "design-studio.forecast.hourly": "Hourly",
   "@design-studio.forecast.hourly": {
     "description": "Test value under the preview. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "eab0cd8f"
   },
+  "design-studio.forecast.item-gap": "Space between days",
+  "@design-studio.forecast.item-gap": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "06b35bd3"
+  },
   "design-studio.forecast.kind": "Kind of forecast",
   "@design-studio.forecast.kind": {
     "description": "Test value under the preview. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "8598988c"
+  },
+  "design-studio.forecast.layout": "Layout",
+  "@design-studio.forecast.layout": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "a5119091"
+  },
+  "design-studio.forecast.list": "Under each other",
+  "@design-studio.forecast.list": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "7527199d"
+  },
+  "design-studio.forecast.long": "Full",
+  "@design-studio.forecast.long": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "008dacb6"
   },
   "design-studio.forecast.low-is-daily": "The hourly forecast has no low temperature. Set the preview to daily to see it.",
   "@design-studio.forecast.low-is-daily": {
@@ -21460,6 +22678,12 @@
     "description": "Name of the module, after the title of the studio. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "75205de8"
+  },
+  "design-studio.forecast.narrow": "One letter",
+  "@design-studio.forecast.narrow": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "6a8be84f"
   },
   "design-studio.forecast.night": "Night",
   "@design-studio.forecast.night": {
@@ -21490,6 +22714,18 @@
     "description": "Name or description of a ready-made forecast design in the list of presets. Max 60 characters.",
     "x-max-length": 60,
     "x-source-hash": "85a0f942"
+  },
+  "design-studio.forecast.preset-days": "Day list",
+  "@design-studio.forecast.preset-days": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "cbe357db"
+  },
+  "design-studio.forecast.preset-days-help": "One day per row with temperature bars",
+  "@design-studio.forecast.preset-days-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 73 characters.",
+    "x-max-length": 73,
+    "x-source-hash": "db707ea3"
   },
   "design-studio.forecast.preset-detailed": "Detailed",
   "@design-studio.forecast.preset-detailed": {
@@ -21527,6 +22763,18 @@
     "x-max-length": 60,
     "x-source-hash": "32c7b67a"
   },
+  "design-studio.forecast.preset-spread": "Range",
+  "@design-studio.forecast.preset-spread": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "5de74a81"
+  },
+  "design-studio.forecast.preset-spread-help": "Days side by side with a warm temperature bar",
+  "@design-studio.forecast.preset-spread-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 73 characters.",
+    "x-max-length": 73,
+    "x-source-hash": "0cd6cb6d"
+  },
   "design-studio.forecast.preset-tiles": "Tiles",
   "@design-studio.forecast.preset-tiles": {
     "description": "Name or description of a ready-made forecast design in the list of presets. Max 18 characters.",
@@ -21557,6 +22805,30 @@
     "x-max-length": 80,
     "x-source-hash": "38583054"
   },
+  "design-studio.forecast.range-is-daily": "An hourly forecast has no temperature bar",
+  "@design-studio.forecast.range-is-daily": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "895e1fa4"
+  },
+  "design-studio.forecast.range-is-off": "The temperature bar is off",
+  "@design-studio.forecast.range-is-off": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "921fca44"
+  },
+  "design-studio.forecast.row": "Side by side",
+  "@design-studio.forecast.row": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "a3d7b387"
+  },
+  "design-studio.forecast.short": "Short",
+  "@design-studio.forecast.short": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "f5d61ead"
+  },
   "design-studio.forecast.show-rain": "Show rain",
   "@design-studio.forecast.show-rain": {
     "description": "Setting in the design studio. Max 30 characters.",
@@ -21574,6 +22846,18 @@
     "description": "Setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "d00b7722"
+  },
+  "design-studio.forecast.temp-bar": "Temperature bar",
+  "@design-studio.forecast.temp-bar": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "a8762602"
+  },
+  "design-studio.forecast.temp-bar-help": "Low to high, on one scale for all days shown.",
+  "@design-studio.forecast.temp-bar-help": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 70 characters.",
+    "x-max-length": 70,
+    "x-source-hash": "fa103211"
   },
   "design-studio.forecast.temperature-is-off": "The temperature is switched off.",
   "@design-studio.forecast.temperature-is-off": {
@@ -21604,6 +22888,12 @@
     "description": "Button in the section Colour ranges. Max 24 characters.",
     "x-max-length": 24,
     "x-source-hash": "55fb64b6"
+  },
+  "design-studio.gauge.angles-help": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+  "@design-studio.gauge.angles-help": {
+    "description": "Label or help text of a gauge setting. Max 110 characters.",
+    "x-max-length": 110,
+    "x-source-hash": "a2848686"
   },
   "design-studio.gauge.arc": "Arc",
   "@design-studio.gauge.arc": {
@@ -21647,17 +22937,35 @@
     "x-max-length": 14,
     "x-source-hash": "599079bc"
   },
+  "design-studio.gauge.end-angle": "End angle",
+  "@design-studio.gauge.end-angle": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "2266dc9b"
+  },
   "design-studio.gauge.end-of-colour-range": "Boundary {n} of the colour ranges",
   "@design-studio.gauge.end-of-colour-range": {
     "description": "Handle on the preview, read by screen readers. {n}: The number of the range, counted from 1. Max 50 characters.",
     "x-max-length": 50,
     "x-source-hash": "6dfa5250"
   },
+  "design-studio.gauge.ends": "Ends",
+  "@design-studio.gauge.ends": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "e98982c9"
+  },
   "design-studio.gauge.enlarged": "Enlarged",
   "@design-studio.gauge.enlarged": {
     "description": "The preview is larger than on a card. Max 16 characters.",
     "x-max-length": 16,
     "x-source-hash": "525016e8"
+  },
+  "design-studio.gauge.flat": "Flat",
+  "@design-studio.gauge.flat": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "9285cedc"
   },
   "design-studio.gauge.from-percent": "From (%)",
   "@design-studio.gauge.from-percent": {
@@ -21688,6 +22996,12 @@
     "description": "Needle style. Max 14 characters.",
     "x-max-length": 14,
     "x-source-hash": "d7852cd0"
+  },
+  "design-studio.gauge.minor-ticks": "Minor tick marks",
+  "@design-studio.gauge.minor-ticks": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "27889a0d"
   },
   "design-studio.gauge.name": "Gauge",
   "@design-studio.gauge.name": {
@@ -21761,6 +23075,18 @@
     "x-max-length": 60,
     "x-source-hash": "dbe8dc80"
   },
+  "design-studio.gauge.preset-quarter": "Quarter arc",
+  "@design-studio.gauge.preset-quarter": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "d3e1183f"
+  },
+  "design-studio.gauge.preset-quarter-help": "A quarter circle in three colours",
+  "@design-studio.gauge.preset-quarter-help": {
+    "description": "Label or help text of a gauge setting. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "bf3e759f"
+  },
   "design-studio.gauge.preset-ring": "Ring",
   "@design-studio.gauge.preset-ring": {
     "description": "Name or description of a ready-made gauge in the list of presets. Max 18 characters.",
@@ -21772,6 +23098,18 @@
     "description": "Name or description of a ready-made gauge in the list of presets. Max 60 characters.",
     "x-max-length": 60,
     "x-source-hash": "895cdf17"
+  },
+  "design-studio.gauge.preset-speedometer": "Speedometer",
+  "@design-studio.gauge.preset-speedometer": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "c5f00470"
+  },
+  "design-studio.gauge.preset-speedometer-help": "A wide dial with fine marks",
+  "@design-studio.gauge.preset-speedometer-help": {
+    "description": "Label or help text of a gauge setting. Max 49 characters.",
+    "x-max-length": 49,
+    "x-source-hash": "b7e32e4f"
   },
   "design-studio.gauge.preset-traffic-light": "Traffic light",
   "@design-studio.gauge.preset-traffic-light": {
@@ -21785,6 +23123,12 @@
     "x-max-length": 60,
     "x-source-hash": "c3451057"
   },
+  "design-studio.gauge.range-gap": "Gap between ranges",
+  "@design-studio.gauge.range-gap": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "32404c38"
+  },
   "design-studio.gauge.range-n": "Range {n}",
   "@design-studio.gauge.range-n": {
     "description": "Heading of one colour range. {n}: The number of the range, counted from 1. Max 20 characters.",
@@ -21796,6 +23140,12 @@
     "description": "The preview is as large as on a card. Max 16 characters.",
     "x-max-length": 16,
     "x-source-hash": "ce3fc857"
+  },
+  "design-studio.gauge.round": "Round",
+  "@design-studio.gauge.round": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "cd9558ac"
   },
   "design-studio.gauge.segments": "Segments",
   "@design-studio.gauge.segments": {
@@ -21851,6 +23201,12 @@
     "x-max-length": 24,
     "x-source-hash": "2c1cb5c6"
   },
+  "design-studio.gauge.start-angle": "Start angle",
+  "@design-studio.gauge.start-angle": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "d7659be0"
+  },
   "design-studio.gauge.test-value": "Test value",
   "@design-studio.gauge.test-value": {
     "description": "Name of the made-up sensor and label of the slider that sets it. Max 30 characters.",
@@ -21887,17 +23243,59 @@
     "x-max-length": 30,
     "x-source-hash": "35fa3b90"
   },
+  "design-studio.gauge.value-above": "Above",
+  "@design-studio.gauge.value-above": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "80792346"
+  },
   "design-studio.gauge.value-and-text": "Value and text",
   "@design-studio.gauge.value-and-text": {
     "description": "Section heading. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "a4b55202"
   },
+  "design-studio.gauge.value-below": "Below",
+  "@design-studio.gauge.value-below": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "a53dffff"
+  },
+  "design-studio.gauge.value-center": "Centre",
+  "@design-studio.gauge.value-center": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "45c19322"
+  },
+  "design-studio.gauge.value-default": "By shape",
+  "@design-studio.gauge.value-default": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "239d11c0"
+  },
+  "design-studio.gauge.value-hidden": "Hidden",
+  "@design-studio.gauge.value-hidden": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "7e6fefff"
+  },
   "design-studio.gauge.value-in-range-colour": "Value in range colour",
   "@design-studio.gauge.value-in-range-colour": {
     "description": "Switch: the number takes the colour of its range. Max 40 characters.",
     "x-max-length": 40,
     "x-source-hash": "7b4f06b3"
+  },
+  "design-studio.gauge.value-is-hidden": "The value is hidden.",
+  "@design-studio.gauge.value-is-hidden": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "566ebceb"
+  },
+  "design-studio.gauge.value-position": "Value position",
+  "@design-studio.gauge.value-position": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "4570f6fc"
   },
   "design-studio.gauge.value-size": "Value size",
   "@design-studio.gauge.value-size": {
@@ -21910,6 +23308,30 @@
     "description": "Sentence in the design studio. Max 90 characters.",
     "x-max-length": 90,
     "x-source-hash": "3d34d0b3"
+  },
+  "design-studio.graphs.colour-ranges": "Colour ranges",
+  "@design-studio.graphs.colour-ranges": {
+    "description": "Setting of the graph line or one of its choices. Max 21 characters.",
+    "x-max-length": 21,
+    "x-source-hash": "8de38687"
+  },
+  "design-studio.graphs.curve": "Line shape",
+  "@design-studio.graphs.curve": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "408c433e"
+  },
+  "design-studio.graphs.dashed": "Dashed",
+  "@design-studio.graphs.dashed": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "2fe14ade"
+  },
+  "design-studio.graphs.dotted": "Dotted",
+  "@design-studio.graphs.dotted": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "be454f3c"
   },
   "design-studio.graphs.drawing": "Graph",
   "@design-studio.graphs.drawing": {
@@ -21935,6 +23357,12 @@
     "x-max-length": 80,
     "x-source-hash": "e3ac736c"
   },
+  "design-studio.graphs.grid-lines": "Grid lines",
+  "@design-studio.graphs.grid-lines": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "e9be782a"
+  },
   "design-studio.graphs.labels-are-off": "The labels are off.",
   "@design-studio.graphs.labels-are-off": {
     "description": "Sentence in the design studio. Max 80 characters.",
@@ -21947,11 +23375,23 @@
     "x-max-length": 30,
     "x-source-hash": "673561af"
   },
+  "design-studio.graphs.line-style": "Line style",
+  "@design-studio.graphs.line-style": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "2c4a93b5"
+  },
   "design-studio.graphs.line-width": "Line width (px)",
   "@design-studio.graphs.line-width": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "0152dc1b"
+  },
+  "design-studio.graphs.lower-bound": "Lowest of the scale",
+  "@design-studio.graphs.lower-bound": {
+    "description": "Setting of the graph line or one of its choices. Max 34 characters.",
+    "x-max-length": 34,
+    "x-source-hash": "14749bb1"
   },
   "design-studio.graphs.name": "Graph",
   "@design-studio.graphs.name": {
@@ -22031,6 +23471,18 @@
     "x-max-length": 60,
     "x-source-hash": "d01263e9"
   },
+  "design-studio.graphs.preset-smooth": "Smooth",
+  "@design-studio.graphs.preset-smooth": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "da519387"
+  },
+  "design-studio.graphs.preset-smooth-help": "A curved line with a dot at the last value",
+  "@design-studio.graphs.preset-smooth-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 72 characters.",
+    "x-max-length": 72,
+    "x-source-hash": "99f9d2de"
+  },
   "design-studio.graphs.preset-soft-area": "Soft area",
   "@design-studio.graphs.preset-soft-area": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -22043,17 +23495,65 @@
     "x-max-length": 60,
     "x-source-hash": "e2af09c0"
   },
+  "design-studio.graphs.preset-steps": "Steps",
+  "@design-studio.graphs.preset-steps": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "1de3df70"
+  },
+  "design-studio.graphs.preset-steps-help": "A stepped line with grid lines and marks",
+  "@design-studio.graphs.preset-steps-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 73 characters.",
+    "x-max-length": 73,
+    "x-source-hash": "60ed0a2e"
+  },
+  "design-studio.graphs.show-extremes": "Mark lowest and highest",
+  "@design-studio.graphs.show-extremes": {
+    "description": "Setting of the graph line or one of its choices. Max 38 characters.",
+    "x-max-length": 38,
+    "x-source-hash": "a9e5444e"
+  },
   "design-studio.graphs.show-labels": "Show name and value",
   "@design-studio.graphs.show-labels": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "d66fb0e2"
   },
+  "design-studio.graphs.show-last": "Dot at the last value",
+  "@design-studio.graphs.show-last": {
+    "description": "Setting of the graph line or one of its choices. Max 37 characters.",
+    "x-max-length": 37,
+    "x-source-hash": "e624c8a3"
+  },
   "design-studio.graphs.show-points": "Show points",
   "@design-studio.graphs.show-points": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "d70e8290"
+  },
+  "design-studio.graphs.smooth": "Smooth",
+  "@design-studio.graphs.smooth": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "da519387"
+  },
+  "design-studio.graphs.solid": "Solid",
+  "@design-studio.graphs.solid": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "b8b311b0"
+  },
+  "design-studio.graphs.step": "Steps",
+  "@design-studio.graphs.step": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "1de3df70"
+  },
+  "design-studio.graphs.straight": "Straight",
+  "@design-studio.graphs.straight": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "dc81306b"
   },
   "design-studio.graphs.test-sensor": "Test sensor",
   "@design-studio.graphs.test-sensor": {
@@ -22066,6 +23566,426 @@
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "58a80d5d"
+  },
+  "design-studio.graphs.upper-bound": "Highest of the scale",
+  "@design-studio.graphs.upper-bound": {
+    "description": "Setting of the graph line or one of its choices. Max 34 characters.",
+    "x-max-length": 34,
+    "x-source-hash": "e5dbbf69"
+  },
+  "design-studio.look.add-gradient": "Add gradient",
+  "@design-studio.look.add-gradient": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "412fcadc"
+  },
+  "design-studio.look.add-rule": "Add rule",
+  "@design-studio.look.add-rule": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "a27cff51"
+  },
+  "design-studio.look.add-shadow": "Add shadow",
+  "@design-studio.look.add-shadow": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "6387e28e"
+  },
+  "design-studio.look.add-stop": "Add colour",
+  "@design-studio.look.add-stop": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "7ba337e3"
+  },
+  "design-studio.look.angle": "Angle (degrees)",
+  "@design-studio.look.angle": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "84cca765"
+  },
+  "design-studio.look.between-wrong": "The first value is higher than the second, so this rule never applies.",
+  "@design-studio.look.between-wrong": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 112 characters.",
+    "x-max-length": 112,
+    "x-source-hash": "cd0b7c74"
+  },
+  "design-studio.look.blur": "Blur",
+  "@design-studio.look.blur": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "cd83e673"
+  },
+  "design-studio.look.border-style": "Border style",
+  "@design-studio.look.border-style": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "911cb22e"
+  },
+  "design-studio.look.borders": "Border per side",
+  "@design-studio.look.borders": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "38995209"
+  },
+  "design-studio.look.bottom": "Bottom",
+  "@design-studio.look.bottom": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "479ad21a"
+  },
+  "design-studio.look.brightness": "Brightness",
+  "@design-studio.look.brightness": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "ec811d30"
+  },
+  "design-studio.look.conic": "Conic",
+  "@design-studio.look.conic": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "55d9375b"
+  },
+  "design-studio.look.corner-bottom-left": "Bottom left",
+  "@design-studio.look.corner-bottom-left": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "f5a57b96"
+  },
+  "design-studio.look.corner-bottom-right": "Bottom right",
+  "@design-studio.look.corner-bottom-right": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "b4b7cb63"
+  },
+  "design-studio.look.corner-top-left": "Top left",
+  "@design-studio.look.corner-top-left": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "a0eda50f"
+  },
+  "design-studio.look.corner-top-right": "Top right",
+  "@design-studio.look.corner-top-right": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "d83cbef9"
+  },
+  "design-studio.look.dashed": "Dashed",
+  "@design-studio.look.dashed": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "2fe14ade"
+  },
+  "design-studio.look.delete-shadow": "Delete shadow {n}",
+  "@design-studio.look.delete-shadow": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "a8817aa2"
+  },
+  "design-studio.look.delete-stop": "Delete colour {n}",
+  "@design-studio.look.delete-stop": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "0bc47774"
+  },
+  "design-studio.look.dotted": "Dotted",
+  "@design-studio.look.dotted": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "be454f3c"
+  },
+  "design-studio.look.double": "Double",
+  "@design-studio.look.double": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "52944152"
+  },
+  "design-studio.look.each-corner": "Set each corner",
+  "@design-studio.look.each-corner": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "152beca8"
+  },
+  "design-studio.look.from": "From",
+  "@design-studio.look.from": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "21819769"
+  },
+  "design-studio.look.gradient": "Gradient",
+  "@design-studio.look.gradient": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "2523561c"
+  },
+  "design-studio.look.gradient-type": "Gradient type",
+  "@design-studio.look.gradient-type": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "d2ac05c2"
+  },
+  "design-studio.look.group-border": "Border and corners",
+  "@design-studio.look.group-border": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "8f36f207"
+  },
+  "design-studio.look.group-colour": "Colour",
+  "@design-studio.look.group-colour": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "3a9dfa58"
+  },
+  "design-studio.look.group-effects": "Shadow and effects",
+  "@design-studio.look.group-effects": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "db7aaa43"
+  },
+  "design-studio.look.group-looks": "Looks per state",
+  "@design-studio.look.group-looks": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "2a9ac5d4"
+  },
+  "design-studio.look.group-place": "Size and place",
+  "@design-studio.look.group-place": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "d4cb5b7d"
+  },
+  "design-studio.look.group-text": "Text",
+  "@design-studio.look.group-text": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "71988c4d"
+  },
+  "design-studio.look.hidden": "Hidden in this state",
+  "@design-studio.look.hidden": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 32 characters.",
+    "x-max-length": 32,
+    "x-source-hash": "fa6cc645"
+  },
+  "design-studio.look.hue": "Hue shift (degrees)",
+  "@design-studio.look.hue": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 31 characters.",
+    "x-max-length": 31,
+    "x-source-hash": "61a9c4ec"
+  },
+  "design-studio.look.inset": "Inside the part",
+  "@design-studio.look.inset": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "5554c682"
+  },
+  "design-studio.look.left": "Left",
+  "@design-studio.look.left": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "58eb9032"
+  },
+  "design-studio.look.linear": "Linear",
+  "@design-studio.look.linear": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "e6950b45"
+  },
+  "design-studio.look.looks-help": "Change the look in a certain state. Where several rules fit, a later one wins.",
+  "@design-studio.look.looks-help": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 125 characters.",
+    "x-max-length": 125,
+    "x-source-hash": "3f7beced"
+  },
+  "design-studio.look.outline-colour": "Text outline colour",
+  "@design-studio.look.outline-colour": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 31 characters.",
+    "x-max-length": 31,
+    "x-source-hash": "1de4d1a2"
+  },
+  "design-studio.look.outline-width": "Text outline width",
+  "@design-studio.look.outline-width": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "b294af1e"
+  },
+  "design-studio.look.position": "Place (%)",
+  "@design-studio.look.position": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "f4641c95"
+  },
+  "design-studio.look.radial": "Radial",
+  "@design-studio.look.radial": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "02693d5a"
+  },
+  "design-studio.look.remove-gradient": "Remove gradient",
+  "@design-studio.look.remove-gradient": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "6259aaf2"
+  },
+  "design-studio.look.right": "Right",
+  "@design-studio.look.right": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "883361d5"
+  },
+  "design-studio.look.rule-above": "Above {value}",
+  "@design-studio.look.rule-above": {
+    "description": "Text of the settings of a part or layer in the design studio. {value}: the value of the rule. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "4845e8a7"
+  },
+  "design-studio.look.rule-added": "Rule added",
+  "@design-studio.look.rule-added": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "c961bde7"
+  },
+  "design-studio.look.rule-below": "Below {value}",
+  "@design-studio.look.rule-below": {
+    "description": "Text of the settings of a part or layer in the design studio. {value}: the value of the rule. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "419f5337"
+  },
+  "design-studio.look.rule-between": "From {value} to {to}",
+  "@design-studio.look.rule-between": {
+    "description": "Text of the settings of a part or layer in the design studio. {to}: the second value of the rule. {value}: the value of the rule. Max 32 characters.",
+    "x-max-length": 32,
+    "x-source-hash": "4a018e63"
+  },
+  "design-studio.look.rule-deleted": "Rule deleted",
+  "@design-studio.look.rule-deleted": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "92e561e3"
+  },
+  "design-studio.look.rule-look": "Look for rule {n}",
+  "@design-studio.look.rule-look": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "1a4723ff"
+  },
+  "design-studio.look.rule-n": "{n}. {name}",
+  "@design-studio.look.rule-n": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. {name}: the name of the part, layer or rule. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "76dff9d0"
+  },
+  "design-studio.look.rule-state": "State is {states}",
+  "@design-studio.look.rule-state": {
+    "description": "Text of the settings of a part or layer in the design studio. {states}: the states of the rule. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "0f301361"
+  },
+  "design-studio.look.same-as-all": "Same as all sides",
+  "@design-studio.look.same-as-all": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "446e3a90"
+  },
+  "design-studio.look.saturate": "Colour strength",
+  "@design-studio.look.saturate": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "d9bf921b"
+  },
+  "design-studio.look.shadow-n": "Shadow {n}",
+  "@design-studio.look.shadow-n": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "058a192c"
+  },
+  "design-studio.look.shadows": "Shadows",
+  "@design-studio.look.shadows": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "2a19bdc0"
+  },
+  "design-studio.look.skew-x": "Slant sideways (degrees)",
+  "@design-studio.look.skew-x": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 39 characters.",
+    "x-max-length": 39,
+    "x-source-hash": "89fb2ea7"
+  },
+  "design-studio.look.skew-y": "Slant up and down (degrees)",
+  "@design-studio.look.skew-y": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 44 characters.",
+    "x-max-length": 44,
+    "x-source-hash": "0d2a2d33"
+  },
+  "design-studio.look.solid": "Solid",
+  "@design-studio.look.solid": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "b8b311b0"
+  },
+  "design-studio.look.spread": "Spread",
+  "@design-studio.look.spread": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "b11fb1f5"
+  },
+  "design-studio.look.stop": "Colour {n}",
+  "@design-studio.look.stop": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "b79b2530"
+  },
+  "design-studio.look.to": "To",
+  "@design-studio.look.to": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "f4b06ef6"
+  },
+  "design-studio.look.top": "Top",
+  "@design-studio.look.top": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "d5cdfcf7"
+  },
+  "design-studio.look.when": "When",
+  "@design-studio.look.when": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "cf9c7aa2"
+  },
+  "design-studio.look.when-above": "Above a value",
+  "@design-studio.look.when-above": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "a870ce21"
+  },
+  "design-studio.look.when-below": "Below a value",
+  "@design-studio.look.when-below": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "f9df2c64"
+  },
+  "design-studio.look.when-between": "Between two values",
+  "@design-studio.look.when-between": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "8afb40a9"
+  },
+  "design-studio.look.when-off": "Off",
+  "@design-studio.look.when-off": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "ca7981b4"
+  },
+  "design-studio.look.when-on": "On",
+  "@design-studio.look.when-on": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "13001175"
+  },
+  "design-studio.look.when-state": "One of these states",
+  "@design-studio.look.when-state": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 31 characters.",
+    "x-max-length": 31,
+    "x-source-hash": "119de101"
   },
   "design-studio.menu.actions": "Actions",
   "@design-studio.menu.actions": {
@@ -22898,6 +24818,12 @@
     "x-max-length": 30,
     "x-source-hash": "92bcd198"
   },
+  "design-studio.selection.heighten": "Height of {name}",
+  "@design-studio.selection.heighten": {
+    "description": "Text of the settings of a part or layer in the design studio. {name}: the name of the part, layer or rule. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "fb4e25d0"
+  },
   "design-studio.selection.how-to": "Click a part to select it, then drag it. The handles change its size, turn and shape.",
   "@design-studio.selection.how-to": {
     "description": "First sentences under the preview while parts can be edited. The text of the control follows. Max 130 characters.",
@@ -22964,6 +24890,12 @@
     "x-max-length": 30,
     "x-source-hash": "8f2364e1"
   },
+  "design-studio.selection.part-face": "Dial",
+  "@design-studio.selection.part-face": {
+    "description": "Name of a part of the analogue clock in the design studio. Max 32 characters.",
+    "x-max-length": 32,
+    "x-source-hash": "9f2c3557"
+  },
   "design-studio.selection.part-fill": "Fill",
   "@design-studio.selection.part-fill": {
     "description": "Part of a slider: the filled piece of the track. Max 24 characters.",
@@ -22981,6 +24913,18 @@
     "description": "Part of a slider: the knob that is dragged. Max 24 characters.",
     "x-max-length": 24,
     "x-source-hash": "fa04ae3d"
+  },
+  "design-studio.selection.part-handle-high": "Upper handle",
+  "@design-studio.selection.part-handle-high": {
+    "description": "Name of the second handle of a slider with two handles. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "322b6a3b"
+  },
+  "design-studio.selection.part-hour": "Hour hand",
+  "@design-studio.selection.part-hour": {
+    "description": "Name of a part of the analogue clock in the design studio. Max 32 characters.",
+    "x-max-length": 32,
+    "x-source-hash": "b53f40bf"
   },
   "design-studio.selection.part-icon": "Icon",
   "@design-studio.selection.part-icon": {
@@ -23012,11 +24956,23 @@
     "x-max-length": 30,
     "x-source-hash": "8710a4be"
   },
+  "design-studio.selection.part-marks": "Marks and numbers",
+  "@design-studio.selection.part-marks": {
+    "description": "Name of a part of the analogue clock in the design studio. Max 32 characters.",
+    "x-max-length": 32,
+    "x-source-hash": "0a290530"
+  },
   "design-studio.selection.part-meta": "Details",
   "@design-studio.selection.part-meta": {
     "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "45989de4"
+  },
+  "design-studio.selection.part-minute": "Minute hand",
+  "@design-studio.selection.part-minute": {
+    "description": "Name of a part of the analogue clock in the design studio. Max 32 characters.",
+    "x-max-length": 32,
+    "x-source-hash": "54ef0773"
   },
   "design-studio.selection.part-name": "Name",
   "@design-studio.selection.part-name": {
@@ -23042,11 +24998,23 @@
     "x-max-length": 30,
     "x-source-hash": "a6d20aa6"
   },
+  "design-studio.selection.part-range": "Temperature bar",
+  "@design-studio.selection.part-range": {
+    "description": "Name of a part in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "a8762602"
+  },
   "design-studio.selection.part-ranges": "Colour ranges",
   "@design-studio.selection.part-ranges": {
     "description": "Part of a gauge. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "8de38687"
+  },
+  "design-studio.selection.part-second": "Second hand",
+  "@design-studio.selection.part-second": {
+    "description": "Name of a part of the analogue clock in the design studio. Max 32 characters.",
+    "x-max-length": 32,
+    "x-source-hash": "458b3e46"
   },
   "design-studio.selection.part-state": "State text",
   "@design-studio.selection.part-state": {
@@ -23089,6 +25057,12 @@
     "description": "Part of a gauge or slider: the value shown. Max 24 characters.",
     "x-max-length": 24,
     "x-source-hash": "8e37953d"
+  },
+  "design-studio.selection.part-value-high": "Upper value",
+  "@design-studio.selection.part-value-high": {
+    "description": "Name of the second value of a slider with two handles. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "6fe15999"
   },
   "design-studio.selection.part-wind": "Wind",
   "@design-studio.selection.part-wind": {
@@ -23138,17 +25112,47 @@
     "x-max-length": 50,
     "x-source-hash": "89069cde"
   },
+  "design-studio.selection.widen": "Width of {name}",
+  "@design-studio.selection.widen": {
+    "description": "Text of the settings of a part or layer in the design studio. {name}: the name of the part, layer or rule. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "c13fdc11"
+  },
   "design-studio.separator.about-the-preview": "A text layer can sit on the line as a heading.",
   "@design-studio.separator.about-the-preview": {
     "description": "Sentence in the design studio. Max 90 characters.",
     "x-max-length": 90,
     "x-source-hash": "e432d878"
   },
+  "design-studio.separator.align": "Alignment",
+  "@design-studio.separator.align": {
+    "description": "Label of a setting in the design studio. Max 13 characters.",
+    "x-max-length": 13,
+    "x-source-hash": "9d597870"
+  },
+  "design-studio.separator.center": "Centre",
+  "@design-studio.separator.center": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "45c19322"
+  },
   "design-studio.separator.colour": "Line colour",
   "@design-studio.separator.colour": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "673561af"
+  },
+  "design-studio.separator.dash": "Dash (px)",
+  "@design-studio.separator.dash": {
+    "description": "Label of a setting in the design studio. Max 13 characters.",
+    "x-max-length": 13,
+    "x-source-hash": "c85b0f64"
+  },
+  "design-studio.separator.dash-help": "Draws the line in dashes of this length.",
+  "@design-studio.separator.dash-help": {
+    "description": "Help text under a setting in the design studio. Max 56 characters.",
+    "x-max-length": 56,
+    "x-source-hash": "e4328ca2"
   },
   "design-studio.separator.dashed": "Dashed",
   "@design-studio.separator.dashed": {
@@ -23168,11 +25172,47 @@
     "x-max-length": 30,
     "x-source-hash": "be454f3c"
   },
+  "design-studio.separator.double": "Double line",
+  "@design-studio.separator.double": {
+    "description": "Label of a setting in the design studio. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "18ea2194"
+  },
+  "design-studio.separator.end": "End",
+  "@design-studio.separator.end": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "f4db1e48"
+  },
+  "design-studio.separator.gap": "Gap (px)",
+  "@design-studio.separator.gap": {
+    "description": "Label of a setting in the design studio. Max 12 characters.",
+    "x-max-length": 12,
+    "x-source-hash": "b80d9421"
+  },
+  "design-studio.separator.gap-help": "The space between the dashes. Left empty, it is as long as a dash.",
+  "@design-studio.separator.gap-help": {
+    "description": "Help text under a setting in the design studio. Max 93 characters.",
+    "x-max-length": 93,
+    "x-source-hash": "807442c6"
+  },
   "design-studio.separator.horizontal": "Horizontal",
   "@design-studio.separator.horizontal": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "0abba441"
+  },
+  "design-studio.separator.length": "Length (%)",
+  "@design-studio.separator.length": {
+    "description": "Label of a setting in the design studio. Max 14 characters.",
+    "x-max-length": 14,
+    "x-source-hash": "1f5604aa"
+  },
+  "design-studio.separator.length-help": "Of the width, or of the height for a vertical line.",
+  "@design-studio.separator.length-help": {
+    "description": "Help text under a setting in the design studio. Max 72 characters.",
+    "x-max-length": 72,
+    "x-source-hash": "ebddb5ac"
   },
   "design-studio.separator.line": "Line",
   "@design-studio.separator.line": {
@@ -23197,6 +25237,18 @@
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "dc937b59"
+  },
+  "design-studio.separator.preset-accent": "Accent",
+  "@design-studio.separator.preset-accent": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "a5c6fb18"
+  },
+  "design-studio.separator.preset-accent-help": "A short bar at the start",
+  "@design-studio.separator.preset-accent-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 34 characters.",
+    "x-max-length": 34,
+    "x-source-hash": "971489e2"
   },
   "design-studio.separator.preset-bold": "Bold",
   "@design-studio.separator.preset-bold": {
@@ -23246,6 +25298,18 @@
     "x-max-length": 60,
     "x-source-hash": "4acbe6a8"
   },
+  "design-studio.separator.preset-double": "Double",
+  "@design-studio.separator.preset-double": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "52944152"
+  },
+  "design-studio.separator.preset-double-help": "Two fine lines",
+  "@design-studio.separator.preset-double-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "0b23aa6e"
+  },
   "design-studio.separator.preset-glow": "Glow",
   "@design-studio.separator.preset-glow": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -23276,6 +25340,18 @@
     "x-max-length": 18,
     "x-source-hash": "7e8cd205"
   },
+  "design-studio.separator.preset-pills": "Short pills",
+  "@design-studio.separator.preset-pills": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "867b12fb"
+  },
+  "design-studio.separator.preset-pills-help": "Round dashes in the middle",
+  "@design-studio.separator.preset-pills-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 37 characters.",
+    "x-max-length": 37,
+    "x-source-hash": "7b531724"
+  },
   "design-studio.separator.preset-shine": "Shine",
   "@design-studio.separator.preset-shine": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -23288,11 +25364,29 @@
     "x-max-length": 60,
     "x-source-hash": "01c21912"
   },
+  "design-studio.separator.round": "Round ends",
+  "@design-studio.separator.round": {
+    "description": "Label of a setting in the design studio. Max 14 characters.",
+    "x-max-length": 14,
+    "x-source-hash": "c7378a6e"
+  },
+  "design-studio.separator.shape": "Line shape",
+  "@design-studio.separator.shape": {
+    "description": "Name of the group of line settings in the change history. Max 14 characters.",
+    "x-max-length": 14,
+    "x-source-hash": "408c433e"
+  },
   "design-studio.separator.solid": "Solid",
   "@design-studio.separator.solid": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "x-max-length": 30,
     "x-source-hash": "b8b311b0"
+  },
+  "design-studio.separator.start": "Start",
+  "@design-studio.separator.start": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "x-max-length": 10,
+    "x-source-hash": "e4bb9f1e"
   },
   "design-studio.separator.style": "Line style",
   "@design-studio.separator.style": {
@@ -23321,6 +25415,24 @@
       "slider-builder.slider-builder.about-the-preview"
     ]
   },
+  "design-studio.slider.add-range": "Add range",
+  "@design-studio.slider.add-range": {
+    "description": "Button: adds one colour range. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "55fb64b6"
+  },
+  "design-studio.slider.colour-of-range-n": "Colour of range {n}",
+  "@design-studio.slider.colour-of-range-n": {
+    "description": "Field label. n is the number of the range. {n}: the number of the range. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "23d8a699"
+  },
+  "design-studio.slider.colour-ranges-help": "Colours that depend on the value. A range runs up to the next one.",
+  "@design-studio.slider.colour-ranges-help": {
+    "description": "Help above the colour ranges. Max 110 characters.",
+    "x-max-length": 110,
+    "x-source-hash": "789890d9"
+  },
   "design-studio.slider.contrast-is-not-checked": "Contrast is not checked for a drawing in its own colours. Check that the slider is easy to see in light and dark.",
   "@design-studio.slider.contrast-is-not-checked": {
     "description": "Note shown while a drawing does not use the slider colour. Max 180 characters.",
@@ -23329,6 +25441,12 @@
     "x-aliases": [
       "slider-builder.slider-builder.contrast-is-not-checked"
     ]
+  },
+  "design-studio.slider.delete-range-n": "Delete range {n}",
+  "@design-studio.slider.delete-range-n": {
+    "description": "Button label. n is the number of the range. {n}: the number of the range. Max 40 characters.",
+    "x-max-length": 40,
+    "x-source-hash": "235e9085"
   },
   "design-studio.slider.direction": "Direction",
   "@design-studio.slider.direction": {
@@ -23357,6 +25475,30 @@
       "slider-builder.slider-builder.horizontal"
     ]
   },
+  "design-studio.slider.least-distance": "Least distance",
+  "@design-studio.slider.least-distance": {
+    "description": "Field label: how close the two handles may come. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "2f5ed745"
+  },
+  "design-studio.slider.limits-help": "Saved only when filled in. Applying the design sets them on the card.",
+  "@design-studio.slider.limits-help": {
+    "description": "Help above minimum, maximum and step. Max 130 characters.",
+    "x-max-length": 130,
+    "x-source-hash": "0e77fbd6"
+  },
+  "design-studio.slider.maximum": "Maximum",
+  "@design-studio.slider.maximum": {
+    "description": "Field label: the highest value of the slider. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "66c9ab17"
+  },
+  "design-studio.slider.minimum": "Minimum",
+  "@design-studio.slider.minimum": {
+    "description": "Field label: the lowest value of the slider. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "735beee2"
+  },
   "design-studio.slider.name": "Slider",
   "@design-studio.slider.name": {
     "description": "Name of the thing being edited, shown in the title of the settings panel. Max 25 characters.",
@@ -23365,6 +25507,12 @@
     "x-aliases": [
       "slider-builder.slider-builder.slider"
     ]
+  },
+  "design-studio.slider.needs-two-handles": "The slider has one handle.",
+  "@design-studio.slider.needs-two-handles": {
+    "description": "Why the upper handle or value is not shown. Max 60 characters.",
+    "x-max-length": 60,
+    "x-source-hash": "1bd9ec41"
   },
   "design-studio.slider.play-entity": "Entity for play condition",
   "@design-studio.slider.play-entity": {
@@ -23375,6 +25523,42 @@
       "slider-builder.slider-builder.play-entity"
     ]
   },
+  "design-studio.slider.range-from": "From",
+  "@design-studio.slider.range-from": {
+    "description": "Field label: the value where a colour range starts. Max 16 characters.",
+    "x-max-length": 16,
+    "x-source-hash": "21819769"
+  },
+  "design-studio.slider.range-n": "Range {n}",
+  "@design-studio.slider.range-n": {
+    "description": "Heading of one colour range. n is its number. {n}: the number of the range. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "b67c65db"
+  },
+  "design-studio.slider.ranges-gradient": "Blend",
+  "@design-studio.slider.ranges-gradient": {
+    "description": "Option: the ranges blend into each other along the track. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "ee6cfb23"
+  },
+  "design-studio.slider.ranges-segments": "Blocks",
+  "@design-studio.slider.ranges-segments": {
+    "description": "Option: each range is a block along the track. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "1cd5a668"
+  },
+  "design-studio.slider.ranges-show-as": "Show ranges as",
+  "@design-studio.slider.ranges-show-as": {
+    "description": "Field label: how the colour ranges are drawn. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "f096878c"
+  },
+  "design-studio.slider.ranges-solid": "One colour",
+  "@design-studio.slider.ranges-solid": {
+    "description": "Option: the fill has the colour of the value's range. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "95230b16"
+  },
   "design-studio.slider.saving-removes-this-drawing": "Saving removes this drawing from the slider.",
   "@design-studio.slider.saving-removes-this-drawing": {
     "description": "Second sentence of a warning about a stored drawing that can no longer be used, after \"This drawing cannot be shown, so the slider uses its normal part.\" The user can keep the stored drawing by closing without saving. Max 85 characters.",
@@ -23384,6 +25568,36 @@
       "slider-builder.slider-builder.saving-removes-this-drawing"
     ]
   },
+  "design-studio.slider.start-temperature": "Temperature range",
+  "@design-studio.slider.start-temperature": {
+    "description": "Button: a ready-made design for a temperature. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "a9f239fe"
+  },
+  "design-studio.slider.start-traffic": "Traffic light",
+  "@design-studio.slider.start-traffic": {
+    "description": "Button: a ready-made design with green, orange and red. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "fcf40410"
+  },
+  "design-studio.slider.starting-designs": "Starting designs",
+  "@design-studio.slider.starting-designs": {
+    "description": "Heading above buttons with ready-made slider designs. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "ccb9c06f"
+  },
+  "design-studio.slider.step": "Step",
+  "@design-studio.slider.step": {
+    "description": "Field label: how much one step changes the value. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "8e6a6cca"
+  },
+  "design-studio.slider.test-number": "Test number",
+  "@design-studio.slider.test-number": {
+    "description": "Name of the made-up number the preview slider is tested on. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "1f913979"
+  },
   "design-studio.slider.track-colour": "Track colour",
   "@design-studio.slider.track-colour": {
     "description": "Label of the colour field for the part of the slider that is not filled. Max 30 characters.",
@@ -23392,6 +25606,18 @@
     "x-aliases": [
       "slider-builder.slider-builder.track-colour"
     ]
+  },
+  "design-studio.slider.two-handles": "Two handles",
+  "@design-studio.slider.two-handles": {
+    "description": "Switch label: the slider sets a low and a high value. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "a82d5d62"
+  },
+  "design-studio.slider.values-and-ranges": "Values and ranges",
+  "@design-studio.slider.values-and-ranges": {
+    "description": "Heading in the design studio. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "5b79b740"
   },
   "design-studio.slider.vertical": "Vertical",
   "@design-studio.slider.vertical": {
@@ -23744,6 +25970,12 @@
     "x-max-length": 30,
     "x-source-hash": "d06305ed"
   },
+  "design-studio.weather.column": "Under each other",
+  "@design-studio.weather.column": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 24 characters.",
+    "x-max-length": 24,
+    "x-source-hash": "7527199d"
+  },
   "design-studio.weather.condition": "Condition",
   "@design-studio.weather.condition": {
     "description": "Test value under the preview. Max 30 characters.",
@@ -23755,6 +25987,12 @@
     "description": "Shown when a part cannot be seen because a setting leaves it out. Max 80 characters.",
     "x-max-length": 80,
     "x-source-hash": "2cfb190b"
+  },
+  "design-studio.weather.day-names": "Day names",
+  "@design-studio.weather.day-names": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "ef24a65b"
   },
   "design-studio.weather.days": "Days in the forecast",
   "@design-studio.weather.days": {
@@ -23768,11 +26006,35 @@
     "x-max-length": 80,
     "x-source-hash": "542372eb"
   },
+  "design-studio.weather.item-gap": "Space between days",
+  "@design-studio.weather.item-gap": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 30 characters.",
+    "x-max-length": 30,
+    "x-source-hash": "06b35bd3"
+  },
+  "design-studio.weather.layout": "Layout",
+  "@design-studio.weather.layout": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "a5119091"
+  },
+  "design-studio.weather.long": "Full",
+  "@design-studio.weather.long": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "008dacb6"
+  },
   "design-studio.weather.name": "Weather",
   "@design-studio.weather.name": {
     "description": "Name of the module, after the title of the studio. Max 20 characters.",
     "x-max-length": 20,
     "x-source-hash": "a0bba638"
+  },
+  "design-studio.weather.narrow": "One letter",
+  "@design-studio.weather.narrow": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "6a8be84f"
   },
   "design-studio.weather.night": "Night",
   "@design-studio.weather.night": {
@@ -23815,6 +26077,18 @@
     "description": "Name or description of a ready-made weather design in the list of presets. Max 60 characters.",
     "x-max-length": 60,
     "x-source-hash": "2e5b73d3"
+  },
+  "design-studio.weather.preset-column": "Column",
+  "@design-studio.weather.preset-column": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "3fdc9a58"
+  },
+  "design-studio.weather.preset-column-help": "Temperature and condition under a big icon",
+  "@design-studio.weather.preset-column-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 73 characters.",
+    "x-max-length": 73,
+    "x-source-hash": "18f4482b"
   },
   "design-studio.weather.preset-compact": "Compact",
   "@design-studio.weather.preset-compact": {
@@ -23863,6 +26137,30 @@
     "description": "Name or description of a ready-made weather design in the list of presets. Max 60 characters.",
     "x-max-length": 60,
     "x-source-hash": "d3a5c4cd"
+  },
+  "design-studio.weather.preset-week": "Week",
+  "@design-studio.weather.preset-week": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "e78041ab"
+  },
+  "design-studio.weather.preset-week-help": "Now, with a tight week of days below",
+  "@design-studio.weather.preset-week-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 73 characters.",
+    "x-max-length": 73,
+    "x-source-hash": "69aec95c"
+  },
+  "design-studio.weather.row": "Side by side",
+  "@design-studio.weather.row": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "a3d7b387"
+  },
+  "design-studio.weather.short": "Short",
+  "@design-studio.weather.short": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "x-max-length": 20,
+    "x-source-hash": "f5d61ead"
   },
   "design-studio.weather.show-condition": "Show condition",
   "@design-studio.weather.show-condition": {
@@ -38159,6 +40457,12 @@
     "description": "Toast when the chosen saved slider was deleted in the meantime; nothing was changed. {name} is the saved slider's name, as the user typed it. {name}: The value that replaces name in the text. Max 65 characters.",
     "x-max-length": 65,
     "x-source-hash": "4710b880"
+  },
+  "look-editor.my-sliders.range-help": "A slider saved with its own minimum, maximum or step sets them on this card.",
+  "@look-editor.my-sliders.range-help": {
+    "description": "Help below the list of saved sliders. Max 130 characters.",
+    "x-max-length": 130,
+    "x-source-hash": "d7a48d1c"
   },
   "look-editor.own-drawings.drawing-removed": "Drawing removed.",
   "@look-editor.own-drawings.drawing-removed": {

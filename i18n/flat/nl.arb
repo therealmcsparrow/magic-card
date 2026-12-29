@@ -11265,6 +11265,55 @@
     "x-max-length": 5,
     "x-source-hash": "dea79332"
   },
+  "card-editor.bar-editor.range-gradient": "Verloop",
+  "@card-editor.bar-editor.range-gradient": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Gradient",
+    "x-max-length": 40,
+    "x-source-hash": "2523561c"
+  },
+  "card-editor.bar-editor.range-segments": "Segmenten",
+  "@card-editor.bar-editor.range-segments": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Segments",
+    "x-max-length": 40,
+    "x-source-hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.range-solid": "Eén kleur",
+  "@card-editor.bar-editor.range-solid": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "One colour",
+    "x-max-length": 40,
+    "x-source-hash": "95230b16"
+  },
+  "card-editor.bar-editor.range-style": "Stijl van de kleurbereiken",
+  "@card-editor.bar-editor.range-style": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Colour ranges look",
+    "x-max-length": 40,
+    "x-source-hash": "1bfb09e5"
+  },
+  "card-editor.bar-editor.segment-gap": "Ruimte tussen segmenten (px)",
+  "@card-editor.bar-editor.segment-gap": {
+    "description": "Label in the settings of a bar. Max 45 characters.",
+    "source_text": "Gap between segments (px)",
+    "x-max-length": 45,
+    "x-source-hash": "63679077"
+  },
+  "card-editor.bar-editor.segments": "Segmenten",
+  "@card-editor.bar-editor.segments": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Segments",
+    "x-max-length": 40,
+    "x-source-hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.show-limits": "Minimum en maximum tonen",
+  "@card-editor.bar-editor.show-limits": {
+    "description": "Label in the settings of a bar. Max 44 characters.",
+    "source_text": "Show minimum and maximum",
+    "x-max-length": 44,
+    "x-source-hash": "0280f438"
+  },
   "card-editor.bar-editor.show-value": "Waarde tonen",
   "@card-editor.bar-editor.show-value": {
     "description": "Toggle that shows the number next to the bar. Max 20 characters.",
@@ -11279,12 +11328,61 @@
     "x-max-length": 185,
     "x-source-hash": "d6afd750"
   },
+  "card-editor.bar-editor.ticks": "Schaalstreepjes",
+  "@card-editor.bar-editor.ticks": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Scale marks",
+    "x-max-length": 40,
+    "x-source-hash": "6888f11d"
+  },
+  "card-editor.bar-editor.value-above": "Erboven",
+  "@card-editor.bar-editor.value-above": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Above",
+    "x-max-length": 40,
+    "x-source-hash": "80792346"
+  },
+  "card-editor.bar-editor.value-end": "Aan het eind",
+  "@card-editor.bar-editor.value-end": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "At the end",
+    "x-max-length": 40,
+    "x-source-hash": "54b962b8"
+  },
+  "card-editor.bar-editor.value-hidden": "Verborgen",
+  "@card-editor.bar-editor.value-hidden": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Hidden",
+    "x-max-length": 40,
+    "x-source-hash": "7e6fefff"
+  },
+  "card-editor.bar-editor.value-inside": "In de balk",
+  "@card-editor.bar-editor.value-inside": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Inside the bar",
+    "x-max-length": 40,
+    "x-source-hash": "21683b0b"
+  },
+  "card-editor.bar-editor.value-position": "Plaats van de waarde",
+  "@card-editor.bar-editor.value-position": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Value position",
+    "x-max-length": 40,
+    "x-source-hash": "4570f6fc"
+  },
   "card-editor.bar-editor.vertical": "Verticaal",
   "@card-editor.bar-editor.vertical": {
     "description": "Direction option: the bar fills from bottom to top. Max 15 characters.",
     "source_text": "Vertical",
     "x-max-length": 15,
     "x-source-hash": "727cd3a6"
+  },
+  "card-editor.bar-editor.zero-line": "Nullijn: vulling begint bij",
+  "@card-editor.bar-editor.zero-line": {
+    "description": "Label in the settings of a bar. Max 45 characters.",
+    "source_text": "Zero line: fill starts at",
+    "x-max-length": 45,
+    "x-source-hash": "d49d0116"
   },
   "card-editor.base-editor.no-settings-for-this-module": "Geen instellingen voor deze module.",
   "@card-editor.base-editor.no-settings-for-this-module": {
@@ -11467,6 +11565,76 @@
     "source_text": "Outline",
     "x-max-length": 15,
     "x-source-hash": "eabbf3ab"
+  },
+  "card-editor.button-editor.press": "Effect bij indrukken",
+  "@card-editor.button-editor.press": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Press effect",
+    "x-max-length": 40,
+    "x-source-hash": "0e6a9765"
+  },
+  "card-editor.button-editor.press-glow": "Gloed",
+  "@card-editor.button-editor.press-glow": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Glow",
+    "x-max-length": 40,
+    "x-source-hash": "f534ed97"
+  },
+  "card-editor.button-editor.press-none": "Geen",
+  "@card-editor.button-editor.press-none": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "None",
+    "x-max-length": 40,
+    "x-source-hash": "dc937b59"
+  },
+  "card-editor.button-editor.press-shrink": "Krimpen",
+  "@card-editor.button-editor.press-shrink": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Shrink",
+    "x-max-length": 40,
+    "x-source-hash": "33435b97"
+  },
+  "card-editor.button-editor.press-sink": "Zakken",
+  "@card-editor.button-editor.press-sink": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Sink",
+    "x-max-length": 40,
+    "x-source-hash": "35d86691"
+  },
+  "card-editor.button-editor.second-attribute": "Attribuut op de tweede regel",
+  "@card-editor.button-editor.second-attribute": {
+    "description": "Label or help text of a button setting. Max 51 characters.",
+    "source_text": "Attribute on the second line",
+    "x-max-length": 51,
+    "x-source-hash": "7acff465"
+  },
+  "card-editor.button-editor.second-entity": "Entiteit van de tweede regel",
+  "@card-editor.button-editor.second-entity": {
+    "description": "Label or help text of a button setting. Max 45 characters.",
+    "source_text": "Entity of the second line",
+    "x-max-length": 45,
+    "x-source-hash": "ca970689"
+  },
+  "card-editor.button-editor.second-line": "Tweede regel",
+  "@card-editor.button-editor.second-line": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Second line",
+    "x-max-length": 40,
+    "x-source-hash": "c8b588f7"
+  },
+  "card-editor.button-editor.second-line-help": "Een kleinere regel onder het label.",
+  "@card-editor.button-editor.second-line-help": {
+    "description": "Label or help text of a button setting. Max 56 characters.",
+    "source_text": "A smaller line under the label.",
+    "x-max-length": 56,
+    "x-source-hash": "bfd4e22f"
+  },
+  "card-editor.button-editor.second-text": "Tekst van de tweede regel",
+  "@card-editor.button-editor.second-text": {
+    "description": "Label or help text of a button setting. Max 42 characters.",
+    "source_text": "Text of the second line",
+    "x-max-length": 42,
+    "x-source-hash": "a5161ceb"
   },
   "card-editor.button-editor.show-state": "Status tonen",
   "@card-editor.button-editor.show-state": {
@@ -12957,12 +13125,47 @@
     "x-max-length": 15,
     "x-source-hash": "0a56a0dd"
   },
+  "card-editor.clock-editor.above": "Boven de tijd",
+  "@card-editor.clock-editor.above": {
+    "description": "Date place option. Max 20 characters.",
+    "source_text": "Above the time",
+    "x-max-length": 20,
+    "x-source-hash": "7c772905"
+  },
+  "card-editor.clock-editor.analogue": "Analoog",
+  "@card-editor.clock-editor.analogue": {
+    "description": "Clock face option showing a dial with hands. Max 16 characters.",
+    "source_text": "Analogue",
+    "x-max-length": 16,
+    "x-source-hash": "8723a856"
+  },
+  "card-editor.clock-editor.automatic": "Automatisch",
+  "@card-editor.clock-editor.automatic": {
+    "description": "Option that follows the usual way of the time format. Max 16 characters.",
+    "source_text": "Automatic",
+    "x-max-length": 16,
+    "x-source-hash": "d461a493"
+  },
   "card-editor.clock-editor.automatic-format-from-your-profile": "Automatisch ({format}, uit je profiel)",
   "@card-editor.clock-editor.automatic-format-from-your-profile": {
     "description": "Option for the clock's hour format. {format} is the format taken from the user's Home Assistant profile, for example 24-hour. {format}: The value that replaces format in the text. Max 65 characters.",
     "source_text": "Automatic ({format}, from your profile)",
     "x-max-length": 65,
     "x-source-hash": "600a8008"
+  },
+  "card-editor.clock-editor.below": "Onder de tijd",
+  "@card-editor.clock-editor.below": {
+    "description": "Date place option. Max 20 characters.",
+    "source_text": "Below the time",
+    "x-max-length": 20,
+    "x-source-hash": "d7448c81"
+  },
+  "card-editor.clock-editor.clock-face": "Wijzerplaat of cijfers",
+  "@card-editor.clock-editor.clock-face": {
+    "description": "Dropdown choosing a digital time or a dial with hands. Max 24 characters.",
+    "source_text": "Clock face",
+    "x-max-length": 24,
+    "x-source-hash": "575d66a4"
   },
   "card-editor.clock-editor.custom-pattern": "Eigen patroon",
   "@card-editor.clock-editor.custom-pattern": {
@@ -12985,12 +13188,47 @@
     "x-max-length": 20,
     "x-source-hash": "5067473c"
   },
+  "card-editor.clock-editor.date-place": "Plaats van de datum",
+  "@card-editor.clock-editor.date-place": {
+    "description": "Dropdown choosing where the date is shown next to the time. Max 24 characters.",
+    "source_text": "Place of the date",
+    "x-max-length": 24,
+    "x-source-hash": "70b4f762"
+  },
+  "card-editor.clock-editor.digital": "Digitaal",
+  "@card-editor.clock-editor.digital": {
+    "description": "Clock face option showing the time in figures. Max 16 characters.",
+    "source_text": "Digital",
+    "x-max-length": 16,
+    "x-source-hash": "42be1f53"
+  },
+  "card-editor.clock-editor.end": "Na de tijd",
+  "@card-editor.clock-editor.end": {
+    "description": "Date place option: on the side where reading ends. Max 20 characters.",
+    "source_text": "After the time",
+    "x-max-length": 20,
+    "x-source-hash": "c997cbc1"
+  },
+  "card-editor.clock-editor.hours": "Elk uur",
+  "@card-editor.clock-editor.hours": {
+    "description": "Option showing a mark or number at every hour. Max 16 characters.",
+    "source_text": "Every hour",
+    "x-max-length": 16,
+    "x-source-hash": "a4bac465"
+  },
   "card-editor.clock-editor.iso-example": "ISO ({example})",
   "@card-editor.clock-editor.iso-example": {
     "description": "Date format option. {example} is a sample date in this format, for example 2026-10-28. ISO is the international standard date format. {example}: The value that replaces example in the text. Max 25 characters.",
     "source_text": "ISO ({example})",
     "x-max-length": 25,
     "x-source-hash": "95d21a5b"
+  },
+  "card-editor.clock-editor.leading-zero": "Nul voor het uur",
+  "@card-editor.clock-editor.leading-zero": {
+    "description": "Dropdown choosing whether 9 o'clock is written as 09. Max 32 characters.",
+    "source_text": "Leading zero on the hour",
+    "x-max-length": 32,
+    "x-source-hash": "52fd6fc2"
   },
   "card-editor.clock-editor.long-example": "Lang ({example})",
   "@card-editor.clock-editor.long-example": {
@@ -12999,6 +13237,13 @@
     "x-max-length": 30,
     "x-source-hash": "b695f8cd"
   },
+  "card-editor.clock-editor.marks": "Streepjes",
+  "@card-editor.clock-editor.marks": {
+    "description": "Dropdown choosing the tick marks around an analogue clock. Max 24 characters.",
+    "source_text": "Marks on the dial",
+    "x-max-length": 24,
+    "x-source-hash": "ba0071cd"
+  },
   "card-editor.clock-editor.medium-example": "Gemiddeld ({example})",
   "@card-editor.clock-editor.medium-example": {
     "description": "Date format option (medium length, between Long and Short). {example} is a sample date written in this format. {example}: The value that replaces example in the text. Max 30 characters.",
@@ -13006,12 +13251,54 @@
     "x-max-length": 30,
     "x-source-hash": "3487f256"
   },
+  "card-editor.clock-editor.minutes": "Elke minuut",
+  "@card-editor.clock-editor.minutes": {
+    "description": "Option showing a mark at every minute. Max 16 characters.",
+    "source_text": "Every minute",
+    "x-max-length": 16,
+    "x-source-hash": "3c14fb8a"
+  },
+  "card-editor.clock-editor.no": "Nee",
+  "@card-editor.clock-editor.no": {
+    "description": "Option that writes the hour without a zero in front. Max 8 characters.",
+    "source_text": "No",
+    "x-max-length": 8,
+    "x-source-hash": "1ea442a1"
+  },
+  "card-editor.clock-editor.none": "Geen",
+  "@card-editor.clock-editor.none": {
+    "description": "Option that leaves the marks or numbers off the dial. Max 12 characters.",
+    "source_text": "None",
+    "x-max-length": 12,
+    "x-source-hash": "dc937b59"
+  },
+  "card-editor.clock-editor.numerals": "Cijfers op de plaat",
+  "@card-editor.clock-editor.numerals": {
+    "description": "Dropdown choosing the numbers around an analogue clock. Max 24 characters.",
+    "source_text": "Numbers on the dial",
+    "x-max-length": 24,
+    "x-source-hash": "5b4fb66b"
+  },
   "card-editor.clock-editor.numeric-example": "Numeriek ({example})",
   "@card-editor.clock-editor.numeric-example": {
     "description": "Date format option (digits only). {example} is a sample date written in this format. {example}: The value that replaces example in the text. Max 35 characters.",
     "source_text": "Numeric ({example})",
     "x-max-length": 35,
     "x-source-hash": "244084a4"
+  },
+  "card-editor.clock-editor.quarters": "Kwartieren",
+  "@card-editor.clock-editor.quarters": {
+    "description": "Option showing marks or numbers at 12, 3, 6 and 9 only. Max 16 characters.",
+    "source_text": "Quarters",
+    "x-max-length": 16,
+    "x-source-hash": "43aea86d"
+  },
+  "card-editor.clock-editor.second-hand": "Secondewijzer",
+  "@card-editor.clock-editor.second-hand": {
+    "description": "Dropdown choosing how the second hand moves. Max 24 characters.",
+    "source_text": "Second hand",
+    "x-max-length": 24,
+    "x-source-hash": "458b3e46"
   },
   "card-editor.clock-editor.short-example": "Kort ({example})",
   "@card-editor.clock-editor.short-example": {
@@ -13034,12 +13321,40 @@
     "x-max-length": 20,
     "x-source-hash": "f516b99a"
   },
+  "card-editor.clock-editor.smooth": "Draait vloeiend",
+  "@card-editor.clock-editor.smooth": {
+    "description": "Second hand option: it moves without steps. Max 20 characters.",
+    "source_text": "Sweeps smoothly",
+    "x-max-length": 20,
+    "x-source-hash": "077dc6f7"
+  },
+  "card-editor.clock-editor.start": "Voor de tijd",
+  "@card-editor.clock-editor.start": {
+    "description": "Date place option: on the side where reading starts. Max 20 characters.",
+    "source_text": "Before the time",
+    "x-max-length": 20,
+    "x-source-hash": "9e35e4d4"
+  },
+  "card-editor.clock-editor.tick": "Tikt",
+  "@card-editor.clock-editor.tick": {
+    "description": "Second hand option: it jumps once a second. Max 16 characters.",
+    "source_text": "Ticks",
+    "x-max-length": 16,
+    "x-source-hash": "5b50f27e"
+  },
   "card-editor.clock-editor.time-format": "Tijdnotatie",
   "@card-editor.clock-editor.time-format": {
     "description": "Label of the dropdown choosing 12-hour, 24-hour or a custom pattern for the clock time. Max 20 characters.",
     "source_text": "Time format",
     "x-max-length": 20,
     "x-source-hash": "80d7dcf2"
+  },
+  "card-editor.clock-editor.yes": "Ja",
+  "@card-editor.clock-editor.yes": {
+    "description": "Option that writes the hour with two digits. Max 8 characters.",
+    "source_text": "Yes",
+    "x-max-length": 8,
+    "x-source-hash": "85a39ab3"
   },
   "card-editor.clock-editor.yyyy-year-mmmm-mmm-month-name-mm-m-month": "YYYY jaar, MMMM / MMM maandnaam, MM / M maand, DD / D dag, dddd / ddd weekdag. Tekst tussen [haakjes] blijft ongewijzigd.",
   "@card-editor.clock-editor.yyyy-year-mmmm-mmm-month-name-mm-m-month": {
@@ -15636,6 +15951,13 @@
     "x-max-length": 10,
     "x-source-hash": "b36c2611"
   },
+  "card-editor.forecast-editor.day-names": "Dagnamen",
+  "@card-editor.forecast-editor.day-names": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Day names",
+    "x-max-length": 20,
+    "x-source-hash": "ef24a65b"
+  },
   "card-editor.forecast-editor.forecast-type": "Type voorspelling",
   "@card-editor.forecast-editor.forecast-type": {
     "description": "Label of the dropdown choosing daily, hourly or twice-daily forecast entries. Max 25 characters.",
@@ -15650,12 +15972,61 @@
     "x-max-length": 10,
     "x-source-hash": "eab0cd8f"
   },
+  "card-editor.forecast-editor.item-gap": "Ruimte tussen dagen (px)",
+  "@card-editor.forecast-editor.item-gap": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 30 characters.",
+    "source_text": "Space between days (px)",
+    "x-max-length": 30,
+    "x-source-hash": "6c4b6998"
+  },
+  "card-editor.forecast-editor.layout": "Indeling",
+  "@card-editor.forecast-editor.layout": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Layout",
+    "x-max-length": 20,
+    "x-source-hash": "a5119091"
+  },
+  "card-editor.forecast-editor.list": "Onder elkaar",
+  "@card-editor.forecast-editor.list": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 24 characters.",
+    "source_text": "Under each other",
+    "x-max-length": 24,
+    "x-source-hash": "7527199d"
+  },
+  "card-editor.forecast-editor.long": "Voluit",
+  "@card-editor.forecast-editor.long": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Full",
+    "x-max-length": 20,
+    "x-source-hash": "008dacb6"
+  },
+  "card-editor.forecast-editor.narrow": "Eén letter",
+  "@card-editor.forecast-editor.narrow": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "One letter",
+    "x-max-length": 20,
+    "x-source-hash": "6a8be84f"
+  },
   "card-editor.forecast-editor.number-of-forecasts": "Aantal voorspellingen",
   "@card-editor.forecast-editor.number-of-forecasts": {
     "description": "Field label in the forecast module editor for how many forecast entries to display. Max 35 characters.",
     "source_text": "Number of forecasts",
     "x-max-length": 35,
     "x-source-hash": "8eab2fc4"
+  },
+  "card-editor.forecast-editor.row": "Naast elkaar",
+  "@card-editor.forecast-editor.row": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Side by side",
+    "x-max-length": 20,
+    "x-source-hash": "a3d7b387"
+  },
+  "card-editor.forecast-editor.short": "Kort",
+  "@card-editor.forecast-editor.short": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Short",
+    "x-max-length": 20,
+    "x-source-hash": "f5d61ead"
   },
   "card-editor.forecast-editor.show-precipitation": "Neerslag tonen",
   "@card-editor.forecast-editor.show-precipitation": {
@@ -15677,6 +16048,20 @@
     "source_text": "Show wind",
     "x-max-length": 15,
     "x-source-hash": "d00b7722"
+  },
+  "card-editor.forecast-editor.temperature-bar": "Temperatuurbalk",
+  "@card-editor.forecast-editor.temperature-bar": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 25 characters.",
+    "source_text": "Temperature bar",
+    "x-max-length": 25,
+    "x-source-hash": "a8762602"
+  },
+  "card-editor.forecast-editor.temperature-bar-help": "Van laag tot hoog, op één schaal voor alle getoonde dagen.",
+  "@card-editor.forecast-editor.temperature-bar-help": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 70 characters.",
+    "source_text": "Low to high, on one scale for all days shown.",
+    "x-max-length": 70,
+    "x-source-hash": "fa103211"
   },
   "card-editor.forecast-editor.this-entity-has-no-type-forecast": "Deze entiteit heeft geen {type} voorspelling; {fallback} wordt getoond.",
   "@card-editor.forecast-editor.this-entity-has-no-type-forecast": {
@@ -15705,6 +16090,13 @@
     "source_text": "Weather entity",
     "x-max-length": 25,
     "x-source-hash": "64dca57b"
+  },
+  "card-editor.gauge-editor.angles-help": "In graden: 0 is boven, met de klok mee. Leeg volgt de vorm.",
+  "@card-editor.gauge-editor.angles-help": {
+    "description": "Label or help text of a gauge setting. Max 110 characters.",
+    "source_text": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+    "x-max-length": 110,
+    "x-source-hash": "a2848686"
   },
   "card-editor.gauge-editor.arc-thickness": "Boogdikte",
   "@card-editor.gauge-editor.arc-thickness": {
@@ -15748,12 +16140,33 @@
     "x-max-length": 190,
     "x-source-hash": "9e143b33"
   },
+  "card-editor.gauge-editor.end-angle": "Eindhoek",
+  "@card-editor.gauge-editor.end-angle": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "End angle",
+    "x-max-length": 40,
+    "x-source-hash": "2266dc9b"
+  },
+  "card-editor.gauge-editor.ends": "Uiteinden",
+  "@card-editor.gauge-editor.ends": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Ends",
+    "x-max-length": 40,
+    "x-source-hash": "e98982c9"
+  },
   "card-editor.gauge-editor.entity": "Entiteit",
   "@card-editor.gauge-editor.entity": {
     "description": "Label of the picker for the entity whose value the gauge displays. Max 10 characters.",
     "source_text": "Entity",
     "x-max-length": 10,
     "x-source-hash": "2ed3bb60"
+  },
+  "card-editor.gauge-editor.flat": "Recht",
+  "@card-editor.gauge-editor.flat": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Flat",
+    "x-max-length": 40,
+    "x-source-hash": "9285cedc"
   },
   "card-editor.gauge-editor.full-circle": "Vol (cirkel)",
   "@card-editor.gauge-editor.full-circle": {
@@ -15818,6 +16231,13 @@
     "x-max-length": 5,
     "x-source-hash": "dea79332"
   },
+  "card-editor.gauge-editor.minor-ticks": "Kleine streepjes",
+  "@card-editor.gauge-editor.minor-ticks": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Minor tick marks",
+    "x-max-length": 40,
+    "x-source-hash": "27889a0d"
+  },
   "card-editor.gauge-editor.needle-colour": "Naaldkleur",
   "@card-editor.gauge-editor.needle-colour": {
     "description": "Label of the colour field for the needle of the gauge. Max 25 characters.",
@@ -15845,6 +16265,20 @@
     "source_text": "Pointer",
     "x-max-length": 12,
     "x-source-hash": "d00f1e4d"
+  },
+  "card-editor.gauge-editor.range-gap": "Ruimte tussen bereiken",
+  "@card-editor.gauge-editor.range-gap": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Gap between ranges",
+    "x-max-length": 40,
+    "x-source-hash": "32404c38"
+  },
+  "card-editor.gauge-editor.round": "Rond",
+  "@card-editor.gauge-editor.round": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Round",
+    "x-max-length": 40,
+    "x-source-hash": "cd9558ac"
   },
   "card-editor.gauge-editor.segments": "Segmenten",
   "@card-editor.gauge-editor.segments": {
@@ -15895,6 +16329,13 @@
     "x-max-length": 150,
     "x-source-hash": "61d08e48"
   },
+  "card-editor.gauge-editor.start-angle": "Beginhoek",
+  "@card-editor.gauge-editor.start-angle": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Start angle",
+    "x-max-length": 40,
+    "x-source-hash": "d7659be0"
+  },
   "card-editor.gauge-editor.step": "Stap",
   "@card-editor.gauge-editor.step": {
     "description": "Number field: the size of one step of the value. Max 12 characters.",
@@ -15937,12 +16378,47 @@
     "x-max-length": 32,
     "x-source-hash": "f7d07777"
   },
+  "card-editor.gauge-editor.value-above": "Boven",
+  "@card-editor.gauge-editor.value-above": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Above",
+    "x-max-length": 40,
+    "x-source-hash": "80792346"
+  },
+  "card-editor.gauge-editor.value-below": "Onder",
+  "@card-editor.gauge-editor.value-below": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Below",
+    "x-max-length": 40,
+    "x-source-hash": "a53dffff"
+  },
+  "card-editor.gauge-editor.value-center": "Midden",
+  "@card-editor.gauge-editor.value-center": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Centre",
+    "x-max-length": 40,
+    "x-source-hash": "45c19322"
+  },
+  "card-editor.gauge-editor.value-hidden": "Verborgen",
+  "@card-editor.gauge-editor.value-hidden": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Hidden",
+    "x-max-length": 40,
+    "x-source-hash": "7e6fefff"
+  },
   "card-editor.gauge-editor.value-in-range-colour": "Waarde in bereikkleur",
   "@card-editor.gauge-editor.value-in-range-colour": {
     "description": "Switch label: the value text takes the colour of the colour range it is in. Max 35 characters.",
     "source_text": "Value in range colour",
     "x-max-length": 35,
     "x-source-hash": "7b4f06b3"
+  },
+  "card-editor.gauge-editor.value-position": "Plaats van de waarde",
+  "@card-editor.gauge-editor.value-position": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Value position",
+    "x-max-length": 40,
+    "x-source-hash": "4570f6fc"
   },
   "card-editor.gauge-editor.value-size": "Waardegrootte",
   "@card-editor.gauge-editor.value-size": {
@@ -16088,6 +16564,34 @@
     "x-max-length": 15,
     "x-source-hash": "1d289028"
   },
+  "card-editor.graphs-editor.colour-ranges": "Kleurbereiken",
+  "@card-editor.graphs-editor.colour-ranges": {
+    "description": "Setting of the graph line or one of its choices. Max 21 characters.",
+    "source_text": "Colour ranges",
+    "x-max-length": 21,
+    "x-source-hash": "8de38687"
+  },
+  "card-editor.graphs-editor.curve": "Lijnvorm",
+  "@card-editor.graphs-editor.curve": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Line shape",
+    "x-max-length": 20,
+    "x-source-hash": "408c433e"
+  },
+  "card-editor.graphs-editor.dashed": "Gestreept",
+  "@card-editor.graphs-editor.dashed": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Dashed",
+    "x-max-length": 20,
+    "x-source-hash": "2fe14ade"
+  },
+  "card-editor.graphs-editor.dotted": "Gestippeld",
+  "@card-editor.graphs-editor.dotted": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Dotted",
+    "x-max-length": 20,
+    "x-source-hash": "be454f3c"
+  },
   "card-editor.graphs-editor.entity": "Entiteit",
   "@card-editor.graphs-editor.entity": {
     "description": "Label of the picker for the entity whose history the graph plots. Max 10 characters.",
@@ -16116,6 +16620,13 @@
     "x-max-length": 20,
     "x-source-hash": "1c298130"
   },
+  "card-editor.graphs-editor.grid-lines": "Rasterlijnen",
+  "@card-editor.graphs-editor.grid-lines": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Grid lines",
+    "x-max-length": 20,
+    "x-source-hash": "e9be782a"
+  },
   "card-editor.graphs-editor.hours-to-show": "Uren om te tonen",
   "@card-editor.graphs-editor.hours-to-show": {
     "description": "Field label in the graphs editor for how far back in time the graph reaches. Max 25 characters.",
@@ -16130,12 +16641,26 @@
     "x-max-length": 20,
     "x-source-hash": "673561af"
   },
+  "card-editor.graphs-editor.line-style": "Lijnstijl",
+  "@card-editor.graphs-editor.line-style": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Line style",
+    "x-max-length": 20,
+    "x-source-hash": "2c4a93b5"
+  },
   "card-editor.graphs-editor.line-width": "Lijndikte",
   "@card-editor.graphs-editor.line-width": {
     "description": "Label of the field for the thickness of the graph line. Max 20 characters.",
     "source_text": "Line width",
     "x-max-length": 20,
     "x-source-hash": "9df01aeb"
+  },
+  "card-editor.graphs-editor.lower-bound": "Ondergrens van de schaal",
+  "@card-editor.graphs-editor.lower-bound": {
+    "description": "Setting of the graph line or one of its choices. Max 34 characters.",
+    "source_text": "Lowest of the scale",
+    "x-max-length": 34,
+    "x-source-hash": "14749bb1"
   },
   "card-editor.graphs-editor.name-current-value-and-time-span-under": "Naam, huidige waarde en tijdsbereik onder de grafiek.",
   "@card-editor.graphs-editor.name-current-value-and-time-span-under": {
@@ -16151,6 +16676,13 @@
     "x-max-length": 25,
     "x-source-hash": "57fd6159"
   },
+  "card-editor.graphs-editor.show-extremes": "Laagste en hoogste markeren",
+  "@card-editor.graphs-editor.show-extremes": {
+    "description": "Setting of the graph line or one of its choices. Max 38 characters.",
+    "source_text": "Mark lowest and highest",
+    "x-max-length": 38,
+    "x-source-hash": "a9e5444e"
+  },
   "card-editor.graphs-editor.show-labels": "Labels tonen",
   "@card-editor.graphs-editor.show-labels": {
     "description": "Toggle label: print axis labels (time and value) on the graph. Max 20 characters.",
@@ -16158,12 +16690,54 @@
     "x-max-length": 20,
     "x-source-hash": "3df0f4e0"
   },
+  "card-editor.graphs-editor.show-last": "Stip bij de laatste waarde",
+  "@card-editor.graphs-editor.show-last": {
+    "description": "Setting of the graph line or one of its choices. Max 37 characters.",
+    "source_text": "Dot at the last value",
+    "x-max-length": 37,
+    "x-source-hash": "e624c8a3"
+  },
   "card-editor.graphs-editor.show-points": "Punten tonen",
   "@card-editor.graphs-editor.show-points": {
     "description": "Toggle label: draw a dot on the line at every data point. Max 20 characters.",
     "source_text": "Show points",
     "x-max-length": 20,
     "x-source-hash": "d70e8290"
+  },
+  "card-editor.graphs-editor.smooth": "Vloeiend",
+  "@card-editor.graphs-editor.smooth": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Smooth",
+    "x-max-length": 20,
+    "x-source-hash": "da519387"
+  },
+  "card-editor.graphs-editor.solid": "Doorgetrokken",
+  "@card-editor.graphs-editor.solid": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Solid",
+    "x-max-length": 20,
+    "x-source-hash": "b8b311b0"
+  },
+  "card-editor.graphs-editor.step": "Trappen",
+  "@card-editor.graphs-editor.step": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Steps",
+    "x-max-length": 20,
+    "x-source-hash": "1de3df70"
+  },
+  "card-editor.graphs-editor.straight": "Recht",
+  "@card-editor.graphs-editor.straight": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Straight",
+    "x-max-length": 20,
+    "x-source-hash": "dc81306b"
+  },
+  "card-editor.graphs-editor.upper-bound": "Bovengrens van de schaal",
+  "@card-editor.graphs-editor.upper-bound": {
+    "description": "Setting of the graph line or one of its choices. Max 34 characters.",
+    "source_text": "Highest of the scale",
+    "x-max-length": 34,
+    "x-source-hash": "e5dbbf69"
   },
   "card-editor.graphs-editor.values-are-averaged-per-period-2-every": "Waarden worden per periode gemiddeld (2 = elke 30 minuten). Leeg tekent elke opgeslagen wijziging.",
   "@card-editor.graphs-editor.values-are-averaged-per-period-2-every": {
@@ -19891,12 +20465,33 @@
     "x-max-length": 10,
     "x-source-hash": "90ddf196"
   },
+  "card-editor.separator-editor.align": "Uitlijning",
+  "@card-editor.separator-editor.align": {
+    "description": "Label of where a shortened separator line sits. Max 13 characters.",
+    "source_text": "Alignment",
+    "x-max-length": 13,
+    "x-source-hash": "9d597870"
+  },
+  "card-editor.separator-editor.center": "Midden",
+  "@card-editor.separator-editor.center": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "source_text": "Centre",
+    "x-max-length": 10,
+    "x-source-hash": "45c19322"
+  },
   "card-editor.separator-editor.colour": "Kleur",
   "@card-editor.separator-editor.colour": {
     "description": "Label for the colour of the separator line. Max 10 characters.",
     "source_text": "Colour",
     "x-max-length": 10,
     "x-source-hash": "3a9dfa58"
+  },
+  "card-editor.separator-editor.dash": "Streep (px)",
+  "@card-editor.separator-editor.dash": {
+    "description": "Label of the length of each dash of the separator line. Max 13 characters.",
+    "source_text": "Dash (px)",
+    "x-max-length": 13,
+    "x-source-hash": "c85b0f64"
   },
   "card-editor.separator-editor.dashed": "Gestreept",
   "@card-editor.separator-editor.dashed": {
@@ -19919,12 +20514,40 @@
     "x-max-length": 10,
     "x-source-hash": "be454f3c"
   },
+  "card-editor.separator-editor.double": "Dubbele lijn",
+  "@card-editor.separator-editor.double": {
+    "description": "Switch that draws two separator lines. Max 16 characters.",
+    "source_text": "Double line",
+    "x-max-length": 16,
+    "x-source-hash": "18ea2194"
+  },
+  "card-editor.separator-editor.end": "Einde",
+  "@card-editor.separator-editor.end": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "source_text": "End",
+    "x-max-length": 10,
+    "x-source-hash": "f4db1e48"
+  },
+  "card-editor.separator-editor.gap": "Ruimte (px)",
+  "@card-editor.separator-editor.gap": {
+    "description": "Label of the space between dashes of the separator line. Max 12 characters.",
+    "source_text": "Gap (px)",
+    "x-max-length": 12,
+    "x-source-hash": "b80d9421"
+  },
   "card-editor.separator-editor.horizontal": "Horizontaal",
   "@card-editor.separator-editor.horizontal": {
     "description": "Direction option: the separator runs left to right. Max 20 characters.",
     "source_text": "Horizontal",
     "x-max-length": 20,
     "x-source-hash": "0abba441"
+  },
+  "card-editor.separator-editor.length": "Lengte (%)",
+  "@card-editor.separator-editor.length": {
+    "description": "Label of the length of the separator line. Max 14 characters.",
+    "source_text": "Length (%)",
+    "x-max-length": 14,
+    "x-source-hash": "1f5604aa"
   },
   "card-editor.separator-editor.none": "Geen",
   "@card-editor.separator-editor.none": {
@@ -19933,12 +20556,26 @@
     "x-max-length": 10,
     "x-source-hash": "dc937b59"
   },
+  "card-editor.separator-editor.round": "Ronde einden",
+  "@card-editor.separator-editor.round": {
+    "description": "Switch that rounds the ends of the separator line. Max 14 characters.",
+    "source_text": "Round ends",
+    "x-max-length": 14,
+    "x-source-hash": "c7378a6e"
+  },
   "card-editor.separator-editor.solid": "Doorgetrokken",
   "@card-editor.separator-editor.solid": {
     "description": "Line style option: the separator is one continuous unbroken line. Max 15 characters.",
     "source_text": "Solid",
     "x-max-length": 15,
     "x-source-hash": "b8b311b0"
+  },
+  "card-editor.separator-editor.start": "Begin",
+  "@card-editor.separator-editor.start": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "source_text": "Start",
+    "x-max-length": 10,
+    "x-source-hash": "e4bb9f1e"
   },
   "card-editor.separator-editor.style": "Stijl",
   "@card-editor.separator-editor.style": {
@@ -20633,6 +21270,20 @@
     "x-max-length": 15,
     "x-source-hash": "1d289028"
   },
+  "card-editor.slider-editor.colour-ranges": "Kleurbereiken",
+  "@card-editor.slider-editor.colour-ranges": {
+    "description": "Field label: colours that depend on the value. Max 30 characters.",
+    "source_text": "Colour ranges",
+    "x-max-length": 30,
+    "x-source-hash": "8de38687"
+  },
+  "card-editor.slider-editor.colour-ranges-help": "De schuifregelaar neemt de kleur van het hoogste bereik dat de waarde heeft bereikt.",
+  "@card-editor.slider-editor.colour-ranges-help": {
+    "description": "Help below the colour ranges. Max 110 characters.",
+    "source_text": "The slider takes the colour of the highest range that the value has reached.",
+    "x-max-length": 110,
+    "x-source-hash": "2eb27e49"
+  },
   "card-editor.slider-editor.direction": "Richting",
   "@card-editor.slider-editor.direction": {
     "description": "Label for choosing whether the slider runs horizontally or vertically. Max 15 characters.",
@@ -20661,6 +21312,13 @@
     "x-max-length": 20,
     "x-source-hash": "0abba441"
   },
+  "card-editor.slider-editor.least-distance": "Kleinste afstand",
+  "@card-editor.slider-editor.least-distance": {
+    "description": "Field label: how close the two handles may come, in the unit of the slider. Max 24 characters.",
+    "source_text": "Least distance",
+    "x-max-length": 24,
+    "x-source-hash": "2f5ed745"
+  },
   "card-editor.slider-editor.max": "Max",
   "@card-editor.slider-editor.max": {
     "description": "Field for the highest value the slider can set. Max 5 characters.",
@@ -20674,6 +21332,34 @@
     "source_text": "Min",
     "x-max-length": 5,
     "x-source-hash": "dea79332"
+  },
+  "card-editor.slider-editor.ranges-gradient": "Verloop op de baan",
+  "@card-editor.slider-editor.ranges-gradient": {
+    "description": "Option: the ranges blend into each other along the track. Max 30 characters.",
+    "source_text": "Blend on the track",
+    "x-max-length": 30,
+    "x-source-hash": "0e5d0590"
+  },
+  "card-editor.slider-editor.ranges-segments": "Blokken op de baan",
+  "@card-editor.slider-editor.ranges-segments": {
+    "description": "Option: each range is a block along the track. Max 30 characters.",
+    "source_text": "Blocks on the track",
+    "x-max-length": 30,
+    "x-source-hash": "52d66d95"
+  },
+  "card-editor.slider-editor.ranges-show-as": "Bereiken tonen als",
+  "@card-editor.slider-editor.ranges-show-as": {
+    "description": "Field label: how the colour ranges are drawn. Max 30 characters.",
+    "source_text": "Show ranges as",
+    "x-max-length": 30,
+    "x-source-hash": "f096878c"
+  },
+  "card-editor.slider-editor.ranges-solid": "Eén kleur",
+  "@card-editor.slider-editor.ranges-solid": {
+    "description": "Option: the fill has the colour of the value's range. Max 20 characters.",
+    "source_text": "One colour",
+    "x-max-length": 20,
+    "x-source-hash": "95230b16"
   },
   "card-editor.slider-editor.same-as-where-in-look": "Hetzelfde als Waar bij Uiterlijk.",
   "@card-editor.slider-editor.same-as-where-in-look": {
@@ -20716,6 +21402,27 @@
     "source_text": "Track colour",
     "x-max-length": 20,
     "x-source-hash": "35fa3b90"
+  },
+  "card-editor.slider-editor.two-handles": "Twee grepen",
+  "@card-editor.slider-editor.two-handles": {
+    "description": "Switch label: the slider sets a low and a high value. Max 24 characters.",
+    "source_text": "Two handles",
+    "x-max-length": 24,
+    "x-source-hash": "a82d5d62"
+  },
+  "card-editor.slider-editor.upper-entity": "Entiteit bovenste waarde",
+  "@card-editor.slider-editor.upper-entity": {
+    "description": "Field label: the number entity behind the second handle. Max 30 characters.",
+    "source_text": "Upper value entity",
+    "x-max-length": 30,
+    "x-source-hash": "3debd557"
+  },
+  "card-editor.slider-editor.upper-entity-help": "Een tweede getalentiteit. Laat leeg voor een thermostaat met een lage en een hoge temperatuur.",
+  "@card-editor.slider-editor.upper-entity-help": {
+    "description": "Help below the upper value entity. Max 130 characters.",
+    "source_text": "A second number entity. Leave empty for a thermostat with a low and a high temperature.",
+    "x-max-length": 130,
+    "x-source-hash": "de14a3ed"
   },
   "card-editor.slider-editor.vertical": "Verticaal",
   "@card-editor.slider-editor.vertical": {
@@ -22802,12 +23509,68 @@
     "x-max-length": 75,
     "x-source-hash": "fe50f52d"
   },
+  "card-editor.weather-editor.column": "Onder elkaar",
+  "@card-editor.weather-editor.column": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 24 characters.",
+    "source_text": "Under each other",
+    "x-max-length": 24,
+    "x-source-hash": "7527199d"
+  },
+  "card-editor.weather-editor.day-names": "Dagnamen",
+  "@card-editor.weather-editor.day-names": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Day names",
+    "x-max-length": 20,
+    "x-source-hash": "ef24a65b"
+  },
   "card-editor.weather-editor.forecast-days": "Voorspellingsdagen",
   "@card-editor.weather-editor.forecast-days": {
     "description": "Field label for how many days of forecast the weather module lists. Number input. Max 25 characters.",
     "source_text": "Forecast days",
     "x-max-length": 25,
     "x-source-hash": "0e4d802d"
+  },
+  "card-editor.weather-editor.item-gap": "Ruimte tussen dagen (px)",
+  "@card-editor.weather-editor.item-gap": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 30 characters.",
+    "source_text": "Space between days (px)",
+    "x-max-length": 30,
+    "x-source-hash": "6c4b6998"
+  },
+  "card-editor.weather-editor.layout": "Indeling",
+  "@card-editor.weather-editor.layout": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Layout",
+    "x-max-length": 20,
+    "x-source-hash": "a5119091"
+  },
+  "card-editor.weather-editor.long": "Voluit",
+  "@card-editor.weather-editor.long": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Full",
+    "x-max-length": 20,
+    "x-source-hash": "008dacb6"
+  },
+  "card-editor.weather-editor.narrow": "Eén letter",
+  "@card-editor.weather-editor.narrow": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "One letter",
+    "x-max-length": 20,
+    "x-source-hash": "6a8be84f"
+  },
+  "card-editor.weather-editor.row": "Naast elkaar",
+  "@card-editor.weather-editor.row": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Side by side",
+    "x-max-length": 20,
+    "x-source-hash": "a3d7b387"
+  },
+  "card-editor.weather-editor.short": "Kort",
+  "@card-editor.weather-editor.short": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Short",
+    "x-max-length": 20,
+    "x-source-hash": "f5d61ead"
   },
   "card-editor.weather-editor.show-condition": "Weertype tonen",
   "@card-editor.weather-editor.show-condition": {
@@ -23640,12 +24403,33 @@
     "x-max-length": 35,
     "x-source-hash": "63a83310"
   },
+  "card.view.name-lower-value": "{name}, onderste waarde",
+  "@card.view.name-lower-value": {
+    "description": "Spoken name of the first handle of a slider with two handles. {name} is the entity's name. {name}: The value that replaces name in the text. Max 40 characters.",
+    "source_text": "{name}, lower value",
+    "x-max-length": 40,
+    "x-source-hash": "f1e77c06"
+  },
+  "card.view.name-upper-value": "{name}, bovenste waarde",
+  "@card.view.name-upper-value": {
+    "description": "Spoken name of the second handle of a slider with two handles. {name} is the entity's name. {name}: The value that replaces name in the text. Max 40 characters.",
+    "source_text": "{name}, upper value",
+    "x-max-length": 40,
+    "x-source-hash": "3a630ba2"
+  },
   "card.view.slider": "Schuifregelaar",
   "@card.view.slider": {
     "description": "Accessible name of the slider control (a bar you drag to set a value) in a card view. Same English as the key in the slider view. Max 15 characters.",
     "source_text": "Slider",
     "x-max-length": 15,
     "x-source-hash": "14f34284"
+  },
+  "card.view.unavailable": "Niet beschikbaar",
+  "@card.view.unavailable": {
+    "description": "Shown instead of the values when a slider with two handles cannot show both. Max 20 characters.",
+    "source_text": "Unavailable",
+    "x-max-length": 20,
+    "x-source-hash": "ca184496"
   },
   "controls.dropdown-view.dropdown": "Keuzelijst",
   "@controls.dropdown-view.dropdown": {
@@ -23766,6 +24550,20 @@
     "x-max-length": 20,
     "x-source-hash": "95d64cac"
   },
+  "design-studio.bar.preset-blocks": "Blokken",
+  "@design-studio.bar.preset-blocks": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 40 characters.",
+    "source_text": "Blocks",
+    "x-max-length": 40,
+    "x-source-hash": "1cd5a668"
+  },
+  "design-studio.bar.preset-blocks-help": "Tien losse blokken",
+  "@design-studio.bar.preset-blocks-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 40 characters.",
+    "source_text": "Ten separate blocks",
+    "x-max-length": 40,
+    "x-source-hash": "b991f958"
+  },
   "design-studio.bar.preset-classic": "Klassiek",
   "@design-studio.bar.preset-classic": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -23822,6 +24620,20 @@
     "x-max-length": 60,
     "x-source-hash": "af22661a"
   },
+  "design-studio.bar.preset-scale": "Schaalverdeling",
+  "@design-studio.bar.preset-scale": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 40 characters.",
+    "source_text": "Scale",
+    "x-max-length": 40,
+    "x-source-hash": "f102986b"
+  },
+  "design-studio.bar.preset-scale-help": "Streepjes met het minimum en maximum",
+  "@design-studio.bar.preset-scale-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 62 characters.",
+    "source_text": "Marks with the minimum and maximum",
+    "x-max-length": 62,
+    "x-source-hash": "f456f386"
+  },
   "design-studio.bar.preset-stripes": "Strepen",
   "@design-studio.bar.preset-stripes": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -23864,6 +24676,55 @@
     "x-max-length": 60,
     "x-source-hash": "c9912d9e"
   },
+  "design-studio.bar.range-gradient": "Verloop",
+  "@design-studio.bar.range-gradient": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Gradient",
+    "x-max-length": 40,
+    "x-source-hash": "2523561c"
+  },
+  "design-studio.bar.range-segments": "Segmenten",
+  "@design-studio.bar.range-segments": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Segments",
+    "x-max-length": 40,
+    "x-source-hash": "48c64fe0"
+  },
+  "design-studio.bar.range-solid": "Eén kleur",
+  "@design-studio.bar.range-solid": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "One colour",
+    "x-max-length": 40,
+    "x-source-hash": "95230b16"
+  },
+  "design-studio.bar.range-style": "Stijl van de kleurbereiken",
+  "@design-studio.bar.range-style": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Colour ranges look",
+    "x-max-length": 40,
+    "x-source-hash": "1bfb09e5"
+  },
+  "design-studio.bar.segment-gap": "Ruimte tussen segmenten",
+  "@design-studio.bar.segment-gap": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Gap between segments",
+    "x-max-length": 40,
+    "x-source-hash": "1eca21a2"
+  },
+  "design-studio.bar.segments": "Segmenten",
+  "@design-studio.bar.segments": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Segments",
+    "x-max-length": 40,
+    "x-source-hash": "48c64fe0"
+  },
+  "design-studio.bar.show-limits": "Minimum en maximum tonen",
+  "@design-studio.bar.show-limits": {
+    "description": "Label in the settings of a bar. Max 44 characters.",
+    "source_text": "Show minimum and maximum",
+    "x-max-length": 44,
+    "x-source-hash": "0280f438"
+  },
   "design-studio.bar.show-value": "Waarde tonen",
   "@design-studio.bar.show-value": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
@@ -23885,12 +24746,47 @@
     "x-max-length": 30,
     "x-source-hash": "5a1ef935"
   },
+  "design-studio.bar.ticks": "Schaalstreepjes",
+  "@design-studio.bar.ticks": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Scale marks",
+    "x-max-length": 40,
+    "x-source-hash": "6888f11d"
+  },
   "design-studio.bar.track-colour": "Kleur van de baan",
   "@design-studio.bar.track-colour": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "source_text": "Track colour",
     "x-max-length": 30,
     "x-source-hash": "35fa3b90"
+  },
+  "design-studio.bar.value-above": "Erboven",
+  "@design-studio.bar.value-above": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Above",
+    "x-max-length": 40,
+    "x-source-hash": "80792346"
+  },
+  "design-studio.bar.value-end": "Aan het eind",
+  "@design-studio.bar.value-end": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "At the end",
+    "x-max-length": 40,
+    "x-source-hash": "54b962b8"
+  },
+  "design-studio.bar.value-hidden": "Verborgen",
+  "@design-studio.bar.value-hidden": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Hidden",
+    "x-max-length": 40,
+    "x-source-hash": "7e6fefff"
+  },
+  "design-studio.bar.value-inside": "In de balk",
+  "@design-studio.bar.value-inside": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Inside the bar",
+    "x-max-length": 40,
+    "x-source-hash": "21683b0b"
   },
   "design-studio.bar.value-is-off": "De waarde wordt niet getoond.",
   "@design-studio.bar.value-is-off": {
@@ -23899,12 +24795,33 @@
     "x-max-length": 80,
     "x-source-hash": "31b727bc"
   },
+  "design-studio.bar.value-position": "Plaats van de waarde",
+  "@design-studio.bar.value-position": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Value position",
+    "x-max-length": 40,
+    "x-source-hash": "4570f6fc"
+  },
   "design-studio.bar.vertical": "Verticaal",
   "@design-studio.bar.vertical": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "source_text": "Vertical",
     "x-max-length": 30,
     "x-source-hash": "727cd3a6"
+  },
+  "design-studio.bar.zero": "Nullijn",
+  "@design-studio.bar.zero": {
+    "description": "Label in the settings of a bar. Max 40 characters.",
+    "source_text": "Zero line",
+    "x-max-length": 40,
+    "x-source-hash": "45f6ae3a"
+  },
+  "design-studio.bar.zero-help": "De vulling begint bij deze waarde en groeit naar beide kanten.",
+  "@design-studio.bar.zero-help": {
+    "description": "Label in the settings of a bar. Max 99 characters.",
+    "source_text": "The fill starts at this value and grows to either side.",
+    "x-max-length": 99,
+    "x-source-hash": "e7fb4d0f"
   },
   "design-studio.button.about-the-preview": "Kies een toestand om alleen die te wijzigen. Wat je hier probeert, wordt niet naar je huis gestuurd.",
   "@design-studio.button.about-the-preview": {
@@ -23919,6 +24836,48 @@
     "source_text": "After a tap",
     "x-max-length": 30,
     "x-source-hash": "9ef58d13"
+  },
+  "design-studio.button.align-bottom": "Onder",
+  "@design-studio.button.align-bottom": {
+    "description": "Choice for the vertical alignment. Max 16 characters.",
+    "source_text": "Bottom",
+    "x-max-length": 16,
+    "x-source-hash": "479ad21a"
+  },
+  "design-studio.button.align-centre": "Midden",
+  "@design-studio.button.align-centre": {
+    "description": "Choice for the alignment. Max 16 characters.",
+    "source_text": "Centre",
+    "x-max-length": 16,
+    "x-source-hash": "45c19322"
+  },
+  "design-studio.button.align-end": "Einde",
+  "@design-studio.button.align-end": {
+    "description": "Choice for the alignment. Max 16 characters.",
+    "source_text": "End",
+    "x-max-length": 16,
+    "x-source-hash": "f4db1e48"
+  },
+  "design-studio.button.align-start": "Begin",
+  "@design-studio.button.align-start": {
+    "description": "Choice for the alignment. Max 16 characters.",
+    "source_text": "Start",
+    "x-max-length": 16,
+    "x-source-hash": "e4bb9f1e"
+  },
+  "design-studio.button.align-top": "Boven",
+  "@design-studio.button.align-top": {
+    "description": "Choice for the vertical alignment. Max 16 characters.",
+    "source_text": "Top",
+    "x-max-length": 16,
+    "x-source-hash": "d5cdfcf7"
+  },
+  "design-studio.button.alignment": "Uitlijning",
+  "@design-studio.button.alignment": {
+    "description": "Horizontal place of icon and text in the button. Max 24 characters.",
+    "source_text": "Alignment",
+    "x-max-length": 24,
+    "x-source-hash": "9d597870"
   },
   "design-studio.button.all-states": "Alle toestanden",
   "@design-studio.button.all-states": {
@@ -23976,6 +24935,34 @@
     "x-max-length": 24,
     "x-source-hash": "a35abcd6"
   },
+  "design-studio.button.icon-above": "Boven de tekst",
+  "@design-studio.button.icon-above": {
+    "description": "Choice for the icon position. Max 24 characters.",
+    "source_text": "Above the text",
+    "x-max-length": 24,
+    "x-source-hash": "4673a532"
+  },
+  "design-studio.button.icon-after": "Na de tekst",
+  "@design-studio.button.icon-after": {
+    "description": "Choice for the icon position. Max 24 characters.",
+    "source_text": "After the text",
+    "x-max-length": 24,
+    "x-source-hash": "7d7530e5"
+  },
+  "design-studio.button.icon-before": "Vóór de tekst",
+  "@design-studio.button.icon-before": {
+    "description": "Choice for the icon position. Max 24 characters.",
+    "source_text": "Before the text",
+    "x-max-length": 24,
+    "x-source-hash": "41d647be"
+  },
+  "design-studio.button.icon-below": "Onder de tekst",
+  "@design-studio.button.icon-below": {
+    "description": "Choice for the icon position. Max 24 characters.",
+    "source_text": "Below the text",
+    "x-max-length": 24,
+    "x-source-hash": "d8e0139d"
+  },
   "design-studio.button.icon-colour": "Kleur van pictogram",
   "@design-studio.button.icon-colour": {
     "description": "Colour of the icon of the button. Max 30 characters.",
@@ -23990,12 +24977,33 @@
     "x-max-length": 50,
     "x-source-hash": "b4a91248"
   },
+  "design-studio.button.icon-gap": "Tussenruimte",
+  "@design-studio.button.icon-gap": {
+    "description": "Space between the icon and the text. Max 24 characters.",
+    "source_text": "Space between",
+    "x-max-length": 24,
+    "x-source-hash": "1b876f28"
+  },
   "design-studio.button.icon-only": "Icoon",
   "@design-studio.button.icon-only": {
     "description": "Button style with only an icon, no text. Max 14 characters.",
     "source_text": "Icon",
     "x-max-length": 14,
     "x-source-hash": "a35abcd6"
+  },
+  "design-studio.button.icon-position": "Plaats van het pictogram",
+  "@design-studio.button.icon-position": {
+    "description": "Where the icon stands next to the text. Max 28 characters.",
+    "source_text": "Icon position",
+    "x-max-length": 28,
+    "x-source-hash": "aa62e053"
+  },
+  "design-studio.button.icon-size": "Grootte van het pictogram",
+  "@design-studio.button.icon-size": {
+    "description": "Size of the icon. Max 28 characters.",
+    "source_text": "Icon size",
+    "x-max-length": 28,
+    "x-source-hash": "a86cafc7"
   },
   "design-studio.button.it-fails": "Het mislukt",
   "@design-studio.button.it-fails": {
@@ -24024,6 +25032,13 @@
     "source_text": "Leave empty to keep the text of the button.",
     "x-max-length": 70,
     "x-source-hash": "b851aa24"
+  },
+  "design-studio.button.layout": "Indeling",
+  "@design-studio.button.layout": {
+    "description": "Heading of the settings for the place of icon and text. Max 24 characters.",
+    "source_text": "Layout",
+    "x-max-length": 24,
+    "x-source-hash": "a5119091"
   },
   "design-studio.button.name": "Knop",
   "@design-studio.button.name": {
@@ -24102,6 +25117,20 @@
     "x-max-length": 90,
     "x-source-hash": "1e3f558b"
   },
+  "design-studio.button.preset-keycap": "Toets",
+  "@design-studio.button.preset-keycap": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Keycap",
+    "x-max-length": 40,
+    "x-source-hash": "58e91b8e"
+  },
+  "design-studio.button.preset-keycap-help": "Een verhoogde toets die zakt bij indrukken",
+  "@design-studio.button.preset-keycap-help": {
+    "description": "Label or help text of a button setting. Max 65 characters.",
+    "source_text": "A raised key that sinks when pressed",
+    "x-max-length": 65,
+    "x-source-hash": "12504b55"
+  },
   "design-studio.button.preset-lit": "Verlicht",
   "@design-studio.button.preset-lit": {
     "description": "Name of a ready-made button look. Max 20 characters.",
@@ -24144,6 +25173,69 @@
     "x-max-length": 90,
     "x-source-hash": "393b2079"
   },
+  "design-studio.button.preset-row": "Pictogram naast tekst",
+  "@design-studio.button.preset-row": {
+    "description": "Name of a ready-made button look. Max 24 characters.",
+    "source_text": "Icon beside text",
+    "x-max-length": 24,
+    "x-source-hash": "23aa9f04"
+  },
+  "design-studio.button.preset-row-help": "Een brede rij met het pictogram vóór twee regels tekst.",
+  "@design-studio.button.preset-row-help": {
+    "description": "Describes the ready-made look Icon beside text. Max 90 characters.",
+    "source_text": "A wide row with the icon before two lines of text.",
+    "x-max-length": 90,
+    "x-source-hash": "7cbb922d"
+  },
+  "design-studio.button.preset-two-lines": "Twee regels",
+  "@design-studio.button.preset-two-lines": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Two lines",
+    "x-max-length": 40,
+    "x-source-hash": "efcf3eaf"
+  },
+  "design-studio.button.preset-two-lines-help": "Label met de status eronder",
+  "@design-studio.button.preset-two-lines-help": {
+    "description": "Label or help text of a button setting. Max 53 characters.",
+    "source_text": "Label with the state below it",
+    "x-max-length": 53,
+    "x-source-hash": "6bf22bc0"
+  },
+  "design-studio.button.press": "Effect bij indrukken",
+  "@design-studio.button.press": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Press effect",
+    "x-max-length": 40,
+    "x-source-hash": "0e6a9765"
+  },
+  "design-studio.button.press-glow": "Gloed",
+  "@design-studio.button.press-glow": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Glow",
+    "x-max-length": 40,
+    "x-source-hash": "f534ed97"
+  },
+  "design-studio.button.press-none": "Geen",
+  "@design-studio.button.press-none": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "None",
+    "x-max-length": 40,
+    "x-source-hash": "dc937b59"
+  },
+  "design-studio.button.press-shrink": "Krimpen",
+  "@design-studio.button.press-shrink": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Shrink",
+    "x-max-length": 40,
+    "x-source-hash": "33435b97"
+  },
+  "design-studio.button.press-sink": "Zakken",
+  "@design-studio.button.press-sink": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Sink",
+    "x-max-length": 40,
+    "x-source-hash": "35d86691"
+  },
   "design-studio.button.pressed": "Ingedrukt",
   "@design-studio.button.pressed": {
     "description": "State of a button while it is held down. Max 24 characters.",
@@ -24171,6 +25263,48 @@
     "source_text": "Living room",
     "x-max-length": 24,
     "x-source-hash": "268d40ee"
+  },
+  "design-studio.button.second-attribute": "Attribuut op de tweede regel",
+  "@design-studio.button.second-attribute": {
+    "description": "Label or help text of a button setting. Max 51 characters.",
+    "source_text": "Attribute on the second line",
+    "x-max-length": 51,
+    "x-source-hash": "7acff465"
+  },
+  "design-studio.button.second-attribute-help": "Wordt in plaats van de status getoond.",
+  "@design-studio.button.second-attribute-help": {
+    "description": "Label or help text of a button setting. Max 49 characters.",
+    "source_text": "Shown instead of the state.",
+    "x-max-length": 49,
+    "x-source-hash": "28a969a1"
+  },
+  "design-studio.button.second-line": "Tweede regel",
+  "@design-studio.button.second-line": {
+    "description": "Label or help text of a button setting. Max 40 characters.",
+    "source_text": "Second line",
+    "x-max-length": 40,
+    "x-source-hash": "c8b588f7"
+  },
+  "design-studio.button.second-line-help": "Een kleinere regel onder het label.",
+  "@design-studio.button.second-line-help": {
+    "description": "Label or help text of a button setting. Max 56 characters.",
+    "source_text": "A smaller line under the label.",
+    "x-max-length": 56,
+    "x-source-hash": "bfd4e22f"
+  },
+  "design-studio.button.second-text": "Tekst van de tweede regel",
+  "@design-studio.button.second-text": {
+    "description": "Label or help text of a button setting. Max 42 characters.",
+    "source_text": "Text of the second line",
+    "x-max-length": 42,
+    "x-source-hash": "a5161ceb"
+  },
+  "design-studio.button.second-text-help": "Laat leeg om de status te tonen.",
+  "@design-studio.button.second-text-help": {
+    "description": "Label or help text of a button setting. Max 54 characters.",
+    "source_text": "Leave empty to show the state.",
+    "x-max-length": 54,
+    "x-source-hash": "9e9c0845"
   },
   "design-studio.button.setting-of-state": "{state}: {setting}",
   "@design-studio.button.setting-of-state": {
@@ -24221,6 +25355,20 @@
     "x-max-length": 40,
     "x-source-hash": "e99206b6"
   },
+  "design-studio.button.size-help": "Een maat zoals 32px of 2em.",
+  "@design-studio.button.size-help": {
+    "description": "Help under a size field. Max 60 characters.",
+    "source_text": "A size such as 32px or 2em.",
+    "x-max-length": 60,
+    "x-source-hash": "a0f28506"
+  },
+  "design-studio.button.standard": "Standaard",
+  "@design-studio.button.standard": {
+    "description": "Choice that leaves a setting as the button has it. Max 20 characters.",
+    "source_text": "Standard",
+    "x-max-length": 20,
+    "x-source-hash": "ef669154"
+  },
   "design-studio.button.style": "Stijl",
   "@design-studio.button.style": {
     "description": "Choice of the basic style of the button. Max 24 characters.",
@@ -24234,6 +25382,13 @@
     "source_text": "Busy, Done and Failed appear here once \"Show the result of a tap\" is on.",
     "x-max-length": 110,
     "x-source-hash": "8d4d643a"
+  },
+  "design-studio.button.vertical-alignment": "Verticale uitlijning",
+  "@design-studio.button.vertical-alignment": {
+    "description": "Vertical place of icon and text in the button. Max 28 characters.",
+    "source_text": "Vertical alignment",
+    "x-max-length": 28,
+    "x-source-hash": "81804c3d"
   },
   "design-studio.button.wait": "Hooguit wachten (s)",
   "@design-studio.button.wait": {
@@ -24256,12 +25411,61 @@
     "x-max-length": 40,
     "x-source-hash": "26d1b411"
   },
+  "design-studio.clock.12-hour": "12-uurs",
+  "@design-studio.clock.12-hour": {
+    "description": "Time format option showing AM and PM. Max 15 characters.",
+    "source_text": "12-hour",
+    "x-max-length": 15,
+    "x-source-hash": "c3a5f141"
+  },
+  "design-studio.clock.24-hour": "24-uurs",
+  "@design-studio.clock.24-hour": {
+    "description": "Time format option from 0 to 23 hours. Max 15 characters.",
+    "source_text": "24-hour",
+    "x-max-length": 15,
+    "x-source-hash": "0a56a0dd"
+  },
   "design-studio.clock.about-the-preview": "De klok toont de tijd van je eigen apparaat.",
   "@design-studio.clock.about-the-preview": {
     "description": "Sentence under the preview. Max 140 characters.",
     "source_text": "The clock shows the time of your own device.",
     "x-max-length": 140,
     "x-source-hash": "4159fffd"
+  },
+  "design-studio.clock.above": "Boven de tijd",
+  "@design-studio.clock.above": {
+    "description": "Date place option. Max 20 characters.",
+    "source_text": "Above the time",
+    "x-max-length": 20,
+    "x-source-hash": "7c772905"
+  },
+  "design-studio.clock.analogue": "Analoog",
+  "@design-studio.clock.analogue": {
+    "description": "Clock face option showing a dial with hands. Max 16 characters.",
+    "source_text": "Analogue",
+    "x-max-length": 16,
+    "x-source-hash": "8723a856"
+  },
+  "design-studio.clock.automatic": "Automatisch",
+  "@design-studio.clock.automatic": {
+    "description": "Option that follows the usual way of the time format. Max 16 characters.",
+    "source_text": "Automatic",
+    "x-max-length": 16,
+    "x-source-hash": "d461a493"
+  },
+  "design-studio.clock.below": "Onder de tijd",
+  "@design-studio.clock.below": {
+    "description": "Date place option. Max 20 characters.",
+    "source_text": "Below the time",
+    "x-max-length": 20,
+    "x-source-hash": "d7448c81"
+  },
+  "design-studio.clock.clock-face": "Wijzerplaat of cijfers",
+  "@design-studio.clock.clock-face": {
+    "description": "Dropdown choosing a digital time or a dial with hands. Max 24 characters.",
+    "source_text": "Clock face",
+    "x-max-length": 24,
+    "x-source-hash": "575d66a4"
   },
   "design-studio.clock.date-format": "Datumnotatie",
   "@design-studio.clock.date-format": {
@@ -24277,12 +25481,110 @@
     "x-max-length": 80,
     "x-source-hash": "a303d9a6"
   },
+  "design-studio.clock.date-place": "Plaats van de datum",
+  "@design-studio.clock.date-place": {
+    "description": "Dropdown choosing where the date is shown next to the time. Max 24 characters.",
+    "source_text": "Place of the date",
+    "x-max-length": 24,
+    "x-source-hash": "70b4f762"
+  },
+  "design-studio.clock.digital": "Digitaal",
+  "@design-studio.clock.digital": {
+    "description": "Clock face option showing the time in figures. Max 16 characters.",
+    "source_text": "Digital",
+    "x-max-length": 16,
+    "x-source-hash": "42be1f53"
+  },
+  "design-studio.clock.end": "Na de tijd",
+  "@design-studio.clock.end": {
+    "description": "Date place option: on the side where reading ends. Max 20 characters.",
+    "source_text": "After the time",
+    "x-max-length": 20,
+    "x-source-hash": "c997cbc1"
+  },
+  "design-studio.clock.face-is-analogue": "De klok heeft een wijzerplaat.",
+  "@design-studio.clock.face-is-analogue": {
+    "description": "Reason why the digital time cannot be changed. Max 60 characters.",
+    "source_text": "The clock has a dial with hands.",
+    "x-max-length": 60,
+    "x-source-hash": "12fd5b66"
+  },
+  "design-studio.clock.face-is-digital": "De klok toont cijfers.",
+  "@design-studio.clock.face-is-digital": {
+    "description": "Reason why a part of the dial cannot be changed. Max 60 characters.",
+    "source_text": "The clock shows figures.",
+    "x-max-length": 60,
+    "x-source-hash": "39679097"
+  },
+  "design-studio.clock.follow-card": "Zoals op de kaart",
+  "@design-studio.clock.follow-card": {
+    "description": "Time format option: the design does not set 12 or 24 hours. Max 24 characters.",
+    "source_text": "As the card says",
+    "x-max-length": 24,
+    "x-source-hash": "db05fe94"
+  },
+  "design-studio.clock.hours": "Elk uur",
+  "@design-studio.clock.hours": {
+    "description": "Option showing a mark or number at every hour. Max 16 characters.",
+    "source_text": "Every hour",
+    "x-max-length": 16,
+    "x-source-hash": "a4bac465"
+  },
+  "design-studio.clock.leading-zero": "Nul voor het uur",
+  "@design-studio.clock.leading-zero": {
+    "description": "Dropdown choosing whether 9 o'clock is written as 09. Max 32 characters.",
+    "source_text": "Leading zero on the hour",
+    "x-max-length": 32,
+    "x-source-hash": "52fd6fc2"
+  },
+  "design-studio.clock.marks": "Streepjes",
+  "@design-studio.clock.marks": {
+    "description": "Dropdown choosing the tick marks around an analogue clock. Max 24 characters.",
+    "source_text": "Marks on the dial",
+    "x-max-length": 24,
+    "x-source-hash": "ba0071cd"
+  },
+  "design-studio.clock.marks-are-off": "De plaat heeft geen streepjes of cijfers.",
+  "@design-studio.clock.marks-are-off": {
+    "description": "Reason why the marks cannot be changed. Max 60 characters.",
+    "source_text": "The dial has no marks or numbers.",
+    "x-max-length": 60,
+    "x-source-hash": "d830b58a"
+  },
+  "design-studio.clock.minutes": "Elke minuut",
+  "@design-studio.clock.minutes": {
+    "description": "Option showing a mark at every minute. Max 16 characters.",
+    "source_text": "Every minute",
+    "x-max-length": 16,
+    "x-source-hash": "3c14fb8a"
+  },
   "design-studio.clock.name": "Klok",
   "@design-studio.clock.name": {
     "description": "Name of the module, after the title of the studio. Max 20 characters.",
     "source_text": "Clock",
     "x-max-length": 20,
     "x-source-hash": "93ff9273"
+  },
+  "design-studio.clock.no": "Nee",
+  "@design-studio.clock.no": {
+    "description": "Option that writes the hour without a zero in front. Max 8 characters.",
+    "source_text": "No",
+    "x-max-length": 8,
+    "x-source-hash": "1ea442a1"
+  },
+  "design-studio.clock.none": "Geen",
+  "@design-studio.clock.none": {
+    "description": "Option that leaves the marks or numbers off the dial. Max 12 characters.",
+    "source_text": "None",
+    "x-max-length": 12,
+    "x-source-hash": "dc937b59"
+  },
+  "design-studio.clock.numerals": "Cijfers op de plaat",
+  "@design-studio.clock.numerals": {
+    "description": "Dropdown choosing the numbers around an analogue clock. Max 24 characters.",
+    "source_text": "Numbers on the dial",
+    "x-max-length": 24,
+    "x-source-hash": "5b4fb66b"
   },
   "design-studio.clock.preset-aurora": "Noorderlicht",
   "@design-studio.clock.preset-aurora": {
@@ -24325,6 +25627,20 @@
     "source_text": "Time with a short date",
     "x-max-length": 60,
     "x-source-hash": "1b532c14"
+  },
+  "design-studio.clock.preset-dial": "Wijzerplaat",
+  "@design-studio.clock.preset-dial": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 24 characters.",
+    "source_text": "Dial",
+    "x-max-length": 24,
+    "x-source-hash": "9f2c3557"
+  },
+  "design-studio.clock.preset-dial-help": "Wijzers met een streep per uur",
+  "@design-studio.clock.preset-dial-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 48 characters.",
+    "source_text": "Hands and a mark at every hour",
+    "x-max-length": 48,
+    "x-source-hash": "4e70781c"
   },
   "design-studio.clock.preset-large": "Groot",
   "@design-studio.clock.preset-large": {
@@ -24382,6 +25698,41 @@
     "x-max-length": 60,
     "x-source-hash": "66304cec"
   },
+  "design-studio.clock.preset-station": "Station",
+  "@design-studio.clock.preset-station": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 24 characters.",
+    "source_text": "Station",
+    "x-max-length": 24,
+    "x-source-hash": "115ccf96"
+  },
+  "design-studio.clock.preset-station-help": "Cijfers, minuutstrepen en vloeiende wijzer",
+  "@design-studio.clock.preset-station-help": {
+    "description": "Name or description of a ready-made clock design in the list of presets. Max 48 characters.",
+    "source_text": "Numbers, minute marks and a sweeping hand",
+    "x-max-length": 48,
+    "x-source-hash": "753af841"
+  },
+  "design-studio.clock.quarters": "Kwartieren",
+  "@design-studio.clock.quarters": {
+    "description": "Option showing marks or numbers at 12, 3, 6 and 9 only. Max 16 characters.",
+    "source_text": "Quarters",
+    "x-max-length": 16,
+    "x-source-hash": "43aea86d"
+  },
+  "design-studio.clock.second-hand": "Secondewijzer",
+  "@design-studio.clock.second-hand": {
+    "description": "Dropdown choosing how the second hand moves. Max 24 characters.",
+    "source_text": "Second hand",
+    "x-max-length": 24,
+    "x-source-hash": "458b3e46"
+  },
+  "design-studio.clock.seconds-are-off": "De secondewijzer staat uit.",
+  "@design-studio.clock.seconds-are-off": {
+    "description": "Reason why the second hand cannot be changed. Max 60 characters.",
+    "source_text": "The second hand is switched off.",
+    "x-max-length": 60,
+    "x-source-hash": "7e574253"
+  },
   "design-studio.clock.show-date": "Datum tonen",
   "@design-studio.clock.show-date": {
     "description": "Setting in the design studio. Max 30 characters.",
@@ -24396,12 +25747,47 @@
     "x-max-length": 30,
     "x-source-hash": "f516b99a"
   },
+  "design-studio.clock.smooth": "Draait vloeiend",
+  "@design-studio.clock.smooth": {
+    "description": "Second hand option: it moves without steps. Max 20 characters.",
+    "source_text": "Sweeps smoothly",
+    "x-max-length": 20,
+    "x-source-hash": "077dc6f7"
+  },
+  "design-studio.clock.start": "Voor de tijd",
+  "@design-studio.clock.start": {
+    "description": "Date place option: on the side where reading starts. Max 20 characters.",
+    "source_text": "Before the time",
+    "x-max-length": 20,
+    "x-source-hash": "9e35e4d4"
+  },
+  "design-studio.clock.tick": "Tikt",
+  "@design-studio.clock.tick": {
+    "description": "Second hand option: it jumps once a second. Max 16 characters.",
+    "source_text": "Ticks",
+    "x-max-length": 16,
+    "x-source-hash": "5b50f27e"
+  },
   "design-studio.clock.time-and-date": "Tijd en datum",
   "@design-studio.clock.time-and-date": {
     "description": "Heading of the settings. Max 40 characters.",
     "source_text": "Time and date",
     "x-max-length": 40,
     "x-source-hash": "69516fe4"
+  },
+  "design-studio.clock.time-format": "Tijdnotatie",
+  "@design-studio.clock.time-format": {
+    "description": "Dropdown choosing 12 or 24 hours. Max 20 characters.",
+    "source_text": "Time format",
+    "x-max-length": 20,
+    "x-source-hash": "80d7dcf2"
+  },
+  "design-studio.clock.yes": "Ja",
+  "@design-studio.clock.yes": {
+    "description": "Option that writes the hour with two digits. Max 8 characters.",
+    "source_text": "Yes",
+    "x-max-length": 8,
+    "x-source-hash": "85a39ab3"
   },
   "design-studio.common.design": "Vormgeving",
   "@design-studio.common.design": {
@@ -24931,6 +26317,13 @@
     "x-max-length": 20,
     "x-source-hash": "b36c2611"
   },
+  "design-studio.forecast.day-names": "Dagnamen",
+  "@design-studio.forecast.day-names": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Day names",
+    "x-max-length": 20,
+    "x-source-hash": "ef24a65b"
+  },
   "design-studio.forecast.hourly": "Per uur",
   "@design-studio.forecast.hourly": {
     "description": "Test value under the preview. Max 20 characters.",
@@ -24938,12 +26331,40 @@
     "x-max-length": 20,
     "x-source-hash": "eab0cd8f"
   },
+  "design-studio.forecast.item-gap": "Ruimte tussen dagen",
+  "@design-studio.forecast.item-gap": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 30 characters.",
+    "source_text": "Space between days",
+    "x-max-length": 30,
+    "x-source-hash": "06b35bd3"
+  },
   "design-studio.forecast.kind": "Soort verwachting",
   "@design-studio.forecast.kind": {
     "description": "Test value under the preview. Max 30 characters.",
     "source_text": "Kind of forecast",
     "x-max-length": 30,
     "x-source-hash": "8598988c"
+  },
+  "design-studio.forecast.layout": "Indeling",
+  "@design-studio.forecast.layout": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Layout",
+    "x-max-length": 20,
+    "x-source-hash": "a5119091"
+  },
+  "design-studio.forecast.list": "Onder elkaar",
+  "@design-studio.forecast.list": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 24 characters.",
+    "source_text": "Under each other",
+    "x-max-length": 24,
+    "x-source-hash": "7527199d"
+  },
+  "design-studio.forecast.long": "Voluit",
+  "@design-studio.forecast.long": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Full",
+    "x-max-length": 20,
+    "x-source-hash": "008dacb6"
   },
   "design-studio.forecast.low-is-daily": "De verwachting per uur heeft geen laagste temperatuur. Zet het voorbeeld op per dag om die te zien.",
   "@design-studio.forecast.low-is-daily": {
@@ -24958,6 +26379,13 @@
     "source_text": "Forecast",
     "x-max-length": 20,
     "x-source-hash": "75205de8"
+  },
+  "design-studio.forecast.narrow": "Eén letter",
+  "@design-studio.forecast.narrow": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "One letter",
+    "x-max-length": 20,
+    "x-source-hash": "6a8be84f"
   },
   "design-studio.forecast.night": "Nacht",
   "@design-studio.forecast.night": {
@@ -24993,6 +26421,20 @@
     "source_text": "Days with icon, temperatures and rain",
     "x-max-length": 60,
     "x-source-hash": "85a0f942"
+  },
+  "design-studio.forecast.preset-days": "Daglijst",
+  "@design-studio.forecast.preset-days": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "source_text": "Day list",
+    "x-max-length": 20,
+    "x-source-hash": "cbe357db"
+  },
+  "design-studio.forecast.preset-days-help": "Eén dag per regel met temperatuurbalken",
+  "@design-studio.forecast.preset-days-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 73 characters.",
+    "source_text": "One day per row with temperature bars",
+    "x-max-length": 73,
+    "x-source-hash": "db707ea3"
   },
   "design-studio.forecast.preset-detailed": "Uitgebreid",
   "@design-studio.forecast.preset-detailed": {
@@ -25036,6 +26478,20 @@
     "x-max-length": 60,
     "x-source-hash": "32c7b67a"
   },
+  "design-studio.forecast.preset-spread": "Bereik",
+  "@design-studio.forecast.preset-spread": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "source_text": "Range",
+    "x-max-length": 20,
+    "x-source-hash": "5de74a81"
+  },
+  "design-studio.forecast.preset-spread-help": "Dagen naast elkaar met een warme temperatuurbalk",
+  "@design-studio.forecast.preset-spread-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 73 characters.",
+    "source_text": "Days side by side with a warm temperature bar",
+    "x-max-length": 73,
+    "x-source-hash": "0cd6cb6d"
+  },
   "design-studio.forecast.preset-tiles": "Tegels",
   "@design-studio.forecast.preset-tiles": {
     "description": "Name or description of a ready-made forecast design in the list of presets. Max 18 characters.",
@@ -25071,6 +26527,34 @@
     "x-max-length": 80,
     "x-source-hash": "38583054"
   },
+  "design-studio.forecast.range-is-daily": "Een verwachting per uur heeft geen temperatuurbalk",
+  "@design-studio.forecast.range-is-daily": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 60 characters.",
+    "source_text": "An hourly forecast has no temperature bar",
+    "x-max-length": 60,
+    "x-source-hash": "895e1fa4"
+  },
+  "design-studio.forecast.range-is-off": "De temperatuurbalk staat uit",
+  "@design-studio.forecast.range-is-off": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 40 characters.",
+    "source_text": "The temperature bar is off",
+    "x-max-length": 40,
+    "x-source-hash": "921fca44"
+  },
+  "design-studio.forecast.row": "Naast elkaar",
+  "@design-studio.forecast.row": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Side by side",
+    "x-max-length": 20,
+    "x-source-hash": "a3d7b387"
+  },
+  "design-studio.forecast.short": "Kort",
+  "@design-studio.forecast.short": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Short",
+    "x-max-length": 20,
+    "x-source-hash": "f5d61ead"
+  },
   "design-studio.forecast.show-rain": "Regen tonen",
   "@design-studio.forecast.show-rain": {
     "description": "Setting in the design studio. Max 30 characters.",
@@ -25091,6 +26575,20 @@
     "source_text": "Show wind",
     "x-max-length": 30,
     "x-source-hash": "d00b7722"
+  },
+  "design-studio.forecast.temp-bar": "Temperatuurbalk",
+  "@design-studio.forecast.temp-bar": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 24 characters.",
+    "source_text": "Temperature bar",
+    "x-max-length": 24,
+    "x-source-hash": "a8762602"
+  },
+  "design-studio.forecast.temp-bar-help": "Van laag tot hoog, op één schaal voor alle getoonde dagen.",
+  "@design-studio.forecast.temp-bar-help": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 70 characters.",
+    "source_text": "Low to high, on one scale for all days shown.",
+    "x-max-length": 70,
+    "x-source-hash": "fa103211"
   },
   "design-studio.forecast.temperature-is-off": "De temperatuur staat uit.",
   "@design-studio.forecast.temperature-is-off": {
@@ -25126,6 +26624,13 @@
     "source_text": "Add range",
     "x-max-length": 24,
     "x-source-hash": "55fb64b6"
+  },
+  "design-studio.gauge.angles-help": "In graden: 0 is boven, met de klok mee. Leeg volgt de vorm.",
+  "@design-studio.gauge.angles-help": {
+    "description": "Label or help text of a gauge setting. Max 110 characters.",
+    "source_text": "In degrees: 0 is the top, clockwise. Empty follows the shape.",
+    "x-max-length": 110,
+    "x-source-hash": "a2848686"
   },
   "design-studio.gauge.arc": "Boog",
   "@design-studio.gauge.arc": {
@@ -25176,6 +26681,13 @@
     "x-max-length": 14,
     "x-source-hash": "599079bc"
   },
+  "design-studio.gauge.end-angle": "Eindhoek",
+  "@design-studio.gauge.end-angle": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "End angle",
+    "x-max-length": 40,
+    "x-source-hash": "2266dc9b"
+  },
   "design-studio.gauge.end-of-colour-range": "Grens {n} van de kleurbereiken",
   "@design-studio.gauge.end-of-colour-range": {
     "description": "Handle on the preview, read by screen readers. {n}: The number of the range, counted from 1. Max 50 characters.",
@@ -25183,12 +26695,26 @@
     "x-max-length": 50,
     "x-source-hash": "6dfa5250"
   },
+  "design-studio.gauge.ends": "Uiteinden",
+  "@design-studio.gauge.ends": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Ends",
+    "x-max-length": 40,
+    "x-source-hash": "e98982c9"
+  },
   "design-studio.gauge.enlarged": "Vergroot",
   "@design-studio.gauge.enlarged": {
     "description": "The preview is larger than on a card. Max 16 characters.",
     "source_text": "Enlarged",
     "x-max-length": 16,
     "x-source-hash": "525016e8"
+  },
+  "design-studio.gauge.flat": "Recht",
+  "@design-studio.gauge.flat": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Flat",
+    "x-max-length": 40,
+    "x-source-hash": "9285cedc"
   },
   "design-studio.gauge.from-percent": "Van (%)",
   "@design-studio.gauge.from-percent": {
@@ -25224,6 +26750,13 @@
     "source_text": "Line",
     "x-max-length": 14,
     "x-source-hash": "d7852cd0"
+  },
+  "design-studio.gauge.minor-ticks": "Kleine streepjes",
+  "@design-studio.gauge.minor-ticks": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Minor tick marks",
+    "x-max-length": 40,
+    "x-source-hash": "27889a0d"
   },
   "design-studio.gauge.name": "Meter",
   "@design-studio.gauge.name": {
@@ -25309,6 +26842,20 @@
     "x-max-length": 60,
     "x-source-hash": "dbe8dc80"
   },
+  "design-studio.gauge.preset-quarter": "Kwartboog",
+  "@design-studio.gauge.preset-quarter": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Quarter arc",
+    "x-max-length": 40,
+    "x-source-hash": "d3e1183f"
+  },
+  "design-studio.gauge.preset-quarter-help": "Een kwart cirkel in drie kleuren",
+  "@design-studio.gauge.preset-quarter-help": {
+    "description": "Label or help text of a gauge setting. Max 60 characters.",
+    "source_text": "A quarter circle in three colours",
+    "x-max-length": 60,
+    "x-source-hash": "bf3e759f"
+  },
   "design-studio.gauge.preset-ring": "Ring",
   "@design-studio.gauge.preset-ring": {
     "description": "Name or description of a ready-made gauge in the list of presets. Max 18 characters.",
@@ -25322,6 +26869,20 @@
     "source_text": "Full circle with a large value",
     "x-max-length": 60,
     "x-source-hash": "895cdf17"
+  },
+  "design-studio.gauge.preset-speedometer": "Snelheidsmeter",
+  "@design-studio.gauge.preset-speedometer": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Speedometer",
+    "x-max-length": 40,
+    "x-source-hash": "c5f00470"
+  },
+  "design-studio.gauge.preset-speedometer-help": "Een brede wijzerplaat met fijne streepjes",
+  "@design-studio.gauge.preset-speedometer-help": {
+    "description": "Label or help text of a gauge setting. Max 49 characters.",
+    "source_text": "A wide dial with fine marks",
+    "x-max-length": 49,
+    "x-source-hash": "b7e32e4f"
   },
   "design-studio.gauge.preset-traffic-light": "Stoplicht",
   "@design-studio.gauge.preset-traffic-light": {
@@ -25337,6 +26898,13 @@
     "x-max-length": 60,
     "x-source-hash": "c3451057"
   },
+  "design-studio.gauge.range-gap": "Ruimte tussen bereiken",
+  "@design-studio.gauge.range-gap": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Gap between ranges",
+    "x-max-length": 40,
+    "x-source-hash": "32404c38"
+  },
   "design-studio.gauge.range-n": "Bereik {n}",
   "@design-studio.gauge.range-n": {
     "description": "Heading of one colour range. {n}: The number of the range, counted from 1. Max 20 characters.",
@@ -25350,6 +26918,13 @@
     "source_text": "Real size",
     "x-max-length": 16,
     "x-source-hash": "ce3fc857"
+  },
+  "design-studio.gauge.round": "Rond",
+  "@design-studio.gauge.round": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Round",
+    "x-max-length": 40,
+    "x-source-hash": "cd9558ac"
   },
   "design-studio.gauge.segments": "Segmenten",
   "@design-studio.gauge.segments": {
@@ -25414,6 +26989,13 @@
     "x-max-length": 24,
     "x-source-hash": "2c1cb5c6"
   },
+  "design-studio.gauge.start-angle": "Beginhoek",
+  "@design-studio.gauge.start-angle": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Start angle",
+    "x-max-length": 40,
+    "x-source-hash": "d7659be0"
+  },
   "design-studio.gauge.test-value": "Testwaarde",
   "@design-studio.gauge.test-value": {
     "description": "Name of the made-up sensor and label of the slider that sets it. Max 30 characters.",
@@ -25456,6 +27038,13 @@
     "x-max-length": 30,
     "x-source-hash": "35fa3b90"
   },
+  "design-studio.gauge.value-above": "Boven",
+  "@design-studio.gauge.value-above": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Above",
+    "x-max-length": 40,
+    "x-source-hash": "80792346"
+  },
   "design-studio.gauge.value-and-text": "Waarde en tekst",
   "@design-studio.gauge.value-and-text": {
     "description": "Section heading. Max 30 characters.",
@@ -25463,12 +27052,54 @@
     "x-max-length": 30,
     "x-source-hash": "a4b55202"
   },
+  "design-studio.gauge.value-below": "Onder",
+  "@design-studio.gauge.value-below": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Below",
+    "x-max-length": 40,
+    "x-source-hash": "a53dffff"
+  },
+  "design-studio.gauge.value-center": "Midden",
+  "@design-studio.gauge.value-center": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Centre",
+    "x-max-length": 40,
+    "x-source-hash": "45c19322"
+  },
+  "design-studio.gauge.value-default": "Volgens de vorm",
+  "@design-studio.gauge.value-default": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "By shape",
+    "x-max-length": 40,
+    "x-source-hash": "239d11c0"
+  },
+  "design-studio.gauge.value-hidden": "Verborgen",
+  "@design-studio.gauge.value-hidden": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Hidden",
+    "x-max-length": 40,
+    "x-source-hash": "7e6fefff"
+  },
   "design-studio.gauge.value-in-range-colour": "Waarde in kleur van het bereik",
   "@design-studio.gauge.value-in-range-colour": {
     "description": "Switch: the number takes the colour of its range. Max 40 characters.",
     "source_text": "Value in range colour",
     "x-max-length": 40,
     "x-source-hash": "7b4f06b3"
+  },
+  "design-studio.gauge.value-is-hidden": "De waarde is verborgen.",
+  "@design-studio.gauge.value-is-hidden": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "The value is hidden.",
+    "x-max-length": 40,
+    "x-source-hash": "566ebceb"
+  },
+  "design-studio.gauge.value-position": "Plaats van de waarde",
+  "@design-studio.gauge.value-position": {
+    "description": "Label or help text of a gauge setting. Max 40 characters.",
+    "source_text": "Value position",
+    "x-max-length": 40,
+    "x-source-hash": "4570f6fc"
   },
   "design-studio.gauge.value-size": "Grootte van de waarde",
   "@design-studio.gauge.value-size": {
@@ -25483,6 +27114,34 @@
     "source_text": "The history shown is made up.",
     "x-max-length": 90,
     "x-source-hash": "3d34d0b3"
+  },
+  "design-studio.graphs.colour-ranges": "Kleurbereiken",
+  "@design-studio.graphs.colour-ranges": {
+    "description": "Setting of the graph line or one of its choices. Max 21 characters.",
+    "source_text": "Colour ranges",
+    "x-max-length": 21,
+    "x-source-hash": "8de38687"
+  },
+  "design-studio.graphs.curve": "Lijnvorm",
+  "@design-studio.graphs.curve": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Line shape",
+    "x-max-length": 20,
+    "x-source-hash": "408c433e"
+  },
+  "design-studio.graphs.dashed": "Gestreept",
+  "@design-studio.graphs.dashed": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Dashed",
+    "x-max-length": 20,
+    "x-source-hash": "2fe14ade"
+  },
+  "design-studio.graphs.dotted": "Gestippeld",
+  "@design-studio.graphs.dotted": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Dotted",
+    "x-max-length": 20,
+    "x-source-hash": "be454f3c"
   },
   "design-studio.graphs.drawing": "Grafiek",
   "@design-studio.graphs.drawing": {
@@ -25512,6 +27171,13 @@
     "x-max-length": 80,
     "x-source-hash": "e3ac736c"
   },
+  "design-studio.graphs.grid-lines": "Rasterlijnen",
+  "@design-studio.graphs.grid-lines": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Grid lines",
+    "x-max-length": 20,
+    "x-source-hash": "e9be782a"
+  },
   "design-studio.graphs.labels-are-off": "De labels staan uit.",
   "@design-studio.graphs.labels-are-off": {
     "description": "Sentence in the design studio. Max 80 characters.",
@@ -25526,12 +27192,26 @@
     "x-max-length": 30,
     "x-source-hash": "673561af"
   },
+  "design-studio.graphs.line-style": "Lijnstijl",
+  "@design-studio.graphs.line-style": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Line style",
+    "x-max-length": 20,
+    "x-source-hash": "2c4a93b5"
+  },
   "design-studio.graphs.line-width": "Lijndikte (px)",
   "@design-studio.graphs.line-width": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "source_text": "Line width (px)",
     "x-max-length": 30,
     "x-source-hash": "0152dc1b"
+  },
+  "design-studio.graphs.lower-bound": "Ondergrens van de schaal",
+  "@design-studio.graphs.lower-bound": {
+    "description": "Setting of the graph line or one of its choices. Max 34 characters.",
+    "source_text": "Lowest of the scale",
+    "x-max-length": 34,
+    "x-source-hash": "14749bb1"
   },
   "design-studio.graphs.name": "Grafiek",
   "@design-studio.graphs.name": {
@@ -25624,6 +27304,20 @@
     "x-max-length": 60,
     "x-source-hash": "d01263e9"
   },
+  "design-studio.graphs.preset-smooth": "Vloeiend",
+  "@design-studio.graphs.preset-smooth": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "source_text": "Smooth",
+    "x-max-length": 20,
+    "x-source-hash": "da519387"
+  },
+  "design-studio.graphs.preset-smooth-help": "Een gebogen lijn met een stip bij de laatste waarde",
+  "@design-studio.graphs.preset-smooth-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 72 characters.",
+    "source_text": "A curved line with a dot at the last value",
+    "x-max-length": 72,
+    "x-source-hash": "99f9d2de"
+  },
   "design-studio.graphs.preset-soft-area": "Zacht vlak",
   "@design-studio.graphs.preset-soft-area": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -25638,6 +27332,27 @@
     "x-max-length": 60,
     "x-source-hash": "e2af09c0"
   },
+  "design-studio.graphs.preset-steps": "Trappen",
+  "@design-studio.graphs.preset-steps": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "source_text": "Steps",
+    "x-max-length": 20,
+    "x-source-hash": "1de3df70"
+  },
+  "design-studio.graphs.preset-steps-help": "Een trapvormige lijn met rasterlijnen en markeringen",
+  "@design-studio.graphs.preset-steps-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 73 characters.",
+    "source_text": "A stepped line with grid lines and marks",
+    "x-max-length": 73,
+    "x-source-hash": "60ed0a2e"
+  },
+  "design-studio.graphs.show-extremes": "Laagste en hoogste markeren",
+  "@design-studio.graphs.show-extremes": {
+    "description": "Setting of the graph line or one of its choices. Max 38 characters.",
+    "source_text": "Mark lowest and highest",
+    "x-max-length": 38,
+    "x-source-hash": "a9e5444e"
+  },
   "design-studio.graphs.show-labels": "Naam en waarde tonen",
   "@design-studio.graphs.show-labels": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
@@ -25645,12 +27360,47 @@
     "x-max-length": 30,
     "x-source-hash": "d66fb0e2"
   },
+  "design-studio.graphs.show-last": "Stip bij de laatste waarde",
+  "@design-studio.graphs.show-last": {
+    "description": "Setting of the graph line or one of its choices. Max 37 characters.",
+    "source_text": "Dot at the last value",
+    "x-max-length": 37,
+    "x-source-hash": "e624c8a3"
+  },
   "design-studio.graphs.show-points": "Punten tonen",
   "@design-studio.graphs.show-points": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "source_text": "Show points",
     "x-max-length": 30,
     "x-source-hash": "d70e8290"
+  },
+  "design-studio.graphs.smooth": "Vloeiend",
+  "@design-studio.graphs.smooth": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Smooth",
+    "x-max-length": 20,
+    "x-source-hash": "da519387"
+  },
+  "design-studio.graphs.solid": "Doorgetrokken",
+  "@design-studio.graphs.solid": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Solid",
+    "x-max-length": 20,
+    "x-source-hash": "b8b311b0"
+  },
+  "design-studio.graphs.step": "Trappen",
+  "@design-studio.graphs.step": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Steps",
+    "x-max-length": 20,
+    "x-source-hash": "1de3df70"
+  },
+  "design-studio.graphs.straight": "Recht",
+  "@design-studio.graphs.straight": {
+    "description": "Setting of the graph line or one of its choices. Max 20 characters.",
+    "source_text": "Straight",
+    "x-max-length": 20,
+    "x-source-hash": "dc81306b"
   },
   "design-studio.graphs.test-sensor": "Testsensor",
   "@design-studio.graphs.test-sensor": {
@@ -25665,6 +27415,496 @@
     "source_text": "Test value",
     "x-max-length": 30,
     "x-source-hash": "58a80d5d"
+  },
+  "design-studio.graphs.upper-bound": "Bovengrens van de schaal",
+  "@design-studio.graphs.upper-bound": {
+    "description": "Setting of the graph line or one of its choices. Max 34 characters.",
+    "source_text": "Highest of the scale",
+    "x-max-length": 34,
+    "x-source-hash": "e5dbbf69"
+  },
+  "design-studio.look.add-gradient": "Kleurverloop toevoegen",
+  "@design-studio.look.add-gradient": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Add gradient",
+    "x-max-length": 30,
+    "x-source-hash": "412fcadc"
+  },
+  "design-studio.look.add-rule": "Regel toevoegen",
+  "@design-studio.look.add-rule": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Add rule",
+    "x-max-length": 30,
+    "x-source-hash": "a27cff51"
+  },
+  "design-studio.look.add-shadow": "Schaduw toevoegen",
+  "@design-studio.look.add-shadow": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Add shadow",
+    "x-max-length": 30,
+    "x-source-hash": "6387e28e"
+  },
+  "design-studio.look.add-stop": "Kleur toevoegen",
+  "@design-studio.look.add-stop": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Add colour",
+    "x-max-length": 30,
+    "x-source-hash": "7ba337e3"
+  },
+  "design-studio.look.angle": "Hoek (graden)",
+  "@design-studio.look.angle": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Angle (degrees)",
+    "x-max-length": 30,
+    "x-source-hash": "84cca765"
+  },
+  "design-studio.look.between-wrong": "De eerste waarde is hoger dan de tweede, dus deze regel geldt nooit.",
+  "@design-studio.look.between-wrong": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 112 characters.",
+    "source_text": "The first value is higher than the second, so this rule never applies.",
+    "x-max-length": 112,
+    "x-source-hash": "cd0b7c74"
+  },
+  "design-studio.look.blur": "Vervaging",
+  "@design-studio.look.blur": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Blur",
+    "x-max-length": 30,
+    "x-source-hash": "cd83e673"
+  },
+  "design-studio.look.border-style": "Randstijl",
+  "@design-studio.look.border-style": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Border style",
+    "x-max-length": 30,
+    "x-source-hash": "911cb22e"
+  },
+  "design-studio.look.borders": "Rand per zijde",
+  "@design-studio.look.borders": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Border per side",
+    "x-max-length": 30,
+    "x-source-hash": "38995209"
+  },
+  "design-studio.look.bottom": "Onder",
+  "@design-studio.look.bottom": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Bottom",
+    "x-max-length": 30,
+    "x-source-hash": "479ad21a"
+  },
+  "design-studio.look.brightness": "Helderheid",
+  "@design-studio.look.brightness": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Brightness",
+    "x-max-length": 30,
+    "x-source-hash": "ec811d30"
+  },
+  "design-studio.look.conic": "Conisch",
+  "@design-studio.look.conic": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Conic",
+    "x-max-length": 30,
+    "x-source-hash": "55d9375b"
+  },
+  "design-studio.look.corner-bottom-left": "Linksonder",
+  "@design-studio.look.corner-bottom-left": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Bottom left",
+    "x-max-length": 30,
+    "x-source-hash": "f5a57b96"
+  },
+  "design-studio.look.corner-bottom-right": "Rechtsonder",
+  "@design-studio.look.corner-bottom-right": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Bottom right",
+    "x-max-length": 30,
+    "x-source-hash": "b4b7cb63"
+  },
+  "design-studio.look.corner-top-left": "Linksboven",
+  "@design-studio.look.corner-top-left": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Top left",
+    "x-max-length": 30,
+    "x-source-hash": "a0eda50f"
+  },
+  "design-studio.look.corner-top-right": "Rechtsboven",
+  "@design-studio.look.corner-top-right": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Top right",
+    "x-max-length": 30,
+    "x-source-hash": "d83cbef9"
+  },
+  "design-studio.look.dashed": "Gestreept",
+  "@design-studio.look.dashed": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Dashed",
+    "x-max-length": 30,
+    "x-source-hash": "2fe14ade"
+  },
+  "design-studio.look.delete-shadow": "Schaduw {n} verwijderen",
+  "@design-studio.look.delete-shadow": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. Max 30 characters.",
+    "source_text": "Delete shadow {n}",
+    "x-max-length": 30,
+    "x-source-hash": "a8817aa2"
+  },
+  "design-studio.look.delete-stop": "Kleur {n} verwijderen",
+  "@design-studio.look.delete-stop": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. Max 30 characters.",
+    "source_text": "Delete colour {n}",
+    "x-max-length": 30,
+    "x-source-hash": "0bc47774"
+  },
+  "design-studio.look.dotted": "Gestippeld",
+  "@design-studio.look.dotted": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Dotted",
+    "x-max-length": 30,
+    "x-source-hash": "be454f3c"
+  },
+  "design-studio.look.double": "Dubbel",
+  "@design-studio.look.double": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Double",
+    "x-max-length": 30,
+    "x-source-hash": "52944152"
+  },
+  "design-studio.look.each-corner": "Elke hoek apart instellen",
+  "@design-studio.look.each-corner": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Set each corner",
+    "x-max-length": 30,
+    "x-source-hash": "152beca8"
+  },
+  "design-studio.look.from": "Van",
+  "@design-studio.look.from": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "From",
+    "x-max-length": 30,
+    "x-source-hash": "21819769"
+  },
+  "design-studio.look.gradient": "Kleurverloop",
+  "@design-studio.look.gradient": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Gradient",
+    "x-max-length": 30,
+    "x-source-hash": "2523561c"
+  },
+  "design-studio.look.gradient-type": "Soort verloop",
+  "@design-studio.look.gradient-type": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Gradient type",
+    "x-max-length": 30,
+    "x-source-hash": "d2ac05c2"
+  },
+  "design-studio.look.group-border": "Rand en hoeken",
+  "@design-studio.look.group-border": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Border and corners",
+    "x-max-length": 30,
+    "x-source-hash": "8f36f207"
+  },
+  "design-studio.look.group-colour": "Kleur",
+  "@design-studio.look.group-colour": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Colour",
+    "x-max-length": 30,
+    "x-source-hash": "3a9dfa58"
+  },
+  "design-studio.look.group-effects": "Schaduw en effecten",
+  "@design-studio.look.group-effects": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Shadow and effects",
+    "x-max-length": 30,
+    "x-source-hash": "db7aaa43"
+  },
+  "design-studio.look.group-looks": "Uiterlijk per toestand",
+  "@design-studio.look.group-looks": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Looks per state",
+    "x-max-length": 30,
+    "x-source-hash": "2a9ac5d4"
+  },
+  "design-studio.look.group-place": "Grootte en plaats",
+  "@design-studio.look.group-place": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Size and place",
+    "x-max-length": 30,
+    "x-source-hash": "d4cb5b7d"
+  },
+  "design-studio.look.group-text": "Tekst",
+  "@design-studio.look.group-text": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Text",
+    "x-max-length": 30,
+    "x-source-hash": "71988c4d"
+  },
+  "design-studio.look.hidden": "Verborgen in deze toestand",
+  "@design-studio.look.hidden": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 32 characters.",
+    "source_text": "Hidden in this state",
+    "x-max-length": 32,
+    "x-source-hash": "fa6cc645"
+  },
+  "design-studio.look.hue": "Tintverschuiving (graden)",
+  "@design-studio.look.hue": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 31 characters.",
+    "source_text": "Hue shift (degrees)",
+    "x-max-length": 31,
+    "x-source-hash": "61a9c4ec"
+  },
+  "design-studio.look.inset": "Binnen het onderdeel",
+  "@design-studio.look.inset": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Inside the part",
+    "x-max-length": 30,
+    "x-source-hash": "5554c682"
+  },
+  "design-studio.look.left": "Links",
+  "@design-studio.look.left": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Left",
+    "x-max-length": 30,
+    "x-source-hash": "58eb9032"
+  },
+  "design-studio.look.linear": "Lineair",
+  "@design-studio.look.linear": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Linear",
+    "x-max-length": 30,
+    "x-source-hash": "e6950b45"
+  },
+  "design-studio.look.looks-help": "Pas het uiterlijk aan in een bepaalde toestand. Passen meerdere regels, dan wint de latere.",
+  "@design-studio.look.looks-help": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 125 characters.",
+    "source_text": "Change the look in a certain state. Where several rules fit, a later one wins.",
+    "x-max-length": 125,
+    "x-source-hash": "3f7beced"
+  },
+  "design-studio.look.outline-colour": "Kleur tekstomtrek",
+  "@design-studio.look.outline-colour": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 31 characters.",
+    "source_text": "Text outline colour",
+    "x-max-length": 31,
+    "x-source-hash": "1de4d1a2"
+  },
+  "design-studio.look.outline-width": "Breedte tekstomtrek",
+  "@design-studio.look.outline-width": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Text outline width",
+    "x-max-length": 30,
+    "x-source-hash": "b294af1e"
+  },
+  "design-studio.look.position": "Plaats (%)",
+  "@design-studio.look.position": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Place (%)",
+    "x-max-length": 30,
+    "x-source-hash": "f4641c95"
+  },
+  "design-studio.look.radial": "Radiaal",
+  "@design-studio.look.radial": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Radial",
+    "x-max-length": 30,
+    "x-source-hash": "02693d5a"
+  },
+  "design-studio.look.remove-gradient": "Kleurverloop verwijderen",
+  "@design-studio.look.remove-gradient": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Remove gradient",
+    "x-max-length": 30,
+    "x-source-hash": "6259aaf2"
+  },
+  "design-studio.look.right": "Rechts",
+  "@design-studio.look.right": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Right",
+    "x-max-length": 30,
+    "x-source-hash": "883361d5"
+  },
+  "design-studio.look.rule-above": "Boven {value}",
+  "@design-studio.look.rule-above": {
+    "description": "Text of the settings of a part or layer in the design studio. {value}: the value of the rule. Max 30 characters.",
+    "source_text": "Above {value}",
+    "x-max-length": 30,
+    "x-source-hash": "4845e8a7"
+  },
+  "design-studio.look.rule-added": "Regel toegevoegd",
+  "@design-studio.look.rule-added": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Rule added",
+    "x-max-length": 30,
+    "x-source-hash": "c961bde7"
+  },
+  "design-studio.look.rule-below": "Onder {value}",
+  "@design-studio.look.rule-below": {
+    "description": "Text of the settings of a part or layer in the design studio. {value}: the value of the rule. Max 30 characters.",
+    "source_text": "Below {value}",
+    "x-max-length": 30,
+    "x-source-hash": "419f5337"
+  },
+  "design-studio.look.rule-between": "Van {value} tot {to}",
+  "@design-studio.look.rule-between": {
+    "description": "Text of the settings of a part or layer in the design studio. {to}: the second value of the rule. {value}: the value of the rule. Max 32 characters.",
+    "source_text": "From {value} to {to}",
+    "x-max-length": 32,
+    "x-source-hash": "4a018e63"
+  },
+  "design-studio.look.rule-deleted": "Regel verwijderd",
+  "@design-studio.look.rule-deleted": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Rule deleted",
+    "x-max-length": 30,
+    "x-source-hash": "92e561e3"
+  },
+  "design-studio.look.rule-look": "Uiterlijk voor regel {n}",
+  "@design-studio.look.rule-look": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. Max 30 characters.",
+    "source_text": "Look for rule {n}",
+    "x-max-length": 30,
+    "x-source-hash": "1a4723ff"
+  },
+  "design-studio.look.rule-n": "{n}. {name}",
+  "@design-studio.look.rule-n": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. {name}: the name of the part, layer or rule. Max 30 characters.",
+    "source_text": "{n}. {name}",
+    "x-max-length": 30,
+    "x-source-hash": "76dff9d0"
+  },
+  "design-studio.look.rule-state": "Toestand is {states}",
+  "@design-studio.look.rule-state": {
+    "description": "Text of the settings of a part or layer in the design studio. {states}: the states of the rule. Max 30 characters.",
+    "source_text": "State is {states}",
+    "x-max-length": 30,
+    "x-source-hash": "0f301361"
+  },
+  "design-studio.look.same-as-all": "Zoals alle zijden",
+  "@design-studio.look.same-as-all": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Same as all sides",
+    "x-max-length": 30,
+    "x-source-hash": "446e3a90"
+  },
+  "design-studio.look.saturate": "Kleursterkte",
+  "@design-studio.look.saturate": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Colour strength",
+    "x-max-length": 30,
+    "x-source-hash": "d9bf921b"
+  },
+  "design-studio.look.shadow-n": "Schaduw {n}",
+  "@design-studio.look.shadow-n": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. Max 30 characters.",
+    "source_text": "Shadow {n}",
+    "x-max-length": 30,
+    "x-source-hash": "058a192c"
+  },
+  "design-studio.look.shadows": "Schaduwen",
+  "@design-studio.look.shadows": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Shadows",
+    "x-max-length": 30,
+    "x-source-hash": "2a19bdc0"
+  },
+  "design-studio.look.skew-x": "Schuin opzij (graden)",
+  "@design-studio.look.skew-x": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 39 characters.",
+    "source_text": "Slant sideways (degrees)",
+    "x-max-length": 39,
+    "x-source-hash": "89fb2ea7"
+  },
+  "design-studio.look.skew-y": "Schuin omhoog en omlaag (graden)",
+  "@design-studio.look.skew-y": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 44 characters.",
+    "source_text": "Slant up and down (degrees)",
+    "x-max-length": 44,
+    "x-source-hash": "0d2a2d33"
+  },
+  "design-studio.look.solid": "Doorgetrokken",
+  "@design-studio.look.solid": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Solid",
+    "x-max-length": 30,
+    "x-source-hash": "b8b311b0"
+  },
+  "design-studio.look.spread": "Spreiding",
+  "@design-studio.look.spread": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Spread",
+    "x-max-length": 30,
+    "x-source-hash": "b11fb1f5"
+  },
+  "design-studio.look.stop": "Kleur {n}",
+  "@design-studio.look.stop": {
+    "description": "Text of the settings of a part or layer in the design studio. {n}: the number in the list. Max 30 characters.",
+    "source_text": "Colour {n}",
+    "x-max-length": 30,
+    "x-source-hash": "b79b2530"
+  },
+  "design-studio.look.to": "Tot",
+  "@design-studio.look.to": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "To",
+    "x-max-length": 30,
+    "x-source-hash": "f4b06ef6"
+  },
+  "design-studio.look.top": "Boven",
+  "@design-studio.look.top": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Top",
+    "x-max-length": 30,
+    "x-source-hash": "d5cdfcf7"
+  },
+  "design-studio.look.when": "Wanneer",
+  "@design-studio.look.when": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "When",
+    "x-max-length": 30,
+    "x-source-hash": "cf9c7aa2"
+  },
+  "design-studio.look.when-above": "Boven een waarde",
+  "@design-studio.look.when-above": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Above a value",
+    "x-max-length": 30,
+    "x-source-hash": "a870ce21"
+  },
+  "design-studio.look.when-below": "Onder een waarde",
+  "@design-studio.look.when-below": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Below a value",
+    "x-max-length": 30,
+    "x-source-hash": "f9df2c64"
+  },
+  "design-studio.look.when-between": "Tussen twee waarden",
+  "@design-studio.look.when-between": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Between two values",
+    "x-max-length": 30,
+    "x-source-hash": "8afb40a9"
+  },
+  "design-studio.look.when-off": "Uit",
+  "@design-studio.look.when-off": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "Off",
+    "x-max-length": 30,
+    "x-source-hash": "ca7981b4"
+  },
+  "design-studio.look.when-on": "Aan",
+  "@design-studio.look.when-on": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 30 characters.",
+    "source_text": "On",
+    "x-max-length": 30,
+    "x-source-hash": "13001175"
+  },
+  "design-studio.look.when-state": "Een van deze toestanden",
+  "@design-studio.look.when-state": {
+    "description": "Text of the settings of a part or layer in the design studio. Max 31 characters.",
+    "source_text": "One of these states",
+    "x-max-length": 31,
+    "x-source-hash": "119de101"
   },
   "design-studio.menu.actions": "Acties",
   "@design-studio.menu.actions": {
@@ -26635,6 +28875,13 @@
     "x-max-length": 30,
     "x-source-hash": "92bcd198"
   },
+  "design-studio.selection.heighten": "Hoogte van {name}",
+  "@design-studio.selection.heighten": {
+    "description": "Text of the settings of a part or layer in the design studio. {name}: the name of the part, layer or rule. Max 30 characters.",
+    "source_text": "Height of {name}",
+    "x-max-length": 30,
+    "x-source-hash": "fb4e25d0"
+  },
   "design-studio.selection.how-to": "Klik op een onderdeel om het te selecteren en versleep het. Met de handvatten verander je de grootte, draaiing en vorm.",
   "@design-studio.selection.how-to": {
     "description": "First sentences under the preview while parts can be edited. The text of the control follows. Max 130 characters.",
@@ -26712,6 +28959,13 @@
     "x-max-length": 30,
     "x-source-hash": "8f2364e1"
   },
+  "design-studio.selection.part-face": "Wijzerplaat",
+  "@design-studio.selection.part-face": {
+    "description": "Name of a part of the analogue clock in the design studio. Max 32 characters.",
+    "source_text": "Dial",
+    "x-max-length": 32,
+    "x-source-hash": "9f2c3557"
+  },
   "design-studio.selection.part-fill": "Vulling",
   "@design-studio.selection.part-fill": {
     "description": "Part of a slider: the filled piece of the track. Max 24 characters.",
@@ -26732,6 +28986,20 @@
     "source_text": "Handle",
     "x-max-length": 24,
     "x-source-hash": "fa04ae3d"
+  },
+  "design-studio.selection.part-handle-high": "Bovenste greep",
+  "@design-studio.selection.part-handle-high": {
+    "description": "Name of the second handle of a slider with two handles. Max 20 characters.",
+    "source_text": "Upper handle",
+    "x-max-length": 20,
+    "x-source-hash": "322b6a3b"
+  },
+  "design-studio.selection.part-hour": "Uurwijzer",
+  "@design-studio.selection.part-hour": {
+    "description": "Name of a part of the analogue clock in the design studio. Max 32 characters.",
+    "source_text": "Hour hand",
+    "x-max-length": 32,
+    "x-source-hash": "b53f40bf"
   },
   "design-studio.selection.part-icon": "Pictogram",
   "@design-studio.selection.part-icon": {
@@ -26768,12 +29036,26 @@
     "x-max-length": 30,
     "x-source-hash": "8710a4be"
   },
+  "design-studio.selection.part-marks": "Streepjes en cijfers",
+  "@design-studio.selection.part-marks": {
+    "description": "Name of a part of the analogue clock in the design studio. Max 32 characters.",
+    "source_text": "Marks and numbers",
+    "x-max-length": 32,
+    "x-source-hash": "0a290530"
+  },
   "design-studio.selection.part-meta": "Details",
   "@design-studio.selection.part-meta": {
     "description": "Name of a part of a module, in the list of parts. Max 30 characters.",
     "source_text": "Details",
     "x-max-length": 30,
     "x-source-hash": "45989de4"
+  },
+  "design-studio.selection.part-minute": "Minutenwijzer",
+  "@design-studio.selection.part-minute": {
+    "description": "Name of a part of the analogue clock in the design studio. Max 32 characters.",
+    "source_text": "Minute hand",
+    "x-max-length": 32,
+    "x-source-hash": "54ef0773"
   },
   "design-studio.selection.part-name": "Naam",
   "@design-studio.selection.part-name": {
@@ -26803,12 +29085,26 @@
     "x-max-length": 30,
     "x-source-hash": "a6d20aa6"
   },
+  "design-studio.selection.part-range": "Temperatuurbalk",
+  "@design-studio.selection.part-range": {
+    "description": "Name of a part in the design studio. Max 30 characters.",
+    "source_text": "Temperature bar",
+    "x-max-length": 30,
+    "x-source-hash": "a8762602"
+  },
   "design-studio.selection.part-ranges": "Kleurbereiken",
   "@design-studio.selection.part-ranges": {
     "description": "Part of a gauge. Max 30 characters.",
     "source_text": "Colour ranges",
     "x-max-length": 30,
     "x-source-hash": "8de38687"
+  },
+  "design-studio.selection.part-second": "Secondewijzer",
+  "@design-studio.selection.part-second": {
+    "description": "Name of a part of the analogue clock in the design studio. Max 32 characters.",
+    "source_text": "Second hand",
+    "x-max-length": 32,
+    "x-source-hash": "458b3e46"
   },
   "design-studio.selection.part-state": "Statustekst",
   "@design-studio.selection.part-state": {
@@ -26858,6 +29154,13 @@
     "source_text": "Value",
     "x-max-length": 24,
     "x-source-hash": "8e37953d"
+  },
+  "design-studio.selection.part-value-high": "Bovenste waarde",
+  "@design-studio.selection.part-value-high": {
+    "description": "Name of the second value of a slider with two handles. Max 20 characters.",
+    "source_text": "Upper value",
+    "x-max-length": 20,
+    "x-source-hash": "6fe15999"
   },
   "design-studio.selection.part-wind": "Wind",
   "@design-studio.selection.part-wind": {
@@ -26915,6 +29218,13 @@
     "x-max-length": 50,
     "x-source-hash": "89069cde"
   },
+  "design-studio.selection.widen": "Breedte van {name}",
+  "@design-studio.selection.widen": {
+    "description": "Text of the settings of a part or layer in the design studio. {name}: the name of the part, layer or rule. Max 30 characters.",
+    "source_text": "Width of {name}",
+    "x-max-length": 30,
+    "x-source-hash": "c13fdc11"
+  },
   "design-studio.separator.about-the-preview": "Een tekstlaag kan als kopje op de lijn staan.",
   "@design-studio.separator.about-the-preview": {
     "description": "Sentence in the design studio. Max 90 characters.",
@@ -26922,12 +29232,40 @@
     "x-max-length": 90,
     "x-source-hash": "e432d878"
   },
+  "design-studio.separator.align": "Uitlijning",
+  "@design-studio.separator.align": {
+    "description": "Label of a setting in the design studio. Max 13 characters.",
+    "source_text": "Alignment",
+    "x-max-length": 13,
+    "x-source-hash": "9d597870"
+  },
+  "design-studio.separator.center": "Midden",
+  "@design-studio.separator.center": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "source_text": "Centre",
+    "x-max-length": 10,
+    "x-source-hash": "45c19322"
+  },
   "design-studio.separator.colour": "Lijnkleur",
   "@design-studio.separator.colour": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "source_text": "Line colour",
     "x-max-length": 30,
     "x-source-hash": "673561af"
+  },
+  "design-studio.separator.dash": "Streep (px)",
+  "@design-studio.separator.dash": {
+    "description": "Label of a setting in the design studio. Max 13 characters.",
+    "source_text": "Dash (px)",
+    "x-max-length": 13,
+    "x-source-hash": "c85b0f64"
+  },
+  "design-studio.separator.dash-help": "Tekent de lijn als strepen van deze lengte.",
+  "@design-studio.separator.dash-help": {
+    "description": "Help text under a setting in the design studio. Max 56 characters.",
+    "source_text": "Draws the line in dashes of this length.",
+    "x-max-length": 56,
+    "x-source-hash": "e4328ca2"
   },
   "design-studio.separator.dashed": "Gestreept",
   "@design-studio.separator.dashed": {
@@ -26950,12 +29288,54 @@
     "x-max-length": 30,
     "x-source-hash": "be454f3c"
   },
+  "design-studio.separator.double": "Dubbele lijn",
+  "@design-studio.separator.double": {
+    "description": "Label of a setting in the design studio. Max 16 characters.",
+    "source_text": "Double line",
+    "x-max-length": 16,
+    "x-source-hash": "18ea2194"
+  },
+  "design-studio.separator.end": "Einde",
+  "@design-studio.separator.end": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "source_text": "End",
+    "x-max-length": 10,
+    "x-source-hash": "f4db1e48"
+  },
+  "design-studio.separator.gap": "Ruimte (px)",
+  "@design-studio.separator.gap": {
+    "description": "Label of a setting in the design studio. Max 12 characters.",
+    "source_text": "Gap (px)",
+    "x-max-length": 12,
+    "x-source-hash": "b80d9421"
+  },
+  "design-studio.separator.gap-help": "De ruimte tussen de strepen. Leeg is even lang als een streep.",
+  "@design-studio.separator.gap-help": {
+    "description": "Help text under a setting in the design studio. Max 93 characters.",
+    "source_text": "The space between the dashes. Left empty, it is as long as a dash.",
+    "x-max-length": 93,
+    "x-source-hash": "807442c6"
+  },
   "design-studio.separator.horizontal": "Horizontaal",
   "@design-studio.separator.horizontal": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "source_text": "Horizontal",
     "x-max-length": 30,
     "x-source-hash": "0abba441"
+  },
+  "design-studio.separator.length": "Lengte (%)",
+  "@design-studio.separator.length": {
+    "description": "Label of a setting in the design studio. Max 14 characters.",
+    "source_text": "Length (%)",
+    "x-max-length": 14,
+    "x-source-hash": "1f5604aa"
+  },
+  "design-studio.separator.length-help": "Van de breedte, of van de hoogte bij een verticale lijn.",
+  "@design-studio.separator.length-help": {
+    "description": "Help text under a setting in the design studio. Max 72 characters.",
+    "source_text": "Of the width, or of the height for a vertical line.",
+    "x-max-length": 72,
+    "x-source-hash": "ebddb5ac"
   },
   "design-studio.separator.line": "Lijn",
   "@design-studio.separator.line": {
@@ -26984,6 +29364,20 @@
     "source_text": "None",
     "x-max-length": 30,
     "x-source-hash": "dc937b59"
+  },
+  "design-studio.separator.preset-accent": "Accent",
+  "@design-studio.separator.preset-accent": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 10 characters.",
+    "source_text": "Accent",
+    "x-max-length": 10,
+    "x-source-hash": "a5c6fb18"
+  },
+  "design-studio.separator.preset-accent-help": "Een korte balk aan het begin",
+  "@design-studio.separator.preset-accent-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 34 characters.",
+    "source_text": "A short bar at the start",
+    "x-max-length": 34,
+    "x-source-hash": "971489e2"
   },
   "design-studio.separator.preset-bold": "Vet",
   "@design-studio.separator.preset-bold": {
@@ -27041,6 +29435,20 @@
     "x-max-length": 60,
     "x-source-hash": "4acbe6a8"
   },
+  "design-studio.separator.preset-double": "Dubbel",
+  "@design-studio.separator.preset-double": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 10 characters.",
+    "source_text": "Double",
+    "x-max-length": 10,
+    "x-source-hash": "52944152"
+  },
+  "design-studio.separator.preset-double-help": "Twee fijne lijnen",
+  "@design-studio.separator.preset-double-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "source_text": "Two fine lines",
+    "x-max-length": 20,
+    "x-source-hash": "0b23aa6e"
+  },
   "design-studio.separator.preset-glow": "Gloed",
   "@design-studio.separator.preset-glow": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -27076,6 +29484,20 @@
     "x-max-length": 18,
     "x-source-hash": "7e8cd205"
   },
+  "design-studio.separator.preset-pills": "Korte pillen",
+  "@design-studio.separator.preset-pills": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 16 characters.",
+    "source_text": "Short pills",
+    "x-max-length": 16,
+    "x-source-hash": "867b12fb"
+  },
+  "design-studio.separator.preset-pills-help": "Ronde strepen in het midden",
+  "@design-studio.separator.preset-pills-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 37 characters.",
+    "source_text": "Round dashes in the middle",
+    "x-max-length": 37,
+    "x-source-hash": "7b531724"
+  },
   "design-studio.separator.preset-shine": "Glans",
   "@design-studio.separator.preset-shine": {
     "description": "Name or description of a ready-made design in the list of presets. Max 18 characters.",
@@ -27090,12 +29512,33 @@
     "x-max-length": 60,
     "x-source-hash": "01c21912"
   },
+  "design-studio.separator.round": "Ronde einden",
+  "@design-studio.separator.round": {
+    "description": "Label of a setting in the design studio. Max 14 characters.",
+    "source_text": "Round ends",
+    "x-max-length": 14,
+    "x-source-hash": "c7378a6e"
+  },
+  "design-studio.separator.shape": "Lijnvorm",
+  "@design-studio.separator.shape": {
+    "description": "Name of the group of line settings in the change history. Max 14 characters.",
+    "source_text": "Line shape",
+    "x-max-length": 14,
+    "x-source-hash": "408c433e"
+  },
   "design-studio.separator.solid": "Doorgetrokken",
   "@design-studio.separator.solid": {
     "description": "Label of a setting in the design studio. Max 30 characters.",
     "source_text": "Solid",
     "x-max-length": 30,
     "x-source-hash": "b8b311b0"
+  },
+  "design-studio.separator.start": "Begin",
+  "@design-studio.separator.start": {
+    "description": "Option of the alignment of a shortened separator line. Max 10 characters.",
+    "source_text": "Start",
+    "x-max-length": 10,
+    "x-source-hash": "e4bb9f1e"
   },
   "design-studio.separator.style": "Lijnstijl",
   "@design-studio.separator.style": {
@@ -27128,6 +29571,27 @@
       "slider-builder.slider-builder.about-the-preview"
     ]
   },
+  "design-studio.slider.add-range": "Bereik toevoegen",
+  "@design-studio.slider.add-range": {
+    "description": "Button: adds one colour range. Max 24 characters.",
+    "source_text": "Add range",
+    "x-max-length": 24,
+    "x-source-hash": "55fb64b6"
+  },
+  "design-studio.slider.colour-of-range-n": "Kleur van bereik {n}",
+  "@design-studio.slider.colour-of-range-n": {
+    "description": "Field label. n is the number of the range. {n}: the number of the range. Max 40 characters.",
+    "source_text": "Colour of range {n}",
+    "x-max-length": 40,
+    "x-source-hash": "23d8a699"
+  },
+  "design-studio.slider.colour-ranges-help": "Kleuren die van de waarde afhangen. Een bereik loopt tot het volgende.",
+  "@design-studio.slider.colour-ranges-help": {
+    "description": "Help above the colour ranges. Max 110 characters.",
+    "source_text": "Colours that depend on the value. A range runs up to the next one.",
+    "x-max-length": 110,
+    "x-source-hash": "789890d9"
+  },
   "design-studio.slider.contrast-is-not-checked": "Bij een tekening in eigen kleuren wordt het contrast niet gecontroleerd. Kijk of de schuifregelaar in licht en donker goed te zien is.",
   "@design-studio.slider.contrast-is-not-checked": {
     "description": "Note shown while a drawing does not use the slider colour. Max 180 characters.",
@@ -27137,6 +29601,13 @@
     "x-aliases": [
       "slider-builder.slider-builder.contrast-is-not-checked"
     ]
+  },
+  "design-studio.slider.delete-range-n": "Bereik {n} verwijderen",
+  "@design-studio.slider.delete-range-n": {
+    "description": "Button label. n is the number of the range. {n}: the number of the range. Max 40 characters.",
+    "source_text": "Delete range {n}",
+    "x-max-length": 40,
+    "x-source-hash": "235e9085"
   },
   "design-studio.slider.direction": "Richting",
   "@design-studio.slider.direction": {
@@ -27168,6 +29639,34 @@
       "slider-builder.slider-builder.horizontal"
     ]
   },
+  "design-studio.slider.least-distance": "Kleinste afstand",
+  "@design-studio.slider.least-distance": {
+    "description": "Field label: how close the two handles may come. Max 24 characters.",
+    "source_text": "Least distance",
+    "x-max-length": 24,
+    "x-source-hash": "2f5ed745"
+  },
+  "design-studio.slider.limits-help": "Alleen opgeslagen als ze zijn ingevuld. Bij het toepassen van het ontwerp worden ze op de kaart ingesteld.",
+  "@design-studio.slider.limits-help": {
+    "description": "Help above minimum, maximum and step. Max 130 characters.",
+    "source_text": "Saved only when filled in. Applying the design sets them on the card.",
+    "x-max-length": 130,
+    "x-source-hash": "0e77fbd6"
+  },
+  "design-studio.slider.maximum": "Maximum",
+  "@design-studio.slider.maximum": {
+    "description": "Field label: the highest value of the slider. Max 20 characters.",
+    "source_text": "Maximum",
+    "x-max-length": 20,
+    "x-source-hash": "66c9ab17"
+  },
+  "design-studio.slider.minimum": "Minimum",
+  "@design-studio.slider.minimum": {
+    "description": "Field label: the lowest value of the slider. Max 20 characters.",
+    "source_text": "Minimum",
+    "x-max-length": 20,
+    "x-source-hash": "735beee2"
+  },
   "design-studio.slider.name": "Schuifregelaar",
   "@design-studio.slider.name": {
     "description": "Name of the thing being edited, shown in the title of the settings panel. Max 25 characters.",
@@ -27177,6 +29676,13 @@
     "x-aliases": [
       "slider-builder.slider-builder.slider"
     ]
+  },
+  "design-studio.slider.needs-two-handles": "De schuifregelaar heeft één greep.",
+  "@design-studio.slider.needs-two-handles": {
+    "description": "Why the upper handle or value is not shown. Max 60 characters.",
+    "source_text": "The slider has one handle.",
+    "x-max-length": 60,
+    "x-source-hash": "1bd9ec41"
   },
   "design-studio.slider.play-entity": "Entiteit voor afspeelvoorwaarde",
   "@design-studio.slider.play-entity": {
@@ -27188,6 +29694,48 @@
       "slider-builder.slider-builder.play-entity"
     ]
   },
+  "design-studio.slider.range-from": "Vanaf",
+  "@design-studio.slider.range-from": {
+    "description": "Field label: the value where a colour range starts. Max 16 characters.",
+    "source_text": "From",
+    "x-max-length": 16,
+    "x-source-hash": "21819769"
+  },
+  "design-studio.slider.range-n": "Bereik {n}",
+  "@design-studio.slider.range-n": {
+    "description": "Heading of one colour range. n is its number. {n}: the number of the range. Max 24 characters.",
+    "source_text": "Range {n}",
+    "x-max-length": 24,
+    "x-source-hash": "b67c65db"
+  },
+  "design-studio.slider.ranges-gradient": "Verloop",
+  "@design-studio.slider.ranges-gradient": {
+    "description": "Option: the ranges blend into each other along the track. Max 20 characters.",
+    "source_text": "Blend",
+    "x-max-length": 20,
+    "x-source-hash": "ee6cfb23"
+  },
+  "design-studio.slider.ranges-segments": "Blokken",
+  "@design-studio.slider.ranges-segments": {
+    "description": "Option: each range is a block along the track. Max 20 characters.",
+    "source_text": "Blocks",
+    "x-max-length": 20,
+    "x-source-hash": "1cd5a668"
+  },
+  "design-studio.slider.ranges-show-as": "Bereiken tonen als",
+  "@design-studio.slider.ranges-show-as": {
+    "description": "Field label: how the colour ranges are drawn. Max 30 characters.",
+    "source_text": "Show ranges as",
+    "x-max-length": 30,
+    "x-source-hash": "f096878c"
+  },
+  "design-studio.slider.ranges-solid": "Eén kleur",
+  "@design-studio.slider.ranges-solid": {
+    "description": "Option: the fill has the colour of the value's range. Max 20 characters.",
+    "source_text": "One colour",
+    "x-max-length": 20,
+    "x-source-hash": "95230b16"
+  },
   "design-studio.slider.saving-removes-this-drawing": "Bij opslaan wordt deze tekening uit de schuifregelaar verwijderd.",
   "@design-studio.slider.saving-removes-this-drawing": {
     "description": "Second sentence of a warning about a stored drawing that can no longer be used, after \"This drawing cannot be shown, so the slider uses its normal part.\" The user can keep the stored drawing by closing without saving. Max 85 characters.",
@@ -27198,6 +29746,41 @@
       "slider-builder.slider-builder.saving-removes-this-drawing"
     ]
   },
+  "design-studio.slider.start-temperature": "Temperatuurbereik",
+  "@design-studio.slider.start-temperature": {
+    "description": "Button: a ready-made design for a temperature. Max 30 characters.",
+    "source_text": "Temperature range",
+    "x-max-length": 30,
+    "x-source-hash": "a9f239fe"
+  },
+  "design-studio.slider.start-traffic": "Stoplicht",
+  "@design-studio.slider.start-traffic": {
+    "description": "Button: a ready-made design with green, orange and red. Max 30 characters.",
+    "source_text": "Traffic light",
+    "x-max-length": 30,
+    "x-source-hash": "fcf40410"
+  },
+  "design-studio.slider.starting-designs": "Startontwerpen",
+  "@design-studio.slider.starting-designs": {
+    "description": "Heading above buttons with ready-made slider designs. Max 30 characters.",
+    "source_text": "Starting designs",
+    "x-max-length": 30,
+    "x-source-hash": "ccb9c06f"
+  },
+  "design-studio.slider.step": "Stapgrootte",
+  "@design-studio.slider.step": {
+    "description": "Field label: how much one step changes the value. Max 20 characters.",
+    "source_text": "Step",
+    "x-max-length": 20,
+    "x-source-hash": "8e6a6cca"
+  },
+  "design-studio.slider.test-number": "Testgetal",
+  "@design-studio.slider.test-number": {
+    "description": "Name of the made-up number the preview slider is tested on. Max 24 characters.",
+    "source_text": "Test number",
+    "x-max-length": 24,
+    "x-source-hash": "1f913979"
+  },
   "design-studio.slider.track-colour": "Kleur van de baan",
   "@design-studio.slider.track-colour": {
     "description": "Label of the colour field for the part of the slider that is not filled. Max 30 characters.",
@@ -27207,6 +29790,20 @@
     "x-aliases": [
       "slider-builder.slider-builder.track-colour"
     ]
+  },
+  "design-studio.slider.two-handles": "Twee grepen",
+  "@design-studio.slider.two-handles": {
+    "description": "Switch label: the slider sets a low and a high value. Max 24 characters.",
+    "source_text": "Two handles",
+    "x-max-length": 24,
+    "x-source-hash": "a82d5d62"
+  },
+  "design-studio.slider.values-and-ranges": "Waarden en bereiken",
+  "@design-studio.slider.values-and-ranges": {
+    "description": "Heading in the design studio. Max 30 characters.",
+    "source_text": "Values and ranges",
+    "x-max-length": 30,
+    "x-source-hash": "5b79b740"
   },
   "design-studio.slider.vertical": "Verticaal",
   "@design-studio.slider.vertical": {
@@ -27601,6 +30198,13 @@
     "x-max-length": 30,
     "x-source-hash": "d06305ed"
   },
+  "design-studio.weather.column": "Onder elkaar",
+  "@design-studio.weather.column": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 24 characters.",
+    "source_text": "Under each other",
+    "x-max-length": 24,
+    "x-source-hash": "7527199d"
+  },
   "design-studio.weather.condition": "Weertype",
   "@design-studio.weather.condition": {
     "description": "Test value under the preview. Max 30 characters.",
@@ -27614,6 +30218,13 @@
     "source_text": "The condition is switched off.",
     "x-max-length": 80,
     "x-source-hash": "2cfb190b"
+  },
+  "design-studio.weather.day-names": "Dagnamen",
+  "@design-studio.weather.day-names": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Day names",
+    "x-max-length": 20,
+    "x-source-hash": "ef24a65b"
   },
   "design-studio.weather.days": "Dagen in de verwachting",
   "@design-studio.weather.days": {
@@ -27629,12 +30240,40 @@
     "x-max-length": 80,
     "x-source-hash": "542372eb"
   },
+  "design-studio.weather.item-gap": "Ruimte tussen dagen",
+  "@design-studio.weather.item-gap": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 30 characters.",
+    "source_text": "Space between days",
+    "x-max-length": 30,
+    "x-source-hash": "06b35bd3"
+  },
+  "design-studio.weather.layout": "Indeling",
+  "@design-studio.weather.layout": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Layout",
+    "x-max-length": 20,
+    "x-source-hash": "a5119091"
+  },
+  "design-studio.weather.long": "Voluit",
+  "@design-studio.weather.long": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Full",
+    "x-max-length": 20,
+    "x-source-hash": "008dacb6"
+  },
   "design-studio.weather.name": "Weer",
   "@design-studio.weather.name": {
     "description": "Name of the module, after the title of the studio. Max 20 characters.",
     "source_text": "Weather",
     "x-max-length": 20,
     "x-source-hash": "a0bba638"
+  },
+  "design-studio.weather.narrow": "Eén letter",
+  "@design-studio.weather.narrow": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "One letter",
+    "x-max-length": 20,
+    "x-source-hash": "6a8be84f"
   },
   "design-studio.weather.night": "Nacht",
   "@design-studio.weather.night": {
@@ -27684,6 +30323,20 @@
     "source_text": "Icon, temperature and condition",
     "x-max-length": 60,
     "x-source-hash": "2e5b73d3"
+  },
+  "design-studio.weather.preset-column": "Kolom",
+  "@design-studio.weather.preset-column": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "source_text": "Column",
+    "x-max-length": 20,
+    "x-source-hash": "3fdc9a58"
+  },
+  "design-studio.weather.preset-column-help": "Temperatuur en weerbeeld onder een groot pictogram",
+  "@design-studio.weather.preset-column-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 73 characters.",
+    "source_text": "Temperature and condition under a big icon",
+    "x-max-length": 73,
+    "x-source-hash": "18f4482b"
   },
   "design-studio.weather.preset-compact": "Compact",
   "@design-studio.weather.preset-compact": {
@@ -27740,6 +30393,34 @@
     "source_text": "A big icon and a big thin number",
     "x-max-length": 60,
     "x-source-hash": "d3a5c4cd"
+  },
+  "design-studio.weather.preset-week": "Week",
+  "@design-studio.weather.preset-week": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 20 characters.",
+    "source_text": "Week",
+    "x-max-length": 20,
+    "x-source-hash": "e78041ab"
+  },
+  "design-studio.weather.preset-week-help": "Nu, met daaronder een compacte week",
+  "@design-studio.weather.preset-week-help": {
+    "description": "Name or description of a ready-made design in the list of presets. Max 73 characters.",
+    "source_text": "Now, with a tight week of days below",
+    "x-max-length": 73,
+    "x-source-hash": "69aec95c"
+  },
+  "design-studio.weather.row": "Naast elkaar",
+  "@design-studio.weather.row": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Side by side",
+    "x-max-length": 20,
+    "x-source-hash": "a3d7b387"
+  },
+  "design-studio.weather.short": "Kort",
+  "@design-studio.weather.short": {
+    "description": "Setting of the forecast or weather, or one of its choices. Max 20 characters.",
+    "source_text": "Short",
+    "x-max-length": 20,
+    "x-source-hash": "f5d61ead"
   },
   "design-studio.weather.show-condition": "Weertype tonen",
   "@design-studio.weather.show-condition": {
@@ -44400,6 +47081,13 @@
     "source_text": "{name} is no longer in Magic Card Utils.",
     "x-max-length": 65,
     "x-source-hash": "4710b880"
+  },
+  "look-editor.my-sliders.range-help": "Een schuifregelaar die met een eigen minimum, maximum of stapgrootte is opgeslagen, stelt die in op deze kaart.",
+  "@look-editor.my-sliders.range-help": {
+    "description": "Help below the list of saved sliders. Max 130 characters.",
+    "source_text": "A slider saved with its own minimum, maximum or step sets them on this card.",
+    "x-max-length": 130,
+    "x-source-hash": "d7a48d1c"
   },
   "look-editor.own-drawings.drawing-removed": "Tekening verwijderd.",
   "@look-editor.own-drawings.drawing-removed": {

@@ -24,6 +24,8 @@ card-editor	card-editor.animation-list.animation-colour	Animation color
 card-editor	card-editor.animation-list.colour	Color
 card-editor	card-editor.bar-editor.bar-colour	Bar color
 card-editor	card-editor.bar-editor.colour-ranges	Color ranges
+card-editor	card-editor.bar-editor.range-solid	One color
+card-editor	card-editor.bar-editor.range-style	Color ranges look
 card-editor	card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest	The bar takes the color of the highest range at or below the value; the bar color applies below the first range.
 card-editor	card-editor.bg-layers-model.colour	Color
 card-editor	card-editor.button-editor.icon-colour	Icon color
@@ -58,10 +60,12 @@ card-editor	card-editor.gauge-editor.needle-colour	Needle color
 card-editor	card-editor.gauge-editor.one-colour	One color
 card-editor	card-editor.gauge-editor.the-arc-takes-the-colour-of-the-highest	The arc takes the color of the highest range at or below the value.
 card-editor	card-editor.gauge-editor.track-colour	Track color
+card-editor	card-editor.gauge-editor.value-center	Center
 card-editor	card-editor.gauge-editor.value-in-range-colour	Value in range color
 card-editor	card-editor.gradient-editor.colour	color
 card-editor	card-editor.gradient-editor.stop-num-colour	Stop {num} color
 card-editor	card-editor.gradient-editor.use-a-hex-colour-rgb-a-or-var-name	Use a hex color, rgb(a) or var(--name).
+card-editor	card-editor.graphs-editor.colour-ranges	Color ranges
 card-editor	card-editor.graphs-editor.fill-colour	Fill color
 card-editor	card-editor.graphs-editor.line-colour	Line color
 card-editor	card-editor.horizontal-editor.centre	Center
@@ -98,7 +102,11 @@ card-editor	card-editor.ring-editor.ring-colour	Ring color
 card-editor	card-editor.ring-editor.ring-colour-from-this-remaining-up	Ring color from this remaining % up; overrides Color.
 card-editor	card-editor.ring-editor.ring-colour-from-this-value-up-overrides	Ring color from this value up; overrides Color.
 card-editor	card-editor.ring-editor.track-colour	Track color
+card-editor	card-editor.separator-editor.center	Center
 card-editor	card-editor.separator-editor.colour	Color
+card-editor	card-editor.slider-editor.colour-ranges	Color ranges
+card-editor	card-editor.slider-editor.colour-ranges-help	The slider takes the color of the highest range that the value has reached.
+card-editor	card-editor.slider-editor.ranges-solid	One color
 card-editor	card-editor.slider-editor.slider-colour	Slider color
 card-editor	card-editor.slider-editor.track-colour	Track color
 card-editor	card-editor.value-bg-editor.colour	Color
@@ -337,6 +345,8 @@ look-editor	look-editor.my-sliders.name-applied-own-colours-kept	{name} applied.
 forum-shot	forum-shot.element.modes-legend	Colors
 design-studio	design-studio.bar.colour	Bar color
 design-studio	design-studio.bar.colour-ranges-help	Color ranges change the bar color with the value.
+design-studio	design-studio.bar.range-solid	One color
+design-studio	design-studio.bar.range-style	Color ranges look
 design-studio	design-studio.bar.track-colour	Track color
 design-studio	design-studio.button.align-centre	Center
 design-studio	design-studio.button.icon-colour	Icon color
@@ -350,18 +360,31 @@ design-studio	design-studio.gauge.colour-ranges	Color ranges
 design-studio	design-studio.gauge.end-of-colour-range	Boundary {n} of the color ranges
 design-studio	design-studio.gauge.needle-colour	Needle color
 design-studio	design-studio.gauge.one-colour	One color
+design-studio	design-studio.gauge.preset-quarter-help	A quarter circle in three colors
 design-studio	design-studio.gauge.track-colour	Track color
+design-studio	design-studio.gauge.value-center	Center
 design-studio	design-studio.gauge.value-in-range-colour	Value in range color
+design-studio	design-studio.graphs.colour-ranges	Color ranges
 design-studio	design-studio.graphs.fill-colour	Fill color
 design-studio	design-studio.graphs.line-colour	Line color
+design-studio	design-studio.look.add-stop	Add color
+design-studio	design-studio.look.delete-stop	Delete color {n}
+design-studio	design-studio.look.group-colour	Color
+design-studio	design-studio.look.outline-colour	Text outline color
+design-studio	design-studio.look.saturate	Color strength
+design-studio	design-studio.look.stop	Color {n}
 design-studio	design-studio.parts.border-colour	Border color
 design-studio	design-studio.parts.colour	Color
 design-studio	design-studio.parts.no-ranges	There are no colored ranges yet.
 design-studio	design-studio.selection.part-ranges	Color ranges
+design-studio	design-studio.separator.center	Center
 design-studio	design-studio.separator.colour	Line color
 design-studio	design-studio.separator.preset-glow-help	A colored line with a glow
 design-studio	design-studio.slider.about-the-preview	This is a test slider, so nothing in your home changes. A theme of your own can give other colors.
+design-studio	design-studio.slider.colour-of-range-n	Color of range {n}
+design-studio	design-studio.slider.colour-ranges-help	Colors that depend on the value. A range runs up to the next one.
 design-studio	design-studio.slider.contrast-is-not-checked	Contrast is not checked for a drawing in its own colors. Check that the slider is easy to see in light and dark.
+design-studio	design-studio.slider.ranges-solid	One color
 design-studio	design-studio.slider.track-colour	Track color
 design-studio	design-studio.studio.colours	Colors
 design-studio	design-studio.studio.fields-did-not-load	The color, icon and shape fields did not load.
