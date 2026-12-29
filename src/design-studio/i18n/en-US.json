@@ -3,9 +3,25 @@
     "text": "Move the slider to try other values.",
     "hash": "e58d9d26"
   },
+  "design-studio.bar.arc-thickness": {
+    "text": "Ring thickness",
+    "hash": "6425d644"
+  },
   "design-studio.bar.bar": {
     "text": "Bar",
     "hash": "95d64cac"
+  },
+  "design-studio.bar.cap": {
+    "text": "Ends",
+    "hash": "e98982c9"
+  },
+  "design-studio.bar.cap-flat": {
+    "text": "Flat",
+    "hash": "9285cedc"
+  },
+  "design-studio.bar.cap-round": {
+    "text": "Round",
+    "hash": "cd9558ac"
   },
   "design-studio.bar.colour": {
     "text": "Bar color",
@@ -51,6 +67,14 @@
     "text": "An upright bar",
     "hash": "b504018d"
   },
+  "design-studio.bar.preset-half-ring": {
+    "text": "Half ring",
+    "hash": "22ac0913"
+  },
+  "design-studio.bar.preset-half-ring-help": {
+    "text": "A half circle with both ends of the scale.",
+    "hash": "bb649d94"
+  },
   "design-studio.bar.preset-neon": {
     "text": "Neon",
     "hash": "618484e2"
@@ -67,6 +91,14 @@
     "text": "A bordered, see-through track",
     "hash": "af22661a"
   },
+  "design-studio.bar.preset-ring": {
+    "text": "Ring",
+    "hash": "b3f952e8"
+  },
+  "design-studio.bar.preset-ring-help": {
+    "text": "A full circle with the value in the center.",
+    "hash": "c5548232"
+  },
   "design-studio.bar.preset-scale": {
     "text": "Scale",
     "hash": "f102986b"
@@ -74,6 +106,14 @@
   "design-studio.bar.preset-scale-help": {
     "text": "Marks with the minimum and maximum",
     "hash": "f456f386"
+  },
+  "design-studio.bar.preset-segmented-ring": {
+    "text": "Segmented ring",
+    "hash": "ca173e99"
+  },
+  "design-studio.bar.preset-segmented-ring-help": {
+    "text": "A ring cut into blocks.",
+    "hash": "32ce0c6a"
   },
   "design-studio.bar.preset-stripes": {
     "text": "Stripes",
@@ -90,6 +130,14 @@
   "design-studio.bar.preset-thick-help": {
     "text": "A tall bar with small corners",
     "hash": "2379d533"
+  },
+  "design-studio.bar.preset-three-quarter": {
+    "text": "Three-quarter ring",
+    "hash": "02f96328"
+  },
+  "design-studio.bar.preset-three-quarter-help": {
+    "text": "Color ranges blend along three quarters of a circle.",
+    "hash": "70fcfc91"
   },
   "design-studio.bar.preset-traffic-light": {
     "text": "Traffic light",
@@ -123,6 +171,26 @@
     "text": "Segments",
     "hash": "48c64fe0"
   },
+  "design-studio.bar.shape": {
+    "text": "Shape",
+    "hash": "e0e49270"
+  },
+  "design-studio.bar.shape-circle": {
+    "text": "Circle",
+    "hash": "b93d3bce"
+  },
+  "design-studio.bar.shape-half": {
+    "text": "Half circle",
+    "hash": "cb9f2ad0"
+  },
+  "design-studio.bar.shape-line": {
+    "text": "Line",
+    "hash": "d7852cd0"
+  },
+  "design-studio.bar.shape-three-quarter": {
+    "text": "Three-quarter circle",
+    "hash": "e3c118bd"
+  },
   "design-studio.bar.show-limits": {
     "text": "Show minimum and maximum",
     "hash": "0280f438"
@@ -130,6 +198,14 @@
   "design-studio.bar.show-value": {
     "text": "Show value",
     "hash": "fad206e2"
+  },
+  "design-studio.bar.size": {
+    "text": "Size",
+    "hash": "1af85190"
+  },
+  "design-studio.bar.start-angle": {
+    "text": "Start angle",
+    "hash": "d7659be0"
   },
   "design-studio.bar.test-value": {
     "text": "Test value",
@@ -150,6 +226,14 @@
   "design-studio.bar.value-above": {
     "text": "Above",
     "hash": "80792346"
+  },
+  "design-studio.bar.value-below": {
+    "text": "Below",
+    "hash": "a53dffff"
+  },
+  "design-studio.bar.value-centre": {
+    "text": "In the center",
+    "hash": "423034a0"
   },
   "design-studio.bar.value-end": {
     "text": "At the end",

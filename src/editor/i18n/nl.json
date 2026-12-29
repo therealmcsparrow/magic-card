@@ -411,6 +411,10 @@
     "text": "Status (geen attribuut)",
     "hash": "7ba6b6d3"
   },
+  "card-editor.bar-editor.arc-thickness": {
+    "text": "Ringdikte",
+    "hash": "6425d644"
+  },
   "card-editor.bar-editor.attribute": {
     "text": "Attribuut",
     "hash": "1d289028"
@@ -426,6 +430,18 @@
   "card-editor.bar-editor.bar-height": {
     "text": "Hoogte van de balk",
     "hash": "dc2bb72f"
+  },
+  "card-editor.bar-editor.cap": {
+    "text": "Uiteinden",
+    "hash": "e98982c9"
+  },
+  "card-editor.bar-editor.cap-flat": {
+    "text": "Recht",
+    "hash": "9285cedc"
+  },
+  "card-editor.bar-editor.cap-round": {
+    "text": "Rond",
+    "hash": "cd9558ac"
   },
   "card-editor.bar-editor.colour-ranges": {
     "text": "Kleurbereiken",
@@ -475,6 +491,26 @@
     "text": "Segmenten",
     "hash": "48c64fe0"
   },
+  "card-editor.bar-editor.shape": {
+    "text": "Vorm",
+    "hash": "e0e49270"
+  },
+  "card-editor.bar-editor.shape-circle": {
+    "text": "Cirkel",
+    "hash": "b93d3bce"
+  },
+  "card-editor.bar-editor.shape-half": {
+    "text": "Halve cirkel",
+    "hash": "cb9f2ad0"
+  },
+  "card-editor.bar-editor.shape-line": {
+    "text": "Lijn",
+    "hash": "d7852cd0"
+  },
+  "card-editor.bar-editor.shape-three-quarter": {
+    "text": "Driekwart cirkel",
+    "hash": "e3c118bd"
+  },
   "card-editor.bar-editor.show-limits": {
     "text": "Minimum en maximum tonen",
     "hash": "0280f438"
@@ -482,6 +518,14 @@
   "card-editor.bar-editor.show-value": {
     "text": "Waarde tonen",
     "hash": "fad206e2"
+  },
+  "card-editor.bar-editor.size": {
+    "text": "Grootte",
+    "hash": "1af85190"
+  },
+  "card-editor.bar-editor.start-angle": {
+    "text": "Beginhoek",
+    "hash": "d7659be0"
   },
   "card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest": {
     "text": "De balk krijgt de kleur van het hoogste bereik op of onder de waarde; de balkkleur geldt onder het eerste bereik.",
@@ -494,6 +538,14 @@
   "card-editor.bar-editor.value-above": {
     "text": "Erboven",
     "hash": "80792346"
+  },
+  "card-editor.bar-editor.value-below": {
+    "text": "Eronder",
+    "hash": "a53dffff"
+  },
+  "card-editor.bar-editor.value-centre": {
+    "text": "In het midden",
+    "hash": "423034a0"
   },
   "card-editor.bar-editor.value-end": {
     "text": "Aan het eind",

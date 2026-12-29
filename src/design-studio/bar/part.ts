@@ -63,6 +63,11 @@ class BarPart extends LookPart {
       'bar_options.show_min_max': t('design-studio.bar.show-limits'),
       'bar_options.zero': t('design-studio.bar.zero'),
       'bar_options.range_style': t('design-studio.bar.range-style'),
+      'bar_options.shape': t('design-studio.bar.shape'),
+      'bar_options.size': t('design-studio.bar.size'),
+      'bar_options.thickness': t('design-studio.bar.arc-thickness'),
+      'bar_options.cap': t('design-studio.bar.cap'),
+      'bar_options.start_angle': t('design-studio.bar.start-angle'),
     };
   }
 
@@ -91,6 +96,48 @@ class BarPart extends LookPart {
     return Object.keys(next).length ? (next as BarOptions) : undefined;
   }
 
+  private get _round(): 'circle' | 'half' | 'three_quarter' | undefined {
+    const shape = (this.config.bar_options as BarOptions | undefined)?.shape;
+    return shape === 'line' ? undefined : shape;
+  }
+
+  /** The shape, and what only an arc has. */
+  private _shape(): TemplateResult {
+    const o = (this.config.bar_options ?? {}) as BarOptions;
+    const shape = this._round;
+    const set = (patch: BarOptions): void => this.host.change({ bar_options: this._merged(patch) });
+    const num = (key: 'size' | 'thickness' | 'start_angle', label: string, min: number, max: number, standard: number): TemplateResult =>
+      numberField({ id: `dm-bar-${key}`, label, min, max, standard, value: o[key], write: (v) => set({ [key]: v }) });
+    return html`
+      ${selectField({
+        id: 'dm-bar-shape',
+        label: t('design-studio.bar.shape'),
+        value: o.shape ?? 'line',
+        options: [
+          ['line', t('design-studio.bar.shape-line')],
+          ['circle', t('design-studio.bar.shape-circle')],
+          ['half', t('design-studio.bar.shape-half')],
+          ['three_quarter', t('design-studio.bar.shape-three-quarter')],
+        ],
+        write: (v) => set({ shape: v === 'line' ? undefined : (v as BarOptions['shape']) }),
+      })}
+      ${shape
+        ? html`${num('size', t('design-studio.bar.size'), 40, 600, 160)} ${num('thickness', t('design-studio.bar.arc-thickness'), 2, 30, 8)}
+          ${selectField({
+            id: 'dm-bar-cap',
+            label: t('design-studio.bar.cap'),
+            value: o.cap ?? 'round',
+            options: [
+              ['round', t('design-studio.bar.cap-round')],
+              ['flat', t('design-studio.bar.cap-flat')],
+            ],
+            write: (v) => set({ cap: v === 'flat' ? 'flat' : undefined }),
+          })}
+          ${shape === 'half' ? nothing : num('start_angle', t('design-studio.bar.start-angle'), -180, 180, shape === 'circle' ? 0 : -135)}`
+        : nothing}
+    `;
+  }
+
   private _options(): TemplateResult {
     const o = (this.config.bar_options ?? {}) as BarOptions;
     const set = (patch: BarOptions): void => this.host.change({ bar_options: this._merged(patch) });
@@ -99,17 +146,18 @@ class BarPart extends LookPart {
     const pick = (key: 'value_position' | 'range_style', label: string, standard: string, options: readonly (readonly [string, string])[]): TemplateResult =>
       selectField({ id: `dm-bar-${key}`, label, value: o[key] ?? standard, options, write: (v) => set({ [key]: v === standard ? undefined : v }) });
     const vertical = this.config.direction === 'vertical';
+    const shape = this._round;
     return html`
-      ${pick('value_position', t('design-studio.bar.value-position'), vertical ? 'above' : 'end', [
-        ['inside', t('design-studio.bar.value-inside')],
-        ['end', t('design-studio.bar.value-end')],
+      ${pick('value_position', t('design-studio.bar.value-position'), shape ? 'inside' : vertical ? 'above' : 'end', [
+        ['inside', shape ? t('design-studio.bar.value-centre') : t('design-studio.bar.value-inside')],
+        ['end', shape ? t('design-studio.bar.value-below') : t('design-studio.bar.value-end')],
         ['above', t('design-studio.bar.value-above')],
         ['hidden', t('design-studio.bar.value-hidden')],
       ])}
       ${num('segments', t('design-studio.bar.segments'), 2, 40)}
       ${o.segments ? num('segment_gap', t('design-studio.bar.segment-gap'), 0, 20, 2) : nothing}
       ${num('ticks', t('design-studio.bar.ticks'), 0, 40, 0)}
-      ${switchRow({ id: 'dm-bar-show_min_max', label: t('design-studio.bar.show-limits'), checked: !!o.show_min_max, onChange: (v) => set({ show_min_max: v || undefined }) })}
+      ${shape === 'circle' ? nothing : switchRow({ id: 'dm-bar-show_min_max', label: t('design-studio.bar.show-limits'), checked: !!o.show_min_max, onChange: (v) => set({ show_min_max: v || undefined }) })}
       ${num('zero', t('design-studio.bar.zero'), -1e9, 1e9, undefined, t('design-studio.bar.zero-help'))}
       ${readRanges(this.config.severity).length
         ? pick('range_style', t('design-studio.bar.range-style'), 'solid', [
@@ -125,7 +173,7 @@ class BarPart extends LookPart {
     const c = this.config;
     const design = (c.design ?? {}) as Bag;
     // a vertical bar is as tall as what holds it
-    const tall = c.direction === 'vertical' && design.height === undefined ? { design: { ...design, height: '160px' } } : {};
+    const tall = c.direction === 'vertical' && !this._round && design.height === undefined ? { design: { ...design, height: '160px' } } : {};
     const module = { ...c, ...tall, id: 'bar', entity: ENTITY, tap_action: { action: 'none' }, hold_action: { action: 'none' } };
     const hass = previewHass(this.host.hass, ENTITY, {
       state: this._away ? 'unavailable' : String(this._value),
@@ -184,8 +232,12 @@ class BarPart extends LookPart {
     const ranges = readRanges(c.severity);
     const colour = (key: 'bar_color' | 'bar_background', label: string): TemplateResult =>
       colourField({ id: `dm-${key}`, label, value: c[key] as string | undefined, write: (v) => this.host.change({ [key]: v }) });
+    const round = this._round;
     return html`
-      ${this.choice('direction', t('design-studio.bar.direction'), 'horizontal', [
+      ${this._shape()}
+      ${round
+        ? nothing
+        : html`${this.choice('direction', t('design-studio.bar.direction'), 'horizontal', [
         ['horizontal', t('design-studio.bar.horizontal')],
         ['vertical', t('design-studio.bar.vertical')],
       ])}
@@ -197,7 +249,7 @@ class BarPart extends LookPart {
         standard: 8,
         value: Number.isFinite(height) ? height : undefined,
         write: (v) => this.host.change({ bar_height: v === undefined ? undefined : `${v}px` }),
-      })}
+      })}`}
       ${colour('bar_color', t('design-studio.bar.colour'))} ${colour('bar_background', t('design-studio.bar.track-colour'))}
       ${this.toggle('show_value', t('design-studio.bar.show-value'), true)} ${this._options()}
       <p class="help">${t('design-studio.bar.colour-ranges-help')}</p>

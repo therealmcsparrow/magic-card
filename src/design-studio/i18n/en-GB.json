@@ -4,10 +4,30 @@
     "note": "Sentence in the design studio.",
     "max": 90
   },
+  "design-studio.bar.arc-thickness": {
+    "text": "Ring thickness",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
   "design-studio.bar.bar": {
     "text": "Bar",
     "note": "Label of a setting in the design studio.",
     "max": 30
+  },
+  "design-studio.bar.cap": {
+    "text": "Ends",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
+  "design-studio.bar.cap-flat": {
+    "text": "Flat",
+    "note": "Choice for the ends of an arc.",
+    "max": 20
+  },
+  "design-studio.bar.cap-round": {
+    "text": "Round",
+    "note": "Choice for the ends of an arc.",
+    "max": 20
   },
   "design-studio.bar.colour": {
     "text": "Bar colour",
@@ -64,6 +84,16 @@
     "note": "Name or description of a ready-made design in the list of presets.",
     "max": 60
   },
+  "design-studio.bar.preset-half-ring": {
+    "text": "Half ring",
+    "note": "Name of a starting design.",
+    "max": 30
+  },
+  "design-studio.bar.preset-half-ring-help": {
+    "text": "A half circle with both ends of the scale.",
+    "note": "Description of a starting design.",
+    "max": 90
+  },
   "design-studio.bar.preset-neon": {
     "text": "Neon",
     "note": "Name or description of a ready-made design in the list of presets.",
@@ -84,6 +114,16 @@
     "note": "Name or description of a ready-made design in the list of presets.",
     "max": 60
   },
+  "design-studio.bar.preset-ring": {
+    "text": "Ring",
+    "note": "Name of a starting design.",
+    "max": 30
+  },
+  "design-studio.bar.preset-ring-help": {
+    "text": "A full circle with the value in the centre.",
+    "note": "Description of a starting design.",
+    "max": 90
+  },
   "design-studio.bar.preset-scale": {
     "text": "Scale",
     "note": "Name or description of a ready-made design in the list of presets.",
@@ -93,6 +133,16 @@
     "text": "Marks with the minimum and maximum",
     "note": "Name or description of a ready-made design in the list of presets.",
     "max": 62
+  },
+  "design-studio.bar.preset-segmented-ring": {
+    "text": "Segmented ring",
+    "note": "Name of a starting design.",
+    "max": 30
+  },
+  "design-studio.bar.preset-segmented-ring-help": {
+    "text": "A ring cut into blocks.",
+    "note": "Description of a starting design.",
+    "max": 90
   },
   "design-studio.bar.preset-stripes": {
     "text": "Stripes",
@@ -113,6 +163,16 @@
     "text": "A tall bar with small corners",
     "note": "Name or description of a ready-made design in the list of presets.",
     "max": 60
+  },
+  "design-studio.bar.preset-three-quarter": {
+    "text": "Three-quarter ring",
+    "note": "Name of a starting design.",
+    "max": 30
+  },
+  "design-studio.bar.preset-three-quarter-help": {
+    "text": "Colour ranges blend along three quarters of a circle.",
+    "note": "Description of a starting design.",
+    "max": 90
   },
   "design-studio.bar.preset-traffic-light": {
     "text": "Traffic light",
@@ -154,6 +214,31 @@
     "note": "Label in the settings of a bar.",
     "max": 40
   },
+  "design-studio.bar.shape": {
+    "text": "Shape",
+    "note": "Label in the settings of a bar.",
+    "max": 30
+  },
+  "design-studio.bar.shape-circle": {
+    "text": "Circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "design-studio.bar.shape-half": {
+    "text": "Half circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "design-studio.bar.shape-line": {
+    "text": "Line",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "design-studio.bar.shape-three-quarter": {
+    "text": "Three-quarter circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 40
+  },
   "design-studio.bar.show-limits": {
     "text": "Show minimum and maximum",
     "note": "Label in the settings of a bar.",
@@ -162,6 +247,16 @@
   "design-studio.bar.show-value": {
     "text": "Show value",
     "note": "Label of a setting in the design studio.",
+    "max": 30
+  },
+  "design-studio.bar.size": {
+    "text": "Size",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
+  "design-studio.bar.start-angle": {
+    "text": "Start angle",
+    "note": "Label in the settings of a round bar: degrees clockwise from the top.",
     "max": 30
   },
   "design-studio.bar.test-value": {
@@ -188,6 +283,16 @@
     "text": "Above",
     "note": "Label in the settings of a bar.",
     "max": 40
+  },
+  "design-studio.bar.value-below": {
+    "text": "Below",
+    "note": "Choice for where the value of a round bar stands.",
+    "max": 30
+  },
+  "design-studio.bar.value-centre": {
+    "text": "In the centre",
+    "note": "Choice for where the value of a round bar stands.",
+    "max": 30
   },
   "design-studio.bar.value-end": {
     "text": "At the end",

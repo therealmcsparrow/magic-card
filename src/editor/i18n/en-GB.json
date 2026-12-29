@@ -560,6 +560,11 @@
     "note": "First option in the attribute dropdown; reads the entity state instead of an attribute.",
     "max": 35
   },
+  "card-editor.bar-editor.arc-thickness": {
+    "text": "Ring thickness",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
   "card-editor.bar-editor.attribute": {
     "text": "Attribute",
     "note": "Label of the field for the entity attribute the bar measures instead of the main state.",
@@ -578,6 +583,21 @@
   "card-editor.bar-editor.bar-height": {
     "text": "Bar height",
     "note": "Label of the number field for how thick the bar is.",
+    "max": 20
+  },
+  "card-editor.bar-editor.cap": {
+    "text": "Ends",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.cap-flat": {
+    "text": "Flat",
+    "note": "Choice for the ends of an arc.",
+    "max": 20
+  },
+  "card-editor.bar-editor.cap-round": {
+    "text": "Round",
+    "note": "Choice for the ends of an arc.",
     "max": 20
   },
   "card-editor.bar-editor.colour-ranges": {
@@ -640,6 +660,31 @@
     "note": "Label in the settings of a bar.",
     "max": 40
   },
+  "card-editor.bar-editor.shape": {
+    "text": "Shape",
+    "note": "Label in the settings of a bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.shape-circle": {
+    "text": "Circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.shape-half": {
+    "text": "Half circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.shape-line": {
+    "text": "Line",
+    "note": "Choice for the shape of a bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.shape-three-quarter": {
+    "text": "Three-quarter circle",
+    "note": "Choice for the shape of a bar.",
+    "max": 40
+  },
   "card-editor.bar-editor.show-limits": {
     "text": "Show minimum and maximum",
     "note": "Label in the settings of a bar.",
@@ -649,6 +694,16 @@
     "text": "Show value",
     "note": "Toggle that shows the number next to the bar.",
     "max": 20
+  },
+  "card-editor.bar-editor.size": {
+    "text": "Size",
+    "note": "Label in the settings of a round bar.",
+    "max": 30
+  },
+  "card-editor.bar-editor.start-angle": {
+    "text": "Start angle",
+    "note": "Label in the settings of a round bar: degrees clockwise from the top.",
+    "max": 30
   },
   "card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest": {
     "text": "The bar takes the colour of the highest range at or below the value; the bar colour applies below the first range.",
@@ -664,6 +719,16 @@
     "text": "Above",
     "note": "Label in the settings of a bar.",
     "max": 40
+  },
+  "card-editor.bar-editor.value-below": {
+    "text": "Below",
+    "note": "Choice for where the value of a round bar stands.",
+    "max": 30
+  },
+  "card-editor.bar-editor.value-centre": {
+    "text": "In the centre",
+    "note": "Choice for where the value of a round bar stands.",
+    "max": 30
   },
   "card-editor.bar-editor.value-end": {
     "text": "At the end",

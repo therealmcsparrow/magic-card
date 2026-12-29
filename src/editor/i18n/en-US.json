@@ -411,6 +411,10 @@
     "text": "State (no attribute)",
     "hash": "7ba6b6d3"
   },
+  "card-editor.bar-editor.arc-thickness": {
+    "text": "Ring thickness",
+    "hash": "6425d644"
+  },
   "card-editor.bar-editor.attribute": {
     "text": "Attribute",
     "hash": "1d289028"
@@ -426,6 +430,18 @@
   "card-editor.bar-editor.bar-height": {
     "text": "Bar height",
     "hash": "dc2bb72f"
+  },
+  "card-editor.bar-editor.cap": {
+    "text": "Ends",
+    "hash": "e98982c9"
+  },
+  "card-editor.bar-editor.cap-flat": {
+    "text": "Flat",
+    "hash": "9285cedc"
+  },
+  "card-editor.bar-editor.cap-round": {
+    "text": "Round",
+    "hash": "cd9558ac"
   },
   "card-editor.bar-editor.colour-ranges": {
     "text": "Color ranges",
@@ -475,6 +491,26 @@
     "text": "Segments",
     "hash": "48c64fe0"
   },
+  "card-editor.bar-editor.shape": {
+    "text": "Shape",
+    "hash": "e0e49270"
+  },
+  "card-editor.bar-editor.shape-circle": {
+    "text": "Circle",
+    "hash": "b93d3bce"
+  },
+  "card-editor.bar-editor.shape-half": {
+    "text": "Half circle",
+    "hash": "cb9f2ad0"
+  },
+  "card-editor.bar-editor.shape-line": {
+    "text": "Line",
+    "hash": "d7852cd0"
+  },
+  "card-editor.bar-editor.shape-three-quarter": {
+    "text": "Three-quarter circle",
+    "hash": "e3c118bd"
+  },
   "card-editor.bar-editor.show-limits": {
     "text": "Show minimum and maximum",
     "hash": "0280f438"
@@ -482,6 +518,14 @@
   "card-editor.bar-editor.show-value": {
     "text": "Show value",
     "hash": "fad206e2"
+  },
+  "card-editor.bar-editor.size": {
+    "text": "Size",
+    "hash": "1af85190"
+  },
+  "card-editor.bar-editor.start-angle": {
+    "text": "Start angle",
+    "hash": "d7659be0"
   },
   "card-editor.bar-editor.the-bar-takes-the-colour-of-the-highest": {
     "text": "The bar takes the color of the highest range at or below the value; the bar color applies below the first range.",
@@ -494,6 +538,14 @@
   "card-editor.bar-editor.value-above": {
     "text": "Above",
     "hash": "80792346"
+  },
+  "card-editor.bar-editor.value-below": {
+    "text": "Below",
+    "hash": "a53dffff"
+  },
+  "card-editor.bar-editor.value-centre": {
+    "text": "In the center",
+    "hash": "423034a0"
   },
   "card-editor.bar-editor.value-end": {
     "text": "At the end",

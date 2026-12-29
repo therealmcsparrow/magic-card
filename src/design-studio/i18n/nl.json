@@ -3,9 +3,25 @@
     "text": "Schuif de schuifregelaar om andere waarden te proberen.",
     "hash": "e58d9d26"
   },
+  "design-studio.bar.arc-thickness": {
+    "text": "Ringdikte",
+    "hash": "6425d644"
+  },
   "design-studio.bar.bar": {
     "text": "Balk",
     "hash": "95d64cac"
+  },
+  "design-studio.bar.cap": {
+    "text": "Uiteinden",
+    "hash": "e98982c9"
+  },
+  "design-studio.bar.cap-flat": {
+    "text": "Recht",
+    "hash": "9285cedc"
+  },
+  "design-studio.bar.cap-round": {
+    "text": "Rond",
+    "hash": "cd9558ac"
   },
   "design-studio.bar.colour": {
     "text": "Kleur van de balk",
@@ -51,6 +67,14 @@
     "text": "Een rechtopstaande balk",
     "hash": "b504018d"
   },
+  "design-studio.bar.preset-half-ring": {
+    "text": "Halve ring",
+    "hash": "22ac0913"
+  },
+  "design-studio.bar.preset-half-ring-help": {
+    "text": "Een halve cirkel met beide uiteinden van de schaal.",
+    "hash": "bb649d94"
+  },
   "design-studio.bar.preset-neon": {
     "text": "Neon",
     "hash": "618484e2"
@@ -67,6 +91,14 @@
     "text": "Een doorzichtige baan met een rand",
     "hash": "af22661a"
   },
+  "design-studio.bar.preset-ring": {
+    "text": "Ring",
+    "hash": "b3f952e8"
+  },
+  "design-studio.bar.preset-ring-help": {
+    "text": "Een hele cirkel met de waarde in het midden.",
+    "hash": "c5548232"
+  },
   "design-studio.bar.preset-scale": {
     "text": "Schaalverdeling",
     "hash": "f102986b"
@@ -74,6 +106,14 @@
   "design-studio.bar.preset-scale-help": {
     "text": "Streepjes met het minimum en maximum",
     "hash": "f456f386"
+  },
+  "design-studio.bar.preset-segmented-ring": {
+    "text": "Ring in segmenten",
+    "hash": "ca173e99"
+  },
+  "design-studio.bar.preset-segmented-ring-help": {
+    "text": "Een ring die in blokken is verdeeld.",
+    "hash": "32ce0c6a"
   },
   "design-studio.bar.preset-stripes": {
     "text": "Strepen",
@@ -90,6 +130,14 @@
   "design-studio.bar.preset-thick-help": {
     "text": "Een hoge balk met kleine hoeken",
     "hash": "2379d533"
+  },
+  "design-studio.bar.preset-three-quarter": {
+    "text": "Driekwart ring",
+    "hash": "02f96328"
+  },
+  "design-studio.bar.preset-three-quarter-help": {
+    "text": "Kleurbereiken lopen in elkaar over langs driekwart cirkel.",
+    "hash": "70fcfc91"
   },
   "design-studio.bar.preset-traffic-light": {
     "text": "Stoplicht",
@@ -123,6 +171,26 @@
     "text": "Segmenten",
     "hash": "48c64fe0"
   },
+  "design-studio.bar.shape": {
+    "text": "Vorm",
+    "hash": "e0e49270"
+  },
+  "design-studio.bar.shape-circle": {
+    "text": "Cirkel",
+    "hash": "b93d3bce"
+  },
+  "design-studio.bar.shape-half": {
+    "text": "Halve cirkel",
+    "hash": "cb9f2ad0"
+  },
+  "design-studio.bar.shape-line": {
+    "text": "Lijn",
+    "hash": "d7852cd0"
+  },
+  "design-studio.bar.shape-three-quarter": {
+    "text": "Driekwart cirkel",
+    "hash": "e3c118bd"
+  },
   "design-studio.bar.show-limits": {
     "text": "Minimum en maximum tonen",
     "hash": "0280f438"
@@ -130,6 +198,14 @@
   "design-studio.bar.show-value": {
     "text": "Waarde tonen",
     "hash": "fad206e2"
+  },
+  "design-studio.bar.size": {
+    "text": "Grootte",
+    "hash": "1af85190"
+  },
+  "design-studio.bar.start-angle": {
+    "text": "Beginhoek",
+    "hash": "d7659be0"
   },
   "design-studio.bar.test-value": {
     "text": "Testwaarde",
@@ -150,6 +226,14 @@
   "design-studio.bar.value-above": {
     "text": "Erboven",
     "hash": "80792346"
+  },
+  "design-studio.bar.value-below": {
+    "text": "Eronder",
+    "hash": "a53dffff"
+  },
+  "design-studio.bar.value-centre": {
+    "text": "In het midden",
+    "hash": "423034a0"
   },
   "design-studio.bar.value-end": {
     "text": "Aan het eind",

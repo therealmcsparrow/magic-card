@@ -13,6 +13,13 @@ const TRAFFIC = [
   { from: 85, to: 100, color: '#f44336' },
 ];
 
+/** A small still ring: the track and the part of it that is filled, both in percent of the whole circle. */
+function ring(track: number, fill: number, color: string, turn: number, dash = ''): string {
+  const arc = (share: number, stroke: string): string =>
+    `<circle cx="28" cy="28" r="20" fill="none" stroke="${stroke}" stroke-width="7" pathLength="100" stroke-dasharray="${dash && share === track ? dash : `${share} 100`}" transform="rotate(${turn} 28 28)"/>`;
+  return `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false">${arc(track, GREY)}${arc(fill, color)}</svg>`;
+}
+
 export const barPresets = (): PartPreset[] => [
   {
     id: 'classic',
@@ -76,5 +83,33 @@ export const barPresets = (): PartPreset[] => [
     description: t('design-studio.bar.preset-column-help'),
     preview: `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><rect x="21" y="4" width="14" height="48" rx="7" fill="${GREY}"/><rect x="21" y="22" width="14" height="30" rx="7" fill="#03a9f4"/></svg>`,
     values: { direction: 'vertical', bar_height: '14px', parts: { track: { radius: 7 }, fill: { radius: 7 } } },
+  },
+  {
+    id: 'ring',
+    label: t('design-studio.bar.preset-ring'),
+    description: t('design-studio.bar.preset-ring-help'),
+    preview: ring(100, 62, '#03a9f4', -90),
+    values: { bar_options: { shape: 'circle', thickness: 10, size: 140 }, parts: { value: { font_size: 24 } } },
+  },
+  {
+    id: 'half-ring',
+    label: t('design-studio.bar.preset-half-ring'),
+    description: t('design-studio.bar.preset-half-ring-help'),
+    preview: ring(50, 31, '#26a69a', 180),
+    values: { bar_color: '#26a69a', bar_options: { shape: 'half', thickness: 12, size: 180, show_min_max: true }, parts: { value: { font_size: 24 } } },
+  },
+  {
+    id: 'three-quarter',
+    label: t('design-studio.bar.preset-three-quarter'),
+    description: t('design-studio.bar.preset-three-quarter-help'),
+    preview: ring(75, 47, '#ff9800', 135),
+    values: { severity: TRAFFIC, bar_options: { shape: 'three_quarter', thickness: 9, range_style: 'gradient' }, parts: { value: { font_size: 24 } } },
+  },
+  {
+    id: 'segmented-ring',
+    label: t('design-studio.bar.preset-segmented-ring'),
+    description: t('design-studio.bar.preset-segmented-ring-help'),
+    preview: ring(100, 62, '#7e57c2', -90, '7 3'),
+    values: { bar_color: '#7e57c2', bar_options: { shape: 'circle', segments: 20, segment_gap: 3, thickness: 12, cap: 'flat' }, parts: { value: { font_size: 24 } } },
   },
 ];
