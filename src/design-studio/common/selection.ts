@@ -890,6 +890,8 @@ export const selectionStyles = css`
     pointer-events: auto;
     touch-action: none;
     cursor: move;
+    /* handles stay this far from the middle, so a small part can still be moved and held */
+    --sel-reach: 26px;
   }
   .sel-fixed {
     outline-style: dashed;
@@ -921,13 +923,13 @@ export const selectionStyles = css`
     transform: var(--sel-unskew, none);
   }
   .sel-side[data-side='e'] {
-    left: 100% /* physical */;
+    left: max(100%, 50% + var(--sel-reach)) /* physical */;
     top: 50%;
     cursor: ew-resize;
   }
   .sel-side[data-side='s'] {
     left: 50% /* physical */;
-    top: 100%;
+    top: max(100%, 50% + var(--sel-reach));
     cursor: ns-resize;
   }
   .sel-side::before {
@@ -943,28 +945,28 @@ export const selectionStyles = css`
     outline: 2px solid var(--primary-color);
   }
   .sel-corner[data-corner='nw'] {
-    left: 0 /* physical */;
-    top: 0;
+    left: min(0%, 50% - var(--sel-reach)) /* physical */;
+    top: min(0%, 50% - var(--sel-reach));
     cursor: nwse-resize;
   }
   .sel-corner[data-corner='ne'] {
-    left: 100% /* physical */;
-    top: 0;
+    left: max(100%, 50% + var(--sel-reach)) /* physical */;
+    top: min(0%, 50% - var(--sel-reach));
     cursor: nesw-resize;
   }
   .sel-corner[data-corner='se'] {
-    left: 100% /* physical */;
-    top: 100%;
+    left: max(100%, 50% + var(--sel-reach)) /* physical */;
+    top: max(100%, 50% + var(--sel-reach));
     cursor: nwse-resize;
   }
   .sel-corner[data-corner='sw'] {
-    left: 0 /* physical */;
-    top: 100%;
+    left: min(0%, 50% - var(--sel-reach)) /* physical */;
+    top: max(100%, 50% + var(--sel-reach));
     cursor: nesw-resize;
   }
   .sel-turn {
     left: 50% /* physical */;
-    top: -28px;
+    top: calc(min(0%, 50% - var(--sel-reach)) - 28px);
     cursor: grab;
   }
   .sel-turn::before {
@@ -972,7 +974,7 @@ export const selectionStyles = css`
   }
   .sel-grip {
     left: 50% /* physical */;
-    top: calc(100% + 28px);
+    top: calc(max(100%, 50% + var(--sel-reach)) + 28px);
   }
   .sel-radius {
     cursor: ew-resize;
@@ -1008,16 +1010,19 @@ export const selectionStyles = css`
     border-block-start-width: 1px;
   }
   @media (pointer: coarse) {
+    .sel-frame {
+      --sel-reach: 36px;
+    }
     .sel-handle {
       inline-size: 40px;
       block-size: 40px;
       margin: -20px 0 0 -20px;
     }
     .sel-turn {
-      top: -36px;
+      top: calc(min(0%, 50% - var(--sel-reach)) - 36px);
     }
     .sel-grip {
-      top: calc(100% + 36px);
+      top: calc(max(100%, 50% + var(--sel-reach)) + 36px);
     }
   }
   @media (forced-colors: active) {
