@@ -27,6 +27,14 @@
     "text": "Bar",
     "hash": "95d64cac"
   },
+  "design-studio.bar.preset-blocks": {
+    "text": "Blocks",
+    "hash": "1cd5a668"
+  },
+  "design-studio.bar.preset-blocks-help": {
+    "text": "Ten separate blocks",
+    "hash": "b991f958"
+  },
   "design-studio.bar.preset-classic": {
     "text": "Classic",
     "hash": "ae25d648"
@@ -59,6 +67,14 @@
     "text": "A bordered, see-through track",
     "hash": "af22661a"
   },
+  "design-studio.bar.preset-scale": {
+    "text": "Scale",
+    "hash": "f102986b"
+  },
+  "design-studio.bar.preset-scale-help": {
+    "text": "Marks with the minimum and maximum",
+    "hash": "f456f386"
+  },
   "design-studio.bar.preset-stripes": {
     "text": "Stripes",
     "hash": "a0102468"
@@ -83,6 +99,34 @@
     "text": "Green, orange, then red",
     "hash": "c9912d9e"
   },
+  "design-studio.bar.range-gradient": {
+    "text": "Gradient",
+    "hash": "2523561c"
+  },
+  "design-studio.bar.range-segments": {
+    "text": "Segments",
+    "hash": "48c64fe0"
+  },
+  "design-studio.bar.range-solid": {
+    "text": "One color",
+    "hash": "95230b16"
+  },
+  "design-studio.bar.range-style": {
+    "text": "Color ranges look",
+    "hash": "1bfb09e5"
+  },
+  "design-studio.bar.segment-gap": {
+    "text": "Gap between segments",
+    "hash": "1eca21a2"
+  },
+  "design-studio.bar.segments": {
+    "text": "Segments",
+    "hash": "48c64fe0"
+  },
+  "design-studio.bar.show-limits": {
+    "text": "Show minimum and maximum",
+    "hash": "0280f438"
+  },
   "design-studio.bar.show-value": {
     "text": "Show value",
     "hash": "fad206e2"
@@ -95,17 +139,49 @@
     "text": "Thickness (px)",
     "hash": "5a1ef935"
   },
+  "design-studio.bar.ticks": {
+    "text": "Scale marks",
+    "hash": "6888f11d"
+  },
   "design-studio.bar.track-colour": {
     "text": "Track color",
     "hash": "35fa3b90"
+  },
+  "design-studio.bar.value-above": {
+    "text": "Above",
+    "hash": "80792346"
+  },
+  "design-studio.bar.value-end": {
+    "text": "At the end",
+    "hash": "54b962b8"
+  },
+  "design-studio.bar.value-hidden": {
+    "text": "Hidden",
+    "hash": "7e6fefff"
+  },
+  "design-studio.bar.value-inside": {
+    "text": "Inside the bar",
+    "hash": "21683b0b"
   },
   "design-studio.bar.value-is-off": {
     "text": "The value is not shown.",
     "hash": "31b727bc"
   },
+  "design-studio.bar.value-position": {
+    "text": "Value position",
+    "hash": "4570f6fc"
+  },
   "design-studio.bar.vertical": {
     "text": "Vertical",
     "hash": "727cd3a6"
+  },
+  "design-studio.bar.zero": {
+    "text": "Zero line",
+    "hash": "45f6ae3a"
+  },
+  "design-studio.bar.zero-help": {
+    "text": "The fill starts at this value and grows to either side.",
+    "hash": "e7fb4d0f"
   },
   "design-studio.button.about-the-preview": {
     "text": "Pick a state to change only that one. Nothing you try here is sent to your home.",
@@ -955,6 +1031,22 @@
     "text": "The history shown is made up.",
     "hash": "3d34d0b3"
   },
+  "design-studio.graphs.colour-ranges": {
+    "text": "Color ranges",
+    "hash": "8de38687"
+  },
+  "design-studio.graphs.curve": {
+    "text": "Line shape",
+    "hash": "408c433e"
+  },
+  "design-studio.graphs.dashed": {
+    "text": "Dashed",
+    "hash": "2fe14ade"
+  },
+  "design-studio.graphs.dotted": {
+    "text": "Dotted",
+    "hash": "be454f3c"
+  },
   "design-studio.graphs.drawing": {
     "text": "Graph",
     "hash": "32ab018f"
@@ -971,6 +1063,10 @@
     "text": "The fill is off.",
     "hash": "e3ac736c"
   },
+  "design-studio.graphs.grid-lines": {
+    "text": "Grid lines",
+    "hash": "e9be782a"
+  },
   "design-studio.graphs.labels-are-off": {
     "text": "The labels are off.",
     "hash": "bd5cac3a"
@@ -979,9 +1075,17 @@
     "text": "Line color",
     "hash": "673561af"
   },
+  "design-studio.graphs.line-style": {
+    "text": "Line style",
+    "hash": "2c4a93b5"
+  },
   "design-studio.graphs.line-width": {
     "text": "Line width (px)",
     "hash": "0152dc1b"
+  },
+  "design-studio.graphs.lower-bound": {
+    "text": "Lowest of the scale",
+    "hash": "14749bb1"
   },
   "design-studio.graphs.name": {
     "text": "Graph",
@@ -1035,6 +1139,14 @@
     "text": "A glowing line",
     "hash": "d01263e9"
   },
+  "design-studio.graphs.preset-smooth": {
+    "text": "Smooth",
+    "hash": "da519387"
+  },
+  "design-studio.graphs.preset-smooth-help": {
+    "text": "A curved line with a dot at the last value",
+    "hash": "99f9d2de"
+  },
   "design-studio.graphs.preset-soft-area": {
     "text": "Soft area",
     "hash": "0240de1f"
@@ -1043,13 +1155,45 @@
     "text": "A stronger fill and a large value",
     "hash": "e2af09c0"
   },
+  "design-studio.graphs.preset-steps": {
+    "text": "Steps",
+    "hash": "1de3df70"
+  },
+  "design-studio.graphs.preset-steps-help": {
+    "text": "A stepped line with grid lines and marks",
+    "hash": "60ed0a2e"
+  },
+  "design-studio.graphs.show-extremes": {
+    "text": "Mark lowest and highest",
+    "hash": "a9e5444e"
+  },
   "design-studio.graphs.show-labels": {
     "text": "Show name and value",
     "hash": "d66fb0e2"
   },
+  "design-studio.graphs.show-last": {
+    "text": "Dot at the last value",
+    "hash": "e624c8a3"
+  },
   "design-studio.graphs.show-points": {
     "text": "Show points",
     "hash": "d70e8290"
+  },
+  "design-studio.graphs.smooth": {
+    "text": "Smooth",
+    "hash": "da519387"
+  },
+  "design-studio.graphs.solid": {
+    "text": "Solid",
+    "hash": "b8b311b0"
+  },
+  "design-studio.graphs.step": {
+    "text": "Steps",
+    "hash": "1de3df70"
+  },
+  "design-studio.graphs.straight": {
+    "text": "Straight",
+    "hash": "dc81306b"
   },
   "design-studio.graphs.test-sensor": {
     "text": "Test sensor",
@@ -1058,6 +1202,286 @@
   "design-studio.graphs.test-value": {
     "text": "Test value",
     "hash": "58a80d5d"
+  },
+  "design-studio.graphs.upper-bound": {
+    "text": "Highest of the scale",
+    "hash": "e5dbbf69"
+  },
+  "design-studio.look.add-gradient": {
+    "text": "Add gradient",
+    "hash": "412fcadc"
+  },
+  "design-studio.look.add-rule": {
+    "text": "Add rule",
+    "hash": "a27cff51"
+  },
+  "design-studio.look.add-shadow": {
+    "text": "Add shadow",
+    "hash": "6387e28e"
+  },
+  "design-studio.look.add-stop": {
+    "text": "Add color",
+    "hash": "7ba337e3"
+  },
+  "design-studio.look.angle": {
+    "text": "Angle (degrees)",
+    "hash": "84cca765"
+  },
+  "design-studio.look.between-wrong": {
+    "text": "The first value is higher than the second, so this rule never applies.",
+    "hash": "cd0b7c74"
+  },
+  "design-studio.look.blur": {
+    "text": "Blur",
+    "hash": "cd83e673"
+  },
+  "design-studio.look.border-style": {
+    "text": "Border style",
+    "hash": "911cb22e"
+  },
+  "design-studio.look.borders": {
+    "text": "Border per side",
+    "hash": "38995209"
+  },
+  "design-studio.look.bottom": {
+    "text": "Bottom",
+    "hash": "479ad21a"
+  },
+  "design-studio.look.brightness": {
+    "text": "Brightness",
+    "hash": "ec811d30"
+  },
+  "design-studio.look.conic": {
+    "text": "Conic",
+    "hash": "55d9375b"
+  },
+  "design-studio.look.corner-bottom-left": {
+    "text": "Bottom left",
+    "hash": "f5a57b96"
+  },
+  "design-studio.look.corner-bottom-right": {
+    "text": "Bottom right",
+    "hash": "b4b7cb63"
+  },
+  "design-studio.look.corner-top-left": {
+    "text": "Top left",
+    "hash": "a0eda50f"
+  },
+  "design-studio.look.corner-top-right": {
+    "text": "Top right",
+    "hash": "d83cbef9"
+  },
+  "design-studio.look.dashed": {
+    "text": "Dashed",
+    "hash": "2fe14ade"
+  },
+  "design-studio.look.delete-shadow": {
+    "text": "Delete shadow {n}",
+    "hash": "a8817aa2"
+  },
+  "design-studio.look.delete-stop": {
+    "text": "Delete color {n}",
+    "hash": "0bc47774"
+  },
+  "design-studio.look.dotted": {
+    "text": "Dotted",
+    "hash": "be454f3c"
+  },
+  "design-studio.look.double": {
+    "text": "Double",
+    "hash": "52944152"
+  },
+  "design-studio.look.each-corner": {
+    "text": "Set each corner",
+    "hash": "152beca8"
+  },
+  "design-studio.look.from": {
+    "text": "From",
+    "hash": "21819769"
+  },
+  "design-studio.look.gradient": {
+    "text": "Gradient",
+    "hash": "2523561c"
+  },
+  "design-studio.look.gradient-type": {
+    "text": "Gradient type",
+    "hash": "d2ac05c2"
+  },
+  "design-studio.look.group-border": {
+    "text": "Border and corners",
+    "hash": "8f36f207"
+  },
+  "design-studio.look.group-colour": {
+    "text": "Color",
+    "hash": "3a9dfa58"
+  },
+  "design-studio.look.group-effects": {
+    "text": "Shadow and effects",
+    "hash": "db7aaa43"
+  },
+  "design-studio.look.group-looks": {
+    "text": "Looks per state",
+    "hash": "2a9ac5d4"
+  },
+  "design-studio.look.group-place": {
+    "text": "Size and place",
+    "hash": "d4cb5b7d"
+  },
+  "design-studio.look.group-text": {
+    "text": "Text",
+    "hash": "71988c4d"
+  },
+  "design-studio.look.hidden": {
+    "text": "Hidden in this state",
+    "hash": "fa6cc645"
+  },
+  "design-studio.look.hue": {
+    "text": "Hue shift (degrees)",
+    "hash": "61a9c4ec"
+  },
+  "design-studio.look.inset": {
+    "text": "Inside the part",
+    "hash": "5554c682"
+  },
+  "design-studio.look.left": {
+    "text": "Left",
+    "hash": "58eb9032"
+  },
+  "design-studio.look.linear": {
+    "text": "Linear",
+    "hash": "e6950b45"
+  },
+  "design-studio.look.looks-help": {
+    "text": "Change the look in a certain state. Where several rules fit, a later one wins.",
+    "hash": "3f7beced"
+  },
+  "design-studio.look.outline-colour": {
+    "text": "Text outline color",
+    "hash": "1de4d1a2"
+  },
+  "design-studio.look.outline-width": {
+    "text": "Text outline width",
+    "hash": "b294af1e"
+  },
+  "design-studio.look.position": {
+    "text": "Place (%)",
+    "hash": "f4641c95"
+  },
+  "design-studio.look.radial": {
+    "text": "Radial",
+    "hash": "02693d5a"
+  },
+  "design-studio.look.remove-gradient": {
+    "text": "Remove gradient",
+    "hash": "6259aaf2"
+  },
+  "design-studio.look.right": {
+    "text": "Right",
+    "hash": "883361d5"
+  },
+  "design-studio.look.rule-above": {
+    "text": "Above {value}",
+    "hash": "4845e8a7"
+  },
+  "design-studio.look.rule-added": {
+    "text": "Rule added",
+    "hash": "c961bde7"
+  },
+  "design-studio.look.rule-below": {
+    "text": "Below {value}",
+    "hash": "419f5337"
+  },
+  "design-studio.look.rule-between": {
+    "text": "From {value} to {to}",
+    "hash": "4a018e63"
+  },
+  "design-studio.look.rule-deleted": {
+    "text": "Rule deleted",
+    "hash": "92e561e3"
+  },
+  "design-studio.look.rule-look": {
+    "text": "Look for rule {n}",
+    "hash": "1a4723ff"
+  },
+  "design-studio.look.rule-n": {
+    "text": "{n}. {name}",
+    "hash": "76dff9d0"
+  },
+  "design-studio.look.rule-state": {
+    "text": "State is {states}",
+    "hash": "0f301361"
+  },
+  "design-studio.look.same-as-all": {
+    "text": "Same as all sides",
+    "hash": "446e3a90"
+  },
+  "design-studio.look.saturate": {
+    "text": "Color strength",
+    "hash": "d9bf921b"
+  },
+  "design-studio.look.shadow-n": {
+    "text": "Shadow {n}",
+    "hash": "058a192c"
+  },
+  "design-studio.look.shadows": {
+    "text": "Shadows",
+    "hash": "2a19bdc0"
+  },
+  "design-studio.look.skew-x": {
+    "text": "Slant sideways (degrees)",
+    "hash": "89fb2ea7"
+  },
+  "design-studio.look.skew-y": {
+    "text": "Slant up and down (degrees)",
+    "hash": "0d2a2d33"
+  },
+  "design-studio.look.solid": {
+    "text": "Solid",
+    "hash": "b8b311b0"
+  },
+  "design-studio.look.spread": {
+    "text": "Spread",
+    "hash": "b11fb1f5"
+  },
+  "design-studio.look.stop": {
+    "text": "Color {n}",
+    "hash": "b79b2530"
+  },
+  "design-studio.look.to": {
+    "text": "To",
+    "hash": "f4b06ef6"
+  },
+  "design-studio.look.top": {
+    "text": "Top",
+    "hash": "d5cdfcf7"
+  },
+  "design-studio.look.when": {
+    "text": "When",
+    "hash": "cf9c7aa2"
+  },
+  "design-studio.look.when-above": {
+    "text": "Above a value",
+    "hash": "a870ce21"
+  },
+  "design-studio.look.when-below": {
+    "text": "Below a value",
+    "hash": "f9df2c64"
+  },
+  "design-studio.look.when-between": {
+    "text": "Between two values",
+    "hash": "8afb40a9"
+  },
+  "design-studio.look.when-off": {
+    "text": "Off",
+    "hash": "ca7981b4"
+  },
+  "design-studio.look.when-on": {
+    "text": "On",
+    "hash": "13001175"
+  },
+  "design-studio.look.when-state": {
+    "text": "One of these states",
+    "hash": "119de101"
   },
   "design-studio.menu.actions": {
     "text": "Actions",
@@ -1611,6 +2035,10 @@
     "text": "{value} degrees",
     "hash": "92bcd198"
   },
+  "design-studio.selection.heighten": {
+    "text": "Height of {name}",
+    "hash": "fb4e25d0"
+  },
   "design-studio.selection.how-to": {
     "text": "Click a part to select it, then drag it. The handles change its size, turn and shape.",
     "hash": "a0065f56"
@@ -1770,6 +2198,10 @@
   "design-studio.selection.turn": {
     "text": "Turn {name}",
     "hash": "89069cde"
+  },
+  "design-studio.selection.widen": {
+    "text": "Width of {name}",
+    "hash": "c13fdc11"
   },
   "design-studio.separator.about-the-preview": {
     "text": "A text layer can sit on the line as a heading.",

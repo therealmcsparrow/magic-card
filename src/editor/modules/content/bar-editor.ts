@@ -1,6 +1,6 @@
-import { html, nothing } from 'lit';
+import { html, nothing, type TemplateResult } from 'lit';
 import type { ModuleEditor } from '../../../contracts/module-editor';
-import type { BarModuleConfig } from '../../../types';
+import type { BarModuleConfig, BarOptions } from '../../../types';
 import {
   renderUnitField,
   renderToggleField,
@@ -17,6 +17,39 @@ import { entityOption } from '../../entity-colour-field';
 import { attributeCaption, renderEntitySourceField } from '../../components/entity-source';
 import { renderPartsField } from '../../components/parts-field';
 import '../../components/design-look-host';
+
+/** The settings of `bar_options`; an empty one is removed. */
+function barOptions(c: BarModuleConfig, onChange: (next: BarModuleConfig) => void, syncCtx: ReturnType<typeof buildSyncContext>): TemplateResult {
+  const o = c.bar_options ?? {};
+  const set = (patch: BarOptions): void => {
+    const next = Object.fromEntries(Object.entries({ ...o, ...patch }).filter(([, v]) => v !== undefined && !Number.isNaN(v)));
+    const rest = { ...c };
+    delete rest.bar_options;
+    onChange(Object.keys(next).length ? { ...rest, bar_options: next as BarOptions } : rest);
+  };
+  const vertical = c.direction === 'vertical';
+  const num = (key: 'segments' | 'segment_gap' | 'ticks' | 'zero', label: string) => renderNumberField(label, o[key], (v) => set({ [key]: v }), { optional: true }, 'bar_options', syncCtx);
+  return html`
+    ${renderSelectField(t('card-editor.bar-editor.value-position'), o.value_position ?? (vertical ? 'above' : 'end'), [
+      { label: t('card-editor.bar-editor.value-inside'), value: 'inside' },
+      { label: t('card-editor.bar-editor.value-end'), value: 'end' },
+      { label: t('card-editor.bar-editor.value-above'), value: 'above' },
+      { label: t('card-editor.bar-editor.value-hidden'), value: 'hidden' },
+    ], (v) => set({ value_position: v as BarOptions['value_position'] }), 'bar_options', syncCtx)}
+    ${num('segments', t('card-editor.bar-editor.segments'))}
+    ${o.segments ? num('segment_gap', t('card-editor.bar-editor.segment-gap')) : nothing}
+    ${num('ticks', t('card-editor.bar-editor.ticks'))}
+    ${renderToggleField(t('card-editor.bar-editor.show-limits'), !!o.show_min_max, (v) => set({ show_min_max: v || undefined }), 'bar_options', syncCtx)}
+    ${num('zero', t('card-editor.bar-editor.zero-line'))}
+    ${c.severity?.length
+      ? renderSelectField(t('card-editor.bar-editor.range-style'), o.range_style ?? 'solid', [
+          { label: t('card-editor.bar-editor.range-solid'), value: 'solid' },
+          { label: t('card-editor.bar-editor.range-segments'), value: 'segments' },
+          { label: t('card-editor.bar-editor.range-gradient'), value: 'gradient' },
+        ], (v) => set({ range_style: v as BarOptions['range_style'] }), 'bar_options', syncCtx)
+      : nothing}
+  `;
+}
 
 export const barEditor: ModuleEditor = {
   type: 'bar',
@@ -52,6 +85,7 @@ export const barEditor: ModuleEditor = {
             { label: t('card-editor.bar-editor.vertical'), value: 'vertical' },
           ],
           (v) => onChange({ ...c, direction: v as BarModuleConfig['direction'] }), 'direction', syncCtx)}
+        ${barOptions(c, onChange, syncCtx)}
         ${renderPartsField(c, onChange)}
         <mc-design-look-host .config=${c} .hass=${hass} .template=${template} .entity=${eid} .onChange=${(next: typeof c) => onChange(next)}></mc-design-look-host>
       </div>

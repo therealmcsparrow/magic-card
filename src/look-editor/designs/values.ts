@@ -42,6 +42,20 @@ const FEEDBACK: Record<string, Check> = { enabled: bool, wait: within(1, 60), sh
 const length: Check = (v) => typeof v === 'string' && /^\d{1,4}(\.\d{1,2})?(px|em|rem|%)?$/.test(v);
 const direction = oneOf('horizontal vertical');
 
+/** Every setting of the object passes its own check. */
+const object = (checks: Record<string, Check>): Check => (v) => isObj(v) && defined(v).every(([k, x]) => hasOwn(checks, k) && checks[k](x));
+const whole = (lo: number, hi: number): Check => (v) => Number.isInteger(v) && within(lo, hi)(v);
+
+const BAR_OPTIONS = object({
+  segments: whole(2, 40),
+  segment_gap: within(0, 20),
+  value_position: oneOf('inside end above hidden'),
+  ticks: whole(0, 40),
+  show_min_max: bool,
+  zero: within(-1e9, 1e9),
+  range_style: oneOf('solid segments gradient'),
+});
+
 const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
   button: { button_style: oneOf('default outline flat icon-only'), icon, icon_color: colour, use_entity_color: bool, show_state: bool },
   gauge: {
@@ -60,8 +74,11 @@ const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
     value_size: within(6, 40),
     value_range_color: bool,
   },
-  bar: { bar_height: length, bar_color: colour, bar_background: colour, show_value: bool, direction },
-  graphs: { line_color: colour, line_width: within(0, 20), fill: bool, fill_color: colour, show_points: bool, show_labels: bool },
+  bar: { bar_height: length, bar_color: colour, bar_background: colour, show_value: bool, direction, bar_options: BAR_OPTIONS },
+  graphs: { line_color: colour, line_width: within(0, 20), fill: bool, fill_color: colour, show_points: bool, show_labels: bool,
+    curve: oneOf('straight smooth step'), line_style: oneOf('solid dashed dotted'), grid_lines: within(0, 10),
+    show_extremes: bool, show_last: bool, lower_bound: within(-1e9, 1e9), upper_bound: within(-1e9, 1e9),
+  },
   clock: { show_seconds: bool, show_date: bool, date_format: text },
   weather: { animated_icons: bool, show_temperature: bool, show_condition: bool, show_forecast: bool, forecast_days: within(1, 14) },
   forecast: { animated_icons: bool, num_forecasts: within(1, 48), show_temperature: bool, show_precipitation: bool, show_wind: bool },

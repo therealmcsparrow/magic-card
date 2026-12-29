@@ -33,8 +33,8 @@ export const SLIDER_DRAWINGS_MAX_BYTES = 32 * 1024;
 export const MAX_DESIGNS = 100;
 /** Compact JSON of one saved design, UTF-8, without created_at and updated_at. */
 export const DESIGN_MAX_BYTES = 16 * 1024;
-/** The settings a saved slider keeps in `values`: the look and the colours. What belongs to the card where the slider is
- * used stays out: entity, range, direction, live, stops, snap and tick_every. */
+/** The settings a saved slider keeps in `values`: the look and the colours, and min, max and step when they are filled in.
+ * What belongs to the card where the slider is used stays out: entities, direction, live, stops, snap and tick_every. */
 export const SLIDER_VALUE_KEYS = [
   'track_style',
   'track_thickness',
@@ -63,6 +63,13 @@ export const SLIDER_VALUE_KEYS = [
   'slider_color',
   'track_color',
   'show_value',
+  'severity',
+  'range_style',
+  'range',
+  'range_gap',
+  'min',
+  'max',
+  'step',
   'parts',
   'layers',
 ] as const;
@@ -163,7 +170,7 @@ export interface SavedThemePreset extends SavedThemePresetInput {
 
 export type SliderValueKey = (typeof SLIDER_VALUE_KEYS)[number];
 
-type KeptSliderKey = Exclude<keyof SliderLookConfig, 'drawings' | 'live' | 'stops' | 'snap' | 'tick_every'> | 'slider_color' | 'track_color' | 'show_value' | 'parts' | 'layers';
+type KeptSliderKey = Exclude<keyof SliderLookConfig, 'drawings' | 'live' | 'stops' | 'snap' | 'tick_every'> | 'slider_color' | 'track_color' | 'show_value' | 'min' | 'max' | 'step' | 'parts' | 'layers';
 type Never<T extends never> = T;
 /** Does not compile while SLIDER_VALUE_KEYS misses a setting of the look, or names one that is not part of it. */
 export type SliderValueKeysComplete = Never<Exclude<KeptSliderKey, SliderValueKey> | Exclude<SliderValueKey, KeptSliderKey>>;
@@ -195,8 +202,9 @@ export const GAUGE_VALUE_KEYS = [
   'show_min_max', 'ticks', 'thickness', 'size', 'value_size', 'value_range_color', 'severity', 'design', 'parts', 'layers',
 ] as const;
 
-export const BAR_VALUE_KEYS = ['bar_height', 'bar_color', 'bar_background', 'show_value', 'direction', 'severity', 'design', 'parts', 'layers'] as const;
-export const GRAPHS_VALUE_KEYS = ['line_color', 'line_width', 'fill', 'fill_color', 'show_points', 'show_labels', 'design', 'parts', 'layers'] as const;
+export const BAR_VALUE_KEYS = ['bar_height', 'bar_color', 'bar_background', 'show_value', 'direction', 'severity', 'bar_options', 'design', 'parts', 'layers'] as const;
+export const GRAPHS_VALUE_KEYS = ['line_color', 'line_width', 'fill', 'fill_color', 'show_points', 'show_labels', 'curve', 'line_style', 'grid_lines', 'show_extremes', 'show_last',
+  'lower_bound', 'upper_bound', 'severity', 'design', 'parts', 'layers'] as const;
 export const CLOCK_VALUE_KEYS = ['show_seconds', 'show_date', 'date_format', 'design', 'parts', 'layers'] as const;
 export const WEATHER_VALUE_KEYS = ['animated_icons', 'show_temperature', 'show_condition', 'show_forecast', 'forecast_days', 'design', 'parts', 'layers'] as const;
 export const FORECAST_VALUE_KEYS = ['animated_icons', 'num_forecasts', 'show_temperature', 'show_precipitation', 'show_wind', 'design', 'parts', 'layers'] as const;

@@ -8,6 +8,8 @@ import { entityNumber, formatEntityValue } from '../../utils/entity-value';
 import { rangeColor } from '../../utils/color-ranges';
 import { t } from '../../card/i18n';
 import { lm } from '../../i18n/labels/mark';
+import { lazyChunks } from '../../utils/lazy-chunks';
+import type { PartsModule } from '../../card/parts-seam';
 
 class BarModule extends BaseMagicModule {
   readonly metadata: MagicModuleMetadata = {
@@ -57,6 +59,8 @@ class BarModule extends BaseMagicModule {
     } else if (entity) {
       valueText = formatEntityValue(hass, entity, attribute, c).text;
     }
+    const more = c.bar_options && (lazyChunks.parts.module() as PartsModule | undefined);
+    if (more) return more.barLook(c, hass, { min, max, num, valueText, barColor, barBg, barHeight });
     const value = c.show_value !== false
       ? html`<span class="mc-bar-value" data-mc-part="state">${valueText}</span>`
       : nothing;

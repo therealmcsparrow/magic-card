@@ -986,6 +986,21 @@ export interface BarModuleConfig extends CardModule, NumberFormat {
   bar_background?: string;
   show_value?: boolean;
   direction?: 'horizontal' | 'vertical';
+  bar_options?: BarOptions;
+}
+
+export interface BarOptions {
+  /** 2-40 blocks with a gap of `segment_gap` px (0-20, 2 without one). */
+  segments?: number;
+  segment_gap?: number;
+  value_position?: 'inside' | 'end' | 'above' | 'hidden';
+  /** 0-40 steps marked next to the track. */
+  ticks?: number;
+  show_min_max?: boolean;
+  /** The value the fill starts from, growing to either side. */
+  zero?: number;
+  /** How the colour ranges lie on the fill: its one range (solid), each its own stretch, or blended. */
+  range_style?: 'solid' | 'segments' | 'gradient';
 }
 
 export interface GraphsModuleConfig extends CardModule, NumberFormat {
@@ -998,6 +1013,19 @@ export interface GraphsModuleConfig extends CardModule, NumberFormat {
   fill_color?: string;
   show_points?: boolean;
   show_labels?: boolean;
+  /** How the line runs between the values (absent = straight). */
+  curve?: 'straight' | 'smooth' | 'step';
+  line_style?: 'solid' | 'dashed' | 'dotted';
+  /** Level lines behind the graph, 0 to 10. */
+  grid_lines?: number;
+  /** Marks the lowest and highest value. */
+  show_extremes?: boolean;
+  show_last?: boolean;
+  /** Fixed ends of the scale; absent follows the data. */
+  lower_bound?: number;
+  upper_bound?: number;
+  /** Colour ranges of the line. */
+  severity?: ColorRange[];
 }
 
 export interface CameraModuleConfig extends CardModule {

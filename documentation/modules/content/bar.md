@@ -44,6 +44,31 @@ In the editor, Color ranges is a list with From and Color per range, a delete bu
 
 With an entity, Bar color, Bar background and the range colours also take its state colour (`entity`, `entity 50%`). See [Entity colours](../../design/entity-colours.md).
 
+## More settings
+
+`bar_options` holds the settings below. They are also under the bar's settings in the card editor and in the Design studio, and a saved design keeps them.
+
+| Key | Values | Meaning |
+| --- | --- | --- |
+| `segments` | 2 to 40 | Cuts the bar into blocks. |
+| `segment_gap` | 0 to 20 (px), default 2 | The gap between the blocks. |
+| `value_position` | `inside`, `end`, `above`, `hidden` | Where the value is. Without it: at the end, or above a vertical bar. `show_value: false` still hides it. |
+| `ticks` | 0 to 40 | Marks next to the bar. 4 gives five marks. |
+| `show_min_max` | boolean | Writes the minimum and maximum at the ends. |
+| `zero` | number | The fill starts at this value and grows to either side, for values such as power that is imported or exported. |
+| `range_style` | `solid`, `segments`, `gradient` | How the colour ranges lie on the fill: one colour for the whole fill, each range on its own stretch, or blended. |
+
+```yaml
+type: bar
+entity: sensor.grid_power
+min: -3000
+max: 3000
+bar_options:
+  zero: 0
+  value_position: above
+  show_min_max: true
+```
+
 ## Example
 
 ```yaml

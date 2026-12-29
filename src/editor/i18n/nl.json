@@ -451,6 +451,34 @@
     "text": "Min",
     "hash": "dea79332"
   },
+  "card-editor.bar-editor.range-gradient": {
+    "text": "Verloop",
+    "hash": "2523561c"
+  },
+  "card-editor.bar-editor.range-segments": {
+    "text": "Segmenten",
+    "hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.range-solid": {
+    "text": "Eén kleur",
+    "hash": "95230b16"
+  },
+  "card-editor.bar-editor.range-style": {
+    "text": "Stijl van de kleurbereiken",
+    "hash": "1bfb09e5"
+  },
+  "card-editor.bar-editor.segment-gap": {
+    "text": "Ruimte tussen segmenten (px)",
+    "hash": "63679077"
+  },
+  "card-editor.bar-editor.segments": {
+    "text": "Segmenten",
+    "hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.show-limits": {
+    "text": "Minimum en maximum tonen",
+    "hash": "0280f438"
+  },
   "card-editor.bar-editor.show-value": {
     "text": "Waarde tonen",
     "hash": "fad206e2"
@@ -459,9 +487,37 @@
     "text": "De balk krijgt de kleur van het hoogste bereik op of onder de waarde; de balkkleur geldt onder het eerste bereik.",
     "hash": "d6afd750"
   },
+  "card-editor.bar-editor.ticks": {
+    "text": "Schaalstreepjes",
+    "hash": "6888f11d"
+  },
+  "card-editor.bar-editor.value-above": {
+    "text": "Erboven",
+    "hash": "80792346"
+  },
+  "card-editor.bar-editor.value-end": {
+    "text": "Aan het eind",
+    "hash": "54b962b8"
+  },
+  "card-editor.bar-editor.value-hidden": {
+    "text": "Verborgen",
+    "hash": "7e6fefff"
+  },
+  "card-editor.bar-editor.value-inside": {
+    "text": "In de balk",
+    "hash": "21683b0b"
+  },
+  "card-editor.bar-editor.value-position": {
+    "text": "Plaats van de waarde",
+    "hash": "4570f6fc"
+  },
   "card-editor.bar-editor.vertical": {
     "text": "Verticaal",
     "hash": "727cd3a6"
+  },
+  "card-editor.bar-editor.zero-line": {
+    "text": "Nullijn: vulling begint bij",
+    "hash": "d49d0116"
   },
   "card-editor.base-editor.no-settings-for-this-module": {
     "text": "Geen instellingen voor deze module.",
@@ -3191,6 +3247,22 @@
     "text": "Attribuut",
     "hash": "1d289028"
   },
+  "card-editor.graphs-editor.colour-ranges": {
+    "text": "Kleurbereiken",
+    "hash": "8de38687"
+  },
+  "card-editor.graphs-editor.curve": {
+    "text": "Lijnvorm",
+    "hash": "408c433e"
+  },
+  "card-editor.graphs-editor.dashed": {
+    "text": "Gestreept",
+    "hash": "2fe14ade"
+  },
+  "card-editor.graphs-editor.dotted": {
+    "text": "Gestippeld",
+    "hash": "be454f3c"
+  },
   "card-editor.graphs-editor.entity": {
     "text": "Entiteit",
     "hash": "2ed3bb60"
@@ -3207,6 +3279,10 @@
     "text": "Vulkleur",
     "hash": "1c298130"
   },
+  "card-editor.graphs-editor.grid-lines": {
+    "text": "Rasterlijnen",
+    "hash": "e9be782a"
+  },
   "card-editor.graphs-editor.hours-to-show": {
     "text": "Uren om te tonen",
     "hash": "e7b22ff2"
@@ -3215,9 +3291,17 @@
     "text": "Lijnkleur",
     "hash": "673561af"
   },
+  "card-editor.graphs-editor.line-style": {
+    "text": "Lijnstijl",
+    "hash": "2c4a93b5"
+  },
   "card-editor.graphs-editor.line-width": {
     "text": "Lijndikte",
     "hash": "9df01aeb"
+  },
+  "card-editor.graphs-editor.lower-bound": {
+    "text": "Ondergrens van de schaal",
+    "hash": "14749bb1"
   },
   "card-editor.graphs-editor.name-current-value-and-time-span-under": {
     "text": "Naam, huidige waarde en tijdsbereik onder de grafiek.",
@@ -3227,13 +3311,41 @@
     "text": "Punten per uur",
     "hash": "57fd6159"
   },
+  "card-editor.graphs-editor.show-extremes": {
+    "text": "Laagste en hoogste markeren",
+    "hash": "a9e5444e"
+  },
   "card-editor.graphs-editor.show-labels": {
     "text": "Labels tonen",
     "hash": "3df0f4e0"
   },
+  "card-editor.graphs-editor.show-last": {
+    "text": "Stip bij de laatste waarde",
+    "hash": "e624c8a3"
+  },
   "card-editor.graphs-editor.show-points": {
     "text": "Punten tonen",
     "hash": "d70e8290"
+  },
+  "card-editor.graphs-editor.smooth": {
+    "text": "Vloeiend",
+    "hash": "da519387"
+  },
+  "card-editor.graphs-editor.solid": {
+    "text": "Doorgetrokken",
+    "hash": "b8b311b0"
+  },
+  "card-editor.graphs-editor.step": {
+    "text": "Trappen",
+    "hash": "1de3df70"
+  },
+  "card-editor.graphs-editor.straight": {
+    "text": "Recht",
+    "hash": "dc81306b"
+  },
+  "card-editor.graphs-editor.upper-bound": {
+    "text": "Bovengrens van de schaal",
+    "hash": "e5dbbf69"
   },
   "card-editor.graphs-editor.values-are-averaged-per-period-2-every": {
     "text": "Waarden worden per periode gemiddeld (2 = elke 30 minuten). Leeg tekent elke opgeslagen wijziging.",

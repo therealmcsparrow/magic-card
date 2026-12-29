@@ -6,7 +6,12 @@ import { provideAnimChunk } from './effects';
 
 export const BUILD: string = BUILD_VERSION;
 
-export { api, styles } from './index';
+import { styles as partsStyles } from './index';
+import { barLookStyles } from './bar-look';
+
+export { api } from './index';
+export { barLook } from './bar-look';
+export const styles = [partsStyles, barLookStyles];
 
 export function install(): void {
   provideAnimChunk(lazyChunks.anim);

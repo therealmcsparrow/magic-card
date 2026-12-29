@@ -34,6 +34,16 @@
     "note": "Name of the module, after the title of the studio.",
     "max": 20
   },
+  "design-studio.bar.preset-blocks": {
+    "text": "Blocks",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 40
+  },
+  "design-studio.bar.preset-blocks-help": {
+    "text": "Ten separate blocks",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 40
+  },
   "design-studio.bar.preset-classic": {
     "text": "Classic",
     "note": "Name or description of a ready-made design in the list of presets.",
@@ -74,6 +84,16 @@
     "note": "Name or description of a ready-made design in the list of presets.",
     "max": 60
   },
+  "design-studio.bar.preset-scale": {
+    "text": "Scale",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 40
+  },
+  "design-studio.bar.preset-scale-help": {
+    "text": "Marks with the minimum and maximum",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 62
+  },
   "design-studio.bar.preset-stripes": {
     "text": "Stripes",
     "note": "Name or description of a ready-made design in the list of presets.",
@@ -104,6 +124,41 @@
     "note": "Name or description of a ready-made design in the list of presets.",
     "max": 60
   },
+  "design-studio.bar.range-gradient": {
+    "text": "Gradient",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.range-segments": {
+    "text": "Segments",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.range-solid": {
+    "text": "One colour",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.range-style": {
+    "text": "Colour ranges look",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.segment-gap": {
+    "text": "Gap between segments",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.segments": {
+    "text": "Segments",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.show-limits": {
+    "text": "Show minimum and maximum",
+    "note": "Label in the settings of a bar.",
+    "max": 44
+  },
   "design-studio.bar.show-value": {
     "text": "Show value",
     "note": "Label of a setting in the design studio.",
@@ -119,20 +174,60 @@
     "note": "Label of a setting in the design studio.",
     "max": 30
   },
+  "design-studio.bar.ticks": {
+    "text": "Scale marks",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
   "design-studio.bar.track-colour": {
     "text": "Track colour",
     "note": "Label of a setting in the design studio.",
     "max": 30
+  },
+  "design-studio.bar.value-above": {
+    "text": "Above",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.value-end": {
+    "text": "At the end",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.value-hidden": {
+    "text": "Hidden",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.value-inside": {
+    "text": "Inside the bar",
+    "note": "Label in the settings of a bar.",
+    "max": 40
   },
   "design-studio.bar.value-is-off": {
     "text": "The value is not shown.",
     "note": "Sentence in the design studio.",
     "max": 80
   },
+  "design-studio.bar.value-position": {
+    "text": "Value position",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
   "design-studio.bar.vertical": {
     "text": "Vertical",
     "note": "Label of a setting in the design studio.",
     "max": 30
+  },
+  "design-studio.bar.zero": {
+    "text": "Zero line",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "design-studio.bar.zero-help": {
+    "text": "The fill starts at this value and grows to either side.",
+    "note": "Label in the settings of a bar.",
+    "max": 99
   },
   "design-studio.button.about-the-preview": {
     "text": "Pick a state to change only that one. Nothing you try here is sent to your home.",
@@ -1242,6 +1337,26 @@
     "note": "Sentence in the design studio.",
     "max": 90
   },
+  "design-studio.graphs.colour-ranges": {
+    "text": "Colour ranges",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 21
+  },
+  "design-studio.graphs.curve": {
+    "text": "Line shape",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.dashed": {
+    "text": "Dashed",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.dotted": {
+    "text": "Dotted",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
   "design-studio.graphs.drawing": {
     "text": "Graph",
     "note": "Label of a setting in the design studio.",
@@ -1262,6 +1377,11 @@
     "note": "Sentence in the design studio.",
     "max": 80
   },
+  "design-studio.graphs.grid-lines": {
+    "text": "Grid lines",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
   "design-studio.graphs.labels-are-off": {
     "text": "The labels are off.",
     "note": "Sentence in the design studio.",
@@ -1272,10 +1392,20 @@
     "note": "Label of a setting in the design studio.",
     "max": 30
   },
+  "design-studio.graphs.line-style": {
+    "text": "Line style",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
   "design-studio.graphs.line-width": {
     "text": "Line width (px)",
     "note": "Label of a setting in the design studio.",
     "max": 30
+  },
+  "design-studio.graphs.lower-bound": {
+    "text": "Lowest of the scale",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 34
   },
   "design-studio.graphs.name": {
     "text": "Graph",
@@ -1342,6 +1472,16 @@
     "note": "Name or description of a ready-made design in the list of presets.",
     "max": 60
   },
+  "design-studio.graphs.preset-smooth": {
+    "text": "Smooth",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.graphs.preset-smooth-help": {
+    "text": "A curved line with a dot at the last value",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 72
+  },
   "design-studio.graphs.preset-soft-area": {
     "text": "Soft area",
     "note": "Name or description of a ready-made design in the list of presets.",
@@ -1352,15 +1492,55 @@
     "note": "Name or description of a ready-made design in the list of presets.",
     "max": 60
   },
+  "design-studio.graphs.preset-steps": {
+    "text": "Steps",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
+  "design-studio.graphs.preset-steps-help": {
+    "text": "A stepped line with grid lines and marks",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 73
+  },
+  "design-studio.graphs.show-extremes": {
+    "text": "Mark lowest and highest",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 38
+  },
   "design-studio.graphs.show-labels": {
     "text": "Show name and value",
     "note": "Label of a setting in the design studio.",
     "max": 30
   },
+  "design-studio.graphs.show-last": {
+    "text": "Dot at the last value",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 37
+  },
   "design-studio.graphs.show-points": {
     "text": "Show points",
     "note": "Label of a setting in the design studio.",
     "max": 30
+  },
+  "design-studio.graphs.smooth": {
+    "text": "Smooth",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.solid": {
+    "text": "Solid",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.step": {
+    "text": "Steps",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "design-studio.graphs.straight": {
+    "text": "Straight",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
   },
   "design-studio.graphs.test-sensor": {
     "text": "Test sensor",
@@ -1371,6 +1551,388 @@
     "text": "Test value",
     "note": "Label of a setting in the design studio.",
     "max": 30
+  },
+  "design-studio.graphs.upper-bound": {
+    "text": "Highest of the scale",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 34
+  },
+  "design-studio.look.add-gradient": {
+    "text": "Add gradient",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.add-rule": {
+    "text": "Add rule",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.add-shadow": {
+    "text": "Add shadow",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.add-stop": {
+    "text": "Add colour",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.angle": {
+    "text": "Angle (degrees)",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.between-wrong": {
+    "text": "The first value is higher than the second, so this rule never applies.",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 112
+  },
+  "design-studio.look.blur": {
+    "text": "Blur",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.border-style": {
+    "text": "Border style",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.borders": {
+    "text": "Border per side",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.bottom": {
+    "text": "Bottom",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.brightness": {
+    "text": "Brightness",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.conic": {
+    "text": "Conic",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.corner-bottom-left": {
+    "text": "Bottom left",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.corner-bottom-right": {
+    "text": "Bottom right",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.corner-top-left": {
+    "text": "Top left",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.corner-top-right": {
+    "text": "Top right",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.dashed": {
+    "text": "Dashed",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.delete-shadow": {
+    "text": "Delete shadow {n}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list"
+    }
+  },
+  "design-studio.look.delete-stop": {
+    "text": "Delete colour {n}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list"
+    }
+  },
+  "design-studio.look.dotted": {
+    "text": "Dotted",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.double": {
+    "text": "Double",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.each-corner": {
+    "text": "Set each corner",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.from": {
+    "text": "From",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.gradient": {
+    "text": "Gradient",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.gradient-type": {
+    "text": "Gradient type",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-border": {
+    "text": "Border and corners",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-colour": {
+    "text": "Colour",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-effects": {
+    "text": "Shadow and effects",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-looks": {
+    "text": "Looks per state",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-place": {
+    "text": "Size and place",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.group-text": {
+    "text": "Text",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.hidden": {
+    "text": "Hidden in this state",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 32
+  },
+  "design-studio.look.hue": {
+    "text": "Hue shift (degrees)",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 31
+  },
+  "design-studio.look.inset": {
+    "text": "Inside the part",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.left": {
+    "text": "Left",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.linear": {
+    "text": "Linear",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.looks-help": {
+    "text": "Change the look in a certain state. Where several rules fit, a later one wins.",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 125
+  },
+  "design-studio.look.outline-colour": {
+    "text": "Text outline colour",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 31
+  },
+  "design-studio.look.outline-width": {
+    "text": "Text outline width",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.position": {
+    "text": "Place (%)",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.radial": {
+    "text": "Radial",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.remove-gradient": {
+    "text": "Remove gradient",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.right": {
+    "text": "Right",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.rule-above": {
+    "text": "Above {value}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "value": "the value of the rule"
+    }
+  },
+  "design-studio.look.rule-added": {
+    "text": "Rule added",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.rule-below": {
+    "text": "Below {value}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "value": "the value of the rule"
+    }
+  },
+  "design-studio.look.rule-between": {
+    "text": "From {value} to {to}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 32,
+    "vars": {
+      "value": "the value of the rule",
+      "to": "the second value of the rule"
+    }
+  },
+  "design-studio.look.rule-deleted": {
+    "text": "Rule deleted",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.rule-look": {
+    "text": "Look for rule {n}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list"
+    }
+  },
+  "design-studio.look.rule-n": {
+    "text": "{n}. {name}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list",
+      "name": "the name of the part, layer or rule"
+    }
+  },
+  "design-studio.look.rule-state": {
+    "text": "State is {states}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "states": "the states of the rule"
+    }
+  },
+  "design-studio.look.same-as-all": {
+    "text": "Same as all sides",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.saturate": {
+    "text": "Colour strength",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.shadow-n": {
+    "text": "Shadow {n}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list"
+    }
+  },
+  "design-studio.look.shadows": {
+    "text": "Shadows",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.skew-x": {
+    "text": "Slant sideways (degrees)",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 39
+  },
+  "design-studio.look.skew-y": {
+    "text": "Slant up and down (degrees)",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 44
+  },
+  "design-studio.look.solid": {
+    "text": "Solid",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.spread": {
+    "text": "Spread",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.stop": {
+    "text": "Colour {n}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "n": "the number in the list"
+    }
+  },
+  "design-studio.look.to": {
+    "text": "To",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.top": {
+    "text": "Top",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when": {
+    "text": "When",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-above": {
+    "text": "Above a value",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-below": {
+    "text": "Below a value",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-between": {
+    "text": "Between two values",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-off": {
+    "text": "Off",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-on": {
+    "text": "On",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30
+  },
+  "design-studio.look.when-state": {
+    "text": "One of these states",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 31
   },
   "design-studio.menu.actions": {
     "text": "Actions",
@@ -2165,6 +2727,14 @@
       "value": "the turn in degrees"
     }
   },
+  "design-studio.selection.heighten": {
+    "text": "Height of {name}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "name": "the name of the part, layer or rule"
+    }
+  },
   "design-studio.selection.how-to": {
     "text": "Click a part to select it, then drag it. The handles change its size, turn and shape.",
     "note": "First sentences under the preview while parts can be edited. The text of the control follows.",
@@ -2388,6 +2958,14 @@
     "max": 50,
     "vars": {
       "name": "the name of the part or layer"
+    }
+  },
+  "design-studio.selection.widen": {
+    "text": "Width of {name}",
+    "note": "Text of the settings of a part or layer in the design studio.",
+    "max": 30,
+    "vars": {
+      "name": "the name of the part, layer or rule"
     }
   },
   "design-studio.separator.about-the-preview": {

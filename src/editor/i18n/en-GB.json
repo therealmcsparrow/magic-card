@@ -610,6 +610,41 @@
     "note": "Label of the number field for the value at which the bar is empty. Short for minimum.",
     "max": 5
   },
+  "card-editor.bar-editor.range-gradient": {
+    "text": "Gradient",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.range-segments": {
+    "text": "Segments",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.range-solid": {
+    "text": "One colour",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.range-style": {
+    "text": "Colour ranges look",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.segment-gap": {
+    "text": "Gap between segments (px)",
+    "note": "Label in the settings of a bar.",
+    "max": 45
+  },
+  "card-editor.bar-editor.segments": {
+    "text": "Segments",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.show-limits": {
+    "text": "Show minimum and maximum",
+    "note": "Label in the settings of a bar.",
+    "max": 44
+  },
   "card-editor.bar-editor.show-value": {
     "text": "Show value",
     "note": "Toggle that shows the number next to the bar.",
@@ -620,10 +655,45 @@
     "note": "Hint under the bar colour ranges; explains which range colour wins at a given value.",
     "max": 185
   },
+  "card-editor.bar-editor.ticks": {
+    "text": "Scale marks",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.value-above": {
+    "text": "Above",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.value-end": {
+    "text": "At the end",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.value-hidden": {
+    "text": "Hidden",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.value-inside": {
+    "text": "Inside the bar",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
+  "card-editor.bar-editor.value-position": {
+    "text": "Value position",
+    "note": "Label in the settings of a bar.",
+    "max": 40
+  },
   "card-editor.bar-editor.vertical": {
     "text": "Vertical",
     "note": "Direction option: the bar fills from bottom to top.",
     "max": 15
+  },
+  "card-editor.bar-editor.zero-line": {
+    "text": "Zero line: fill starts at",
+    "note": "Label in the settings of a bar.",
+    "max": 45
   },
   "card-editor.base-editor.no-settings-for-this-module": {
     "text": "No settings for this module.",
@@ -4309,6 +4379,26 @@
     "note": "Label of the field for an entity attribute to plot instead of the state.",
     "max": 15
   },
+  "card-editor.graphs-editor.colour-ranges": {
+    "text": "Colour ranges",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 21
+  },
+  "card-editor.graphs-editor.curve": {
+    "text": "Line shape",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.dashed": {
+    "text": "Dashed",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.dotted": {
+    "text": "Dotted",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
   "card-editor.graphs-editor.entity": {
     "text": "Entity",
     "note": "Label of the picker for the entity whose history the graph plots.",
@@ -4329,6 +4419,11 @@
     "note": "Label of the colour picker for the shaded area under the graph line.",
     "max": 20
   },
+  "card-editor.graphs-editor.grid-lines": {
+    "text": "Grid lines",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
   "card-editor.graphs-editor.hours-to-show": {
     "text": "Hours to show",
     "note": "Field label in the graphs editor for how far back in time the graph reaches.",
@@ -4339,10 +4434,20 @@
     "note": "Label of the colour picker for the graph line itself.",
     "max": 20
   },
+  "card-editor.graphs-editor.line-style": {
+    "text": "Line style",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
   "card-editor.graphs-editor.line-width": {
     "text": "Line width",
     "note": "Label of the field for the thickness of the graph line.",
     "max": 20
+  },
+  "card-editor.graphs-editor.lower-bound": {
+    "text": "Lowest of the scale",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 34
   },
   "card-editor.graphs-editor.name-current-value-and-time-span-under": {
     "text": "Name, current value and time span under the graph.",
@@ -4354,15 +4459,50 @@
     "note": "Field label in the graphs editor for how many averaged data points are drawn per hour.",
     "max": 25
   },
+  "card-editor.graphs-editor.show-extremes": {
+    "text": "Mark lowest and highest",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 38
+  },
   "card-editor.graphs-editor.show-labels": {
     "text": "Show labels",
     "note": "Toggle label: print axis labels (time and value) on the graph.",
     "max": 20
   },
+  "card-editor.graphs-editor.show-last": {
+    "text": "Dot at the last value",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 37
+  },
   "card-editor.graphs-editor.show-points": {
     "text": "Show points",
     "note": "Toggle label: draw a dot on the line at every data point.",
     "max": 20
+  },
+  "card-editor.graphs-editor.smooth": {
+    "text": "Smooth",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.solid": {
+    "text": "Solid",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.step": {
+    "text": "Steps",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.straight": {
+    "text": "Straight",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 20
+  },
+  "card-editor.graphs-editor.upper-bound": {
+    "text": "Highest of the scale",
+    "note": "Setting of the graph line or one of its choices.",
+    "max": 34
   },
   "card-editor.graphs-editor.values-are-averaged-per-period-2-every": {
     "text": "Values are averaged per period (2 = every 30 minutes). Empty draws every recorded change.",

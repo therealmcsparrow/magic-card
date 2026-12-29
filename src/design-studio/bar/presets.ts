@@ -57,6 +57,20 @@ export const barPresets = (): PartPreset[] => [
     values: { bar_height: '16px', bar_color: '#26a69a', bar_background: 'transparent', parts: { track: { border_width: 2, border_color: '#26a69a', radius: 8 }, fill: { radius: 8 } } },
   },
   {
+    id: 'blocks',
+    label: t('design-studio.bar.preset-blocks'),
+    description: t('design-studio.bar.preset-blocks-help'),
+    preview: still(14, GREY, '#03a9f4', '<path d="M14 21v14M24 21v14M34 21v14M44 21v14" stroke="#fff" stroke-width="2"/>', 2),
+    values: { bar_height: '14px', bar_options: { segments: 10, segment_gap: 3 }, parts: { track: { radius: 2 }, fill: { radius: 0 } } },
+  },
+  {
+    id: 'scale',
+    label: t('design-studio.bar.preset-scale'),
+    description: t('design-studio.bar.preset-scale-help'),
+    preview: still(8, GREY, '#26a69a', '<path d="M4 35v5M16 35v5M28 35v5M40 35v5M52 35v5" stroke="#888" stroke-width="1"/>'),
+    values: { bar_color: '#26a69a', bar_options: { ticks: 4, show_min_max: true, value_position: 'above' } },
+  },
+  {
     id: 'column',
     label: t('design-studio.bar.preset-column'),
     description: t('design-studio.bar.preset-column-help'),

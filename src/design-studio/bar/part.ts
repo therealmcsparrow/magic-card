@@ -1,7 +1,10 @@
-import { html, type TemplateResult } from 'lit';
+import { html, nothing, type TemplateResult } from 'lit';
 import { slider } from '../../ui-kit/templates/slider';
 import { kitSlider } from '../../ui-kit/css/slider';
 import { colourField, numberField, type PartPreset } from '../common/fields';
+import { selectField } from '../common/layer-panel';
+import { switchRow } from '../../ui-kit/templates/field';
+import type { BarOptions } from '../../types';
 import { previewHass } from '../common/card-preview';
 import { definePreview, LookPart, lookPartFile } from '../common/look-part';
 import type { Undrawn } from '../common/part-panel';
@@ -42,7 +45,7 @@ class BarPart extends LookPart {
   }
 
   protected undrawn(name: string, c: Bag): Undrawn | undefined {
-    return name === 'value' && c.show_value === false ? { why: t('design-studio.bar.value-is-off'), patch: { show_value: undefined } } : undefined;
+    return name === 'value' && (c.show_value === false || (c.bar_options as BarOptions | undefined)?.value_position === 'hidden') ? { why: t('design-studio.bar.value-is-off'), patch: { show_value: undefined, bar_options: this._merged({ value_position: undefined }) } } : undefined;
   }
 
   protected settingWords(): Record<string, string> {
@@ -53,11 +56,24 @@ class BarPart extends LookPart {
       show_value: t('design-studio.bar.show-value'),
       direction: t('design-studio.bar.direction'),
       severity: t('design-studio.gauge.colour-ranges'),
+      'bar_options.segments': t('design-studio.bar.segments'),
+      'bar_options.segment_gap': t('design-studio.bar.segment-gap'),
+      'bar_options.value_position': t('design-studio.bar.value-position'),
+      'bar_options.ticks': t('design-studio.bar.ticks'),
+      'bar_options.show_min_max': t('design-studio.bar.show-limits'),
+      'bar_options.zero': t('design-studio.bar.zero'),
+      'bar_options.range_style': t('design-studio.bar.range-style'),
     };
   }
 
   /** A colour of one range that is dragged counts as one step. */
   field(patch: Bag, config: DesignConfig): string {
+    if ('bar_options' in patch) {
+      const before = (config.bar_options ?? {}) as Bag;
+      const after = (patch.bar_options ?? {}) as Bag;
+      const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter((k) => before[k] !== after[k]);
+      return changed.length === 1 && typeof after[changed[0]] === 'number' ? `bar_options.${changed[0]}` : '';
+    }
     if (!('severity' in patch)) return super.field(patch, config);
     const before = readRanges(config.severity);
     const after = readRanges(patch.severity);
@@ -66,7 +82,43 @@ class BarPart extends LookPart {
   }
 
   settingName(path: string): string {
-    return path.startsWith('severity') ? t('design-studio.gauge.colour-ranges') : super.settingName(path);
+    if (path.startsWith('severity')) return t('design-studio.gauge.colour-ranges');
+    return this.settingWords()[path] ?? super.settingName(path);
+  }
+
+  private _merged(patch: BarOptions): BarOptions | undefined {
+    const next = Object.fromEntries(Object.entries({ ...(this.config.bar_options as BarOptions | undefined), ...patch }).filter(([, v]) => v !== undefined));
+    return Object.keys(next).length ? (next as BarOptions) : undefined;
+  }
+
+  private _options(): TemplateResult {
+    const o = (this.config.bar_options ?? {}) as BarOptions;
+    const set = (patch: BarOptions): void => this.host.change({ bar_options: this._merged(patch) });
+    const num = (key: 'segments' | 'segment_gap' | 'ticks' | 'zero', label: string, min: number, max: number, standard?: number, help?: string): TemplateResult =>
+      numberField({ id: `dm-bar-${key}`, label, help, min, max, standard, value: o[key], write: (v) => set({ [key]: v }) });
+    const pick = (key: 'value_position' | 'range_style', label: string, standard: string, options: readonly (readonly [string, string])[]): TemplateResult =>
+      selectField({ id: `dm-bar-${key}`, label, value: o[key] ?? standard, options, write: (v) => set({ [key]: v === standard ? undefined : v }) });
+    const vertical = this.config.direction === 'vertical';
+    return html`
+      ${pick('value_position', t('design-studio.bar.value-position'), vertical ? 'above' : 'end', [
+        ['inside', t('design-studio.bar.value-inside')],
+        ['end', t('design-studio.bar.value-end')],
+        ['above', t('design-studio.bar.value-above')],
+        ['hidden', t('design-studio.bar.value-hidden')],
+      ])}
+      ${num('segments', t('design-studio.bar.segments'), 2, 40)}
+      ${o.segments ? num('segment_gap', t('design-studio.bar.segment-gap'), 0, 20, 2) : nothing}
+      ${num('ticks', t('design-studio.bar.ticks'), 0, 40, 0)}
+      ${switchRow({ id: 'dm-bar-show_min_max', label: t('design-studio.bar.show-limits'), checked: !!o.show_min_max, onChange: (v) => set({ show_min_max: v || undefined }) })}
+      ${num('zero', t('design-studio.bar.zero'), -1e9, 1e9, undefined, t('design-studio.bar.zero-help'))}
+      ${readRanges(this.config.severity).length
+        ? pick('range_style', t('design-studio.bar.range-style'), 'solid', [
+            ['solid', t('design-studio.bar.range-solid')],
+            ['segments', t('design-studio.bar.range-segments')],
+            ['gradient', t('design-studio.bar.range-gradient')],
+          ])
+        : nothing}
+    `;
   }
 
   preview(): TemplateResult {
@@ -147,7 +199,7 @@ class BarPart extends LookPart {
         write: (v) => this.host.change({ bar_height: v === undefined ? undefined : `${v}px` }),
       })}
       ${colour('bar_color', t('design-studio.bar.colour'))} ${colour('bar_background', t('design-studio.bar.track-colour'))}
-      ${this.toggle('show_value', t('design-studio.bar.show-value'), true)}
+      ${this.toggle('show_value', t('design-studio.bar.show-value'), true)} ${this._options()}
       <p class="help">${t('design-studio.bar.colour-ranges-help')}</p>
       ${ranges.map((r, i) => this._range(r, i, ranges))}
       <div>

@@ -451,6 +451,34 @@
     "text": "Min",
     "hash": "dea79332"
   },
+  "card-editor.bar-editor.range-gradient": {
+    "text": "Gradient",
+    "hash": "2523561c"
+  },
+  "card-editor.bar-editor.range-segments": {
+    "text": "Segments",
+    "hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.range-solid": {
+    "text": "One color",
+    "hash": "95230b16"
+  },
+  "card-editor.bar-editor.range-style": {
+    "text": "Color ranges look",
+    "hash": "1bfb09e5"
+  },
+  "card-editor.bar-editor.segment-gap": {
+    "text": "Gap between segments (px)",
+    "hash": "63679077"
+  },
+  "card-editor.bar-editor.segments": {
+    "text": "Segments",
+    "hash": "48c64fe0"
+  },
+  "card-editor.bar-editor.show-limits": {
+    "text": "Show minimum and maximum",
+    "hash": "0280f438"
+  },
   "card-editor.bar-editor.show-value": {
     "text": "Show value",
     "hash": "fad206e2"
@@ -459,9 +487,37 @@
     "text": "The bar takes the color of the highest range at or below the value; the bar color applies below the first range.",
     "hash": "d6afd750"
   },
+  "card-editor.bar-editor.ticks": {
+    "text": "Scale marks",
+    "hash": "6888f11d"
+  },
+  "card-editor.bar-editor.value-above": {
+    "text": "Above",
+    "hash": "80792346"
+  },
+  "card-editor.bar-editor.value-end": {
+    "text": "At the end",
+    "hash": "54b962b8"
+  },
+  "card-editor.bar-editor.value-hidden": {
+    "text": "Hidden",
+    "hash": "7e6fefff"
+  },
+  "card-editor.bar-editor.value-inside": {
+    "text": "Inside the bar",
+    "hash": "21683b0b"
+  },
+  "card-editor.bar-editor.value-position": {
+    "text": "Value position",
+    "hash": "4570f6fc"
+  },
   "card-editor.bar-editor.vertical": {
     "text": "Vertical",
     "hash": "727cd3a6"
+  },
+  "card-editor.bar-editor.zero-line": {
+    "text": "Zero line: fill starts at",
+    "hash": "d49d0116"
   },
   "card-editor.base-editor.no-settings-for-this-module": {
     "text": "No settings for this module.",
@@ -3191,6 +3247,22 @@
     "text": "Attribute",
     "hash": "1d289028"
   },
+  "card-editor.graphs-editor.colour-ranges": {
+    "text": "Color ranges",
+    "hash": "8de38687"
+  },
+  "card-editor.graphs-editor.curve": {
+    "text": "Line shape",
+    "hash": "408c433e"
+  },
+  "card-editor.graphs-editor.dashed": {
+    "text": "Dashed",
+    "hash": "2fe14ade"
+  },
+  "card-editor.graphs-editor.dotted": {
+    "text": "Dotted",
+    "hash": "be454f3c"
+  },
   "card-editor.graphs-editor.entity": {
     "text": "Entity",
     "hash": "2ed3bb60"
@@ -3207,6 +3279,10 @@
     "text": "Fill color",
     "hash": "1c298130"
   },
+  "card-editor.graphs-editor.grid-lines": {
+    "text": "Grid lines",
+    "hash": "e9be782a"
+  },
   "card-editor.graphs-editor.hours-to-show": {
     "text": "Hours to show",
     "hash": "e7b22ff2"
@@ -3215,9 +3291,17 @@
     "text": "Line color",
     "hash": "673561af"
   },
+  "card-editor.graphs-editor.line-style": {
+    "text": "Line style",
+    "hash": "2c4a93b5"
+  },
   "card-editor.graphs-editor.line-width": {
     "text": "Line width",
     "hash": "9df01aeb"
+  },
+  "card-editor.graphs-editor.lower-bound": {
+    "text": "Lowest of the scale",
+    "hash": "14749bb1"
   },
   "card-editor.graphs-editor.name-current-value-and-time-span-under": {
     "text": "Name, current value and time span under the graph.",
@@ -3227,13 +3311,41 @@
     "text": "Points per hour",
     "hash": "57fd6159"
   },
+  "card-editor.graphs-editor.show-extremes": {
+    "text": "Mark lowest and highest",
+    "hash": "a9e5444e"
+  },
   "card-editor.graphs-editor.show-labels": {
     "text": "Show labels",
     "hash": "3df0f4e0"
   },
+  "card-editor.graphs-editor.show-last": {
+    "text": "Dot at the last value",
+    "hash": "e624c8a3"
+  },
   "card-editor.graphs-editor.show-points": {
     "text": "Show points",
     "hash": "d70e8290"
+  },
+  "card-editor.graphs-editor.smooth": {
+    "text": "Smooth",
+    "hash": "da519387"
+  },
+  "card-editor.graphs-editor.solid": {
+    "text": "Solid",
+    "hash": "b8b311b0"
+  },
+  "card-editor.graphs-editor.step": {
+    "text": "Steps",
+    "hash": "1de3df70"
+  },
+  "card-editor.graphs-editor.straight": {
+    "text": "Straight",
+    "hash": "dc81306b"
+  },
+  "card-editor.graphs-editor.upper-bound": {
+    "text": "Highest of the scale",
+    "hash": "e5dbbf69"
   },
   "card-editor.graphs-editor.values-are-averaged-per-period-2-every": {
     "text": "Values are averaged per period (2 = every 30 minutes). Empty draws every recorded change.",

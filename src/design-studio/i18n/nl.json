@@ -27,6 +27,14 @@
     "text": "Balk",
     "hash": "95d64cac"
   },
+  "design-studio.bar.preset-blocks": {
+    "text": "Blokken",
+    "hash": "1cd5a668"
+  },
+  "design-studio.bar.preset-blocks-help": {
+    "text": "Tien losse blokken",
+    "hash": "b991f958"
+  },
   "design-studio.bar.preset-classic": {
     "text": "Klassiek",
     "hash": "ae25d648"
@@ -59,6 +67,14 @@
     "text": "Een doorzichtige baan met een rand",
     "hash": "af22661a"
   },
+  "design-studio.bar.preset-scale": {
+    "text": "Schaalverdeling",
+    "hash": "f102986b"
+  },
+  "design-studio.bar.preset-scale-help": {
+    "text": "Streepjes met het minimum en maximum",
+    "hash": "f456f386"
+  },
   "design-studio.bar.preset-stripes": {
     "text": "Strepen",
     "hash": "a0102468"
@@ -83,6 +99,34 @@
     "text": "Groen, oranje en dan rood",
     "hash": "c9912d9e"
   },
+  "design-studio.bar.range-gradient": {
+    "text": "Verloop",
+    "hash": "2523561c"
+  },
+  "design-studio.bar.range-segments": {
+    "text": "Segmenten",
+    "hash": "48c64fe0"
+  },
+  "design-studio.bar.range-solid": {
+    "text": "Eén kleur",
+    "hash": "95230b16"
+  },
+  "design-studio.bar.range-style": {
+    "text": "Stijl van de kleurbereiken",
+    "hash": "1bfb09e5"
+  },
+  "design-studio.bar.segment-gap": {
+    "text": "Ruimte tussen segmenten",
+    "hash": "1eca21a2"
+  },
+  "design-studio.bar.segments": {
+    "text": "Segmenten",
+    "hash": "48c64fe0"
+  },
+  "design-studio.bar.show-limits": {
+    "text": "Minimum en maximum tonen",
+    "hash": "0280f438"
+  },
   "design-studio.bar.show-value": {
     "text": "Waarde tonen",
     "hash": "fad206e2"
@@ -95,17 +139,49 @@
     "text": "Dikte (px)",
     "hash": "5a1ef935"
   },
+  "design-studio.bar.ticks": {
+    "text": "Schaalstreepjes",
+    "hash": "6888f11d"
+  },
   "design-studio.bar.track-colour": {
     "text": "Kleur van de baan",
     "hash": "35fa3b90"
+  },
+  "design-studio.bar.value-above": {
+    "text": "Erboven",
+    "hash": "80792346"
+  },
+  "design-studio.bar.value-end": {
+    "text": "Aan het eind",
+    "hash": "54b962b8"
+  },
+  "design-studio.bar.value-hidden": {
+    "text": "Verborgen",
+    "hash": "7e6fefff"
+  },
+  "design-studio.bar.value-inside": {
+    "text": "In de balk",
+    "hash": "21683b0b"
   },
   "design-studio.bar.value-is-off": {
     "text": "De waarde wordt niet getoond.",
     "hash": "31b727bc"
   },
+  "design-studio.bar.value-position": {
+    "text": "Plaats van de waarde",
+    "hash": "4570f6fc"
+  },
   "design-studio.bar.vertical": {
     "text": "Verticaal",
     "hash": "727cd3a6"
+  },
+  "design-studio.bar.zero": {
+    "text": "Nullijn",
+    "hash": "45f6ae3a"
+  },
+  "design-studio.bar.zero-help": {
+    "text": "De vulling begint bij deze waarde en groeit naar beide kanten.",
+    "hash": "e7fb4d0f"
   },
   "design-studio.button.about-the-preview": {
     "text": "Kies een toestand om alleen die te wijzigen. Wat je hier probeert, wordt niet naar je huis gestuurd.",
@@ -955,6 +1031,22 @@
     "text": "De getoonde geschiedenis is verzonnen.",
     "hash": "3d34d0b3"
   },
+  "design-studio.graphs.colour-ranges": {
+    "text": "Kleurbereiken",
+    "hash": "8de38687"
+  },
+  "design-studio.graphs.curve": {
+    "text": "Lijnvorm",
+    "hash": "408c433e"
+  },
+  "design-studio.graphs.dashed": {
+    "text": "Gestreept",
+    "hash": "2fe14ade"
+  },
+  "design-studio.graphs.dotted": {
+    "text": "Gestippeld",
+    "hash": "be454f3c"
+  },
   "design-studio.graphs.drawing": {
     "text": "Grafiek",
     "hash": "32ab018f"
@@ -971,6 +1063,10 @@
     "text": "De vulling staat uit.",
     "hash": "e3ac736c"
   },
+  "design-studio.graphs.grid-lines": {
+    "text": "Rasterlijnen",
+    "hash": "e9be782a"
+  },
   "design-studio.graphs.labels-are-off": {
     "text": "De labels staan uit.",
     "hash": "bd5cac3a"
@@ -979,9 +1075,17 @@
     "text": "Lijnkleur",
     "hash": "673561af"
   },
+  "design-studio.graphs.line-style": {
+    "text": "Lijnstijl",
+    "hash": "2c4a93b5"
+  },
   "design-studio.graphs.line-width": {
     "text": "Lijndikte (px)",
     "hash": "0152dc1b"
+  },
+  "design-studio.graphs.lower-bound": {
+    "text": "Ondergrens van de schaal",
+    "hash": "14749bb1"
   },
   "design-studio.graphs.name": {
     "text": "Grafiek",
@@ -1035,6 +1139,14 @@
     "text": "Een gloeiende lijn",
     "hash": "d01263e9"
   },
+  "design-studio.graphs.preset-smooth": {
+    "text": "Vloeiend",
+    "hash": "da519387"
+  },
+  "design-studio.graphs.preset-smooth-help": {
+    "text": "Een gebogen lijn met een stip bij de laatste waarde",
+    "hash": "99f9d2de"
+  },
   "design-studio.graphs.preset-soft-area": {
     "text": "Zacht vlak",
     "hash": "0240de1f"
@@ -1043,13 +1155,45 @@
     "text": "Een sterkere vulling en een grote waarde",
     "hash": "e2af09c0"
   },
+  "design-studio.graphs.preset-steps": {
+    "text": "Trappen",
+    "hash": "1de3df70"
+  },
+  "design-studio.graphs.preset-steps-help": {
+    "text": "Een trapvormige lijn met rasterlijnen en markeringen",
+    "hash": "60ed0a2e"
+  },
+  "design-studio.graphs.show-extremes": {
+    "text": "Laagste en hoogste markeren",
+    "hash": "a9e5444e"
+  },
   "design-studio.graphs.show-labels": {
     "text": "Naam en waarde tonen",
     "hash": "d66fb0e2"
   },
+  "design-studio.graphs.show-last": {
+    "text": "Stip bij de laatste waarde",
+    "hash": "e624c8a3"
+  },
   "design-studio.graphs.show-points": {
     "text": "Punten tonen",
     "hash": "d70e8290"
+  },
+  "design-studio.graphs.smooth": {
+    "text": "Vloeiend",
+    "hash": "da519387"
+  },
+  "design-studio.graphs.solid": {
+    "text": "Doorgetrokken",
+    "hash": "b8b311b0"
+  },
+  "design-studio.graphs.step": {
+    "text": "Trappen",
+    "hash": "1de3df70"
+  },
+  "design-studio.graphs.straight": {
+    "text": "Recht",
+    "hash": "dc81306b"
   },
   "design-studio.graphs.test-sensor": {
     "text": "Testsensor",
@@ -1058,6 +1202,286 @@
   "design-studio.graphs.test-value": {
     "text": "Testwaarde",
     "hash": "58a80d5d"
+  },
+  "design-studio.graphs.upper-bound": {
+    "text": "Bovengrens van de schaal",
+    "hash": "e5dbbf69"
+  },
+  "design-studio.look.add-gradient": {
+    "text": "Kleurverloop toevoegen",
+    "hash": "412fcadc"
+  },
+  "design-studio.look.add-rule": {
+    "text": "Regel toevoegen",
+    "hash": "a27cff51"
+  },
+  "design-studio.look.add-shadow": {
+    "text": "Schaduw toevoegen",
+    "hash": "6387e28e"
+  },
+  "design-studio.look.add-stop": {
+    "text": "Kleur toevoegen",
+    "hash": "7ba337e3"
+  },
+  "design-studio.look.angle": {
+    "text": "Hoek (graden)",
+    "hash": "84cca765"
+  },
+  "design-studio.look.between-wrong": {
+    "text": "De eerste waarde is hoger dan de tweede, dus deze regel geldt nooit.",
+    "hash": "cd0b7c74"
+  },
+  "design-studio.look.blur": {
+    "text": "Vervaging",
+    "hash": "cd83e673"
+  },
+  "design-studio.look.border-style": {
+    "text": "Randstijl",
+    "hash": "911cb22e"
+  },
+  "design-studio.look.borders": {
+    "text": "Rand per zijde",
+    "hash": "38995209"
+  },
+  "design-studio.look.bottom": {
+    "text": "Onder",
+    "hash": "479ad21a"
+  },
+  "design-studio.look.brightness": {
+    "text": "Helderheid",
+    "hash": "ec811d30"
+  },
+  "design-studio.look.conic": {
+    "text": "Conisch",
+    "hash": "55d9375b"
+  },
+  "design-studio.look.corner-bottom-left": {
+    "text": "Linksonder",
+    "hash": "f5a57b96"
+  },
+  "design-studio.look.corner-bottom-right": {
+    "text": "Rechtsonder",
+    "hash": "b4b7cb63"
+  },
+  "design-studio.look.corner-top-left": {
+    "text": "Linksboven",
+    "hash": "a0eda50f"
+  },
+  "design-studio.look.corner-top-right": {
+    "text": "Rechtsboven",
+    "hash": "d83cbef9"
+  },
+  "design-studio.look.dashed": {
+    "text": "Gestreept",
+    "hash": "2fe14ade"
+  },
+  "design-studio.look.delete-shadow": {
+    "text": "Schaduw {n} verwijderen",
+    "hash": "a8817aa2"
+  },
+  "design-studio.look.delete-stop": {
+    "text": "Kleur {n} verwijderen",
+    "hash": "0bc47774"
+  },
+  "design-studio.look.dotted": {
+    "text": "Gestippeld",
+    "hash": "be454f3c"
+  },
+  "design-studio.look.double": {
+    "text": "Dubbel",
+    "hash": "52944152"
+  },
+  "design-studio.look.each-corner": {
+    "text": "Elke hoek apart instellen",
+    "hash": "152beca8"
+  },
+  "design-studio.look.from": {
+    "text": "Van",
+    "hash": "21819769"
+  },
+  "design-studio.look.gradient": {
+    "text": "Kleurverloop",
+    "hash": "2523561c"
+  },
+  "design-studio.look.gradient-type": {
+    "text": "Soort verloop",
+    "hash": "d2ac05c2"
+  },
+  "design-studio.look.group-border": {
+    "text": "Rand en hoeken",
+    "hash": "8f36f207"
+  },
+  "design-studio.look.group-colour": {
+    "text": "Kleur",
+    "hash": "3a9dfa58"
+  },
+  "design-studio.look.group-effects": {
+    "text": "Schaduw en effecten",
+    "hash": "db7aaa43"
+  },
+  "design-studio.look.group-looks": {
+    "text": "Uiterlijk per toestand",
+    "hash": "2a9ac5d4"
+  },
+  "design-studio.look.group-place": {
+    "text": "Grootte en plaats",
+    "hash": "d4cb5b7d"
+  },
+  "design-studio.look.group-text": {
+    "text": "Tekst",
+    "hash": "71988c4d"
+  },
+  "design-studio.look.hidden": {
+    "text": "Verborgen in deze toestand",
+    "hash": "fa6cc645"
+  },
+  "design-studio.look.hue": {
+    "text": "Tintverschuiving (graden)",
+    "hash": "61a9c4ec"
+  },
+  "design-studio.look.inset": {
+    "text": "Binnen het onderdeel",
+    "hash": "5554c682"
+  },
+  "design-studio.look.left": {
+    "text": "Links",
+    "hash": "58eb9032"
+  },
+  "design-studio.look.linear": {
+    "text": "Lineair",
+    "hash": "e6950b45"
+  },
+  "design-studio.look.looks-help": {
+    "text": "Pas het uiterlijk aan in een bepaalde toestand. Passen meerdere regels, dan wint de latere.",
+    "hash": "3f7beced"
+  },
+  "design-studio.look.outline-colour": {
+    "text": "Kleur tekstomtrek",
+    "hash": "1de4d1a2"
+  },
+  "design-studio.look.outline-width": {
+    "text": "Breedte tekstomtrek",
+    "hash": "b294af1e"
+  },
+  "design-studio.look.position": {
+    "text": "Plaats (%)",
+    "hash": "f4641c95"
+  },
+  "design-studio.look.radial": {
+    "text": "Radiaal",
+    "hash": "02693d5a"
+  },
+  "design-studio.look.remove-gradient": {
+    "text": "Kleurverloop verwijderen",
+    "hash": "6259aaf2"
+  },
+  "design-studio.look.right": {
+    "text": "Rechts",
+    "hash": "883361d5"
+  },
+  "design-studio.look.rule-above": {
+    "text": "Boven {value}",
+    "hash": "4845e8a7"
+  },
+  "design-studio.look.rule-added": {
+    "text": "Regel toegevoegd",
+    "hash": "c961bde7"
+  },
+  "design-studio.look.rule-below": {
+    "text": "Onder {value}",
+    "hash": "419f5337"
+  },
+  "design-studio.look.rule-between": {
+    "text": "Van {value} tot {to}",
+    "hash": "4a018e63"
+  },
+  "design-studio.look.rule-deleted": {
+    "text": "Regel verwijderd",
+    "hash": "92e561e3"
+  },
+  "design-studio.look.rule-look": {
+    "text": "Uiterlijk voor regel {n}",
+    "hash": "1a4723ff"
+  },
+  "design-studio.look.rule-n": {
+    "text": "{n}. {name}",
+    "hash": "76dff9d0"
+  },
+  "design-studio.look.rule-state": {
+    "text": "Toestand is {states}",
+    "hash": "0f301361"
+  },
+  "design-studio.look.same-as-all": {
+    "text": "Zoals alle zijden",
+    "hash": "446e3a90"
+  },
+  "design-studio.look.saturate": {
+    "text": "Kleursterkte",
+    "hash": "d9bf921b"
+  },
+  "design-studio.look.shadow-n": {
+    "text": "Schaduw {n}",
+    "hash": "058a192c"
+  },
+  "design-studio.look.shadows": {
+    "text": "Schaduwen",
+    "hash": "2a19bdc0"
+  },
+  "design-studio.look.skew-x": {
+    "text": "Schuin opzij (graden)",
+    "hash": "89fb2ea7"
+  },
+  "design-studio.look.skew-y": {
+    "text": "Schuin omhoog en omlaag (graden)",
+    "hash": "0d2a2d33"
+  },
+  "design-studio.look.solid": {
+    "text": "Doorgetrokken",
+    "hash": "b8b311b0"
+  },
+  "design-studio.look.spread": {
+    "text": "Spreiding",
+    "hash": "b11fb1f5"
+  },
+  "design-studio.look.stop": {
+    "text": "Kleur {n}",
+    "hash": "b79b2530"
+  },
+  "design-studio.look.to": {
+    "text": "Tot",
+    "hash": "f4b06ef6"
+  },
+  "design-studio.look.top": {
+    "text": "Boven",
+    "hash": "d5cdfcf7"
+  },
+  "design-studio.look.when": {
+    "text": "Wanneer",
+    "hash": "cf9c7aa2"
+  },
+  "design-studio.look.when-above": {
+    "text": "Boven een waarde",
+    "hash": "a870ce21"
+  },
+  "design-studio.look.when-below": {
+    "text": "Onder een waarde",
+    "hash": "f9df2c64"
+  },
+  "design-studio.look.when-between": {
+    "text": "Tussen twee waarden",
+    "hash": "8afb40a9"
+  },
+  "design-studio.look.when-off": {
+    "text": "Uit",
+    "hash": "ca7981b4"
+  },
+  "design-studio.look.when-on": {
+    "text": "Aan",
+    "hash": "13001175"
+  },
+  "design-studio.look.when-state": {
+    "text": "Een van deze toestanden",
+    "hash": "119de101"
   },
   "design-studio.menu.actions": {
     "text": "Acties",
@@ -1611,6 +2035,10 @@
     "text": "{value} graden",
     "hash": "92bcd198"
   },
+  "design-studio.selection.heighten": {
+    "text": "Hoogte van {name}",
+    "hash": "fb4e25d0"
+  },
   "design-studio.selection.how-to": {
     "text": "Klik op een onderdeel om het te selecteren en versleep het. Met de handvatten verander je de grootte, draaiing en vorm.",
     "hash": "a0065f56"
@@ -1770,6 +2198,10 @@
   "design-studio.selection.turn": {
     "text": "{name} draaien",
     "hash": "89069cde"
+  },
+  "design-studio.selection.widen": {
+    "text": "Breedte van {name}",
+    "hash": "c13fdc11"
   },
   "design-studio.separator.about-the-preview": {
     "text": "Een tekstlaag kan als kopje op de lijn staan.",
