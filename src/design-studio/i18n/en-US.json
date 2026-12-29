@@ -2207,9 +2207,25 @@
     "text": "A text layer can sit on the line as a heading.",
     "hash": "e432d878"
   },
+  "design-studio.separator.align": {
+    "text": "Alignment",
+    "hash": "9d597870"
+  },
+  "design-studio.separator.center": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
   "design-studio.separator.colour": {
     "text": "Line color",
     "hash": "673561af"
+  },
+  "design-studio.separator.dash": {
+    "text": "Dash (px)",
+    "hash": "c85b0f64"
+  },
+  "design-studio.separator.dash-help": {
+    "text": "Draws the line in dashes of this length.",
+    "hash": "e4328ca2"
   },
   "design-studio.separator.dashed": {
     "text": "Dashed",
@@ -2223,9 +2239,33 @@
     "text": "Dotted",
     "hash": "be454f3c"
   },
+  "design-studio.separator.double": {
+    "text": "Double line",
+    "hash": "18ea2194"
+  },
+  "design-studio.separator.end": {
+    "text": "End",
+    "hash": "f4db1e48"
+  },
+  "design-studio.separator.gap": {
+    "text": "Gap (px)",
+    "hash": "b80d9421"
+  },
+  "design-studio.separator.gap-help": {
+    "text": "The space between the dashes. Left empty, it is as long as a dash.",
+    "hash": "807442c6"
+  },
   "design-studio.separator.horizontal": {
     "text": "Horizontal",
     "hash": "0abba441"
+  },
+  "design-studio.separator.length": {
+    "text": "Length (%)",
+    "hash": "1f5604aa"
+  },
+  "design-studio.separator.length-help": {
+    "text": "Of the width, or of the height for a vertical line.",
+    "hash": "ebddb5ac"
   },
   "design-studio.separator.line": {
     "text": "Line",
@@ -2242,6 +2282,14 @@
   "design-studio.separator.none": {
     "text": "None",
     "hash": "dc937b59"
+  },
+  "design-studio.separator.preset-accent": {
+    "text": "Accent",
+    "hash": "a5c6fb18"
+  },
+  "design-studio.separator.preset-accent-help": {
+    "text": "A short bar at the start",
+    "hash": "971489e2"
   },
   "design-studio.separator.preset-bold": {
     "text": "Bold",
@@ -2275,6 +2323,14 @@
     "text": "A dotted line",
     "hash": "4acbe6a8"
   },
+  "design-studio.separator.preset-double": {
+    "text": "Double",
+    "hash": "52944152"
+  },
+  "design-studio.separator.preset-double-help": {
+    "text": "Two fine lines",
+    "hash": "0b23aa6e"
+  },
   "design-studio.separator.preset-glow": {
     "text": "Glow",
     "hash": "f534ed97"
@@ -2295,6 +2351,14 @@
     "text": "Title",
     "hash": "7e8cd205"
   },
+  "design-studio.separator.preset-pills": {
+    "text": "Short pills",
+    "hash": "867b12fb"
+  },
+  "design-studio.separator.preset-pills-help": {
+    "text": "Round dashes in the middle",
+    "hash": "7b531724"
+  },
   "design-studio.separator.preset-shine": {
     "text": "Shine",
     "hash": "fcdb859f"
@@ -2303,9 +2367,21 @@
     "text": "A light that runs along the line",
     "hash": "01c21912"
   },
+  "design-studio.separator.round": {
+    "text": "Round ends",
+    "hash": "c7378a6e"
+  },
+  "design-studio.separator.shape": {
+    "text": "Line shape",
+    "hash": "408c433e"
+  },
   "design-studio.separator.solid": {
     "text": "Solid",
     "hash": "b8b311b0"
+  },
+  "design-studio.separator.start": {
+    "text": "Start",
+    "hash": "e4bb9f1e"
   },
   "design-studio.separator.style": {
     "text": "Line style",

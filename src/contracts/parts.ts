@@ -155,6 +155,9 @@ export const LAYER_LIMITS = {
   duration: [0.2, 20],
 } as const;
 
+/** `line_shape` of a separator: `length` in % of the space, `dash` and `gap` in px. */
+export const LINE_SHAPE_LIMITS = { length: [5, 100], dash: [1, 60], gap: [1, 60] } as const;
+
 export const MAX_LAYERS = 20;
 /** One drawing of a layer, and all drawings of a module's layers together. UTF-8. */
 export const LAYER_SVG_MAX_BYTES = 8 * 1024;

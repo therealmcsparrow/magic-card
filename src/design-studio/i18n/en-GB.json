@@ -2973,10 +2973,30 @@
     "note": "Sentence in the design studio.",
     "max": 90
   },
+  "design-studio.separator.align": {
+    "text": "Alignment",
+    "note": "Label of a setting in the design studio.",
+    "max": 13
+  },
+  "design-studio.separator.center": {
+    "text": "Centre",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
+  },
   "design-studio.separator.colour": {
     "text": "Line colour",
     "note": "Label of a setting in the design studio.",
     "max": 30
+  },
+  "design-studio.separator.dash": {
+    "text": "Dash (px)",
+    "note": "Label of a setting in the design studio.",
+    "max": 13
+  },
+  "design-studio.separator.dash-help": {
+    "text": "Draws the line in dashes of this length.",
+    "note": "Help text under a setting in the design studio.",
+    "max": 56
   },
   "design-studio.separator.dashed": {
     "text": "Dashed",
@@ -2993,10 +3013,40 @@
     "note": "Label of a setting in the design studio.",
     "max": 30
   },
+  "design-studio.separator.double": {
+    "text": "Double line",
+    "note": "Label of a setting in the design studio.",
+    "max": 16
+  },
+  "design-studio.separator.end": {
+    "text": "End",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
+  },
+  "design-studio.separator.gap": {
+    "text": "Gap (px)",
+    "note": "Label of a setting in the design studio.",
+    "max": 12
+  },
+  "design-studio.separator.gap-help": {
+    "text": "The space between the dashes. Left empty, it is as long as a dash.",
+    "note": "Help text under a setting in the design studio.",
+    "max": 93
+  },
   "design-studio.separator.horizontal": {
     "text": "Horizontal",
     "note": "Label of a setting in the design studio.",
     "max": 30
+  },
+  "design-studio.separator.length": {
+    "text": "Length (%)",
+    "note": "Label of a setting in the design studio.",
+    "max": 14
+  },
+  "design-studio.separator.length-help": {
+    "text": "Of the width, or of the height for a vertical line.",
+    "note": "Help text under a setting in the design studio.",
+    "max": 72
   },
   "design-studio.separator.line": {
     "text": "Line",
@@ -3017,6 +3067,16 @@
     "text": "None",
     "note": "Label of a setting in the design studio.",
     "max": 30
+  },
+  "design-studio.separator.preset-accent": {
+    "text": "Accent",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 10
+  },
+  "design-studio.separator.preset-accent-help": {
+    "text": "A short bar at the start",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 34
   },
   "design-studio.separator.preset-bold": {
     "text": "Bold",
@@ -3058,6 +3118,16 @@
     "note": "Name or description of a ready-made design in the list of presets.",
     "max": 60
   },
+  "design-studio.separator.preset-double": {
+    "text": "Double",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 10
+  },
+  "design-studio.separator.preset-double-help": {
+    "text": "Two fine lines",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 20
+  },
   "design-studio.separator.preset-glow": {
     "text": "Glow",
     "note": "Name or description of a ready-made design in the list of presets.",
@@ -3083,6 +3153,16 @@
     "note": "Text of the layer that a ready-made separator adds.",
     "max": 18
   },
+  "design-studio.separator.preset-pills": {
+    "text": "Short pills",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 16
+  },
+  "design-studio.separator.preset-pills-help": {
+    "text": "Round dashes in the middle",
+    "note": "Name or description of a ready-made design in the list of presets.",
+    "max": 37
+  },
   "design-studio.separator.preset-shine": {
     "text": "Shine",
     "note": "Name or description of a ready-made design in the list of presets.",
@@ -3093,10 +3173,25 @@
     "note": "Name or description of a ready-made design in the list of presets.",
     "max": 60
   },
+  "design-studio.separator.round": {
+    "text": "Round ends",
+    "note": "Label of a setting in the design studio.",
+    "max": 14
+  },
+  "design-studio.separator.shape": {
+    "text": "Line shape",
+    "note": "Name of the group of line settings in the change history.",
+    "max": 14
+  },
   "design-studio.separator.solid": {
     "text": "Solid",
     "note": "Label of a setting in the design studio.",
     "max": 30
+  },
+  "design-studio.separator.start": {
+    "text": "Start",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
   },
   "design-studio.separator.style": {
     "text": "Line style",

@@ -35,6 +35,27 @@ export const separatorPresets = (): PartPreset[] => [
     values: { separator_style: 'dotted', separator_width: '4px', separator_color: '#26a69a' },
   },
   {
+    id: 'pills',
+    label: t('design-studio.separator.preset-pills'),
+    description: t('design-studio.separator.preset-pills-help'),
+    preview: still('#5c6bc0', 5, 'stroke-dasharray="6 9" stroke-linecap="round"'),
+    values: { separator_width: '4px', separator_color: '#5c6bc0', line_shape: { length: 60, dash: 14, gap: 8, round: true } },
+  },
+  {
+    id: 'double',
+    label: t('design-studio.separator.preset-double'),
+    description: t('design-studio.separator.preset-double-help'),
+    preview: `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><path d="M4 24H52M4 32H52" stroke="#8d6e63" stroke-width="2"/></svg>`,
+    values: { separator_width: '2px', separator_color: '#8d6e63', line_shape: { double: true } },
+  },
+  {
+    id: 'accent',
+    label: t('design-studio.separator.preset-accent'),
+    description: t('design-studio.separator.preset-accent-help'),
+    preview: `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><path d="M7 28H22" stroke="#ef6c00" stroke-width="6" stroke-linecap="round"/></svg>`,
+    values: { separator_width: '6px', separator_color: '#ef6c00', line_shape: { length: 20, align: 'start', round: true } },
+  },
+  {
     id: 'glow',
     label: t('design-studio.separator.preset-glow'),
     description: t('design-studio.separator.preset-glow-help'),

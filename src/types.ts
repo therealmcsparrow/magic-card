@@ -1214,11 +1214,25 @@ export interface TabsModuleConfig extends CardModule, IconFxKeys {
   tab_style?: 'default' | 'pills' | 'underline';
 }
 
+export interface LineShape {
+  /** 5-100, % of the width, or of the height for a vertical line. */
+  length?: number;
+  /** Where a shortened line sits; `center` without one. Start and end follow the writing direction. */
+  align?: 'start' | 'center' | 'end';
+  /** 1-60 px. With only one of dash and gap the other is as long. */
+  dash?: number;
+  gap?: number;
+  round?: boolean;
+  /** Two lines, a line apart. */
+  double?: boolean;
+}
+
 export interface SeparatorModuleConfig extends CardModule {
   type: 'separator';
   separator_style?: 'solid' | 'dashed' | 'dotted' | 'none';
   separator_color?: string;
   separator_width?: string;
+  line_shape?: LineShape;
   direction?: 'horizontal' | 'vertical';
 }
 

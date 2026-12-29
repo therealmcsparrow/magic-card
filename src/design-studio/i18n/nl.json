@@ -2207,9 +2207,25 @@
     "text": "Een tekstlaag kan als kopje op de lijn staan.",
     "hash": "e432d878"
   },
+  "design-studio.separator.align": {
+    "text": "Uitlijning",
+    "hash": "9d597870"
+  },
+  "design-studio.separator.center": {
+    "text": "Midden",
+    "hash": "45c19322"
+  },
   "design-studio.separator.colour": {
     "text": "Lijnkleur",
     "hash": "673561af"
+  },
+  "design-studio.separator.dash": {
+    "text": "Streep (px)",
+    "hash": "c85b0f64"
+  },
+  "design-studio.separator.dash-help": {
+    "text": "Tekent de lijn als strepen van deze lengte.",
+    "hash": "e4328ca2"
   },
   "design-studio.separator.dashed": {
     "text": "Gestreept",
@@ -2223,9 +2239,33 @@
     "text": "Gestippeld",
     "hash": "be454f3c"
   },
+  "design-studio.separator.double": {
+    "text": "Dubbele lijn",
+    "hash": "18ea2194"
+  },
+  "design-studio.separator.end": {
+    "text": "Einde",
+    "hash": "f4db1e48"
+  },
+  "design-studio.separator.gap": {
+    "text": "Ruimte (px)",
+    "hash": "b80d9421"
+  },
+  "design-studio.separator.gap-help": {
+    "text": "De ruimte tussen de strepen. Leeg is even lang als een streep.",
+    "hash": "807442c6"
+  },
   "design-studio.separator.horizontal": {
     "text": "Horizontaal",
     "hash": "0abba441"
+  },
+  "design-studio.separator.length": {
+    "text": "Lengte (%)",
+    "hash": "1f5604aa"
+  },
+  "design-studio.separator.length-help": {
+    "text": "Van de breedte, of van de hoogte bij een verticale lijn.",
+    "hash": "ebddb5ac"
   },
   "design-studio.separator.line": {
     "text": "Lijn",
@@ -2242,6 +2282,14 @@
   "design-studio.separator.none": {
     "text": "Geen",
     "hash": "dc937b59"
+  },
+  "design-studio.separator.preset-accent": {
+    "text": "Accent",
+    "hash": "a5c6fb18"
+  },
+  "design-studio.separator.preset-accent-help": {
+    "text": "Een korte balk aan het begin",
+    "hash": "971489e2"
   },
   "design-studio.separator.preset-bold": {
     "text": "Vet",
@@ -2275,6 +2323,14 @@
     "text": "Een gestippelde lijn",
     "hash": "4acbe6a8"
   },
+  "design-studio.separator.preset-double": {
+    "text": "Dubbel",
+    "hash": "52944152"
+  },
+  "design-studio.separator.preset-double-help": {
+    "text": "Twee fijne lijnen",
+    "hash": "0b23aa6e"
+  },
   "design-studio.separator.preset-glow": {
     "text": "Gloed",
     "hash": "f534ed97"
@@ -2295,6 +2351,14 @@
     "text": "Titel",
     "hash": "7e8cd205"
   },
+  "design-studio.separator.preset-pills": {
+    "text": "Korte pillen",
+    "hash": "867b12fb"
+  },
+  "design-studio.separator.preset-pills-help": {
+    "text": "Ronde strepen in het midden",
+    "hash": "7b531724"
+  },
   "design-studio.separator.preset-shine": {
     "text": "Glans",
     "hash": "fcdb859f"
@@ -2303,9 +2367,21 @@
     "text": "Een lichtje dat langs de lijn loopt",
     "hash": "01c21912"
   },
+  "design-studio.separator.round": {
+    "text": "Ronde einden",
+    "hash": "c7378a6e"
+  },
+  "design-studio.separator.shape": {
+    "text": "Lijnvorm",
+    "hash": "408c433e"
+  },
   "design-studio.separator.solid": {
     "text": "Doorgetrokken",
     "hash": "b8b311b0"
+  },
+  "design-studio.separator.start": {
+    "text": "Begin",
+    "hash": "e4bb9f1e"
   },
   "design-studio.separator.style": {
     "text": "Lijnstijl",

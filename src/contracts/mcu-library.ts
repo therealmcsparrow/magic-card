@@ -208,7 +208,7 @@ export const GRAPHS_VALUE_KEYS = ['line_color', 'line_width', 'fill', 'fill_colo
 export const CLOCK_VALUE_KEYS = ['show_seconds', 'show_date', 'date_format', 'design', 'parts', 'layers'] as const;
 export const WEATHER_VALUE_KEYS = ['animated_icons', 'show_temperature', 'show_condition', 'show_forecast', 'forecast_days', 'design', 'parts', 'layers'] as const;
 export const FORECAST_VALUE_KEYS = ['animated_icons', 'num_forecasts', 'show_temperature', 'show_precipitation', 'show_wind', 'design', 'parts', 'layers'] as const;
-export const SEPARATOR_VALUE_KEYS = ['separator_style', 'separator_color', 'separator_width', 'direction', 'design', 'parts', 'layers'] as const;
+export const SEPARATOR_VALUE_KEYS = ['separator_style', 'separator_color', 'separator_width', 'direction', 'line_shape', 'design', 'parts', 'layers'] as const;
 
 /** The modules whose look is saved as a design, with the settings each saves. A slider has a store of its own. */
 export const DESIGN_VALUE_KEYS = {

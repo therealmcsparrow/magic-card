@@ -40,7 +40,7 @@ const KEYS = {
   vertical: ['modules', 'gap', 'align', 'justify', 'share_entity'],
   row: ['columns', 'layout', 'column_widths', 'gap', 'padding', 'share_entity'],
   tabs: ['tabs', 'active_tab', 'tab_style', 'share_entity', ...ICON_FX],
-  separator: ['separator_style', 'separator_color', 'separator_width', 'direction'],
+  separator: ['separator_style', 'separator_color', 'separator_width', 'line_shape', 'direction'],
   'slider-layout': ['modules', 'pagination', 'navigation', 'slides_per_view', 'space_between', 'loop', 'autoplay', 'autoplay_delay', 'share_entity'],
   clock: ['format_12h', 'show_seconds', 'show_date', 'date_format'],
   weather: ['animated_icons', 'show_temperature', 'show_condition', 'show_forecast', 'forecast_days', ...ICON_FX],

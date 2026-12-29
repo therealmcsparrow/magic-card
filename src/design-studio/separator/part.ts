@@ -1,6 +1,10 @@
 import { html, type TemplateResult } from 'lit';
-import type { Bag } from '../plugin';
+import { LINE_SHAPE_LIMITS } from '../../contracts/parts';
+import type { LineShape } from '../../types';
+import { switchRow } from '../../ui-kit/templates/field';
+import type { Bag, DesignConfig } from '../plugin';
 import { colourField, numberField, type PartPreset } from '../common/fields';
+import { selectField } from '../common/layer-panel';
 import { definePreview, LookPart, lookPartFile } from '../common/look-part';
 import { previewHass } from '../common/card-preview';
 import type { Undrawn } from '../common/part-panel';
@@ -43,7 +47,65 @@ class SeparatorPart extends LookPart {
       separator_color: t('design-studio.separator.colour'),
       separator_width: t('design-studio.separator.thickness'),
       direction: t('design-studio.separator.direction'),
+      line_shape: t('design-studio.separator.shape'),
+      'line_shape.length': t('design-studio.separator.length'),
+      'line_shape.align': t('design-studio.separator.align'),
+      'line_shape.dash': t('design-studio.separator.dash'),
+      'line_shape.gap': t('design-studio.separator.gap'),
+      'line_shape.round': t('design-studio.separator.round'),
+      'line_shape.double': t('design-studio.separator.double'),
     };
+  }
+
+  override field(patch: Bag, config: DesignConfig): string {
+    if ('line_shape' in patch) {
+      const before = (config.line_shape ?? {}) as Bag;
+      const after = (patch.line_shape ?? {}) as Bag;
+      const changed = Object.keys({ ...before, ...after }).filter((k) => before[k] !== after[k]);
+      // only a number is one step while it is typed or dragged
+      return changed.length === 1 && typeof after[changed[0]] === 'number' ? `line_shape.${changed[0]}` : '';
+    }
+    return super.field(patch, config);
+  }
+
+  private _shape(patch: LineShape): void {
+    const next = Object.fromEntries(Object.entries({ ...(this.config.line_shape as LineShape | undefined), ...patch }).filter(([, v]) => v !== undefined));
+    this.host.change({ line_shape: Object.keys(next).length ? next : undefined });
+  }
+
+  private _shapeFields(): TemplateResult {
+    const s = (this.config.line_shape ?? {}) as LineShape;
+    const num = (key: 'length' | 'dash' | 'gap', label: string, help: string, standard?: number): TemplateResult =>
+      numberField({
+        id: `dm-${key}`,
+        label,
+        help,
+        min: LINE_SHAPE_LIMITS[key][0],
+        max: LINE_SHAPE_LIMITS[key][1],
+        standard,
+        value: s[key],
+        write: (v) => this._shape({ [key]: v === standard ? undefined : v }),
+      });
+    const flag = (key: 'round' | 'double', label: string): TemplateResult =>
+      switchRow({ id: `dm-${key}`, label, checked: !!s[key], onChange: (v) => this._shape({ [key]: v || undefined }) });
+    return html`
+      ${num('length', t('design-studio.separator.length'), t('design-studio.separator.length-help'), 100)}
+      ${selectField({
+        id: 'dm-align',
+        label: t('design-studio.separator.align'),
+        value: s.align ?? 'center',
+        options: [
+          ['start', t('design-studio.separator.start')],
+          ['center', t('design-studio.separator.center')],
+          ['end', t('design-studio.separator.end')],
+        ],
+        write: (v) => this._shape({ align: v === 'center' ? undefined : (v as LineShape['align']) }),
+      })}
+      ${num('dash', t('design-studio.separator.dash'), t('design-studio.separator.dash-help'))}
+      ${num('gap', t('design-studio.separator.gap'), t('design-studio.separator.gap-help'))}
+      ${flag('round', t('design-studio.separator.round'))}
+      ${flag('double', t('design-studio.separator.double'))}
+    `;
   }
 
   preview(): TemplateResult {
@@ -87,6 +149,7 @@ class SeparatorPart extends LookPart {
         value: Number.isFinite(width) ? width : undefined,
         write: (v) => this.host.change({ separator_width: v === undefined ? undefined : `${v}px` }),
       })}
+      ${this._shapeFields()}
     `;
   }
 }

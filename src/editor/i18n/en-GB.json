@@ -7359,10 +7359,25 @@
     "note": "Name of the selected item type when one tab of a tab bar is selected in the editor.",
     "max": 10
   },
+  "card-editor.separator-editor.align": {
+    "text": "Alignment",
+    "note": "Label of where a shortened separator line sits.",
+    "max": 13
+  },
+  "card-editor.separator-editor.center": {
+    "text": "Centre",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
+  },
   "card-editor.separator-editor.colour": {
     "text": "Colour",
     "note": "Label for the colour of the separator line.",
     "max": 10
+  },
+  "card-editor.separator-editor.dash": {
+    "text": "Dash (px)",
+    "note": "Label of the length of each dash of the separator line.",
+    "max": 13
   },
   "card-editor.separator-editor.dashed": {
     "text": "Dashed",
@@ -7379,20 +7394,50 @@
     "note": "Line style option: the separator is drawn as a row of dots.",
     "max": 10
   },
+  "card-editor.separator-editor.double": {
+    "text": "Double line",
+    "note": "Switch that draws two separator lines.",
+    "max": 16
+  },
+  "card-editor.separator-editor.end": {
+    "text": "End",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
+  },
+  "card-editor.separator-editor.gap": {
+    "text": "Gap (px)",
+    "note": "Label of the space between dashes of the separator line.",
+    "max": 12
+  },
   "card-editor.separator-editor.horizontal": {
     "text": "Horizontal",
     "note": "Direction option: the separator runs left to right.",
     "max": 20
+  },
+  "card-editor.separator-editor.length": {
+    "text": "Length (%)",
+    "note": "Label of the length of the separator line.",
+    "max": 14
   },
   "card-editor.separator-editor.none": {
     "text": "None",
     "note": "Line style option: no visible line, so the separator only adds empty space.",
     "max": 10
   },
+  "card-editor.separator-editor.round": {
+    "text": "Round ends",
+    "note": "Switch that rounds the ends of the separator line.",
+    "max": 14
+  },
   "card-editor.separator-editor.solid": {
     "text": "Solid",
     "note": "Line style option: the separator is one continuous unbroken line.",
     "max": 15
+  },
+  "card-editor.separator-editor.start": {
+    "text": "Start",
+    "note": "Option of the alignment of a shortened separator line.",
+    "max": 10
   },
   "card-editor.separator-editor.style": {
     "text": "Style",

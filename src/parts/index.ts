@@ -10,6 +10,7 @@ import { layerBoxes, numberOf, prepareLayers, type Layer, type Plays } from './l
 import { boxSize } from './size';
 import { gradientDefs, partCss, partsNeedSize } from './style';
 import { MODULE_PARTS } from './targets';
+import { lineCss, lineShape } from './targets/separator';
 import { layerValues, partValues } from './values';
 
 /** The moved and styled parts of a module, and their own layers. */
@@ -50,7 +51,8 @@ export class Parts {
     const raw = mod as CardModule & { parts?: unknown; layers?: unknown };
     const set = cached(partsOf, raw.parts, () => partValues(type, raw.parts));
     const layers = cached(layersOf, raw.layers, () => prepareLayers((layerValues(raw.layers) ?? []) as OwnLayer[]));
-    if (!set && !layers?.length) return undefined;
+    const shaped = type === 'separator' && !!lineShape(mod);
+    if (!set && !layers?.length && !shaped) return undefined;
 
     const key = `${path}|${mod.id}`;
     let mark = this._marks.get(key);
@@ -59,7 +61,8 @@ export class Parts {
     const stateObj = mod.entity ? hass?.states[mod.entity] : undefined;
     const reading = { hass, mod, stateObj, value: MODULE_PARTS[type].value };
     const parts = set && ruledParts(set, reading);
-    let css = parts ? partCss(type, parts, at, mod, stateObj) : '';
+    let css = shaped ? lineCss(mod, at) : '';
+    if (parts) css += partCss(type, parts, at, mod, stateObj);
     const own = layers && ruledLayers(layers, reading);
     const redraw = currentRenderContext()?.requestUpdate ?? this._redraw;
     const plays: Plays = (play, id, seconds) =>

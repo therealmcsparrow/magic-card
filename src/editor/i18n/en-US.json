@@ -5447,9 +5447,21 @@
     "text": "Tab",
     "hash": "90ddf196"
   },
+  "card-editor.separator-editor.align": {
+    "text": "Alignment",
+    "hash": "9d597870"
+  },
+  "card-editor.separator-editor.center": {
+    "text": "Center",
+    "hash": "45c19322"
+  },
   "card-editor.separator-editor.colour": {
     "text": "Color",
     "hash": "3a9dfa58"
+  },
+  "card-editor.separator-editor.dash": {
+    "text": "Dash (px)",
+    "hash": "c85b0f64"
   },
   "card-editor.separator-editor.dashed": {
     "text": "Dashed",
@@ -5463,17 +5475,41 @@
     "text": "Dotted",
     "hash": "be454f3c"
   },
+  "card-editor.separator-editor.double": {
+    "text": "Double line",
+    "hash": "18ea2194"
+  },
+  "card-editor.separator-editor.end": {
+    "text": "End",
+    "hash": "f4db1e48"
+  },
+  "card-editor.separator-editor.gap": {
+    "text": "Gap (px)",
+    "hash": "b80d9421"
+  },
   "card-editor.separator-editor.horizontal": {
     "text": "Horizontal",
     "hash": "0abba441"
+  },
+  "card-editor.separator-editor.length": {
+    "text": "Length (%)",
+    "hash": "1f5604aa"
   },
   "card-editor.separator-editor.none": {
     "text": "None",
     "hash": "dc937b59"
   },
+  "card-editor.separator-editor.round": {
+    "text": "Round ends",
+    "hash": "c7378a6e"
+  },
   "card-editor.separator-editor.solid": {
     "text": "Solid",
     "hash": "b8b311b0"
+  },
+  "card-editor.separator-editor.start": {
+    "text": "Start",
+    "hash": "e4bb9f1e"
   },
   "card-editor.separator-editor.style": {
     "text": "Style",

@@ -171,7 +171,7 @@ The weather in the preview is made up. Choose the condition and day or night, an
 
 ## Separators
 
-A separator is one line high. A text layer can sit in the middle of it as a heading. It can be horizontal or vertical.
+A separator is one line high. A text layer can sit in the middle of it as a heading. It can be horizontal or vertical. You can shorten the line and align it, draw your own dashes and gaps, round its ends and draw it double. Layers are placed on the line, so they move and shrink with a shortened one. The card editor has the same settings (`line_shape`, see [Separator](../modules/layout/separator.md)).
 
 ## Pick a saved design on a card
 

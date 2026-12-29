@@ -1,5 +1,6 @@
 import { ENTITY_PAINT_RE } from '../../contracts/entity-colour';
 import { DESIGN_VALUE_KEYS, type SavedDesignModule } from '../../contracts/mcu-library';
+import { LINE_SHAPE_LIMITS } from '../../contracts/parts';
 import { layerValues, partValues } from '../../parts/values';
 import { parseLook } from '../../look-kit/parse-look';
 import { safeColor } from '../../utils/safe-css';
@@ -56,6 +57,15 @@ const BAR_OPTIONS = object({
   range_style: oneOf('solid segments gradient'),
 });
 
+const LINE_SHAPE = object({
+  length: within(...LINE_SHAPE_LIMITS.length),
+  align: oneOf('start center end'),
+  dash: within(...LINE_SHAPE_LIMITS.dash),
+  gap: within(...LINE_SHAPE_LIMITS.gap),
+  round: bool,
+  double: bool,
+});
+
 const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
   button: { button_style: oneOf('default outline flat icon-only'), icon, icon_color: colour, use_entity_color: bool, show_state: bool },
   gauge: {
@@ -82,7 +92,7 @@ const VALUES: Record<SavedDesignModule, Record<string, Check>> = {
   clock: { show_seconds: bool, show_date: bool, date_format: text },
   weather: { animated_icons: bool, show_temperature: bool, show_condition: bool, show_forecast: bool, forecast_days: within(1, 14) },
   forecast: { animated_icons: bool, num_forecasts: within(1, 48), show_temperature: bool, show_precipitation: bool, show_wind: bool },
-  separator: { separator_style: oneOf('solid dashed dotted none'), separator_color: colour, separator_width: length, direction },
+  separator: { separator_style: oneOf('solid dashed dotted none'), separator_color: colour, separator_width: length, direction, line_shape: LINE_SHAPE },
 };
 
 /** The design settings that may be shared, judged by the rules of the looks in the card picker; undefined when none is left. */
