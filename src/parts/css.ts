@@ -57,9 +57,10 @@ export const partsStyles = css`
   .mc-parts-bg {
     --mca-color-cycle-bg-c: #f44;
   }
+  /* twice the class: the card's own rule for animated modules would put the box in the flow, without a height */
   i.mc-parts-fx,
   i.mc-parts-fx > i,
-  .mc-parts-bg,
+  .mc-parts-bg.mc-parts-bg,
   .mc-parts-bg > .mc-anim-fx {
     position: absolute;
     top: 0;
