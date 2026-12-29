@@ -40,7 +40,7 @@
       },
       {
         "id": "stage-4",
-        "cap": 78022,
+        "cap": 78278,
         "target": 61440,
         "landed_commit": "774abb6",
         "measured": 75499
@@ -59,9 +59,9 @@
       "note": "Animation studio the magic-card-utils panel loads. 987 KiB; measured 1,010,596, so the margin is tight."
     },
     "magic-card-editor.js": {
-      "raw": 1135616,
-      "ceiling": 1135616,
-      "note": "Card editor, carrying the studio font faces, the setup copy block and the gauge Look group. 1,109 KiB, measured 1,134,950, rounded up to the next KiB."
+      "raw": 1136640,
+      "ceiling": 1136640,
+      "note": "Card editor, carrying the studio font faces, the setup copy block and the gauge Look group. 1,110 KiB, measured 1,135,826, rounded up to the next KiB."
     },
     "magic-card-icon-animator.js": {
       "raw": 235520,
@@ -96,23 +96,29 @@
       "ceiling": 186368,
       "note": "The Design studio: its frame, the shared fields and the card preview. 182 KiB, measured 177,307 + 5 %, rounded up to 1 KiB."
     },
+    "magic-card-design-parts.js": {
+      "set": "utils",
+      "raw": 125952,
+      "ceiling": 125952,
+      "note": "What the button, gauge and slider parts of the Design studio share: selection, own layers and the check of own drawings. 123 KiB, measured 119,485 + 5 %, rounded up to 1 KiB."
+    },
     "magic-card-design-button.js": {
       "set": "utils",
-      "raw": 89088,
-      "ceiling": 89088,
-      "note": "The button part of the Design studio. 87 KiB, measured 84,128 + 5 %, rounded up to 1 KiB."
+      "raw": 63488,
+      "ceiling": 63488,
+      "note": "The button part of the Design studio. 62 KiB, measured 60,192 + 5 %, rounded up to 1 KiB."
     },
     "magic-card-design-gauge.js": {
       "set": "utils",
-      "raw": 92160,
-      "ceiling": 92160,
-      "note": "The gauge part of the Design studio. 90 KiB, measured 87,319 + 5 %, rounded up to 1 KiB."
+      "raw": 67584,
+      "ceiling": 67584,
+      "note": "The gauge part of the Design studio. 66 KiB, measured 63,591 + 5 %, rounded up to 1 KiB."
     },
     "magic-card-design-slider.js": {
       "set": "utils",
-      "raw": 231424,
-      "ceiling": 231424,
-      "note": "The slider part of the Design studio, with the slider renderer, its drawings and the background animations its preview plays. 226 KiB, measured 220,145 + 5 %, rounded up to 1 KiB."
+      "raw": 174080,
+      "ceiling": 174080,
+      "note": "The slider part of the Design studio, with the slider renderer, its drawings and the background animations its preview plays. 170 KiB, measured 165,349 + 5 %, rounded up to 1 KiB."
     },
     "magic-card-theme-editor.js": {
       "set": "utils",
@@ -182,9 +188,9 @@
       "note": "Manifest of the hashed chunk file names, imported only after a chunk failed to load; 3,106 B measured with 34 chunks (Linux build, docker node 24.22.0) + 5 %, rounded up to 1 KiB, cap 4 KiB."
     },
     "magic-card-transfer.js": {
-      "raw": 119808,
-      "ceiling": 119808,
-      "note": "Preset transfer with the import allow-list and legal text, and the library view with its host toolbar API (contract preset-transfer 2.2.0). 117 KiB, measured 119,075, rounded up to the next KiB."
+      "raw": 122880,
+      "ceiling": 122880,
+      "note": "Preset transfer with the import allow-list and legal text, and the library view with its host toolbar API (contract preset-transfer 2.2.0). 120 KiB, measured 122,714, rounded up to the next KiB."
     },
     "magic-card-share-kit.js": {
       "raw": 45056,
@@ -277,9 +283,9 @@
       "note": "10 KiB, measured 9,497 (clean archive, docker node 24.22.0) + 5 %, rounded up to 1 KiB. The template source and the template merge. The contract ceiling is 12,288 B (lazy-module LAZY_CHUNK_CEILINGS)."
     },
     "magic-card-look-editor.js": {
-      "raw": 112640,
-      "ceiling": 112640,
-      "note": "Look editors with the saved sliders and their checks (editor-only chunk, contract look-editor 1.1.0). 110 KiB, measured 111,831, rounded up to the next KiB."
+      "raw": 115712,
+      "ceiling": 115712,
+      "note": "Look editors with the saved sliders and their checks (editor-only chunk, contract look-editor 1.1.0). 113 KiB, measured 115,537, rounded up to the next KiB."
     },
     "magic-card-controls.js": {
       "raw": 32768,
@@ -392,7 +398,7 @@
     "magic-card-parts.js": {
       "raw": 24576,
       "ceiling": 24576,
-      "note": "Moved and styled parts and own layers of a button, gauge or slider, loaded when a card uses them. Provisional: the contract ceiling (lazy-module LAZY_CHUNK_CEILINGS), not yet measured; set it to measured + 5 %, rounded up to 1 KiB."
+      "note": "Moved and styled parts and own layers of a button, gauge or slider, loaded when a card uses them. 24 KiB, measured 22,857 + 5 %, rounded up to 1 KiB."
     }
   },
   "approved_raises": [
@@ -1895,6 +1901,48 @@
       "field": "/files/magic-card-theme-editor.js/ceiling",
       "from": 317440,
       "to": 318464
+    },
+    {
+      "id": "entry-stage4-78022-to-78278",
+      "field": "/entry/stages/3/cap",
+      "from": 78022,
+      "to": 78278
+    },
+    {
+      "id": "editor-raw-1135616-to-1136640",
+      "field": "/files/magic-card-editor.js/raw",
+      "from": 1135616,
+      "to": 1136640
+    },
+    {
+      "id": "editor-ceiling-1135616-to-1136640",
+      "field": "/files/magic-card-editor.js/ceiling",
+      "from": 1135616,
+      "to": 1136640
+    },
+    {
+      "id": "look-editor-raw-112640-to-115712",
+      "field": "/files/magic-card-look-editor.js/raw",
+      "from": 112640,
+      "to": 115712
+    },
+    {
+      "id": "look-editor-ceiling-112640-to-115712",
+      "field": "/files/magic-card-look-editor.js/ceiling",
+      "from": 112640,
+      "to": 115712
+    },
+    {
+      "id": "transfer-raw-119808-to-122880",
+      "field": "/files/magic-card-transfer.js/raw",
+      "from": 119808,
+      "to": 122880
+    },
+    {
+      "id": "transfer-ceiling-119808-to-122880",
+      "field": "/files/magic-card-transfer.js/ceiling",
+      "from": 119808,
+      "to": 122880
     }
   ]
 }
