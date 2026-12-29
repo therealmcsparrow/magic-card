@@ -155,6 +155,10 @@ export function barRound(c: BarModuleConfig, hass: HomeAssistant | undefined, d:
 export const barRoundCss = `
   .mc-bar.mc-bar--opts.mc-bar--round {
     grid-template: 'ring' / minmax(0, var(--mc-bar-size));
+    height: auto;
+    background: none;
+    border-radius: 0;
+    overflow: visible;
     justify-content: center;
     row-gap: var(--mc-gap-xs);
   }

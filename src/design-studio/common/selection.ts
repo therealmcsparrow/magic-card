@@ -400,8 +400,12 @@ export class PartSelection implements ReactiveController {
         const drawn = elements.map((el) => local(el.getBoundingClientRect())).filter((r) => r.width > 0 || r.height > 0);
         let bounds = unionBounds(drawn);
         if (!bounds) continue;
-        // the fill of a plain slider is as long as its track and clipped by it
-        if (kind === 'surface' && look.x === undefined && look.y === undefined && look.scale === undefined && look.rotate === undefined && look.w === undefined && look.h === undefined && !skewed(look)) bounds = clip(bounds, box);
+        // the fill of a plain slider is as long as its track and clipped by it; the frame keeps that size where the fill is moved to
+        if (kind === 'surface' && look.scale === undefined && look.rotate === undefined && look.w === undefined && look.h === undefined && !skewed(look)) {
+          const track = name.endsWith('_fill') ? elements[0].closest('.mc-tile-slider') : null;
+          const edge = track ? local(track.getBoundingClientRect()) : box;
+          bounds = clip(bounds, { ...edge, left: edge.left + (box.width * x) / 100, top: edge.top + (box.height * y) / 100, width: edge.width, height: edge.height });
+        }
         // a line of a pixel cannot be picked
         rect = rectOf(MODULE_PARTS[type].min ? minBox(bounds, 12) : bounds);
         const [one] = elements as HTMLElement[];
