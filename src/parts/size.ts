@@ -17,6 +17,13 @@ export interface Inside {
   content: TemplateResult;
 }
 
+/** A box of at least `min` px each way, about the same middle. */
+export function minBox<T extends { left: number; top: number; width: number; height: number }>(r: T, min = 0): { left: number; top: number; width: number; height: number } {
+  const width = Math.max(r.width, min);
+  const height = Math.max(r.height, min);
+  return { left: r.left - (width - r.width) / 2, top: r.top - (height - r.height) / 2, width, height };
+}
+
 /**
  * `<style ${boxSize(at, selector)}>`: writes the size and place of the control under the wrapper into that style element,
  * as the custom properties its parts and layers are measured in. The one write after render: it goes into an element lit
@@ -30,13 +37,15 @@ class BoxSize extends AsyncDirective {
   private _box?: Element;
 
   private _inside?: Inside[];
+  private _min?: number;
   private _hosts = new Map<Element, Element>();
 
-  render(_at: string, _selector: string, _inside?: Inside[]): typeof nothing {
+  render(_at: string, _selector: string, _inside?: Inside[], _min?: number): typeof nothing {
     return nothing;
   }
 
-  update(part: ElementPart, [at, selector, inside]: [string, string, Inside[]?]): typeof nothing {
+  update(part: ElementPart, [at, selector, inside, min]: [string, string, Inside[]?, number?]): typeof nothing {
+    this._min = min;
     this._inside = inside;
     this._style = part.element;
     this._at = at;
@@ -86,9 +95,10 @@ class BoxSize extends AsyncDirective {
       this._box = box;
     }
     const outer = wrapper.getBoundingClientRect();
-    const inner = box.getBoundingClientRect();
+    const measured = box.getBoundingClientRect();
     // a wrapper that is scaled by a design or an animation: back to its own pixels
     const zoom = wrapper.offsetWidth ? outer.width / wrapper.offsetWidth || 1 : 1;
+    const inner = minBox(measured, (this._min ?? 0) * zoom);
     const px = (n: number): string => `${Math.round((n / zoom) * 100) / 100}px`;
     const text = `${this._at}{${unitMiddle(wrapper)}--mc-pw:${px(inner.width)};--mc-ph:${px(inner.height)};--mc-px:${px(inner.left - outer.left - wrapper.clientLeft * zoom)};--mc-py:${px(inner.top - outer.top - wrapper.clientTop * zoom)}}`;
     if (style.textContent !== text) style.textContent = text;

@@ -17,6 +17,14 @@ export const partsStyles = css`
   .mc-parts-behind {
     z-index: -1;
   }
+  /* a separator: layers lie on its line, above its effects, and the line does not run through their text */
+  .mc-module-wrapper[data-mc-parts]:has(.mc-separator, .mc-separator-vertical) > .mc-parts-box:has(> .mc-parts-layer):not(.mc-parts-behind) {
+    z-index: 2;
+  }
+  .mc-module-wrapper[data-mc-parts]:has(.mc-separator, .mc-separator-vertical) .mc-parts-move {
+    --mc-halo: var(--ha-card-background, var(--card-background-color, #fff));
+    text-shadow: 0 0 2px var(--mc-halo), 0 0 3px var(--mc-halo), 0 0 3px var(--mc-halo), 0 0 4px var(--mc-halo), 0 0 6px var(--mc-halo);
+  }
   .mc-parts-layer,
   .mc-parts-move {
     display: flex;

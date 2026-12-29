@@ -70,7 +70,7 @@ export class Parts {
     return {
       mark,
       content: html`${css ? html`<style data-mc-parts-style .textContent=${css}></style>` : nothing}${measured
-        ? html`<style data-mc-parts-size ${boxSize(at, BOXES[type], fx?.inside)}></style>`
+        ? html`<style data-mc-parts-size ${boxSize(at, BOXES[type], fx?.inside, MODULE_PARTS[type].min)}></style>`
         : nothing}${layers?.length ? layerBoxes(layers, reading, plays) : nothing}${fx
         ? html`<div class="mc-parts-box" aria-hidden="true" ${pauseOffscreen()}>${fx.over}</div>`
         : nothing}`,
