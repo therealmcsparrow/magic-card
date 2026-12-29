@@ -4,6 +4,7 @@ import type { HomeAssistant } from '../../types';
 import type { PartsModule } from '../../contracts/parts';
 import { previewTheme } from './preview-theme';
 import { PartSelection, selectionStyles, type PartTarget } from './selection';
+import { forced } from './state-preview';
 
 // One module on a real magic-card, with a Home Assistant that holds only a made-up entity.
 
@@ -73,8 +74,13 @@ export class CardPreview extends LitElement {
       slot: () => this.renderRoot?.querySelector<HTMLElement>('.slot') ?? null,
       root: () => this._card?.shadowRoot,
       module: () => this.module,
-      hass: () => this.hass,
+      hass: () => this.shownHass(),
     }));
+  }
+
+  /** The made-up Home Assistant, in the state of the rule that is being edited. */
+  shownHass(): HomeAssistant | undefined {
+    return forced(this.hass, this.module.entity, this.selected?.show, this.module.attribute);
   }
 
   /** The module as the card gets it. */
@@ -92,8 +98,10 @@ export class CardPreview extends LitElement {
     const fresh = !this._card;
     if (fresh) this._card = document.createElement('magic-card') as CardElement;
     if (fresh || changed.has('module') || changed.has('edit')) this._card!.setConfig({ type: 'custom:magic-card', rows: [{ id: 'r', layout: '1', columns: [{ id: 'c', modules: [this.drawn()] }] }] });
-    if (this.hass && (fresh || changed.has('hass') || changed.has('dark'))) {
-      this._card!.hass = { ...this.hass, themes: { ...this.hass.themes, darkMode: this.dark } };
+    const shown = (changed.get('selected') as PartTarget | undefined)?.show !== undefined || this.selected?.show !== undefined;
+    const hass = this.shownHass();
+    if (hass && (fresh || changed.has('hass') || changed.has('dark') || (changed.has('selected') && shown))) {
+      this._card!.hass = { ...hass, themes: { ...hass.themes, darkMode: this.dark } };
     }
   }
 

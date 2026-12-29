@@ -14,6 +14,9 @@ import { colourField, numberField } from './fields';
 import { ENTITY_COLOUR } from './layer-panel';
 import type { PartPanel } from './part-panel';
 
+/** The part panel, or the look of one of its rules. */
+export type EffectsHost = Pick<PartPanel, 'type' | 'host' | 'still' | 'look' | 'config' | 'partsWith' | 'write' | 'own' | 'focus'> & { ruled?: boolean };
+
 // The effects of a part. The background animations of a slider's track and fill are kept in `slider_animations`; they are
 // listed with the effects of those parts and written there.
 
@@ -105,8 +108,8 @@ class Effects {
   /** The part's backgrounds are those of the slider. */
   private readonly _target?: 'track' | 'fill';
 
-  constructor(private readonly _panel: PartPanel, readonly name: PartName) {
-    this._target = _panel.type === 'slider' && (name === 'track' || name === 'fill') ? name : undefined;
+  constructor(private readonly _panel: EffectsHost, readonly name: PartName) {
+    this._target = !_panel.ruled && _panel.type === 'slider' && (name === 'track' || name === 'fill') ? name : undefined;
     const own = _panel.look(name)?.effects;
     this.own = Array.isArray(own) ? own : [];
     const list = (_panel.config() as Bag).slider_animations;
@@ -228,7 +231,7 @@ class Effects {
   }
 }
 
-function typeSelect(effects: Effects, row: Row, i: number, write: (type: string) => void): TemplateResult {
+function typeSelect(effects: Effects, row: Row, i: number, id: string, write: (type: string) => void): TemplateResult {
   const types = effects.types();
   const group = (heading: string, list: readonly string[]): TemplateResult | typeof nothing => {
     const options = list.filter((type) => types.includes(type));
@@ -239,9 +242,9 @@ function typeSelect(effects: Effects, row: Row, i: number, write: (type: string)
       : nothing;
   };
   return field({
-    id: `pp-fx-${i}-type`,
+    id: `${id}-${i}-type`,
     label: t('design-studio.effects.type'),
-    control: html`<select id=${`pp-fx-${i}-type`} class="input" .value=${row.type} @change=${(e: Event) => write((e.target as HTMLSelectElement).value)}>
+    control: html`<select id=${`${id}-${i}-type`} class="input" .value=${row.type} @change=${(e: Event) => write((e.target as HTMLSelectElement).value)}>
       ${group(t('design-studio.effects.movement'), PART_MOVES)} ${group(t('design-studio.effects.fill-effects'), FILL_EFFECTS)}
       ${group(t('design-studio.effects.backgrounds'), PART_BACKGROUNDS)}
     </select>`,
@@ -252,7 +255,12 @@ function typeSelect(effects: Effects, row: Row, i: number, write: (type: string)
 // the background names come from a lazy catalogue
 let named = false;
 
-export function effectFields(panel: PartPanel, name: PartName): unknown {
+/** The effects a part has, those of the slider's backgrounds included. */
+export const effectCount = (panel: EffectsHost, name: PartName): number => new Effects(panel, name).rows().length;
+
+export function effectFields(panel: EffectsHost, name: PartName): unknown {
+  const id = panel.ruled ? 'pp-r-fx' : 'pp-fx';
+  const scope = panel.ruled ? '[data-role="rule"] ' : '';
   if (!named) void namesReady().then((ok) => ok && ((named = true), panel.host.update()));
   const effects = new Effects(panel, name);
   const rows = effects.rows();
@@ -263,18 +271,18 @@ export function effectFields(panel: PartPanel, name: PartName): unknown {
     panel.own(() => (at = effects.add()));
     if (at === undefined) return;
     panel.host.say(t('design-studio.effects.added'));
-    void panel.focus(`#pp-fx-${at}-type`);
+    void panel.focus(`#${id}-${at}-type`);
   };
   const remove = (row: Row, i: number): void => {
     panel.own(() => effects.remove(row));
     panel.host.say(t('design-studio.effects.removed'));
     const next = Math.min(i, rows.length - 2);
-    void panel.focus(next < 0 ? '[data-role="add-effect"]' : `[data-fx-row="${next}"] [data-act="remove-effect"]`);
+    void panel.focus(next < 0 ? `${scope}[data-role="add-effect"]` : `${scope}[data-fx-row="${next}"] [data-act="remove-effect"]`);
   };
   const retype = (row: Row, type: string): void => {
     let at = 0;
     panel.own(() => (at = effects.retype(row, type)));
-    void panel.focus(`#pp-fx-${at}-type`);
+    void panel.focus(`#${id}-${at}-type`);
   };
   // keyed: another part gets its own selects, never the choices left in the last one's
   return keyed(name, html`<fieldset class="pp-when" data-role="effects">
@@ -282,12 +290,12 @@ export function effectFields(panel: PartPanel, name: PartName): unknown {
     ${rows.map(
       (row, i) => html`<fieldset class="pp-when" data-fx-row=${i}>
         <legend>${t('design-studio.effects.effect', { n: i + 1 })}</legend>
-        ${typeSelect(effects, row, i, (type) => retype(row, type))}
+        ${typeSelect(effects, row, i, id, (type) => retype(row, type))}
         ${isMove(row.type)
           ? nothing
-          : colourField({ id: `pp-fx-${i}-color`, label: t('design-studio.parts.colour'), value: row.color, entityColour: ENTITY_COLOUR, write: (v) => effects.colour(row, v) })}
-        ${numberField({ id: `pp-fx-${i}-speed`, label: t('design-studio.effects.speed'), min: 0.2, max: 20, step: 0.1, value: row.seconds, write: (v) => effects.speed(row, v) })}
-        ${playFields({ id: `pp-fx-${i}`, mode: row.mode, value: row.value, still: panel.still, write: (mode, value) => effects.when(row, mode, value) })}
+          : colourField({ id: `${id}-${i}-color`, label: t('design-studio.parts.colour'), value: row.color, entityColour: ENTITY_COLOUR, write: (v) => effects.colour(row, v) })}
+        ${numberField({ id: `${id}-${i}-speed`, label: t('design-studio.effects.speed'), min: 0.2, max: 20, step: 0.1, value: row.seconds, write: (v) => effects.speed(row, v) })}
+        ${panel.ruled ? nothing : playFields({ id: `${id}-${i}`, mode: row.mode, value: row.value, still: panel.still, write: (mode, value) => effects.when(row, mode, value) })}
         <button type="button" class="btn btn-text btn-sm pp-remove" data-act="remove-effect" @click=${() => remove(row, i)}>${t('design-studio.effects.remove', { n: i + 1 })}</button>
       </fieldset>`,
     )}

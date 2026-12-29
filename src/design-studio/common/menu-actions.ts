@@ -23,17 +23,13 @@ function fitting(panel: PartPanel, target: PartTarget, style: Bag): Bag {
     // of the effects, those the part takes
     const { effects, ...look } = style;
     const kept = effects === undefined ? undefined : partValues(panel.type, { [target.name]: { effects } })?.[target.name]?.effects;
-    const groups = panel.groups(target.name);
-    const takes = (k: string): boolean => {
-      if (k === 'color' || k === 'opacity' || k === 'shadow') return true;
-      if (k === 'background') return groups.includes('background');
-      return groups.includes(k.startsWith('font') || k === 'letter_spacing' ? 'font' : 'frame');
-    };
-    const one = ([k, v]: [string, unknown]): boolean => takes(k) && !!partValues(panel.type, { [target.name]: { [k]: v } });
+    const one = ([k, v]: [string, unknown]): boolean => panel.offers(target.name, k) && !!partValues(panel.type, { [target.name]: { [k]: v } });
     return { ...Object.fromEntries(Object.entries(look).filter(one)), ...(kept ? { effects: kept } : {}) };
   }
   const layer = panel.layer(target.id)!;
   const one = ([k, v]: [string, unknown]): boolean => {
+    // the size of a layer is its place
+    if (k === 'w' || k === 'h') return false;
     const left: PartLeftOut[] = [];
     return !!layerValues([{ ...layer, [k]: v }], left) && !left.length;
   };
@@ -103,7 +99,7 @@ function shared(panel: PartPanel, target: PartTarget, name: string): Action[] {
 
 /** A layer as it was added: what it shows stays, how it looks and where it is go back. */
 function reset(layer: OwnLayer): OwnLayer {
-  const cleared = Object.fromEntries(['color', 'font_size', 'font_weight', 'font_family', 'opacity', 'rotate', 'animate', 'duration', 'play'].map((k) => [k, undefined]));
+  const cleared = Object.fromEntries(['color', 'font_size', 'font_weight', 'font_family', 'opacity', 'rotate', 'animate', 'duration', 'play', 'skew_x', 'skew_y', 'blur', 'brightness', 'saturate', 'hue', 'gradient', 'shadows', 'text_outline', 'looks'].map((k) => [k, undefined]));
   const next = patched(layer, cleared);
   for (const k of ['x', 'y', 'w', 'h'] as const) delete next[k];
   return next;

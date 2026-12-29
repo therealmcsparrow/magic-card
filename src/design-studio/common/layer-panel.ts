@@ -11,7 +11,7 @@ import { shownValue } from '../../ui-kit/templates/shown-value';
 import { t } from '../i18n';
 import { drawingError } from './drawing-error';
 import { playFields, playOf } from './effects-fields';
-import { colourField, iconField, numberField } from './fields';
+import { iconField, numberField } from './fields';
 import { layerKey } from './selection';
 
 // Own layers: what can be done with the list of them, and the settings of one.
@@ -161,6 +161,8 @@ export function fontField(o: { id: string; label: string; hass: unknown; value: 
 }
 
 export interface LayerIo {
+  /** The settings in their groups: place, text, colour, effects and looks per state. */
+  groups(layer: OwnLayer): unknown;
   hass(): unknown;
   /** The layer as it is now, or undefined when it is gone. */
   layer(id: string): OwnLayer | undefined;
@@ -211,10 +213,6 @@ export class LayerFields {
     return numberField({ id: `pp-${key}`, label, min, max, step, standard, value: l[key], write: (v) => void this._io.write(l.id!, { [key]: v }) });
   }
 
-  private _colour(l: OwnLayer, key: 'color', label: string): TemplateResult {
-    return colourField({ id: `pp-${key}`, label, value: l[key], entityColour: ENTITY_COLOUR, write: (v) => void this._io.write(l.id!, { [key]: v }) });
-  }
-
   private _kind(l: OwnLayer): TemplateResult {
     const write = (patch: LayerPatch): boolean => this._io.write(l.id!, patch);
     switch (l.kind) {
@@ -227,9 +225,7 @@ export class LayerFields {
             options: LAYER_SHOWS.map((s) => [s, SHOW_LABELS[s]()] as const),
             write: (v) => void write({ show: v === 'text' ? undefined : (v as OwnLayer['show']) }),
           })}
-          ${show === 'text' ? textField({ id: 'pp-text', label: t('design-studio.parts.text'), value: l.text ?? '', max: LAYER_TEXT_MAX_CHARS, write: (text) => write({ text }) }) : nothing}
-          ${fontField({ id: 'pp-font_family', label: t('design-studio.parts.font'), hass: this._io.hass(), value: l.font_family, write: (font_family) => void write({ font_family }) })}
-          <div class="two">${this._number(l, 'font_size', t('design-studio.parts.font-size'))} ${this._number(l, 'font_weight', t('design-studio.parts.font-weight'), undefined, 100)}</div>`;
+          ${show === 'text' ? textField({ id: 'pp-text', label: t('design-studio.parts.text'), value: l.text ?? '', max: LAYER_TEXT_MAX_CHARS, write: (text) => write({ text }) }) : nothing}`;
       }
       case 'icon':
         return iconField({ id: 'pp-icon', label: t('design-studio.parts.icon'), hass: this._io.hass(), value: l.icon, write: (icon) => void write({ icon }) });
@@ -298,12 +294,7 @@ export class LayerFields {
     const write = (patch: LayerPatch): boolean => this._io.write(l.id!, patch);
     return html`${textField({ id: 'pp-name', label: t('design-studio.parts.layer-name'), value: l.name ?? '', max: LAYER_TEXT_MAX_CHARS, write: (name) => write({ name }) })}
       ${this._kind(l)}
-      <div class="two">
-        ${this._number(l, 'x', t('design-studio.parts.place-x'), LAYER_BOX.x)} ${this._number(l, 'y', t('design-studio.parts.place-y'), LAYER_BOX.y)}
-        ${this._number(l, 'w', t('design-studio.parts.width'), LAYER_BOX.w)} ${this._number(l, 'h', t('design-studio.parts.height'), LAYER_BOX.h)}
-        ${this._number(l, 'rotate', t('design-studio.parts.turn'), 0)} ${this._number(l, 'opacity', t('design-studio.parts.opacity'), 1, 0.05)}
-      </div>
-      ${this._colour(l, 'color', t('design-studio.parts.colour'))}
+      ${this._io.groups(l)}
       ${switchRow({ id: 'pp-behind', label: t('design-studio.parts.behind-control'), checked: l.behind === true, onChange: (v) => void write({ behind: v }) })}
       ${selectField({
         id: 'pp-animate',

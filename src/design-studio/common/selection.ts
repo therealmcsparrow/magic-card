@@ -1,5 +1,5 @@
 import { css, html, nothing, type ReactiveController, type ReactiveControllerHost, type TemplateResult } from 'lit';
-import { LAYER_BOX, LAYER_LIMITS, PART_LIMITS, PART_NAMES, type OwnLayer, type PartLook, type PartName, type PartsModule } from '../../contracts/parts';
+import { LAYER_BOX, LAYER_LIMITS, PART_LIMITS, PART_NAMES, type OwnLayer, type PartLook, type PartName, type PartsModule, type LookCondition } from '../../contracts/parts';
 import { ARCS } from '../../modules/controls/gauge-arc';
 import { SLIDER_LOOK_DEFAULTS } from '../../contracts/slider-look.defaults';
 import { BOXES } from '../../parts';
@@ -18,7 +18,8 @@ import {
 // The selection over a preview: pick a part or own layer, then move, size and turn it. The preview never changes a
 // setting itself: it says what should change and draws whatever it is given back.
 
-export type PartTarget = { kind: 'part'; name: PartName } | { kind: 'layer'; id: string };
+/** `rule` and `show`: the rule of `looks` that is edited, and the state the preview is to show for it. */
+export type PartTarget = ({ kind: 'part'; name: PartName } | { kind: 'layer'; id: string }) & { rule?: number; show?: LookCondition };
 
 /** Settings of the slider itself: its track is clipped to a box that these shape. */
 type TrackPatch = { track_thickness?: number; track_radius?: number };

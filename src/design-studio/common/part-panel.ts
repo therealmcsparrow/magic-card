@@ -1,18 +1,21 @@
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
 import { repeat } from 'lit/directives/repeat.js';
-import { BACKGROUND_KEYS, LAYER_KINDS, MAX_LAYERS, PART_LIMITS, PART_NAMES, PART_SHADOWS, type OwnLayer, type PartLook, type PartName, type PartsModule } from '../../contracts/parts';
+import {
+  BACKGROUND_KEYS, KIND_KEYS, LAYER_KINDS, LAYER_LOOK_KEYS, MAX_LAYERS, PART_KINDS, PART_NAMES, partSettings, type LookRule, type OwnLayer, type PartKind, type PartLook, type PartName, type PartsModule,
+} from '../../contracts/parts';
 import { partValues, type PartLeftOut } from '../../parts/values';
 import { seg } from '../../ui-kit/templates/choice';
 import { t } from '../i18n';
 import { isContinuous, withKeys, type Bag, type DesignConfig, type StudioHost } from '../plugin';
-import { effectFields } from './effects-fields';
-import { colourField, numberField } from './fields';
+import { effectCount, effectFields, type EffectsHost } from './effects-fields';
+import { lookGroups, type LookIo } from './look-fields';
 import {
-  canAdd, canCopy, copyLayer, ENTITY_COLOUR, fontField, LayerFields, moveLayer, newLayer, patched, selectField, usable, withIds, type LayerKind, type LayerPatch,
+  canAdd, canCopy, copyLayer, LayerFields, moveLayer, newLayer, patched, usable, withIds, type LayerKind, type LayerPatch,
 } from './layer-panel';
 import { PartMenu } from './part-menu';
 import { applyPartEdit, layerKey, targetName, type PartEdit, type PartSelect, type PartTarget } from './selection';
+import { conditionFields, rulesList, type Rule } from './state-looks';
 
 // The parts and own layers of one module in the drawer: the list, the settings of what is selected, and what the preview
 // is told and tells back.
@@ -29,7 +32,22 @@ type Config = DesignConfig & { parts?: Partial<Record<PartName, PartLook>>; laye
 
 const keyOf = (target: PartTarget): string => (target.kind === 'part' ? `part:${target.name}` : `layer:${target.id}`);
 
-const SHADOW_LABELS = { none: () => t('design-studio.parts.shadow-none'), soft: () => t('design-studio.parts.shadow-soft'), strong: () => t('design-studio.parts.shadow-strong'), glow: () => t('design-studio.parts.shadow-glow') };
+const FONT_KEYS = ['font_family', 'font_size', 'font_weight', 'letter_spacing'];
+const FRAME_KEYS = ['border_width', 'border_color', 'radius', 'padding'];
+const ZERO = ['x', 'y', 'rotate', 'skew_x', 'skew_y'];
+const LAYER_BASE_KEYS = ['x', 'y', 'w', 'h', 'rotate', 'skew_x', 'skew_y', 'opacity', 'color', 'blur', 'brightness', 'saturate', 'hue', 'shadows', 'looks'];
+
+/** A part or own layer whose settings are shown in groups. */
+interface Subject {
+  target: PartTarget;
+  look: Bag;
+  takes(key: string): boolean;
+  ruleTakes(key: string): boolean;
+  write(patch: Bag): void;
+  layer?: boolean;
+  boxShadows: boolean;
+  effects?(host: EffectsHost): { used: boolean; body: unknown };
+}
 const KIND_LABELS = { text: () => t('design-studio.parts.add-text'), icon: () => t('design-studio.parts.add-icon'), svg: () => t('design-studio.parts.add-drawing') };
 const BASE_LABELS = { text: 'layer-text', icon: 'layer-icon', svg: 'layer-svg' } as const;
 
@@ -43,16 +61,23 @@ function flat(key: string, v: unknown): Map<string, unknown> {
   return new Map(entries.flatMap(([target, look]) => Object.entries(look as Bag).flatMap(([k, x]) => settings(`${target}.${k}`, k, x))));
 }
 
-/** A part's effects count setting by setting, so that a colour that is dragged stays one step. */
+/** A setting that is more than one value counts value by value, so that a colour that is dragged stays one step. */
+const DEEP = ['effects', 'looks', 'look', 'if', 'gradient', 'stops', 'shadows', 'borders', 'top', 'right', 'bottom', 'left', 'corners', 'text_outline'];
+
 function settings(path: string, key: string, v: unknown): [string, unknown][] {
-  if (key !== 'effects' || !Array.isArray(v)) return [[path, v]];
-  return v.flatMap((e: object, i) => Object.entries(e).map(([k, x]) => [`${path}.${i}.${k}`, x] as [string, unknown]));
+  if (!(DEEP.includes(key) || /^\d+$/.test(key)) || typeof v !== 'object' || v === null) return [[path, v]];
+  return Object.entries(v).flatMap(([k, x]) => settings(`${path}.${k}`, k, x));
 }
 
 export class PartPanel {
   /** The preview picks and drags; otherwise the control can be tried. */
   editing = true;
   private _selected?: PartTarget;
+  /** The rule of `looks` of what is selected that is edited. */
+  private _rule?: number;
+  private _shown?: { key: string; target: PartTarget };
+  private readonly _open = new Map<string, boolean>();
+  private readonly _unlinked = new Set<string>();
   /** What a drag on the preview changes until it ends. */
   private _draft?: Bag;
   private _dragged = false;
@@ -73,6 +98,7 @@ export class PartPanel {
       write: (id, patch) => this.writeLayer(id, patch),
       refuse: (text) => this.refuse(text),
       still: () => this.still,
+      groups: (layer) => this.layerGroups(layer),
       otherSvgBytes: (id) => this.layers.reduce((n, l, i) => n + (layerKey(l, i) !== id && l.svg ? new TextEncoder().encode(l.svg).length : 0), 0),
     });
   }
@@ -82,8 +108,16 @@ export class PartPanel {
     return (this.type === 'clock' || this.type === 'separator') && !this.host.config.entity;
   }
 
+  /** What is selected; while one of its rules is edited, with the state the preview is to show. */
   get selected(): PartTarget | undefined {
-    return this._selected;
+    const target = this._selected;
+    if (!target || this._rule === undefined) return target;
+    const look = target.kind === 'part' ? this.look(target.name) : this.layer(target.id);
+    const show = (look as { looks?: Rule[] } | undefined)?.looks?.[this._rule]?.if;
+    if (!show) return target;
+    const key = JSON.stringify([keyOf(target), this._rule, show]);
+    if (this._shown?.key !== key) this._shown = { key, target: { ...target, rule: this._rule, show } };
+    return this._shown.target;
   }
 
   /** The change being written is a drag that ended: a step of its own in the history. */
@@ -135,6 +169,9 @@ export class PartPanel {
   /** A design that is opened: nothing is selected, and every layer gets an id. */
   open(config: DesignConfig): DesignConfig {
     this._selected = undefined;
+    this._rule = undefined;
+    this._open.clear();
+    this._unlinked.clear();
     this.reset();
     const { layers } = config as Config;
     return layers ? { ...config, layers: withIds(layers) } : config;
@@ -157,6 +194,7 @@ export class PartPanel {
   }
 
   select(target: PartTarget | undefined): void {
+    if (!target || !this._selected || keyOf(target) !== keyOf(this._selected)) this._rule = undefined;
     this._selected = target;
     this._refusal = '';
     this._fields.reset();
@@ -190,7 +228,7 @@ export class PartPanel {
     const before = flat(key, config[key]);
     const after = flat(key, patch[key]);
     const changed = [...new Set([...before.keys(), ...after.keys()])].filter((k) => JSON.stringify(before.get(k)) !== JSON.stringify(after.get(k))).sort();
-    const one = changed.every((k) => k.split('.')[0] === changed[0].split('.')[0] && isContinuous(k.split('.').pop()!, after.get(k) ?? before.get(k)));
+    const one = changed.every((k) => k.split('.')[0] === changed[0].split('.')[0] && isContinuous(k.split('.').filter((part) => !/^\d+$/.test(part)).pop()!, after.get(k) ?? before.get(k)));
     return changed.length && one ? `${key}.${changed.join()}` : '';
   }
 
@@ -243,7 +281,7 @@ export class PartPanel {
   partsWith(name: PartName, patch: Bag): Bag | undefined {
     const look = { ...this._config.parts?.[name], ...patch } as Bag;
     for (const [k, v] of Object.entries(patch)) {
-      if (v === undefined || v === '' || v === false || ((k === 'x' || k === 'y' || k === 'rotate') && v === 0) || (k === 'scale' && v === 1)) delete look[k];
+      if (v === undefined || v === '' || v === false || (v === 0 && ZERO.includes(k)) || (v === 100 && (k === 'w' || k === 'h')) || (k === 'scale' && v === 1)) delete look[k];
     }
     const left: PartLeftOut[] = [];
     partValues(this.type, { [name]: look }, left);
@@ -426,18 +464,18 @@ export class PartPanel {
   }
 
   private _partFields(name: PartName): TemplateResult {
-    const look = this._config.parts?.[name] ?? {};
-    const groups = this._groups[name] ?? [];
+    const look = (this._config.parts?.[name] ?? {}) as Bag;
     const undrawn = this._undrawn(name, this._config);
-    const number = (key: keyof typeof PART_LIMITS, label: string, standard?: number, step?: number): TemplateResult | typeof nothing => {
-      if (!this.takes(name, key)) return nothing;
-      const [min, max] = PART_LIMITS[key];
-      return numberField({ id: `pp-${key}`, label, min, max, step, standard, value: look[key], write: (v) => this.writePart(name, { [key]: v }) });
-    };
-    const colour = (key: 'color' | 'background' | 'border_color', label: string): TemplateResult =>
-      colourField({ id: `pp-${key}`, label, value: look[key], entityColour: ENTITY_COLOUR, write: (v) => this.writePart(name, { [key]: v }) });
-    // the size is shown as a percentage, so 100 is the size of its own
-    const [low, high] = PART_LIMITS.scale;
+    const kind = (PART_KINDS[this.type] as Record<string, PartKind>)[name];
+    const fields = this._look({
+      target: { kind: 'part', name },
+      look,
+      takes: (key) => this.offers(name, key),
+      ruleTakes: (key) => this.offers(name, key),
+      write: (patch) => this.writePart(name, patch),
+      boxShadows: kind === 'surface' || kind === 'background',
+      effects: (host) => ({ used: effectCount(host, name) > 0, body: effectFields(host, name) }),
+    });
     return html`
       ${undrawn
         ? html`<div class="pp-undrawn" data-role="undrawn">
@@ -447,38 +485,129 @@ export class PartPanel {
               : nothing}
           </div>`
         : nothing}
-      <div class="two">
-        ${number('x', t('design-studio.parts.move-x'), 0)} ${number('y', t('design-studio.parts.move-y'), 0)}
-        ${this.takes(name, 'scale')
-          ? numberField({ id: 'pp-scale', label: t('design-studio.parts.size'), min: low * 100, max: high * 100, standard: 100, value: look.scale === undefined ? undefined : Math.round(look.scale * 100), write: (v) => this.writePart(name, { scale: v === undefined ? undefined : v / 100 }) })
-          : nothing}
-        ${number('rotate', t('design-studio.parts.turn'), 0)} ${number('opacity', t('design-studio.parts.opacity'), 1, 0.05)}
-      </div>
-      ${colour('color', t('design-studio.parts.colour'))}
-      ${groups.includes('background') ? colour('background', t('design-studio.parts.background')) : nothing}
-      ${groups.includes('font')
-        ? html`${fontField({ id: 'pp-font_family', label: t('design-studio.parts.font'), hass: this.host.hass, value: look.font_family, write: (font_family) => this.writePart(name, { font_family }) })}
-            <div class="two">
-              ${number('font_size', t('design-studio.parts.font-size'))} ${number('font_weight', t('design-studio.parts.font-weight'), undefined, 100)}
-              ${number('letter_spacing', t('design-studio.parts.letter-spacing'), undefined, 0.5)}
-            </div>`
-        : nothing}
-      ${groups.includes('frame')
-        ? html`<div class="two">
-              ${number('border_width', t('design-studio.parts.border-width'))} ${number('radius', t('design-studio.parts.radius'))}
-              ${number('padding', t('design-studio.parts.padding'))}
-            </div>
-            ${colour('border_color', t('design-studio.parts.border-colour'))}`
-        : nothing}
-      ${selectField({
-        id: 'pp-shadow',
-        label: t('design-studio.parts.shadow'),
-        value: look.shadow ?? '',
-        options: [['', t('design-studio.parts.shadow-standard')] as const, ...PART_SHADOWS.map((s) => [s, SHADOW_LABELS[s]()] as const)],
-        write: (v) => this.writePart(name, { shadow: v || undefined }),
-      })}
-      ${effectFields(this, name)}
+      ${fields}
     `;
+  }
+
+  /** Whether the part has that setting and it changes how this control is drawn. */
+  offers(name: PartName, key: string): boolean {
+    if (!partSettings(this.type, name).includes(key)) return false;
+    const groups = this.groups(name);
+    if (key === 'background') return groups.includes('background');
+    if (FONT_KEYS.includes(key)) return groups.includes('font');
+    if (!FRAME_KEYS.includes(key)) return true;
+    const kind = (PART_KINDS[this.type] as Record<string, PartKind>)[name];
+    return groups.includes('frame') || (kind !== 'line' && KIND_KEYS[kind].includes('corners'));
+  }
+
+  layerGroups(layer: OwnLayer): TemplateResult {
+    const own = layer.kind === 'text' ? ['font_family', 'font_size', 'font_weight', 'text_outline', 'gradient'] : layer.kind === 'svg' ? ['gradient'] : [];
+    const keys = [...LAYER_BASE_KEYS, ...own];
+    return this._look({
+      target: { kind: 'layer', id: layer.id! },
+      look: layer as unknown as Bag,
+      takes: (key) => keys.includes(key),
+      ruleTakes: (key) => keys.includes(key) && (LAYER_LOOK_KEYS as readonly string[]).includes(key),
+      write: (patch) => void this.writeLayer(layer.id!, patch as LayerPatch),
+      layer: true,
+      boxShadows: false,
+    });
+  }
+
+  /** The groups of a part or layer, and under "Looks per state" the same ones for the rule that is edited. */
+  private _look(s: Subject): TemplateResult {
+    const rules = (s.look.looks ?? []) as Rule[];
+    const open = this._rule !== undefined && rules[this._rule] ? this._rule : undefined;
+    const io = (look: Bag, prefix: string, takes: (key: string) => boolean, write: (patch: Bag) => void): LookIo => {
+      const at = (name: string): string => `${keyOf(s.target)}:${prefix}-${name}`;
+      return {
+        prefix,
+        look,
+        takes,
+        write,
+        hass: this.host.hass,
+        layer: s.layer,
+        boxShadows: s.boxShadows,
+        modifiedOnly: this.host.modifiedOnly,
+        ruled: prefix === 'pp-r',
+        own: (change) => this.own(change),
+        isOpen: (name) => this._open.get(at(name)),
+        setOpen: (name, value) => {
+          this._open.set(at(name), value);
+          this.host.update();
+        },
+        unlinked: this._unlinked.has(at('corners')),
+        unlink: (value) => {
+          if (value) this._unlinked.add(at('corners'));
+          else this._unlinked.delete(at('corners'));
+          this.host.update();
+        },
+      };
+    };
+    const writeRules = (next: Rule[]): void => s.write({ looks: next.length ? next : undefined });
+    // a rule without a change cannot be saved, so it keeps one that changes nothing
+    const blank = (): LookRule<Bag> => ({
+      if: { mode: 'on' },
+      look: s.ruleTakes('hidden') || s.layer ? { hidden: s.look.hidden === true } : { opacity: s.look.opacity ?? 1 },
+    });
+    const writeRule = (patch: Bag): void => {
+      const rule = rules[open!];
+      const look: Bag = { ...rule.look, ...patch };
+      for (const [k, v] of Object.entries(patch)) if (v === undefined || v === '') delete look[k];
+      writeRules(rules.map((r, i) => (i === open ? { ...rule, look: Object.keys(look).length ? look : blank().look } : r)));
+    };
+    const ruled = (): TemplateResult => {
+      const rule = rules[open!];
+      const child = io(rule.look, 'pp-r', (key) => (key === 'hidden' ? s.layer || s.ruleTakes(key) : s.ruleTakes(key)), writeRule);
+      if (s.effects) {
+        const host: EffectsHost = {
+          type: this.type,
+          host: this.host,
+          still: this.still,
+          ruled: true,
+          look: () => rule.look as PartLook,
+          config: () => this.config(),
+          partsWith: (_name, patch) => patch,
+          write: (change) => writeRule(change),
+          own: (change) => this.own(change),
+          focus: (selector) => this.focus(selector),
+        };
+        child.extra = { effects: s.effects(host) };
+      }
+      return html`<fieldset class="pp-when" data-role="rule">
+        <legend>${t('design-studio.look.rule-look', { n: open! + 1 })}</legend>
+        ${conditionFields(rule.if, (condition) => writeRules(rules.map((r, i) => (i === open ? { ...rule, if: condition } : r))))}
+        ${lookGroups(child)}
+      </fieldset>`;
+    };
+
+    const base = io(s.look, 'pp', s.takes, s.write);
+    base.extra = {
+      ...(s.effects ? { effects: s.effects(this) } : {}),
+      ...(s.takes('looks') || s.layer
+        ? {
+            looks: {
+              used: rules.length > 0,
+              body: html`${rulesList({
+                rules,
+                open,
+                choose: (index) => {
+                  this._rule = index;
+                  this._refusal = '';
+                  this.host.update();
+                },
+                write: writeRules,
+                blank,
+                own: (change) => this.own(change),
+                focus: (selector) => void this.focus(selector),
+                say: (text) => this.host.say(text),
+              })}
+              ${open === undefined ? nothing : ruled()}`,
+            },
+          }
+        : {}),
+    };
+    return lookGroups(base);
   }
 
   private _turnOn(patch: Bag): void {
@@ -619,12 +748,21 @@ export const partPanelStyles = css`
     border-radius: 8px;
     min-inline-size: 0;
   }
+  .pp mc-ui-disclosure {
+    min-inline-size: 0;
+  }
+  .pp-when .two,
+  .pp-settings .two {
+    min-inline-size: 0;
+  }
   .pp-remove {
     align-self: start;
     min-block-size: 32px;
   }
   @media (pointer: coarse) {
     .pp-when .btn,
+    .pp-settings .btn,
+    .pp-settings .input,
     .pp-when .input {
       min-block-size: 44px;
     }
