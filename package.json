@@ -65,7 +65,7 @@
     "globals": "^17.15.1",
     "happy-dom": "^21.0.4",
     "prettier": "^3.10.3",
-    "puppeteer-core": "^25.16.0",
+    "puppeteer-core": "^26.3.0",
     "style-loader": "^4.0.0",
     "terser-webpack-plugin": "^5.6.1",
     "ts-loader": "^9.6.2",
