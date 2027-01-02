@@ -10,6 +10,9 @@ updates:
     ignore:
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # ts-loader 10 needs TypeScript 7.1 or newer; typescript-eslint needs TypeScript below 6.1
+      - dependency-name: ts-loader
+        update-types: ["version-update:semver-major"]
     groups:
       dev-tooling:
         dependency-type: development
