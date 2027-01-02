@@ -54,9 +54,9 @@
   },
   "files": {
     "magic-card-animation-studio.js": {
-      "raw": 1021952,
-      "ceiling": 1021952,
-      "note": "Animation studio the magic-card-utils panel loads. 987 KiB; measured 1,010,596, so the margin is tight."
+      "raw": 1022976,
+      "ceiling": 1022976,
+      "note": "Animation studio the magic-card-utils panel loads. 999 KiB; measured 1,021,977 with js-yaml 5.6.1, so the margin is tight."
     },
     "magic-card-editor.js": {
       "raw": 1165312,
@@ -2104,6 +2104,18 @@
       "field": "/files/magic-card-markdown.js/ceiling",
       "from": 66560,
       "to": 76800
+    },
+    {
+      "id": "animation-studio-raw-1021952-to-1022976",
+      "field": "/files/magic-card-animation-studio.js/raw",
+      "from": 1021952,
+      "to": 1022976
+    },
+    {
+      "id": "animation-studio-ceiling-1021952-to-1022976",
+      "field": "/files/magic-card-animation-studio.js/ceiling",
+      "from": 1021952,
+      "to": 1022976
     }
   ]
 }
