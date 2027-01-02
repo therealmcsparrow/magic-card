@@ -7,7 +7,7 @@ Magic Card uses calendar versions: year, month and a release number within the m
 ## Unreleased
 
 ### Changed
--   **Markdown modules use marked 18.4.4.** It fixes many small errors in how lists, tables, links and emphasis are read, and some long texts are read faster. The markdown file that loads with these modules is about 10 KB bigger.
+-   **Markdown modules use marked 18.4.4.** It fixes many small errors in how lists, tables, links and emphasis are read. The markdown file that loads with these modules is about 10 KB bigger.
 
 ## 2026.12.06-beta.3 (2026-12-29)
 
